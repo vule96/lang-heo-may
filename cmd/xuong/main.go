@@ -299,6 +299,14 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 // stage plays a scene and photographs it at its first, middle and last words.
 func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
 	id, re := "man", "phi"
+	day, at := 40, 1000
+	if n, when, ok := strings.Cut(name, "@"); ok { // cap_lua_trai@113:1930 = on that day, at that hour
+		name = n
+		d, h, _ := strings.Cut(when, ":")
+		day, _ = strconv.Atoi(d)
+		at, _ = strconv.Atoi(h)
+		at = at/100*60 + at%100
+	}
 	for _, t := range db.Tales {
 		if t.ID == name {
 			id, re = t.Who, t.Suitor
@@ -312,7 +320,7 @@ func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
 	g := scene.NewGame(db, art, scene.Mute{}, dir)
 	g.Set.Words = 2
 	s := sim.New(db, "Vũ", "Heo May", 7)
-	s.Day, s.Min, s.Count["mo_dau"], s.Count["nha"] = 40, 1000, 1, 3
+	s.Day, s.Min, s.Count["mo_dau"], s.Count["nha"] = day, float64(at), 1, 3
 	s.Wife = &sim.Wife{ID: id, Day: 1, Mood: 85}
 	s.Kids = []*sim.Kid{{Name: "Thóc", Mum: id, Born: -100}}
 	for _, p := range db.Folk {

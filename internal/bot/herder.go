@@ -93,8 +93,12 @@ func (b *Bot) Tend() {
 		}
 		b.Face(world.Up)
 		b.Wait(1)
-		if g.Look().Hint == "Nhặt trứng" {
+		if h := g.Look().Hint; h != "" { // the egg, or the hen that wants something first
 			b.Press(scene.BOk)
+			b.Quiet()
+			for g.Look().Screen == "menu" {
+				b.Press(scene.BBack)
+			}
 		}
 		if miss++; len(g.S.Eggs) < n {
 			miss = 0

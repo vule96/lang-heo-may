@@ -28,6 +28,7 @@ import (
 //	cho_do item 3         tien 500       hoc dish             neu flag nhan  jump to label when set; nhan name; toi_nhan name
 //	quen id id ...        they have met now                   duyen girl 50  she and the other man come closer
 //	hang 6                the village stands in rows          chen scene     another scene goes in here
+//	quanh                 whoever is there today stays there, except where the scene needs the room
 //	phao 300              fireworks for so many frames
 //	hoa_giai 60           the wife forgives                   dat_ten        the baby gets its name    bong_con sign
 //
@@ -358,6 +359,19 @@ func (c *cut) run(g *Game, l string) {
 		}
 	case "hang":
 		c.crowd(g, num(0))
+	case "quanh":
+		on := slices.Clone(c.folk)
+		for _, a := range g.W.Here(c.mapID) {
+			free := c.me == nil || math.Hypot(a.X-c.me.X, a.Y-c.me.Y) > 24
+			for _, b := range on {
+				free = free && b.P.ID != a.P.ID && math.Hypot(a.X-b.X, a.Y-b.Y) > 24
+			}
+			if free {
+				q := *a
+				q.BubT, q.Hop, q.Go = 0, 0, false
+				c.folk = append(c.folk, &q)
+			}
+		}
 	case "di", "di&":
 		if b := c.body(a[0]); b != nil {
 			s, n := g.place(c.mapID, a[1:])
@@ -684,7 +698,7 @@ func (g *Game) CheckCuts() []string {
 					person()
 					a = a[1:]
 				}
-			case "gio", "cho", "tieng", "nhac", "ke", "chon", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao":
+			case "gio", "cho", "tieng", "nhac", "ke", "chon", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh":
 			default:
 				if cmd[0] != '=' {
 					e = "unknown command"

@@ -5,6 +5,7 @@ canh ben_thuyen bai2+-1,3
 gio 2030
 ta bai2+-2,1 phai
 dat $em bai2+-0.4,1 trai
+quanh
 cho 30
 quay ta xuong
 quay $em xuong
@@ -41,6 +42,7 @@ dat $em 75.8 60 len
 dat khue 75 57 xuong
 dat cu_nhi 77 57 xuong
 dat trong_ 73 57 xuong
+quanh
 cho 40
 ke Đèn rạp bật lên. Cụ Nhị kéo một tiếng dài, cả bãi im bặt.
 noi $em vui {hoi_hat1}
@@ -98,6 +100,7 @@ canh lang_giua 48.75 24
 gio 1930
 ta 47.8 27 len
 dat $em 49.6 27 len
+quanh
 cho 30
 ke Củi nổ lách tách. Có người chừa cho hai đứa khúc gỗ sát lửa nhất.
 noi $em vui {lua_trai1}
@@ -126,6 +129,7 @@ canh lang_giua 48.75 26
 gio 2310
 ta 47.8 28.5 len
 dat $em 49.6 28.5 len
+quanh
 cho 30
 ke Nồi bánh sôi lục bục. Trẻ con ngủ gục hết, chỉ còn người lớn thì thầm.
 noi $em vui {giao_thua1}
@@ -163,6 +167,7 @@ dat ba_dong 50.4 28.6 len
 dat ong_dau 51.6 29.2 len
 dat thien 44.4 27 phai
 dat nep 53.4 27 trai
+quanh
 cho 30
 noi ong_thuan vui Suỵt… Sắp rồi. Bà con đếm với ông nào.
 noi nhep cuoi Năm! Bốn!
