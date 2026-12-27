@@ -130,6 +130,8 @@ func (g *Game) meet(a *world.Actor) {
 	case p.Tiny():
 		g.tiny(a, end)
 		return
+	case !g.asked && g.plea(p, func() { g.asked = true; g.meet(a); g.asked = false }, end):
+		return
 	case !g.asked && g.hiring(p, func() { g.asked = true; g.meet(a); g.asked = false }, end):
 		return
 	}
@@ -362,7 +364,7 @@ func (g *Game) faint() {
 		if n := had - g.S.Money; n > 0 {
 			t += fmt.Sprintf(" Tiền thuốc hết %s xu.", Xu(n))
 		}
-		g.Say(g.DB.People["thien"], "buon", t, nil)
+		g.Say(g.DB.People["thien"], "buon", t, func() { g.stories(g.S.News, func() { g.daybreak(g.S.Morn) }) }) // the night went on without him
 	})
 }
 

@@ -39,6 +39,9 @@ func ParseFont(b []byte) (*Font, error) {
 		f.g[rune(c)] = q
 		f.big[rune(c)] = q.double()
 	}
+	for _, c := range "“”" { // drawn like the straight ones at this size
+		f.g[c], f.big[c] = f.g['"'], f.big['"']
+	}
 	return f, nil
 }
 

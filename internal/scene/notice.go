@@ -27,19 +27,9 @@ func (n *notices) Update(g *Game) {
 		if n.cur >= len(s.Board) {
 			return
 		}
-		f := g.DB.Favour[s.Board[n.cur].ID]
-		if why := s.Accept(n.cur); why != "" {
-			g.Snd.Play("sai")
-			g.Note(why, gfx.Sprite{})
-			return
+		if g.promise(n.cur) {
+			n.cur = max(0, min(n.cur, len(s.Board)-1))
 		}
-		g.Snd.Play("giay")
-		t := "Đã nhận. Mang " + g.wants(f) + " tới cho " + g.DB.People[f.Who].Name + "."
-		if f.To != "" {
-			t = "Gói đồ nằm trong túi rồi. Đưa cho " + g.DB.People[f.To].Name + "."
-		}
-		g.Note(t, g.A.S("i/goi_do"))
-		n.cur = max(0, min(n.cur, len(s.Board)-1))
 	}
 	if g.In.Moved || g.In.Click {
 		if i := n.hits.at(g.In.MX, g.In.MY); i >= 0 {
@@ -204,6 +194,43 @@ func (g *Game) tidings() []string {
 		o = append(o, "Mấy hôm tới không có gì đặc biệt. Ai nhặt được chìa khóa kho thóc xin gửi lại ông Thuận.")
 	}
 	return o
+}
+
+// promise takes a favour on and says what comes next.
+func (g *Game) promise(i int) bool {
+	f := g.DB.Favour[g.S.Board[i].ID]
+	if why := g.S.Accept(i); why != "" {
+		g.Snd.Play("sai")
+		g.Note(why, gfx.Sprite{})
+		return false
+	}
+	g.Snd.Play("giay")
+	t := "Đã nhận. Mang " + g.wants(f) + " tới cho " + g.DB.People[f.Who].Name + "."
+	if f.To != "" {
+		t = "Gói đồ nằm trong túi rồi. Đưa cho " + g.DB.People[f.To].Name + "."
+	}
+	g.Note(t, g.A.S("i/goi_do"))
+	return true
+}
+
+// plea: whoever has pinned something on the board says it himself, once a day. chat goes on with the ordinary talk.
+func (g *Game) plea(p *data.Person, chat, end func()) bool {
+	for i, a := range g.S.Board {
+		f := g.DB.Favour[a.ID]
+		if f.Who != p.ID || g.S.Rel(p.ID).Talked {
+			continue
+		}
+		g.S.Greet(p)
+		g.Ask(p, "", f.Ask, []string{"Để tôi lo cho", "Bữa khác vậy"}, func(k int) {
+			if k == 0 && g.promise(i) {
+				end()
+				return
+			}
+			chat()
+		})
+		return true
+	}
+	return false
 }
 
 // settle finishes a favour with the person ahead, if one can be finished.
