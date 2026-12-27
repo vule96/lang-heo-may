@@ -315,11 +315,12 @@ type World struct {
 	ByID   map[string]*Actor
 	routes map[[2]string][]string
 	turn   int
-	push   int // frames the player has been pushing against somebody
+	days   [][]data.Stop // where everybody goes today
+	push   int           // frames the player has been pushing against somebody
 }
 
 func New(db *data.DB, s *sim.State) *World {
-	w := &World{DB: db, S: s, Maps: map[string]*Map{}, ByID: map[string]*Actor{}, routes: map[[2]string][]string{}}
+	w := &World{DB: db, S: s, Maps: map[string]*Map{}, ByID: map[string]*Actor{}, routes: map[[2]string][]string{}, days: make([][]data.Stop, len(db.Folk))}
 	for id, m := range db.Maps {
 		w.Maps[id] = open(m)
 	}
@@ -357,32 +358,62 @@ func (w *World) Place(m, spot string) {
 	w.Me.Map, w.Me.X, w.Me.Y, w.Me.Dir = m, s.X, s.Y, s.Dir
 }
 
-// today returns the stops of a person's day.
+// today works out the stops of a person's day: the most particular plan that fits, with the extra outings laid over it.
 func (w *World) today(p *data.Person) []data.Stop {
 	if w.S.Storm() {
 		return nil
 	}
 	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow()}
+	fits := func(when []string) (n int, ok bool) {
+		days := 0
+		for _, c := range when {
+			from, to, dates := span(c)
+			switch d := w.S.Date(); {
+			case isDay(c) || dates: // several days in one line mean any of them
+				days++
+				if now[c] || dates && d >= from && d <= to {
+					n, days = n+1, -99
+				}
+			case now[c] || c[0] == '-' && !now[c[1:]]:
+				n++
+			default:
+				return 0, false
+			}
+		}
+		return n, days <= 0
+	}
 	var best []data.Stop
 	score := -1
 	for _, pl := range p.Plans {
-		n, days, ok := 0, 0, true
-		for _, c := range pl.When {
-			from, to, dates := span(c)
-			if isDay(c) || dates { // several days in one line mean any of them
-				days++
-				if d := w.S.Date(); now[c] || dates && d >= from && d <= to {
-					n, days = n+1, -99
-				}
-			} else if now[c] {
-				n++
-			} else {
-				ok = false
-			}
-		}
-		if ok && days <= 0 && n >= score {
+		if n, ok := fits(pl.When); ok && !pl.More && n >= score {
 			best, score = pl.Stops, n
 		}
+	}
+	for _, pl := range p.Plans {
+		if _, ok := fits(pl.When); !ok || !pl.More || best == nil {
+			continue
+		}
+		first, last := pl.Stops[0].Min, pl.Stops[len(pl.Stops)-1]
+		var o []data.Stop
+		back := data.Stop{Map: p.Home, Spot: "trong"}
+		for _, s := range best {
+			if s.Min < first {
+				o = append(o, s)
+			}
+			if s.Min <= last.Min {
+				back = s
+			}
+		}
+		o = append(o, pl.Stops...)
+		if last.Map == "" { // the outing is over: go on with the ordinary day
+			o[len(o)-1] = data.Stop{Min: last.Min, Map: back.Map, Spot: back.Spot}
+			for _, s := range best {
+				if s.Min > last.Min {
+					o = append(o, s)
+				}
+			}
+		}
+		best = o
 	}
 	return best
 }
@@ -406,7 +437,7 @@ func isDay(c string) bool {
 
 // Where says which stop a person should be at now. ok = false: at home, out of sight.
 func (w *World) Where(p *data.Person) (st data.Stop, ok bool) {
-	for _, s := range w.today(p) {
+	for _, s := range w.days[p.Index] {
 		if s.Min <= w.S.Clock() {
 			st, ok = s, true
 		}
@@ -421,6 +452,9 @@ func leaving(spot string) bool { return spot == "trong" || strings.HasPrefix(spo
 func (w *World) Morning() {
 	w.Maps["nui"].Freeze(w.S.Season() == 3)
 	w.stalls()
+	for _, a := range w.Folk {
+		w.days[a.P.Index] = w.today(a.P)
+	}
 	for _, a := range w.Folk {
 		st, ok := w.Where(a.P)
 		a.Away, a.Goal, a.path, a.next, a.think, a.Go = !ok, st, nil, nil, false, false

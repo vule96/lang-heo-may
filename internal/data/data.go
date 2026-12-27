@@ -104,6 +104,7 @@ func Lower(s string) string {
 type Plan struct {
 	When  []string
 	Stops []Stop
+	More  bool // an outing laid over the ordinary plan of the day
 }
 
 type Stop struct {
@@ -269,10 +270,17 @@ func (d *DB) words() error {
 			return fmt.Errorf("lich.txt:%d: need three parts", n+1)
 		}
 		pl := Plan{When: strings.Fields(q[1])}
+		if len(pl.When) > 0 && pl.When[0] == "+" {
+			pl.More, pl.When = true, pl.When[1:]
+		}
 		for _, s := range strings.Split(q[2], ",") {
 			w := strings.Fields(s)
 			if len(w) != 2 {
 				return fmt.Errorf("lich.txt:%d: %q", n+1, s)
+			}
+			if t, err := strconv.Atoi(w[0]); err == nil && w[1] == "-" && pl.More {
+				pl.Stops = append(pl.Stops, Stop{Min: t/100*60 + t%100})
+				continue
 			}
 			t, err := strconv.Atoi(w[0])
 			at := strings.SplitN(w[1], ":", 2)
@@ -347,6 +355,9 @@ func (d *DB) check() error {
 		}
 		for _, pl := range p.Plans {
 			for _, s := range pl.Stops {
+				if s.Map == "" {
+					continue
+				}
 				if m := d.Maps[s.Map]; m == nil {
 					add("%s: no map %q", p.ID, s.Map)
 				} else if _, ok := m.Spots[s.Spot]; !ok {

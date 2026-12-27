@@ -2,6 +2,7 @@
 //
 //	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
+//	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
 //	xuong choi ngay=360 luong=6 seed=1                                         the bot farms for so many days
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
@@ -43,6 +44,16 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	if os.Args[1] == "phim" {
+		n := 0
+		if len(os.Args) > 4 {
+			fmt.Sscanf(os.Args[4], "khung=%d", &n)
+		}
+		f := newFilm(db, art, os.Args[2], n)
+		films[os.Args[3]](f)
+		f.finish()
+		return
+	}
 	if os.Args[1] == "choi" {
 		play(db, art, os.Args[2:])
 		return
@@ -70,16 +81,23 @@ func main() {
 	for _, m := range sets {
 		shots = append(shots, shot(db, art, m))
 	}
-	o := shots[0]
-	if len(shots) > 1 {
-		cols := num(sets[0], "cols", 2)
-		w, h := o.W, o.H
-		o = gfx.New(w*cols, h*((len(shots)+cols-1)/cols))
-		for i, s := range shots {
-			o.Copy(s, -(i % cols * w), -(i / cols * h))
-		}
+	save(os.Args[2], grid(shots, num(sets[0], "cols", 2)))
+}
+
+func grid(shots []*gfx.Image, cols int) *gfx.Image {
+	if len(shots) == 1 {
+		return shots[0]
 	}
-	f, err := os.Create(os.Args[2])
+	w, h := shots[0].W, shots[0].H
+	o := gfx.New(w*cols, h*((len(shots)+cols-1)/cols))
+	for i, s := range shots {
+		o.Copy(s, -(i % cols * w), -(i / cols * h))
+	}
+	return o
+}
+
+func save(name string, o *gfx.Image) {
+	f, err := os.Create(name)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -87,8 +105,11 @@ func main() {
 	if err := o.PNG(f); err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(os.Args[2], o.W, o.H)
+	fmt.Println(name, o.W, o.H)
 }
+
+func bits(v float32) uint32     { return math.Float32bits(v) }
+func frombits(v uint32) float32 { return math.Float32frombits(v) }
 
 func num(m map[string]string, k string, d int) int {
 	if n, err := strconv.Atoi(m[k]); err == nil {

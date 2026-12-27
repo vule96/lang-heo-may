@@ -1,5 +1,6 @@
 # Lịch đi lại: ai | điều kiện (trống = ngày thường) | giờ bản_đồ:chỗ, ...
-# Điều kiện: t2..t7 cn, xuan ha thu dong, mua (mưa hoặc tuyết), d12-14 (từ ngày 12 tới ngày 14 của mùa). Dòng có nhiều điều kiện đúng nhất được dùng. Trước giờ đầu tiên thì ở trong nhà.
+# Điều kiện: t2..t7 cn, xuan ha thu dong, mua (mưa hoặc tuyết), d12-14 (từ ngày 12 tới ngày 14 của mùa), -mua (không mưa).
+# Dòng bắt đầu bằng dấu + là đi thêm, chồng lên lịch thường của hôm đó; chặng cuối ghi dấu - là quay lại lịch thường. Dòng có nhiều điều kiện đúng nhất được dùng. Trước giờ đầu tiên thì ở trong nhà.
 # --- Tạp hóa
 ba_dong | | 630 lang_giua:gieng, 730 tap_hoa:quay, 1710 lang_giua:hang_nuoc, 1830 tap_hoa:trong
 ba_dong | cn | 730 den_lang:le, 930 lang_giua:ghe_san1, 1130 tap_hoa:trong, 1500 lang_giua:goc_da, 1800 tap_hoa:trong
@@ -157,3 +158,59 @@ ve_ | ha d3-28 | 900 rung:sau2, 1200 doi_che:ghe, 1500 nui:ho2, 1900 rung:sau1, 
 co_ngoan | thu d2-28 | 830 nui:mo, 1200 lang_giua:ghe_da2, 1330 thu_vien:doc1, 1600 nui:mo, 1830 nui:tu_lang_giua
 co_ngoan | thu d2-28 mua | 900 thu_vien:doc1, 1700 lang_giua:tu_ben_thuyen
 ong_lac | d9-9 d19-19 d23-23 | 1400 lang_giua:goc_da, 1800 lang_giua:nga_tu, 2200 lang_giua:tu_nui
+# --- Sáng sớm: các cụ tập dưỡng sinh ở sân đình
+ong_thuan | + -mua -dong | 600 lang_giua:san2, 655 -
+ba_hoa | + -mua -dong | 600 lang_giua:san1, 700 -
+ong_dau | + -mua -dong | 600 lang_giua:san3, 700 -
+thay_nghien | + -mua -dong | 600 lang_giua:san4, 710 -
+ba_to | + -mua -dong | 600 lang_giua:san5, 710 -
+co_cuc | + -mua -dong | 600 lang_giua:san6, 700 -
+chu_keo | + -mua -dong t2 t4 t6 | 600 lang_giua:san8, 710 -
+co_lua | + -mua -dong t3 t5 t7 | 600 lang_giua:san7, 710 -
+canh | + -mua t7 cn | 640 lang_giua:nga_tu, 800 -
+# --- Tan học: bọn trẻ rủ nhau ra sân đình
+gu nhep | + -mua t3 t5 | 1420 lang_giua:cho_choi1, 1700 -
+ri to_ | + -mua t3 t5 | 1420 lang_giua:cho_choi2, 1710 -
+he_ cua | + -mua t3 t5 t7 | 1430 lang_giua:san6, 1700 -
+be_ | + -mua t7 cn | 1330 lang_giua:cho_choi1, 1640 -
+binh vai_ | + -mua t7 cn | 1400 lang_giua:san7, 1650 -
+kim | + -mua t2 t4 | 1430 xom_nghe:cho_choi2, 1650 -
+# --- Trưa ra hồ, ra bến cho mát
+nhien tung | + ha -mua | 1210 ben_thuyen:ghe2, 1310 -
+truc | + ha -mua | 1210 ben_thuyen:bai2, 1410 -
+nep te | + ha -mua t6 | 1400 ben_thuyen:bai1, 1650 -
+# --- Buổi tối ngồi chơi, hóng gió
+ong_dau thay_nghien | + -mua -dong | 1900 lang_giua:ghe_da1, 2100 -
+ong_thuan ba_hoa | + -mua -dong t2 t4 t6 cn | 1900 lang_giua:ghe_san1, 2050 -
+ba_dong | + -mua -dong t2 t4 t6 | 1900 lang_giua:goc_da, 2050 -
+man phi | + -mua -dong t3 t5 t7 | 1910 lang_giua:ghe_san2, 2100 -
+co_cuc co_lua | + -mua -dong t3 t5 cn | 1900 lang_giua:san3, 2050 -
+ba_to chi_tam | + -mua -dong t3 t7 | 1900 lang_giua:san5, 2040 -
+thu_ | + -mua -dong t2 t5 cn | 1910 lang_giua:ho_sen, 2100 -
+thien | + -mua -dong t5 cn | 1920 lang_giua:ho_sen2, 2100 -
+cham | + -mua | 1940 rung:suoi, 2130 -
+hoa_si | + -mua -dong t7 cn | 1900 lang_giua:san4, 2100 -
+mo_ | + -mua -dong | 1900 lang_giua:rao_tin, 2030 -
+ba_voi | + -mua -dong | 1800 lang_giua:hang_nuoc, 2040 nha_ba_voi:trong
+chu_tram | + -mua -dong t2 t4 | 1830 lang_giua:ghe_da2, 2030 -
+ba_ngan kim | + -mua -dong t3 t6 cn | 1900 lang_giua:truoc_nha_hao, 2040 -
+gu nhep ri | + -mua -dong t2 t4 t6 cn | 1840 lang_giua:cho_choi1, 2010 -
+to_ he_ cua | + -mua -dong t2 t4 t6 cn | 1840 lang_giua:cho_choi2, 2010 -
+binh vai_ be_ | + -mua -dong t3 t6 cn | 1840 lang_giua:san6, 2010 -
+co_mo co_lim | + -mua -dong t2 t4 t6 | 1850 lang_giua:san2, 2015 -
+co_men co_sim | + -mua -dong t3 t6 cn | 1850 lang_giua:san1, 2015 -
+yen | + -mua -dong t2 t4 t6 | 1900 ben_thuyen:ghe1, 2100 -
+ong_chai chu_luoi | + -mua -dong | 1900 ben_thuyen:cau_nho, 2050 -
+long | + -mua -dong t3 t5 t7 | 1930 ben_thuyen:ghe2, 2110 -
+suong | + -mua -dong cn t3 | 1910 doi_che:ngam, 2050 -
+nhien | + -mua -dong t2 t6 | 1900 xom_nghe:cau, 2040 -
+truc | + -mua -dong | 1900 xom_nghe:cau, 2050 -
+ong_nghe ba_sua | + -mua -dong t3 t5 cn | 1900 xom_nghe:ghe, 2040 -
+ong_roi | + -mua -dong | 1900 xom_tren:ghe1, 2040 -
+ong_mat ba_phan | + -mua -dong t2 t4 t7 | 1850 xom_tren:vuon_hoa, 2030 -
+thong | + -mua | 2000 rung:ghe, 2130 -
+# --- Hè: tối nào cũng đông
+chu_xoan kien | + ha -mua | 1910 lang_giua:san8, 2050 -
+chu_nung | + ha -mua | 1910 lang_giua:san7, 2040 -
+bac_nho | + ha -mua | 1900 lang_giua:ghe_da2, 2100 -
+ong_hao | + ha -mua | 1900 lang_giua:truoc_nha_hao, 2030 -

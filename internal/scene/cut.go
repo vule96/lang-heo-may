@@ -109,6 +109,37 @@ func (c *cut) Update(g *Game) {
 		}
 		return
 	}
+	hold := c.animate()
+	if c.dark < c.darkT {
+		c.dark = min(c.darkT, c.dark+.05)
+		return
+	}
+	if c.dark > c.darkT {
+		c.dark = max(c.darkT, c.dark-.05)
+		return
+	}
+	if c.wait > 0 {
+		c.wait--
+		return
+	}
+	for !hold && c.wait == 0 && c.pc < len(c.cmds) && !c.block && c.dark == c.darkT {
+		l := c.cmds[c.pc]
+		c.pc++
+		c.run(g, l)
+		for _, w := range c.walks {
+			hold = hold || w.wait
+		}
+	}
+	if c.pc >= len(c.cmds) && !hold && c.wait == 0 && !c.block && g.Top() == Scene(c) {
+		g.Pop()
+		if c.done != nil {
+			c.done()
+		}
+	}
+}
+
+// animate moves everybody one frame; it goes on under an open talk. hold = somebody is walking whom the script waits for.
+func (c *cut) animate() (hold bool) {
 	for _, a := range c.folk {
 		if a.BubT > 0 {
 			a.BubT--
@@ -121,7 +152,6 @@ func (c *cut) Update(g *Game) {
 	if c.shake > 0 {
 		c.shake--
 	}
-	hold := false
 	for i := 0; i < len(c.walks); i++ {
 		w := c.walks[i]
 		if len(w.path) == 0 {
@@ -154,32 +184,7 @@ func (c *cut) Update(g *Game) {
 	for i := range c.cam {
 		c.cam[i] += (c.want[i] - c.cam[i]) * .07
 	}
-	if c.dark < c.darkT {
-		c.dark = min(c.darkT, c.dark+.05)
-		return
-	}
-	if c.dark > c.darkT {
-		c.dark = max(c.darkT, c.dark-.05)
-		return
-	}
-	if c.wait > 0 {
-		c.wait--
-		return
-	}
-	for !hold && c.wait == 0 && c.pc < len(c.cmds) && !c.block && c.dark == c.darkT {
-		l := c.cmds[c.pc]
-		c.pc++
-		c.run(g, l)
-		for _, w := range c.walks {
-			hold = hold || w.wait
-		}
-	}
-	if c.pc >= len(c.cmds) && !hold && c.wait == 0 && !c.block && g.Top() == Scene(c) {
-		g.Pop()
-		if c.done != nil {
-			c.done()
-		}
-	}
+	return hold
 }
 
 func (c *cut) run(g *Game, l string) {
