@@ -110,7 +110,7 @@ func TestCompanions(t *testing.T) {
 		b.Face(world.Right)
 		b.Press(scene.BOk)
 		for i := 0; i < 900 && !g.Look().Ready; i++ {
-			if d := g.Disc(); d > 0 && d < 12 {
+			if d := g.Disc(); d > 10 && d < 17 {
 				b.Press(scene.BOk)
 			}
 			b.do(scene.Input{})

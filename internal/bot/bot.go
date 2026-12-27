@@ -44,6 +44,13 @@ func (b *Bot) Wait(n int) {
 	}
 }
 
+// Lean holds a button down for n frames.
+func (b *Bot) Lean(k scene.Btn, n int) {
+	for range n {
+		b.do(scene.Input{Held: k})
+	}
+}
+
 // Press taps a button.
 func (b *Bot) Press(k scene.Btn) {
 	b.do(scene.Input{Held: k})

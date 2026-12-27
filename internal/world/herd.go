@@ -27,6 +27,7 @@ type Animal struct {
 	Young  bool
 	Words  string // what is told when one of the village's is stroked
 	Pose   int
+	Z      float64 // how high it has leapt
 	Swim   bool
 	Hid    bool // still indoors, waiting for its turn at the door
 	Bubble string

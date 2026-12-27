@@ -372,6 +372,9 @@ func (p *play) look(g *Game, m *world.Map) hint {
 	if g.W.Team != nil && g.W.Plough {
 		return hint{key: BOk, text: "Tháo cày", x: g.W.Me.X, y: g.W.Me.Y - 50, do: func() { g.Snd.Play("dat"); g.W.Release() }}
 	}
+	if b := g.S.Pet("cho"); p.hand(g).ID == "dia" && m.Outdoor && b != nil && g.S.Grown(b) && b.Petted { // play comes before everything else
+		return hint{key: BOk, text: "Ném đĩa", x: g.W.Me.X, y: g.W.Me.Y - 50, do: func() { p.throw(g) }}
+	}
 	var best, card hint
 	near := 1.0                      // the closest thing wins, measured by its own reach
 	for _, a := range g.W.Beside() { // one that still waits for something comes before the others
@@ -941,7 +944,7 @@ func (p *play) Draw(g *Game) {
 			p.drawFight(g)
 		}
 	}
-	if h := p.hint; h.text != "" && (p.still > 40 || g.W.Ride == nil && (g.W.Team == nil || !g.W.Plough)) && g.Top() == Scene(p) && p.act == 0 && p.hold == 0 && p.rod == nil && !g.Busy() {
+	if h := p.hint; h.text != "" && (p.still > 40 || g.W.Ride == nil && (g.W.Team == nil || !g.W.Plough)) && g.Top() == Scene(p) && p.act == 0 && p.hold == 0 && p.rod == nil && p.disc == nil && !g.Busy() {
 		x, y := g.board(h.x, h.y)
 		w := g.A.F.Width(h.text) + 14
 		if h.alt != "" {

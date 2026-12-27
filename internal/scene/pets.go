@@ -55,7 +55,7 @@ func (n *naming) done(g *Game) {
 	}
 	g.Snd.Play("dong_y")
 	g.Pop()
-	n.then(s)
+	n.then(data.Upper(s))
 }
 
 func (n *naming) Update(g *Game) {
@@ -637,10 +637,17 @@ type disc struct {
 	t, last int // frames flown, frames of the whole flight
 	x0, y0  float64
 	dog     *world.Animal
-	leap    int // frames since the call, 0 = none
-	stage   int // 0 flying, 1 the dog has it and comes back
+	leap    int  // frames since the call, 0 = none
+	luck    bool // it leaps in time without being called
+	stage   int  // 0 flying, 1 the dog has it and comes back
 	caught  bool
 }
+
+const (
+	leapT = 16 // frames of a leap: the dog snaps at the top of it
+	early = 19 // frames before the landing when the first good call can come, and the last one
+	late  = 10
+)
 
 // throw sends the disc off; the better the dog knows the game, the farther it dares to follow.
 func (p *play) throw(g *Game) {
@@ -666,7 +673,7 @@ func (p *play) throw(g *Game) {
 	}
 	me := &g.W.Me
 	far := 90 + float64(b.Tricks["dia"]) + hash(g.T)*30
-	d := &disc{x: me.X, y: me.Y, z: 22, x0: me.X, y0: me.Y, dog: a, last: int(far / 2.3)}
+	d := &disc{x: me.X, y: me.Y, z: 22, x0: me.X, y0: me.Y, dog: a, last: int(far / 2.3), luck: hash(g.T*3) < .15+float64(b.Tricks["dia"])/160}
 	d.vx, d.vy = world.DX[me.Dir]*far/float64(d.last), world.DY[me.Dir]*far/float64(d.last)
 	p.disc, p.tool, p.act = d, "", 0
 	a.Pose = world.Standing
@@ -686,13 +693,17 @@ func (p *play) fetch(g *Game) {
 		d.dog.Trot((x-d.dog.X)/q*sp, (y-d.dog.Y)/q*sp)
 		return false
 	}
+	if d.leap > 0 {
+		d.leap++
+		d.dog.Z = 15 * math.Sin(min(1, float64(d.leap)/leapT)*math.Pi)
+	}
 	if d.stage == 1 {
 		d.t++
-		if d.leap > 0 {
-			d.leap++
+		if d.leap > 0 && d.leap < leapT {
+			return
 		}
 		if run(g.W.Me.X-world.DX[g.W.Me.Dir]*-14, g.W.Me.Y+6, 3) || d.t > 400 {
-			p.disc = nil
+			p.disc, d.dog.Z = nil, 0
 			d.dog.Rest(world.Sitting, 200)
 			d.dog.Tell("tim")
 			g.voice(d.dog)
@@ -708,23 +719,20 @@ func (p *play) fetch(g *Game) {
 	if d.t > 8 {
 		run(d.x, d.y+2, 2.9)
 	}
-	if d.leap > 0 {
-		d.leap++
-	} else if g.hit(BOk) && d.t > 12 {
+	if d.leap == 0 && (g.hit(BOk) && d.t > 12 || d.luck && d.t == d.last-(early+late)/2) {
 		d.leap = 1
 		g.Snd.Play("gau")
 	}
-	if d.t < d.last {
+	good := d.leap == leapT/2 && d.z < 27 && math.Hypot(d.x-d.dog.X, d.y-d.dog.Y) < 26
+	if d.t < d.last && !good {
 		return
 	}
-	good := d.leap > 1 && d.leap < 26 // called in the last moment
-	luck := hash(g.T*3) < .15+float64(b.Tricks["dia"])/160
 	steps := int(math.Hypot(d.x-d.x0, d.y-d.y0) / 8)
 	if b.Tricks == nil {
 		b.Tricks = map[string]int{}
 	}
 	d.stage, d.t = 1, 0
-	if d.caught = good || luck; d.caught {
+	if d.caught = good; d.caught {
 		b.Tricks["dia"] = min(100, b.Tricks["dia"]+4)
 		b.Warm(3)
 		word := fmt.Sprintf("%s bắt gọn! %d bước.", b.Name, steps)
@@ -746,13 +754,13 @@ func (p *play) drawDisc(g *Game) {
 	s := g.A.S("p/dia_bay")
 	x, y := int(d.x-g.cam[0]), int(d.y-g.cam[1])
 	if d.stage == 1 { // in the dog's mouth
-		x, y = int(d.dog.X-g.cam[0])+int(world.DX[d.dog.Dir]*13), int(d.dog.Y-g.cam[1])
+		x, y = int(d.dog.X-g.cam[0])+int(world.DX[d.dog.Dir]*13), int(d.dog.Y-g.cam[1]-d.dog.Z)
 		v.Draw(s, x-4, y-13)
 		return
 	}
 	v.Oval(x, y, 4, 1, night, 70)
 	v.Draw(s, x-4, y-int(d.z)-2-g.T/3%2)
-	if k := d.last - d.t; k < 26 && d.leap == 0 { // now
+	if k := d.last - d.t; k <= early && k >= late && d.leap == 0 { // now
 		X, Y := g.board(d.x, d.y-d.z-26)
 		g.P.Key(X-4, Y, g.keyName(BOk))
 	}

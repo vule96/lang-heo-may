@@ -57,7 +57,7 @@ func (g *Game) drawHerd(m *world.Map, cx, cy int, add func(int, func())) {
 					rx = rx * 7 / 10
 				}
 				v.Oval(x, y, max(4, rx), 2+a.K.Size/7, night, 62)
-				v.DrawEx(s, x-s.W/2, y+2-s.H, fl, 255)
+				v.DrawEx(s, x-s.W/2, y+2-s.H-int(a.Z), fl, 255)
 			}
 			sign := a.Bubble
 			if a.BubT == 0 {
