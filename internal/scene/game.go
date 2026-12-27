@@ -113,7 +113,7 @@ type Game struct {
 	said     []string // lines heard lately
 	lastWho  *data.Person
 	lastTalk int
-	asked    bool // the boss of the season has made his offer: go on with the ordinary talk
+	asked    int // what a villager has already asked for in this talk: 1 a favour, 2 a hand at his work
 }
 
 type note struct {

@@ -113,6 +113,7 @@ func (g *Game) meet(a *world.Actor) {
 			a.Dir = g.W.Maps[a.Map].Places[a.Goal.Spot].Dir
 		}
 	}
+	then := func(n int) func() { return func() { g.asked = n; g.meet(a); g.asked = 0 } }
 	w := g.S.Wife
 	switch {
 	case p.Kind == "con":
@@ -130,9 +131,9 @@ func (g *Game) meet(a *world.Actor) {
 	case p.Tiny():
 		g.tiny(a, end)
 		return
-	case !g.asked && g.plea(p, func() { g.asked = true; g.meet(a); g.asked = false }):
+	case g.asked < 1 && g.plea(p, then(1)):
 		return
-	case !g.asked && g.hiring(p, func() { g.asked = true; g.meet(a); g.asked = false }, end):
+	case g.asked < 2 && g.hiring(p, then(2), end):
 		return
 	}
 	chat := func() {

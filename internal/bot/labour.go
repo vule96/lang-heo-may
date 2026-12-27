@@ -306,6 +306,9 @@ func (f *Farmer) useUp() {
 			n := g.S.Bag[slot].N
 			f.do(scene.Input{Slot: slot + 1})
 			f.do(scene.Input{})
+			for i := 0; i < 200 && g.W.Someone(17) != nil; i++ { // not as a present for whoever stands there
+				f.Wait(5)
+			}
 			f.Press(scene.BAlt)
 			f.Wait(3)
 			f.Hush(nil)

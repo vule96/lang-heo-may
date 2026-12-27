@@ -84,7 +84,8 @@ func (b *Bot) Tend() {
 			b.fail("%s of %s is never seen to", a.K.ID, at)
 		}
 	}
-	for try := 0; try < 60 && len(g.S.Eggs) > 0 && strings.HasPrefix(at, "chuong_ga") && g.S.Room("trung", 0) > 0; try++ {
+	miss := 0 // in a row: a hen may stand on one for a while
+	for try := 0; try < 90 && len(g.S.Eggs) > 0 && strings.HasPrefix(at, "chuong_ga") && g.S.Room("trung", 0) > 0; try++ {
 		e := g.S.Eggs[try%len(g.S.Eggs)]
 		n := len(g.S.Eggs)
 		if !b.Go(float64(e.X), float64(e.Y+9)) {
@@ -95,8 +96,12 @@ func (b *Bot) Tend() {
 		if g.Look().Hint == "Nhặt trứng" {
 			b.Press(scene.BOk)
 		}
-		if try > 40 && len(g.S.Eggs) == n {
+		if miss++; len(g.S.Eggs) < n {
+			miss = 0
+		}
+		if miss > 25 {
 			b.fail("an egg nobody can pick up at %d, %d", e.X, e.Y)
+			break
 		}
 	}
 }
