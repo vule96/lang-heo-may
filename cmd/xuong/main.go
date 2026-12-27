@@ -61,6 +61,14 @@ func main() {
 		f.finish()
 		return
 	}
+	if os.Args[1] == "canh" { // canh out.png scene... : every scene in three pictures, three scenes to a line
+		var l []*gfx.Image
+		for _, n := range os.Args[3:] {
+			l = append(l, stage(db, art, n)...)
+		}
+		save(os.Args[2], grid(l, 6))
+		return
+	}
 	if os.Args[1] == "choi" {
 		play(db, art, os.Args[2:])
 		return
@@ -281,6 +289,59 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 	if j := m["cong"]; j != "" {
 		s.Public = &sim.Job{ID: j, End: s.Day + 3}
 	}
+}
+
+// stage plays a scene and photographs it at its first, middle and last words.
+func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
+	id, re := "man", "phi"
+	for _, t := range db.Tales {
+		if t.ID == name {
+			id, re = t.Who, t.Suitor
+		}
+	}
+	if a := strings.Split(name, ":"); len(a) == 3 {
+		name, id, re = a[0], a[1], a[2]
+	}
+	dir, _ := os.MkdirTemp("", "xuong")
+	defer os.RemoveAll(dir)
+	g := scene.NewGame(db, art, scene.Mute{}, dir)
+	g.Set.Words = 2
+	s := sim.New(db, "Vũ", "Heo May", 7)
+	s.Day, s.Min, s.Count["mo_dau"], s.Count["nha"] = 40, 1000, 1, 3
+	s.Wife = &sim.Wife{ID: id, Day: 1, Mood: 85}
+	s.Kids = []*sim.Kid{{Name: "Thóc", Mum: id, Born: -100}}
+	for _, p := range db.Folk {
+		s.Rel(p.ID).Met = true
+	}
+	g.Farm(s)
+	g.W.Place(s.House(), "tivi")
+	g.Peek("cut:" + name + ":" + id + ":" + re)
+	var all []*gfx.Image
+	for n := 0; n < 20000 && g.Look().Screen != "play"; n++ {
+		in := scene.Input{}
+		if q := g.Look(); q.Screen == "talk" && q.Ready && n%2 == 0 {
+			g.Draw()
+			all = append(all, g.Shot(1))
+			in.Held = scene.BOk
+		} else if q.Screen == "naming" && n%30 == 0 {
+			in.Held = scene.BOk
+		}
+		g.Update(in)
+	}
+	if len(all) == 0 {
+		log.Fatal(name, ": nothing is said")
+	}
+	var o []*gfx.Image
+	for _, k := range [3]int{0, len(all) / 2, len(all) - 1} {
+		h := gfx.New(320, 180)
+		for y := range 180 {
+			for x := range 320 {
+				h.Pix[y*320+x] = all[k].Pix[y*2*all[k].W+x*2]
+			}
+		}
+		o = append(o, h)
+	}
+	return o
 }
 
 // demoField shows every crop of the season at every stage.

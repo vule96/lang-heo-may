@@ -60,6 +60,9 @@ func inInts(l []int, v int) bool {
 
 // open2: the tile and the one below it are free to step on.
 func open2(m *data.Map, x, y int) bool {
+	if a, ok := m.Areas["nen"]; ok && float64(x) >= a[0]-1 && float64(x) < a[0]+a[2] && float64(y) >= a[1]-1 && float64(y) < a[1]+a[3] {
+		return false // kept for a lodge
+	}
 	for j := 0; j < 4; j++ {
 		for i := 0; i < 2; i++ {
 			if m.Block[min(len(m.Block)-1, y*2+j)][x*2+i] == '#' {

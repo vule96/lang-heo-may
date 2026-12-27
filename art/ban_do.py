@@ -462,6 +462,7 @@ def doi_che():
     )
     d.don(47.4, 4.6, 9, 7.6)
     d.diem(nghi_che=(52, 10.8))
+    d.vung["nen"] = [48.6, 6, 7, 5.4]
     return d
 
 
@@ -599,6 +600,7 @@ def nui():
     d.vung["bang"] = [41, 23, 21, 19]
     d.don(42, 14, 7.6, 9)
     d.diem(nghi_nui=(45.4, 21.4))
+    d.vung["nen"] = [42.5, 17, 7, 5]  # where a lodge may go up: nothing grows there
     return d
 
 
@@ -662,6 +664,7 @@ def ben_thuyen():
     d.vung["bien"] = [0, 28, 74, 18]
     d.don(9, 15, 8, 7.4)
     d.diem(nghi_bien=(12.8, 21.8), ra_dao=(43, 40.2, "phai"))
+    d.vung["nen"] = [9.4, 17, 7, 5.4]
     return d
 
 

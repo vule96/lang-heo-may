@@ -24,6 +24,7 @@ type cast struct {
 	Shake int
 	Clock int // -1 = the farm's own clock
 	Look  int // what the player wears
+	Rise  int // the picture is moved up by this much, out from under the speech board
 }
 
 type piece struct {
@@ -51,9 +52,12 @@ func (g *Game) village(c cast) {
 		if full <= size {
 			return (full - size) / 2
 		}
-		return min(full-size, max(0, int(math.Round(p))-size/2))
+		return min(full-size+c.Rise, max(0, int(math.Round(p))-size/2)) // what lies below the map is behind the speech board
 	}
-	cx, cy := look(c.X, v.W, m.W*16), look(c.Y-12, v.H, m.H*16)
+	cx, cy := look(c.X, v.W, m.W*16), look(c.Y-12+float64(c.Rise), v.H, m.H*16)
+	if m.H*16 <= v.H { // a room that fits is centred, wherever one looks
+		cy += c.Rise
+	}
 	if c.Shake > 0 {
 		cx, cy = cx+g.T%4/2*2-1, cy+(g.T/2)%3-1
 	}

@@ -292,3 +292,97 @@ func TestMonkey(t *testing.T) {
 		}
 	}
 }
+
+// A rich farmer among his neighbours: the village builds all it can, the lodges go up, the boat sails, a wife moves in.
+func TestNeighbour(t *testing.T) {
+	g := game(t)
+	g.Begin("Vũ", "Heo May", 0, 9)
+	f := NewFarmer(New(g), 2)
+	f.Worker, f.Girl = true, "yen"
+	f.Hush(nil)
+	s := g.S
+	s.Day, s.Money = 40, 2_000_000
+	for _, id := range []string{"go", "da"} {
+		s.Store(s.Chest, id, 99*18, 0)
+	}
+	for _, p := range g.DB.Folk {
+		s.Rel(p.ID).Met = p.Kind == ""
+	}
+	g.W.Morning()
+	for range 100 {
+		for i := range s.Chest { // the wood pile never ends
+			if b := &s.Chest[i]; b.ID == "go" || b.ID == "da" {
+				b.N = 99
+			}
+		}
+		f.Day()
+	}
+	for _, b := range f.Bad {
+		t.Error(b)
+	}
+	for _, p := range g.DB.Publics {
+		if !s.Stands(p.ID) {
+			t.Errorf("%s is not built", p.ID)
+		}
+	}
+	t.Logf("wife %+v, helped %d, hired %d, market %d, gigs %d, met %d, day %d, lodges %d %d %d", s.Wife, s.Count["giup"], s.Count["thue"], s.Count["ban_cho"], s.Count["lam_thue_tong"], s.Count["met"], s.Day, s.Count["xay:nghi_nui"], s.Count["xay:nghi_bien"], s.Count["xay:nghi_che"])
+	if s.Wife == nil || s.Wife.ID != "yen" || s.Count["giup"] < 6 || s.Count["thue"] < 9 || s.Count["ban_cho"] < 5 || !s.Rel("ba_dau").Met || !s.Rel("chi_san").Met {
+		t.Error("the farmer has been no good neighbour")
+	}
+}
+
+// Sleeping in the lodge on the mountain, a storm on the wedding day, and a wife who has gone home and is fetched back.
+func TestLodgeStormAndQuarrel(t *testing.T) {
+	g := game(t)
+	g.Begin("Vũ", "Heo May", 0, 9)
+	b := New(g)
+	b.Hush(nil)
+	s := g.S
+	for _, p := range g.DB.Projects {
+		s.Raise(p)
+	}
+	g.W.Morning()
+	bed := func() {
+		day := s.Day
+		b.Press(scene.BOk)
+		b.Hush(func([]string) int { return 0 })
+		for i := 0; i < 900 && (g.Look().Screen != "play" || s.Day == day); i++ {
+			b.Hush(nil)
+			b.Press(scene.BOk)
+			b.Wait(4)
+		}
+		b.Quiet()
+		b.Hush(nil)
+	}
+	if !b.Travel("nghi_nui", "giuong") {
+		t.Fatal(b.Bad)
+	}
+	s.Day, s.Fiancee, s.WedDay = 50, "cham", 51
+	s.Rel("cham").Pts, s.Rel("cham").Met = 1000, true
+	s.Tomorrow = "bao"
+	bed()
+	if g.W.Me.Map != "nghi_nui" || s.Wife != nil || s.WedDay != 52 {
+		t.Fatalf("wakes at %s, wife %v, wedding on %d, day %d, %s", g.W.Me.Map, s.Wife, s.WedDay, s.Day, s.Weather)
+	}
+	if b.Travel("nui", "") || g.W.Me.Map != "nghi_nui" {
+		t.Fatal("he walks out into the storm", g.W.Me.Map, s.Weather, s.Clock(), b.Bad)
+	}
+	b.Bad = nil
+	b.Travel("nghi_nui", "giuong")
+	s.Tomorrow = "nang"
+	bed()
+	if s.Wife == nil || s.Wife.ID != "cham" || g.W.Me.Map != s.House() || s.Clock() < 18*60 {
+		t.Fatalf("wife %v, at %s, %d o'clock, day %d", s.Wife, g.W.Me.Map, s.Clock()/60, s.Day)
+	}
+	b.Travel(s.House(), "giuong")
+	s.Wife.Gone, s.Tomorrow = s.Day, "nang"
+	bed()
+	for s.Clock() < 10*60 {
+		b.Travel("nong_trai", "")
+		b.Wait(60)
+	}
+	a := g.W.ByID["cham"]
+	if a.Away || a.Map == s.House() || !b.Travel(a.Map, "") || !b.Greet("cham") || s.Wife.Gone > 0 {
+		t.Errorf("she stays at %s: %+v %v", a.Map, s.Wife, b.Bad)
+	}
+}

@@ -118,7 +118,7 @@ func (f *Farmer) dusk() {
 		return
 	}
 	p := f.G.DB.People[f.Girl]
-	if t := s.Next(p); t != nil && t.From > s.Clock() && t.From-s.Clock() < 200 && t.From < 19*60 && s.Count["chuyen:"+p.ID] != s.Day+1 {
+	if t := s.Next(p); t != nil && t.From > s.Clock() && t.From < 19*60 && s.Count["chuyen:"+p.ID] != s.Day+1 {
 		for s.Clock() < t.From+5 && f.G.Look().Screen == "play" && f.G.W.Me.Map == "nong_trai" {
 			f.Wait(40)
 		}
