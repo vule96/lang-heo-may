@@ -274,13 +274,18 @@ type folk struct {
 func newFolk(g *Game) *folk { return &folk{} }
 
 func (f *folk) Update(g *Game) {
+	if turn := g.hit(BNext | BPrev); turn || g.In.Click && f.hits.at(g.In.MX, g.In.MY) == 900 {
+		g.Pop()
+		g.Push(newStock(g, nil))
+		return
+	}
 	if g.hit(BBack|BFolk) || g.hit(BOk) && !g.In.Click {
 		g.Snd.Play("dong")
 		g.Pop()
 		return
 	}
 	if g.In.Moved {
-		if i := f.hits.at(g.In.MX, g.In.MY); i >= 0 {
+		if i := f.hits.at(g.In.MX, g.In.MY); i >= 0 && i < 900 {
 			f.cur = i
 		}
 	}
@@ -304,12 +309,12 @@ func (f *folk) Update(g *Game) {
 func (f *folk) Draw(g *Game) {
 	p := &g.P
 	p.Shade(0, 0, 640, 360, night, 110)
-	p.Board(14, 24, 386, 316)
-	p.BigLeaf(207, 10, "Người làng")
+	p.Board(14, 18, 386, 330)
 	f.hits = f.hits[:0]
+	g.bookTabs(&f.hits, 0)
 	met := 0
 	for i, q := range g.DB.Folk {
-		x, y := 26+i%11*33, 48+i/11*34
+		x, y := 26+i%11*33, 52+i/11*34
 		r := g.S.Rel(q.ID)
 		p.Slot(x, y, 31, i == f.cur, !r.Met, 0)
 		h := g.A.Head(i, 27)
@@ -325,8 +330,8 @@ func (f *folk) Draw(g *Game) {
 		}
 		f.hits.add(x, y, 33, 34, i)
 	}
-	p.T(fmt.Sprintf("Đã quen %d trên %d người", met, len(g.DB.Folk)), 26, 324, sub)
-	p.Board(410, 24, 216, 316)
+	p.T(fmt.Sprintf("Đã quen %d trên %d người", met, len(g.DB.Folk)), 26, 330, sub)
+	p.Board(410, 18, 216, 330)
 	q := g.DB.Folk[f.cur]
 	r := g.S.Rel(q.ID)
 	if !r.Met {
@@ -591,7 +596,7 @@ func (b *bed) Update(g *Game) {
 func (g *Game) wake() {
 	s := g.S
 	if s.Storm() {
-		g.Tell("Ngoài kia gió rít, mái nhà rung bần bật. Hôm nay không ra ngoài được rồi.", nil)
+		g.Tell("Ngoài kia gió rít, mái nhà rung bần bật. Hôm nay không ra ngoài được rồi.", func() { g.stories(s.News) })
 		return
 	}
 	for _, p := range g.DB.Projects {
@@ -608,6 +613,29 @@ func (g *Game) wake() {
 	}
 	for _, e := range g.events(s.Day) {
 		g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
+	}
+	g.stories(s.News)
+}
+
+// stories tells what the night brought to the animals, one after the other; a newborn is given its name.
+func (g *Game) stories(l []sim.News) {
+	for i, n := range l {
+		b := g.S.Beast(n.Who)
+		if !n.Big {
+			g.Note(n.Text, gfx.Sprite{})
+			continue
+		}
+		rest := func() { g.stories(l[i+1:]) }
+		if b == nil || b.Name != "" {
+			g.Tell(n.Text, rest)
+			return
+		}
+		k := g.S.Of(b)
+		g.Snd.Play(k.Voice + "_con")
+		g.Tell(n.Text, func() {
+			g.christen(k, b.Coat, true, "Đặt cho nó một cái tên.", func(s string) { b.Name = s; rest() })
+		})
+		return
 	}
 }
 

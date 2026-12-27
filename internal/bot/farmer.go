@@ -39,6 +39,11 @@ func (f *Farmer) Day() {
 	f.water()
 	f.plant()
 	f.ship()
+	if f.Worker {
+		f.chores()
+		f.Travel("nong_trai", "")
+		f.keeper()
+	}
 	if f.Worker && g.S.Clock() < 15*60 {
 		f.labour()
 		f.Travel("nong_trai", "")
@@ -56,6 +61,9 @@ func (f *Farmer) Day() {
 		f.clear(25)
 	}
 	f.ship()
+	if f.Worker {
+		f.bell(false)
+	}
 	f.sleep()
 }
 
@@ -320,6 +328,7 @@ func (f *Farmer) town() {
 			f.Wait(30)
 		}
 		f.errands()
+		f.livestock()
 	}
 	f.visit(4)
 	if m := [5]string{"lang_giua", "xom_nghe", "xom_tren", "ben_thuyen", "quan_ba_noi"}[g.S.Day%5]; f.Travel(m, "") {
@@ -510,6 +519,8 @@ func (f *Farmer) sleep() {
 	f.Hush(func([]string) int { return 0 })
 	for i := 0; i < 900 && g.Look().Screen != "play"; i++ {
 		switch g.Look().Screen {
+		case "naming":
+			f.name()
 		case "talk":
 			f.Hush(nil)
 		default:

@@ -492,8 +492,10 @@ func (s *State) canBuy(id string) bool {
 		return len(s.Jars) < 6
 	case "bep_chao", "bep_lo", "bep_xay":
 		return s.Count["nha"] > 0 && s.Count["bep:"+id[4:]] == 0
-	case "vot", "ban_chai", "binh_sua", "keo_xen", "coi", "dia":
+	case "vot", "coi", "dia":
 		return s.Has(id) == 0
+	case "ban_chai", "binh_sua", "keo_xen":
+		return !s.Owns(id)
 	case "nong_tre":
 		return len(s.Trays) < MaxTrays
 	case "thung_ong":

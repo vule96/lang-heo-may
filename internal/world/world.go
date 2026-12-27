@@ -6,6 +6,7 @@ import (
 	"heomay/internal/data"
 	"heomay/internal/sim"
 	"math"
+	"math/rand/v2"
 	"strconv"
 	"strings"
 )
@@ -332,10 +333,18 @@ type World struct {
 	turn   int
 	days   [][]data.Stop // where everybody goes today
 	push   int           // frames the player has been pushing against somebody
+
+	Herd   []*Animal
+	Ride   *Animal // the horse under the player
+	Team   *Animal // the buffalo on its rope,
+	Plough bool    // before the plough and not the cart
+	Cart   Body
+	trail  []Pt // where the player has walked
+	rng    *rand.Rand
 }
 
 func New(db *data.DB, s *sim.State) *World {
-	w := &World{DB: db, S: s, Maps: map[string]*Map{}, ByID: map[string]*Actor{}, routes: map[[2]string][]string{}, days: make([][]data.Stop, len(db.Folk))}
+	w := &World{DB: db, S: s, Maps: map[string]*Map{}, ByID: map[string]*Actor{}, routes: map[[2]string][]string{}, days: make([][]data.Stop, len(db.Folk)), rng: rand.New(rand.NewPCG(3, 9))}
 	for id, m := range db.Maps {
 		w.Maps[id] = open(m)
 	}
@@ -379,6 +388,7 @@ func (w *World) Place(m, spot string) {
 		s = w.Maps[m].Places["cua"]
 	}
 	w.Me.Map, w.Me.X, w.Me.Y, w.Me.Dir = m, s.X, s.Y, s.Dir
+	w.company()
 }
 
 // today works out the stops of a person's day: the most particular plan that fits, with the extra outings laid over it.
@@ -483,6 +493,8 @@ func (w *World) Morning() {
 	w.Maps["nui"].Freeze(w.S.Season() == 3)
 	w.stalls()
 	w.raise()
+	w.Fit()
+	w.muster()
 	for _, a := range w.Folk {
 		w.days[a.P.Index] = w.today(a.P)
 	}
@@ -591,6 +603,7 @@ func (w *World) Step(clock bool) {
 		}
 		w.walk(a)
 	}
+	w.stepHerd()
 }
 
 func (w *World) plan(a *Actor) {
@@ -734,7 +747,7 @@ func (w *World) Someone(reach float64) *Actor {
 
 // Move walks the player, sliding along walls and slipping round corners. It reports whether the feet moved.
 func (w *World) Move(dx, dy float64) bool {
-	m, b, met := w.Maps[w.Me.Map], &w.Me, false
+	m, b, met, beast := w.Maps[w.Me.Map], &w.Me, false, false
 	blocked := func(x, y float64) bool {
 		if !m.Free(x, y) {
 			return true
@@ -746,6 +759,19 @@ func (w *World) Move(dx, dy float64) bool {
 			if math.Abs(a.X-x) < 10 && math.Abs(a.Y-y) < 7 && (math.Abs(a.X-b.X) >= 10 || math.Abs(a.Y-b.Y) >= 7) {
 				met = true
 				return w.push < 24 // nobody can shut the player in: after a moment he slips past
+			}
+		}
+		for _, a := range w.Herd {
+			if a.Map != b.Map || a.Go || a.Hid || a.Swim || a == w.Ride || a == w.Team || a.B != nil && pet(a.K) && a.B.Out {
+				continue
+			}
+			r := float64(a.K.Size) + 4
+			if math.Abs(a.X-x) < r && math.Abs(a.Y-y) < 7 && (math.Abs(a.X-b.X) >= r || math.Abs(a.Y-b.Y) >= 7) {
+				w.shove(a)
+				if big(a.K) {
+					met, beast = true, true
+				}
+				return big(a.K) && w.push < 14
 			}
 		}
 		return false
@@ -764,14 +790,14 @@ func (w *World) Move(dx, dy float64) bool {
 	}
 	if dx != 0 && !blocked(b.X+dx, b.Y) {
 		b.X += dx
-	} else if dx != 0 && dy == 0 {
+	} else if dx != 0 && dy == 0 && !beast { // round a corner or a person; an animal steps aside by itself
 		if s := slip(func(o float64) bool { return !blocked(b.X+dx, b.Y+o) }); s != 0 && !blocked(b.X, b.Y+s) {
 			b.Y += s
 		}
 	}
 	if dy != 0 && !blocked(b.X, b.Y+dy) {
 		b.Y += dy
-	} else if dy != 0 && dx == 0 {
+	} else if dy != 0 && dx == 0 && !beast {
 		if s := slip(func(o float64) bool { return !blocked(b.X+o, b.Y+dy) }); s != 0 && !blocked(b.X+s, b.Y) {
 			b.X += s
 		}

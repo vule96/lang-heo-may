@@ -82,6 +82,8 @@ func (g *Game) village(c cast) {
 		g.field(pl, cx, cy, add)
 	}
 	g.drawWild(m, cx, cy, add)
+	g.drawHerd(m, cx, cy, add)
+	g.swarmFX(m, cx, cy, add)
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"
 	things := m.Things
@@ -101,6 +103,19 @@ func (g *Game) village(c cast) {
 			foot := t.Y + g.A.S("n/nha_minh").H
 			s = g.A.In(fmt.Sprintf("@nha_minh%d.%d", g.S.Count["nha"]+1, g.S.Paint[2]), se)
 			t.Y = foot - s.H
+		case (t.Name == "@chuong_ga" || t.Name == "@chuong_bo") && g.S.Count["xay:"+t.Name[1:]+"_lon"] > 0: // wider, on the same doorstep
+			old := g.A.S("n/" + t.Name[1:])
+			s = g.A.In(t.Name+"_lon", se)
+			t.X, t.Y = t.X+old.W/2-s.W/2, t.Y+old.H-s.H
+		case strings.HasPrefix(t.Name, "mang"):
+			house := strings.TrimRight(m.ID, "2")
+			n := 0
+			for i := 1; i <= 8; i++ {
+				if _, ok := m.Places[fmt.Sprint("mang", i)]; ok {
+					n++
+				}
+			}
+			s = g.A.S("p/mang_" + map[bool]string{true: "co", false: "khong"}[world.Full(g.S, house, int(t.Name[4]-'0'), n)])
 		case t.Name == "guong":
 			s = g.A.S("v/guong" + map[bool]string{true: "1", false: "0"}[g.T/9%2 == 1 && se != 3])
 		case m.Outdoor:
@@ -241,6 +256,10 @@ func (g *Game) player(c cast, cx, cy int, shadow func(x, y, rx, ry int)) {
 	f := c.Pose
 	if f == 0 {
 		f = stand(b)
+	}
+	if g.W.Ride != nil && b == &g.W.Me {
+		g.rider(b, cx, cy, shadow)
+		return
 	}
 	s, fl := g.A.Me(b.Dir, f, true)
 	x, y := int(b.X)-cx, int(b.Y)-cy

@@ -250,7 +250,7 @@ func (g *Game) keyName(b Btn) string {
 }
 
 // Chapter is how much of the game exists: lines tagged c2 are kept until the second stage, -c2 only before it.
-const Chapter = 2
+const Chapter = 3
 
 // Words chooses what a person says now and the face that goes with it: only lines whose every tag holds, the more
 // particular the likelier.
@@ -338,6 +338,9 @@ func (g *Game) tags() map[string]bool {
 	m["dau_game"] = s.Day < 8
 	m["giau"] = s.Earned > 60000
 	m["moi_ngat"] = s.Count["faint_day"] > 0 && s.Day-s.Count["faint_day"] < 3
+	for _, b := range s.Beasts {
+		m["co_"+b.Kind] = true
+	}
 	for i := 2; i <= Chapter; i++ {
 		m[fmt.Sprint("c", i)] = true
 	}

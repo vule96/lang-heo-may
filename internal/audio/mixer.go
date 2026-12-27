@@ -79,16 +79,30 @@ func New(f fs.FS) (*Mixer, error) {
 // Wait returns when every noise is ready: for films and tests.
 func (m *Mixer) Wait() { m.ready.Wait() }
 
+// Play starts a noise. A name with _xa at its end is the same noise farther off, one with _con comes from a smaller throat.
 func (m *Mixer) Play(name string) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	c := m.bank[name]
+	c, vol, pitch := m.bank[name], 1., 1.
+	if c == nil {
+		near, far := strings.CutSuffix(name, "_xa")
+		if far {
+			vol = .3
+		}
+		if c = m.bank[near]; c == nil {
+			old, young := strings.CutSuffix(near, "_con")
+			if c = m.bank[old]; young {
+				vol, pitch = vol*.8, 1.5
+			}
+		}
+	}
 	if c == nil || len(m.shots) > 24 {
 		return
 	}
-	inc := 1 + c.wander*m.seed.next()
+	vol *= c.vol
+	pitch *= 1 + c.wander*m.seed.next()
 	pan := m.seed.next() * .15
-	m.shots = append(m.shots, shot{c, 0, inc, c.vol * (1 - max(0, pan)), c.vol * (1 + min(0, pan))})
+	m.shots = append(m.shots, shot{c, 0, pitch, vol * (1 - max(0, pan)), vol * (1 + min(0, pan))})
 }
 
 func (m *Mixer) Music(name string) {

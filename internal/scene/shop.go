@@ -214,7 +214,7 @@ func (s *shop) Draw(g *Game) {
 	for i, st := range g.S.Bag {
 		X, Y := bx+12+i%cols*size, by+20+i/cols*size
 		tint := gfx.Color(0)
-		if st.N > 0 && g.itemOf(st).Kind == "dung_cu" {
+		if st.N > 0 && g.itemOf(st).Gear() {
 			tint = gfx.RGB(0xd8ecc0)
 		}
 		p.Slot(X, Y, size-1, false, st.N == 0, tint)

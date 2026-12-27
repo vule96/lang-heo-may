@@ -3,9 +3,12 @@
 //	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
 //	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 ren=riu:2 dem=nha:1 ham=mo_thac:30 cat=tu   what the farm has come to
+//	          nuoi=ga:5+bo:2+cho:1 non=bo:1 ra=1 tim=6 may=may_xot:1 ong=3 tam=2 trung=6   animals, young ones, all let out, their hearts
+//	          di=phai:60+len:20                                                              walk before the picture is taken
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
 //	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; luu = keep the farm as save o
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
+//	xuong tieng out.wav bo de_con gau_xa                                       noises, two seconds each
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
 package main
 
@@ -33,8 +36,8 @@ func main() {
 	if len(os.Args) < 3 { // the first word says what to make
 		log.Fatal("xuong anh|luoi out.png key=value ...")
 	}
-	if os.Args[1] == "nhac" {
-		if err := tune(os.Args[2], os.Args[3:]); err != nil {
+	if f := map[string]func(string, []string) error{"nhac": tune, "tieng": noise}[os.Args[1]]; f != nil {
+		if err := f(os.Args[2], os.Args[3:]); err != nil {
 			log.Fatal(err)
 		}
 		return
@@ -176,6 +179,28 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 			}
 		}
 	}
+	herd := func(young bool) func(string, int) {
+		return func(id string, n int) {
+			k := db.Kinds[id]
+			for i := range n {
+				b := s.Join(id, k.CoatL[(i*3+len(s.Beasts))%len(k.CoatL)], k.Names[len(s.Beasts)%len(k.Names)], k.Grow+5)
+				if young {
+					b.Age = k.Grow / 2
+				}
+				b.Pts, b.Out, b.Wait = num(m, "tim", 5)*100, m["ra"] != "", i%2
+			}
+		}
+	}
+	pairs("nuoi", herd(false))
+	pairs("non", herd(true))
+	pairs("may", func(id string, n int) { s.Count["co:"+id] = n })
+	pairs("mang", func(id string, n int) { s.Trough[id] = n })
+	for range num(m, "ong", 0) {
+		s.Hives = append(s.Hives, sim.Hive{Ready: len(s.Hives) % 3, Kind: "mat_ong"})
+	}
+	for i := range num(m, "trung", 0) {
+		s.Eggs = append(s.Eggs, sim.Egg{House: "chuong_ga", X: 40 + i*53%150, Y: 128 + i*29%36, ID: []string{"trung", "trung_vit"}[i%3/2], Q: i % 4})
+	}
 	if m["tho"] != "" {
 		s.Job = &sim.Job{ID: m["tho"], End: s.Day + 3}
 	}
@@ -200,6 +225,12 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 		return g.Panorama(m["map"])
 	}
 	g.Peek(m["scene"])
+	pairs("di", func(id string, n int) { // walk first: di=phai:60+len:20
+		for range n {
+			g.Update(scene.Input{Held: map[string]scene.Btn{"len": scene.BUp, "xuong": scene.BDown, "trai": scene.BLeft, "phai": scene.BRight, "lam": scene.BOk}[id]})
+			g.Draw()
+		}
+	})
 	n := num(m, "frames", 30)
 	for i := 0; i < n; i++ {
 		g.Update(scene.Input{})
@@ -247,6 +278,23 @@ func tune(out string, a []string) error {
 	return os.WriteFile(out, wave(b), 0o644)
 }
 
+// noise writes some noises one after the other.
+func noise(out string, names []string) error {
+	m, err := audio.New(heomay.FS)
+	if err != nil {
+		return err
+	}
+	m.Wait()
+	var all []byte
+	for _, n := range names {
+		m.Play(n)
+		b := make([]byte, 2*audio.Rate*8)
+		m.Read(b)
+		all = append(all, b...)
+	}
+	return os.WriteFile(out, wave(all), 0o644)
+}
+
 // wave wraps float samples as a 16-bit stereo wave file.
 func wave(b []byte) []byte {
 	n := len(b) / 2
@@ -286,6 +334,14 @@ func play(db *data.DB, art *scene.Art, args []string) {
 			fmt.Printf("year %d season %d date %2d  money %7d  earned %7d  met %2d  talks %4d  strength %d/%d  fainted %d", s.Year(), s.Season(), s.Date(), s.Money, s.Earned, s.Count["met"], s.Count["talk"], s.Stam, s.StamMax, s.Count["faint"])
 			if f.Worker {
 				fmt.Printf("  tools %v  floor %d  fish %d  found %d  insects %d  cooked %d  house %d", []int{s.Tools["cuoc"], s.Tools["liem"], s.Tools["riu"], s.Tools["bua"], s.Tools["binh_tuoi"], s.Tools["can_cau"]}, s.Count["sau:mo_thac"], s.Count["cau"], s.Count["hai"], s.Count["con_trung"], s.Count["nau"], s.Count["nha"])
+				kinds, sick := map[string]int{}, 0
+				for _, b := range s.Beasts {
+					kinds[b.Kind]++
+					if b.Sick > 0 {
+						sick++
+					}
+				}
+				fmt.Printf("  animals %v, %d ill, %d lost", kinds, sick, s.Count["mat"])
 			}
 			fmt.Println()
 		}

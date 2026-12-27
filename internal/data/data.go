@@ -225,10 +225,11 @@ type DB struct {
 	Mines      map[string]*Mine
 	Coats      map[string][]Coat // tuong, san, mai
 
-	Kinds    map[string]*Kind
-	KindL    []*Kind
-	Machines []*Machine
-	Tricks   []Trick
+	Kinds     map[string]*Kind
+	KindL     []*Kind
+	Machines  []*Machine
+	Tricks    []Trick
+	Residents []Resident
 }
 
 func read(f fs.FS, name string, v any) error {

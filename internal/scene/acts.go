@@ -48,6 +48,13 @@ func init() {
 		"den_lang": {{"le", 12, say("Thắp hương"), func(g *Game, _ *play) { g.pray() }}},
 		"thu_vien": {{"ke", 12, say("Đọc sách"), func(g *Game, _ *play) { g.readBook() }}},
 	}
+	for _, house := range []string{"chuong_ga", "chuong_bo", "chuong_ngua"} {
+		spots[house] = barnSpots(house)
+		spots[house+"2"] = spots[house]
+	}
+	atGate := ring("chuong_bo")
+	atGate.at = "chuong3"
+	spots["nong_trai"] = append(spots["nong_trai"], ring("chuong_ga"), ring("chuong_bo"), atGate)
 	home := []act{
 		{"giuong", 22, say("Đi ngủ"), func(g *Game, _ *play) {
 			g.Ask(nil, "", "Ngủ tới sáng mai chứ?", []string{"Ngủ thôi", "Chưa buồn ngủ"}, func(i int) {
@@ -77,7 +84,7 @@ func (g *Game) meet(a *world.Actor) {
 	a.Dir = [4]world.Dir{world.Up, world.Down, world.Right, world.Left}[g.W.Me.Dir]
 	end := func() { a.Face = 0; a.Dir = g.W.Maps[a.Map].Places[a.Goal.Spot].Dir }
 	chat := func() {
-		if g.present(p, end) || g.lesson(p, end) {
+		if g.present(p, end) || p.ID == "thong" && g.keeper(p, end) || g.lesson(p, end) {
 			return
 		}
 		l := g.Words(p)
@@ -92,6 +99,9 @@ func (g *Game) meet(a *world.Actor) {
 	counter := strings.HasPrefix(a.Goal.Spot, "quay") || a.Goal.Spot == "bep" || a.Goal.Spot == "chay_ban"
 	if q := g.DB.Shops[p.ID]; q != nil { // a pedlar carries his shop with him
 		sh, counter = q, true
+	}
+	if p.ID == "thong" && g.second(p, chat, end) {
+		return
 	}
 	if sh == nil || !g.S.Open(sh) || !counter || len(sh.Hello) == 0 {
 		chat()
@@ -120,7 +130,7 @@ func (g *Game) meet(a *world.Actor) {
 }
 
 var (
-	forge   = []benchTab{{name: "Nâng dụng cụ", list: smith, foot: fetched, shelf: []string{"bua", "than_da", "quang_dong", "riu", "quang_bac", "liem", "quang_vang"}}, {name: "Trang sức", list: jewels}}
+	forge   = []benchTab{{name: "Nâng dụng cụ", list: smith, foot: fetched, shelf: []string{"bua", "than_da", "quang_dong", "riu", "quang_bac", "liem", "quang_vang"}}, {name: "Trang sức", list: jewels}, {name: "Máy trong chuồng", list: machines, foot: fetched}}
 	joinery = []benchTab{{name: "Xây dựng", list: builds, foot: fetched, shelf: []string{"go", "riu", "rao", "bua", "go", "rao_tre"}}, {name: "Nội thất", list: pieces}, {name: "Sơn nhà", list: coats}, {name: "Đồ dùng", list: goods("ruong_lim", "tu_lanh_lon", "kho_do")}}
 )
 
@@ -139,12 +149,12 @@ var trades = map[string]func(g *Game, p *data.Person, hi string, chat, end func(
 			g.Say(p, "cuoi", word, end)
 			return
 		}
-		g.Ask(p, "", hi, []string{"Nâng dụng cụ", "Làm trang sức", "Nói chuyện chút", "Để sau"}, func(i int) {
+		g.Ask(p, "", hi, []string{"Nâng dụng cụ", "Làm trang sức", "Đặt máy chế biến", "Nói chuyện chút", "Để sau"}, func(i int) {
 			switch i {
-			case 0, 1:
+			case 0, 1, 2:
 				g.S.Greet(p)
 				g.Push(newBench(g, p, hi, end, i, forge...))
-			case 2:
+			case 3:
 				chat()
 			default:
 				end()

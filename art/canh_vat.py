@@ -615,7 +615,7 @@ def chuong(w=132, h=104, c="do"):
 
 
 NHA["chuong_bo"] = (*chuong(), (5, 46))
-NHA["chuong_bo_lon"] = (*chuong(168, 112), (5, 46))
+NHA["chuong_bo_lon"] = (*chuong(168, 104), (5, 46))
 NHA["chuong_ngua"] = (
     (*nha_lang(w=88, roof="nau", wall="go", door=("mo", 0.5), wins=())[:2], (4, 39))
 )

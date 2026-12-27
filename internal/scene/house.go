@@ -39,6 +39,8 @@ func (g *Game) roomHint(x, y float64) hint {
 		h.text, h.do = "Xem chum", func() { g.Snd.Play("mo"); g.Push(&jars{}) }
 	case "bon_tam":
 		h.text, h.do = "Ngâm bồn", g.soak
+	case "nong_tam":
+		return g.trayHint(i, h)
 	default:
 		h.text, h.do = "Dời "+data.Lower(f.Name), func() { g.Push(newPlacing(g, i)) }
 	}
@@ -407,7 +409,11 @@ func (g *Game) roomThings(m *world.Map) []world.Thing {
 	for _, kind := range [3]string{"tham", "tuong", ""} {
 		for i := range g.S.Rooms {
 			if q, f := g.furniture(i); !q.Out && f.Kind == kind {
-				o = append(o, world.Thing{Name: f.Pic[2:], X: q.X, Y: q.Y - f.H, Flat: kind != ""})
+				name := f.Pic[2:]
+				if q.ID == "nong_tam" {
+					name = g.trayPic(i)[2:]
+				}
+				o = append(o, world.Thing{Name: name, X: q.X, Y: q.Y - f.H, Flat: kind != ""})
 			}
 		}
 	}

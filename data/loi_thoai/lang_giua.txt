@@ -14,6 +14,7 @@ gap ~cuoi: Con là cháu nội ông Lành hả? Giống ổng y đúc, nhứt l�
 0 dau_mua: Sang mùa mới rồi đó con. Bà vừa thay hết hạt trên kệ, còn thơm mùi bao mới.
 0 c2: Nhà có bếp chưa con? Có rồi thì qua đây bà bán cho cái chảo. Chưa có thì bảo ông Xoan làm gian bếp đi.
 cn: Bữa nay bà nghỉ bán. Đừng có gõ cửa, bà giả bộ điếc đó.
+0 c3 co_cho: Chó nhà con đó hả? Nó gặp con Vện là hai đứa sủa nhau cả buổi, xong rồi nằm chung một chỗ.
 3 ~gian: Ông già nhà bà đánh cờ từ sáng tới tối. Bà nói bán bàn cờ mua nồi cơm, ổng giận ba bữa.
 3: Con Mận coi vậy chớ nó giỏi. Có điều bột nhà bà dạo này cứ hụt hoài, không biết tại sao.
 6: Con Mận nó tưởng bà không biết nó mê làm bánh. Bà biết. Bà đợi nó mở miệng thôi.
@@ -125,6 +126,7 @@ gap ~cuoi: Cháu về được là ông mừng. Có gì chưa rõ cứ tìm ông
 0 giau: Hàng nhà cháu gửi đi, trên huyện người ta hỏi tên làng mình đấy. Ông nói to lắm: làng Heo May!
 0 c2: Ông Lành để lại cái ao cho cháu là có ý cả đấy. Thả vài con cá vào, chiều chiều ra ngồi, nghĩ gì cũng thông.
 cn: Chủ nhật ông ra đền thắp hương rồi ngồi đình. Việc làng không có ngày nghỉ, nhưng có ngày làm chậm.
+0 c3 co_bo: Nghe tiếng bò dưới nông trại, ông tưởng ông Lành còn đó. Lâu lắm chỗ ấy mới lại có tiếng.
 3: Cái giếng nhà cháu là ông với ông nội cháu đào. Đào ba ngày, cãi nhau ba ngày, uống nước ba mươi năm.
 6: Có người muốn mua lại đất nhà cháu. Ông chưa gật. Đất ấy phải có người thương nó mới giữ được.
 8 ~cuoi: Ông già rồi, cũng tính xem mai này ai thay ông. Thôi, nói thế thôi, cháu cứ lo củ cải đi đã.
@@ -172,6 +174,7 @@ gap: Cậu là chủ nông trại mới? Tôi là Thiện, bác sĩ. Mong là í
 0 dong: Mùa này nửa làng ho, nửa còn lại sắp ho.
 0 c2: Trong hầm không có gió nên mệt mà không biết. Cậu mang theo chai dầu gió, xoa hai bên thái dương.
 t4: Thứ Tư tôi vào rừng hái thuốc với bà Gừng. Nói đúng hơn là bà ấy hái, tôi nghe mắng.
+0 c3: Vật nuôi ốm thì tôi chịu, tôi chỉ chữa người. Thuốc thú y cậu hỏi trại gà, trại bò.
 3: Ngày đầu về đây tôi run hơn cả bệnh nhân. Bà Gừng đưa cho cốc nước gừng, bảo "chú mày còn xanh lắm".
 6 ~ngai: Thư viện có quyển sách tôi mượn ba lần rồi. Không phải tại sách hay… Thôi, cậu đừng hỏi.
 8: Cả làng này chỉ có cậu hỏi tôi "hôm nay bác sĩ có mệt không". Cảm ơn cậu.
@@ -216,6 +219,7 @@ gap: Lại gần đây cho bà nhìn. Mắt bà nhìn sợi tơ thì rõ, nhìn 
 0 mua: Trời nồm sợi nó dính. Bà ngồi đợi nắng, vội cũng chẳng được.
 0 xuan: Lộc dâu non là lúc tằm ăn khỏe, nghe rào rào như mưa.
 0 dong: Áo lụa mặc trong cùng mới biết ấm. Của tốt hay nằm chỗ người ta không thấy.
+0 c3: Năm cái kén dệt được một tấm lụa. Đừng bán kén vội cháu ạ, phí công con tằm.
 3: Con Chàm ít nói từ bé. Nó không buồn đâu, nó đang nghe đấy.
 6: Ông nhà bà ngày xưa tặng bà cái trâm gỗ. Gãy ba lần, vá ba lần. Vẫn cài.
 8 ~cuoi: Lúc nào cháu cưới vợ, bà dệt cho tấm lụa. Tơ bà để sẵn rồi, đừng để bà đợi lâu.
@@ -245,6 +249,7 @@ gap: Suỵt… tằm đang ngủ. … Chị cũng đang ngủ. Chị là Tằm. 
 0 mua: Lá ướt thì phải lau từng lá một. Tằm ăn lá ướt là đau bụng.
 0 xuan ~cuoi: Dâu ra lộc rồi! Chị nghe thấy cả nong tằm reo lên.
 0 dong ~cuoi: Đông không có dâu, trứng tằm ngủ. Chị được ngủ theo. Mùa chị yêu nhất.
+0 c3: Em muốn nuôi tằm hả? Nong với trứng nhà chị có. Ngày nào cũng phải có lá dâu đấy nhé. Chị nói trước rồi đấy.
 3: Có người hỏi chị không sợ sâu à. Nó không phải sâu. Nó là bướm chưa tới giờ.
 6: Chị thức khuya nên hay thấy đèn nhà em. Ngủ sớm đi, chị ngủ hộ em không nổi đâu.
 8 ~cuoi: Chị đặt tên một con tằm theo tên em. Nó ăn khỏe nhất nong.
@@ -261,6 +266,7 @@ gap ~cuoi: A, nông trại ông Lành có người ở rồi! Vậy là hòm th�
 0 thu: Mùa này thư nhiều. Gió lạnh là người ta nhớ nhau.
 0 dong: Tuyết rơi, dấu chân tôi vòng quanh làng thành cái nơ. Đứng trên núi nhìn là thấy.
 cn: Được nghỉ mà chân nó cứ đòi đi. Đi không có thư, thấy như mặc thiếu áo.
+0 c3 co_cho ~ngai: Chó nhà cậu… có rượt người đưa thư không? Tôi hỏi vậy thôi. Tôi chạy nhanh lắm.
 3: Có lá thư không đề tên người nhận, tôi giữ ba năm rồi. Chữ đẹp lắm. Chắc người ta không dám gửi.
 6: Mận hay hỏi tôi chuyện ngoài làng. Tôi đi có mười bốn cây số, mà phải kể như đi nghìn dặm.
 8: Cậu là người nhận thư mà hỏi "đi đường có mệt không". Cậu biết bao nhiêu người hỏi câu đó không? Một.
@@ -320,6 +326,7 @@ gap: Ngồi xuống đây cháu. Nước vối vừa ủ. Khách mới bà rót 
 0 mua ~buon: Mưa bà không dọn hàng được, nhớ cái gốc đa quá.
 0 ha: Nắng này bán hết ba ấm. Riêng chú Tỉnh uống một ấm, giải rượu.
 0 dong: Cốc nước nóng ôm hai tay. Uống hay không kệ, ôm đã.
+0 c3: Trong nhà có con vật là tự nhiên phải về đúng giờ. Đi đâu cũng có đứa đợi.
 3: Ông nội cháu ngồi đúng chỗ này, ngày nào cũng một cốc, để lại hai xu. Một xu nước, một xu trò chuyện.
 6: Ai buồn thì bà không hỏi. Bà rót thêm nước. Một lúc là họ tự kể.
 8 ~cuoi: Cháu là khách rót tràn cốc của bà rồi đấy. Cả làng mới có bảy người thôi.
@@ -335,6 +342,7 @@ gap ~ngac: Đứng lại! Ai đó? … À, ban ngày mà. Anh quen miệng. Anh 
 0 mua: Đêm mưa là cực nhất. Bóng cây nào cũng giống người đứng.
 0 ha: Lần đầu thấy đom đóm bay cả đàn, anh chạy một mạch về nhà. Kể cho em cười thôi đó.
 0 dong: Đêm đông đi một vòng làng, râu đóng băng. Anh đâu có râu. Vậy mà nó đóng.
+0 c3: Đi tuần anh thấy mấy con chó hoang lảng vảng gần chỗ em. Tối nhớ lùa đàn vào, không thì dạy con chó nhà biết sủa.
 3: Đi tuần mà sợ ma thì ai cũng cười. Nhưng đêm nào anh cũng đi mà. Vậy là gan chớ, phải không?
 6: Em hay về khuya. Đi ngang ruộng em anh soi đèn thêm một vòng. Không có gì đâu, quen chân thôi.
 8: Nửa đêm có chuyện gì thì em la tên anh trước nha. Anh sợ, nhưng anh sẽ tới.
@@ -427,6 +435,7 @@ gap: Anh là ai? Nông dân hả? Nhà tôi có ti vi màu đấy. Nhà anh có 
 0 mua ~buon: Chán. Nhà rộng mà chẳng có gì. Có bảy cái đồng hồ, cái nào cũng kêu tích tắc.
 0 ha: Tôi không biết bơi. Đã sao. Nhà tôi có bồn tắm.
 0 dong: Đôi găng này bằng da đấy. … Cho anh mượn một chiếc nè. Một chiếc thôi.
+0 c3 co_ngua: Ngựa của anh… cũng được. Cha tôi sẽ mua cho tôi con đẹp hơn. Cha nói thế ba năm nay rồi.
 3: Thằng Bê mời tôi đi tắm trâu. Tôi bảo bẩn. Tối về tôi nghĩ mãi, không biết tắm trâu thì vui thế nào.
 6 ~ngai: Hôm qua tôi cuốc thử một ô đất sau nhà. Phồng tay. Đừng kể cha tôi. Mà… hạt củ cải gieo sâu bao nhiêu vậy anh?
 8 ~cuoi: Củ cải của tôi lên rồi! Ba cây! Sáng nào tôi cũng tưới. Anh là người đầu tiên tôi khoe đó.

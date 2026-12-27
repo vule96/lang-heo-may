@@ -103,14 +103,24 @@
   "ten": "Trại gà cô Mơ",
   "nguoi": ["co_mo"],
   "mo": [900, 1600],
-  "nghi": [0]
+  "nghi": [0],
+  "chao": [
+    "Vô đây {ban}, coi chừng giẫm gà con! Cần con nào, cô bắt cho.",
+    "Gà cô nuôi ăn thóc, chạy đồi, đẻ trứng lòng đỏ như mặt trời.",
+    "Vịt mới về bầy. Nhà {ban} có ao thì nuôi vịt là nhất rồi."
+  ]
  },
  {
   "id": "trai_bo",
   "ten": "Trại bò ông Nghé",
   "nguoi": ["ong_nghe"],
   "mo": [900, 1600],
-  "nghi": [1]
+  "nghi": [1],
+  "chao": [
+    "Từ từ… xem từ từ. Trâu bò nó không thích người vội.",
+    "Con nào ông bán ông cũng nhớ tên. {Ban} nuôi cho tử tế nhé.",
+    "Bò tốt nhìn mắt, trâu tốt nhìn móng. Để ông chỉ cho."
+  ]
  },
  {
   "id": "phong_kham",
@@ -139,7 +149,12 @@
   "ten": "Nhà dệt",
   "nguoi": ["cham", "co_lua"],
   "mo": [1000, 1700],
-  "nghi": [5]
+  "nghi": [5],
+  "chao": [
+    "Vải mới nhuộm còn ướt, {ban} đứng né ra một chút nhé.",
+    "{Ban} hỏi nuôi tằm hả? Hái được lá dâu mỗi ngày là nuôi được.",
+    "Kén gỡ xong đem dệt thì được giá hơn. Nong tằm với trứng, {toi} để sẵn đây."
+  ]
  },
  {
   "id": "lo_gom",
@@ -167,7 +182,12 @@
   "ten": "Nhà ông Mật",
   "nguoi": ["ong_mat"],
   "mo": [900, 1500],
-  "nghi": [0]
+  "nghi": [0],
+  "chao": [
+    "Đi khẽ thôi, đừng vung tay. Ong nó quen người đi khẽ.",
+    "Trồng hoa gì thì được mật ấy. {Ban} có vườn hoa chưa?",
+    "Muốn nuôi ong thì kiếm chỗ khuất gió, gần hoa. Còn lại để ong lo."
+  ]
  },
  {
   "id": "nha_chai",

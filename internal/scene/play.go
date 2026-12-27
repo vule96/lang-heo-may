@@ -30,6 +30,9 @@ type play struct {
 	hint  hint
 	step  float64
 	fast  bool // the last step was a run
+	disc  *disc
+	still int    // frames without a step, for hints that would only be in the way while riding
+	last  [3]int // tile and direction of the last furrow
 }
 
 type drop struct { // bits flying up from a tile
@@ -44,6 +47,7 @@ type hint struct {
 	alt  string
 	x, y float64
 	do   func()
+	who  *world.Animal // when it is about one
 }
 
 const swing = 22 // frames of one tool stroke
@@ -91,14 +95,18 @@ func (p *play) Update(g *Game) {
 		}
 	}
 	w.Step(m.Outdoor)
+	g.chatter()
 	if m.Outdoor {
 		p.stepBugs(g, m)
+		g.dusk()
 	} else if g.inMine() && p.caveStep(g) {
 		return
 	}
-	if p.rod != nil || p.hold > 0 || p.act > 0 {
+	if p.rod != nil || p.hold > 0 || p.act > 0 || p.disc != nil {
 		w.Me.Go = false
 		switch {
+		case p.disc != nil:
+			p.fetch(g)
 		case p.rod != nil:
 			p.fish(g, m)
 		case p.hold > 0:
@@ -186,13 +194,20 @@ func (p *play) walk(g *Game, m *world.Map) {
 	if g.down(BDown) {
 		dy++
 	}
-	sp := 1.45
+	sp, ride, plough := 1.45, g.W.Ride != nil, g.W.Team != nil && g.W.Plough
 	if p.fast = g.Set.Run != g.down(BRun); p.fast {
 		sp = 2.35
 	}
 	if g.S.Tired > 80 {
 		sp *= .7
 	}
+	switch {
+	case ride:
+		sp = map[bool]float64{true: 3.7, false: 2.2}[p.fast]
+	case plough:
+		sp = 1.3
+	}
+	p.still++
 	if dx != 0 || dy != 0 {
 		p.way, p.after = nil, nil
 	} else if len(p.way) > 0 {
@@ -233,7 +248,16 @@ func (p *play) walk(g *Game, m *world.Map) {
 	if !g.W.Move(dx*sp, dy*sp) {
 		p.way, p.after = nil, nil
 	}
-	if p.step += sp; p.step > 24 && b.Go {
+	if b.Go && p.still > 0 {
+		p.still = 0
+	}
+	if plough {
+		p.furrow(g)
+	}
+	if p.step += sp; ride && p.step > 34 && b.Go {
+		p.step = 0
+		g.Snd.Play("vo_ngua")
+	} else if !ride && p.step > 24 && b.Go {
 		p.step = 0
 		snd := "chan_co"
 		switch m.GroundAt(int(b.X), int(b.Y)) {
@@ -255,8 +279,11 @@ func (p *play) walk(g *Game, m *world.Map) {
 // door walks through, or tells why not.
 func (p *play) door(g *Game, d *world.Door) {
 	to, spot := d.To, d.Spot
-	if to == "nha_minh" {
+	switch to {
+	case "nha_minh":
 		to = g.S.House()
+	case "chuong_ga", "chuong_bo":
+		to = g.S.Barn(to)
 	}
 	if to == "" {
 		return
@@ -269,8 +296,12 @@ func (p *play) door(g *Game, d *world.Door) {
 		return
 	}
 	if d.Edge && g.W.Maps[g.W.Me.Map].Outdoor {
+		if g.W.Team != nil && g.W.Plough { // nobody ploughs the road
+			g.W.Release()
+		}
 		g.Fade(func() { g.W.Place(to, spot) })
 	} else {
+		g.W.Dismount()
 		g.Snd.Play("cua")
 		g.Fade(func() {
 			g.W.Place(to, spot)
@@ -330,13 +361,29 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		if m.Outdoor && g.S.Wet() {
 			h.y -= 8 // over the umbrella
 		}
-		if st := p.hand(g); st.N > 0 && g.itemOf(*st).Kind != "dung_cu" && !g.S.Rel(a.P.ID).Gifted {
+		if st := p.hand(g); st.N > 0 && !g.itemOf(*st).Gear() && !g.S.Rel(a.P.ID).Gifted {
 			h.alt = "Tặng"
 		}
 		return h
 	}
-	var best hint
+	if g.W.Ride != nil {
+		return hint{key: BOk, text: "Xuống ngựa", alt: "Gùi hàng", x: g.W.Me.X, y: g.W.Me.Y - 74, do: func() { g.Snd.Play("chan_dat"); g.W.Dismount() }}
+	}
+	if g.W.Team != nil && g.W.Plough {
+		return hint{key: BOk, text: "Tháo cày", x: g.W.Me.X, y: g.W.Me.Y - 50, do: func() { g.Snd.Play("dat"); g.W.Release() }}
+	}
+	var best, card hint
 	near := 1.0 // the closest thing wins, measured by its own reach
+	for _, a := range g.W.Beside() { // one that still waits for something comes before the others
+		h, more := p.care(g, a.Animal)
+		if h.who = a.Animal; more {
+			best, near = h, a.Off
+			break
+		}
+		if card.do == nil {
+			card = h
+		}
+	}
 	for _, sp := range spots[m.ID] {
 		q, ok := m.Places[sp.at]
 		if !ok {
@@ -351,6 +398,12 @@ func (p *play) look(g *Game, m *world.Map) hint {
 	if best.do != nil {
 		return best
 	}
+	if h := p.egg(g, x, y); h.do != nil {
+		return h
+	}
+	if h := g.hive(m, x, y); h.do != nil {
+		return h
+	}
 	st := p.hand(g)
 	if k := m.GroundAt(int(x), int(y)); k == 'w' && st.ID == "binh_tuoi" && g.S.Water < g.S.CanSize() {
 		return hint{key: BOk, text: "Múc nước", x: x, y: y - 20, do: func() { p.fillCan(g) }}
@@ -361,7 +414,10 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		}
 	}
 	if m.ID == g.S.House() {
-		return g.roomHint(x, y)
+		if h := g.roomHint(x, y); h.do != nil {
+			return h
+		}
+		return card
 	}
 	if f := g.S.FindAt(m.ID, int(x), int(y)+2); f != nil {
 		return hint{key: BOk, text: "Nhặt " + data.Lower(g.DB.Items[f.ID].Name), x: float64(f.X), y: float64(f.Y - 26), do: func() { p.pickUp(g, f) }}
@@ -383,7 +439,7 @@ func (p *play) look(g *Game, m *world.Map) hint {
 			}
 		}
 	}
-	return hint{}
+	return card
 }
 
 func (p *play) verb(g *Game, st *sim.Stack) string {
@@ -480,6 +536,18 @@ func (p *play) use(g *Game) {
 		g.Snd.Play("gieo")
 		p.burst(float64(tx*16+8), float64(ty*16+8), 14, gfx.RGB(0xffe9b0), gfx.RGB(0xd8b070))
 		g.S.TakeAt(p.slot, 1)
+	case "do_nghe":
+		switch i.ID {
+		case "dia":
+			p.throw(g)
+		case "coi":
+			g.Snd.Play("huyt")
+			if why := g.W.Whistle(); why != "" {
+				g.Note(why, g.A.Item(i))
+			}
+		default:
+			g.Note("Để trong túi là dùng được, khỏi cầm tay.", g.A.Item(i))
+		}
 	case "cay_giong":
 		if pl == nil {
 			return
@@ -522,7 +590,7 @@ func (p *play) charge(g *Game) {
 // motion plays a stroke; the blow lands two thirds of the way through.
 func (p *play) motion(g *Game) {
 	p.act--
-	if p.act != swing/3 {
+	if p.act != swing/3 || p.tool == "" {
 		return
 	}
 	d := g.W.Me.Dir
@@ -579,6 +647,10 @@ next:
 	}
 	for _, st := range sum {
 		i := g.itemOf(st)
+		if t := g.W.Team; t != nil && !g.W.Plough && t.Map == g.W.Me.Map && i.Kind == "vat_lieu" && g.S.Store(g.S.Chest, st.ID, st.N, 0) == 0 {
+			g.Note(fmt.Sprintf("+%d %s, chất lên xe", st.N, i.Name), g.A.Item(i))
+			continue
+		}
 		if left := g.S.Add(st.ID, st.N, 0); left > 0 {
 			g.Note("Túi đồ đầy, rơi lại dưới đất.", g.A.Item(i))
 		} else {
@@ -599,13 +671,28 @@ func (p *play) burst(x, y float64, n int, a, b gfx.Color) {
 
 // offer gives the thing in hand to the person ahead, or eats it.
 func (p *play) offer(g *Game) {
+	switch {
+	case g.W.Ride != nil:
+		g.Snd.Play("mo")
+		g.Push(newBag(g, bagShip))
+		return
+	case p.hint.alt == "Tháo xe":
+		g.Snd.Play("dat")
+		g.W.Release()
+		return
+	case p.hint.alt == "Xem":
+		if a := p.hint.who; a != nil && a.B != nil {
+			g.Push(newStock(g, a.B))
+			return
+		}
+	}
 	st := p.hand(g)
 	if st.N == 0 {
 		return
 	}
 	i := g.itemOf(*st)
 	if a := g.W.Someone(17); a != nil {
-		if i.Kind == "dung_cu" {
+		if i.Gear() {
 			return
 		}
 		g.gift(a, p.slot)
@@ -806,6 +893,9 @@ func (p *play) Draw(g *Game) {
 	if p.rod != nil {
 		p.drawRod(g)
 	}
+	if p.disc != nil {
+		p.drawDisc(g)
+	}
 	for _, d := range p.drops {
 		g.View.Fill(int(d.x-g.cam[0]), int(d.y-g.cam[1]), 2, 2, d.c)
 	}
@@ -827,7 +917,7 @@ func (p *play) Draw(g *Game) {
 			p.drawFight(g)
 		}
 	}
-	if h := p.hint; h.text != "" && g.Top() == Scene(p) && p.act == 0 && p.hold == 0 && p.rod == nil && !g.Busy() {
+	if h := p.hint; h.text != "" && (p.still > 40 || g.W.Ride == nil && (g.W.Team == nil || !g.W.Plough)) && g.Top() == Scene(p) && p.act == 0 && p.hold == 0 && p.rod == nil && !g.Busy() {
 		x, y := g.board(h.x, h.y)
 		w := g.A.F.Width(h.text) + 14
 		if h.alt != "" {

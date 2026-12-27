@@ -102,6 +102,50 @@ func TestOldSaves(t *testing.T) {
 	}
 }
 
+// Barns full to the last place: the herdsman gets to every corner and sees to everybody, day after day.
+func TestHerdsman(t *testing.T) {
+	g := game(t)
+	g.Begin("Vũ", "Heo May", 0, 4)
+	s := g.S
+	s.Count["bo_chi_dan"] = 1
+	for i, kind := range []string{"ga", "ga", "ga", "ga", "vit", "vit", "vit", "vit", "bo", "bo", "bo", "de", "de", "cuu", "cuu", "trau"} {
+		k := g.DB.Kinds[kind]
+		s.Join(kind, k.CoatL[i%len(k.CoatL)], k.Names[i%len(k.Names)], k.Grow)
+	}
+	for _, m := range g.DB.Machines {
+		s.Count["co:"+m.ID] = 1
+	}
+	for _, id := range []string{"ban_chai", "binh_sua", "keo_xen"} {
+		s.Count["co:"+id] = 1
+	}
+	s.Grain, s.Fodder = 900, 900
+	g.W.Morning()
+	f := NewFarmer(New(g), 0)
+	f.Hush(nil)
+	for d := range 24 {
+		for g.S.Tomorrow == "bao" { // no storms: they are another test's business
+			g.S.Tomorrow = "nang"
+		}
+		f.Hush(nil)
+		f.chores()
+		for _, b := range s.Beasts {
+			if !b.Petted {
+				t.Errorf("day %d: nobody stroked %s the %s", d, b.Name, b.Kind)
+			}
+		}
+		f.Travel("nong_trai", "")
+		s.Min = 17 * 60
+		f.bell(false)
+		f.sleep()
+	}
+	for _, b := range f.Bad {
+		t.Error(b)
+	}
+	if s.Count["may:pho_mai"] < 50 || s.Count["may:xot_trung"] < 60 || s.Count["may:len_cuon"] < 3 || s.Count["mat"] > 0 {
+		t.Errorf("made too little: %v", s.Count)
+	}
+}
+
 // The stove: a known dish from the book, then a new one found by trying.
 func TestStove(t *testing.T) {
 	g := game(t)
@@ -171,6 +215,21 @@ func TestMonkey(t *testing.T) {
 					g.S.Add(id, 9, 0)
 				}
 				g.S.Tools["can_cau"] = r.IntN(5)
+				for _, k := range g.DB.KindL {
+					for i := range 1 + r.IntN(4) {
+						b := g.S.Join(k.ID, k.CoatL[r.IntN(len(k.CoatL))], k.Names[i], r.IntN(2*k.Grow))
+						b.Pts, b.Wait, b.Sick, b.Out = r.IntN(1000), r.IntN(3), r.IntN(3)/2, r.IntN(3) == 0
+					}
+				}
+				for _, id := range []string{"may_xot", "may_pho_mai", "may_len", "khung_cui", "ban_chai", "binh_sua", "keo_xen"} {
+					g.S.Count["co:"+id] = r.IntN(2)
+				}
+				g.S.Hives = make([]sim.Hive, 1+r.IntN(4))
+				g.S.Trays = make([]sim.Tray, 2)
+				g.S.Rooms = append(g.S.Rooms, sim.Placed{ID: "nong_tam", X: 60, Y: 150}, sim.Placed{ID: "nong_tam", X: 90, Y: 170})
+				for _, id := range []string{"coi", "dia", "trung", "sua_bo", "len_cuu", "ken_tam", "la_dau", "trung_tam", "thuoc_thu_y", "thuoc_giong", "banh_thuong", "bap"} {
+					g.S.Add(id, 1+r.IntN(9), r.IntN(4))
+				}
 				g.S.Job = &sim.Job{ID: "nha_kinh", End: 400}
 			}
 		}
@@ -184,6 +243,26 @@ func TestMonkey(t *testing.T) {
 		}
 		if round >= 24 && round%5 == 1 {
 			g.W.Place(g.S.House(), [4]string{"bep", "ruong", "tu_lanh", "giuong"}[r.IntN(4)])
+		}
+		if round >= 24 && round%5 == 2 { // among the animals: on horseback, behind the plough, in a barn
+			at := g.W.Me.Map
+			a := g.W.Of(g.S.Pet([2]string{"ngua", "trau"}[r.IntN(2)]))
+			switch {
+			case r.IntN(2) == 0:
+				g.W.Place([5]string{g.S.Barn("chuong_ga"), g.S.Barn("chuong_bo"), "chuong_ngua", "nong_trai", "xom_nghe"}[r.IntN(5)], "cua")
+			case a == nil: // sold, or dead of neglect
+			case a.K.ID == "ngua" && g.W.Maps[at].Outdoor:
+				a.Map = at
+				g.W.Mount(a)
+			case g.W.Maps[at].Outdoor:
+				a.Map = at
+				g.W.Harness(a, at == "nong_trai")
+			}
+			g.S.Bag[0], g.S.Bag[1] = sim.Stack{ID: "dia", N: 1}, sim.Stack{ID: "coi", N: 1}
+			if d := g.W.Of(g.S.Pet("cho")); d != nil {
+				d.B.Out, d.B.Age = true, 90
+				g.W.Follow(d)
+			}
 		}
 		held := scene.Btn(0)
 		for i := range 1500 {

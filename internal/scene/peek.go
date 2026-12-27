@@ -12,6 +12,7 @@ import (
 // Peek opens any screen by name, without playing up to it: for pictures and tests.
 //
 //	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
+//	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -80,6 +81,30 @@ func (g *Game) Peek(what string) {
 		g.Push(&records{})
 	case "lift":
 		g.shaft(arg)
+	case "stock":
+		n, _ := strconv.Atoi(arg)
+		q := newStock(g, nil)
+		q.cur, q.act = n, map[bool]int{true: 0, false: -1}[arg != ""]
+		g.Push(q)
+	case "litter":
+		g.Push(&litter{k: g.DB.Kinds[arg], head: "Chọn " + data.Lower(g.DB.Kinds[arg].Young)})
+	case "naming":
+		k := g.DB.Kinds[arg]
+		g.christen(k, k.CoatL[0], true, "Trứng nở rồi. Đặt cho nó một cái tên.", func(string) {})
+	case "trai_ga", "trai_bo", "nha_ong", "nha_det":
+		n, _ := strconv.Atoi(arg)
+		sh := g.DB.Shops[name]
+		tabs := map[string][]benchTab{"trai_ga": henYard, "trai_bo": cattle, "nha_ong": apiary, "nha_det": silk}[name]
+		g.Push(newBench(g, g.DB.People[sh.Staff[0]], sh.Hello[0], nil, n, tabs...))
+	case "ride", "plough", "cart":
+		if a := g.W.Of(g.S.Pet(map[bool]string{true: "ngua", false: "trau"}[name == "ride"])); name == "ride" {
+			a.Map = g.W.Me.Map
+			a.X, a.Y = g.W.Me.X, g.W.Me.Y
+			g.W.Mount(a)
+		} else {
+			g.W.Harness(a, name == "plough")
+			g.W.Place(g.W.Me.Map, arg)
+		}
 	}
 }
 
@@ -88,9 +113,11 @@ type Glance struct {
 	Screen string
 	Picks  []string
 	Cur    int
-	Ready  bool    // the words have all appeared
-	Rod    string  // while fishing: nem, doi (waiting), can (a bite), keo (the fight), xong
-	Line   float64 // tension of the line, and the middle of its safe zone
+	Ready  bool          // the words have all appeared
+	Rod    string        // while fishing: nem, doi (waiting), can (a bite), keo (the fight), xong
+	Hint   string        // what the main button would do
+	Who    *world.Animal // and to which animal
+	Line   float64       // tension of the line, and the middle of its safe zone
 	Safe   float64
 }
 
@@ -99,7 +126,7 @@ func (g *Game) Look() Glance {
 	case *title:
 		return Glance{Screen: "title"}
 	case *play:
-		q := Glance{Screen: "play", Cur: t.slot, Ready: t.act == 0 && t.hold == 0 && t.rod == nil && !g.Busy()}
+		q := Glance{Screen: "play", Cur: t.slot, Hint: t.hint.text, Who: t.hint.who, Ready: t.act == 0 && t.hold == 0 && t.rod == nil && t.disc == nil && !g.Busy()}
 		if r := t.rod; r != nil {
 			q.Rod = [6]string{"nem", "nem", "doi", "can", "keo", "xong"}[r.stage]
 			if r.stage == fighting {
@@ -134,6 +161,10 @@ func (g *Game) Look() Glance {
 		return Glance{Screen: "sleep"}
 	case *cut:
 		return Glance{Screen: "cut"}
+	case *naming:
+		return Glance{Screen: "naming", Ready: true}
+	case *litter:
+		return Glance{Screen: "litter", Ready: true}
 	}
 	return Glance{Screen: "menu"}
 }

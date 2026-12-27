@@ -177,7 +177,7 @@ func (b *bag) press(g *Game, click bool) {
 	}
 	h := b.at(g, b.hold)
 	if h != st {
-		if m := g.DB.Items[h.ID]; st.ID == h.ID && st.Q == h.Q && m.Kind != "dung_cu" {
+		if m := g.DB.Items[h.ID]; st.ID == h.ID && st.Q == h.Q && !m.Gear() {
 			t := min(h.N, 99-st.N)
 			st.N, h.N = st.N+t, h.N-t
 			if h.N == 0 {
@@ -235,7 +235,7 @@ func (b *bag) send(g *Game, n int) {
 		return
 	}
 	if b.mode == bagShip {
-		if i.Price <= 0 || i.Kind == "dung_cu" {
+		if i.Price <= 0 || i.Gear() {
 			g.Snd.Play("sai")
 			g.Note("Thứ này Bưởi không lấy.", g.A.Item(i))
 			return
@@ -254,7 +254,7 @@ func (b *bag) send(g *Game, n int) {
 		g.Snd.Play("tha")
 		return
 	}
-	if b.mode == bagRack && i.Kind != "dung_cu" {
+	if b.mode == bagRack && !i.Gear() {
 		g.Snd.Play("sai")
 		g.Note("Giá này chỉ treo nông cụ.", g.A.Item(i))
 		return

@@ -22,6 +22,12 @@ func siteOf(job string) site {
 		return site{[]Thing{{"nen_mong", 96, 284, true}, {"dong_go", 200, 312, false}, {"ngua_go", 62, 322, false}}, [2]Spot{{122, 332, Down}, {182, 334, Left}}}
 	case "guong":
 		return site{[]Thing{{"nen_mong", 726, 318, true}, {"dong_go", 676, 332, false}, {"ngua_go", 690, 300, false}}, [2]Spot{{748, 372, Up}, {790, 374, Up}}}
+	case "chuong_ga_lon":
+		return site{[]Thing{{"gian_giao", 668, 116, false}, {"dong_go", 540, 186, false}, {"ngua_go", 656, 196, false}}, [2]Spot{{676, 206, Up}, {592, 204, Up}}}
+	case "chuong_bo_lon":
+		return site{[]Thing{{"gian_giao", 912, 128, false}, {"dong_go", 770, 200, false}, {"ngua_go", 896, 206, false}}, [2]Spot{{912, 216, Up}, {800, 212, Up}}}
+	case "chuong_ngua":
+		return site{[]Thing{{"nen_mong", 512, 292, true}, {"dong_go", 612, 318, false}, {"ngua_go", 476, 330, false}}, [2]Spot{{536, 340, Up}, {588, 340, Up}}}
 	case "ao":
 		return site{[]Thing{{"dong_go", 806, 514, false}, {"ngua_go", 912, 516, false}}, [2]Spot{{872, 516, Up}, {892, 518, Up}}}
 	}
@@ -63,6 +69,31 @@ func (w *World) raise() {
 	if built("ao") {
 		m.Stalls = append(m.Stalls, Stall{Thing: Thing{"cau_ca", 864, 446, true}})
 		m.Decks = append(m.Decks, Box{864, 446, 32, 64})
+	}
+	if s.Pet("cho") != nil {
+		q := m.Places["cho_cho"]
+		x, y := int(q.X), int(q.Y)-6
+		m.Stalls = append(m.Stalls, Stall{Thing{"chuong_cho", x - 15, y - 26, false}, Box{x - 14, y - 12, 28, 11}})
+	}
+	for i := range s.Hives {
+		x, y := HiveAt(m, i)
+		m.Stalls = append(m.Stalls, Stall{Thing{"to_ong", x - 9, y - 16, false}, Box{x - 9, y - 9, 18, 9}})
+	}
+	for id, b := range map[string][3]int{"chuong_ga_lon": {624, 176, 52}, "chuong_bo_lon": {841, 188, 80}} { // wider than what stood here before
+		if built(id) {
+			x, foot, half := b[0], b[1], b[2]
+			wall(Box{x - half, foot - 40, half - 8, 38})
+			wall(Box{x + 8, foot - 40, half - 8, 38})
+			wall(Box{x - 8, foot - 40, 16, 22})
+		}
+	}
+	if built("chuong_ngua") {
+		q := m.Places["chuong_ngua"]
+		x, y := int(q.X), int(q.Y)
+		m.Stalls = append(m.Stalls, Stall{Thing{"@chuong_ngua", x - 43, y - 92, false}, Box{x - 38, y - 46, 30, 40}})
+		wall(Box{x + 8, y - 46, 32, 40})
+		wall(Box{x - 8, y - 46, 16, 28})
+		m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, "chuong_ngua", "cua", false})
 	}
 	if s.Job == nil {
 		return

@@ -27,6 +27,9 @@ func TestWords(t *testing.T) {
 	for k := range g.tags() {
 		known[k] = true
 	}
+	for _, k := range g.DB.KindL {
+		known["co_"+k.ID] = true
+	}
 	text := func(who, s string) {
 		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
@@ -71,6 +74,26 @@ func TestWords(t *testing.T) {
 		if g.A.Item(i).Img == nil || i.Icon == "" && !g.A.Has("i/"+i.ID) {
 			t.Errorf("no picture of %s", i.ID)
 		}
+	}
+	for _, k := range g.DB.KindL { // every animal in every coat, in every pose it can take
+		text(k.ID, k.Name+k.Young+k.Desc+strings.Join(k.Names, ""))
+		for _, c := range k.CoatL {
+			for _, n := range []string{k.ID, k.ID + "_con"} {
+				for _, d := range []string{"xuong", "len", "trai"} {
+					for f := range 5 + map[bool]int{true: 1}[k.House == ""] {
+						if s := fmt.Sprintf("a/%s.%s.%s%d", n, c, d, f); !g.A.Has(s) {
+							t.Errorf("no picture %s", s)
+						}
+					}
+				}
+			}
+			if len(k.Colour) > 0 && k.Colour[c] == "" {
+				t.Errorf("%s: no word for the coat %s", k.ID, c)
+			}
+		}
+	}
+	for _, r := range g.DB.Residents {
+		text(r.Kind, r.Words)
 	}
 	for _, s := range g.CheckCuts() {
 		t.Error(s)

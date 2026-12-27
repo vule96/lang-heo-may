@@ -34,7 +34,7 @@ func (b *Bot) fail(f string, a ...any) {
 	s := fmt.Sprintf(f, a...)
 	if b.fails[s]++; b.fails[s] == 1 {
 		g := b.G
-		b.Bad = append(b.Bad, fmt.Sprintf("day %d %d:%02d %s (%.0f, %.0f): %s", g.S.Day, g.S.Clock()/60, g.S.Clock()%60, g.W.Me.Map, g.W.Me.X, g.W.Me.Y, s))
+		b.Bad = append(b.Bad, fmt.Sprintf("day %d %d:%02d %s (%.0f, %.0f) %s: %s", g.S.Day, g.S.Clock()/60, g.S.Clock()%60, g.W.Me.Map, g.W.Me.X, g.W.Me.Y, g.Look().Screen, s))
 	}
 }
 
@@ -64,6 +64,10 @@ func (b *Bot) Hush(pick func([]string) int) {
 		q := b.G.Look()
 		if q.Screen == "cut" {
 			b.do(scene.Input{})
+			continue
+		}
+		if q.Screen == "litter" || q.Screen == "naming" { // the first will do
+			b.Press(scene.BOk)
 			continue
 		}
 		if q.Screen != "talk" {

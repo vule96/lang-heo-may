@@ -153,8 +153,13 @@ func (g *Game) down(b Btn) bool { return g.In.Held&b != 0 }
 
 // Typing is true while a name is being written, when letters are not commands.
 func (g *Game) Typing() bool {
-	t, ok := g.Top().(*title)
-	return ok && t.mode == 3
+	switch t := g.Top().(type) {
+	case *title:
+		return t.mode == 3
+	case *naming:
+		return true
+	}
+	return false
 }
 
 // Leave is the closing of the window: the day since the last sleep would be lost, so it asks once.

@@ -4,16 +4,23 @@
 @*thu
 1: Cháu {ten}, cuốc liềm của ông cháu ông lau dầu rồi, để trong túi cho cháu cả đấy. Hai gói hạt củ cải là phần ông tặng. Tưới mỗi ngày, năm hôm là có ăn. Ông Thuận.
 3: Con ơi, ở dưới đó ăn uống thế nào? Mẹ gửi lời thôi chứ không gửi cơm được. Đừng thức quá nửa đêm. Mẹ.
+4: Lứa chó con mở mắt rồi, mèo con cũng vậy. Sáng nào chừng chín rưỡi tôi cũng đứng chỗ chuồng chó cũ cạnh nhà cậu. Muốn nuôi một đứa thì ra đó gặp tôi. Thông.
 5: Anh {ten} ơi, em Bưởi đây. Năm giờ chiều em qua. Anh bỏ gì vô thùng gỗ cạnh giếng em cũng lấy, tiền trả liền. Chữ em xấu, anh thông cảm.
+7: Cháu ơi, chuồng gà nhà cháu còn chắc lắm, để không thì phí. Qua trại cô mua con gà mái với bao cám, sáng nào cũng có trứng. Cô Mơ.
 8: Gửi chủ đất {trai}. Đất ấy toàn sỏi với cỏ. Tôi trả 5.000 xu, bán sớm cho đỡ khổ. Tem tôi tự dán, mong hoàn lại hai xu. Hào.
 11: Bố không viết thư bao giờ nên viết ngắn. Trồng cho ra trồng. Bố.
 14: Thông báo của phòng khám: ai thấy nặng chân, hoa mắt thì lên suối nóng trên núi ngâm một tiếng. Đi hết Xóm Trên là tới. Cô Cúc.
+16: Chuồng gia súc của ông Lành… hồi trước đủ tám con. Bao giờ có tiền dư thì qua ông xem bò. Thong thả. Ông Nghé.
 18: Thư viện xin nhắc: quyển "Trị sâu bắp cải" ông Lành mượn đã quá hạn 11 năm. Tiền phạt tính ra mua được cái thư viện mới, nên em xin miễn. Thư.
 26: Cháu {ten}, còn mấy hôm nữa sang hè. Hết xuân là cây mùa xuân héo sạch. Cái gì chín thì hái, đừng gieo thêm. Ông Thuận.
+29: Mùa hoa rồi đấy cháu. Muốn có tổ ong ở góc vườn thì ghé nhà ông. Trồng hoa gì, ong cho mật ấy. Ông Mật.
 33: Con à, mẹ xem ti vi thấy nói mùa hè dưới đó hay có bão. Con nhớ mỗi tối xem dự báo. Báo bão thì ở trong nhà, đừng có ra ruộng. Mẹ.
+36: Trạm thú cưng bìa rừng xin báo: chó qua một tháng tuổi là học được. Mỗi ngày vài lượt, có bánh thưởng thì mau thuộc. Trạm có mình tôi. Thông.
 41: Anh {ten}! Hội trẻ con làng Heo May mời anh làm hội viên danh dự. Điều một: không mách mẹ. Điều hai: có dưa hấu thì chia. Ký tên: Nhép (hội trưởng), Ri, Cua, Gụ, Vại (thủ quỹ kẹo).
+47: Em ơi, chị dư mấy nong tằm. Đứng trong nhà mà nghe tằm ăn thì khác gì mưa rào. Em rảnh thì ghé nhà dệt nhé. Chị ngủ đây. Chị Tằm.
 52: Bố đọc được là đất trồng một thứ mãi thì bạc. Con thử bón phân ủ. Bố.
 58: Cháu ơi, xoài ông cháu trồng chung với bác ngày xưa năm nay trĩu cành. Muốn có vườn cây thì ghé chỗ bác lấy cây giống. Trồng sớm được ăn sớm. Bác Nho.
+60: Xưởng mộc nhận nới chuồng, dựng chuồng ngựa. Có chuồng rồi thì ra gặp thằng Thông, nó giữ mấy con ngựa con chưa có chủ. Chú Xoan.
 64: Gió heo may về làng rồi đấy anh. Vụ này trồng khoai lang, cà rốt là đẹp. Em gửi anh lời mời lên đồi uống chén trà mới. Sương.
 73: Kính gửi: chủ nông trại {trai}. Căn cứ sổ thư quý này, ông là người nhận nhiều thư thứ hai trong làng. Thứ nhất là tôi. Trân trọng. Trạm.
 82: Con dạo này viết thư ít quá. Bận hay là vui? Vui thì mẹ mừng. Mẹ.
@@ -64,6 +71,8 @@
 0: đất cuốc mà bỏ trống lâu ngày nó chai lại. Cuốc tới đâu gieo tới đó.
 0: hoa cúc họa mi, hoa hồng để làm quà thì hơn bán. Nhiều người trong làng thích hoa.
 0: tối nào cũng nên xem dự báo. Mai mưa thì sáng ra khỏi xách nước.
+0: gà mái đẻ mỗi ngày, vịt hai ngày một quả. Trứng nằm trong rơm, sáng vào chuồng mà nhặt.
+0: ấp trứng thì đặt vào ổ rơm trong chuồng. Trứng nào nở con nấy, khỏi mua.
 
 @*meo_ha
 0: cà chua, cà tím, ớt hái được nhiều đợt. Gieo từ đầu mùa thì hái tới cuối mùa.
@@ -73,6 +82,8 @@
 0: gieo ít cỏ, đủ nắng thì mười ngày cắt được. Có cỏ khô thì mùa đông đỡ lo.
 0: trồng cây ăn quả bây giờ thì cuối hè đã lớn. Vải, xoài, chuối ra quả mùa hạ.
 0: nắng to thì nghỉ trưa. Ra suối nóng ngâm nghe ngược đời, mà đỡ mệt thật.
+0: ngày nắng rung chuông cho đàn ra đồng. Ăn no cỏ là tối khỏi tốn cỏ khô.
+0: cắt cỏ lúc chín, để dành cho mùa đông. Đông tới ngoài đồng không còn ngọn nào.
 
 @*meo_thu
 0: khoai lang sáu ngày có củ, rồi cứ ba ngày bới một đợt. Mùa thu không trồng khoai lang là phí.
@@ -82,6 +93,8 @@
 0: mùa thu không có bão. Muốn trồng lớn thì trồng mùa này.
 0: hồng, bưởi chín mùa thu. Ai trồng từ hè thì giờ ngày nào cũng hái.
 0: cuối mùa để dành tiền mua hạt xuân. Mùa đông ruộng không đẻ ra tiền.
+0: con nào được vuốt, được chải mỗi ngày thì trứng, sữa, lông đều quý hơn, bán được giá.
+0: trời tối nhớ gọi đàn về. Chó hoang hay mò vào bãi ban đêm.
 
 @*meo_dong
 0: đất đông cứng, hạt thường không mọc được. Tranh thủ dọn đá, dọn gốc cây.
@@ -90,6 +103,8 @@
 0: sang xuân mở hàng củ cải với khoai tây là chắc ăn. Tính trước chỗ gieo đi là vừa.
 0: chặt gỗ, đập đá bây giờ để dành. Mùa bận không có tay mà làm.
 0: mùa đông rảnh nhất, đi thăm người trong làng. Tình làng cũng phải tưới mới tốt.
+0: mùa đông ngày nào cũng phải đổ máng. Máng trống một ngày là sữa mất, hai ngày là ốm.
+0: mèo giữ kho cám. Nhà không có mèo thì chuột nó giữ.
 
 @*bep
 0: củ cải kho với cá, lửa nhỏ, nửa tiếng. Củ cải hút hết vị ngon, cá thành ra phụ.
@@ -119,6 +134,8 @@
 0: có người thấy ánh sáng nhỏ di chuyển trong rừng già. Bác Rừng nói: "Đom đóm." Hôm ấy là mùa đông.
 0: cô Quẻ đoán tuần này có tin vui. Tuần trước cô cũng đoán vậy.
 0: lái buôn Xa mở sạp ở sân đình mỗi Chủ nhật. Bà con nhớ mặc cả.
+0: đêm qua chó hoang xuống bìa làng. Anh Canh nhắc nhà ai có gà bò ngoài bãi thì lùa vào.
+0: trại cô Mơ vừa nở lứa gà mới. Con nào con nấy giống con Bông ở cái lườm.
 
 @*phim
 0: Cô lái đò tên Nhài đợi người yêu ở bến. Trời mưa. Người tới không phải người yêu, mà là một con vịt.

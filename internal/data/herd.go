@@ -34,6 +34,7 @@ type Machine struct {
 	Cost  int               `json:"gia"`
 	Ore   string            `json:"quang"`
 	N     int               `json:"so"`
+	Size  [2]int            `json:"co"`
 	Makes map[string][2]any `json:"doi"` // thing -> what it becomes, how many go into one
 	Desc  string            `json:"mo_ta"`
 }
@@ -55,16 +56,30 @@ type Trick struct {
 	Hearts int    `json:"tim"`
 }
 
+// Resident is an animal of the village: only there to be met.
+type Resident struct {
+	Map   string `json:"o"`
+	Area  string `json:"vung"` // an area of the map, or
+	Spot  string `json:"cho"`  // a spot and how far it strays from there
+	Far   int    `json:"xa"`
+	Kind  string `json:"loai"`
+	Coat  string `json:"mau"` // "" = any
+	Young bool   `json:"non"`
+	N     int    `json:"so"`
+	Words string `json:"loi"`
+}
+
 func (d *DB) herd() error {
 	var h struct {
 		Kinds    []*Kind    `json:"loai"`
 		Machines []*Machine `json:"may"`
 		Tricks   []Trick    `json:"tro"`
+		Village  []Resident `json:"lang"`
 	}
 	if err := read(d.FS, "data/vat_nuoi.json", &h); err != nil {
 		return err
 	}
-	d.KindL, d.Machines, d.Tricks = h.Kinds, h.Machines, h.Tricks
+	d.KindL, d.Machines, d.Tricks, d.Residents = h.Kinds, h.Machines, h.Tricks, h.Village
 	for _, k := range d.KindL {
 		d.Kinds[k.ID] = k
 		for c := range k.Coats {
@@ -93,6 +108,16 @@ func (d *DB) checkHerd(add func(string, ...any)) {
 		}
 		if len(k.Names) == 0 || k.Grow == 0 || k.Speed == 0 {
 			add("vat_nuoi %s: needs names, lon and toc_do", k.ID)
+		}
+	}
+	for _, r := range d.Residents {
+		m, k := d.Maps[r.Map], d.Kinds[r.Kind]
+		if m == nil || k == nil || r.Coat != "" && k.Coats[r.Coat] == 0 {
+			add("vat_nuoi lang: %s %s on %s", r.Kind, r.Coat, r.Map)
+			continue
+		}
+		if _, area := m.Areas[r.Area]; !area && m.Spots[r.Spot][0] == nil {
+			add("vat_nuoi lang: no place %s%s on %s", r.Area, r.Spot, r.Map)
 		}
 	}
 	for _, m := range d.Machines {

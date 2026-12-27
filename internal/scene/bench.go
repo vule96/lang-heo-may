@@ -489,6 +489,8 @@ func (g *Game) sitePic(id string) gfx.Sprite {
 		return g.A.S("v/cau_ao")
 	case "phong_tam":
 		return g.A.S("p/bon_tam")
+	case "chuong_ga_lon", "chuong_bo_lon", "chuong_ngua":
+		return g.A.S("n/" + id)
 	}
 	return g.A.S("i/riu")
 }
@@ -498,7 +500,7 @@ func pieces(g *Game) []offer {
 	var o []offer
 	for _, f := range g.DB.FurnL {
 		if f.Cost > 0 {
-			o = append(o, offer{icon: g.A.S(f.Pic), pic: g.A.S(f.Pic), name: f.Name, note: map[string]string{"tuong": "treo tường", "tham": "trải sàn"}[f.Kind], cost: f.Cost, verb: "Mua", done: "Thằng Kiên khiêng xuống tận nhà cho.",
+			o = append(o, offer{icon: g.A.S(f.Pic), pic: g.A.S(f.Pic), name: f.Name, note: map[string]string{"tuong": "treo tường", "tham": "trải sàn"}[f.Kind], cost: f.Cost, verb: "Mua", done: "Lát nữa có người khiêng xuống tận nhà.",
 				desc: "Thợ chở về tận nhà, cất trong kho. Mở rương rồi sang mục Kho nội thất để bày.", do: func() string { return g.S.BuyFurniture(f) }})
 		}
 	}

@@ -80,6 +80,9 @@ func (s *State) Of(b *Beast) *data.Kind { return s.db.Kinds[b.Kind] }
 
 func (s *State) Grown(b *Beast) bool { return b.Age >= s.Of(b).Grow }
 
+// Owns tells whether a machine or a tool of the barn has been bought: they stay there and take no room in the bag.
+func (s *State) Owns(id string) bool { return s.Count["co:"+id] > 0 }
+
 // Ready tells whether there is milk or wool to be had now.
 func (s *State) Ready(b *Beast) bool {
 	k := s.Of(b)
@@ -223,6 +226,9 @@ func (s *State) store(house string) *int {
 	}
 	return &s.Fodder
 }
+
+// Fed is what is left in the store of a barn.
+func (s *State) Fed(house string) int { return *s.store(house) }
 
 // FillTrough carries food from the store to the trough and returns the portions carried.
 func (s *State) FillTrough(house string) int {
@@ -409,6 +415,21 @@ func (s *State) takeOf(id string, q, n int) {
 			n -= t
 		}
 	}
+}
+
+// Furrow turns over the tiles the plough goes through: the buffalo does the work, the farmer only guides it.
+func (s *State) Furrow(p *Plot, tiles ...[2]int) (done [][2]int) {
+	for _, t := range tiles {
+		if q := p.At(t[0], t[1]); q != nil && (q.K == Bare || q.K == Weed) {
+			*q = Tile{K: Tilled}
+			done = append(done, t)
+		}
+	}
+	if len(done) > 0 {
+		s.Spend(1)
+		s.Count["till"] += len(done)
+	}
+	return done
 }
 
 // ---- the night
