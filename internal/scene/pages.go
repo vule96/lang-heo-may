@@ -195,11 +195,11 @@ func (q *household) Draw(g *Game) {
 		if l.ok {
 			p.T("x", 428, y+3, green)
 		}
-		for i, t := range g.A.F.Wrap(l.text, 164) {
-			p.T(t, 444, y+3+i*13, ink)
+		for _, t := range g.A.F.Wrap(l.text, 164) {
+			p.T(t, 444, y+3, ink)
 			y += 13
 		}
-		y += 14
+		y += 10
 	}
 	p.Fill(424, y, 188, 1, line)
 	for i, t := range g.A.F.Wrap("Cô nào cũng có người khác để ý. Mình chậm chân thì họ cưới nhau. Tám tim là cô ấy đã chọn mình.", 186) {
@@ -289,11 +289,11 @@ func (q *household) home(g *Game) {
 	p.BigLeaf(518, 28, "Trong nhà")
 	y = 72
 	for _, l := range []string{"Mỗi ngày nói với nhau một câu, thỉnh thoảng có món quà, về nhà trước nửa đêm.", "Quên sinh nhật hay ngày cưới là giận lâu. Xem lịch cho chắc.", "Vợ vui thì sáng ra có món ăn, có người tưới giúp mấy luống.", "Giận quá thì cô ấy về nhà ngoại. Tới đón, nói một câu cho phải."} {
-		for i, t := range g.A.F.Wrap(l, 180) {
-			p.T(t, 430, y+i*13, map[bool]gfx.Color{true: ink, false: ink}[i == 0])
-			y += 0
+		for _, t := range g.A.F.Wrap(l, 180) {
+			p.T(t, 430, y, ink)
+			y += 13
 		}
-		y += len(g.A.F.Wrap(l, 180))*13 + 9
+		y += 9
 	}
 }
 
@@ -319,7 +319,8 @@ func (q *promises) Draw(g *Game) {
 	for _, a := range s.Taken {
 		f := g.DB.Favour[a.ID]
 		w := g.DB.People[f.Who]
-		p.Row(24, y, 366, false)
+		p.Fill(24, y, 366, 45, edge)
+		p.Fill(25, y+1, 364, 43, gfx.RGB(0xfffdf4))
 		p.Draw(g.A.Head(w.Index, 27), 32, y+10)
 		p.T(w.Title(), 66, y+7, ink)
 		p.TR(daysLeft(a.Till, s.Day), 380, y+7, red)

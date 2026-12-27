@@ -327,3 +327,10 @@ x ~ngac: Hàng xóm với nhau mà… {gia} xu nhé, {toi} lấy hết luôn.
 x ~ngac: Thôi, {toi} đi thêm một vòng coi sao đã.
 x ~buon: Giá đó thì {toi} đành ngó cho đã mắt vậy.
 x: Nói thách ghê quá! {Toi} về đây.
+
+# Con nằm nôi. Câu bắt đầu ngay sau tên con.
+@*trong_noi
+x: ngủ say, hai nắm tay để ngang tai. Mình đưa nôi rất khẽ.
+x: mở mắt nhìn mình, chép miệng, rồi ngủ tiếp.
+x: thở đều đều. Căn nhà tự nhiên thấy chật lại, mà ấm.
+x: túm lấy vạt áo mình trong lúc ngủ. Đành đứng im một lúc lâu.

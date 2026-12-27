@@ -117,6 +117,11 @@ func (g *Game) village(c cast) {
 				}
 			}
 			s = g.A.S("p/mang_" + map[bool]string{true: "co", false: "khong"}[world.Full(g.S, house, int(t.Name[4]-'0'), n)])
+		case t.Name == "noi_em_be":
+			s = g.A.S("p/noi_em_be")
+			if k := g.S.Baby(); k != nil && (g.S.Growth(k) == sim.Cradle || g.S.Clock() >= 20*60+30 || g.S.Clock() < 6*60) {
+				s = g.A.S("p/noi_em_be." + map[bool]string{true: "nu", false: "nam"}[k.Girl])
+			}
 		case t.Name == "guong":
 			s = g.A.S("v/guong" + map[bool]string{true: "1", false: "0"}[g.T/9%2 == 1 && se != 3])
 		case m.Outdoor:
@@ -164,6 +169,10 @@ func (g *Game) village(c cast) {
 	for _, p := range c.Folk {
 		p := p
 		if x, y := int(p.X)-cx, int(p.Y)-cy; x < -20 || y < -4 || x > v.W+20 || y > v.H+44 {
+			continue
+		}
+		if c.Me == &g.W.Me && g.W.Abed(p) {
+			add(94, func() { g.abed(p, cx, cy) })
 			continue
 		}
 		add(int(p.Y), func() {

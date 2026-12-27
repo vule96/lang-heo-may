@@ -258,7 +258,7 @@ func (m *Map) Path(a, b Pt) []Pt {
 func (w *World) Way(x, y float64) []Pt {
 	m := w.Maps[w.Me.Map]
 	for _, a := range w.Folk {
-		if !a.Away && !a.Go && a.Hand == nil && a.Map == w.Me.Map && (math.Abs(a.X-w.Me.X) >= 10 || math.Abs(a.Y-w.Me.Y) >= 7) {
+		if !a.Away && !a.Go && a.Hand == nil && a.Map == w.Me.Map && !w.Abed(a) && (math.Abs(a.X-w.Me.X) >= 10 || math.Abs(a.Y-w.Me.Y) >= 7) {
 			m.folk = append(m.folk, Pt{a.X, a.Y})
 		}
 	}
@@ -762,6 +762,9 @@ func (w *World) Someone(reach float64) *Actor {
 	bd := reach * reach
 	fx, fy := w.Me.X+DX[w.Me.Dir]*13, w.Me.Y+DY[w.Me.Dir]*13
 	for _, a := range w.Here(w.Me.Map) {
+		if w.Abed(a) {
+			continue
+		}
 		dx, dy := a.X-fx, (a.Y-fy)*1.2
 		if d := dx*dx + dy*dy; d < bd {
 			best, bd = a, d
@@ -783,7 +786,7 @@ func (w *World) Move(dx, dy float64) bool {
 			return true
 		}
 		for _, a := range w.Folk {
-			if a.Away || a.Go || a.Map != b.Map || a.Hand != nil {
+			if a.Away || a.Go || a.Map != b.Map || a.Hand != nil || w.Abed(a) {
 				continue
 			}
 			if math.Abs(a.X-x) < 10 && math.Abs(a.Y-y) < 7 && (math.Abs(a.X-b.X) >= 10 || math.Abs(a.Y-b.Y) >= 7) {

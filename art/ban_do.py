@@ -413,7 +413,7 @@ def lang_giua():
     )
     d.vung["san_dinh"] = [37, 17, 24, 13]
     d.don(29.6, 6, 8, 8.6)
-    d.diem(nha_khach=(33.6, 13.4), sap_minh=(47.6, 24.4, "xuong"), khach_cho=(47.6, 26.6, "len"), sap1=(39.1, 24.4, "xuong"), sap2=(43.4, 24.4, "xuong"), sap3=(51.8, 24.4, "xuong"))
+    d.diem(nha_khach=(33.6, 13.4), sap_minh=(47.6, 24.4, "xuong"), khach_cho=(47.6, 26.6, "len"), sap1=(37.0, 25.1, "xuong"), sap2=(41.3, 25.1, "xuong"), sap3=(54.0, 25.1, "xuong"))
     return d
 
 

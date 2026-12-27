@@ -166,3 +166,11 @@ for sx, (c1, c2) in MAU_BE.items():
     for d, fs in BO.items():
         for i, f in enumerate(fs):
             BE[f"be_bo.{sx}.{d}.{i}"] = spr(f, P_)
+
+for sx in MAU_BE:  # the cradle with somebody in it
+    g_ = ND["noi_em_be"].copy()
+    q_ = BE[f"em_be.{sx}"]
+    h_, w_ = q_.shape[:2]
+    m_ = q_[..., 3] > 0
+    g_[1 : 1 + h_, 8 : 8 + w_][m_] = q_[m_]
+    ND[f"noi_em_be.{sx}"] = g_

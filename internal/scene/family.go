@@ -269,6 +269,18 @@ func (g *Game) playing(a *world.Actor, end func()) {
 	g.Say(p, l.Mood, l.Text, end)
 }
 
+// lull rocks the cradle: once a day it counts.
+func (g *Game) lull() {
+	k := g.S.Baby()
+	id := fmt.Sprint("con", len(g.S.Kids)-1)
+	if r := g.S.Rel(id); !r.Talked {
+		r.Talked, r.Met = true, true
+		g.S.Warm(id, 10)
+		g.S.Please(2)
+	}
+	g.Tell(k.Name+" "+g.pickText("*trong_noi"), nil)
+}
+
 // crawler draws a baby on all fours: legs and arms go while it moves.
 func (g *Game) crawler(a *world.Actor, cx, cy int, shadow func(x, y, rx, ry int)) {
 	d := [4]string{"xuong", "len", "trai", "trai"}[a.Dir]
@@ -281,6 +293,29 @@ func (g *Game) crawler(a *world.Actor, cx, cy int, shadow func(x, y, rx, ry int)
 	g.View.DrawEx(s, int(a.X)-s.W/2-cx, int(a.Y)-s.H-cy, a.Dir == world.Right, 255)
 	if a.BubT > 0 {
 		g.View.Draw(g.A.S("u/b_"+a.Bubble), int(a.X)-8-cx, int(a.Y)-30-cy+int(1.5*math.Sin(float64(g.T)/12)))
+	}
+}
+
+// abed shows a head on the pillow and draws the blanket up to the chin. The beds stand where art/phong.py puts them.
+func (g *Game) abed(a *world.Actor, cx, cy int) {
+	if strings.HasPrefix(a.P.Pic, "be_bo") { // in the cradle
+		return
+	}
+	x, bed := 22, "p/giuong2_do" // his side is on the left
+	mid := x + 25
+	switch a.P.ID {
+	case "con0":
+		x, bed, mid = 402, "p/giuong_hong", 413
+	case "con1":
+		x, bed, mid = 443, "p/giuong_vang", 454
+	}
+	const top, chin = 53, 75
+	h := g.A.Head(g.A.Row(a.P), 18)
+	g.View.Draw(h, mid-13-cx, chin-17-cy)
+	b := g.A.S(bed)
+	g.View.Draw(b.Sub(0, 21, b.W, b.H-21), x-cx, top+21-cy)
+	if g.T/40%3 > 0 {
+		g.View.Draw(g.A.S("u/b_ngu"), mid-2-cx, chin-34-cy+int(1.5*math.Sin(float64(g.T)/20)))
 	}
 }
 

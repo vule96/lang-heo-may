@@ -84,6 +84,12 @@ func init() {
 		{"lich", 8, say("Xem lịch"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newCalendar(g)) }},
 		{"bep", 10, say("Nấu ăn"), func(g *Game, _ *play) { cookbook(g) }},
 		{"tu_lanh", 10, say("Mở tủ lạnh"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newBag(g, bagFridge)) }},
+		{"noi", 16, func(g *Game) string {
+			if k := g.S.Baby(); k != nil && g.S.Growth(k) == sim.Cradle {
+				return "Ru con"
+			}
+			return ""
+		}, func(g *Game, _ *play) { g.lull() }},
 	}
 	for _, n := range []string{"nha_minh", "nha_minh2", "nha_minh3", "nha_minh4"} {
 		spots[n] = home

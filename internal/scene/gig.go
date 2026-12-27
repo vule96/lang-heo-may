@@ -18,17 +18,18 @@ type gig struct {
 	Good, Bad        []string // pictures of what falls
 	Prize            string   // something on top for a good hand
 	Word             string   // what is counted
+	Crew             []string // who else is at work there
 }
 
 var gigs = []gig{
 	{0, 8, 22, "ba_bup", "Đồi chè cần người hái búp, ngày 8 tới 22 mùa xuân. Gặp bà Búp ban ngày.",
-		"Chè ra búp rồi mà lưng {toi} thì già. {Ban} đeo gùi hái giùm một buổi nhé?", "Hứng búp non, tránh cành khô.", []string{"i/bup_che", "i/bup_che", "i/hoa_che"}, []string{"v/canh"}, "tra_kho", "búp"},
+		"Chè ra búp rồi mà lưng {toi} thì già. {Ban} đeo gùi hái giùm một buổi nhé?", "Hứng búp non, tránh cành khô.", []string{"i/bup_che", "i/bup_che", "i/hoa_che"}, []string{"v/canh"}, "tra_kho", "búp", []string{"ba_bup", "suong", "ong_tu"}},
 	{1, 8, 22, "chu_luoi", "Bến thuyền cần người kéo lưới, ngày 8 tới 22 mùa hạ. Gặp chú Lưới ban ngày.",
-		"Cá vào lưới nặng quá, thiếu tay kéo! {Ban} phụ {toi} một buổi nghen?", "Đỡ lấy cá nhảy ra khỏi lưới, tránh rong với giấy vụn.", []string{"i/ca_nuc", "i/ca_nuc", "i/ca_thu", "i/tom"}, []string{"i/rong_reu", "i/giay_cu"}, "ca_thu", "con cá"},
+		"Cá vào lưới nặng quá, thiếu tay kéo! {Ban} phụ {toi} một buổi nghen?", "Đỡ lấy cá nhảy ra khỏi lưới, tránh rong với giấy vụn.", []string{"i/ca_nuc", "i/ca_nuc", "i/ca_thu", "i/tom"}, []string{"i/rong_reu", "i/giay_cu"}, "ca_thu", "con cá", []string{"chu_luoi", "long", "cua"}},
 	{2, 8, 22, "bac_nho", "Vườn quả cần người hái nho, ngày 8 tới 22 mùa thu. Gặp bác Nho ban ngày.",
-		"Nho chín rộ, để thêm hai hôm là chim ăn hết. {Ban} hái giùm {toi} một buổi, công xá đàng hoàng.", "Hứng chùm nho, tránh đá với cành rụng.", []string{"i/nho"}, []string{"v/danho", "v/canh"}, "ruou_nho", "chùm nho"},
+		"Nho chín rộ, để thêm hai hôm là chim ăn hết. {Ban} hái giùm {toi} một buổi, công xá đàng hoàng.", "Hứng chùm nho, tránh đá với cành rụng.", []string{"i/nho"}, []string{"v/danho", "v/canh"}, "ruou_nho", "chùm nho", []string{"bac_nho", "co_sim", "co_que"}},
 	{3, 5, 24, "ong_thuan", "Đình làng cần người xúc tuyết trên mái, ngày 5 tới 24 mùa đông. Gặp ông Thuận ban ngày.",
-		"Tuyết đọng trên mái đình dày cả gang tay, sập mái mất. {Ban} hứng giùm xuống xe đẩy được không?", "Hứng từng tảng tuyết, tránh thanh băng nhọn.", []string{"tuyet"}, []string{"bang"}, "khoai_nuong", "tảng tuyết"},
+		"Tuyết đọng trên mái đình dày cả gang tay, sập mái mất. {Ban} hứng giùm xuống xe đẩy được không?", "Hứng từng tảng tuyết, tránh thanh băng nhọn.", []string{"tuyet"}, []string{"bang"}, "khoai_nuong", "tảng tuyết", []string{"ong_thuan", "nhep", "thien"}},
 }
 
 // season is the gig that is on now, nil for none.
@@ -69,7 +70,7 @@ type falling struct {
 
 const (
 	catchTime = 32 * 60 // frames
-	brink     = 292.    // where the basket is, on the board
+	brink     = 264.    // where the basket is, on the board
 )
 
 // catching is the game itself, on the board of the menus.
@@ -213,7 +214,15 @@ func (c *catching) pay(g *Game) {
 
 func (c *catching) Draw(g *Game) {
 	p := &g.P
+	g.Still(gfx.RGB(0x1c1424))
 	c.scenery(g)
+	for i, id := range c.j.Crew { // the others at work, a little farther off
+		q := g.DB.People[id]
+		s, fl := g.A.Folk(g.A.Row(q), [3]world.Dir{world.Right, world.Down, world.Left}[i], [4]int{1, 0, 2, 0}[(g.T/14+i)%4])
+		x := [3]int{70, 318, 566}[i]
+		p.Oval(x, 306, 15, 3, night, 60)
+		p.DrawEx(g.A.Twice(s), x-30, 306-80, fl, 255)
+	}
 	for _, f := range c.l {
 		x, y := int(f.x), int(f.y)
 		switch f.pic {
@@ -248,7 +257,7 @@ func (c *catching) Draw(g *Game) {
 	}
 	p.Oval(x, 336, 18, 4, night, 70)
 	p.DrawEx(b, x-30, 336-80-2, fl, 255)
-	y := int(brink) - 40
+	y := int(brink) - 36
 	rim, face := gfx.RGB(0x8a5a2c), gfx.RGB(0xe0a860)
 	for i := range 20 {
 		w := 24 - i/3
@@ -329,10 +338,17 @@ func (c *catching) scenery(g *Game) {
 			x, y := int(hash(i)*640), 176+int(hash(i+90)*110)
 			p.Fill((x+g.T/3)%640, y, 12, 1, gfx.RGB(0xa8dcff))
 		}
-		for i := range 26 { // the net
-			a := i * 26
-			p.Fill(a, 60+int(14*math.Sin(float64(a)/90)), 2, 10, gfx.RGB(0x8a6a4c))
-			p.Fill(a, 58+int(14*math.Sin(float64(a)/90)), 26, 2, gfx.RGB(0xc8a070))
+		for x := range 640 { // the net, hauled up over their heads
+			top := 34 + int(12*math.Sin(float64(x)/90+float64(g.T)/50))
+			p.Fill(x, top, 1, 3, gfx.RGB(0xa8683e))
+			for y := 3; y < 34; y++ {
+				if (x+y)%9 == 0 || (x-y+900)%9 == 0 {
+					p.Set(x, top+y, gfx.RGB(0xf4ecd8))
+				}
+			}
+			if x%40 < 7 {
+				p.Fill(x, top-3, 1, 7, gfx.RGB(0xf0924e))
+			}
 		}
 		p.Fill(0, 300, 640, 60, gfx.RGB(0xd9985e))
 		for x := 0; x < 640; x += 40 {

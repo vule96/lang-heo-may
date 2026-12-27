@@ -209,6 +209,7 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	if m["tho"] != "" {
 		s.Job = &sim.Job{ID: m["tho"], End: s.Day + 3}
 	}
+	household(db, s, m)
 	g.Farm(s)
 	g.Set.Zoom = num(m, "zoom", 0)
 	if m["map"] != "" {
@@ -243,6 +244,43 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 		g.Draw()
 	}
 	return g.Shot(num(m, "k", 2))
+}
+
+// household gives the farm a wife (vo=man), children by their age in days (con=130+30), what the village has built
+// (lang=cau+dinh), hired little folk (thue=thoc:tuoi) and a full board (bang=1).
+func household(db *data.DB, s *sim.State, m map[string]string) {
+	if w := m["vo"]; w != "" {
+		s.Wife = &sim.Wife{ID: w, Day: max(0, s.Day-60), Mood: num(m, "long", 85), Due: num(m, "bau", 0)}
+		s.Rel(w).Met, s.Rel(w).Pts = true, 1000
+	}
+	for i, a := range strings.FieldsFunc(m["con"], func(r rune) bool { return r == '+' }) {
+		n, _ := strconv.Atoi(a)
+		s.Kids = append(s.Kids, &sim.Kid{Name: [2]string{"Thóc", "Na"}[i%2], Girl: i%2 == 1, Mum: s.Wife.ID, Born: s.Day - n, Seen: 3})
+	}
+	for _, id := range strings.FieldsFunc(m["lang"], func(r rune) bool { return r == '+' }) {
+		s.Count["lang:"+id] = 1
+	}
+	for _, a := range strings.FieldsFunc(m["thue"], func(r rune) bool { return r == '+' }) {
+		id, job, _ := strings.Cut(a, ":")
+		s.Count["quen_ti_hon"], s.Rel(id).Met = 1, true
+		s.Crew = append(s.Crew, &sim.Hand{ID: id, Job: job, Till: s.Day + 3})
+	}
+	if m["bang"] != "" {
+		for i := 0; i < 5; i++ {
+			f := db.FavourL[(i*13+num(m, "bang", 1))%len(db.FavourL)]
+			s.Rel(f.Who).Met = true
+			a := &sim.Asked{ID: f.ID, Till: s.Day + f.Days}
+			if i < 4 {
+				s.Board = append(s.Board, a)
+			}
+			if i > 2 {
+				s.Taken = append(s.Taken, a)
+			}
+		}
+	}
+	if j := m["cong"]; j != "" {
+		s.Public = &sim.Job{ID: j, End: s.Day + 3}
+	}
 }
 
 // demoField shows every crop of the season at every stage.

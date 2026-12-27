@@ -61,6 +61,14 @@ func (s *State) Growth(k *Kid) int {
 	return Runs
 }
 
+// Baby is the child for whom the cradle stands ready, nil when they have all outgrown it.
+func (s *State) Baby() *Kid {
+	if n := len(s.Kids); n > 0 && s.Growth(s.Kids[n-1]) <= Crawls {
+		return s.Kids[n-1]
+	}
+	return nil
+}
+
 // Suitor is the other man who courts a girl, "" for none.
 func (s *State) Suitor(girl string) string {
 	for _, c := range s.db.Couples {
@@ -499,8 +507,10 @@ func (s *State) KidPerson(i int) *data.Person {
 	switch s.Growth(k) {
 	case Runs:
 		p.Age, p.Pic = 7, who+k.Mum+".lon"
-	default:
+	case Totters:
 		p.Pic = who + k.Mum + ".nho"
+	default:
+		p.Pic = "be_bo." + p.Sex
 	}
 	return p
 }

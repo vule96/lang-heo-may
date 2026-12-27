@@ -50,14 +50,28 @@ func (w *World) raiseTown() {
 		m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, l.id, "cua", false})
 	}
 	m := w.Maps["xom_nghe"]
-	if q := m.Places["cau_gay"]; !s.Stands("cau") {
-		m.Stalls = append(m.Stalls, Stall{Thing: Thing{"cau_gay", int(q.X), int(q.Y), true}})
-	} else {
-		m.Stalls = append(m.Stalls, Stall{Thing: Thing{"cau_moi", bridge[0], bridge[1] - 6, true}})
+	name := "cau_gay"
+	if s.Stands("cau") {
+		name = "cau_moi"
 		m.Decks = append(m.Decks, bridge)
 	}
+	m.Stalls = append(m.Stalls, Stall{Thing: Thing{name, bridge[0], bridge[1] - 6, true}})
 	if id := w.worksite(); id != "" {
 		w.scaffold(siteOf(id))
+	}
+	sign := func(on, id string, x, y int) { // a board on a post tells that something is wanted here
+		if !s.Stands(id) {
+			w.Maps[on].Stalls = append(w.Maps[on].Stalls, Stall{Thing{"bien_duong", x, y, false}, Box{x + 6, y + 18, 5, 5}})
+		}
+	}
+	sign("xom_nghe", "cau", 872, 612)
+	sign("lang_giua", "dinh", 556, 178)
+	sign("ben_thuyen", "ben", 664, 612)
+	if s.Stands("ben") {
+		w.Maps["ben_thuyen"].Stalls = append(w.Maps["ben_thuyen"].Stalls, Stall{Thing: Thing{"thuyen_do", 704, 604, false}})
+	}
+	if s.Public == nil && !s.Stands("dinh") {
+		w.Maps["lang_giua"].Stalls = append(w.Maps["lang_giua"].Stalls, Stall{Thing: Thing{"nen_mong", 489, 144, true}})
 	}
 }
 
@@ -103,9 +117,9 @@ func (w *World) stalls() {
 		m.Stalls = append(m.Stalls, Stall{Thing{"sap_vai", x - 29, y - 54, false}, Box{x - 28, y - 14, 56, 14}})
 	}
 	if w.Market() { // three stands of the neighbours, and an empty one for whoever has something to sell
-		for spot, name := range map[string]string{"sap1": "sap_rau", "sap2": "sap_banh", "sap3": "sap_ca", "sap_minh": "sap_trong"} {
-			s := m.Places[spot]
-			x, y := int(s.X), int(s.Y)+9
+		s := m.Places["sap_minh"]
+		for i, name := range [4]string{"sap_rau", "sap_banh", "sap_trong", "sap_ca"} {
+			x, y := int(s.X)-136+i*68, int(s.Y)+9
 			m.Stalls = append(m.Stalls, Stall{Thing{name, x - 29, y - 54, false}, Box{x - 28, y - 7, 56, 7}})
 		}
 	}
@@ -123,7 +137,7 @@ func (w *World) real(m string) string {
 func (w *World) indoors(p *data.Person) ([]data.Stop, bool) {
 	if p.Kind == "con" {
 		spot := "con"
-		if w.S.Wife != nil && w.S.AtHome() && p.ID == "con2" {
+		if w.S.Wife != nil && w.S.AtHome() && p.ID == "con1" {
 			spot = "tivi"
 		}
 		return []data.Stop{{Min: 0, Map: w.S.House(), Spot: spot}}, true
@@ -143,6 +157,13 @@ var kids = [2][]data.Stop{
 // children brings the player's children into the world: one that lies in its cradle is furniture, the others are people.
 func (w *World) children() {
 	n := len(w.DB.Folk)
+	for _, id := range []string{"nha_minh", "nha_minh2", "nha_minh3", "nha_minh4"} {
+		w.Maps[id].Stalls = nil
+	}
+	if q, ok := w.Maps[w.S.House()].Places["noi"]; ok && w.S.Baby() != nil {
+		x, y := int(q.X), int(q.Y)
+		w.Maps[w.S.House()].Stalls = []Stall{{Thing{"noi_em_be", x - 13, y - 19, false}, Box{x - 12, y - 7, 25, 7}}}
+	}
 	w.Folk, w.days = w.Folk[:n], w.days[:n]
 	for i, k := range w.S.Kids {
 		g := w.S.Growth(k)
@@ -161,6 +182,18 @@ func (w *World) children() {
 		w.Folk, w.days = append(w.Folk, a), append(w.days, nil)
 		w.ByID[p.ID] = a
 	}
+}
+
+// Abed tells whether one of the family is asleep: the children from half past eight, their mother from ten.
+func (w *World) Abed(a *Actor) bool {
+	if a.Go || a.Map != w.S.House() {
+		return false
+	}
+	c := w.S.Clock()
+	if a.P.Kind == "con" {
+		return c >= 20*60+30 || c < 6*60
+	}
+	return w.S.AtHome() && w.S.Wife.ID == a.P.ID && (c >= 22*60 || c < 6*60)
 }
 
 // crew sends the hired little folk about the field: they walk straight through the rows, being no higher than the leaves.
