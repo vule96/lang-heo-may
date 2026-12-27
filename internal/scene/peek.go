@@ -49,6 +49,42 @@ func (g *Game) Peek(what string) {
 	}
 }
 
+// Glance says which screen is on top and what can be chosen there: the eyes of the bot.
+type Glance struct {
+	Screen string
+	Picks  []string
+	Cur    int
+	Ready  bool // the words have all appeared
+}
+
+func (g *Game) Look() Glance {
+	switch t := g.Top().(type) {
+	case *title:
+		return Glance{Screen: "title"}
+	case *play:
+		return Glance{Screen: "play", Cur: t.slot, Ready: t.act == 0 && !g.Busy()}
+	case *talk:
+		q := Glance{Screen: "talk", Cur: t.cur, Ready: int(t.shown) >= t.full()}
+		if t.page == len(t.pages)-1 {
+			q.Picks = t.picks
+		}
+		return q
+	case *shop:
+		q := Glance{Screen: "shop", Cur: t.cur, Ready: true}
+		for _, i := range t.goods {
+			q.Picks = append(q.Picks, i.Item.ID)
+		}
+		return q
+	case *bag:
+		return Glance{Screen: "bag", Cur: t.cur, Ready: true}
+	case *bed:
+		return Glance{Screen: "sleep"}
+	case *cut:
+		return Glance{Screen: "cut"}
+	}
+	return Glance{Screen: "menu"}
+}
+
 // Farm puts another farm into the running game.
 func (g *Game) Farm(s *sim.State) {
 	g.S = s

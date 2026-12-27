@@ -106,7 +106,7 @@ func (p *play) Update(g *Game) {
 		p.click(g, m)
 	case g.In.Drag && g.T%9 == 0 && p.after == nil: // a held button leads the way
 		k := float64(g.Scale) / float64(g.ViewZ)
-		p.way = m.Path(world.Pt{X: g.W.Me.X, Y: g.W.Me.Y}, world.Pt{X: g.cam[0] + float64(g.In.MX)*k, Y: g.cam[1] + float64(g.In.MY)*k})
+		p.way = g.W.Way(g.cam[0]+float64(g.In.MX)*k, g.cam[1]+float64(g.In.MY)*k)
 	case g.hit(BOk):
 		if p.hint.do != nil {
 			p.way = nil
@@ -568,7 +568,7 @@ func (p *play) click(g *Game, m *world.Map) {
 		}
 	}
 	walk := func(tx, ty float64, f func()) {
-		if p.way = m.Path(world.Pt{X: b.X, Y: b.Y}, world.Pt{X: tx, Y: ty}); p.way != nil {
+		if p.way = g.W.Way(tx, ty); p.way != nil {
 			if n := len(p.way); !m.Free(tx, ty) && n > 1 {
 				p.way = p.way[:n-1]
 			}

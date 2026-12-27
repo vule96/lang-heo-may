@@ -41,7 +41,7 @@ func TestEveryStopCanBeReached(t *testing.T) {
 			for _, st := range pl.Stops {
 				if k := p.Home + ">" + st.Map; !seen[k] && p.Home != "" && p.Home != st.Map {
 					seen[k] = true
-					if len(w.route(p.Home, st.Map)) == 0 {
+					if len(w.Route(p.Home, st.Map)) == 0 {
 						t.Errorf("no road %s", k)
 					}
 				}

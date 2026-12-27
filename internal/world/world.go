@@ -60,6 +60,7 @@ type Map struct {
 	Places map[string]Spot
 	Extra  func(x, y int) bool // moving obstacles in pixels: the field, things the player built
 	Stalls []Stall             // set up for today only
+	folk   []Pt                // people standing still, for a path that leads round them
 }
 
 // Stall is a market stand: a picture and the ground it covers, in pixels.
@@ -172,6 +173,11 @@ func (m *Map) Path(a, b Pt) []Pt {
 		if x+1 >= m.CW || m.block[i] || m.block[i+1] {
 			return false
 		}
+		for _, p := range m.folk {
+			if math.Abs(p.X-float64(x*8+8)) < 10 && math.Abs(p.Y-float64(y*8+6)) < 7 {
+				return false
+			}
+		}
 		return !m.moving(x*8+4, y*8+4) && !m.moving(x*8+12, y*8+4)
 	}
 	s, g := m.near(cell(a), ok), m.near(cell(b), ok)
@@ -230,6 +236,22 @@ func (m *Map) Path(a, b Pt) []Pt {
 		o[i], o[j] = o[j], o[i]
 	}
 	return append(o, b)
+}
+
+// Way is the player's path to a point of the present map: it goes round people who stand still.
+func (w *World) Way(x, y float64) []Pt {
+	m := w.Maps[w.Me.Map]
+	for _, a := range w.Folk {
+		if !a.Away && !a.Go && a.Map == w.Me.Map && (math.Abs(a.X-w.Me.X) >= 10 || math.Abs(a.Y-w.Me.Y) >= 7) {
+			m.folk = append(m.folk, Pt{a.X, a.Y})
+		}
+	}
+	p := m.Path(Pt{w.Me.X, w.Me.Y}, Pt{x, y})
+	m.folk = m.folk[:0]
+	if p == nil { // they fill the whole passage: walk up to them and squeeze past
+		p = m.Path(Pt{w.Me.X, w.Me.Y}, Pt{x, y})
+	}
+	return p
 }
 
 // near finds the closest free cell when the wanted one is taken.
@@ -293,6 +315,7 @@ type World struct {
 	ByID   map[string]*Actor
 	routes map[[2]string][]string
 	turn   int
+	push   int // frames the player has been pushing against somebody
 }
 
 func New(db *data.DB, s *sim.State) *World {
@@ -433,8 +456,8 @@ func (w *World) seat(a *Actor, st data.Stop) Spot {
 	return s
 }
 
-// route lists the maps from a to b.
-func (w *World) route(a, b string) []string {
+// Route lists the maps from a to b.
+func (w *World) Route(a, b string) []string {
 	k := [2]string{a, b}
 	if r, ok := w.routes[k]; ok {
 		return r
@@ -520,7 +543,7 @@ func (w *World) plan(a *Actor) {
 		}
 		return
 	}
-	r := w.route(a.Map, a.Goal.Map)
+	r := w.Route(a.Map, a.Goal.Map)
 	if len(r) == 0 {
 		return
 	}
@@ -637,7 +660,7 @@ func (w *World) Someone(reach float64) *Actor {
 		}
 		// a counter keeps people apart: look one tile further across it
 		dx, dy = a.X-w.Me.X-DX[w.Me.Dir]*36, (a.Y-w.Me.Y-DY[w.Me.Dir]*36)*1.2
-		if d := dx*dx + dy*dy; d < bd && w.Maps[w.Me.Map].Solid(int(fx), int(fy)) {
+		if d := dx*dx + dy*dy; d < bd && (w.Maps[w.Me.Map].Solid(int(fx), int(fy)) || w.Maps[w.Me.Map].Solid(int(fx+DX[w.Me.Dir]*9), int(fy+DY[w.Me.Dir]*9))) {
 			best, bd = a, d
 		}
 	}
@@ -646,7 +669,7 @@ func (w *World) Someone(reach float64) *Actor {
 
 // Move walks the player, sliding along walls and slipping round corners. It reports whether the feet moved.
 func (w *World) Move(dx, dy float64) bool {
-	m, b := w.Maps[w.Me.Map], &w.Me
+	m, b, met := w.Maps[w.Me.Map], &w.Me, false
 	blocked := func(x, y float64) bool {
 		if !m.Free(x, y) {
 			return true
@@ -656,7 +679,8 @@ func (w *World) Move(dx, dy float64) bool {
 				continue
 			}
 			if math.Abs(a.X-x) < 10 && math.Abs(a.Y-y) < 7 && (math.Abs(a.X-b.X) >= 10 || math.Abs(a.Y-b.Y) >= 7) {
-				return true
+				met = true
+				return w.push < 24 // nobody can shut the player in: after a moment he slips past
 			}
 		}
 		return false
@@ -681,6 +705,11 @@ func (w *World) Move(dx, dy float64) bool {
 				break
 			}
 		}
+	}
+	if met {
+		w.push++
+	} else {
+		w.push = 0
 	}
 	d := math.Hypot(b.X-ox, b.Y-oy)
 	b.Walk += d

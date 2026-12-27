@@ -2,6 +2,7 @@
 //
 //	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
+//	xuong choi ngay=360 luong=6 seed=1                                         the bot farms for so many days
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
 package main
@@ -11,6 +12,7 @@ import (
 	"fmt"
 	"heomay"
 	"heomay/internal/audio"
+	"heomay/internal/bot"
 	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"heomay/internal/scene"
@@ -24,7 +26,7 @@ import (
 
 func main() {
 	log.SetFlags(0)
-	if len(os.Args) < 3 {
+	if len(os.Args) < 3 { // the first word says what to make
 		log.Fatal("xuong anh|luoi out.png key=value ...")
 	}
 	if os.Args[1] == "nhac" {
@@ -40,6 +42,10 @@ func main() {
 	art, err := scene.LoadArt(heomay.FS)
 	if err != nil {
 		log.Fatal(err)
+	}
+	if os.Args[1] == "choi" {
+		play(db, art, os.Args[2:])
+		return
 	}
 	sets := []map[string]string{{}}
 	for _, a := range os.Args[3:] {
@@ -197,4 +203,35 @@ func wave(b []byte) []byte {
 		o = binary.LittleEndian.AppendUint16(o, uint16(int16(v*32767)))
 	}
 	return o
+}
+
+// play lets the bot live on a farm and reports money and trouble.
+func play(db *data.DB, art *scene.Art, args []string) {
+	m := map[string]string{}
+	for _, a := range args {
+		k, v, _ := strings.Cut(a, "=")
+		m[k] = v
+	}
+	dir, _ := os.MkdirTemp("", "xuong")
+	defer os.RemoveAll(dir)
+	g := scene.NewGame(db, art, scene.Mute{}, dir)
+	g.Set.Words = 2
+	g.Begin("Vũ", "Heo May", 0, uint64(num(m, "seed", 1)))
+	f := bot.NewFarmer(bot.New(g), num(m, "luong", 6))
+	f.Reckless = m["lieu"] != ""
+	f.Hush(nil)
+	n := num(m, "ngay", 120)
+	for d := 0; d < n; d++ {
+		f.Day()
+		if s := g.S; s.Date() == 1 || s.Date() == 16 {
+			fmt.Printf("year %d season %d date %2d  money %7d  earned %7d  met %2d  talks %4d  strength %d/%d  fainted %d\n", s.Year(), s.Season(), s.Date(), s.Money, s.Earned, s.Count["met"], s.Count["talk"], s.Stam, s.StamMax, s.Count["faint"])
+		}
+	}
+	fmt.Println(f.Frames, "frames")
+	for i, b := range f.Bad {
+		if i < 25 {
+			fmt.Println("  !", b)
+		}
+	}
+	fmt.Println(len(f.Bad), "kinds of trouble")
 }

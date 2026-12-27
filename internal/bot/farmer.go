@@ -1,0 +1,442 @@
+package bot
+
+import (
+	"heomay/internal/data"
+	"heomay/internal/scene"
+	"heomay/internal/sim"
+	"heomay/internal/world"
+	"math"
+	"strings"
+)
+
+// Farmer lives whole years: he waters, sells, buys seed, meets people and goes to bed in time.
+type Farmer struct {
+	*Bot
+	Beds     int            // three-by-three beds he keeps
+	Money    []int          // at the end of each day
+	Visited  map[string]int // people talked to
+	Reckless bool           // works until he drops, once in a while
+}
+
+func NewFarmer(b *Bot, beds int) *Farmer {
+	return &Farmer{Bot: b, Beds: beds, Visited: map[string]int{}}
+}
+
+// bed k is a square of nine tiles near the path, with one row free between beds.
+func bed(k int) (x, y int) { return sim.FieldX + 2 + k%8*4, sim.FieldY + 2 + k/8*4 }
+
+func (f *Farmer) Day() {
+	g := f.G
+	f.Hush(nil)
+	if g.S.Storm() {
+		f.sleep()
+		return
+	}
+	f.Travel("nong_trai", "")
+	f.Hush(nil)
+	f.harvest()
+	f.water()
+	f.plant()
+	f.ship()
+	if g.S.Clock() < 15*60 {
+		f.town()
+	}
+	f.Travel("nong_trai", "")
+	f.plant()
+	f.water()
+	if f.Reckless && g.S.Day%23 == 11 {
+		f.clear(400)
+	} else {
+		f.clear(25)
+	}
+	f.ship()
+	f.sleep()
+}
+
+func (f *Farmer) harvest() {
+	g := f.G
+	for _, t := range f.Tiles(func(t *sim.Tile) bool {
+		c := g.DB.Crops[t.Crop]
+		return t.Ripe && !t.Dead && (c == nil || !c.Grass)
+	}) {
+		if f.Reach(t[0], t[1]) {
+			f.Press(scene.BOk)
+			f.Quiet()
+		}
+	}
+	for _, t := range f.Tiles(func(t *sim.Tile) bool { return t.Dead }) {
+		f.Work(t[0], t[1], "liem")
+	}
+}
+
+func (f *Farmer) water() {
+	g := f.G
+	for _, t := range f.Tiles(func(t *sim.Tile) bool { return !t.Wet && !t.Dead && t.Crop != "" && t.K == sim.Tilled }) {
+		if g.S.At(t[0], t[1]).Wet || f.weary() {
+			continue
+		}
+		if g.S.Water == 0 {
+			if !f.Hold("binh_tuoi") || !f.Travel("nong_trai", "gieng") {
+				return
+			}
+			f.Press(scene.BOk)
+			if g.S.Water == 0 {
+				f.fail("the well gives no water")
+				return
+			}
+		}
+		f.Work(t[0], t[1], "binh_tuoi")
+	}
+}
+
+// weary eats when strength is low, and says when nothing helps any more.
+func (f *Farmer) weary() bool {
+	g := f.G
+	if g.S.Stam > 8 {
+		return false
+	}
+	best := -1
+	for i, b := range g.S.Bag[:8] {
+		if it := g.DB.Items[b.ID]; b.N > 0 && it.Heal > 0 && (best < 0 || it.Price < g.DB.Items[g.S.Bag[best].ID].Price) {
+			best = i
+		}
+	}
+	if best < 0 {
+		return g.S.Stam < 3
+	}
+	f.do(scene.Input{Slot: best + 1})
+	f.Press(scene.BAlt)
+	f.Press(scene.BAlt)
+	return false
+}
+
+// ready brings every bag of seed that can still ripen to the first eight places.
+func (f *Farmer) ready() {
+	g := f.G
+	for i := 8; i < len(g.S.Bag); i++ {
+		if !f.useful(g.S.Bag[i]) {
+			continue
+		}
+		for j := 5; j < 8; j++ {
+			if f.useful(g.S.Bag[j]) {
+				continue
+			}
+			f.Press(scene.BBag)
+			for n := 0; n < 40 && g.Look().Cur != i; n++ {
+				if g.Look().Cur/8 < i/8 {
+					f.Press(scene.BDown)
+				} else if g.Look().Cur < i {
+					f.Press(scene.BRight)
+				} else {
+					f.Press(scene.BLeft)
+				}
+			}
+			id := g.S.Bag[i].ID
+			f.do(scene.Input{Slot: j + 1})
+			f.Press(scene.BBag)
+			if g.S.Bag[j].ID != id || g.Look().Screen != "play" {
+				f.fail("the bag does not sort")
+			}
+			break
+		}
+	}
+}
+
+func (f *Farmer) useful(b sim.Stack) bool {
+	g := f.G
+	c := g.DB.Crops[strings.TrimPrefix(b.ID, "hat_")]
+	return b.N > 0 && c != nil && b.ID != c.ID && c.Grows(g.S.Season()) && g.S.Date()+c.Days <= sim.DaysInSeason
+}
+
+func (f *Farmer) plant() {
+	g := f.G
+	f.ready()
+	for k := 0; k < f.Beds; k++ {
+		seed := ""
+		for _, b := range g.S.Bag[:8] {
+			if f.useful(b) {
+				seed = b.ID
+				break
+			}
+		}
+		if seed == "" || f.weary() {
+			return
+		}
+		x, y := bed(k)
+		free := true
+		for j := -1; j <= 1; j++ {
+			for i := -1; i <= 1; i++ {
+				if t := g.S.At(x+i, y+j); t.Crop != "" && !t.Dead {
+					free = false
+				}
+			}
+		}
+		if !free {
+			continue
+		}
+		done := true
+		for j := -1; j <= 1; j++ {
+			for i := -1; i <= 1; i++ {
+				for n := 0; n < 14 && g.S.At(x+i, y+j).K != sim.Tilled; n++ {
+					tool := map[uint8]string{sim.Bare: "cuoc", sim.Weed: "liem", sim.Stone: "bua", sim.Branch: "riu", sim.Stump: "riu"}[g.S.At(x+i, y+j).K]
+					if tool == "" || f.weary() || !f.Work(x+i, y+j, tool) {
+						done = false
+						break
+					}
+				}
+			}
+		}
+		if done {
+			f.Work(x, y, seed)
+			if g.S.At(x, y).Crop == "" {
+				f.fail("a sown bed stays empty")
+			}
+		}
+	}
+}
+
+// clear breaks up to n strokes of rubbish.
+func (f *Farmer) clear(n int) {
+	g := f.G
+	for _, t := range f.Tiles(func(t *sim.Tile) bool { return t.K == sim.Stone || t.K == sim.Branch || t.K == sim.Weed }) {
+		if n--; n < 0 || g.S.Stam < 30 && n < 100 || g.S.Clock() > 21*60 || g.S.Weather != "nang" {
+			return
+		}
+		f.Work(t[0], t[1], map[uint8]string{sim.Weed: "liem", sim.Stone: "bua", sim.Branch: "riu"}[g.S.At(t[0], t[1]).K])
+	}
+}
+
+func (f *Farmer) ship() {
+	g := f.G
+	any := false
+	for _, b := range g.S.Bag {
+		any = any || b.N > 0 && sells(g.DB.Items[b.ID])
+	}
+	if !any || !f.Travel("nong_trai", "thung") {
+		return
+	}
+	f.Press(scene.BOk)
+	if f.G.Look().Screen != "bag" {
+		f.fail("the bin does not open")
+		return
+	}
+	for i := range g.S.Bag {
+		if b := g.S.Bag[i]; b.N > 0 && sells(g.DB.Items[b.ID]) {
+			for n := 0; n < 60 && g.Look().Cur != i; n++ {
+				switch c := g.Look().Cur; {
+				case c/6 < i/6:
+					f.Press(scene.BDown)
+				case c/6 > i/6:
+					f.Press(scene.BUp)
+				case c < i:
+					f.Press(scene.BRight)
+				default:
+					f.Press(scene.BLeft)
+				}
+			}
+			f.Press(scene.BOk)
+			if g.S.Bag[i].N > 0 {
+				f.fail("%s cannot be put in the bin", b.ID)
+			}
+		}
+	}
+	f.Press(scene.BBack)
+}
+
+func sells(i *data.Item) bool {
+	switch i.Kind {
+	case "nong_san", "hoa", "qua", "hai", "vat_lieu":
+		return i.Price > 0
+	}
+	return false
+}
+
+// best chooses the seed that pays most a day for what is left of the season.
+func (f *Farmer) best(goods []string) string {
+	g := f.G
+	left := sim.DaysInSeason - g.S.Date()
+	top, id := 0., ""
+	for _, i := range goods {
+		c := g.DB.Crops[strings.TrimPrefix(i, "hat_")]
+		if c == nil || c.Grass || !c.Grows(g.S.Season()) || c.Days >= left || c.SeedCost > g.S.Money {
+			continue
+		}
+		n := 1
+		days := c.Days
+		if c.Again > 0 {
+			n += (left - c.Days) / c.Again
+			days = left
+		}
+		if v := float64(n*c.Price*9-c.SeedCost) / float64(days); v > top {
+			top, id = v, i
+		}
+	}
+	return id
+}
+
+// town buys seed when the shop is open and talks to whoever is about.
+func (f *Farmer) town() {
+	g := f.G
+	need := 0
+	for k := 0; k < f.Beds; k++ {
+		if x, y := bed(k); g.S.At(x, y).Crop == "" {
+			need++
+		}
+	}
+	for _, b := range g.S.Bag {
+		if strings.HasPrefix(b.ID, "hat_") {
+			need -= b.N
+		}
+	}
+	if sh := g.DB.Shops["tap_hoa"]; need > 0 && g.S.Season() != 3 && g.S.Date() < 26 && g.S.Weekday() != 6 && g.S.Money > 60 {
+		f.Travel("lang_giua", "san5")
+		for g.S.Clock() < 8*60 {
+			f.Wait(30)
+		}
+		if g.S.Open(sh) && f.Travel("tap_hoa", "khach") {
+			f.shop(need)
+		}
+	}
+	f.visit(4)
+	if m := [5]string{"lang_giua", "xom_nghe", "xom_tren", "ben_thuyen", "quan_ba_noi"}[g.S.Day%5]; f.Travel(m, "") {
+		f.visit(8)
+	}
+}
+
+// visit talks to the n nearest people of this map who have not been greeted today.
+func (f *Farmer) visit(n int) {
+	g := f.G
+	tried := map[string]bool{}
+	for ; n > 0 && g.S.Clock() < 17*60; n-- {
+		var best *world.Actor
+		bd := 1e18
+		for _, a := range g.W.Here(g.W.Me.Map) {
+			if d := math.Hypot(a.X-g.W.Me.X, a.Y-g.W.Me.Y); d < bd && !g.S.Rel(a.P.ID).Talked && !tried[a.P.ID] {
+				best, bd = a, d
+			}
+		}
+		if best == nil {
+			return
+		}
+		tried[best.P.ID] = true
+		if f.Greet(best.P.ID) {
+			f.Visited[best.P.ID]++
+		}
+	}
+}
+
+func (f *Farmer) shop(need int) {
+	g := f.G
+	f.Press(scene.BOk)
+	f.Hush(func(p []string) int { return 0 })
+	if g.Look().Screen != "shop" {
+		f.fail("the shop does not open")
+		return
+	}
+	for need > 0 {
+		id := f.best(g.Look().Picks)
+		if id == "" {
+			break
+		}
+		for n := 0; n < 60; n++ {
+			q := g.Look()
+			if q.Picks[q.Cur] == id {
+				break
+			}
+			want := 0
+			for i, p := range q.Picks {
+				if p == id {
+					want = i
+				}
+			}
+			switch {
+			case q.Cur/2 < want/2:
+				f.Press(scene.BDown)
+			case q.Cur/2 > want/2:
+				f.Press(scene.BUp)
+			case q.Cur < want:
+				f.Press(scene.BRight)
+			default:
+				f.Press(scene.BLeft)
+			}
+		}
+		had, money := g.S.Has(id), g.S.Money
+		f.Press(scene.BOk)
+		f.Press(scene.BOk)
+		if g.S.Has(id) != had+1 || g.S.Money >= money {
+			f.fail("buying %s does nothing", id)
+			break
+		}
+		need--
+	}
+	for i := 0; i < 5 && g.Look().Screen == "shop"; i++ {
+		f.Press(scene.BBack)
+	}
+	f.Hush(nil)
+	if g.Look().Screen != "play" {
+		f.fail("the shop does not close")
+	}
+}
+
+// Greet walks up to a person and hears him out.
+func (b *Bot) Greet(id string) bool {
+	g := b.G
+	a := g.W.ByID[id]
+	for try := 0; try < 4; try++ {
+		if a.Away || a.Map != g.W.Me.Map {
+			return false
+		}
+		if q := g.W.Someone(17); q == a {
+			b.Press(scene.BOk)
+			b.Hush(func(p []string) int {
+				if len(p) == 3 {
+					return 1
+				}
+				return len(p) - 1
+			})
+			return true
+		}
+		m := g.W.Maps[a.Map]
+		x, y, ok := a.X, a.Y+15, false
+		for _, o := range [4][2]float64{{0, 15}, {15, 0}, {-15, 0}, {0, -14}} {
+			if m.Free(a.X+o[0], a.Y+o[1]) {
+				x, y, ok = a.X+o[0], a.Y+o[1], true
+				break
+			}
+		}
+		if !ok || !b.Go(x, y) || g.W.Me.Map != a.Map {
+			return false
+		}
+		if dx, dy := a.X-g.W.Me.X, a.Y-g.W.Me.Y; dx*dx > dy*dy {
+			b.Face(map[bool]world.Dir{true: world.Right, false: world.Left}[dx > 0])
+		} else {
+			b.Face(map[bool]world.Dir{true: world.Down, false: world.Up}[dy > 0])
+		}
+	}
+	return false
+}
+
+func (f *Farmer) sleep() {
+	g := f.G
+	day := g.S.Day
+	if !f.Travel("nha_minh", "giuong") {
+		f.fail("cannot reach the bed")
+	}
+	f.Press(scene.BOk)
+	f.Hush(func([]string) int { return 0 })
+	for i := 0; i < 900 && g.Look().Screen != "play"; i++ {
+		switch g.Look().Screen {
+		case "talk":
+			f.Hush(nil)
+		default:
+			f.Press(scene.BOk)
+			f.Wait(4)
+		}
+	}
+	if g.S.Day == day {
+		f.fail("the night does not come")
+		g.S.Sleep(false)
+		g.W.Morning()
+	}
+	f.Money = append(f.Money, g.S.Money)
+}

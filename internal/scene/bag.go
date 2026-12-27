@@ -67,6 +67,11 @@ func (b *bag) Update(g *Game) {
 		}
 	}
 	b.move(g)
+	if i := in.Slot - 1; i >= 0 && i < 8 && b.cur < 100 && b.hold < 0 { // a number key brings the thing to that place
+		s := g.S.Bag
+		s[i], s[b.cur] = s[b.cur], s[i]
+		g.Snd.Play("dat")
+	}
 	switch {
 	case g.hit(BOk):
 		b.press(g, in.Click)
