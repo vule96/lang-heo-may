@@ -1,6 +1,9 @@
 package sim
 
-import "math/rand/v2"
+import (
+	"heomay/internal/data"
+	"math/rand/v2"
+)
 
 // The ploughland, in map tiles: art/ban_do.py draws the same rectangle.
 const FieldX, FieldY, FieldW, FieldH = 7, 24, 35, 23
@@ -17,7 +20,43 @@ const (
 	Tilled
 	Fence
 	Sapling // a fruit tree, growing or grown
+	StoneFence
+	CaneFence
+	Boulder // needs a golden hammer
 )
+
+// Plot is a piece of ploughland: the field of the farm, or the bed in the greenhouse.
+type Plot struct {
+	X, Y, W, H int // in map tiles
+	T          []Tile
+	Glass      bool // no season and no weather comes in
+}
+
+// GlassX and its fellows are the bed in the greenhouse: art/phong.py draws the same rectangle.
+const GlassX, GlassY, GlassW, GlassH = 2, 5, 15, 8
+
+// Plot of a map, nil where nothing can be ploughed.
+func (s *State) Plot(m string) *Plot {
+	switch m {
+	case "nong_trai":
+		return &Plot{FieldX, FieldY, FieldW, FieldH, s.Tiles, false}
+	case "nha_kinh":
+		return &Plot{GlassX, GlassY, GlassW, GlassH, s.Glass, true}
+	}
+	return nil
+}
+
+// At returns the tile under map tile x, y, or nil outside.
+func (p *Plot) At(x, y int) *Tile {
+	if p == nil {
+		return nil
+	}
+	x, y = x-p.X, y-p.Y
+	if x < 0 || y < 0 || x >= p.W || y >= p.H {
+		return nil
+	}
+	return &p.T[y*p.W+x]
+}
 
 type Tile struct {
 	K    uint8  `json:"k,omitempty"`
@@ -31,18 +70,31 @@ type Tile struct {
 	Hits uint8  `json:"h,omitempty"`
 }
 
-// At returns the tile under map tile x, y, or nil outside the field.
-func (s *State) At(x, y int) *Tile {
-	x, y = x-FieldX, y-FieldY
-	if x < 0 || y < 0 || x >= FieldW || y >= FieldH {
-		return nil
-	}
-	return &s.Tiles[y*FieldW+x]
-}
+// At is a tile of the farm's field.
+func (s *State) At(x, y int) *Tile { return s.Plot("nong_trai").At(x, y) }
 
 // Solid tiles stop the feet.
 func (t *Tile) Solid() bool {
-	return t.K == Stone || t.K == Stump || t.K == Rock || t.K == BigStump || t.K == Fence || t.K == Sapling || t.Crop == "bap" && t.Age > 6
+	switch t.K {
+	case Stone, Stump, Rock, BigStump, Boulder, Sapling:
+		return true
+	}
+	return t.Fenced() || t.Crop == "bap" && t.Age > 6
+}
+
+func (t *Tile) Fenced() bool { return t.K == Fence || t.K == StoneFence || t.K == CaneFence }
+
+// fences by the thing they are built of.
+var fences = map[string]uint8{"rao": Fence, "rao_da": StoneFence, "rao_tre": CaneFence}
+
+// Build sets a fence on bare ground.
+func (p *Plot) Build(id string, x, y int) bool {
+	t := p.At(x, y)
+	if t == nil || t.K != Bare || fences[id] == 0 {
+		return false
+	}
+	t.K = fences[id]
+	return true
 }
 
 func (s *State) wildField() {
@@ -66,6 +118,9 @@ func (s *State) wildField() {
 			k = Stump
 		case n < 51:
 			k = Rock
+			if r.IntN(6) == 0 {
+				k = Boulder
+			}
 		case n < 53:
 			k = BigStump
 		}
@@ -73,26 +128,14 @@ func (s *State) wildField() {
 	}
 }
 
-// Work is what one stroke did: a sound, things to pick up, a remark.
-type Work struct {
-	Sound string
-	Give  []Stack
-	Say   string
-	Hit   bool // something broke or changed
-}
-
-// Use swings a tool at a tile. The caller has already played the motion.
-func (s *State) Use(tool string, x, y int) Work {
-	t := s.At(x, y)
+// strike works one tile with a tool.
+func (p *Plot) strike(s *State, tool string, power, x, y int) Work {
+	t := p.At(x, y)
 	if tool == "binh_tuoi" {
 		return s.pour(t)
 	}
 	if t == nil {
-		return Work{Sound: "vung"}
-	}
-	cost := map[string]int{"cuoc": 2, "liem": 1, "riu": 2, "bua": 2}[tool]
-	if !s.Spend(cost) {
-		return Work{Say: "Tay chân rã rời, không nhấc nổi nữa."}
+		return Work{}
 	}
 	switch tool {
 	case "cuoc":
@@ -127,15 +170,19 @@ func (s *State) Use(tool string, x, y int) Work {
 			t.K = Bare
 			return Work{Sound: "riu", Hit: true, Give: []Stack{{"go", 1, 0}}}
 		case Stump:
-			return s.chop(t, "riu", 4, Stack{"go", 6, 0})
+			return t.chop("riu", power, 4, Stack{"go", 6, 0})
 		case BigStump:
-			if s.Tools["riu"] < 2 {
+			if s.Tools["riu"] < data.Silver {
 				return Work{Sound: "cham", Say: "Gốc này to quá. Chắc phải rìu bạc."}
 			}
-			return s.chop(t, "riu", 6, Stack{"go", 14, 0})
-		case Fence:
+			return t.chop("riu", power, 6, Stack{"go", 14, 0})
+		case Fence, CaneFence:
+			give := "rao"
+			if t.K == CaneFence {
+				give = "rao_tre"
+			}
 			t.K = Bare
-			return Work{Sound: "riu", Hit: true, Give: []Stack{{"rao", 1, 0}}}
+			return Work{Sound: "riu", Hit: true, Give: []Stack{{give, 1, 0}}}
 		}
 	case "bua":
 		switch t.K {
@@ -143,10 +190,18 @@ func (s *State) Use(tool string, x, y int) Work {
 			t.K = Bare
 			return Work{Sound: "bua", Hit: true, Give: []Stack{{"da", 1, 0}}}
 		case Rock:
-			if s.Tools["bua"] < 2 {
+			if s.Tools["bua"] < data.Silver {
 				return Work{Sound: "cham", Say: "Đá cứng quá, búa dội ngược lên. Chắc phải búa bạc."}
 			}
-			return s.chop(t, "bua", 6, Stack{"da", 10, 0})
+			return t.chop("bua", power, 6, Stack{"da", 10, 0})
+		case Boulder:
+			if s.Tools["bua"] < data.Gold {
+				return Work{Sound: "cham", Say: "Tảng này lì như ông Nghé. Phải búa vàng mới nứt."}
+			}
+			return t.chop("bua", power, 9, Stack{"da", 24, 0})
+		case StoneFence:
+			t.K = Bare
+			return Work{Sound: "bua", Hit: true, Give: []Stack{{"rao_da", 1, 0}}}
 		case Tilled:
 			if t.Crop == "" {
 				*t = Tile{}
@@ -154,11 +209,12 @@ func (s *State) Use(tool string, x, y int) Work {
 			}
 		}
 	}
-	return Work{Sound: "vung"}
+	return Work{}
 }
 
-func (s *State) chop(t *Tile, snd string, hits int, give Stack) Work {
-	t.Hits += uint8(1 + s.Tools[snd])
+// chop wears a stump or a rock down.
+func (t *Tile) chop(snd string, power, hits int, give Stack) Work {
+	t.Hits += uint8(power)
 	if int(t.Hits) < hits {
 		return Work{Sound: snd, Hit: true}
 	}
@@ -170,14 +226,11 @@ func (s *State) chop(t *Tile, snd string, hits int, give Stack) Work {
 func (s *State) CanSize() int { return 20 + 15*s.Tools["binh_tuoi"] }
 
 func (s *State) pour(t *Tile) Work {
-	if s.Water <= 0 {
-		return Work{Sound: "can", Say: "Bình cạn rồi. Múc nước ở giếng hoặc ở ao."}
-	}
-	if !s.Spend(1) {
-		return Work{Say: "Tay chân rã rời, không nhấc nổi nữa."}
+	if t == nil || s.Water <= 0 {
+		return Work{Sound: "tuoi"}
 	}
 	s.Water--
-	if t != nil && (t.K == Tilled || t.K == Sapling) && !t.Wet {
+	if (t.K == Tilled || t.K == Sapling) && !t.Wet {
 		t.Wet = true
 		s.Count["water"]++
 		return Work{Sound: "tuoi", Hit: true}
@@ -186,14 +239,14 @@ func (s *State) pour(t *Tile) Work {
 }
 
 // Sow scatters a bag over the three by three tiles around the middle one. It returns how many took.
-func (s *State) Sow(crop string, x, y int) (n int, why string) {
+func (s *State) Sow(p *Plot, crop string, x, y int) (n int, why string) {
 	c := s.db.Crops[crop]
-	if !c.Grows(s.Season()) {
+	if !p.Glass && !c.Grows(s.Season()) {
 		return 0, "Mùa này gieo " + lowerFirst(c.Name) + " không lên được."
 	}
 	for j := -1; j <= 1; j++ {
 		for i := -1; i <= 1; i++ {
-			if t := s.At(x+i, y+j); t != nil && t.K == Tilled && t.Crop == "" {
+			if t := p.At(x+i, y+j); t != nil && t.K == Tilled && t.Crop == "" {
 				t.Crop, t.Age, t.Care, t.Ripe, t.Dead = crop, 0, 0, false, false
 				n++
 			}
@@ -207,14 +260,14 @@ func (s *State) Sow(crop string, x, y int) (n int, why string) {
 }
 
 // Plant sets a sapling on bare or tilled ground with a free ring around it.
-func (s *State) Plant(fruit string, x, y int) string {
-	t := s.At(x, y)
+func (p *Plot) Plant(fruit string, x, y int) string {
+	t := p.At(x, y)
 	if t == nil || t.K != Bare && (t.K != Tilled || t.Crop != "") {
 		return "Trồng cây ở chỗ đất trống trong ruộng."
 	}
 	for j := -1; j <= 1; j++ {
 		for i := -1; i <= 1; i++ {
-			if q := s.At(x+i, y+j); q == nil || q.K == Sapling {
+			if q := p.At(x+i, y+j); q == nil || q.K == Sapling {
 				return "Cây lớn cần một ô trống quanh gốc."
 			}
 		}
@@ -224,8 +277,8 @@ func (s *State) Plant(fruit string, x, y int) string {
 }
 
 // Fertilize spreads one bag of compost.
-func (s *State) Fertilize(x, y int) bool {
-	t := s.At(x, y)
+func (p *Plot) Fertilize(x, y int) bool {
+	t := p.At(x, y)
 	if t == nil || t.K != Tilled && t.K != Sapling || t.Fert >= 3 {
 		return false
 	}
@@ -234,8 +287,8 @@ func (s *State) Fertilize(x, y int) bool {
 }
 
 // Pick takes a ripe crop or fruit. ok is false when there is nothing to pick.
-func (s *State) Pick(x, y int) (st Stack, ok bool) {
-	t := s.At(x, y)
+func (s *State) Pick(p *Plot, x, y int) (st Stack, ok bool) {
+	t := p.At(x, y)
 	if t == nil || !t.Ripe || t.Dead {
 		return st, false
 	}
@@ -312,30 +365,32 @@ func (t *Tile) Grown() bool { return t.K == Sapling && t.Age >= fruitDays }
 // grow is the night: watered plants get a day older, dry ones wait, weeds come back.
 func (s *State) grow() {
 	r := s.Rand()
-	se := s.Season()
-	for i := range s.Tiles {
-		t := &s.Tiles[i]
-		switch {
-		case t.K == Sapling:
-			t.Age++
-			t.Ripe = t.Age >= fruitDays && s.db.Fruits[t.Crop].Season == se
-		case t.Crop != "" && !t.Dead:
-			c := s.db.Crops[t.Crop]
-			if t.Wet || c.Grass {
+	for _, p := range []*Plot{s.Plot("nong_trai"), s.Plot("nha_kinh")} {
+		for i := range p.T {
+			t := &p.T[i]
+			switch {
+			case t.K == Sapling:
 				t.Age++
-				if t.Wet {
-					t.Care++
+				t.Ripe = t.Age >= fruitDays && (p.Glass || s.db.Fruits[t.Crop].Season == s.Season())
+			case t.Crop != "" && !t.Dead:
+				c := s.db.Crops[t.Crop]
+				if t.Wet || c.Grass {
+					t.Age++
+					if t.Wet {
+						t.Care++
+					}
 				}
+				t.Ripe = t.Age >= c.Days
+			case p.Glass:
+			case t.K == Bare && s.Season() != 3 && r.IntN(260) == 0:
+				t.K = Weed
+			case t.K == Bare && r.IntN(2200) == 0:
+				t.K = Stone
+			case t.K == Tilled && t.Crop == "" && !t.Wet && r.IntN(9) == 0:
+				*t = Tile{} // unused soil settles again
 			}
-			t.Ripe = t.Age >= c.Days
-		case t.K == Bare && se != 3 && r.IntN(260) == 0:
-			t.K = Weed
-		case t.K == Bare && r.IntN(2200) == 0:
-			t.K = Stone
-		case t.K == Tilled && t.Crop == "" && !t.Wet && r.IntN(9) == 0:
-			*t = Tile{} // unused soil settles again
+			t.Wet = false
 		}
-		t.Wet = false
 	}
 }
 
@@ -356,13 +411,17 @@ func (s *State) newSeason() {
 	}
 }
 
-func (s *State) soak() {
+// soak waters the field: all of it, or only the half that the ditch reaches.
+func (s *State) soak(half bool) {
 	for i := range s.Tiles {
-		if t := &s.Tiles[i]; t.K == Tilled || t.K == Sapling {
+		if t := &s.Tiles[i]; (t.K == Tilled || t.K == Sapling) && (!half || i%FieldW >= DitchX) {
 			t.Wet = true
 		}
 	}
 }
+
+// DitchX is the first column of the field that the water wheel waters.
+const DitchX = 18
 
 // wreck is a storm night: some crops flattened, some fences down, branches everywhere.
 func (s *State) wreck() {
@@ -374,7 +433,7 @@ func (s *State) wreck() {
 		case t.K == Tilled && t.Crop != "" && !t.Dead && r.IntN(100) < 9:
 			t.Dead, t.Ripe = true, false
 			n++
-		case t.K == Fence && r.IntN(100) < 25:
+		case t.K == Fence && r.IntN(100) < 25 || t.K == CaneFence && r.IntN(100) < 40:
 			t.K = Branch
 			n++
 		case t.K == Bare && r.IntN(100) < 6:

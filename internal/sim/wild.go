@@ -1,0 +1,110 @@
+package sim
+
+import "heomay/internal/data"
+
+// Find is a thing lying somewhere in the open, in pixels of its map.
+type Find struct {
+	Map  string `json:"m"`
+	X, Y int
+	ID   string `json:"i"`
+}
+
+// lots is how many things a map offers each morning.
+var lots = map[string]int{"rung": 9, "nui": 7, "doi_che": 6, "ben_thuyen": 6, "xom_tren": 3, "xom_nghe": 3, "lang_giua": 3, "nong_trai": 2}
+
+// scatter lays out what can be picked today.
+func (s *State) scatter() {
+	r := s.Rand()
+	s.Finds = s.Finds[:0]
+	for _, id := range []string{"rung", "nui", "doi_che", "ben_thuyen", "xom_tren", "xom_nghe", "lang_giua", "nong_trai"} {
+		m := s.db.Maps[id]
+		var l []data.Lode
+		for _, f := range s.db.Forage {
+			if in(f.Maps, id) && inInts(f.Season, s.Season()) && (f.Sky == "" || s.Wet()) {
+				l = append(l, data.Lode{ID: f.ID + "|" + f.Ground, To: 1, Weight: f.Weight})
+			}
+		}
+		if m == nil || len(l) == 0 {
+			continue
+		}
+		for i := 0; i < lots[id]; i++ {
+			q := pick(r, l, 0)
+			thing, ground := q[:len(q)-2], q[len(q)-1]
+			for try := 0; try < 40; try++ {
+				x, y := 1+r.IntN(m.W-2), 2+r.IntN(m.H-3)
+				if m.Ground[y][x] != ground || id == "nong_trai" && s.At(x, y) != nil || !open2(m, x, y) || s.near(id, x*16+8, y*16+12, 30) >= 0 {
+					continue
+				}
+				s.Finds = append(s.Finds, Find{id, x*16 + 8, y*16 + 12, thing})
+				break
+			}
+		}
+	}
+}
+
+func inInts(l []int, v int) bool {
+	for _, x := range l {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+// open2: the tile and the one below it are free to step on.
+func open2(m *data.Map, x, y int) bool {
+	for j := 0; j < 4; j++ {
+		for i := 0; i < 2; i++ {
+			if m.Block[min(len(m.Block)-1, y*2+j)][x*2+i] == '#' {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func (s *State) near(m string, x, y, reach int) int {
+	best, bd := -1, reach*reach
+	for i, f := range s.Finds {
+		if f.Map == m {
+			if dx, dy := f.X-x, f.Y-y; dx*dx+dy*dy < bd {
+				best, bd = i, dx*dx+dy*dy
+			}
+		}
+	}
+	return best
+}
+
+// FindAt is the thing on the ground close to a point, or nil.
+func (s *State) FindAt(m string, x, y int) *Find {
+	if i := s.near(m, x, y, 15); i >= 0 {
+		return &s.Finds[i]
+	}
+	return nil
+}
+
+// Gather picks it up.
+func (s *State) Gather(f *Find) bool {
+	if s.Add(f.ID, 1, 0) > 0 {
+		return false
+	}
+	s.Count["hai"]++
+	s.Count["gap:"+f.ID]++
+	for i := range s.Finds {
+		if &s.Finds[i] == f {
+			s.Finds = append(s.Finds[:i], s.Finds[i+1:]...)
+			break
+		}
+	}
+	return true
+}
+
+// Net puts an insect in the bag.
+func (s *State) Net(b *data.Bug) bool {
+	if s.Add(b.ID, 1, 0) > 0 {
+		return false
+	}
+	s.Count["bat:"+b.ID]++
+	s.Count["con_trung"]++
+	return true
+}

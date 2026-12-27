@@ -58,6 +58,20 @@ type State struct {
 	Earned   int            // over all time
 	TV       int            // instalment of the serial already seen
 
+	Order   *Order         // a tool at the smith's
+	Job     *Job           // what the carpenters build
+	Built   string         // finished last night, told in the morning
+	Fridge  []Stack        // comes with the kitchen
+	Rack    []Stack        // tools only
+	Jars    []Jar          // for pickles, wine, jam and tea
+	Glass   []Tile         // the bed in the greenhouse
+	Finds   []Find         // what lies about in the open today
+	Pond    map[string]int // fish in the farm's pond
+	PondFed int            // days of food left in it
+	Rooms   []Placed       // furniture
+	Paint   [3]int         // colours of walls, floor and roof
+	floors  map[string]*Floor
+
 	db *data.DB
 }
 
@@ -76,6 +90,8 @@ func New(db *data.DB, name, farm string, seed uint64) *State {
 	s.Add("hat_cu_cai", 2, 0)
 	s.Tomorrow = "nang"
 	s.wildField()
+	s.Attach(db)
+	s.scatter()
 	return s
 }
 
@@ -88,19 +104,29 @@ func (s *State) Attach(db *data.DB) {
 	if s.Count == nil {
 		s.Count = map[string]int{}
 	}
+	if s.Pond == nil {
+		s.Pond = map[string]int{}
+	}
+	for l, n := range map[*[]Stack]int{&s.Fridge: 24, &s.Rack: 16} { // both came with the second version of the game
+		if len(*l) == 0 {
+			*l = make([]Stack, n)
+		}
+	}
+	if len(s.Jars) == 0 {
+		s.Jars = make([]Jar, 1)
+	}
 	if len(s.Tiles) != FieldW*FieldH {
 		t := make([]Tile, FieldW*FieldH)
 		copy(t, s.Tiles)
 		s.Tiles = t
 	}
-	keep := s.Bag[:0]
-	for _, b := range s.Bag { // things that no longer exist become empty slots
-		if b.N > 0 && db.Items[b.ID] == nil {
-			b = Stack{}
+	for _, l := range [][]Stack{s.Bag, s.Chest, s.Fridge, s.Rack} {
+		for k := range l { // things that no longer exist become empty slots
+			if l[k].N > 0 && db.Items[l[k].ID] == nil {
+				l[k] = Stack{}
+			}
 		}
-		keep = append(keep, b)
 	}
-	s.Bag = keep
 	s.Version = Version
 }
 
@@ -405,6 +431,18 @@ func (s *State) canBuy(id string) bool {
 		return len(s.Bag) < 32
 	case "gui_song":
 		return len(s.Bag) == 32
+	case "ruong_lim":
+		return len(s.Chest) < 120
+	case "tu_lanh_lon":
+		return s.Count["nha"] > 0 && len(s.Fridge) < 72
+	case "kho_do":
+		return len(s.Rack) < 32
+	case "chum_sanh":
+		return len(s.Jars) < 6
+	case "bep_chao", "bep_lo", "bep_xay":
+		return s.Count["nha"] > 0 && s.Count["bep:"+id[4:]] == 0
+	case "vot":
+		return s.Has("vot") == 0
 	case "sao_mai": // there is only one to be had for money
 		return s.Count["mua:sao_mai"] == 0
 	}
@@ -418,7 +456,8 @@ func (s *State) Buy(g Good, n int) string {
 	}
 	if g.Item.Kind == "nang_cap" {
 		s.Money -= g.Cost
-		s.Bag = append(s.Bag, make([]Stack, 8)...)
+		s.upgrade(g.Item.ID)
+		s.Count["mua:"+g.Item.ID]++
 		return ""
 	}
 	if s.Room(g.Item.ID, 0) < n {
@@ -514,15 +553,20 @@ func (s *State) Sleep(faint bool) {
 		s.Tired = max(0, s.Tired-max(5, 45-10*late))
 	}
 	s.grow()
+	s.Built = ""
 	s.Day++
+	s.night(s.Rand())
 	s.Min = Morning
 	s.Weather, s.Tomorrow = s.Tomorrow, s.roll(s.Day+1)
 	if s.Date() == 1 {
 		s.newSeason()
 	}
 	if s.Wet() {
-		s.soak()
+		s.soak(false)
+	} else if s.Count["xay:guong"] > 0 && s.Season() != 3 {
+		s.soak(true)
 	}
+	s.scatter()
 	if s.Storm() {
 		s.wreck()
 		s.Count["wreck_day"] = s.Day + 1

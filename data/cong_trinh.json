@@ -1,0 +1,9 @@
+[
+  {"id": "nha2", "ten": "Nhà bậc 2: thêm bếp", "go": 150, "da": 0, "gia": 3000, "ngay": 4, "can": "", "mo_ta": "Gian nhà rộng hơn, có bếp và tủ lạnh. Có bếp là nấu ăn được."},
+  {"id": "nha3", "ten": "Nhà bậc 3: gian lớn", "go": 300, "da": 0, "gia": 8000, "ngay": 5, "can": "nha2", "mo_ta": "Gian lớn, giường đôi. Đủ chỗ cho hai người."},
+  {"id": "nha4", "ten": "Nhà bậc 4: phòng cho con", "go": 500, "da": 0, "gia": 18000, "ngay": 6, "can": "nha3", "mo_ta": "Thêm một phòng nhỏ có nôi."},
+  {"id": "phong_tam", "ten": "Phòng tắm", "go": 150, "da": 60, "gia": 4000, "ngay": 3, "can": "nha2", "mo_ta": "Bồn gỗ nước nóng ngay trong nhà. Mỗi ngày ngâm một lần cho lại sức."},
+  {"id": "nha_kinh", "ten": "Nhà kính", "go": 200, "da": 150, "gia": 30000, "ngay": 6, "can": "", "mo_ta": "Trồng được mọi mùa, bão không vào."},
+  {"id": "guong", "ten": "Mương và guồng nước", "go": 180, "da": 120, "gia": 15000, "ngay": 5, "can": "", "mo_ta": "Mỗi sáng nước ao tự chảy vào nửa ruộng phía ao."},
+  {"id": "ao", "ten": "Ao cá đào rộng", "go": 0, "da": 100, "gia": 6000, "ngay": 4, "can": "", "mo_ta": "Thả được nhiều cá gấp ba, có cầu ao để đứng câu."}
+]

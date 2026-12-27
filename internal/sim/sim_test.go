@@ -16,24 +16,24 @@ func farm(t *testing.T) *State {
 
 func TestTurnipsFromSeedToMoney(t *testing.T) {
 	s := farm(t)
-	x, y := FieldX+14, FieldY+2
+	f, x, y := s.Plot("nong_trai"), FieldX+14, FieldY+2
 	for j := -1; j <= 1; j++ {
 		for i := -1; i <= 1; i++ {
 			s.At(x+i, y+j).K = Bare
-			s.Use("cuoc", x+i, y+j)
+			s.Swing(f, "cuoc", 0, x+i, y+j, 0, 1)
 		}
 	}
-	if n, why := s.Sow("cu_cai", x, y); n != 9 {
+	if n, why := s.Sow(f, "cu_cai", x, y); n != 9 {
 		t.Fatal(n, why)
 	}
-	if n, why := s.Sow("ca_chua", x, y); n != 0 || why == "" {
+	if n, why := s.Sow(f, "ca_chua", x, y); n != 0 || why == "" {
 		t.Fatal("tomatoes in spring")
 	}
 	for d := 0; d < 5; d++ {
 		s.Water = 20
 		for j := -1; j <= 1; j++ {
 			for i := -1; i <= 1; i++ {
-				s.Use("binh_tuoi", x+i, y+j)
+				s.Swing(f, "binh_tuoi", 0, x+i, y+j, 0, 1)
 			}
 		}
 		s.Sleep(false)
@@ -41,7 +41,7 @@ func TestTurnipsFromSeedToMoney(t *testing.T) {
 	got := 0
 	for j := -1; j <= 1; j++ {
 		for i := -1; i <= 1; i++ {
-			if _, ok := s.Pick(x+i, y+j); ok {
+			if _, ok := s.Pick(f, x+i, y+j); ok {
 				got++
 			}
 		}

@@ -1,0 +1,16 @@
+[
+  {"id": "vong_thach_anh", "ten": "Vòng thạch anh", "can": {"thach_anh": 2, "quang_bac": 1}, "cong": 400, "gia": 380, "mo_ta": "Trong như nước suối đầu nguồn."},
+  {"id": "nhan_ma_nao", "ten": "Nhẫn mã não", "can": {"ma_nao": 2, "quang_bac": 1}, "cong": 500, "gia": 470, "mo_ta": "Vân đỏ quấn quanh ngón tay."},
+  {"id": "tram_ho_phach", "ten": "Trâm hổ phách", "can": {"ho_phach": 2, "quang_dong": 2}, "cong": 600, "gia": 560, "mo_ta": "Có con kiến nhỏ ngủ bên trong."},
+  {"id": "vong_hoang_ngoc", "ten": "Vòng cổ hoàng ngọc", "can": {"hoang_ngoc": 2, "quang_vang": 1}, "cong": 800, "gia": 760, "mo_ta": "Đeo vào thấy nắng."},
+  {"id": "hoa_tai_ngoc_bich", "ten": "Hoa tai ngọc bích", "can": {"ngoc_bich": 2, "quang_bac": 1}, "cong": 900, "gia": 880, "mo_ta": "Xanh như lá chè non."},
+  {"id": "tram_lam_ngoc", "ten": "Trâm lam ngọc", "can": {"lam_ngoc": 2, "quang_bac": 2}, "cong": 1100, "gia": 1050, "mo_ta": "Hợp với tóc búi cao."},
+  {"id": "nhan_hong_ngoc", "ten": "Nhẫn hồng ngọc", "can": {"hong_ngoc": 2, "quang_vang": 1}, "cong": 1300, "gia": 1250, "mo_ta": "Ông Hào hỏi mua mấy lần rồi."},
+  {"id": "vong_luc_bao", "ten": "Vòng tay lục bảo", "can": {"luc_bao": 2, "quang_vang": 2}, "cong": 1600, "gia": 1600, "mo_ta": "Nặng tay, mát lạnh."},
+  {"id": "day_mat_meo", "ten": "Dây chuyền mắt mèo", "can": {"mat_meo": 2, "quang_vang": 2}, "cong": 2000, "gia": 2100, "mo_ta": "Có vệt sáng nhìn theo mình."},
+  {"id": "tram_trang", "ten": "Trâm đá trăng", "can": {"da_trang": 2, "quang_bac": 3}, "cong": 2400, "gia": 2600, "mo_ta": "Đêm rằm thì sáng lên."},
+  {"id": "nhan_kim_cuong", "ten": "Nhẫn kim cương", "can": {"kim_cuong": 2, "quang_vang": 3}, "cong": 4000, "gia": 4600, "mo_ta": "Không cần nói gì thêm."},
+  {"id": "nhan_kim_cuong_hong", "ten": "Nhẫn kim cương hồng", "can": {"kim_cuong_hong": 2, "huyen_thiet": 1}, "cong": 8000, "gia": 9800, "mo_ta": "Cả vùng có một."},
+  {"id": "vong_ngu_sac", "ten": "Vòng ngũ sắc", "can": {"thach_anh": 1, "ma_nao": 1, "ho_phach": 1, "hoang_ngoc": 1, "ngoc_bich": 1}, "cong": 2500, "gia": 2000, "do_suc": 25, "mo_ta": "Mang trong túi thì làm việc đỡ tốn sức một phần tư."},
+  {"id": "vong_da_sao", "ten": "Vòng đá sao", "can": {"da_sao": 3, "huyen_thiet": 2}, "cong": 15000, "gia": 16000, "do_suc": 50, "mo_ta": "Mang trong túi thì làm việc chỉ tốn nửa sức."}
+]

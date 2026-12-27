@@ -1,0 +1,50 @@
+{
+ "mo_thac": {"ten": "Mỏ Thác", "tang": 100, "lop": [[1, "dat"], [26, "da"], [51, "tim"], [76, "xanh"]],
+  "quang": [
+   ["than_da", 1, 60, 26],
+   ["quang_dong", 1, 70, 40],
+   ["quang_bac", 8, 100, 26],
+   ["quang_vang", 25, 100, 18],
+   ["thach_anh", 1, 100, 9],
+   ["ma_nao", 5, 100, 8],
+   ["ho_phach", 12, 100, 7],
+   ["hoang_ngoc", 20, 100, 6],
+   ["ngoc_bich", 30, 100, 5],
+   ["lam_ngoc", 40, 100, 5],
+   ["hong_ngoc", 50, 100, 4],
+   ["luc_bao", 65, 100, 3],
+   ["kim_cuong", 90, 100, 1]
+  ],
+  "dat": [
+   ["tien_co", 1, 100, 12],
+   ["manh_gom", 1, 100, 9],
+   ["than_da", 1, 100, 8],
+   ["dat_set", 1, 40, 10],
+   ["hoa_thach", 20, 100, 3],
+   ["trong_dong", 70, 100, 1]
+  ],
+  "ruong": {"10": "xu:600", "20": "mon", "30": "xu:1500", "40": "mon", "50": "sao_mai", "60": "xu:3000", "70": "mon", "80": "kim_cuong", "90": "mon", "100": "sao_mai"}},
+ "mo_ho": {"ten": "Mỏ Hồ", "tang": 255, "lop": [[1, "bang"], [51, "den"], [121, "lua"], [201, "sao"]],
+  "quang": [
+   ["quang_bac", 1, 80, 30],
+   ["quang_vang", 1, 160, 30],
+   ["huyen_thiet", 15, 255, 16],
+   ["ngoc_bich", 1, 120, 8],
+   ["lam_ngoc", 1, 160, 8],
+   ["hong_ngoc", 10, 200, 8],
+   ["luc_bao", 25, 255, 7],
+   ["mat_meo", 40, 255, 5],
+   ["da_trang", 60, 255, 5],
+   ["kim_cuong", 80, 255, 4],
+   ["kim_cuong_hong", 130, 255, 2],
+   ["da_sao", 190, 255, 2]
+  ],
+  "dat": [
+   ["tien_co", 1, 255, 12],
+   ["hoa_thach", 1, 255, 6],
+   ["manh_gom", 1, 255, 8],
+   ["trong_dong", 40, 255, 2],
+   ["quang_vang", 1, 255, 8]
+  ],
+  "ruong": {"30": "nguyen:liem", "50": "mon", "60": "nguyen:cuoc", "80": "xu:8000", "90": "nguyen:binh_tuoi", "100": "sao_mai", "120": "nguyen:riu", "140": "xu:15000", "150": "nguyen:bua", "170": "kim_cuong_hong", "180": "nguyen:can_cau", "200": "da_sao", "225": "xu:40000", "255": "sao_mai"}}
+}

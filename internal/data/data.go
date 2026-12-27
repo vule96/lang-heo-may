@@ -163,6 +163,24 @@ type DB struct {
 	Folk   []*Person
 	ShopL  []*Shop
 	Texts  map[string][]Line // television, tips, letters: anything that is only words
+
+	Tiers      []Tier
+	Tools      map[string][]*Item // a tool by tier
+	Fish       map[string]*Fish
+	FishL      []*Fish
+	Bugs       map[string]*Bug
+	BugL       []*Bug
+	Forage     []*Forage
+	Dish       map[string]*Dish
+	Dishes     []*Dish
+	Groups     map[string][]string // "@ca" -> every fish
+	GroupNames map[string]string
+	Brews      []*Brew
+	JewelL     []*Jewel
+	Projects   []*Project
+	Furn       map[string]*Furniture
+	FurnL      []*Furniture
+	Mines      map[string]*Mine
 }
 
 func read(f fs.FS, name string, v any) error {
@@ -178,7 +196,8 @@ func read(f fs.FS, name string, v any) error {
 
 // Load reads and cross-checks everything; the error lists every broken reference at once.
 func Load(f fs.FS) (*DB, error) {
-	d := &DB{FS: f, Items: map[string]*Item{}, Crops: map[string]*Crop{}, Fruits: map[string]*Fruit{}, People: map[string]*Person{}, Shops: map[string]*Shop{}, Maps: map[string]*Map{}, Texts: map[string][]Line{}}
+	d := &DB{FS: f, Items: map[string]*Item{}, Crops: map[string]*Crop{}, Fruits: map[string]*Fruit{}, People: map[string]*Person{}, Shops: map[string]*Shop{}, Maps: map[string]*Map{}, Texts: map[string][]Line{},
+		Tools: map[string][]*Item{}, Fish: map[string]*Fish{}, Bugs: map[string]*Bug{}, Dish: map[string]*Dish{}, Furn: map[string]*Furniture{}}
 	var items []*Item
 	for name, v := range map[string]any{"do_vat": &items, "cay_trong": &d.CropL, "cay_an_qua": &d.FruitL, "dan_lang": &d.Folk, "cua_hang": &d.ShopL} {
 		if err := read(f, "data/"+name+".json", v); err != nil {
@@ -209,6 +228,9 @@ func Load(f fs.FS) (*DB, error) {
 		s := SeasonNames([]int{c.Season})
 		d.Items[c.ID] = &Item{ID: c.ID, Name: c.Name, Kind: "qua", Price: c.Price, Heal: c.Heal, Desc: "Quả mùa " + s + ", hái trên cây."}
 		d.Items["cay_"+c.ID] = &Item{ID: "cay_" + c.ID, Name: "Cây " + Lower(c.Name), Kind: "cay_giong", Price: c.Cost / 10, Buy: c.Cost, Icon: "v/mam_cay", Of: c.ID, Desc: "Lớn trong 25 ngày, mùa " + s + " ngày nào cũng có quả."}
+	}
+	if err := d.work(); err != nil {
+		return nil, err
 	}
 	for i, p := range d.Folk {
 		p.Index = i
@@ -383,6 +405,7 @@ func (d *DB) check() error {
 			}
 		}
 	}
+	d.checkWork(add)
 	for id, m := range d.Maps {
 		if len(m.Ground) != m.H || len(m.Block) != m.H*2 {
 			add("map %s: wrong size", id)
