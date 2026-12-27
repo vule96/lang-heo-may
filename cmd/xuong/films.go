@@ -164,11 +164,11 @@ func stage1(f *film) {
 		label      string
 		n          int
 	}{
-		{17, 1640, "mua", "xom_nghe", "cau", "bang_tin", "Mưa xuân", 190},
-		{36, 1300, "nang", "ben_thuyen", "tu_lang_giua", "cau_tau", "Mùa hạ", 200},
-		{40, 2010, "nang", "lang_giua", "tu_ben_thuyen", "nga_tu", "Đêm hè", 210},
-		{68, 1000, "nang", "rung", "tu_xom_tren", "ghe", "Mùa thu", 210},
-		{97, 1100, "tuyet", "lang_giua", "cong", "san6", "Mùa đông", 220},
+		{17, 1640, "mua", "xom_nghe", "cau", "bang_tin", "Mưa xuân", 240},
+		{36, 1300, "nang", "ben_thuyen", "tu_lang_giua", "cau_tau", "Mùa hạ", 340},
+		{40, 1950, "nang", "lang_giua", "nga_tu", "san2", "Đêm hè", 280},
+		{68, 1000, "nang", "rung", "tu_xom_tren", "ghe", "Mùa thu", 380},
+		{97, 1100, "tuyet", "lang_giua", "cong", "san6", "Mùa đông", 380},
 	} {
 		f.at(q.day, q.at, q.w, q.m, q.a)
 		f.Label(q.label)

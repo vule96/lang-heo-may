@@ -319,6 +319,9 @@ func (p *play) look(g *Game, m *world.Map) hint {
 	x, y, tx, ty := g.front()
 	if a := g.W.Someone(17); a != nil {
 		h := hint{key: BOk, text: "Nói chuyện", x: a.X, y: a.Y - 46, do: func() { g.meet(a) }}
+		if m.Outdoor && g.S.Wet() {
+			h.y -= 8 // over the umbrella
+		}
 		if st := p.hand(g); st.N > 0 && g.itemOf(*st).Kind != "dung_cu" && !g.S.Rel(a.P.ID).Gifted {
 			h.alt = "Tặng"
 		}

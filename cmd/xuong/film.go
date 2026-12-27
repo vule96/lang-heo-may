@@ -30,6 +30,8 @@ type film struct {
 	skip   int    // frames still to be left out
 	label  string // small title over the picture
 	labelT int
+	last   *gfx.Image // the picture before a cut, which goes dark first
+	dim    int        // frames until a new shot is fully bright
 }
 
 func newFilm(db *data.DB, art *scene.Art, out string, sheet int) *film {
@@ -55,9 +57,19 @@ func newFilm(db *data.DB, art *scene.Art, out string, sheet int) *film {
 	return f
 }
 
-// Cut leaves out what the bot does until Roll: travelling, waiting.
-func (f *film) Cut()  { f.skip = 1 << 30 }
-func (f *film) Roll() { f.skip = 0 }
+// Cut leaves out what the bot does until Roll: travelling, waiting. The old shot goes dark and the new one comes up.
+func (f *film) Cut() {
+	if f.skip == 0 && f.last != nil {
+		for i := dip - 1; i >= 0; i-- {
+			f.put(f.last, i)
+		}
+	}
+	f.skip = 1 << 30
+}
+
+func (f *film) Roll() { f.skip, f.dim = 0, dip }
+
+const dip = 9 // frames to go dark, and as many to come back
 
 // Label shows a small leaf with words for some seconds.
 func (f *film) Label(s string) { f.label, f.labelT = s, 170 }
@@ -79,22 +91,36 @@ func (f *film) take() {
 		}
 		g.P.BigLeaf(320, y, f.label)
 	}
+	k := 3
+	if f.sheet > 0 {
+		k = 1
+	}
+	f.last = g.Shot(k)
+	f.put(f.last, dip-f.dim)
+	f.dim = max(0, f.dim-1)
+}
+
+// put writes one picture, light parts of dip bright, with its sound.
+func (f *film) put(s *gfx.Image, light int) {
 	f.n++
 	b := make([]byte, audio.Rate/60*8)
 	f.mix.Read(b)
 	f.sound = append(f.sound, b...)
 	if f.sheet > 0 {
 		if f.n%f.sheet == 1 {
-			f.shots = append(f.shots, g.Shot(1))
+			f.shots = append(f.shots, s)
 		}
 		return
 	}
-	s := g.Shot(3)
 	if f.rgb == nil {
 		f.rgb = make([]byte, len(s.Pix)*3)
 	}
+	var lut [256]byte
+	for i := range lut {
+		lut[i] = byte(i * light / dip)
+	}
 	for i, c := range s.Pix {
-		f.rgb[i*3], f.rgb[i*3+1], f.rgb[i*3+2] = byte(c), byte(c>>8), byte(c>>16)
+		f.rgb[i*3], f.rgb[i*3+1], f.rgb[i*3+2] = lut[byte(c)], lut[byte(c>>8)], lut[byte(c>>16)]
 	}
 	if _, err := f.pipe.Write(f.rgb); err != nil {
 		log.Fatal(err)

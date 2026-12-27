@@ -31,6 +31,7 @@ type window struct {
 	pm       []gfx.Color   // ui with premultiplied alpha
 	x, y, k  float64       // where the board lies on the screen
 	full     bool
+	seen     bool // the window has had the focus: from then on, losing it stops the clock
 }
 
 func (w *window) Update() (err error) {
@@ -39,7 +40,10 @@ func (w *window) Update() (err error) {
 			err = crash(r)
 		}
 	}()
-	w.g.Update(w.hand.read(w))
+	in := w.hand.read(w)
+	if w.seen = w.seen || ebiten.IsFocused(); !w.seen || ebiten.IsFocused() {
+		w.g.Update(in)
+	}
 	if w.hand.full {
 		w.g.Set.Full = !w.g.Set.Full
 	}

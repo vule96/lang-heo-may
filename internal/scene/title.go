@@ -19,7 +19,7 @@ type title struct {
 	logo *gfx.Image
 	mode int // 0 menu, 1 slots to open, 2 slots for a new farm, 3 names
 	slot int
-	name [2][]rune
+	name [2]entry
 	line int
 	kill bool
 }
@@ -42,7 +42,7 @@ func newTitle(g *Game) *title {
 	m := gfx.New(w, 34)
 	m.Text(g.A.F, "Làng Heo May", 3, 14, gfx.Style{Col: white, Big: true})
 	t.logo = gfx.Double(m.Whole())
-	t.name = [2][]rune{[]rune("Vũ"), []rune("Heo May")}
+	t.name = [2]entry{{text: []rune("Vũ")}, {text: []rune("Heo May")}}
 	return t
 }
 
@@ -165,27 +165,18 @@ func (t *title) type_(g *Game) {
 		return
 	}
 	n := &t.name[t.line]
-	if g.In.Rub && len(*n) > 0 { // first: Vietnamese keyboards rub out a letter and send it again with its mark
-		*n = (*n)[:len(*n)-1]
-		g.Snd.Play("chu")
-	}
-	for _, r := range g.In.Text {
-		if len(*n) < 12 && r != '\n' && g.A.F.Has(string(r)) {
-			*n = append(*n, r)
-			g.Snd.Play("chu")
-		}
-	}
+	g.write(n)
 	// letters are typed here, so only keys that are not letters steer
 	switch {
 	case g.In.Pad && g.hit(BLeft|BRight): // a pad cannot type: it leafs through names
 		l := [2][]string{{"Vũ", "Nam", "Bình", "Tí", "Long", "Sơn", "Hải", "An"}, {"Heo May", "Gió Đồng", "Ông Nội", "Bờ Tre", "Nắng Mới", "Đồng Xanh"}}[t.line]
 		k := 0
 		for i, q := range l {
-			if q == string(*n) {
+			if q == string(n.text) {
 				k = i + 1
 			}
 		}
-		*n = []rune(l[k%len(l)])
+		n.text = []rune(l[k%len(l)])
 	case g.hit(BUp|BDown) && len(g.In.Text) == 0:
 		t.line ^= 1
 	case g.hit(BBack):
@@ -200,13 +191,13 @@ func (t *title) type_(g *Game) {
 }
 
 func (t *title) start(g *Game) {
-	if len(t.name[0]) == 0 || len(t.name[1]) == 0 {
+	if len(t.name[0].text) == 0 || len(t.name[1].text) == 0 {
 		g.Snd.Play("sai")
 		g.Note("Chưa đặt tên.", gfx.Sprite{})
 		return
 	}
 	g.Snd.Play("dong_y")
-	g.Fade(func() { g.Begin(string(t.name[0]), string(t.name[1]), t.slot, rand.Uint64()) })
+	g.Fade(func() { g.Begin(string(t.name[0].text), string(t.name[1].text), t.slot, rand.Uint64()) })
 }
 
 // Begin opens a brand new farm with the opening scene.
@@ -303,7 +294,11 @@ func (t *title) Draw(g *Game) {
 			}
 			p.Fill(188, Y+12, 264, 20, e)
 			p.Fill(189, Y+13, 262, 18, paper)
-			w := p.Flat(string(t.name[i]), 196, Y+19, ink, gfx.Left)
+			name := string(t.name[i].text)
+			if i == t.line && !t.name[i].own {
+				p.Fill(194, Y+16, g.A.F.Width(name)+4, 12, gold)
+			}
+			w := p.Flat(name, 196, Y+19, ink, gfx.Left)
 			if i == t.line && g.T/20%2 == 0 {
 				p.Fill(198+w, Y+16, 1, 12, ink)
 			}

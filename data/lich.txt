@@ -214,3 +214,33 @@ chu_xoan kien | + ha -mua | 1910 lang_giua:san8, 2050 -
 chu_nung | + ha -mua | 1910 lang_giua:san7, 2040 -
 bac_nho | + ha -mua | 1900 lang_giua:ghe_da2, 2100 -
 ong_hao | + ha -mua | 1900 lang_giua:truoc_nha_hao, 2030 -
+# --- Mưa: che ô đi chơi, đi việc
+gu nhep | + mua -dong | 1000 lang_giua:cho_choi1, 1120 -
+ri to_ | + mua -dong | 1010 lang_giua:cho_choi2, 1120 -
+he_ | + mua -dong | 1000 lang_giua:san6, 1100 -
+thu_ | + mua -dong | 930 lang_giua:ho_sen, 1040 -
+co_men | + mua -dong | 900 lang_giua:nga_tu, 940 tap_hoa:khach, 1030 -
+ong_dau | + mua -dong | 1430 lang_giua:goc_da, 1630 -
+ba_hoa | + mua -dong | 1500 lang_giua:hang_nuoc, 1640 -
+canh | + mua -dong | 830 lang_giua:rao_tin, 940 -
+mo_ | + mua -dong | 1630 lang_giua:san4, 1740 -
+truc | + mua -dong | 800 xom_nghe:cau, 930 -
+hoa_si | + mua -dong | 1400 lang_giua:ho_sen2, 1600 -
+suong | + mua -dong | 1000 doi_che:ngam, 1130 -
+yen | + mua -dong | 1600 ben_thuyen:cau_tau, 1700 -
+# --- Mùa đông: nghịch tuyết, quét sân, sưởi nắng
+gu nhep ri | + dong | 940 lang_giua:cho_choi1, 1130 -
+to_ he_ cua | + dong | 940 lang_giua:cho_choi2, 1130 -
+binh vai_ be_ | + dong | 1000 lang_giua:san6, 1130 -
+ong_thuan | + dong | 700 lang_giua:san2, 830 -
+ba_hoa | + dong | 900 lang_giua:san1, 1010 -
+chu_keo | + dong | 830 lang_giua:hien_quan, 1000 -
+co_cuc | + dong -mua | 930 lang_giua:san3, 1050 -
+ong_dau thay_nghien | + dong -mua | 1300 lang_giua:ghe_da1, 1500 -
+nhien tung | + dong | 1400 lang_giua:san8, 1530 -
+phi man | + dong t3 t5 t7 | 1310 lang_giua:san7, 1430 -
+thu_ | + dong -mua | 1330 lang_giua:ho_sen, 1440 -
+hoa_si | + dong | 1040 lang_giua:nga_tu, 1200 -
+canh | + dong | 820 lang_giua:rao_tin, 930 -
+chi_tam ba_to | + dong -mua | 1530 lang_giua:san5, 1640 -
+kien | + dong | 1300 nui:ho, 1500 -

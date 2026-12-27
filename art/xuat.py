@@ -43,6 +43,18 @@ BONG = "...##########...\n..#wwwwwwwwww#..\n.#wwwwwwwwwwww#.\n.#wwwwwwwwwwww#.\n
 for n, r in dict(tim="w##ww##w|#rr##rr#|#rrrrrr#|w#rrrr#w|ww#rr#ww", than="www##www|www##www|www##www|wwwwwwww|www##www", hoi="ww###www|wwwww#ww|www##www|wwwwwwww|www#wwww", nhac="www####w|www#ww#w|www#ww#w|w###w###|w##ww##w", gian="w#ww#www|w#ww##ww|wwwwwwww|w##ww#ww|ww#ww#ww", mo_hoi="wwwuwwww|wwuuwwww|wuuuuwww|wuuuuwww|wwuuwwww", ngu="w####www|www#w###|ww#www#w|w####w##|wwwwwwww", cham="wwwwwwww|w##w##w#|w##w##w#|wwwwwwww|wwwwwwww", y="wwYYYwww|wYYYYYww|wYYYYYww|wwYYYwww|ww###www").items(): u_('b_'+n, BONG % "\n".join('.#ww'+x+'ww#.' for x in r.split('|')), {'#': '#40283c', 'u': '#6cc0f0'})
 u_('sao', "......#......\n.....#Y#.....\n.....#Y#.....\n####YYYY####.\n#YyyYYYYYYj#.\n.#YYYYYYYj#..\n..#YYYYYj#...\n..#YYYYYj#...\n.#YYYj#YYj#..\n.#Yj##.##Yj#.\n.###.....###."); u_('khoa', "...####...\n..#nnno#..\n..#n##o#..\n.########.\n.#YYYYYj#.\n.#YY##Yj#.\n.#YY##Yj#.\n.#jjjjjj#.\n.########."); u_('mui_ten', "..##..\n..#r#.\n###rr#\n#rrrrr\n###rr#\n..#r#.\n..##..")
 u_('qua', "....#..#....\n...#Y##Y#...\n....#YY#....\n.##########.\n#rrrrYYrrrR#\n#rrrrYYrrrR#\n.##########.\n.#rrrYYrrR#.\n.#rrrYYrrR#.\n.#rrrYYrrR#.\n.#RRRjjRRR#.\n.##########.")
+def o_che(sang, giua, toi):
+    """An open umbrella, held up in the rain."""
+    a = np.zeros((34, 30, 4), np.uint8); vien = C('#40283c')
+    def cham(x, y, c): a[y, x, :3] = C(c) if isinstance(c, str) else c; a[y, x, 3] = 255
+    for y in range(13, 33): cham(22, y, '#8a5c3c' if y < 30 else '#5a3a2c')
+    for x in range(1, 29):
+        u = (x-14.5)/14; top = int(round(13-11.5*max(0, 1-u*u)**.5)); day = 14-(1 if x % 9 in (4, 5, 6) else 0)
+        for y in range(top, day+1): cham(x, y, vien if y in (top, day) or x in (1, 28) else sang if x < 9-(y-6)//3 else toi if x > 20 else giua)
+    for x in (10, 19):
+        for y in range(4, 13): cham(x, y, toi if x > 14 else giua if y > 8 else toi)
+    cham(14, 0, vien); cham(15, 0, vien); return a
+for n_, c_ in enumerate((('#ff9c8c', '#e85c5c', '#b83c50'), ('#a8d4f8', '#6ca4e4', '#4878bc'), ('#ffe48c', '#f4bc4c', '#cc8c34'), ('#b4e89c', '#78c070', '#4c9058'), ('#e0b8f0', '#b484d4', '#8860ac'))): A[f'u/o{n_}'] = o_che(*c_)
 # tools in the hand: as drawn (raised), a quarter turn (struck)
 TAY_ = dict(cuoc='cuoc', liem='liem', riu='riu', bua='bua', tuoi='binh_tuoi', can='can_cau')
 for t, k in TAY_.items(): a = VAT[k]; a = np.pad(a, ((0, 16-a.shape[0]), (0, 16-a.shape[1]), (0, 0))) if a.shape[0] <= 16 and a.shape[1] <= 16 else a[:16, :16]; A[f't/{t}.0'] = a; A[f't/{t}.1'] = np.rot90(a, -1).copy(); A[f't/{t}.2'] = np.rot90(a, 2).copy(); A[f't/{t}.3'] = np.rot90(a, 1).copy()
