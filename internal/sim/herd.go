@@ -400,7 +400,7 @@ func (s *State) Run(m *data.Machine) (out []Stack) {
 			if k == 0 {
 				continue
 			}
-			s.takeOf(from, q, k*n)
+			s.TakeOf(from, q, k*n)
 			if left := s.Add(to, k, q); left > 0 { // no room for what comes out: the rest goes back as it was
 				s.Add(from, left*n, q)
 				k -= left
@@ -423,7 +423,7 @@ func (s *State) hasOf(id string, q int) (n int) {
 	return n
 }
 
-func (s *State) takeOf(id string, q, n int) {
+func (s *State) TakeOf(id string, q, n int) {
 	for i, b := range s.Bag {
 		if b.ID == id && b.Q == q && n > 0 {
 			t := min(n, b.N)

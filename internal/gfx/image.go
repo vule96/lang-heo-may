@@ -76,6 +76,9 @@ func mix(d, s Color, a uint32) Color {
 	return (rb+((s&0xff00ff-rb)*a>>8))&0xff00ff | (g+((s&0xff00-g)*a>>8))&0xff00 | 0xff000000
 }
 
+// Mix is a colour between two: a = 0 the first, 255 nearly the second.
+func Mix(a, b Color, k uint32) Color { return mix(a, b, k) }
+
 // Fill paints a solid rectangle.
 func (m *Image) Fill(x, y, w, h int, c Color) {
 	x0, y0, x1, y1 := max(0, x), max(0, y), min(m.W, x+w), min(m.H, y+h)

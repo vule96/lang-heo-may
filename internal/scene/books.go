@@ -273,10 +273,10 @@ type folk struct {
 
 func newFolk(g *Game) *folk { return &folk{} }
 
+const folkCols = 12
+
 func (f *folk) Update(g *Game) {
-	if turn := g.hit(BNext | BPrev); turn || g.In.Click && f.hits.at(g.In.MX, g.In.MY) == 900 {
-		g.Pop()
-		g.Push(newStock(g, nil))
+	if g.turnPage(f.hits, 0) {
 		return
 	}
 	if g.hit(BBack|BFolk) || g.hit(BOk) && !g.In.Click {
@@ -296,9 +296,9 @@ func (f *folk) Update(g *Game) {
 	case g.rep(BRight):
 		d = 1
 	case g.rep(BUp):
-		d = -11
+		d = -folkCols
 	case g.rep(BDown):
-		d = 11
+		d = folkCols
 	}
 	if n := f.cur + d; d != 0 && n >= 0 && n < len(g.DB.Folk) {
 		f.cur = n
@@ -314,23 +314,23 @@ func (f *folk) Draw(g *Game) {
 	g.bookTabs(&f.hits, 0)
 	met := 0
 	for i, q := range g.DB.Folk {
-		x, y := 26+i%11*33, 52+i/11*34
+		x, y := 26+i%folkCols*30, 50+i/folkCols*31
 		r := g.S.Rel(q.ID)
-		p.Slot(x, y, 31, i == f.cur, !r.Met, 0)
-		h := g.A.Head(i, 27)
+		p.Slot(x, y, 29, i == f.cur, !r.Met, 0)
+		h := g.A.Head(i, 25)
 		if r.Met {
 			met++
-			p.Draw(h, x+3, y+3)
+			p.Draw(h, x+2, y+3)
 			if n := r.Hearts(); n > 0 {
-				p.Fill(x+2, y+27, 27, 2, gfx.RGB(0xd8b48c))
-				p.Fill(x+2, y+27, 27*n/10, 2, red)
+				p.Fill(x+2, y+25, 25, 2, gfx.RGB(0xd8b48c))
+				p.Fill(x+2, y+25, 25*n/10, 2, red)
 			}
 		} else {
-			p.DrawTint(h, x+3, y+3, gfx.RGB(0xb89870), 255)
+			p.DrawTint(h, x+2, y+3, gfx.RGB(0xb89870), 255)
 		}
-		f.hits.add(x, y, 33, 34, i)
+		f.hits.add(x, y, 30, 31, i)
 	}
-	p.T(fmt.Sprintf("Đã quen %d trên %d người", met, len(g.DB.Folk)), 26, 330, sub)
+	p.T(fmt.Sprintf("Đã quen %d trên %d người", met, len(g.DB.Folk)), 26, 334, sub)
 	p.Board(410, 18, 216, 330)
 	q := g.DB.Folk[f.cur]
 	r := g.S.Rel(q.ID)
@@ -344,6 +344,10 @@ func (f *folk) Draw(g *Game) {
 	p.Draw(b.Sub(0, 0, 106, 112), 465, 42)
 	p.Fill(424, 153, 188, 1, edge)
 	p.BigLeaf(518, 146, q.Title())
+	if q.ID == lady && g.S.Count["viec_nguon"] > 0 && g.S.Wife == nil {
+		g.sevenTasks(180)
+		return
+	}
 	y := 180
 	row := func(a, b string) {
 		p.T(a, 424, y, sub)
@@ -368,12 +372,22 @@ func (f *folk) Draw(g *Game) {
 		likes = append(likes, "…")
 	}
 	row("Thích", strings.Join(likes, ", "))
-	p.Hearts(458, 296, r.Hearts())
-	n := "Tặng quà, trò chuyện để thân hơn"
-	if r.Hearts() >= 10 {
-		n = "Thân như người nhà"
+	if o := g.S.Spouse(q.ID); o != "" {
+		row("Cưới", g.DB.People[o].Name)
+	} else if g.S.Mine(q.ID) {
+		row("Cưới", g.S.Name)
 	}
-	p.TC(n, 518, 316, sub)
+	p.Hearts(458, 296, r.Hearts())
+	n := g.nextStep(q)
+	if n == "" {
+		n = "Tặng quà, trò chuyện để thân hơn"
+		if r.Hearts() >= 10 {
+			n = "Thân như người nhà"
+		}
+	}
+	for i, l := range g.A.F.Wrap(n, 190) {
+		p.TC(l, 518, 312+i*13, sub)
+	}
 }
 
 // ---------------------------------------------------------------- pause and settings
@@ -578,9 +592,15 @@ func (b *bed) Update(g *Game) {
 		g.Snd.Music("")
 		g.Fade(func() {
 			g.S.Count["nights"]++
+			at := g.W.Me.Map // a lodge, or home
+			if strings.HasPrefix(at, "nghi_") {
+				g.S.Count["ngu_ngoai"] = g.S.Day + 1
+			} else {
+				at = g.S.House()
+			}
 			g.S.Sleep(false)
 			g.W.Morning()
-			g.W.Place(g.S.House(), "giuong")
+			g.W.Place(at, "giuong")
 			g.save()
 			b.stage, b.t = 2, 0
 			g.Snd.Play("ga_gay")
@@ -595,8 +615,9 @@ func (b *bed) Update(g *Game) {
 // wake is where the morning's news is told.
 func (g *Game) wake() {
 	s := g.S
+	people := func() { g.daybreak(s.Morn) }
 	if s.Storm() {
-		g.Tell("Ngoài kia gió rít, mái nhà rung bần bật. Hôm nay không ra ngoài được rồi.", func() { g.stories(s.News) })
+		g.Tell("Ngoài kia gió rít, mái nhà rung bần bật. Hôm nay không ra ngoài được rồi.", func() { g.stories(s.News, people) })
 		return
 	}
 	for _, p := range g.DB.Projects {
@@ -614,18 +635,21 @@ func (g *Game) wake() {
 	for _, e := range g.events(s.Day) {
 		g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
 	}
-	g.stories(s.News)
+	if w := s.Wife; w != nil && w.Help != "" {
+		g.Note(g.DB.People[w.ID].Name+map[string]string{"tuoi": " đã tưới giúp mấy luống gần nhà.", "cho_an": " đã cho vật nuôi ăn rồi."}[w.Help], g.A.S("u/tim"))
+	}
+	g.stories(s.News, people)
 }
 
-// stories tells what the night brought to the animals, one after the other; a newborn is given its name.
-func (g *Game) stories(l []sim.News) {
+// stories tells what the night brought to the animals, one after the other; a newborn is given its name. Then it goes on.
+func (g *Game) stories(l []sim.News, then func()) {
 	for i, n := range l {
 		b := g.S.Beast(n.Who)
 		if !n.Big {
 			g.Note(n.Text, gfx.Sprite{})
 			continue
 		}
-		rest := func() { g.stories(l[i+1:]) }
+		rest := func() { g.stories(l[i+1:], then) }
 		if b == nil || b.Name != "" {
 			g.Tell(n.Text, rest)
 			return
@@ -637,6 +661,7 @@ func (g *Game) stories(l []sim.News) {
 		})
 		return
 	}
+	then()
 }
 
 func (b *bed) Covers() bool { return b.stage >= 2 }

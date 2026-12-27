@@ -292,13 +292,24 @@ func (s *State) Pick(p *Plot, x, y int) (st Stack, ok bool) {
 	if t == nil || !t.Ripe || t.Dead {
 		return st, false
 	}
+	n := 1
+	if t.K == Sapling {
+		n = 3
+	}
+	if s.Room(t.Crop, s.quality(t)) < n {
+		return st, false
+	}
+	if st, ok = s.reap(t); ok {
+		s.Add(st.ID, st.N, st.Q)
+	}
+	return st, ok
+}
+
+// reap takes what is ripe off a tile.
+func (s *State) reap(t *Tile) (st Stack, ok bool) {
 	if t.K == Sapling {
 		st = Stack{t.Crop, 3, s.quality(t)}
-		if s.Room(st.ID, st.Q) < st.N {
-			return st, false
-		}
 		t.Ripe = false
-		s.Add(st.ID, st.N, st.Q)
 		s.Count["pick"] += st.N
 		return st, true
 	}
@@ -307,10 +318,6 @@ func (s *State) Pick(p *Plot, x, y int) (st Stack, ok bool) {
 		return st, false
 	}
 	st = Stack{t.Crop, 1, s.quality(t)}
-	if s.Room(st.ID, st.Q) < 1 {
-		return st, false
-	}
-	s.Add(st.ID, 1, st.Q)
 	s.Count["pick"]++
 	if c.Again > 0 {
 		t.Ripe, t.Age = false, c.Days-c.Again

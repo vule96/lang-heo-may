@@ -138,6 +138,9 @@ for n, r in dict(
     sua="www##www|ww#ww#ww|w#wuuw#w|w#uuuu#w|ww####ww",
     len="ww####ww|w#XwwX#w|#wwXXww#|w#XwwX#w|ww####ww",
     trung="www##www|ww#WW#ww|ww#WW#ww|ww#Ww#ww|www##www",
+    le="w##ww##w|wwwwwwww|wuuwwuuw|wuuwwuuw|wuwwwwuw",
+    buon="wwwwwwww|w##ww##w|wwwwwwww|ww####ww|w#wwww#w",
+    so="w##ww##w|w#WwwW#w|wwwwwwww|w#w##w#w|ww#ww#ww",
 ).items():
     u_("b_" + n, BONG % "\n".join(".#ww" + x + "ww#." for x in r.split("|")), {"#": "#40283c", "u": "#6cc0f0"})
 u_(

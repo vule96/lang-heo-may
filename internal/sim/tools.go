@@ -135,10 +135,10 @@ func (s *State) Upgrade(tool string) string {
 		return "Phải mang theo món đồ cần nâng."
 	case s.Stock(q.Ore) < q.N:
 		return fmt.Sprintf("Cần %d %s.", q.N, data.Lower(s.db.Items[q.Ore].Name))
-	case s.Money < q.Cost:
+	case s.Money < s.Fee(t):
 		return "Không đủ tiền công."
 	}
-	s.Money -= q.Cost
+	s.Money -= s.Fee(t)
 	s.Draw(q.Ore, q.N)
 	s.Take(tool, 1)
 	s.Order = &Order{tool, t, s.Day + 2}

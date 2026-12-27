@@ -235,3 +235,95 @@ xu: "Tiền thua cờ, trả lại cho biển." Đếm ra cũng được kha kh�
 0: Bạn khen %s dạo này đẹp ra. %s biết từ lâu rồi.
 0: Bạn hứa mai sẽ dậy sớm. %s nhìn bạn. Nó nhớ bữa trước bạn cũng hứa vậy.
 0: Bạn im lặng ngồi cạnh %s một lúc. Có những chuyện không cần kể cũng xong.
+
+# Tên gợi ý cho con.
+@*ten_con
+nam: Thóc
+nam: Tí
+nam: Bách
+nam: Đậu
+nam: Sóc
+nam: An
+nam: Nghé
+nam: Khoai
+nu: Gạo
+nu: Na
+nu: Mơ
+nu: Bông
+nu: Sen
+nu: Ngô
+nu: Mây
+nu: Lúa
+
+# Con còn bò. Câu bắt đầu ngay sau tên con.
+@*be_bo
+x: ngước lên, nhoẻn cười, nước dãi chảy tới cằm.
+x: túm ngón tay mình, nhất định không buông.
+x: nhìn mình rất nghiêm, rồi hắt xì một cái.
+x: bò vòng quanh chân mình hai vòng, xong ngồi phịch xuống, vỗ tay.
+x: đưa cho mình một chiếc dép. Chiếc kia thì bé đang ngậm.
+x: ê a một câu rất dài. Nghe như đang kể chuyện quan trọng lắm.
+
+# Đưa cơi trầu mà chưa được. Đuôi là lý do: tim (chưa đủ thương), nha (nhà chật), khac (đã hứa với người khác), hua (mình đã hứa với người khác), vo (mình có vợ rồi), viec (còn việc của thần), khong (không phải chuyện cưới xin).
+@*trau_tim
+x ~ngac: Cơi trầu… {Ban} đùa phải không? Mình còn chưa kể nhau nghe hết chuyện mà.
+x ~ngai: {Toi} chưa trả lời được. Đừng cất đi luôn nhé. Chỉ là… chưa phải bây giờ.
+@*trau_nha
+x ~ngai: {Toi} thương thì thương thật. Mà nhà {ban} có một cái giường, ngủ hai người là một người xuống đất. Nhờ xưởng mộc nới nhà đã.
+@*trau_khac
+x ~buon: {Ban} tới muộn rồi. {Toi} đã hứa với người ta.
+@*trau_hua
+x ~gian: Cả làng biết {ban} sắp cưới rồi. Cất ngay đi, để cô ấy thấy thì {ban} ra ruộng mà ngủ.
+@*trau_vo
+x ~gian: {Ban} có vợ rồi mà cầm cơi trầu đi đâu đấy? {Toi} coi như chưa thấy.
+@*trau_viec
+x ~ngai: Bảy việc của ta, người chưa làm xong. Ta không vội. Suối chảy bảy trăm năm rồi mà.
+@*trau_khong
+x ~cuoi: Trầu cau à? {Toi} xin một miếng thôi, còn cái cơi thì {ban} để dành mà đi hỏi vợ.
+
+# Đứng bên suối tay không.
+@*suoi
+x: Suối chảy lóc bóc qua mấy hòn đá. Dưới đáy có cái gì lấp lánh, nhìn kỹ thì là nắng.
+x: Con cá già bơi ngang, liếc mình một cái như người ta liếc khách không mua hàng.
+x: Nước mát lạnh. Hồi nhỏ hình như mình ngã xuống đây một lần.
+x: Có chiếc lá trôi tới, dừng lại trước mặt mình một lúc rồi mới trôi đi.
+
+# Tí hon đang làm thuê.
+@*ti_hon_lam_tuoi
+x: Cây này uống ba gáo! Tớ đếm rồi!
+x: Đừng cản đường nước chảy! Tớ đang có trớn!
+x: Gáo của bọn tớ là vỏ hạt dẻ đó. Đẹp không?
+@*ti_hon_lam_gat
+x: Hai, ba, nhổ! Hai, ba, nhổ! Ôi, nó to hơn tớ!
+x: Tớ bỏ hết vào thùng gửi bán rồi. Không ăn vụng quả nào. Chỉ ngửi thôi.
+x: Chín đều rồi! Tớ gõ thử từng quả đấy.
+@*ti_hon_lam_chan
+x: Con bò liếm tớ một phát ướt từ đầu tới chân. Nó quý tớ!
+x: Tớ gãi được đúng cái chỗ sau tai. Người to như bạn không chui vào đó được đâu.
+x: Đàn gà coi tớ là hạt thóc. Tớ phải giải thích mãi.
+@*ti_hon_nghi
+x: Xong hết rồi! Tớ ngồi thở một lát. Bạn cũng ngồi đi.
+x: Hết việc rồi. Hay bạn cuốc thêm luống nữa cho tớ làm?
+
+# Chợ phiên. {mon} = món khách hỏi mua, {gia} = giá khách trả.
+@*cho_hoi
+x: Chà, {mon} này ngó ngon mắt ghê. Bao nhiêu vậy {ban}?
+x: Bán cho {toi} {mon} đi. Tính sao đây?
+x: Tuần này {toi} đang cần {mon}. Giá cả thế nào?
+x: Hàng nhà trồng, nhà nuôi hả? Cho {toi} hỏi giá {mon}.
+x: Từ xa đã thấy cái sạp này rồi. {mon} bán sao {ban}?
+@*cho_re
+x ~cuoi: Rẻ vậy? {Toi} lấy liền! Tuần sau {ban} lại ra chợ nha.
+x ~cuoi: Trời, bán vầy lời lóm gì. Cảm ơn {ban} nha.
+@*cho_mua
+x ~cuoi: Được giá đó. Gói lại giùm {toi}.
+x: Ừ, đáng đồng tiền. {Toi} lấy.
+x ~cuoi: Hàng tốt thì giá vậy là phải. Đây, tiền đây.
+@*cho_mac_ca
+x ~ngac: Gì mắc dữ! {gia} xu thôi, {ban} chịu không?
+x ~ngac: Ở chợ tỉnh cũng chưa tới giá đó. {Toi} trả {gia} xu.
+x ~ngac: Hàng xóm với nhau mà… {gia} xu nhé, {toi} lấy hết luôn.
+@*cho_di
+x ~ngac: Thôi, {toi} đi thêm một vòng coi sao đã.
+x ~buon: Giá đó thì {toi} đành ngó cho đã mắt vậy.
+x: Nói thách ghê quá! {Toi} về đây.

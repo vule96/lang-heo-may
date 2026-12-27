@@ -25,7 +25,10 @@ type talk struct {
 
 // Fill puts names into a sentence: {ten} the player, {trai} the farm, {toi} {ban} how this person says I and you.
 func (g *Game) Fill(p *data.Person, s string) string {
-	r := []string{"{ten}", g.S.Name, "{trai}", g.S.Farm}
+	r := []string{"{ten}", g.S.Name, "{trai}", g.S.Farm, "{con}", "bé con"}
+	if k := g.kid(""); k != nil && k.Name != "" {
+		r[5] = k.Name
+	}
 	if p != nil {
 		r = append(r, "{toi}", p.I, "{ban}", p.You, "{Toi}", data.Upper(p.I), "{Ban}", data.Upper(p.You))
 	}
@@ -166,7 +169,7 @@ func (t *talk) Draw(g *Game) {
 	p := &g.P
 	y0 := 264
 	if t.who != nil {
-		f := g.A.Face(t.who.ID, t.mood)
+		f := g.A.Face(t.who.Face(), t.mood)
 		x := 20
 		if !t.quick && t.in < 10 {
 			x -= (10 - t.in) * (10 - t.in) * 2
@@ -179,10 +182,17 @@ func (t *talk) Draw(g *Game) {
 	if t.who != nil {
 		p.BigLeaf(104, y0-14, t.who.Title())
 		n := g.A.F.Width(t.who.Title())*2 + 58
-		p.T(data.Upper(t.who.Job), 104+n/2+12, 280, sub)
+		p.T(g.Fill(nil, data.Upper(t.who.Job)), 104+n/2+12, 280, sub)
 		h := g.S.Rel(t.who.ID).Hearts()
 		name := bonds[h]
-		if t.who.Love && h >= 8 {
+		switch s := g.S; {
+		case s.Wife != nil && s.Wife.ID == t.who.ID:
+			name = "Vợ mình"
+		case s.Fiancee == t.who.ID:
+			name = "Vợ chưa cưới"
+		case t.who.Kind == "con":
+			name = "Con mình"
+		case t.who.Love && h >= 8 && s.Spouse(t.who.ID) == "":
 			name = "Thương thầm"
 		}
 		p.TR(name, 494, 280, red)
@@ -250,11 +260,14 @@ func (g *Game) keyName(b Btn) string {
 }
 
 // Chapter is how much of the game exists: lines tagged c2 are kept until the second stage, -c2 only before it.
-const Chapter = 3
+const Chapter = 4
 
 // Words chooses what a person says now and the face that goes with it: only lines whose every tag holds, the more
 // particular the likelier.
 func (g *Game) Words(p *data.Person) data.Line {
+	if p.Kind == "con" {
+		return g.childWords(p)
+	}
 	if !g.S.Rel(p.ID).Met {
 		for _, l := range p.Lines {
 			if l.Tags[0] == "gap" {
@@ -263,10 +276,15 @@ func (g *Game) Words(p *data.Person) data.Line {
 		}
 	}
 	now, hearts := g.tags(), g.S.Rel(p.ID).Hearts()
+	wife := g.S.AtHome() && g.S.Wife.ID == p.ID
+	now["vo"] = wife
 	var cs []data.Line
 	var ws []int
 	sum := 0
 	for _, l := range p.Lines {
+		if (l.Tags[0] == "vo") != wife { // a wife has her own words, and nobody else may use them
+			continue
+		}
 		w := 2
 		for _, t := range l.Tags {
 			if n := heartTag(t); n >= 0 && hearts >= n {
@@ -341,6 +359,7 @@ func (g *Game) tags() map[string]bool {
 	for _, b := range s.Beasts {
 		m["co_"+b.Kind] = true
 	}
+	g.news(m)
 	for i := 2; i <= Chapter; i++ {
 		m[fmt.Sprint("c", i)] = true
 	}

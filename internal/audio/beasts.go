@@ -65,6 +65,14 @@ var beasts = map[string]func() *clip{
 		p.cry(0, 1, throat{d: 1.45, hz: curve{{0, 150}, {.25, 172}, {.45, 118}, {1, 74}}, f1: curve{{0, 340}, {.3, 620}, {.5, 420}, {1, 300}}, f2: curve{{0, 1500}, {.3, 1300}, {.55, 820}, {1, 700}}, loud: swell, hoarse: .7, air: .25})
 		return p.done(.2, .08)
 	},
+	"em_be": func() *clip { // oa… oa…
+		p := newPad(2.1, 231)
+		for i := range 3 {
+			k := float64(i)
+			p.cry(k*.66, 1-k*.1, throat{d: .56, hz: curve{{0, 380}, {.25, 520 + k*18}, {.7, 470}, {1, 330}}, f1: curve{{0, 600}, {.3, 1050}, {1, 760}}, f2: curve{{0, 1500}, {.3, 1950}, {1, 1500}}, loud: swell, shake: .1, speed: 9, hoarse: .5, air: .14})
+		}
+		return p.done(.16, .04)
+	},
 	"de": func() *clip { // be he he
 		p := newPad(.95, 203)
 		p.cry(0, 1, throat{d: .92, hz: curve{{0, 300}, {.2, 370}, {1, 300}}, f1: curve{{0, 320}, {.15, 780}, {1, 700}}, f2: curve{{0, 1500}, {.2, 1950}, {1, 1700}}, loud: swell, shake: .62, speed: 11, hoarse: .4, air: .12})

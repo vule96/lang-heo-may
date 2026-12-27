@@ -3,7 +3,9 @@ package scene
 import (
 	"fmt"
 	"heomay"
+	"heomay/internal/audio"
 	"heomay/internal/data"
+	"io/fs"
 	"strings"
 	"testing"
 )
@@ -31,7 +33,7 @@ func TestWords(t *testing.T) {
 		known["co_"+k.ID] = true
 	}
 	text := func(who, s string) {
-		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "").Replace(s))
+		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
 			t.Errorf("%s: unknown name in braces: %s", who, s)
 		}
@@ -60,7 +62,7 @@ func TestWords(t *testing.T) {
 				t.Errorf("%s: %d lines long: %s", p.ID, n, l.Text)
 			}
 		}
-		if has["gap"] != 1 || has["thich"] == 0 || has["ghet"] == 0 || len(p.Lines) < 7 {
+		if has["gap"] != 1 && p.Kind != "than" || has["thich"] == 0 || has["ghet"] == 0 || len(p.Lines) < 7 {
 			t.Errorf("%s has too little to say: %v", p.ID, has)
 		}
 	}
@@ -97,6 +99,18 @@ func TestWords(t *testing.T) {
 	}
 	for _, s := range g.CheckCuts() {
 		t.Error(s)
+	}
+	for name, cmds := range g.DB.Cuts {
+		for _, l := range cmds {
+			if n, ok := strings.CutPrefix(l, "tieng "); ok && !audio.Has(n) {
+				t.Errorf("%s: no noise %q", name, n)
+			}
+			if n, ok := strings.CutPrefix(l, "nhac "); ok {
+				if _, err := fs.Stat(g.DB.FS, "data/nhac/"+n+".txt"); err != nil {
+					t.Errorf("%s: no tune %q", name, n)
+				}
+			}
+		}
 	}
 	fmt.Println(lines, "lines of talk")
 }

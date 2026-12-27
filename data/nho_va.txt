@@ -1,0 +1,64 @@
+# Nhờ vả dán ở bảng tin (đình làng và Xóm Nghề), hoặc người ta nói thẳng khi mình ghé.
+# ai | món số | mùa (trống = quanh năm) | tim tối thiểu | xu | quà (món số, trống = không) | mấy ngày | lời nhờ | lời cảm ơn
+# giao:<người nhận> thay cho món: mang gói đồ tới cho người ấy.
+ba_dong | trung 6 | | 0 | 700 | | 6 | Tiệm hết trứng mà lũ nhỏ cứ đòi mua. Ai có trứng gà để bà một rổ. | Đúng lúc quá! Trứng này lên kệ là hết liền.
+ba_dong | giao:ba_bup | | 1 | 400 | banh_chung 1 | 4 | Nhờ đứa nào chân khỏe đem gói đường với trà lên đồi cho bà Búp. | Bả có hỏi bà tên gì không? …Hỏi hả? Ừ, bả quên bà nữa rồi.
+ong_dau | tra_kho 2 | | 1 | 600 | | 7 | Thua lão Nghiên ba ván, phải đãi trà. Ai có trà khô cho ông mượn đỡ mất mặt. | Trà ngon thế này chắc lão tưởng ông thắng.
+chu_noi | ca_chep 2 | | 0 | 900 | ca_kho 1 | 6 | Cần hai con chép béo làm tiệc. Đừng mang con gầy, chú khóc đấy. | Béo tốt! Đây, ăn thử mẻ đầu.
+chu_noi | ot 6 | ha thu | 1 | 1000 | | 6 | Tẻ ăn hết ớt của quán rồi. Cả giỏ. Cứu chú với. | Cảm ơn cháu. Chú khóa tủ lần này.
+co_vung | nam_huong 5 | thu | 1 | 1100 | | 6 | Khách đặt lẩu nấm mà nấm chưa có. Ai đi rừng thì hái giúp. | Đủ rồi! Cô nợ cháu một chuyện hay, để dành kể sau.
+nep | cuc_hoa_mi 3 |  | 0 | 450 | | 5 | Bình hoa bàn ba lại vỡ… ý em là lại cần hoa. | Đẹp quá! Lần này em để bình xuống đất luôn cho chắc.
+te | gung 5 | thu | 1 | 900 | | 6 | Em đang nghĩ món mới: gà ớt gừng tiêu. Cần gừng thật cay. | Cay chảy nước mắt! Tuyệt!
+hoa_si | cuc_hoa_mi 4 | | 1 | 800 | | 6 | Cần vài bông cúc trắng để nhìn. Không vẽ. Chỉ nhìn. | …Được rồi, tôi vẽ một chút thôi.
+ong_thuan | go 40 | | 0 | 1200 | | 8 | Hàng rào sân đình mục cả rồi. Cần bốn mươi khúc gỗ. | Chắc chắn rồi! Dê nhà ông Nghé hết đường vào.
+ong_thuan | da 40 | | 2 | 1400 | | 8 | Đường làng lún mấy chỗ, cần đá kê lại. | Đi êm hẳn. Ông đi thử ba vòng rồi.
+ba_hoa | giay_cu 3 | | 1 | 500 | | 7 | Ai câu được giấy cũ thì đừng vứt. Có khi là trang sổ làng trôi năm lụt. | Đây rồi! Trang sáu mươi hai! Bà tìm nó hai chục năm.
+thay_nghien | mang 4 | xuan | 0 | 700 | | 5 | Thầy thèm canh măng. Người có học không nói thèm, chỉ nói là "nhớ". | Đúng vị thuở hàn vi. Cảm ơn trò.
+thay_nghien | giao:ong_mat | | 2 | 450 | tra_kho 1 | 4 | Sách mượn của ông Mật sáu năm rồi thầy chưa trả. Nhờ trò trả hộ, thầy ngại. | Ông ấy có giận không? Ông ấy quên rồi à? Biết thế thầy đọc thêm một năm.
+thien | gung 4 | thu dong | 0 | 800 | thuoc_bo 1 | 6 | Mùa cảm lạnh. Phòng khám cần gừng tươi. | Đủ dùng cả tháng. Cầm lọ thuốc này, phòng khi quá sức.
+thien | mat_ong 2 | | 2 | 900 | thuoc_bo 2 | 7 | Trẻ con không chịu uống thuốc đắng. Cần mật ong. | Từ giờ chúng nó xếp hàng đòi uống. Lại thành chuyện khác.
+co_cuc | dau_tay 5 | xuan | 1 | 800 | | 5 | Bé nào tiêm ngoan được một quả dâu. Mà hết dâu rồi! | Các bé cảm ơn em. Có bé tiêm xong đòi tiêm nữa.
+ba_gung | ngai_cuu 6 | xuan | 0 | 700 | | 6 | Lá thuốc trên núi đang non. Gối bà yếu, ai hái hộ. | Hái đúng lá, đúng buổi. Khá hơn thằng Dế Nhỏ.
+ba_to | la_dau 10 | xuan ha | 1 | 700 | | 5 | Tằm nhà bà ăn rỗi, thiếu lá dâu mất. | Nghe tiếng chúng ăn không? Như mưa rơi ấy.
+co_lua | len_cuu 3 | | 2 | 1600 | | 8 | Trời trở lạnh, khách đặt áo len. Cần len tốt. | Mềm lắm! Áo này cô may đường chỉ đôi.
+chi_tam | bap_cai 3 | xuan | 0 | 700 | | 6 | Hết lá dâu, tằm ăn tạm lá bắp cải. Đừng nói với bà Tơ. | Cứu được cả nong tằm rồi. Suỵt nhé.
+phi | giao:ong_chai | | 0 | 400 | | 3 | Xe hỏng xích mà còn một bức thư gấp ra bến. Ai đi ngang đó giúp với. | Thư tới tay rồi! Kỷ lục không trễ của tôi còn nguyên.
+chu_tram | dua_leo 4 | xuan | 1 | 500 | | 5 | Trưa nào thằng Phi cũng ăn dưa leo, chú nhìn hoài cũng thèm. | Giòn. Giờ chú hiểu nó rồi.
+chu_keo | hoa_che 4 | thu | 2 | 700 | | 6 | Dầu gội hoa chè là bí quyết của chú. Cần hoa chè tươi. | Bí quyết đấy. Cháu biết rồi thì phải giữ.
+ong_tu | hong_do 3 | | 2 | 900 | | 7 | Bàn thờ thiếu hoa. Ông không cầu gì, chỉ muốn nó sáng lên. | Sáng hẳn. Con chim sẻ cũng vào xem.
+ba_voi | la_voi 6 | | 0 | 700 | | 5 | Bán nước mà hết chè xanh thì còn bán gì nữa. | Tối nay cả làng lại có chỗ ngồi kể chuyện.
+co_que | nam_tuyet 2 | dong | 1 | 900 | | 6 | Cô bói thấy mình sắp được ăn nấm tuyết. Ai đó làm cho quẻ này linh đi. | Thấy chưa! Quẻ cô linh thật!
+chu_tinh | ruou_nep 1 | | 1 | 1000 | | 8 | Cần rượu nếp. Để… xoa bóp. | Xoa từ bên trong. Hiệu nghiệm lắm.
+ong_hao | quang_vang 1 | | 2 | 2400 | | 9 | Cần một cục quặng vàng. Trả đúng giá. Đúng thôi nhé. | Hừm. Cân thừa hai lạng. Ông không trả thêm đâu. …Đây, thêm một ít.
+ba_ngan | trai_dao 4 | ha | 1 | 900 | | 6 | Đào ta. Loại quê ấy. Đừng nói ai là cô thèm. | Đúng vị ngày bé… À, ý cô là ở phố cũng có vị này.
+kim | banh_ran 2 | | 1 | 900 | | 7 | Cần hai cái bánh rán. Không phải cho tôi. | Tôi chia cho Gụ một cái rồi. Nó bảo tôi cũng được.
+chu_de | than_da 12 | | 0 | 900 | | 7 | LÒ SẮP HẾT THAN! AI XUỐNG MỎ NHẶT GIÚP! | LỬA LÊN RỒI! TỐT!
+nhien | quang_dong 6 | | 1 | 1100 | | 7 | Có đơn mười cái lưỡi cày, thiếu đồng. Ai có thì đổi. | Quặng ngon! Bữa nào mẻ dao thì đem qua, em mài cho.
+co_mo | bap 5 | ha thu | 0 | 900 | | 6 | Lứa gà con chê cám, đòi bắp. Chiều quá sinh hư. | Nó ăn sạch, còn nhìn cô đòi thêm.
+chu_co | trung_vit 4 | | 1 | 800 | | 6 | Con Sấm đang tập ấp. Gà trống ấp trứng vịt. Chú tin nó làm được. | Nó ngồi được bốn phút rồi! Tiến bộ!
+ba_sua | sua_bo 3 | | 1 | 900 | pho_mai 1 | 6 | Mẻ phô mai thiếu mất ba bình sữa. | Vừa khít nồi! Miếng này của cháu, ăn lúc còn mềm.
+ong_nghe | co_kho 8 | dong | 0 | 700 | | 6 | Mùa đông dài, cỏ khô vơi nhanh hơn ông tưởng. | Bò nhìn cháu bằng mắt ấm hẳn lên.
+truc | giao:be_ | | 1 | 350 | | 4 | Em hứa tặng Bê cái còi tre mà ngại đưa… Anh đưa giúp em. | Nó có thổi không? Bê có chạy lại không? …Hay quá.
+bac_nho | trai_man 5 | xuan | 0 | 900 | | 6 | Mơ mận năm nay vườn bác mất mùa. Cần năm quả ngâm rượu. | Hũ này sang năm mở, bác để phần.
+co_sim | rau_muong 5 | thu | 1 | 800 | | 6 | Có hũ dưa cần thêm rau muống. Đừng hỏi, công thức mới. | Đợi đúng ngày thứ ba nhé!
+buoi | khoai_nuong 2 | | 0 | 600 | | 7 | Em vác hàng mà đói quá… Ai có khoai nướng không? | Ngon quá anh ơi! Em vác thêm được hai thùng nữa nè!
+chu_xoan | go 60 | | 1 | 1800 | | 9 | Có nhà đặt cái chuồng, thiếu sáu chục khúc gỗ. | Thẳng thớ, đẹp. Cây này đo một lần cũng được.
+co_lim | hoa_lam 1 | | 4 | 1500 | | 9 | Màu lam cô thiếu một bông hoa lam để đối. Khó kiếm lắm, có thì giúp. | Đúng nó… Cô tìm màu này sáu năm.
+gu | bo_ngua 1 | ha thu | 0 | 500 | | 6 | Em cần một con bọ ngựa để đấu với con Đô! | Đô thua rồi… Mà Đô vui!
+tung | canh_chua 1 | | 2 | 900 | quang_bac 2 | 7 | Dưới hầm lạnh, thèm bát canh nóng. Ai nấu được thì tôi đổi quặng. | Ấm tới tận gót. Đây, giữ lời.
+chu_da | dau_phong 5 | thu | 1 | 800 | | 6 | Xuống hầm phải có lạc rang. Đó là luật. Chú đặt ra. | An toàn lao động nâng lên một bậc rồi.
+chu_nung | dat_set 6 | | 0 | 700 | | 7 | Đất sét bờ sông dẻo hơn đất nhà chú. Ai đào hộ sáu tảng. | Dẻo thật. Cho nó thành bình cổ cao.
+binh | bi_do 2 | thu | 1 | 900 | | 6 | Vại ăn hết phần bí của cả nhà. Ai có bí không ạ? | Em giấu một quả rồi. Suỵt, nó đang ngửi.
+ong_mat | huong_duong 3 | ha thu | 1 | 900 | mat_ong 1 | 6 | Ong nhà ông nhớ hoa hướng dương. Ai có vài bông thì cho chúng ngắm. | Chúng nó bay vòng vòng mừng cháu đấy.
+he_ | gao 3 | thu dong | 0 | 700 | | 7 | Bột nặn tò he hết rồi! Cần gạo mới! | Em nặn anh nè! Giống không? Cái nón to hơn người!
+ba_bup | giao:ba_dong | | 3 | 500 | tra_kho 2 | 4 | Gửi gói chè cho… cho cô gì bán hàng ấy nhỉ. Cái cô hay cười. | Cô ấy tên Đong à? Tên hay nhỉ. Bà nhớ rồi. …Ai tên Đong cơ?
+ong_chai | ca_thu 1 | thu dong | 1 | 1200 | | 7 | Ông kể với tụi nhỏ là ông câu được cá thu. Giờ cần một con để làm bằng chứng. | Hà hà! Cháu không thấy gì cả nhé!
+cua | vo_so 5 | | 0 | 400 | | 5 | Lâu đài cát của em cần gạch! Vỏ sò là gạch! | Lâu đài có bảy tầng luôn! Sóng đánh còn hai!
+chu_luoi | mia 4 | ha | 1 | 900 | | 6 | Đi khơi cả đêm, có mía nhai mới đỡ buồn ngủ. | Ngọt. Chuyến này chắc trúng.
+long | muc_ong 2 | | 1 | 900 | | 6 | Tôi thua Yến hai con mực. Bán cho tôi hai con, đừng hỏi. | Cậu không thấy tôi, tôi không thấy cậu.
+bac_rung | hat_de 6 | thu | 1 | 900 | | 6 | Cất hạt dẻ cho lũ sóc qua đông. Chú hái không kịp. | Chúng nó sẽ nhớ mặt cháu.
+de_nho | xoai 3 | ha | 0 | 700 | | 6 | Dê nhà em trèo cây xoài mà không hái được trái nào. Cho nó xin ba trái đi anh. | Nó ăn cả vỏ. Ăn cả cái giỏ luôn.
+ba_dau | dau_tay 6 | xuan | 0 | 1000 | | 6 | Bà thử nấu mạch nha dâu tây. Cần sáu quả thật chín. | Hồng hồng, chua chua. Trẻ con mê phải biết!
+anh_phu | da 50 | | 1 | 1700 | | 8 | Đê có khúc yếu, cần năm chục tảng đá trước mùa nước. | Nước lên tới cổ đê cũng không sợ.
+senh | giao:co_phach | | 1 | 300 | | 3 | Anh đưa mẹ em cái đơn xin nghỉ học này giúp em. Đừng nói là em nhờ. | Mẹ em biết rồi hả… Biết ngay. Thôi, cảm ơn anh.
+chi_san | lua 1 | | 2 | 1600 | san_ho 1 | 8 | Lưới ươm san hô phải buộc bằng tơ, dây khác nó đứt. Cần một cuộn lụa. | Bền! Nhánh này chị đặt tên em nhé.

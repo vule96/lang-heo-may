@@ -1,34 +1,47 @@
 package scene
 
 import (
+	"cmp"
 	"fmt"
+	"heomay/internal/data"
 	"heomay/internal/gfx"
+	"heomay/internal/sim"
 	"heomay/internal/world"
-	"io/fs"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 )
 
-// cut plays a little scene written in data/canh/*.txt, one command a line:
+// cut plays a little scene written in data/canh/*.txt, one command a line. A place is two numbers in tiles or the name of
+// a spot of the map, which can be shifted: quay2+-1.6,0.4. "nha" is the player's house. A scene without canh plays where
+// the player stands, among the people who are there.
 //
-//	canh map x y          the camera looks at tile x,y        gio 1000       time of day for the light
-//	ta x y dir | ta an    the player stands there | hidden    dat id x y dir a villager appears; an id removes
-//	di id x y             walks there (ta = the player)       di& id x y     the same without waiting
-//	quay id dir           bong id sign                        cho 30         frames to wait
+//	canh map place        the camera looks there              gio 1000       time of day for the light
+//	ta place dir | ta an  the player stands there | hidden    dat id place dir a villager appears; an id | het removes
+//	di id place [nhanh]   walks there (ta = the player)       di& id place   the same without waiting; trong = and out
+//	quay id dir           bong id sign   nhay id (a hop)      cho 30         frames to wait
 //	noi id mood words     ke words                            chon A | B | C then =1 ... =2 ... == ends the blocks
 //	toi / sang            fade out / in                       nhac tune      tieng sound   rung 20 (shake)
+//	roi hoa|sao|nuoc|dom  petals, stars, drops, fireflies     ao id cuoi     wedding clothes
 //	tim id 50             warmer by half a heart              co flag 1      dem flag 1 (adds)
-//	cho_do item 3         tien 500                            neu flag nhan  jump to label when set; nhan name; toi_nhan name
-//	quen id id ...        they have met now
+//	cho_do item 3         tien 500       hoc dish             neu flag nhan  jump to label when set; nhan name; toi_nhan name
+//	quen id id ...        they have met now                   duyen girl 50  she and the other man come closer
+//	hang 6                the village stands in rows          chen scene     another scene goes in here
+//	hoa_giai 60           the wife forgives                   dat_ten        the baby gets its name    bong_con sign
+//
+// $em and $re stand for the couple of the scene, {co} {re} {con} {trai_gai} for their names, and {vao_nha} and the like for
+// what this wife says at such a moment (loi_thoai/vo.txt).
 type cut struct {
 	cmds  []string
+	vars  map[string]string
 	pc    int
 	wait  int
 	cam   [2]float64
 	want  [2]float64
 	mapID string
 	me    *world.Body
+	look  int // what the player wears
 	folk  []*world.Actor
 	walks []*stroll
 	clock int
@@ -39,6 +52,8 @@ type cut struct {
 	darkT float64
 	block bool // a talk is open
 	fast  bool // the player skips it: everything still happens, but at once
+	bits  string
+	bitsT int
 }
 
 type stroll struct {
@@ -46,28 +61,31 @@ type stroll struct {
 	path []world.Pt
 	sp   float64
 	wait bool
+	gone string // leaves the stage at the end of the way
 }
 
-// LoadCut finds a scene by name.
-func (g *Game) loadCut(name string) []string {
-	b, err := fs.ReadFile(g.DB.FS, "data/canh/"+name+".txt")
-	if err != nil {
-		return nil
-	}
-	var o []string
-	for _, l := range strings.Split(string(b), "\n") {
-		if l = strings.TrimSpace(l); l != "" && l[0] != '#' {
-			o = append(o, l)
-		}
+// loadCut finds a scene by name and puts the couple of the day into it.
+func (g *Game) loadCut(name string, vars map[string]string) []string {
+	r := strings.NewReplacer("$em", vars["em"], "$re", vars["re"])
+	o := slices.Clone(g.DB.Cuts[name])
+	for i := range o {
+		o[i] = r.Replace(o[i])
 	}
 	return o
 }
 
 // Cut starts a scene; done runs when it is over.
-func (g *Game) Cut(name string, done func()) {
-	c := &cut{cmds: g.loadCut(name), mapID: g.W.Me.Map, clock: -1, done: done}
+func (g *Game) Cut(name string, done func()) { g.CutWith(name, nil, done) }
+
+// CutWith starts a scene about a certain couple: em and re.
+func (g *Game) CutWith(name string, vars map[string]string, done func()) {
+	c := &cut{cmds: g.loadCut(name, vars), vars: vars, mapID: g.W.Me.Map, clock: -1, done: done}
 	c.cam = [2]float64{g.W.Me.X, g.W.Me.Y}
 	c.want = c.cam
+	if !slices.ContainsFunc(c.cmds, func(l string) bool { return strings.HasPrefix(l, "canh ") }) {
+		me := g.W.Me
+		c.me, c.folk = &me, g.W.Here(c.mapID)
+	}
 	if len(c.cmds) > 0 && c.cmds[0] == "toi" { // begins in the dark
 		c.dark, c.darkT = 1, 1
 	}
@@ -79,33 +97,84 @@ func (g *Game) skipping() bool { return g.hit(BMenu) || g.hit(BBack) && !g.In.Pa
 
 func (c *cut) Covers() bool { return true }
 
-func (c *cut) body(g *Game, id string) *world.Body {
-	if id == "ta" {
-		return c.me
-	}
+func (c *cut) actor(id string) *world.Actor {
 	for _, a := range c.folk {
 		if a.P.ID == id {
-			return &a.Body
+			return a
 		}
 	}
 	return nil
+}
+
+func (c *cut) body(id string) *world.Body {
+	if id == "ta" {
+		return c.me
+	}
+	if a := c.actor(id); a != nil {
+		return &a.Body
+	}
+	return nil
+}
+
+// person is who speaks: whoever stands on the stage speaks in the clothes he wears there.
+func (c *cut) person(g *Game, id string) *data.Person {
+	if a := c.actor(id); a != nil {
+		return a.P
+	}
+	return g.DB.People[id]
 }
 
 func tile(s string) float64 { v, _ := strconv.ParseFloat(s, 64); return v * 16 }
 
 var dirs = map[string]world.Dir{"xuong": world.Down, "len": world.Up, "trai": world.Left, "phai": world.Right}
 
+// place reads where something is; n is how many words that took, 0 when there is no such spot.
+func (g *Game) place(m string, a []string) (s world.Spot, n int) {
+	if len(a) == 0 || g.W.Maps[m] == nil {
+		return s, 0
+	}
+	if _, err := strconv.ParseFloat(a[0], 64); err == nil {
+		if len(a) < 2 {
+			return s, 0
+		}
+		return world.Spot{X: tile(a[0]), Y: tile(a[1])}, 2
+	}
+	name, by, _ := strings.Cut(a[0], "+")
+	s, ok := g.W.Maps[m].Places[name]
+	if !ok {
+		return s, 0
+	}
+	if x, y, two := strings.Cut(by, ","); two {
+		s.X, s.Y = s.X+tile(x), s.Y+tile(y)
+	}
+	return s, 1
+}
+
+// where turns the name of a map in a scene into a real one.
+func (g *Game) where(m string) string {
+	if m == data.Hearth {
+		return g.S.House()
+	}
+	return m
+}
+
+func (c *cut) end(g *Game) {
+	g.Pop()
+	if c.done != nil {
+		c.done()
+	}
+}
+
 func (c *cut) Update(g *Game) {
 	c.block = false
 	if c.fast || g.skipping() {
 		c.fast = true
-		for c.pc < len(c.cmds) {
+		for c.pc < len(c.cmds) && !c.block {
 			c.pc++
 			c.run(g, c.cmds[c.pc-1])
 		}
-		g.Pop()
-		if c.done != nil {
-			c.done()
+		if !c.block {
+			c.end(g)
 		}
 		return
 	}
@@ -130,11 +199,8 @@ func (c *cut) Update(g *Game) {
 			hold = hold || w.wait
 		}
 	}
-	if c.pc >= len(c.cmds) && !hold && c.wait == 0 && !c.block && g.Top() == Scene(c) {
-		g.Pop()
-		if c.done != nil {
-			c.done()
-		}
+	if c.pc >= len(c.cmds) && !hold && c.wait == 0 && !c.block && c.dark == c.darkT && g.Top() == Scene(c) {
+		c.end(g)
 	}
 }
 
@@ -144,6 +210,9 @@ func (c *cut) animate() (hold bool) {
 		if a.BubT > 0 {
 			a.BubT--
 		}
+		if a.Hop > 0 {
+			a.Hop--
+		}
 		a.Go = false
 	}
 	if c.me != nil {
@@ -152,11 +221,17 @@ func (c *cut) animate() (hold bool) {
 	if c.shake > 0 {
 		c.shake--
 	}
+	if c.bitsT > 0 {
+		c.bitsT--
+	}
 	for i := 0; i < len(c.walks); i++ {
 		w := c.walks[i]
 		if len(w.path) == 0 {
 			c.walks = append(c.walks[:i], c.walks[i+1:]...)
 			i--
+			if w.gone != "" {
+				c.folk = slices.DeleteFunc(c.folk, func(a *world.Actor) bool { return a.P.ID == w.gone })
+			}
 			continue
 		}
 		hold = hold || w.wait
@@ -187,6 +262,36 @@ func (c *cut) animate() (hold bool) {
 	return hold
 }
 
+// fill puts the names of the scene into a sentence, and what this wife says at such a moment.
+func (c *cut) fill(g *Game, s string) string {
+	em, re := g.DB.People[c.vars["em"]], g.DB.People[c.vars["re"]]
+	if em != nil && strings.Contains(s, "{") {
+		for _, l := range g.DB.Texts["*vo_"+em.ID] {
+			s = strings.ReplaceAll(s, "{"+l.Tags[0]+"}", l.Text)
+		}
+		s = strings.ReplaceAll(s, "{co}", em.Name)
+	}
+	if re != nil {
+		s = strings.ReplaceAll(s, "{re}", re.Name)
+	}
+	if k := g.kid(c.vars["con"]); k != nil {
+		s = strings.NewReplacer("{con}", k.Name, "{trai_gai}", map[bool]string{true: "Con gái", false: "Con trai"}[k.Girl]).Replace(s)
+	}
+	return s
+}
+
+// kid finds a child by its number in a scene; without one it is the youngest.
+func (g *Game) kid(n string) *sim.Kid {
+	i, err := strconv.Atoi(n)
+	if err != nil {
+		i = len(g.S.Kids) - 1
+	}
+	if i < 0 || i >= len(g.S.Kids) {
+		return nil
+	}
+	return g.S.Kids[i]
+}
+
 func (c *cut) run(g *Game, l string) {
 	cmd, rest, _ := strings.Cut(l, " ")
 	a := strings.Fields(rest)
@@ -199,11 +304,15 @@ func (c *cut) run(g *Game, l string) {
 	}
 	switch cmd {
 	case "canh":
-		c.mapID = a[0]
-		c.cam = [2]float64{tile(a[1]), tile(a[2])}
-		c.want = c.cam
+		c.mapID, c.folk, c.walks = g.where(a[0]), nil, nil
+		if s, n := g.place(c.mapID, a[1:]); n > 0 {
+			c.cam = [2]float64{s.X, s.Y}
+			c.want = c.cam
+		}
 	case "nhin": // glide the camera
-		c.want = [2]float64{tile(a[0]), tile(a[1])}
+		if s, n := g.place(c.mapID, a); n > 0 {
+			c.want = [2]float64{s.X, s.Y}
+		}
 	case "gio":
 		n := num(0)
 		c.clock = n/100*60 + n%100
@@ -212,51 +321,74 @@ func (c *cut) run(g *Game, l string) {
 			c.me = nil
 			return
 		}
-		c.me = &world.Body{Map: c.mapID, X: tile(a[0]), Y: tile(a[1])}
-		if len(a) > 2 {
-			c.me.Dir = dirs[a[2]]
+		s, n := g.place(c.mapID, a)
+		c.me = &world.Body{Map: c.mapID, X: s.X, Y: s.Y, Dir: s.Dir}
+		if len(a) > n {
+			c.me.Dir = dirs[a[n]]
 		}
 	case "dat":
 		p := g.DB.People[a[0]]
 		if p == nil {
 			return
 		}
-		q := &world.Actor{P: p, Body: world.Body{Map: c.mapID, X: tile(a[1]), Y: tile(a[2])}}
-		if len(a) > 3 {
-			q.Dir = dirs[a[3]]
+		s, n := g.place(c.mapID, a[1:])
+		q := &world.Actor{P: p, Body: world.Body{Map: c.mapID, X: s.X, Y: s.Y, Dir: s.Dir}}
+		if len(a) > n+1 {
+			q.Dir = dirs[a[n+1]]
 		}
+		c.folk = slices.DeleteFunc(c.folk, func(b *world.Actor) bool { return b.P == p })
 		c.folk = append(c.folk, q)
 	case "an":
-		for i, q := range c.folk {
-			if q.P.ID == a[0] {
-				c.folk = append(c.folk[:i], c.folk[i+1:]...)
-				break
-			}
+		c.folk = slices.DeleteFunc(c.folk, func(b *world.Actor) bool { return a[0] == "het" || b.P.ID == a[0] })
+	case "ao":
+		if a[0] == "ta" {
+			c.look = Groom
+		} else if q := c.actor(a[0]); q != nil {
+			p := *q.P
+			p.Pic = p.ID + "." + a[1]
+			q.P = &p
 		}
+	case "hang":
+		c.crowd(g, num(0))
 	case "di", "di&":
-		if b := c.body(g, a[0]); b != nil {
-			to := world.Pt{X: tile(a[1]), Y: tile(a[2])}
+		if b := c.body(a[0]); b != nil {
+			s, n := g.place(c.mapID, a[1:])
+			to := world.Pt{X: s.X, Y: s.Y}
 			path := g.W.Maps[c.mapID].Path(world.Pt{X: b.X, Y: b.Y}, to)
 			if path == nil {
 				path = []world.Pt{to}
 			}
-			sp := 1.1
-			if len(a) > 3 {
-				sp = 2.2
+			w := &stroll{b: b, path: path, sp: 1.1, wait: cmd == "di"}
+			if len(a) > n+1 {
+				w.sp = 2.2
 			}
-			c.walks = append(c.walks, &stroll{b, path, sp, cmd == "di"})
+			if a[1] == "trong" || strings.HasPrefix(a[1], "tu_") {
+				w.gone = a[0]
+			}
+			c.walks = append(c.walks, w)
 		}
 	case "quay":
-		if b := c.body(g, a[0]); b != nil {
+		if b := c.body(a[0]); b != nil {
 			b.Dir = dirs[a[1]]
 		}
 	case "bong":
+		if q := c.actor(a[0]); q != nil {
+			q.Bubble, q.BubT = a[1], 90
+		}
+		g.Snd.Play("bong")
+	case "bong_con":
 		for _, q := range c.folk {
-			if q.P.ID == a[0] {
-				q.Bubble, q.BubT = a[1], 90
+			if q.P.Kind == "con" {
+				q.Bubble, q.BubT = a[0], 90
 			}
 		}
 		g.Snd.Play("bong")
+	case "nhay":
+		if q := c.actor(a[0]); q != nil {
+			q.Hop = 36
+		}
+	case "roi":
+		c.bits, c.bitsT = a[0], 260
 	case "cho":
 		c.wait = num(0)
 	case "noi":
@@ -265,13 +397,15 @@ func (c *cut) run(g *Game, l string) {
 		}
 		w := strings.SplitN(rest, " ", 3)
 		c.block = true
-		g.Say(g.DB.People[w[0]], w[1], w[2], nil)
+		g.Say(c.person(g, w[0]), w[1], c.fill(g, w[2]), nil)
 	case "ke":
 		if c.fast {
 			return
 		}
 		c.block = true
-		g.Tell(rest, nil)
+		g.Tell(c.fill(g, rest), nil)
+	case "chen":
+		c.cmds = slices.Insert(c.cmds, c.pc, g.loadCut(a[0], c.vars)...)
 	case "quen":
 		for _, id := range a {
 			if r := g.S.Rel(id); !r.Met {
@@ -302,15 +436,30 @@ func (c *cut) run(g *Game, l string) {
 	case "nhac":
 		g.Snd.Music(rest)
 	case "tieng":
-		g.Snd.Play(rest)
+		if !c.fast {
+			g.Snd.Play(rest)
+		}
 	case "rung":
 		c.shake = num(0)
 	case "tim":
 		g.S.Warm(a[0], num(1))
+	case "duyen":
+		g.S.Duyen[a[0]] = max(0, g.S.Duyen[a[0]]+num(1))
+	case "hoa_giai":
+		g.S.Reconcile(num(0))
 	case "co":
 		g.S.Count[a[0]] = num(1)
 	case "dem":
 		g.S.Count[a[0]] += num(1)
+	case "hoc":
+		if it := g.DB.Items[a[0]]; !g.S.Knows(a[0]) {
+			g.S.Learn(a[0])
+			g.Snd.Play("quen")
+			g.Note("Học được món "+data.Lower(it.Name)+"!", g.A.Item(it))
+		}
+	case "dat_ten":
+		c.block = true
+		g.nameKid(g.kid(c.vars["con"]))
 	case "cho_do":
 		it := g.DB.Items[a[0]]
 		n := max(1, num(1))
@@ -347,12 +496,46 @@ func (c *cut) skip(l string) {
 	}
 }
 
+// crowd fills both sides of the hall with n people a row on each side: the children in front, then those who like the player best.
+func (c *cut) crowd(g *Game, n int) {
+	var l []*data.Person
+	for _, id := range []string{"nhep", "ri", "man", "ba_bup", "ba_hoa"} {
+		l = append(l, g.DB.People[id])
+	}
+	rest := slices.Clone(g.DB.Folk)
+	slices.SortStableFunc(rest, func(a, b *data.Person) int { return cmp.Compare(g.S.Rel(b.ID).Pts, g.S.Rel(a.ID).Pts) })
+	for _, p := range rest {
+		if p.Kind == "" && !p.Guest && g.S.Lives(p) && !slices.Contains(l, p) {
+			l = append(l, p)
+		}
+	}
+	m := g.W.Maps[c.mapID]
+	mid, _ := g.place(c.mapID, []string{"khach"})
+	for row := 0; row < 3; row++ {
+		for i := 0; i < n*2; i++ {
+			side := float64(i%2*2 - 1)
+			x, y := mid.X+side*(40+float64(i/2)*24+float64(row%2)*10), mid.Y+18+float64(row)*26
+			for len(l) > 0 && c.actor(l[0].ID) != nil {
+				l = l[1:]
+			}
+			if len(l) == 0 || !m.Free(x, y) {
+				continue
+			}
+			c.folk = append(c.folk, &world.Actor{P: l[0], Body: world.Body{Map: c.mapID, X: x, Y: y, Dir: [2]world.Dir{world.Right, world.Left}[i%2]}})
+			l = l[1:]
+		}
+	}
+}
+
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look}
 	if c.clock < 0 {
 		q.Clock = g.S.Clock()
 	}
 	g.village(q)
+	if c.bitsT > 0 {
+		c.shower(g)
+	}
 	if c.dark > 0 {
 		g.View.Shade(0, 0, g.View.W, g.View.H, gfx.RGB(0x140c1c), uint32(c.dark*255))
 	}
@@ -366,39 +549,129 @@ func (c *cut) Draw(g *Game) {
 	g.UI.Text(g.A.F, k+": bỏ qua", 634, 6, gfx.Style{Col: gfx.RGB(0x8a7c98), Al: gfx.Right})
 }
 
-// CheckCuts walks every scene file and reports commands that cannot work: for the tests.
+// shower lets petals or stars fall over the scene, water leap up in its middle, or fireflies wander about.
+func (c *cut) shower(g *Game) {
+	v, t := g.View, 260-c.bitsT
+	fade := uint32(min(255, c.bitsT*5))
+	mx, my := int(c.cam[0]-g.cam[0]), int(c.cam[1]-g.cam[1])
+	for i := range 70 {
+		a, b, k := hash(i+3), hash(i+71), hash(i+139)
+		switch c.bits {
+		case "hoa", "sao":
+			y := int(a*float64(v.H)) - v.H + int(float64(t)*(1.1+b))
+			x := int(b*float64(v.W) + 12*math.Sin(float64(t)/22+float64(i)))
+			if y > v.H {
+				continue
+			}
+			cs := [3]uint32{0xffd9e6, 0xf48eb0, 0xffffff}
+			if c.bits == "sao" {
+				cs = [3]uint32{0xfff4c0, 0xffe07a, 0xffffff}
+			}
+			v.Shade(x, y, 2+(t/9+i)%2, 2, gfx.RGB(cs[i%3]), fade)
+		case "nuoc":
+			q := float64(t) - a*24
+			if q < 0 || q > 60 {
+				continue
+			}
+			x, y := mx+int((b-.5)*q*2.2), my-10-int(q*(1.4+k)-q*q*.045)
+			v.Shade(x, y, 2, 2, gfx.RGB([2]uint32{0xc8ecff, 0x7cc8f6}[i%2]), 230)
+		case "dom":
+			x := int(a*float64(v.W) + 26*math.Sin(float64(t+i*30)/60))
+			y := int(b*float64(v.H) + 18*math.Cos(float64(t+i*50)/50))
+			if s := math.Sin(float64(t)/20 + float64(i)); s > 0 {
+				v.Oval(x, y, 3, 3, gfx.RGB(0xd8f46c), uint32(s*90)*fade/255)
+				v.Fill(x, y, 1, 1, gfx.RGB(0xfaffc0))
+			}
+		}
+	}
+}
+
+// CheckCuts walks every scene and reports commands that cannot work: for the tests.
 func (g *Game) CheckCuts() []string {
 	var bad []string
-	fs.WalkDir(g.DB.FS, "data/canh", func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() {
-			return nil
-		}
-		name := strings.TrimSuffix(d.Name(), ".txt")
-		for i, l := range g.loadCut(name) {
+	vars := map[string]string{"em": "man", "re": "phi"}
+	for name := range g.DB.Cuts {
+		m := ""
+		for i, l := range g.loadCut(name, vars) {
 			cmd, rest, _ := strings.Cut(l, " ")
 			a := strings.Fields(rest)
 			e := ""
-			switch cmd {
-			case "canh":
-				if g.W.Maps[a[0]] == nil {
-					e = "no map"
-				}
-			case "dat", "tim", "noi":
-				if g.DB.People[a[0]] == nil {
+			person := func() {
+				if a[0] != "ta" && g.DB.People[a[0]] == nil {
 					e = "no person"
 				}
-				if _, ok := moods[strings.Fields(rest + " vui")[1]]; cmd == "noi" && !ok {
+			}
+			spot := func(a []string) {
+				if m == "" {
+					e = "a place before any canh"
+				} else if _, n := g.place(m, a); n == 0 {
+					e = "no such place in " + m
+				} else if len(a) > n && a[n] != "nhanh" && !slices.Contains([]string{"xuong", "len", "trai", "phai"}, a[n]) {
+					e = "no direction"
+				}
+			}
+			switch cmd {
+			case "canh":
+				if m = a[0]; m == data.Hearth {
+					m = "nha_minh3"
+				}
+				if g.W.Maps[m] == nil {
+					e = "no map"
+				} else {
+					spot(a[1:])
+				}
+			case "nhin":
+				spot(a)
+			case "ta":
+				if a[0] != "an" {
+					spot(a)
+				}
+			case "dat", "di", "di&":
+				if spot(a[1:]); e == "" {
+					person()
+				}
+			case "tim", "nhay", "quay", "duyen":
+				person()
+			case "noi":
+				if person(); a[0] == "ta" || len(a) < 3 {
+					e = "nobody speaks"
+				} else if _, ok := moods[a[1]]; !ok {
 					e = "no mood"
 				}
-			case "cho_do":
-				if g.DB.Items[a[0]] == nil {
+			case "ao":
+				if _, ok := g.A.rows[a[0]+"."+a[1]]; a[0] != "ta" && !ok {
+					e = "no such clothes"
+				}
+			case "an":
+				if a[0] != "het" {
+					person()
+				}
+			case "cho_do", "hoc":
+				if g.DB.Items[a[0]] == nil || cmd == "hoc" && g.DB.Dish[a[0]] == nil {
 					e = "no item"
 				}
 			case "bong":
-				if !g.A.Has("u/b_" + a[1]) {
+				if person(); !g.A.Has("u/b_" + a[1]) {
 					e = "no sign"
 				}
-			case "nhin", "gio", "ta", "an", "di", "di&", "quay", "cho", "ke", "chon", "==", "toi", "sang", "nhac", "tieng", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "quen":
+			case "bong_con":
+				if !g.A.Has("u/b_" + a[0]) {
+					e = "no sign"
+				}
+			case "roi":
+				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom"}, a[0]) {
+					e = "nothing like that falls"
+				}
+			case "chen":
+				if g.DB.Cuts[a[0]] == nil {
+					e = "no scene"
+				}
+			case "quen":
+				for range a {
+					person()
+					a = a[1:]
+				}
+			case "gio", "cho", "tieng", "nhac", "ke", "chon", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten":
 			default:
 				if cmd[0] != '=' {
 					e = "unknown command"
@@ -408,7 +681,7 @@ func (g *Game) CheckCuts() []string {
 				bad = append(bad, fmt.Sprintf("%s line %d: %s: %s", name, i+1, e, l))
 			}
 		}
-		return nil
-	})
+	}
+	slices.Sort(bad)
 	return bad
 }

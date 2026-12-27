@@ -78,10 +78,24 @@ type Person struct {
 	Love  bool           `json:"tan_tinh"`
 	Rival string         `json:"doi_thu"`
 	Guest bool           `json:"khach"`
+	Kind  string         `json:"loai"` // ti_hon the little folk, than the lady of the spring, con a child of the player
+	After string         `json:"khi"`  // lives here only when the village has built this
 	Look  map[string]any `json:"hinh"`
 	Plans []Plan         `json:"-"`
 	Lines []Line         `json:"-"`
 	Index int            `json:"-"` // row in the sprite sheet
+	Pic   string         `json:"-"` // picture to use instead of the one under ID
+}
+
+// Tiny tells whether this is one of the little folk.
+func (p *Person) Tiny() bool { return p.Kind == "ti_hon" }
+
+// Face is the name of the portrait.
+func (p *Person) Face() string {
+	if p.Pic != "" {
+		return p.Pic
+	}
+	return p.ID
 }
 
 // Title is the name with a capital, for the start of a line or a label.
@@ -109,6 +123,9 @@ type Plan struct {
 	Stops []Stop
 	More  bool // an outing laid over the ordinary plan of the day
 }
+
+// Hearth stands in a timetable for the player's house, whichever he lives in by now.
+const Hearth = "nha"
 
 type Stop struct {
 	Min  int // minutes after midnight
@@ -230,6 +247,14 @@ type DB struct {
 	Machines  []*Machine
 	Tricks    []Trick
 	Residents []Resident
+
+	Cuts    map[string][]string // little scenes by name
+	Tales   []*Tale
+	Couples []Couple
+	FavourL []*Favour
+	Favour  map[string]*Favour
+	Publics []*Public
+	Chores  []*Chore
 }
 
 func read(f fs.FS, name string, v any) error {
@@ -304,6 +329,9 @@ func Load(f fs.FS) (*DB, error) {
 		d.Maps[strings.TrimSuffix(path.Base(m), ".json")] = q
 	}
 	if err := d.words(); err != nil {
+		return nil, err
+	}
+	if err := d.story(); err != nil {
 		return nil, err
 	}
 	return d, d.check()
@@ -433,14 +461,18 @@ func (d *DB) check() error {
 				if s.Map == "" {
 					continue
 				}
-				if m := d.Maps[s.Map]; m == nil {
+				id := s.Map
+				if id == Hearth {
+					id = "nha_minh3" // the smallest house a wife moves into
+				}
+				if m := d.Maps[id]; m == nil {
 					add("%s: no map %q", p.ID, s.Map)
 				} else if _, ok := m.Spots[s.Spot]; !ok {
 					add("%s: no spot %s:%s", p.ID, s.Map, s.Spot)
 				}
 			}
 		}
-		if len(p.Plans) == 0 && !p.Guest {
+		if len(p.Plans) == 0 && !p.Guest && p.Kind != "than" {
 			add("%s has no schedule", p.ID)
 		}
 	}
@@ -460,6 +492,7 @@ func (d *DB) check() error {
 	}
 	d.checkWork(add)
 	d.checkHerd(add)
+	d.checkStory(add)
 	for id, m := range d.Maps {
 		if len(m.Ground) != m.H || len(m.Block) != m.H*2 {
 			add("map %s: wrong size", id)

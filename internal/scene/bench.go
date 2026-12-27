@@ -262,7 +262,7 @@ func (b *bench) detail(g *Game, y int, o *offer) {
 				p.Fill(X+2, Y+2+k*3, 8, 1, gfx.RGB(0x9c6440))
 			}
 		}
-		me, _ := g.A.Me(world.Up, 0, true)
+		me, _ := g.A.Me(world.Up, 0, Hatted)
 		p.Draw(me, cx-16, cy-24)
 	}
 	if o.verb != "" {
@@ -407,7 +407,7 @@ func smith(g *Game) []offer {
 		}
 		i, q := g.DB.Tools[id][t+1], g.DB.Tiers[t+1]
 		ore := g.DB.Items[q.Ore]
-		o = append(o, offer{icon: g.A.Item(i), name: i.Name, note: "đang " + map[bool]string{true: "bậc thường", false: g.DB.Tiers[t].Name}[t == 0], desc: g.gain(id, t+1), cost: q.Cost, verb: "Nâng cấp",
+		o = append(o, offer{icon: g.A.Item(i), name: i.Name, note: "đang " + map[bool]string{true: "bậc thường", false: g.DB.Tiers[t].Name}[t == 0], desc: g.gain(id, t+1), cost: s.Fee(t + 1), verb: "Nâng cấp",
 			needs: []need{{g.A.Item(ore), ore.Name, s.Stock(q.Ore), q.N}},
 			done:  "Để đấy cho {toi}. Hai ngày nữa quay lại lấy.", do: func() string { return s.Upgrade(id) }, area: map[bool]int{true: t + 1}[id != "can_cau"]})
 	}
@@ -457,7 +457,7 @@ func builds(g *Game) []offer {
 	if s.Job != nil {
 		for _, p := range g.DB.Projects {
 			if p.ID == s.Job.ID {
-				o = append(o, offer{icon: g.A.S("i/riu"), name: p.Name, note: fmt.Sprintf("còn %d ngày", s.Job.End-s.Day), desc: "Thợ đang làm dưới nông trại. Bão thì nghỉ tay, tạnh lại làm."})
+				o = append(o, offer{icon: g.A.S("i/riu"), name: p.Name, note: fmt.Sprintf("còn %d ngày", s.Job.End-s.Day), desc: "Thợ đang làm. Bão thì nghỉ tay, tạnh lại làm."})
 			}
 		}
 		return o
@@ -489,7 +489,7 @@ func (g *Game) sitePic(id string) gfx.Sprite {
 		return g.A.S("v/cau_ao")
 	case "phong_tam":
 		return g.A.S("p/bon_tam")
-	case "chuong_ga_lon", "chuong_bo_lon", "chuong_ngua":
+	case "chuong_ga_lon", "chuong_bo_lon", "chuong_ngua", "nghi_nui", "nghi_bien", "nghi_che":
 		return g.A.S("n/" + id)
 	}
 	return g.A.S("i/riu")

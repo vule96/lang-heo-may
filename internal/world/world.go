@@ -7,6 +7,7 @@ import (
 	"heomay/internal/sim"
 	"math"
 	"math/rand/v2"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -257,7 +258,7 @@ func (m *Map) Path(a, b Pt) []Pt {
 func (w *World) Way(x, y float64) []Pt {
 	m := w.Maps[w.Me.Map]
 	for _, a := range w.Folk {
-		if !a.Away && !a.Go && a.Map == w.Me.Map && (math.Abs(a.X-w.Me.X) >= 10 || math.Abs(a.Y-w.Me.Y) >= 7) {
+		if !a.Away && !a.Go && a.Hand == nil && a.Map == w.Me.Map && (math.Abs(a.X-w.Me.X) >= 10 || math.Abs(a.Y-w.Me.Y) >= 7) {
 			m.folk = append(m.folk, Pt{a.X, a.Y})
 		}
 	}
@@ -319,6 +320,8 @@ type Actor struct {
 	Speed  float64
 	Bubble string // little sign over the head
 	BubT   int
+	Hop    int       // frames left of a leap for joy
+	Hand   *sim.Hand // at work on the farm: one of the little folk
 }
 
 type World struct {
@@ -394,10 +397,20 @@ func (w *World) Place(m, spot string) {
 
 // today works out the stops of a person's day: the most particular plan that fits, with the extra outings laid over it.
 func (w *World) today(p *data.Person) []data.Stop {
-	if w.S.Storm() {
+	if !w.S.Lives(p) || w.S.Working(p.ID) != nil {
 		return nil
 	}
-	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow()}
+	if w.S.Storm() {
+		l, _ := w.indoors(p)
+		return l
+	}
+	wife := w.S.AtHome() && w.S.Wife.ID == p.ID
+	wed := wife || w.S.Spouse(p.ID) != ""
+	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow(),
+		"vo": wife, "cuoi": wed && !wife}
+	if wife && w.S.Wife.Due > 0 && w.S.Wife.Due-w.S.Day < 20 { // near her time she stays at home
+		now["mua"] = true
+	}
 	fits := func(when []string) (n int, ok bool) {
 		days := 0
 		for _, c := range when {
@@ -408,6 +421,8 @@ func (w *World) today(p *data.Person) []data.Stop {
 				if now[c] || dates && d >= from && d <= to {
 					n, days = n+1, -99
 				}
+			case (c == "vo" || c == "cuoi") && now[c]: // a new life comes before every old habit
+				n += 10
 			case now[c] || c[0] == '-' && !now[c[1:]]:
 				n++
 			default:
@@ -424,14 +439,18 @@ func (w *World) today(p *data.Person) []data.Stop {
 		}
 	}
 	for _, pl := range p.Plans {
-		if _, ok := fits(pl.When); ok && pl.More && best != nil {
+		if _, ok := fits(pl.When); ok && pl.More && best != nil && !wife {
 			best = lay(best, pl.Stops, p.Home)
 		}
 	}
-	if l := Builders[p.ID]; l != nil && w.S.Job != nil && w.S.Weekday() != 2 {
+	if l := w.builders(p.ID); l != nil && w.S.Weekday() != 2 {
 		best = lay(best, l, p.Home)
 	}
-	return best
+	out := slices.Clone(best)
+	for i := range out {
+		out[i].Map = w.real(out[i].Map)
+	}
+	return out
 }
 
 // lay puts an outing over an ordinary day.
@@ -492,9 +511,11 @@ func leaving(spot string) bool { return spot == "trong" || strings.HasPrefix(spo
 // Morning sets the scene for a new day.
 func (w *World) Morning() {
 	w.Maps["nui"].Freeze(w.S.Season() == 3)
-	w.stalls()
+	clear(w.routes) // houses and bridges come and go
 	w.raise()
+	w.raiseTown()
 	w.Fit()
+	w.children()
 	w.muster()
 	w.Shift()
 }
@@ -503,8 +524,14 @@ func (w *World) Morning() {
 func (w *World) Shift() {
 	for _, a := range w.Folk {
 		w.days[a.P.Index] = w.today(a.P)
+		if a.Hand = w.S.Working(a.P.ID); a.Hand != nil {
+			a.Away = true
+		}
 	}
 	for _, a := range w.Folk {
+		if a.Hand != nil {
+			continue
+		}
 		st, ok := w.Where(a.P)
 		a.Away, a.Goal, a.path, a.next, a.think, a.Go = !ok, st, nil, nil, false, false
 		if ok {
@@ -550,9 +577,9 @@ func (w *World) Route(a, b string) []string {
 		m := q[0]
 		q = q[1:]
 		for _, d := range w.Maps[m].Doors {
-			if d.To != "" && from[d.To] == "" && (d.To == b || w.Maps[d.To].Outdoor) {
-				from[d.To] = m
-				q = append(q, d.To)
+			if to := w.real(d.To); to != "" && from[to] == "" && (to == b || w.Maps[to].Outdoor) {
+				from[to] = m
+				q = append(q, to)
 			}
 		}
 	}
@@ -569,7 +596,11 @@ func (w *World) Route(a, b string) []string {
 // Step moves the villagers one frame. clock = outdoor time is running; otherwise only the room of the player lives.
 func (w *World) Step(clock bool) {
 	if clock {
+		w.crew()
 		for _, a := range w.Folk {
+			if a.Hand != nil {
+				continue
+			}
 			st, ok := w.Where(a.P)
 			if !ok && st.Spot == "" { // before the first stop, or a stormy day
 				if !a.Away {
@@ -598,6 +629,9 @@ func (w *World) Step(clock bool) {
 	for _, a := range w.Folk {
 		if a.BubT > 0 {
 			a.BubT--
+		}
+		if a.Hand != nil {
+			continue
 		}
 		a.Go = false
 		if a.Away || !clock && a.Map != w.Me.Map {
@@ -632,7 +666,7 @@ func (w *World) plan(a *Actor) {
 		return
 	}
 	for i := range m.Doors {
-		if d := &m.Doors[i]; d.To == r[0] {
+		if d := &m.Doors[i]; w.real(d.To) == r[0] {
 			a.next = d
 			a.path = m.Path(Pt{a.X, a.Y}, Pt{float64(d.X + d.W/2), float64(d.Y + d.H/2)})
 			if a.path == nil {
@@ -645,11 +679,12 @@ func (w *World) plan(a *Actor) {
 
 func (w *World) through(a *Actor) {
 	d := a.next
-	s, ok := w.Maps[d.To].Places[d.Spot]
+	to := w.real(d.To)
+	s, ok := w.Maps[to].Places[d.Spot]
 	if !ok {
-		s = w.Maps[d.To].Places["cua"]
+		s = w.Maps[to].Places["cua"]
 	}
-	a.Map, a.X, a.Y, a.Dir, a.next, a.think = d.To, s.X, s.Y, s.Dir, nil, true
+	a.Map, a.X, a.Y, a.Dir, a.next, a.think = to, s.X, s.Y, s.Dir, nil, true
 }
 
 // enter puts a guest at the edge of a map.
@@ -659,17 +694,6 @@ func (w *World) enter(a *Actor, m string) {
 			a.Map, a.X, a.Y = m, s.X, s.Y
 			return
 		}
-	}
-}
-
-// stalls puts up what stands in the square today only.
-func (w *World) stalls() {
-	m := w.Maps["lang_giua"]
-	m.Stalls = nil
-	if w.S.Weekday() == 6 && !w.S.Storm() { // the pedlar's stand, left of where he waits
-		s := m.Places["xa"]
-		x, y := int(s.X)-46, int(s.Y)+4
-		m.Stalls = append(m.Stalls, Stall{Thing{"sap_vai", x - 29, y - 54, false}, Box{x - 28, y - 14, 56, 14}})
 	}
 }
 
@@ -759,7 +783,7 @@ func (w *World) Move(dx, dy float64) bool {
 			return true
 		}
 		for _, a := range w.Folk {
-			if a.Away || a.Go || a.Map != b.Map {
+			if a.Away || a.Go || a.Map != b.Map || a.Hand != nil {
 				continue
 			}
 			if math.Abs(a.X-x) < 10 && math.Abs(a.Y-y) < 7 && (math.Abs(a.X-b.X) >= 10 || math.Abs(a.Y-b.Y) >= 7) {

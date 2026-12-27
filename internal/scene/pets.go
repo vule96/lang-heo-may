@@ -389,12 +389,12 @@ func (g *Game) perform(a *world.Animal, trick string, near bool) {
 
 func (q *stock) Update(g *Game) {
 	all, in := g.S.Beasts, &g.In
-	if g.hit(BNext|BPrev|BFolk) && !in.Click {
+	if g.turnPage(q.hits, 1) {
+		return
+	}
+	if g.hit(BFolk) && !in.Click {
 		g.Pop()
-		if !g.hit(BFolk) {
-			g.Push(newFolk(g))
-		}
-		g.Snd.Play("chon")
+		g.Snd.Play("dong")
 		return
 	}
 	if g.hit(BBack) || len(all) == 0 && g.hit(BOk) && !in.Click {
@@ -407,10 +407,6 @@ func (q *stock) Update(g *Game) {
 	}
 	if in.Moved {
 		switch i := q.hits.at(in.MX, in.MY); {
-		case i == 900 && in.Click:
-			g.Pop()
-			g.Push(newFolk(g))
-			return
 		case i >= 500 && i < 900:
 			if q.act = i - 500; in.Click {
 				q.press(g)
@@ -468,21 +464,6 @@ func (q *stock) press(g *Game) {
 		return
 	}
 	g.Snd.Play("sai")
-}
-
-// bookTabs are the two leaves of the book under J.
-func (g *Game) bookTabs(h *hits, on int) {
-	x := 28
-	for i, n := range [2]string{"Người làng", "Vật nuôi"} {
-		w := g.P.Tab(x, 28, n, i == on)
-		if i != on {
-			h.add(x, 28, w, 16, 900)
-		}
-		x += w + 3
-	}
-	k := g.P.Key(x+6, 31, g.keyName(BPrev))
-	g.P.Key(x+10+k, 31, g.keyName(BNext))
-	g.P.Fill(24, 44, 366, 2, gfx.RGB(0x4a9a44))
 }
 
 func (q *stock) Draw(g *Game) {
@@ -883,7 +864,7 @@ func (g *Game) rider(b *world.Body, cx, cy int, shadow func(x, y, rx, ry int)) {
 	v := g.View
 	x, y := int(b.X)-cx, int(b.Y)-cy
 	h, fl := g.beast(&world.Animal{Body: world.Body{Dir: b.Dir, Walk: b.Walk * .55, Go: b.Go}, K: g.W.Ride.K, Coat: g.W.Ride.Coat, B: g.W.Ride.B})
-	me, mf := g.A.Me(b.Dir, 0, true)
+	me, mf := g.A.Me(b.Dir, 0, Hatted)
 	bob := 0
 	if b.Go {
 		bob = int(b.Walk/16) % 2

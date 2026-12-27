@@ -6,6 +6,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"slices"
 	"strings"
 )
 
@@ -28,7 +29,10 @@ func init() {
 		}
 		return ""
 	}, func(g *Game, p *play) { p.fillCan(g) }}
-	board := act{"bang_tin", 12, say("Đọc bảng tin"), func(g *Game, _ *play) { g.Tell(g.bulletin(), nil) }}
+	board := act{"bang_tin", 12, say("Đọc bảng tin"), func(g *Game, _ *play) { g.Snd.Play("giay"); g.Push(&notices{}) }}
+	works := func(at, id, text string) act { // where the village can build something together
+		return act{at, 22, func(g *Game) string { return map[bool]string{false: text}[g.S.Stands(id)] }, func(g *Game, _ *play) { g.civic(id) }}
+	}
 	spots = map[string][]act{
 		"nong_trai": {well,
 			{"thung", 14, say("Thùng gửi bán"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newBag(g, bagShip)) }},
@@ -39,11 +43,23 @@ func init() {
 				}
 				return "Xem ao cá"
 			}, func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&pond{}) }}},
-		"nha_kinh": {well},
-		"nha_chai": {{"ky_luc", 12, say("Xem kỷ lục cá"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&records{}) }}},
-		"mo_thac":  {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_thac") }}},
-		"mo_ho":    {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_ho") }}},
-		"xom_tren": {well}, "lang_giua": {well, board}, "xom_nghe": {board},
+		"nha_kinh":   {well},
+		"nha_chai":   {{"ky_luc", 12, say("Xem kỷ lục cá"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&records{}) }}},
+		"mo_thac":    {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_thac") }}},
+		"mo_ho":      {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_ho") }}},
+		"xom_tren":   {well},
+		"lang_giua":  {well, board, works("nha_khach", "dinh", "Góp sửa đình"), {"sap_minh", 20, func(g *Game) string { return map[bool]string{true: "Bày hàng ra bán"}[g.W.Market()] }, func(g *Game, _ *play) { g.market() }}},
+		"xom_nghe":   {board, works("cau_gay", "cau", "Góp dựng cầu")},
+		"ben_thuyen": {works("ra_dao", "ben", "Góp làm bến"), {"ra_dao", 18, func(g *Game) string { return map[bool]string{true: "Ra Đảo Dừa"}[g.S.Stands("ben")] }, func(g *Game, _ *play) { g.ferry("dao_dua", "ben") }}},
+		"dao_dua":    {{"ben", 18, say("Về làng"), func(g *Game, _ *play) { g.ferry("ben_thuyen", "ra_dao") }}},
+		"rung": {{"suoi", 14, func(g *Game) string {
+			if st := g.S.Bag[g.walker().slot]; st.ID == "can_cau" || st.ID == "binh_tuoi" {
+				return ""
+			} else if st.N > 0 && !g.itemOf(st).Gear() {
+				return "Thả xuống suối"
+			}
+			return "Ngắm suối"
+		}, func(g *Game, p *play) { g.spring(p) }}},
 		"nui":      {{"suoi_nong", 20, say("Ngâm suối nóng"), func(g *Game, _ *play) { g.bathe() }}},
 		"den_lang": {{"le", 12, say("Thắp hương"), func(g *Game, _ *play) { g.pray() }}},
 		"thu_vien": {{"ke", 12, say("Đọc sách"), func(g *Game, _ *play) { g.readBook() }}},
@@ -72,6 +88,9 @@ func init() {
 	for _, n := range []string{"nha_minh", "nha_minh2", "nha_minh3", "nha_minh4"} {
 		spots[n] = home
 	}
+	for _, n := range []string{"nghi_nui", "nghi_bien", "nghi_che"} { // a lodge has a bed, the chest and a stove
+		spots[n] = []act{home[0], home[2], home[4]}
+	}
 }
 
 // walker is the village scene at the bottom of the stack.
@@ -82,7 +101,32 @@ func (g *Game) meet(a *world.Actor) {
 	p := a.P
 	a.Face = 100000
 	a.Dir = [4]world.Dir{world.Up, world.Down, world.Right, world.Left}[g.W.Me.Dir]
-	end := func() { a.Face = 0; a.Dir = g.W.Maps[a.Map].Places[a.Goal.Spot].Dir }
+	end := func() {
+		a.Face = 0
+		if a.Hand == nil && !a.Go {
+			a.Dir = g.W.Maps[a.Map].Places[a.Goal.Spot].Dir
+		}
+	}
+	w := g.S.Wife
+	switch {
+	case p.Kind == "con":
+		g.playing(a, end)
+		return
+	case w != nil && w.ID == p.ID && w.Gone > 0:
+		g.S.Greet(p)
+		g.CutWith("xin_loi", map[string]string{"em": p.ID}, func() { end(); g.Fade(g.W.Shift) })
+		return
+	case g.settle(a, end):
+		return
+	case w != nil && w.ID == p.ID && !strings.HasPrefix(a.Goal.Spot, "quay"):
+		g.homely(p, end)
+		return
+	case p.Tiny():
+		g.tiny(a, end)
+		return
+	case !g.asked && g.hiring(p, func() { g.asked = true; g.meet(a); g.asked = false }, end):
+		return
+	}
 	chat := func() {
 		if g.present(p, end) || p.ID == "thong" && g.keeper(p, end) || g.lesson(p, end) {
 			return
@@ -230,6 +274,16 @@ func (g *Game) gift(a *world.Actor, slot int) {
 	a.Dir = [4]world.Dir{world.Up, world.Down, world.Right, world.Left}[g.W.Me.Dir]
 	a.Face = 100000
 	end := func() { a.Face = 0 }
+	switch g.S.Bag[slot].ID {
+	case "coi_trau":
+		g.propose(p, end)
+		return
+	case "goi_do":
+		if !g.settle(a, end) {
+			g.Say(p, "", "Gói này có đề tên {toi} đâu. {Ban} đưa đúng người đi.", end)
+		}
+		return
+	}
 	if g.S.Rel(p.ID).Gifted {
 		g.Say(p, "", "Hôm nay {ban} cho {toi} rồi mà. Để dành đi.", end)
 		return
@@ -248,9 +302,10 @@ func (g *Game) gift(a *world.Actor, slot int) {
 	}
 	a.Bubble, a.BubT = map[string]string{"thich": "tim", "sinh_nhat": "tim", "ghet": "gian", "qua": "y"}[res], 120
 	g.Snd.Play(map[string]string{"thich": "thich", "sinh_nhat": "thich", "ghet": "sai", "qua": "dong_y"}[res])
-	say := data.Line{}
-	for _, l := range p.Lines {
-		if l.Tags[0] == res {
+	say, now := data.Line{}, g.tags()
+	now["vo"] = g.S.AtHome() && g.S.Wife.ID == p.ID
+	for _, l := range p.Lines { // the most particular answer that fits
+		if l.Tags[0] == res && len(l.Tags) >= len(say.Tags) && !slices.ContainsFunc(l.Tags[1:], func(t string) bool { return !now[t] }) {
 			say = l
 		}
 	}
@@ -350,19 +405,28 @@ func (g *Game) firstCare() string {
 	return ""
 }
 
-func (g *Game) bulletin() string {
-	s := g.S
-	var o []string
-	for d := 0; d < 4 && len(o) < 3; d++ {
-		for _, e := range g.events(s.Day + d) {
-			when := [4]string{"Hôm nay", "Ngày mai", "Ngày kia", "Ba hôm nữa"}[d]
-			o = append(o, when+": "+e.Name+".")
+// ferry is the boat between the quay and the island.
+func (g *Game) ferry(to, spot string) {
+	if m := g.S.Clock(); m < 6*60 || m >= 21*60 && to == "dao_dua" {
+		g.Tell("Tối rồi, ông Chài neo đò. Sáng mai sáu giờ có chuyến.", nil)
+		return
+	}
+	if g.S.Wet() && to == "dao_dua" {
+		g.Tell("Mưa mù mặt biển, đò không ra đảo hôm nay.", nil)
+		return
+	}
+	g.W.Dismount()
+	g.Snd.Play("vung_nuoc")
+	g.Fade(func() {
+		was := g.S.Clock()
+		g.S.Tick(20)
+		if was < sim.Collect && g.S.Clock() >= sim.Collect {
+			g.cart()
 		}
-	}
-	if len(o) == 0 {
-		return "Bảng tin làng: mấy hôm tới không có gì đặc biệt. Ai nhặt được chìa khóa kho thóc xin gửi lại ông Thuận."
-	}
-	return "Bảng tin làng.\n" + strings.Join(o, "\n")
+		g.W.Shift()
+		g.W.Place(to, spot)
+		g.Note("Đò máy chạy hai mươi phút.", g.A.S("u/n_thuyen"))
+	})
 }
 
 // mail is the next letter not read yet; its tag is the day it comes.
@@ -502,6 +566,22 @@ func (g *Game) events(d int) []day {
 		if p.Birth[0] == se && p.Birth[1] == n && g.S.Rel(p.ID).Met {
 			o = append(o, day{"Sinh nhật " + p.Name, "u/qua", p})
 		}
+	}
+	for i := range g.S.Kids {
+		if p := g.S.KidPerson(i); p.Birth[0] == se && p.Birth[1] == n {
+			o = append(o, day{"Sinh nhật " + p.Name, "u/qua", nil})
+		}
+	}
+	for _, c := range g.DB.Couples {
+		if g.S.Count["hen:"+c.Girl] == d && d > 0 {
+			o = append(o, day{"Đám cưới " + g.DB.People[c.Man].Name + " và " + g.DB.People[c.Girl].Name, "u/tim", nil})
+		}
+	}
+	if g.S.Fiancee != "" && g.S.WedDay == d {
+		o = append(o, day{"Ngày cưới của mình", "u/tim", nil})
+	}
+	if w := g.S.Wife; w != nil && d > w.Day && (d-w.Day)%sim.YearDays == 0 {
+		o = append(o, day{fmt.Sprintf("Kỷ niệm %d năm cưới", (d-w.Day)/sim.YearDays), "u/tim", nil})
 	}
 	return o
 }

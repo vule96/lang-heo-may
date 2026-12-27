@@ -1,0 +1,247 @@
+# Chuyện vừa xảy ra trong làng, ai cũng nhắc. Thẻ:
+#   moi_cuoi (mình vừa cưới), da_cuoi, vo_<mã> (vợ mình là ai), bau, moi_sinh, co_be
+#   dam_<mã> (cô ấy vừa cưới người khác), cuoi_<mã> (đã cưới người khác)
+#   moi_cau, moi_dinh, moi_ben (vừa dựng xong), xong_cau, xong_dinh, xong_ben
+#   giup_nhieu (mình hay giúp làng), ban_cho (hay bán chợ phiên), tiem_banh, tho_ca, sach_in, chuong_en, mau_me
+
+@ba_dong
+moi_cuoi vo_man ~cuoi: Từ nay hết ai ăn bánh cháy với bà rồi. …Bà cười mà, có khóc đâu.
+vo_man: Con Mận có nấu cơm cho con ăn không, hay toàn cho ăn bánh?
+moi_cuoi ~cuoi: Đám cưới con vui quá chừng! Bà ăn ba cái đùi gà, đừng kể ai nghe.
+cuoi_man ~cuoi: Thằng Phi giờ kêu bà bằng ngoại. Nó hết mua dưa leo rồi, tới xin luôn.
+bau ~cuoi: Vợ con nghén hả? Me chua trong hũ, lấy về đi, bà không tính tiền.
+moi_sinh ~cuoi: Đẻ rồi hả! Trời ơi, bà nghe tiếng khóc từ tiệm luôn đó!
+moi_cau: Bên Bãi Dâu qua mua muối rồi kìa. Ba chục năm mới thấy lại bà Dâu, bả già quá. Bà thì không.
+ban_cho ~cuoi: Thứ Bảy con dọn sạp ngoài đình phải không? Bán đắt hơn bà rồi đó nghen.
+tiem_banh ~cuoi: Khách giờ vô hỏi bánh trước, hỏi gạo sau. Con nhỏ nó lên mặt với bà cả tuần nay.
+
+@ong_dau
+moi_cuoi: Lấy vợ là nước cờ hay nhất đời cháu đấy. Đừng xin đi lại.
+moi_sinh ~cuoi: Thêm một quân tốt! Tốt mà qua sông là khỏe lắm nhé!
+moi_dinh: Đình sửa rồi, mái hết dột. Đánh cờ khỏi phải né hạt mưa.
+
+@chu_noi
+moi_cuoi ~cuoi: Cỗ cưới tám mâm chú nấu ba ngày! Chú khóc vì khói nhé, vì khói!
+bau: Có bầu phải ăn cháo cá chép. Chép dưới sông ấy, béo. Cháu câu, chú chỉ cách nấu.
+giup_nhieu: Cả làng bảo có việc thì gọi cháu. Chú cũng có việc này… mà thôi, lên bảng tin mà đọc.
+
+@co_vung
+moi_cuoi ~cuoi: Cô biết từ lâu rồi! Từ hồi hai đứa đi ngang quán mà cách nhau có một gang tay!
+da_cuoi: Vợ cháu hôm qua mua hai con cá. Cô không hỏi đâu. Nhưng sao lại hai con? Nhà có khách à?
+bau ~ngac: Có bầu rồi hả! Cô chưa kể ai hết! …Cô mới kể có bốn người thôi!
+dam_man: Phi đưa thư bao nhiêu năm, cuối cùng cũng giao được một bức cho đúng người.
+dam_suong: Kiên với Sương cưới nhau, cả buổi hai đứa nói chưa tới mười câu. Mà nhìn nhau thì cả nghìn.
+dam_nhien ~cuoi: Đám cưới gì mà vật tay ngay sân đình! Cô cá cho Nhiên, ăn được nửa con gà!
+dam_thu_: Cô giáo với bác sĩ, một người thức đọc, một người thức trực. Nhà ấy chắc khỏi mua đèn ngủ.
+dam_yen: Lộng rước dâu bằng thuyền. Cô dâu lái. Chú rể say sóng.
+dam_cham: Họa treo tranh cưới trong quán cô, bảo là hai con uyên ương. Cô thấy hai con vịt.
+moi_ben: Ngoài đảo có ông giữ đèn, sống một mình bốn chục năm! Cô phải ra hỏi chuyện mới được!
+
+@ong_thuan
+moi_cuoi ~cuoi: Tên hai đứa viết chung một dòng rồi. Ông viết nắn nót lắm, viết mất nửa buổi.
+moi_sinh ~cuoi: Sổ làng thêm một người! Lâu lắm rồi ông mới được viết vào trang này.
+moi_cau ~cuoi: Cầu thông rồi! Hồi cầu gãy ông mới bốn mươi. Ông tưởng đời ông không thấy lại nó nữa.
+moi_dinh ~cuoi: Cháu nhìn cái mái kìa! Ông Lành mà còn, chắc ông ấy khoe là cháu tôi đấy.
+moi_ben: Bến dài ra, làng cũng dài ra. Giờ làng ta có cả một hòn đảo.
+giup_nhieu: Làng ta có việc là réo tên cháu. Ông thấy ông sắp thất nghiệp.
+xong_cau xong_dinh xong_ben ~cuoi: Cầu, đình, bến. Ba việc ấy treo ở bảng tin từ thời ông mới nhận chức. Cảm ơn cháu.
+
+@ba_hoa
+moi_cuoi: Bà ghi vào sổ rồi: trời đẹp, cỗ tám mâm, chú rể run.
+moi_sinh: Ngày giờ sinh bà ghi đủ. Cháu giữ lấy tờ này, lớn lên nó hỏi.
+moi_dinh: Sửa nền đình thấy cái hũ có mười hai đồng kẽm. Bà cho lại đúng chỗ cũ. Đình phải có của để dành.
+
+@thay_nghien
+sach_in ~cuoi: Học trò thầy viết sách! Thầy đọc ba lần, sửa được đúng một dấu phẩy. Mà sửa xong thầy lại trả nó về chỗ cũ.
+co_be: Tới tuổi thì cho nó ra gốc đa, thầy dạy chữ. Học phí là một ấm trà.
+
+@thien
+bau: Đừng để cô ấy khuân nặng. Cũng đừng để cậu lo quá. Cậu mà ngất thì tôi phải khiêng.
+moi_sinh ~cuoi: Ba cân hai. Khóc khỏe. Người mất ngủ từ giờ là cậu. Chào mừng.
+vo_thu_: Cô ấy hay quên ăn trưa. Tôi dặn rồi. Tôi dặn lại lần này là lần cuối.
+cuoi_thu_ ~cuoi: Từ hôm cưới, có người tắt đèn đúng giờ. Tôi ngủ được bảy tiếng. Bảy.
+
+@co_cuc
+bau ~cuoi: Tháng này khám rồi nhé, tim thai đập rộn ràng! Em về bảo vợ ăn thêm trứng!
+moi_sinh ~cuoi: Lúc bé khóc tiếng đầu, em đứng ngoài cửa cũng khóc. Khóc to hơn bé!
+
+@ba_gung
+bau: Con trai hay con gái hả? Bà bắt mạch biết rồi. Bà không nói. Để tới ngày cho nó vui.
+moi_sinh ~cuoi: Bà đỡ cho nửa cái làng này, có cả cháu nữa. Hồi đó cháu khóc xấu lắm.
+vo_nang_nguon ~ngac: Vợ cháu… mạch của cô ấy chảy như nước suối. Bà đỡ đẻ sáu mươi năm, chưa gặp bao giờ.
+
+@ba_to
+mau_me ~cuoi: Màu của mẹ con Chàm… Bà không phân được đen với xanh nữa, mà miếng ấy thì bà thấy.
+vo_cham: Nó còn dậy sớm nhuộm không? Bảo nó ngủ đi. Vải đợi được.
+
+@co_lua
+moi_cuoi ~cuoi: Áo cưới cô may đấy! Đường kim giấu hết vào trong, chỉ có cháu với cô biết!
+bau: Cô đang may áo cho em bé. Nhỏ bằng bàn tay. May cái áo nhỏ thế này khó hơn áo cưới.
+
+@phi
+vo_man ~buon: Mận khỏe không? …Ừ. Tôi hỏi vậy thôi. Đây, thư nhà cậu, không giao nhầm.
+cuoi_man ~cuoi: Vợ tôi nướng bánh, tôi đưa thư. Sáng nào hai đứa cũng ra khỏi nhà cùng lúc, đi hai ngả, mà vui.
+moi_cau: Bên Bãi Dâu ba chục năm chưa nhận bức thư nào. Hôm nay tôi mang qua một xấp. Bà Dâu ngồi đọc tới tối.
+
+@chu_tram
+moi_ben: Đảo Dừa có mã bưu điện rồi! Số một nghìn lẻ một! Chú tự nghĩ ra!
+
+@chu_keo
+moi_cuoi: Đầu chú rể là chú cắt. Đẹp nhất đời chú. Ai hỏi cứ nói tên chú.
+co_be ~cuoi: Đem thằng bé con bé tới đây, chú cắt cho kiểu củ hành.
+
+@ong_tu
+tho_ca: Quả chuông đền là con bé Nhiên đúc. Tiếng trầm. Ông gõ mỗi sáng, thấy lòng cũng trầm theo.
+moi_dinh: Sân đình mới, lá rơi xuống nghe vui tai hơn. Quét cũng vui hơn.
+
+@ba_voi
+da_cuoi ~cuoi: Có vợ rồi thì uống trà loãng thôi, còn để bụng về ăn cơm nhà.
+moi_cuoi: Hôm cưới cháu, bà bán hết chín ấm. Ai cũng khát. Khóc nhiều thì khát.
+
+@canh
+ban_cho: Sạp cậu hôm nọ đông quá, tôi phải ra giữ trật tự. Giữ xong mua luôn hai cân cà.
+moi_cau: Cầu xong thì khu tuần của tôi dài gấp rưỡi. Đôi giày này không sống nổi tới tết.
+
+@mo_
+moi_cuoi ~cuoi: LOA LOA LOA! CHÚ RỂ MỚI ĐI NGANG!
+moi_sinh ~cuoi: Chị gõ mõ báo tin nhà em có em bé, gõ gãy cả dùi!
+dam_man: Phi với Mận cưới rồi! Chị báo tin ba vòng làng! Ngỗng cũng biết!
+moi_cau: TIN MỪNG! CẦU XONG! AI CÓ BÀ CON BÊN BÃI DÂU THÌ QUA MÀ TRẢ NỢ!
+
+@co_que
+moi_cuoi ~cuoi: Quẻ này cô bốc cho cháu từ năm ngoái: "Một người đi, hai người về." Thấy chưa! Lần này trúng thật!
+bau: Cô thấy… một đứa bé. Bụng to thế kia thì ai cũng thấy, nhưng cô thấy trước.
+
+@chu_tinh
+moi_cuoi ~cuoi: Tiệc cưới cháu… chú uống có hai chén. Chén nhớ được thì là hai.
+
+@ong_hao
+giay_doi: Đất đồi chè ấy à. Ông không mua nữa. Đất có người làm chứng rồi. …Ông cụ nhà ông làm chứng.
+moi_cuoi: Mừng cháu. Phong bì ông đi hai trăm. Ghi sổ là hai trăm nhé.
+moi_dinh: Đình này giờ có mười hai viên gạch của ông với cả nghìn viên của cậu. Ông vẫn đứng tên đầu. Theo vần H.
+ban_cho ~gian: Cậu bán cà chua sân đình mà không tính tiền chỗ cho ông? À, sân của làng. Hừm.
+xong_ben: Hòn đảo ngoài kia bao nhiêu tiền? Không bán? Ông chỉ hỏi.
+
+@ba_ngan
+moi_cuoi: Đám cưới cháu, cô đeo cả ba cái vòng. Người ta nhìn cô nhiều hơn cô dâu. À, cô đùa.
+@kim
+moi_cuoi ~buon: Đám cưới anh đông vui thật. Tôi… tôi có tặng quà đấy. Không ghi tên thôi.
+co_be: Cho tôi bế em bé một chút được không? Một chút thôi. Đừng nói với cha tôi là tôi cười.
+
+@chu_de
+vo_nhien ~ngai: Con Nhiên ở nhà có… có ăn uống đầy đủ không? Hỏi vậy thôi! Lửa đang cháy, chú bận!
+tho_ca ~cuoi: Đồ rèn giờ là thợ cả làm. Chú? Chú kéo bễ. Kéo bễ cũng là nghề chứ!
+cuoi_nhien: Thằng Tùng đục đá được đấy. Mà vật tay thì chán lắm. Vợ nó thắng suốt.
+
+@co_hong
+vo_nhien ~cuoi: Từ hôm nó đi lấy chồng, ông nhà cô ăn cơm toàn nhìn cái ghế trống. Hai đứa về chơi luôn nhé!
+bau vo_nhien ~cuoi: Cô sắp làm bà ngoại! Ông nhà cô nghe tin xong ra rèn liền một cái nôi sắt. Cô bảo ông ấy nung chảy ra lại rồi.
+
+@co_mo
+giup_nhieu: Hôm trước cháu giúp cô mấy thứ ấy, đàn gà mừng lắm. Chúng nó không biết nói thôi.
+moi_sinh ~cuoi: Trứng gà so này đem về bồi dưỡng cho mẹ nó nhé!
+
+@chu_co
+moi_cuoi ~cuoi: Con Sấm gáy mừng đám cưới cháu lúc hai giờ sáng! Nó nhiệt tình!
+
+@nhep
+moi_cuoi ~cuoi: Em được làm phù dâu! Em rải hoa! Hết hoa em rải lá!
+co_be ~cuoi: Cho em bé vô hội của em đi! Em cho làm phó! Ri xuống làm phó phó!
+moi_ben ~cuoi: Tụi em sắp ra đảo làm cướp biển! Anh đừng nói mẹ em nha!
+
+@ri
+moi_sinh ~ngac: Em bé nhỏ quá anh ơi… Nhỏ hơn con ngỗng nữa…
+
+@ong_nghe
+da_cuoi: Có vợ thì cũng như có bò. Ý ông là phải dịu dàng. Bà ấy lườm ông rồi.
+
+@truc
+moi_dinh: Đình có sân lát mới, tiếng sáo dội lại nghe dày hẳn. Em với Sênh tối nào cũng ra.
+
+@bac_nho
+moi_cuoi ~cuoi: Rượu mừng của cháu là hũ bác chôn từ năm Bưởi mới đẻ. Đáng lắm!
+
+@co_sim
+bau: Dưa muối cô để sẵn một hũ cho vợ cháu. Bầu thì thèm chua, cô biết.
+
+@buoi
+moi_cuoi ~cuoi: Em khiêng tám mâm cỗ một lượt đó anh! Rớt có một cái đùi gà! Em ăn luôn cho gọn!
+ban_cho: Thứ Bảy anh bày sạp thì em khỏi gom hàng nhà anh. Mà em vẫn ghé. Quen chân.
+
+@chu_xoan
+moi_cau ~cuoi: Cây cầu này chú đo hai lần, cưa một lần. Đứng trăm năm!
+moi_dinh: Hai mươi bốn cây cột đình, cây nào cũng qua tay chú với thằng Kiên. Nó vuốt cột mà nó cười.
+cuoi_suong ~cuoi: Thằng Kiên lấy vợ rồi mà vẫn đi sửa rào đồi chè. Giờ thì rào nhà nó thật.
+
+@kien
+vo_suong: Rào nhà cậu bên đồi… tôi có ghé xem. Chắc rồi. …Tốt.
+cuoi_suong ~cuoi: Sáng có trà. Ba chén. …Hết.
+
+@co_lim
+moi_dinh ~cuoi: Son cột đình cô pha bảy lần mới ra đúng màu cũ. Cháu nhìn đi, nhìn lâu vào.
+
+@tung
+vo_nhien ~buon: Hôm nọ tôi vật tay với cái cột nhà. Thua. Không vui bằng.
+cuoi_nhien ~cuoi: Hai trăm mười trận rồi. Tôi vẫn thua. Giờ thua ở nhà.
+
+@co_men
+bau: Cô đang nung bộ bát nhỏ, men xanh. Cho người nhỏ.
+
+@ong_mat
+moi_cuoi: Hũ mật mừng cưới ấy phải ăn hết trong tháng đầu. Thế mới gọi là tháng mật.
+
+@ong_roi
+moi_cuoi ~cuoi: Hôm cưới cháu, ông cho Tễu ra chào hai họ. Nó cúi đầu gãy cả cổ. Ông nối lại rồi.
+moi_dinh: Cụ Xẩm về ở nhà khách, ông có người đối câu. Hai lão già nói cả đêm.
+
+@ba_bup
+vo_suong ~cuoi: Con Sương lấy anh Lành à? Tôi biết mà, tôi biết từ hồi trải rơm.
+moi_cuoi: Hôm nay có đám cưới hả? Hôm qua à? …Đẹp không?
+
+@ong_chai
+chuong_en: Quả chuông ấy, đêm nào ông cũng lau. Lau sáng rồi thì ngủ được.
+vo_yen: Con Yến có đi khơi thì cháu cứ để nó đi. Nó biết đường về. Nó khác mẹ nó chỗ đó.
+moi_ben ~cuoi: Bến mới dài ra ba chục sải. Đò ông giờ chở được cả làng ra Đảo Dừa.
+
+@chu_luoi
+chuong_en ~ngai: Mười hai năm chú không dám đi ngang nhà anh Chài. Giờ chiều nào cũng sang uống trà.
+moi_ben: Bến mới, thuyền lớn vào được. Lần này trời chuyển là chú có chỗ tránh.
+
+@long
+vo_yen: Yến bơi vẫn nhanh chứ? …Tôi biết. Hôm qua tôi thua mà.
+cuoi_yen ~cuoi: Chiếc Hải Yến hạ thủy rồi! Trùng tên vợ thôi, chim hải yến mà. …Thôi được, tên vợ.
+
+@cua
+moi_ben ~cuoi: Em bơi ra đảo được rồi! Bơi nửa đường, nửa kia đi đò!
+vo_yen ~cuoi: Anh kêu em bằng em vợ nha! Em vợ thì được ăn dưa hấu miễn phí!
+
+@bac_rung
+xong_cau: Chú nghe hươu bên Bãi Dâu qua cầu ban đêm. Chúng nó cũng đợi cây cầu này.
+vo_nang_nguon: Từ hôm vợ cháu lên bờ, suối vẫn trong. Lạ. Như có chín đứa trẻ con trông vậy.
+
+@thong
+co_be: Để chó gần em bé thì nhớ: dạy cả hai. Con chó học nhanh hơn chút.
+
+@man
+cuoi_man ~cuoi: Phi đi đưa thư, em nướng bánh. Ảnh về là em biết liền: tiếng dép lẹt xẹt, y như hồi đi mua dưa leo.
+moi_cuoi ~cuoi: Đám cưới anh vui quá trời! Bánh cưới em làm đó! Hông cháy tầng nào hết!
+co_be: Em bé cười với em kìa! Hay nó cười cái bánh?
+tiem_banh ~cuoi: Lò gạch của ông ngoại em đỏ lửa từ bốn giờ sáng. Bữa nay hết bánh trước cả lúc gà gáy lần hai!
+@suong
+cuoi_suong ~ngai: Anh Kiên đóng thêm một cái hộp nữa. Lần này sáu mươi ngăn. Cho hai năm.
+moi_cuoi: Chúc mừng anh. Chè cưới em gửi, anh pha ba nước nhé.
+moi_cau: Bên kia cầu có vườn dâu. Bà em hỏi người ta có trồng chè không. Em bảo không, bà thở phào.
+@nhien
+cuoi_nhien ~cuoi: Tùng nấu cơm, em rèn. Ai nói gì thì mời qua vật tay!
+moi_cuoi ~cuoi: Chúc mừng! Nhẫn cưới em rèn đó, gõ không móp đâu! Em gõ thử rồi!
+moi_ben: Đinh bến tàu một ngàn hai trăm cây. Em rèn hết. Tay em bữa nay cầm đũa còn run.
+@thu_
+cuoi_thu_ ~cuoi: Anh Thiện hôm nay đọc tới trang năm mươi ạ! Kỷ lục! Rồi anh ấy mới ngủ.
+moi_cuoi: Em chúc anh… trang nào cũng có chữ ạ. À, câu này em nghĩ hai ngày.
+sach_in ~cuoi: Có độc giả gửi thư cho em ạ. Người lạ. Người lạ thật. Em đọc bốn mươi lần rồi.
+@yen
+cuoi_yen ~cuoi: Lộng với em giờ đi chung thuyền. Cãi lộn khỏi phải la qua sóng!
+moi_cuoi ~cuoi: Cưới vui dữ thần! Em ném bó hoa xa nhứt luôn, bay ra tới ao vịt!
+@cham
+cuoi_cham ~cuoi: Anh Họa sơn cửa nhà màu hoàng hôn. Có mỏ. Em để yên.
+moi_cuoi: Chúc mừng anh. Khăn trải bàn em nhuộm đấy. Càng cũ càng đẹp, cứ yên tâm mà cũ.

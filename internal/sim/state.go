@@ -83,6 +83,17 @@ type State struct {
 	News    []News         // of the animals, for this morning
 	Hives   []Hive
 	Trays   []Tray // of silkworms
+
+	Wife    *Wife          `json:",omitempty"`
+	Kids    []*Kid         `json:",omitempty"`
+	Fiancee string         `json:",omitempty"` // who has taken the betel tray
+	WedDay  int            `json:",omitempty"`
+	Duyen   map[string]int // girl -> how far she and the other man have come, 0..1000
+	Board   []*Asked       // favours that hang in the square
+	Taken   []*Asked       // favours the player has promised
+	Public  *Job           // what the village builds together
+	Crew    []*Hand        // little folk hired for the farm
+	Morn    []string       // what happened in the night among people: the morning tells it in this order
 	floors  map[string]*Floor
 
 	db *data.DB
@@ -122,6 +133,12 @@ func (s *State) Attach(db *data.DB) {
 	}
 	if s.Trough == nil {
 		s.Trough = map[string]int{}
+	}
+	if s.Duyen == nil {
+		s.Duyen = map[string]int{}
+	}
+	if s.Wife != nil && db.People[s.Wife.ID] == nil {
+		s.Wife = nil
 	}
 	s.Beasts = slices.DeleteFunc(s.Beasts, func(b *Beast) bool { return db.Kinds[b.Kind] == nil })
 	for l, n := range map[*[]Stack]int{&s.Fridge: 24, &s.Rack: 16} { // both came with the second version of the game
@@ -176,10 +193,13 @@ func (s *State) Rel(id string) *Rel {
 	return r
 }
 
-// Warm changes how someone feels, between nothing and ten hearts.
+// Warm changes how someone feels, between nothing and ten hearts. A girl's heart waits for the next step of her story.
 func (s *State) Warm(id string, pts int) {
-	r := s.Rel(id)
-	r.Pts = min(1000, max(0, r.Pts+pts))
+	r, top := s.Rel(id), Won
+	if p := s.db.People[id]; p != nil && p.Love {
+		top = max(r.Pts, s.Ceiling(p))
+	}
+	r.Pts = min(top, max(0, r.Pts+pts))
 }
 
 func maxStack(i *data.Item) int {
@@ -387,6 +407,7 @@ func (s *State) Heal(stam, tired int) {
 func (s *State) Tick(minutes float64) (collect, collapse bool) {
 	was := s.Min
 	s.Min += minutes
+	s.toil(minutes)
 	if was < Collect && s.Min >= Collect {
 		collect = true
 	}
@@ -496,6 +517,8 @@ func (s *State) canBuy(id string) bool {
 		return s.Has(id) == 0
 	case "ban_chai", "binh_sua", "keo_xen":
 		return !s.Owns(id)
+	case "coi_trau":
+		return s.Has(id) == 0 && s.Courts()
 	case "nong_tre":
 		return len(s.Trays) < MaxTrays
 	case "thung_ong":
@@ -546,6 +569,12 @@ func (s *State) Gift(p *data.Person, k int) string {
 	}
 	s.Warm(p.ID, pts)
 	s.Count["gift"]++
+	if w := s.Wife; w != nil && w.ID == p.ID {
+		s.Please(map[string]int{"thich": 16, "qua": 9, "ghet": -10, "sinh_nhat": 35}[res])
+		w.Kept = max(w.Kept, s.Anniversary())
+	} else if w != nil && p.Love { // a village has eyes
+		s.Please(-10)
+	}
 	return res
 }
 
@@ -611,9 +640,11 @@ func (s *State) Sleep(faint bool) {
 	}
 	s.grow()
 	s.tend()
-	s.Built = ""
+	s.Built, s.Morn = "", nil
+	s.evening(faint)
 	s.Day++
-	s.night(s.Rand())
+	r := s.Rand()
+	s.night(r)
 	s.Min = Morning
 	s.Weather, s.Tomorrow = s.Tomorrow, s.roll(s.Day+1)
 	if s.Date() == 1 {
@@ -629,6 +660,11 @@ func (s *State) Sleep(faint bool) {
 		s.wreck()
 		s.Count["wreck_day"] = s.Day + 1
 	}
+	s.rebuild()
+	s.court()
+	s.crew()
+	s.pin(r)
+	s.dawn(r)
 	for id, r := range s.Rels {
 		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day%3 == 0 {
 			r.Pts-- // friendships cool slowly

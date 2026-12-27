@@ -23,6 +23,7 @@ type cast struct {
 	Zoom  int // 0 = the player's choice
 	Shake int
 	Clock int // -1 = the farm's own clock
+	Look  int // what the player wears
 }
 
 type piece struct {
@@ -166,19 +167,28 @@ func (g *Game) village(c cast) {
 			continue
 		}
 		add(int(p.Y), func() {
-			s, fl := g.A.Folk(p.P.Index, p.Dir, stand(&p.Body))
-			shadow(int(p.X), int(p.Y), 8, 2)
-			v.DrawEx(s, int(p.X)-15-cx, int(p.Y)-40-cy, fl, 255)
-			if m.Outdoor && g.S.Wet() {
+			if strings.HasPrefix(p.P.Pic, "be_bo") {
+				g.crawler(p, cx, cy, shadow)
+				return
+			}
+			s, fl := g.A.Folk(g.A.Row(p.P), p.Dir, stand(&p.Body))
+			small := p.P.Tiny() || p.P.Kind == "con"
+			shadow(int(p.X), int(p.Y), map[bool]int{true: 6, false: 8}[small], 2)
+			hop := int(6 * math.Abs(math.Sin(float64(p.Hop)*math.Pi/18)))
+			v.DrawEx(s, int(p.X)-15-cx, int(p.Y)-40-hop-cy, fl, 255)
+			if m.Outdoor && g.S.Wet() && !small {
 				v.DrawEx(g.A.S("u/o"+string(rune('0'+p.P.Index*7%5))), int(p.X)-15-cx, int(p.Y)-46-(stand(&p.Body)&1)-cy, p.Dir == world.Left, 255)
 			}
 			if strings.HasPrefix(p.Goal.Spot, "xay") && !p.Go && p.Face == 0 { // a carpenter at work
 				k := g.T / 16 % 2
 				v.DrawEx(g.A.S(fmt.Sprintf("t/bua.%d", k)), int(p.X)+3-cx, int(p.Y)-34+k*14-cy, false, 255)
 			}
+			if p.Hand != nil && !p.Go && !p.Hand.Rest {
+				g.toiling(p, cx, cy)
+			}
 			if p.BubT > 0 {
 				b := g.A.S("u/b_" + p.Bubble)
-				v.Draw(b, int(p.X)-8-cx, int(p.Y)-58-cy+int(1.5*math.Sin(float64(g.T)/12)))
+				v.Draw(b, int(p.X)-8-cx, int(p.Y)-58+map[bool]int{true: 13}[small]-cy+int(1.5*math.Sin(float64(g.T)/12)))
 			}
 		})
 	}
@@ -261,7 +271,7 @@ func (g *Game) player(c cast, cx, cy int, shadow func(x, y, rx, ry int)) {
 		g.rider(b, cx, cy, shadow)
 		return
 	}
-	s, fl := g.A.Me(b.Dir, f, true)
+	s, fl := g.A.Me(b.Dir, f, c.Look)
 	x, y := int(b.X)-cx, int(b.Y)-cy
 	shadow(int(b.X), int(b.Y), 8, 2)
 	tool := func() {

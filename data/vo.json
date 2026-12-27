@@ -1,0 +1,9 @@
+[
+  {"id": "man", "tuoi": 12, "cho_an": false, "mon": ["banh_quy", "banh_mi", "banh_ran", "banh_kem_dau"], "mang_ve": ["bot", "duong", "trung"], "mo_ta": "Nướng bánh mỗi sáng, tưới mấy luống gần nhà, thỉnh thoảng đem bột và đường ở tiệm bà về."},
+  {"id": "suong", "tuoi": 24, "cho_an": false, "mon": ["com_nam", "xoi_dau_xanh", "tra_kho"], "mang_ve": ["bup_che", "hoa_che", "tra_kho"], "mo_ta": "Quen dậy sớm nên tưới được nhiều nhất. Hay đem chè trên đồi về."},
+  {"id": "nhien", "tuoi": 8, "cho_an": true, "mon": ["khoai_nuong", "ca_nuong", "com_nam"], "mang_ve": ["quang_dong", "than_da", "quang_bac"], "mo_ta": "Cho gia súc ăn, sửa rào. Có thợ cả trong nhà thì nâng dụng cụ rẻ hơn hai phần mười."},
+  {"id": "thu_", "tuoi": 10, "cho_an": false, "mon": ["com_nam", "banh_mi", "canh_chua"], "mang_ve": ["giay_cu", "cuc_hoa_mi", "mat_ong"], "mo_ta": "Tưới mấy luống quanh sân, dạy con học chữ. Nấu ăn đúng từng dòng công thức."},
+  {"id": "yen", "tuoi": 10, "cho_an": false, "mon": ["ca_nuong", "ca_kho", "canh_chua"], "mang_ve": ["ca_nuc", "muc_ong", "ca_thu", "ngoc_trai"], "mo_ta": "Đi khơi về là có cá trong chậu. Thỉnh thoảng được viên ngọc trai."},
+  {"id": "cham", "tuoi": 10, "cho_an": true, "mon": ["com_nam", "xoi_dau_xanh", "canh_chua"], "mang_ve": ["len_cuu", "lua", "hoa_lam"], "mo_ta": "Cho đàn vật nuôi ăn, chải cừu rất khéo. Đôi khi có cuộn lụa để dành cho nhà."},
+  {"id": "nang_nguon", "tuoi": 60, "cho_an": false, "mon": ["xoi_dau_xanh", "che_dau_xanh"], "mang_ve": ["hoa_lam", "la_sen", "da_trang"], "mo_ta": "Nói với nước một tiếng là gần cả ruộng ướt. Nấu ăn thì còn đang học."}
+]

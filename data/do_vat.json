@@ -119,5 +119,12 @@
   {"id": "banh_thuong", "ten": "Bánh thưởng", "loai": "do_nuoi", "gia": 15, "mua": 60, "mo_ta": "Chó mèo ăn xong thì học mau hơn."},
   {"id": "trung_tam", "ten": "Trứng tằm", "loai": "do_nuoi", "gia": 60, "mua": 300, "mo_ta": "Một tờ giấy đầy chấm nhỏ. Rải vào nong là nuôi được một lứa."},
   {"id": "nong_tre", "ten": "Nong tằm", "loai": "nang_cap", "mua": 700, "hinh": "p/nong_tam", "mo_ta": "Để ở góc nhà. Nuôi tằm lấy kén, mỗi ngày cho ăn lá dâu."},
-  {"id": "thung_ong", "ten": "Thùng ong", "loai": "nang_cap", "mua": 4000, "hinh": "v/to_ong", "mo_ta": "Ông Mật chở tới tận vườn. Trồng hoa gì thì ong cho mật ấy."}
+  {"id": "thung_ong", "ten": "Thùng ong", "loai": "nang_cap", "mua": 4000, "hinh": "v/to_ong", "mo_ta": "Ông Mật chở tới tận vườn. Trồng hoa gì thì ong cho mật ấy."},
+  {"id": "coi_trau", "ten": "Cơi trầu đỏ", "loai": "ky_vat", "mua": 3000, "mo_ta": "Trầu têm cánh phượng, cau bổ sáu. Đưa cho người mình muốn cưới."},
+  {"id": "hop_go_sua", "ten": "Hộp gỗ sưa", "loai": "ky_vat", "mo_ta": "Ba mươi ngăn, mỗi ngăn một ngày hái chè. Anh Kiên đóng bốn tháng."},
+  {"id": "dao_hai_thep", "ten": "Dao hai thép", "loai": "ky_vat", "mo_ta": "Thép cứng gấp với thép dẻo. Nhiên rèn mười một đêm."},
+  {"id": "sach_thu", "ten": "Sách của Thư", "loai": "ky_vat", "mo_ta": "Trang đầu ghi: gửi người nhặt được trang số bảy."},
+  {"id": "khan_cham", "ten": "Khăn chàm", "loai": "ky_vat", "mo_ta": "Nhìn gần thì đen, giơ ra nắng thì xanh như trong chính nó có đèn."},
+  {"id": "tranh_hoa", "ten": "Tranh của Họa", "loai": "ky_vat", "mo_ta": "Người trong tranh quay mặt lại, và đang cười."},
+  {"id": "goi_do", "ten": "Gói đồ nhờ giao", "loai": "ky_vat", "mo_ta": "Buộc dây gai cẩn thận. Đưa tận tay người nhận."}
 ]

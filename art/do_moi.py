@@ -1408,3 +1408,149 @@ XE = {f"xe_trau.{h}{k}": xe_trau(h, k) for h in ("trai", "len", "xuong") for k i
 CAY = {"cay_trau.trai": cay_trau(), "cay_trau.len": cay_doc(False), "cay_trau.xuong": cay_doc(True)}
 
 CONG = {**XE, **CAY, "chuong_treo": chuong_treo(), "chuong_cho": chuong_cho(), "cay_trau": cay_trau(), "cau_ca": cau_ca(), "dong_go": dong_go(), "ngua_go": ngua_go(), "gian_giao": gian_giao(), "nen_mong": nen_mong()}
+
+
+# ---- keepsakes of the fourth stage: the betel tray, a parcel, and what the six girls give away once
+v_(
+    "coi_trau",
+    """
+................
+.......##.......
+.....##GG##.....
+...##gGGgGG##...
+..#gGgG#GgGgG#..
+.#GgG#oYo#GgGG#.
+.#gGG#YoY#GGgG#.
+#rrrrrrrrrrrrrr#
+#RrrrYrrrrYrrrR#
+.#RRrrrYYrrrRR#.
+..############..
+...#RrrrrrrR#...
+..#RrrrrrrrrR#..
+..############..
+""",
+    {"G": "#3f9a48", "g": "#7ed060", "o": "#ffe8b0", "Y": "#ffc040", "r": "#e8483c", "R": "#a82c34"},
+)
+v_(
+    "goi_do",
+    """
+................
+......#..#......
+.....#a##a#.....
+.....#a##a#.....
+..####b##b####..
+.#cccc#bb#cccd#.
+.#cccccbbccccd#.
+.#cccccbbccccd#.
+.#bbbbbbbbbbbb#.
+.#cccccbbccccd#.
+.#cccccbbccccd#.
+.#cccccbbccccd#.
+.#ddddddddddde#.
+..############..
+""",
+    {"a": "#f0785c", "b": "#d8483c", "c": "#e0b078", "d": "#c08a52", "e": "#9c6a3c"},
+)
+v_(
+    "hop_go_sua",
+    """
+................
+................
+..############..
+.#aaaaaaaaaaab#.
+.#abbbbbbbbbbc#.
+.##############.
+.#a#a#a#a#a#ac#.
+.#b#b#b#b#b#bc#.
+.##############.
+.#a#a#gGa#a#ac#.
+.#b#b#Ggb#b#bc#.
+.##############.
+.#bbbbbbbbbbbc#.
+..############..
+""",
+    {"a": "#f0b070", "b": "#c8743c", "c": "#8a4a28", "g": "#7ed060", "G": "#3f9a48"},
+)
+v_(
+    "dao_hai_thep",
+    """
+..............#.
+.............#s#
+............#sS#
+...........#sSa#
+..........#sSa#.
+.........#sSa#..
+........#sSa#...
+.......#sSa#....
+......#sSa#.....
+.....#sSa#......
+..##.#Sa#.......
+..#Y##a#........
+...#YY#.........
+..#bb#Y#........
+.#bb#.##........
+.###............
+""",
+    {"s": "#f4f8ff", "S": "#b8c4d8", "a": "#7c88a8", "Y": "#ffc040", "b": "#a8583c"},
+)
+v_(
+    "sach_thu",
+    """
+................
+...##########...
+..#aaaaaaaaab#..
+..#aYYYYYYYab#..
+..#aYaaaaaYab#..
+..#aYaWWaaYab#..
+..#aYaWaaaYab#..
+..#aYaaaaaYab#..
+..#aYYYYYYYab#..
+..#aaaaaaaaab#..
+..#wwwwwwwwwb#..
+..#wwwwwwwwwb#..
+..#bbbbbbbbbb#..
+...##########...
+""",
+    {"a": "#7c68c8", "b": "#4c3c90", "Y": "#ffd25c", "W": "#ffffff", "w": "#f4ecd8"},
+)
+v_(
+    "khan_cham",
+    """
+................
+....########....
+..##aaaaaaaa##..
+.#aabbbbbbbbaa#.
+.#ab########ba#.
+.#ab#......#ba#.
+.#aab#....#baa#.
+..#aab####baa#..
+...#aabbbbaa#...
+....#ccccaa#....
+....#aab#aab#...
+...#aab#.#aab#..
+...#wab#.#awb#..
+...#w#w#.#w#w#..
+....#.#...#.#...
+""",
+    {"a": "#3c5cb0", "b": "#26387c", "c": "#5c84dc", "w": "#e8f0ff"},
+)
+v_(
+    "tranh_hoa",
+    """
+................
+.##############.
+.#YyyyyyyyyyyY#.
+.#yssssssssssy#.
+.#ysss####sssy#.
+.#yss#hhhh#ssy#.
+.#yss#hff##ssy#.
+.#yss#f#f#sssy#.
+.#ysss#ff#sssy#.
+.#yss#pppp#ssy#.
+.#yg#pppppp#gy#.
+.#ygggggggggGy#.
+.#YyyyyyyyyyyY#.
+.##############.
+""",
+    {"Y": "#ffd25c", "y": "#d89a3c", "s": "#a8e0f8", "h": "#5a3a2c", "f": "#ffdcb8", "p": "#5c8cd8", "g": "#8fd860", "G": "#58b04c"},
+)

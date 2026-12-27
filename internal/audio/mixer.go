@@ -76,6 +76,9 @@ func New(f fs.FS) (*Mixer, error) {
 	return m, nil
 }
 
+// Has tells whether there is a noise of that name: for tests.
+func Has(name string) bool { return noises[name] != nil }
+
 // Wait returns when every noise is ready: for films and tests.
 func (m *Mixer) Wait() { m.ready.Wait() }
 

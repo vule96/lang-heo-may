@@ -13,6 +13,7 @@ import (
 //
 //	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
+//	notices  giving:cau  family  promises  market  catch:2
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -52,8 +53,26 @@ func (g *Game) Peek(what string) {
 	case "talk":
 		a := strings.SplitN(arg, ":", 3)
 		g.Say(g.DB.People[a[0]], a[1], a[2], nil)
-	case "cut":
-		g.Cut(arg, nil)
+	case "cut": // cut:dam_cuoi:man:phi
+		a := append(strings.Split(arg, ":"), "", "")
+		g.CutWith(a[0], map[string]string{"em": a[1], "re": a[2]}, nil)
+	case "notices":
+		g.Push(&notices{})
+	case "giving":
+		g.civic(arg)
+	case "family":
+		g.Push(&household{})
+	case "promises":
+		g.Push(&promises{})
+	case "market":
+		q := g.W.Maps["lang_giua"].Places["sap_minh"]
+		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", q.X, q.Y
+		g.Push(newStall(g))
+	case "catch":
+		n, _ := strconv.Atoi(arg)
+		c := newCatch(&gigs[n], g.DB.People[gigs[n].Boss], 7)
+		c.t = 1
+		g.Push(c)
 	case "smith", "carpenter":
 		n, _ := strconv.Atoi(arg)
 		q := map[string]struct {

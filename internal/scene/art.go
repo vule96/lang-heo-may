@@ -26,6 +26,7 @@ type Art struct {
 	Places map[string][2]int // labels of the painted village map
 	fw, fh int
 	cols   int
+	rows   map[string]int // people in wedding clothes and children stand below the villagers: name -> row
 }
 
 func (a *Art) png(name string) (*gfx.Image, error) {
@@ -43,7 +44,10 @@ func LoadArt(f fs.FS) (*Art, error) {
 		return nil, err
 	}
 	var at map[string][4]int
-	var folk struct{ W, H, Cot int }
+	var folk struct {
+		W, H, Cot int
+		DS        []string
+	}
 	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places} {
 		b, err := fs.ReadFile(f, "assets/"+n+".json")
 		if err == nil {
@@ -56,7 +60,10 @@ func LoadArt(f fs.FS) (*Art, error) {
 	for n, r := range at {
 		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
 	}
-	a.fw, a.fh, a.cols = folk.W, folk.H, folk.Cot
+	a.fw, a.fh, a.cols, a.rows = folk.W, folk.H, folk.Cot, map[string]int{}
+	for i, n := range folk.DS {
+		a.rows[n] = i
+	}
 	b, err := fs.ReadFile(f, "assets/chu.txt")
 	if err != nil {
 		return nil, err
@@ -166,7 +173,7 @@ func (a *Art) Face(id, mood string) gfx.Sprite {
 	return m.Whole().Sub(moods[mood]*168, 0, 168, m.H)
 }
 
-// Bust is the small portrait used at counters and in the book of people.
+// Bust is the small portrait used at counters and in the book of people: villagers only.
 func (a *Art) Bust(index int) gfx.Sprite {
 	return gfx.Sprite{Img: a.small, X: index % 10 * 106, Y: index / 10 * 116, W: 106, H: 116}
 }
@@ -199,6 +206,9 @@ func stand(b *world.Body) int {
 	return [4]int{1, 0, 2, 0}[int(b.Walk/9)%4]
 }
 
+// Row of a person in the sheet, in the clothes he wears now.
+func (a *Art) Row(p *data.Person) int { return a.rows[p.Face()] }
+
 // Folk is a villager's frame; flip mirrors it.
 func (a *Art) Folk(index int, d world.Dir, f int) (s gfx.Sprite, flip bool) {
 	row, col := int(d), 0
@@ -224,14 +234,18 @@ scan:
 	return s.Sub(2, top, 26, h)
 }
 
+// What the player wears.
+const (
+	Hatted = iota
+	Bare
+	Groom
+)
+
 // Me is the player: frames 3 and 4 raise and swing a tool.
-func (a *Art) Me(d world.Dir, f int, hat bool) (s gfx.Sprite, flip bool) {
-	row, y := int(d), 0
+func (a *Art) Me(d world.Dir, f, look int) (s gfx.Sprite, flip bool) {
+	row := int(d)
 	if d == world.Right {
 		row, flip = 2, true
 	}
-	if !hat {
-		y = a.fh
-	}
-	return gfx.Sprite{Img: a.me, X: (row*5 + f) * a.fw, Y: y, W: a.fw, H: a.fh}, flip
+	return gfx.Sprite{Img: a.me, X: (row*5 + f) * a.fw, Y: look * a.fh, W: a.fw, H: a.fh}, flip
 }

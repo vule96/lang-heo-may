@@ -7,6 +7,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"strings"
 )
 
 // play is the village itself: walking, working, time.
@@ -32,6 +33,7 @@ type play struct {
 	fast  bool // the last step was a run
 	disc  *disc
 	still int    // frames without a step, for hints that would only be in the way while riding
+	at    string // the map of the last frame: a new one may begin with a scene
 	last  [3]int // tile and direction of the last furrow
 }
 
@@ -82,6 +84,11 @@ func (p *play) Update(g *Game) {
 	if g.Busy() {
 		w.Me.Go = false
 		return
+	}
+	if p.at != m.ID {
+		if p.at = m.ID; g.story() {
+			return
+		}
 	}
 	g.tune(m)
 	if m.Outdoor {
@@ -291,6 +298,9 @@ func (p *play) door(g *Game, d *world.Door) {
 	if why := g.locked(to); why != "" && !d.Edge {
 		g.W.Me.Y += 3
 		p.way = nil
+		if to == "nha_ti_hon" && g.knock(p) {
+			return
+		}
 		g.Snd.Play("cua_khoa")
 		g.Tell(why, nil)
 		return
@@ -327,18 +337,19 @@ func (g *Game) locked(to string) string {
 		}
 		return t + "."
 	}
+	if s.Storm() && g.W.Maps[to].Outdoor && !g.W.Maps[g.W.Me.Map].Outdoor {
+		return "Gió giật muốn bay cửa. Hôm nay ở trong nhà thôi."
+	}
 	switch to {
-	case "nong_trai":
-		if s.Storm() {
-			return "Gió giật muốn bay cửa. Hôm nay ở trong nhà thôi."
-		}
 	case "nha_ti_hon":
-		return "Có tiếng cười khúc khích trong thân cây, rồi im bặt."
+		if s.Count["quen_ti_hon"] == 0 {
+			return "Có tiếng cười khúc khích trong thân cây, rồi im bặt. Trên bậc cửa có cái đĩa bằng vỏ sò, trống không."
+		}
 	case "mo_ho":
 		if s.Season() != 3 {
 			return "Nước mênh mông, không sang được."
 		}
-	case "nha_truong_lang", "nha_canh", "nha_que", "nha_ba_voi", "nha_hao", "nha_roi", "nha_mo", "nha_rung", "nha_luoi", "den_lang", "dinh_lang":
+	case "nha_truong_lang", "nha_canh", "nha_que", "nha_ba_voi", "nha_hao", "nha_roi", "nha_mo", "nha_rung", "nha_luoi", "den_lang", "dinh_lang", "nha_khach", "nha_dau", "nha_phu", "nha_muoi", "hai_dang":
 		if m := s.Clock(); m < 7*60 || m >= 20*60 {
 			return "Cửa cài then rồi. Mai quay lại vậy."
 		}
@@ -1168,9 +1179,9 @@ func (g *Game) tune(m *world.Map) {
 	}
 	g.Snd.Music(n)
 	g.ambientSound(m)
-	if g.T%32 == 0 && m.ID == "nong_trai" { // the carpenters can be heard before they are seen
-		for id := range world.Builders {
-			if a := g.W.ByID[id]; !a.Away && !a.Go && a.Map == m.ID && math.Hypot(a.X-g.W.Me.X, a.Y-g.W.Me.Y) < 260 {
+	if g.T%32 == 0 && m.Outdoor { // the carpenters can be heard before they are seen
+		for _, id := range [2]string{"kien", "chu_xoan"} {
+			if a := g.W.ByID[id]; !a.Away && !a.Go && a.Map == m.ID && strings.HasPrefix(a.Goal.Spot, "xay") && math.Hypot(a.X-g.W.Me.X, a.Y-g.W.Me.Y) < 260 {
 				g.Snd.Play("bua_xa")
 			}
 		}
