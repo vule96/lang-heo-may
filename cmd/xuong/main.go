@@ -5,6 +5,7 @@
 //	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 ren=riu:2 dem=nha:1 ham=mo_thac:30 cat=tu   what the farm has come to
 //	          nuoi=ga:5+bo:2+cho:1 non=bo:1 ra=1 tim=6 may=may_xot:1 ong=3 tam=2 trung=6   animals, young ones, all let out, their hearts
 //	          di=phai:60+len:20                                                              walk before the picture is taken
+//	          luu=dir o=2                                                                    keep that farm as save 2
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
 //	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; luu = keep the farm as save o
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
@@ -228,6 +229,7 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	if m["scene"] == "toan" {
 		return g.Panorama(m["map"])
 	}
+	keep(s, m)
 	g.Peek(m["scene"])
 	pairs("di", func(id string, n int) { // walk first: di=phai:60+len:20
 		for range n {
@@ -370,9 +372,15 @@ func play(db *data.DB, art *scene.Art, args []string) {
 		}
 	}
 	fmt.Println(len(f.Bad), "kinds of trouble")
-	if m["luu"] != "" { // the farm as a save file, to go on with by hand
-		if err := g.S.Save(m["luu"], num(m, "o", 1)-1); err != nil {
-			log.Fatal(err)
-		}
+	keep(g.S, m)
+}
+
+// keep writes the farm as a save file, to go on with by hand.
+func keep(s *sim.State, m map[string]string) {
+	if m["luu"] == "" {
+		return
+	}
+	if err := s.Save(m["luu"], num(m, "o", 1)-1); err != nil {
+		log.Fatal(err)
 	}
 }

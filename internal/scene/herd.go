@@ -202,6 +202,10 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 			g.Snd.Play("an")
 		})
 	default:
+		if t := (map[string]string{"coi": "Thổi còi", "vot": "Vung vợt"})[st.ID]; t != "" { // what is in the hand comes before looking
+			h.text, h.do = t, func() { p.use(g) }
+			break
+		}
 		h.text, h.alt, h.do = "Xem", "", func() { g.Push(newStock(g, b)) }
 	}
 	return h, false
