@@ -148,7 +148,7 @@ func (f *film) finish() {
 	if err := os.WriteFile(f.out+".wav", wave(f.sound), 0o644); err != nil {
 		log.Fatal(err)
 	}
-	c := exec.Command("ffmpeg", "-y", "-v", "error", "-i", f.out+".v.mp4", "-i", f.out+".wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", f.out)
+	c := exec.Command("ffmpeg", "-y", "-v", "error", "-i", f.out+".v.mp4", "-i", f.out+".wav", "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", f.out)
 	c.Stderr = os.Stderr
 	if err := c.Run(); err != nil {
 		log.Fatal(err)

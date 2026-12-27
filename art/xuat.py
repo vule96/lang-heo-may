@@ -1,29 +1,72 @@
 """Packs everything the game draws: assets/hinh.png + hinh.json (sprites by name), nguoi.png, chan_dung/*.png, chu.txt (font), lang.png (village map)."""
-import os, sys, json, unicodedata
-from noi_that import *; import ve_dat, nguoi, pixfont as pf
-from ca_lang import spec; from chan_dung import bust
+
+import os
+import sys
+import json
+import unicodedata
+from noi_that import *
+import ve_dat
+import nguoi
+import pixfont as pf
+from ca_lang import spec
+from chan_dung import bust
 from ve_dat import luu_png
-OUT = '../assets'; A = {}
-def lam_tron(a): q = a[..., :3].astype(np.uint16) >> 3; a = a.copy(); a[..., :3] = ((q << 3) | (q >> 2)).astype(np.uint8); a[a[..., 3] == 0] = 0; return a
-for n, a in VT.items(): A['v/'+n] = a
-for n, (a, cx, sn) in NHA.items(): A['n/'+n] = a; A['n/'+n+'.3'] = tuyet_mai(a, *sn) if sn else tang_tuyet(a, 5)
-for n, a in ND.items(): A['p/'+n] = a
-for n, a in VAT.items(): A['i/'+n] = a
-MUA_CAY = json.load(open('../data/cay_trong.json')) if os.path.exists('../data/cay_trong.json') else []
-SEASON = {c['id']: c['mua'][0] for c in MUA_CAY}
-for n, (u, r) in CAY.items(): A[f'c/{n}.3'] = u; A[f'c/{n}.4'] = r; A['i/hat_'+n] = goi_hat(VAT[n] if n in VAT else r, SEASON.get(n, 0) % 4)
-A['c/0'], A['c/1'], A['c/2'] = S['hat'], S['c_mam'], S['c_non']; A['c/dat'], A['c/datuot'] = S['dat'], S['datuot']
-heo = {('#80d052', '#d0b070'), ('#d2f27c', '#ecd8a0'), ('#42a04a', '#a08450'), ('#256f48', '#6c5438')}
-def heo_(a):
-    a = a.copy(); k = (a[..., 0].astype(np.int32) << 16) | (a[..., 1].astype(np.int32) << 8) | a[..., 2]
-    for u, v in heo: a[(k == int(u[1:], 16)) & (a[..., 3] > 0), :3] = C(v)
+
+OUT = "../assets"
+A = {}
+
+
+def lam_tron(a):
+    q = a[..., :3].astype(np.uint16) >> 3
+    a = a.copy()
+    a[..., :3] = ((q << 3) | (q >> 2)).astype(np.uint8)
+    a[a[..., 3] == 0] = 0
     return a
-A['c/heo'] = heo_(S['c_khoai'])
-for n in ('tim', 'timtrong', 'chuon', 'mat_nd', 'nang', 'mua') + tuple(k for k in S if k[:2] in ('n_', 'i_')): A['u/'+n] = S[n]
+
+
+for n, a in VT.items():
+    A["v/" + n] = a
+for n, (a, cx, sn) in NHA.items():
+    A["n/" + n] = a
+    A["n/" + n + ".3"] = tuyet_mai(a, *sn) if sn else tang_tuyet(a, 5)
+for n, a in ND.items():
+    A["p/" + n] = a
+for n, a in VAT.items():
+    A["i/" + n] = a
+MUA_CAY = json.load(open("../data/cay_trong.json")) if os.path.exists("../data/cay_trong.json") else []
+SEASON = {c["id"]: c["mua"][0] for c in MUA_CAY}
+for n, (u, r) in CAY.items():
+    A[f"c/{n}.3"] = u
+    A[f"c/{n}.4"] = r
+    A["i/hat_" + n] = goi_hat(VAT[n] if n in VAT else r, SEASON.get(n, 0) % 4)
+A["c/0"], A["c/1"], A["c/2"] = S["hat"], S["c_mam"], S["c_non"]
+A["c/dat"], A["c/datuot"] = S["dat"], S["datuot"]
+heo = {("#80d052", "#d0b070"), ("#d2f27c", "#ecd8a0"), ("#42a04a", "#a08450"), ("#256f48", "#6c5438")}
+
+
+def heo_(a):
+    a = a.copy()
+    k = (a[..., 0].astype(np.int32) << 16) | (a[..., 1].astype(np.int32) << 8) | a[..., 2]
+    for u, v in heo:
+        a[(k == int(u[1:], 16)) & (a[..., 3] > 0), :3] = C(v)
+    return a
+
+
+A["c/heo"] = heo_(S["c_khoai"])
+for n in ("tim", "timtrong", "chuon", "mat_nd", "nang", "mua") + tuple(k for k in S if k[:2] in ("n_", "i_")):
+    A["u/" + n] = S[n]
 try:
-    import f_ic; [A.__setitem__('u/'+k, S[k]) for k in S if k[:2] in ('n_', 'i_')]
-except Exception as e: print('f_ic', e)
-def u_(n, s, sw=None): A['u/'+n] = spr(s, dict(PAL, **(sw or {})))
+    import f_ic
+
+    [A.__setitem__("u/" + k, S[k]) for k in S if k[:2] in ("n_", "i_")]
+except Exception as e:
+    print("f_ic", e)
+
+
+def u_(n, s, sw=None):
+    A["u/" + n] = spr(s, dict(PAL, **(sw or {})))
+
+
 MAY_ = """
 ......####......
 ....##wwww##....
@@ -35,86 +78,217 @@ MAY_ = """
 #xwwwwwwwwwwwxx#.
 .##############..
 """
-u_('may', MAY_, {'#': '#7a94b8', 'x': '#c8d8ec'})
-u_('tuyet', MAY_+"................\n..u....u...u....\n.uwu..uwu.uwu...\n..u....u...u....\n.....u...u......\n....uwu.uwu.....\n.....u...u......", {'#': '#7a94b8', 'x': '#c8d8ec', 'u': '#9ccaf0'})
-u_('bao', MAY_+".....YY..Y......\n....YY..YY......\n...YYYY.YYY.u...\n.u..YY...YY..u..\n..u.Y....Y....u.\n.u.......u......", {'#': '#4a4a70', 'w': '#8a8ab0', 'x': '#6a6a94', 'u': '#7cc0f0'})
-u_('bao_tuyet', MAY_+"..u..u...u...u..\n.uwu..u.uwu.u...\n..u.u....u....u.\n.u.uwu.u..u.uwu.\n....u.uwu....u..\n......u.........", {'#': '#4a4a70', 'w': '#a8b4d4', 'x': '#8894b8', 'u': '#ffffff'})
+u_("may", MAY_, {"#": "#7a94b8", "x": "#c8d8ec"})
+u_(
+    "tuyet",
+    MAY_
+    + "................\n..u....u...u....\n.uwu..uwu.uwu...\n..u....u...u....\n.....u...u......\n....uwu.uwu.....\n.....u...u......",
+    {"#": "#7a94b8", "x": "#c8d8ec", "u": "#9ccaf0"},
+)
+u_(
+    "bao",
+    MAY_ + ".....YY..Y......\n....YY..YY......\n...YYYY.YYY.u...\n.u..YY...YY..u..\n..u.Y....Y....u.\n.u.......u......",
+    {"#": "#4a4a70", "w": "#8a8ab0", "x": "#6a6a94", "u": "#7cc0f0"},
+)
+u_(
+    "bao_tuyet",
+    MAY_ + "..u..u...u...u..\n.uwu..u.uwu.u...\n..u.u....u....u.\n.u.uwu.u..u.uwu.\n....u.uwu....u..\n......u.........",
+    {"#": "#4a4a70", "w": "#a8b4d4", "x": "#8894b8", "u": "#ffffff"},
+)
 BONG = "...##########...\n..#wwwwwwwwww#..\n.#wwwwwwwwwwww#.\n.#wwwwwwwwwwww#.\n%s\n.#wwwwwwwwwwww#.\n..#wwwwwwwwww#..\n...###ww#####...\n.....#ww#.......\n......##........"
-for n, r in dict(tim="w##ww##w|#rr##rr#|#rrrrrr#|w#rrrr#w|ww#rr#ww", than="www##www|www##www|www##www|wwwwwwww|www##www", hoi="ww###www|wwwww#ww|www##www|wwwwwwww|www#wwww", nhac="www####w|www#ww#w|www#ww#w|w###w###|w##ww##w", gian="w#ww#www|w#ww##ww|wwwwwwww|w##ww#ww|ww#ww#ww", mo_hoi="wwwuwwww|wwuuwwww|wuuuuwww|wuuuuwww|wwuuwwww", ngu="w####www|www#w###|ww#www#w|w####w##|wwwwwwww", cham="wwwwwwww|w##w##w#|w##w##w#|wwwwwwww|wwwwwwww", y="wwYYYwww|wYYYYYww|wYYYYYww|wwYYYwww|ww###www").items(): u_('b_'+n, BONG % "\n".join('.#ww'+x+'ww#.' for x in r.split('|')), {'#': '#40283c', 'u': '#6cc0f0'})
-u_('sao', "......#......\n.....#Y#.....\n.....#Y#.....\n####YYYY####.\n#YyyYYYYYYj#.\n.#YYYYYYYj#..\n..#YYYYYj#...\n..#YYYYYj#...\n.#YYYj#YYj#..\n.#Yj##.##Yj#.\n.###.....###."); u_('khoa', "...####...\n..#nnno#..\n..#n##o#..\n.########.\n.#YYYYYj#.\n.#YY##Yj#.\n.#YY##Yj#.\n.#jjjjjj#.\n.########."); u_('mui_ten', "..##..\n..#r#.\n###rr#\n#rrrrr\n###rr#\n..#r#.\n..##..")
-u_('qua', "....#..#....\n...#Y##Y#...\n....#YY#....\n.##########.\n#rrrrYYrrrR#\n#rrrrYYrrrR#\n.##########.\n.#rrrYYrrR#.\n.#rrrYYrrR#.\n.#rrrYYrrR#.\n.#RRRjjRRR#.\n.##########.")
+for n, r in dict(
+    tim="w##ww##w|#rr##rr#|#rrrrrr#|w#rrrr#w|ww#rr#ww",
+    than="www##www|www##www|www##www|wwwwwwww|www##www",
+    hoi="ww###www|wwwww#ww|www##www|wwwwwwww|www#wwww",
+    nhac="www####w|www#ww#w|www#ww#w|w###w###|w##ww##w",
+    gian="w#ww#www|w#ww##ww|wwwwwwww|w##ww#ww|ww#ww#ww",
+    mo_hoi="wwwuwwww|wwuuwwww|wuuuuwww|wuuuuwww|wwuuwwww",
+    ngu="w####www|www#w###|ww#www#w|w####w##|wwwwwwww",
+    cham="wwwwwwww|w##w##w#|w##w##w#|wwwwwwww|wwwwwwww",
+    y="wwYYYwww|wYYYYYww|wYYYYYww|wwYYYwww|ww###www",
+).items():
+    u_("b_" + n, BONG % "\n".join(".#ww" + x + "ww#." for x in r.split("|")), {"#": "#40283c", "u": "#6cc0f0"})
+u_(
+    "sao",
+    "......#......\n.....#Y#.....\n.....#Y#.....\n####YYYY####.\n#YyyYYYYYYj#.\n.#YYYYYYYj#..\n..#YYYYYj#...\n..#YYYYYj#...\n.#YYYj#YYj#..\n.#Yj##.##Yj#.\n.###.....###.",
+)
+u_("khoa", "...####...\n..#nnno#..\n..#n##o#..\n.########.\n.#YYYYYj#.\n.#YY##Yj#.\n.#YY##Yj#.\n.#jjjjjj#.\n.########.")
+u_("mui_ten", "..##..\n..#r#.\n###rr#\n#rrrrr\n###rr#\n..#r#.\n..##..")
+u_(
+    "qua",
+    "....#..#....\n...#Y##Y#...\n....#YY#....\n.##########.\n#rrrrYYrrrR#\n#rrrrYYrrrR#\n.##########.\n.#rrrYYrrR#.\n.#rrrYYrrR#.\n.#rrrYYrrR#.\n.#RRRjjRRR#.\n.##########.",
+)
+
+
 def o_che(sang, giua, toi):
     """An open umbrella, held up in the rain."""
-    a = np.zeros((34, 30, 4), np.uint8); vien = C('#40283c')
-    def cham(x, y, c): a[y, x, :3] = C(c) if isinstance(c, str) else c; a[y, x, 3] = 255
-    for y in range(13, 33): cham(22, y, '#8a5c3c' if y < 30 else '#5a3a2c')
+    a = np.zeros((34, 30, 4), np.uint8)
+    vien = C("#40283c")
+
+    def cham(x, y, c):
+        a[y, x, :3] = C(c) if isinstance(c, str) else c
+        a[y, x, 3] = 255
+
+    for y in range(13, 33):
+        cham(22, y, "#8a5c3c" if y < 30 else "#5a3a2c")
     for x in range(1, 29):
-        u = (x-14.5)/14; top = int(round(13-11.5*max(0, 1-u*u)**.5)); day = 14-(1 if x % 9 in (4, 5, 6) else 0)
-        for y in range(top, day+1): cham(x, y, vien if y in (top, day) or x in (1, 28) else sang if x < 9-(y-6)//3 else toi if x > 20 else giua)
+        u = (x - 14.5) / 14
+        top = int(round(13 - 11.5 * max(0, 1 - u * u) ** 0.5))
+        day = 14 - (1 if x % 9 in (4, 5, 6) else 0)
+        for y in range(top, day + 1):
+            cham(
+                x,
+                y,
+                vien if y in (top, day) or x in (1, 28) else sang if x < 9 - (y - 6) // 3 else toi if x > 20 else giua,
+            )
     for x in (10, 19):
-        for y in range(4, 13): cham(x, y, toi if x > 14 else giua if y > 8 else toi)
-    cham(14, 0, vien); cham(15, 0, vien); return a
-for n_, c_ in enumerate((('#ff9c8c', '#e85c5c', '#b83c50'), ('#a8d4f8', '#6ca4e4', '#4878bc'), ('#ffe48c', '#f4bc4c', '#cc8c34'), ('#b4e89c', '#78c070', '#4c9058'), ('#e0b8f0', '#b484d4', '#8860ac'))): A[f'u/o{n_}'] = o_che(*c_)
+        for y in range(4, 13):
+            cham(x, y, toi if x > 14 else giua if y > 8 else toi)
+    cham(14, 0, vien)
+    cham(15, 0, vien)
+    return a
+
+
+for n_, c_ in enumerate(
+    (
+        ("#ff9c8c", "#e85c5c", "#b83c50"),
+        ("#a8d4f8", "#6ca4e4", "#4878bc"),
+        ("#ffe48c", "#f4bc4c", "#cc8c34"),
+        ("#b4e89c", "#78c070", "#4c9058"),
+        ("#e0b8f0", "#b484d4", "#8860ac"),
+    )
+):
+    A[f"u/o{n_}"] = o_che(*c_)
 # tools in the hand: as drawn (raised), a quarter turn (struck)
-TAY_ = dict(cuoc='cuoc', liem='liem', riu='riu', bua='bua', tuoi='binh_tuoi', can='can_cau')
-for t, k in TAY_.items(): a = VAT[k]; a = np.pad(a, ((0, 16-a.shape[0]), (0, 16-a.shape[1]), (0, 0))) if a.shape[0] <= 16 and a.shape[1] <= 16 else a[:16, :16]; A[f't/{t}.0'] = a; A[f't/{t}.1'] = np.rot90(a, -1).copy(); A[f't/{t}.2'] = np.rot90(a, 2).copy(); A[f't/{t}.3'] = np.rot90(a, 1).copy()
+TAY_ = dict(cuoc="cuoc", liem="liem", riu="riu", bua="bua", tuoi="binh_tuoi", can="can_cau")
+for t, k in TAY_.items():
+    a = VAT[k]
+    a = (
+        np.pad(a, ((0, 16 - a.shape[0]), (0, 16 - a.shape[1]), (0, 0)))
+        if a.shape[0] <= 16 and a.shape[1] <= 16
+        else a[:16, :16]
+    )
+    A[f"t/{t}.0"] = a
+    A[f"t/{t}.1"] = np.rot90(a, -1).copy()
+    A[f"t/{t}.2"] = np.rot90(a, 2).copy()
+    A[f"t/{t}.3"] = np.rot90(a, 1).copy()
+
+
 def goi(items, W):
     """Shelf packing, tallest first."""
-    o = {}; x = y = hh = 0
+    o = {}
+    x = y = hh = 0
     for n, a in sorted(items.items(), key=lambda t: (-t[1].shape[0], t[0])):
         h, w = a.shape[:2]
-        if x+w > W: x = 0; y += hh+1; hh = 0
-        o[n] = (x, y, w, h); x += w+1; hh = max(hh, h)
-    return o, y+hh
+        if x + w > W:
+            x = 0
+            y += hh + 1
+            hh = 0
+        o[n] = (x, y, w, h)
+        x += w + 1
+        hh = max(hh, h)
+    return o, y + hh
+
+
 def ghi():
     global A
-    o, H = goi(A, 1024); im = np.zeros((H, 1024, 4), np.uint8)
-    for n, (x, y, w, h) in o.items(): im[y:y+h, x:x+w] = lam_tron(A[n])
-    ghi_png(im, f'{OUT}/hinh.png'); json.dump(o, open(f'{OUT}/hinh.json', 'w'), separators=(',', ':')); print('hinh', im.shape, len(o), os.path.getsize(f'{OUT}/hinh.png')//1024, 'KB')
+    o, H = goi(A, 1024)
+    im = np.zeros((H, 1024, 4), np.uint8)
+    for n, (x, y, w, h) in o.items():
+        im[y : y + h, x : x + w] = lam_tron(A[n])
+    ghi_png(im, f"{OUT}/hinh.png")
+    json.dump(o, open(f"{OUT}/hinh.json", "w"), separators=(",", ":"))
+    print("hinh", im.shape, len(o), os.path.getsize(f"{OUT}/hinh.png") // 1024, "KB")
+
+
 def ghi_png(im, f):
     """RGBA picture as a palette PNG when it has few colours."""
     from PIL import Image
-    f32 = im.view(np.uint32)[..., 0]; u, k = np.unique(f32, return_inverse=True)
+
+    f32 = im.view(np.uint32)[..., 0]
+    u, k = np.unique(f32, return_inverse=True)
     if len(u) <= 256:
-        p = Image.fromarray(k.reshape(f32.shape).astype(np.uint8), 'P'); c = u.view(np.uint8).reshape(-1, 4); p.putpalette(c[:, :3].tobytes()); p.info['transparency'] = bytes(c[:, 3]); p.save(f, transparency=bytes(c[:, 3]))
-    else: Image.fromarray(im).save(f)
+        p = Image.fromarray(k.reshape(f32.shape).astype(np.uint8), "P")
+        c = u.view(np.uint8).reshape(-1, 4)
+        p.putpalette(c[:, :3].tobytes())
+        p.info["transparency"] = bytes(c[:, 3])
+        p.save(f, transparency=bytes(c[:, 3]))
+    else:
+        Image.fromarray(im).save(f)
+
+
 def dan():
-    L = json.load(open('../data/dan_lang.json')); fw, fh = nguoi.FW, nguoi.FH; n = 9; cols = 4; im = np.zeros((((len(L)+cols-1)//cols)*fh, cols*n*fw, 4), np.uint8)
+    L = json.load(open("../data/dan_lang.json"))
+    fw, fh = nguoi.FW, nguoi.FH
+    n = 9
+    cols = 4
+    im = np.zeros((((len(L) + cols - 1) // cols) * fh, cols * n * fw, 4), np.uint8)
     for i, p in enumerate(L):
         s = spec(p)
-        for j, (d, f) in enumerate([(d, f) for d in ('xuong', 'len', 'trai') for f in range(3)]): im[(i//cols)*fh:(i//cols+1)*fh, ((i % cols)*n+j)*fw:((i % cols)*n+j+1)*fw] = nguoi.frame(s, d, f)
-    ghi_png(lam_tron(im), f'{OUT}/nguoi.png'); print('nguoi', im.shape, os.path.getsize(f'{OUT}/nguoi.png')//1024, 'KB')
-    P0 = dict(sex='nam', hat='rom', khanco='#e0463c', ao='co_tron', c='#6f97e8', c2='#a8c4f8', quan='#e0c088', toc='ngan_nam'); im = np.zeros((fh*2, 15*fw, 4), np.uint8)
-    for r_, q in enumerate((P0, {k: v for k, v in P0.items() if k != 'hat'})):
-        for j, (d, f) in enumerate([(d, f) for d in ('xuong', 'len', 'trai') for f in range(5)]): im[r_*fh:(r_+1)*fh, j*fw:(j+1)*fw] = nguoi.frame(q, d, f)
-    ghi_png(lam_tron(im), f'{OUT}/nguoi_choi.png'); json.dump(dict(w=fw, h=fh, cot=cols, ds=[p['id'] for p in L]), open(f'{OUT}/nguoi.json', 'w'))
-    os.makedirs(f'{OUT}/chan_dung', exist_ok=True); T_ = 0
+        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(3)]):
+            im[(i // cols) * fh : (i // cols + 1) * fh, ((i % cols) * n + j) * fw : ((i % cols) * n + j + 1) * fw] = (
+                nguoi.frame(s, d, f)
+            )
+    ghi_png(lam_tron(im), f"{OUT}/nguoi.png")
+    print("nguoi", im.shape, os.path.getsize(f"{OUT}/nguoi.png") // 1024, "KB")
+    P0 = dict(
+        sex="nam", hat="rom", khanco="#e0463c", ao="co_tron", c="#6f97e8", c2="#a8c4f8", quan="#e0c088", toc="ngan_nam"
+    )
+    im = np.zeros((fh * 2, 15 * fw, 4), np.uint8)
+    for r_, q in enumerate((P0, {k: v for k, v in P0.items() if k != "hat"})):
+        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(5)]):
+            im[r_ * fh : (r_ + 1) * fh, j * fw : (j + 1) * fw] = nguoi.frame(q, d, f)
+    ghi_png(lam_tron(im), f"{OUT}/nguoi_choi.png")
+    json.dump(dict(w=fw, h=fh, cot=cols, ds=[p["id"] for p in L]), open(f"{OUT}/nguoi.json", "w"))
+    os.makedirs(f"{OUT}/chan_dung", exist_ok=True)
+    T_ = 0
     for p in L:
-        if len(sys.argv) > 2 and p['id'] not in sys.argv[2:]: continue
-        s = spec(p); im = np.concatenate([bust(s, m) for m in (None, 'cuoi', 'buon', 'gian', 'ngac', 'ngai')], 1); f = f"{OUT}/chan_dung/{p['id']}.png"; ghi_png(lam_tron(im), f); T_ += os.path.getsize(f)
-    print('chan dung', T_//1024, 'KB'); w, h = 106, 116; im = np.zeros(((len(L)+9)//10*h, 10*w, 4), np.uint8)
-    for i, p in enumerate(L): q = bust(spec(p), None, 1.02); im[i//10*h:i//10*h+q.shape[0], i%10*w:i%10*w+q.shape[1]] = q
-    ghi_png(lam_tron(im), f'{OUT}/nho.png'); print('nho', im.shape, os.path.getsize(f'{OUT}/nho.png')//1024, 'KB')
+        if len(sys.argv) > 2 and p["id"] not in sys.argv[2:]:
+            continue
+        s = spec(p)
+        im = np.concatenate([bust(s, m) for m in (None, "cuoi", "buon", "gian", "ngac", "ngai")], 1)
+        f = f"{OUT}/chan_dung/{p['id']}.png"
+        ghi_png(lam_tron(im), f)
+        T_ += os.path.getsize(f)
+    print("chan dung", T_ // 1024, "KB")
+    w, h = 106, 116
+    im = np.zeros(((len(L) + 9) // 10 * h, 10 * w, 4), np.uint8)
+    for i, p in enumerate(L):
+        q = bust(spec(p), None, 1.02)
+        im[i // 10 * h : i // 10 * h + q.shape[0], i % 10 * w : i % 10 * w + q.shape[1]] = q
+    ghi_png(lam_tron(im), f"{OUT}/nho.png")
+    print("nho", im.shape, os.path.getsize(f"{OUT}/nho.png") // 1024, "KB")
+
+
 def chu():
     """One line per glyph: code advance x,y pixels packed as rows of bits from row -6."""
-    base = [chr(c) for c in range(32, 127)]+list('–—…×·“”‘’°★♥→←↑↓')
-    v = 'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY'; vi = {unicodedata.normalize('NFC', a+t) for a in v for t in ('', '\u0300', '\u0301', '\u0303', '\u0309', '\u0323')} | set('đĐ'); o = []
-    for c in base+sorted(vi):
-        if c not in pf.G and len(c) == 1 and ord(c) > 0x2000: continue
-        px, adv = pf.glyph(c); rows = [0]*17
-        for x, y in px: rows[y+6] |= 1 << x
-        o.append(f"{ord(c):x} {adv} "+' '.join(f'{r:x}' for r in rows))
-    open(f'{OUT}/chu.txt', 'w').write('\n'.join(o)); print('chu', len(o))
+    base = [chr(c) for c in range(32, 127)] + list("–—…×·“”‘’°★♥→←↑↓")
+    v = "aăâeêioôơuưyAĂÂEÊIOÔƠUƯY"
+    vi = {
+        unicodedata.normalize("NFC", a + t) for a in v for t in ("", "\u0300", "\u0301", "\u0303", "\u0309", "\u0323")
+    } | set("đĐ")
+    o = []
+    for c in base + sorted(vi):
+        if c not in pf.G and len(c) == 1 and ord(c) > 0x2000:
+            continue
+        px, adv = pf.glyph(c)
+        rows = [0] * 17
+        for x, y in px:
+            rows[y + 6] |= 1 << x
+        o.append(f"{ord(c):x} {adv} " + " ".join(f"{r:x}" for r in rows))
+    open(f"{OUT}/chu.txt", "w").write("\n".join(o))
+    print("chu", len(o))
+
+
 def lang():
-    """The painted village map (F4), without its labels, in four seasons."""
-    w = '/home/claude/work'; cwd = os.getcwd(); os.chdir(w); src = open('f4.py').read().split("for l,(x,y) in pos.items():")[0]; ns = {}; exec(src, ns); os.chdir(cwd)
-    for m in range(4):
-        a = ve_dat.khac_mua(ns['k'].a, m); k = (a[..., 0].astype(np.int32) << 16) | (a[..., 1].astype(np.int32) << 8) | a[..., 2]; o = a.copy()
-        for kind in ('xanh', 'non', 'dam', 'dao'):
-            for u, v in zip(T5[kind][0], T5[kind][m]): o[k == int(u[1:], 16)] = C(v)
-        luu_png(o, f'{OUT}/lang.{m}.png')
-    json.dump({k: [int(v[0]), int(v[1])] for k, v in ns['pos'].items()}, open(f'{OUT}/lang.json', 'w'), ensure_ascii=False); print('lang', ns['k'].a.shape)
-if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); w = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    import subprocess
+
+    subprocess.run([sys.executable, "tranh_lang.py"], check=True)
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    w = sys.argv[1] if len(sys.argv) > 1 else "all"
     for k, f in dict(hinh=ghi, dan=dan, chu=chu, lang=lang).items():
-        if w in (k, 'all'): f()
+        if w in (k, "all"):
+            f()

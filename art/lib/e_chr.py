@@ -1,7 +1,11 @@
 """Version E people and animals: two and a half heads tall, one eye row, soft shading."""
+
 from e_spr import *
+
 # ------------------------------------------------------------ the farmer: straw hat, red scarf, blue shirt
-d('nd_trai',"""
+d(
+    "nd_trai",
+    """
 ......######........
 ....##yyyyyY##......
 ...#yyyyyyYYYj#.....
@@ -27,8 +31,11 @@ d('nd_trai',"""
 ......#aab##bb#.....
 .....#ccq##ccq#.....
 .....####.#####.....
-""")
-d('nd_lung',"""
+""",
+)
+d(
+    "nd_lung",
+    """
 ......######......
 ....##yyyyYY##....
 ...#yyyyyyYYYj#...
@@ -53,8 +60,14 @@ d('nd_lung',"""
 .....#aab#bb#.....
 .....#ccq#cq#.....
 .....########.....
-""")
-d('nd_phai',flip(S['nd_trai']) and '' if False else """
+""",
+)
+d(
+    "nd_phai",
+    (
+        flip(S["nd_trai"]) and ""
+        if False
+        else """
 ......######......
 ....##yyyyyY##....
 ...#yyyyyyYYYj#...
@@ -80,9 +93,13 @@ d('nd_phai',flip(S['nd_trai']) and '' if False else """
 ......#aab#bb#....
 ......#ccq#ccq#...
 ......##########..
-""")
+"""
+    ),
+)
 # ------------------------------------------------------------ Sương: conical hat, long braid, green blouse
-d('su_trai',"""
+d(
+    "su_trai",
+    """
 .........##.........
 ........#yY#........
 .......#yyYj#.......
@@ -109,9 +126,12 @@ d('su_trai',"""
 ......#EE#FFF#......
 ......#ss##sS#......
 ......##.###........
-""")
+""",
+)
 # ------------------------------------------------------------ bà Đong behind the counter
-d('badong',"""
+d(
+    "badong",
+    """
 .......####.......
 ......#1122#......
 ......#1223#......
@@ -133,9 +153,12 @@ d('badong',"""
 #EE#EEEEEEEEFF#FF#
 #ss#EEEEEEEFFF#sS#
 .##.##########.##.
-""")
+""",
+)
 # ------------------------------------------------------------ animals
-d('cho',"""
+d(
+    "cho",
+    """
 ..##...##.........
 .#PO#.#OP#....##..
 .#PPP#PPP#...#pP#.
@@ -151,8 +174,11 @@ d('cho',"""
 ...#PP#PO..#PO#O#.
 ...#ww#wx..#wx#x#.
 ....##.##...##.##.
-""")
-d('ga',"""
+""",
+)
+d(
+    "ga",
+    """
 ...##.........
 ..#rr#........
 ..#rrr#....##.
@@ -167,8 +193,11 @@ YY#wwww##wwwx#
 .....######...
 ......Y..Y....
 .....jj.jj....
-""")
-d('ganau',"""
+""",
+)
+d(
+    "ganau",
+    """
 ...##.........
 ..#rr#........
 ..#rrr#....##.
@@ -183,8 +212,12 @@ YY#wwww##wwGG#
 .....######...
 ......Y..Y....
 .....jj.jj....
-""",{'w':'P','x':'O','g':'#4a7a72','G':'#2c4f58'})
-d('gacon',"""
+""",
+    {"w": "P", "x": "O", "g": "#4a7a72", "G": "#2c4f58"},
+)
+d(
+    "gacon",
+    """
 ..###...
 .#yyY#..
 .#y#YY##
@@ -193,8 +226,11 @@ PPyyYYY#
 ..#YYj#.
 ...###..
 ...P.P..
-""")
-d('vit',"""
+""",
+)
+d(
+    "vit",
+    """
 ..###........
 .#www#.......
 .#w#w#.......
@@ -206,8 +242,11 @@ PPPww####ww#.
 ...#wwwwwxx#.
 .uuUUUUUUUUuu
 ...uuuuuuu...
-""")
-d('bo',"""
+""",
+)
+d(
+    "bo",
+    """
 .##....##.....................
 #WW#..#WW#....................
 .#W####W#...#############.....
@@ -227,9 +266,12 @@ d('bo',"""
 .........#wx##wx#.....#wx#x#..
 .........#qq##qq#.....#qq#q#..
 ..........##..##.......##.#...
-""")
+""",
+)
 # ------------------------------------------------------------ little heads for the HUD and the map
-d('mat_nd',"""
+d(
+    "mat_nd",
+    """
 ....######....
 ..##yyyyYY##..
 .#yyyyyYYYYj#.
@@ -242,9 +284,29 @@ d('mat_nd',"""
 .#sTsssssTsS#.
 ..#ssssssSS#..
 ...########...
-""")
-if __name__=='__main__':
-    n=['nd_trai','nd_lung','nd_phai','su_trai','badong','cho','ga','ganau','gacon','vit','bo','mat_nd','cachep','xu','c_bapcai','chuon']; p=Pix('#a4dc74',w=8*34,h=2*30)
-    for i,k in enumerate(n):
-        a=S[k]; p.blit(a,(i%8)*34+(34-a.shape[1])//2,(i//8)*30+28-a.shape[0])
-    p.out('out/t_e.png',7)
+""",
+)
+if __name__ == "__main__":
+    n = [
+        "nd_trai",
+        "nd_lung",
+        "nd_phai",
+        "su_trai",
+        "badong",
+        "cho",
+        "ga",
+        "ganau",
+        "gacon",
+        "vit",
+        "bo",
+        "mat_nd",
+        "cachep",
+        "xu",
+        "c_bapcai",
+        "chuon",
+    ]
+    p = Pix("#a4dc74", w=8 * 34, h=2 * 30)
+    for i, k in enumerate(n):
+        a = S[k]
+        p.blit(a, (i % 8) * 34 + (34 - a.shape[1]) // 2, (i // 8) * 30 + 28 - a.shape[0])
+    p.out("out/t_e.png", 7)

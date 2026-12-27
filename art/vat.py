@@ -1,11 +1,44 @@
 """Item icons, 16x16. Older ones come from the first drawings; the rest are here."""
+
 from cay import *
-VAT = {k2: S[k1] for k1, k2 in dict(cucai='cu_cai', khoai='khoai_tay', trung='trung', sua='sua_bo', mang='mang', nam='nam_huong', cachep='ca_chep', quang='quang_dong', go='go', hoache='hoa_che', tra='tra_kho', phan='phan_u', gui='gui_may', cuoc='cuoc', liem='liem', riu='riu', bua='bua', tuoi='binh_tuoi', can='can_cau', xu='xu').items()}
+
+VAT = {
+    k2: S[k1]
+    for k1, k2 in dict(
+        cucai="cu_cai",
+        khoai="khoai_tay",
+        trung="trung",
+        sua="sua_bo",
+        mang="mang",
+        nam="nam_huong",
+        cachep="ca_chep",
+        quang="quang_dong",
+        go="go",
+        hoache="hoa_che",
+        tra="tra_kho",
+        phan="phan_u",
+        gui="gui_may",
+        cuoc="cuoc",
+        liem="liem",
+        riu="riu",
+        bua="bua",
+        tuoi="binh_tuoi",
+        can="can_cau",
+        xu="xu",
+    ).items()
+}
+
+
 def v_(n, s, sw=None):
     k = dict(PAL)
-    if sw: k.update({a: PAL.get(b, b) for a, b in sw.items()})
+    if sw:
+        k.update({a: PAL.get(b, b) for a, b in sw.items()})
     VAT[n] = spr(s, k)
-v_('dua_leo', """
+
+
+v_(
+    "dua_leo",
+    """
 ............##..
 ...........#gG#.
 .........##lgG#.
@@ -20,8 +53,11 @@ v_('dua_leo', """
 .#YgggG#........
 .#YYGG#.........
 ..####..........
-""")
-v_('dau_tay', """
+""",
+)
+v_(
+    "dau_tay",
+    """
 .......##.......
 ...##.#G#.##....
 ..#gG##G##gG#...
@@ -37,8 +73,11 @@ v_('dau_tay', """
 ....#ryrRR#.....
 .....#rRR#......
 ......##........
-""")
-v_('bap_cai', """
+""",
+)
+v_(
+    "bap_cai",
+    """
 .....######.....
 ...##gllllg##...
 ..#gllwllllgG#..
@@ -53,8 +92,11 @@ v_('bap_cai', """
 ..#GGGGggGGGG#..
 ...##GGGGGG##...
 .....######.....
-""")
-v_('su_hao', """
+""",
+)
+v_(
+    "su_hao",
+    """
 ..##..##..##....
 .#gg##gG##gG#...
 .#gGG#gG#GgG#...
@@ -69,8 +111,12 @@ v_('su_hao', """
 ..#PPPPPPPOO#...
 ...#OPPPPOO#....
 ....#######.....
-""", {'p': '#e0f8a8', 'P': '#b4e47c', 'O': '#84bc58'})
-v_('rau_muong', """
+""",
+    {"p": "#e0f8a8", "P": "#b4e47c", "O": "#84bc58"},
+)
+v_(
+    "rau_muong",
+    """
 ...#....##...#..
 ..#g#..#lg#.#g#.
 ..#lg#.#gG##lg#.
@@ -87,8 +133,11 @@ v_('rau_muong', """
 .....#lglgG#....
 .....#g#g#G#....
 ......#.#.#.....
-""")
-v_('dau_xanh', """
+""",
+)
+v_(
+    "dau_xanh",
+    """
 ............##..
 ..........##gG#.
 .........#lgG#..
@@ -104,8 +153,11 @@ v_('dau_xanh', """
 .....#lglG#.....
 .....#ggG#......
 ......###.......
-""")
-v_('ca_chua', """
+""",
+)
+v_(
+    "ca_chua",
+    """
 ......###.......
 ...###gG###.....
 ..#gGG#G#gGG#...
@@ -120,8 +172,11 @@ v_('ca_chua', """
 .#RrrrrrrrRRR#..
 ..##RrrrRRR##...
 ....#######.....
-""")
-v_('bap', """
+""",
+)
+v_(
+    "bap",
+    """
 ............##..
 ...........#yY#.
 ..........#yYyj#
@@ -138,8 +193,11 @@ v_('bap', """
 ....#gG#........
 ....#G#.........
 .....#..........
-""")
-v_('dua_hau', """
+""",
+)
+v_(
+    "dua_hau",
+    """
 .....######.....
 ...##gOgglO##...
 ..#gOggOglgOO#..
@@ -154,8 +212,12 @@ v_('dua_hau', """
 ..#DOOgOOgOOD#..
 ...##DOOOOD##...
 .....######.....
-""", {'O': '#2f7a48'})
-v_('ca_tim', """
+""",
+    {"O": "#2f7a48"},
+)
+v_(
+    "ca_tim",
+    """
 .........##.....
 .......##gG#....
 ......#ggGG#....
@@ -171,8 +233,11 @@ v_('ca_tim', """
 .#FEEEEFF#......
 ..#FFFFF#.......
 ...#####........
-""")
-v_('ot', """
+""",
+)
+v_(
+    "ot",
+    """
 ...........##...
 ..........#gG#..
 .........#gG#...
@@ -189,8 +254,11 @@ v_('ot', """
 .#rRR#..........
 .#RR#...........
 ..##............
-""")
-v_('mia', """
+""",
+)
+v_(
+    "mia",
+    """
 ..........##.##.
 ........##eE#gG#
 .......#eeEF#G#.
@@ -207,8 +275,12 @@ v_('mia', """
 ...#.#yyYF#.....
 .....#yYj#......
 ......###.......
-""", {'e': '#d88ab0', 'E': '#a8587e', 'F': '#7a3a5a'})
-v_('dua_thom', """
+""",
+    {"e": "#d88ab0", "E": "#a8587e", "F": "#7a3a5a"},
+)
+v_(
+    "dua_thom",
+    """
 ......#..#......
 ...#.#g##g#.#...
 ..#g##gGG#G#g#..
@@ -225,8 +297,11 @@ v_('dua_thom', """
 ..#YjYjYjYjYj#..
 ...#jjYjjYjj#...
 ....########....
-""")
-v_('hanh_tim', """
+""",
+)
+v_(
+    "hanh_tim",
+    """
 .......#..#.....
 ......#g##g#....
 ......#lG#G#....
@@ -243,8 +318,11 @@ v_('hanh_tim', """
 ....#FFEFFF#....
 .....##xx##.....
 .......##.......
-""")
-v_('dau_phong', """
+""",
+)
+v_(
+    "dau_phong",
+    """
 ................
 ...###..........
 ..#abb##........
@@ -259,8 +337,11 @@ v_('dau_phong', """
 .......#bbbbbc#.
 ........#ccbc#..
 .........####...
-""")
-v_('khoai_lang', """
+""",
+)
+v_(
+    "khoai_lang",
+    """
 ..............#.
 ...........###e#
 .........##eeE#.
@@ -276,8 +357,12 @@ v_('khoai_lang', """
 #F#FFFF##.......
 #F#####.........
 .#..............
-""", {'e': '#f088a0', 'E': '#c85a7a', 'F': '#8a3a58'})
-v_('ca_rot', """
+""",
+    {"e": "#f088a0", "E": "#c85a7a", "F": "#8a3a58"},
+)
+v_(
+    "ca_rot",
+    """
 ...........#.##.
 .........##g#gG#
 ........#gGgGG#.
@@ -294,8 +379,11 @@ v_('ca_rot', """
 .#POO#..........
 .#O##...........
 ..#.............
-""")
-v_('cai_thao', """
+""",
+)
+v_(
+    "cai_thao",
+    """
 .....######.....
 ...##gllglg##...
 ..#glglwlglgG#..
@@ -311,8 +399,11 @@ v_('cai_thao', """
 ....#wWWx#......
 .....#xx#.......
 ......##........
-""")
-v_('ot_chuong', """
+""",
+)
+v_(
+    "ot_chuong",
+    """
 .......##.......
 ......#gG#......
 ......#GG#......
@@ -328,8 +419,11 @@ v_('ot_chuong', """
 ..#jYYjjjYjj#...
 ...#jj#.#jj#....
 ....##...##.....
-""")
-v_('lua_nep', """
+""",
+)
+v_(
+    "lua_nep",
+    """
 .........##.....
 .......##YY#....
 ......#yYjY##...
@@ -346,8 +440,11 @@ v_('lua_nep', """
 ......#lG#......
 ......#gG#......
 .......##.......
-""")
-v_('bi_do', """
+""",
+)
+v_(
+    "bi_do",
+    """
 .......##.......
 ......#gG#......
 ......#cG#......
@@ -362,8 +459,11 @@ v_('bi_do', """
 .#OPPOPPPOOPOO#.
 ..#OOOOPOOOOO#..
 ...##########...
-""")
-v_('gung', """
+""",
+)
+v_(
+    "gung",
+    """
 ................
 .........###....
 ........#aab#...
@@ -379,8 +479,11 @@ v_('gung', """
 .#abbc#.#abbc#..
 .#bbc#..#bbcc#..
 ..###....###....
-""")
-v_('cu_den', """
+""",
+)
+v_(
+    "cu_den",
+    """
 ...##..##..##...
 ..#gG##gG##gG#..
 ..#gGR#RG#RgG#..
@@ -397,8 +500,11 @@ v_('cu_den', """
 .....##RR##.....
 .......#R#......
 ........#.......
-""")
-v_('khoai_mon', """
+""",
+)
+v_(
+    "khoai_mon",
+    """
 .......###......
 ......#gG#......
 .....#gG#.......
@@ -414,8 +520,11 @@ v_('khoai_mon', """
 .#cbbbcccbcc#...
 ..##ccbbccc#....
 ....######......
-""")
-v_('cu_cai_tuyet', """
+""",
+)
+v_(
+    "cu_cai_tuyet",
+    """
 ....##...##.....
 ...#uU#.#UV#....
 ...#uUV#uUV#....
@@ -432,10 +541,15 @@ v_('cu_cai_tuyet', """
 ......#uU#......
 .......#U#......
 ........#.......
-""")
+""",
+)
+
+
 # ------------------------------------------------------------------ fruit
 def qua(n, a, b, c, leaf=True, s=None):
-    v_(n, s or """
+    v_(
+        n,
+        s or """
 .......##.##....
 ......#q#gG#....
 ......#q#G#.....
@@ -451,9 +565,17 @@ def qua(n, a, b, c, leaf=True, s=None):
 ..#cbbbbbbccc#..
 ...##cccccc##...
 .....######.....
-""", {'a': a, 'b': b, 'c': c})
-qua('cam', '#ffd08c', '#ff9a3c', '#d8682c'); qua('trai_hong', '#ffb080', '#f0703c', '#b8442c'); qua('buoi_da_xanh', '#eef8a8', '#c4dc6c', '#8cac48')
-v_('trai_dao', """
+""",
+        {"a": a, "b": b, "c": c},
+    )
+
+
+qua("cam", "#ffd08c", "#ff9a3c", "#d8682c")
+qua("trai_hong", "#ffb080", "#f0703c", "#b8442c")
+qua("buoi_da_xanh", "#eef8a8", "#c4dc6c", "#8cac48")
+v_(
+    "trai_dao",
+    """
 .......##.##....
 ......#q#gG##...
 .....#q#gGGG#...
@@ -470,8 +592,12 @@ v_('trai_dao', """
 ..#fEEFFffFF#...
 ...##FFFFF##....
 .....#####......
-""", {'e': '#ffd8b8', 'E': '#ff9a8c', 'f': '#f0706c', 'F': '#c84a5c', 'w': '#fff4e4'})
-v_('trai_man', """
+""",
+    {"e": "#ffd8b8", "E": "#ff9a8c", "f": "#f0706c", "F": "#c84a5c", "w": "#fff4e4"},
+)
+v_(
+    "trai_man",
+    """
 .......##.......
 ......#q###.....
 .....#q#gG#.....
@@ -486,8 +612,12 @@ v_('trai_man', """
 ..####.#EEEEFF#.
 ........#EEFF#..
 .........####...
-""", {'e': '#f088a8', 'E': '#c8406c', 'F': '#8a2850'})
-v_('xoai', """
+""",
+    {"e": "#f088a8", "E": "#c8406c", "F": "#8a2850"},
+)
+v_(
+    "xoai",
+    """
 .........##.....
 ........#q#.....
 ......###q##....
@@ -503,8 +633,12 @@ v_('xoai', """
 .#cbbcccc#......
 ..#ccccc#.......
 ...#####........
-""", {'a': '#ffe88a', 'b': '#ffc040', 'c': '#e08a2c'})
-v_('trai_vai', """
+""",
+    {"a": "#ffe88a", "b": "#ffc040", "c": "#e08a2c"},
+)
+v_(
+    "trai_vai",
+    """
 ......##..##....
 .....#q##qgG#...
 .....#q#q#G#....
@@ -520,8 +654,11 @@ v_('trai_vai', """
 ...#rRrRR#......
 ....#rRR#.......
 .....###........
-""")
-v_('chuoi', """
+""",
+)
+v_(
+    "chuoi",
+    """
 ...........##...
 ..........#qq#..
 .........#jqj#..
@@ -537,10 +674,15 @@ v_('chuoi', """
 #qjYYYjjj#......
 .##jjjj##.......
 ...####.........
-""")
+""",
+)
+
+
 # ------------------------------------------------------------------ flowers as cut stems
 def bong_(n, a, b, c, m):
-    v_(n, """
+    v_(
+        n,
+        """
 .....###........
 ....#aab###.....
 ..###abb#aab#...
@@ -557,10 +699,24 @@ def bong_(n, a, b, c, m):
 ......#gGGgG#...
 .......#gGG#....
 ........###.....
-""", {'a': a, 'b': b, 'c': c, 'm': m, 'M': tone_(m)})
-def tone_(h): r = [int(h[i:i+2], 16) for i in (1, 3, 5)]; return '#%02x%02x%02x' % tuple(int(x*.82) for x in r)
-bong_('cuc_hoa_mi', '#ffffff', '#f4f0e8', '#d4c8d0', '#ffd24d'); bong_('huong_duong', '#fff0a0', '#ffcc40', '#d8942c', '#9a5a34'); bong_('van_tho', '#ffc878', '#f8923c', '#c85c2c', '#ffb050'); bong_('thuy_tien', '#ffffff', '#f8f4e0', '#d0c8b8', '#ffb83c'); bong_('hoa_lam', '#d8f4ff', '#6ab8f4', '#3a6cc8', '#fff2a8')
-v_('hong_do', """
+""",
+        {"a": a, "b": b, "c": c, "m": m, "M": tone_(m)},
+    )
+
+
+def tone_(h):
+    r = [int(h[i : i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(int(x * 0.82) for x in r)
+
+
+bong_("cuc_hoa_mi", "#ffffff", "#f4f0e8", "#d4c8d0", "#ffd24d")
+bong_("huong_duong", "#fff0a0", "#ffcc40", "#d8942c", "#9a5a34")
+bong_("van_tho", "#ffc878", "#f8923c", "#c85c2c", "#ffb050")
+bong_("thuy_tien", "#ffffff", "#f8f4e0", "#d0c8b8", "#ffb83c")
+bong_("hoa_lam", "#d8f4ff", "#6ab8f4", "#3a6cc8", "#fff2a8")
+v_(
+    "hong_do",
+    """
 .....#####......
 ....#irrrR##....
 ...#irRRRrrR#...
@@ -577,9 +733,12 @@ v_('hong_do', """
 ......#gG#......
 ......#gG#......
 .......##.......
-""")
+""",
+)
 # ------------------------------------------------------------------ gathered things
-v_('nam_do', """
+v_(
+    "nam_do",
+    """
 .....######.....
 ...##rrrrrr##...
 ..#irwwrrrrrR#..
@@ -594,8 +753,11 @@ v_('nam_do', """
 ....#wwWWxx#....
 ....#wWWWxx#....
 .....######.....
-""")
-v_('ngai_cuu', """
+""",
+)
+v_(
+    "ngai_cuu",
+    """
 ......#...#.....
 .....#l#.#g#....
 ..#.#lgG#gG#....
@@ -612,8 +774,11 @@ v_('ngai_cuu', """
 .....#WW#.......
 .....#gG#.......
 ......##........
-""")
-v_('sim_rung', """
+""",
+)
+v_(
+    "sim_rung",
+    """
 ......##...##...
 .....#gG#.#gG#..
 .....#GG##gG#...
@@ -629,8 +794,12 @@ v_('sim_rung', """
 .....#EEEFF#....
 ......#FFF#.....
 .......###......
-""", {'e': '#a88ad8', 'E': '#6a4aa8', 'F': '#40286c'})
-v_('hat_de', """
+""",
+    {"e": "#a88ad8", "E": "#6a4aa8", "F": "#40286c"},
+)
+v_(
+    "hat_de",
+    """
 ......####......
 ....##bccc##....
 ...#bbccccqq#...
@@ -643,8 +812,11 @@ v_('hat_de', """
 ..#aaaaaaaab#...
 ...#abababb#....
 ....#######.....
-""")
-v_('mat_ong', """
+""",
+)
+v_(
+    "mat_ong",
+    """
 ...########.....
 ..#bbbbbbbbc#...
 ..#cccccccccq#..
@@ -660,8 +832,11 @@ v_('mat_ong', """
 .#jYYYYYYYjjjj#.
 ..#jjjjjjjjjj#..
 ...##########...
-""")
-v_('vo_so', """
+""",
+)
+v_(
+    "vo_so",
+    """
 .......##.......
 .....##Tt##.....
 ....#tTtTtT#....
@@ -677,8 +852,11 @@ v_('vo_so', """
 ...##QQTTQQ##...
 ..#TQQ####QQT#..
 ...##......##...
-""")
-v_('co_dai', """
+""",
+)
+v_(
+    "co_dai",
+    """
 .......#...#....
 ..#...#l#.#g#...
 .#g#..#lG##G#...
@@ -693,8 +871,11 @@ v_('co_dai', """
 ..##GGgGgG#.....
 ....#GgGG#......
 .....####.......
-""")
-v_('da', """
+""",
+)
+v_(
+    "da",
+    """
 ................
 .....#####......
 ...##11122##....
@@ -707,8 +888,11 @@ v_('da', """
 #2232222223333#.
 .#22222333333#..
 ..###########...
-""")
-v_('than_da', """
+""",
+)
+v_(
+    "than_da",
+    """
 ......####......
 ....##4444##....
 ...#434444HH#...
@@ -722,8 +906,12 @@ v_('than_da', """
 .#HHH444444HHH#.
 ..#HHHHHHHHHH#..
 ...##########...
-""", {'H': '#2c2438'})
-v_('quang_bac', """
+""",
+    {"H": "#2c2438"},
+)
+v_(
+    "quang_bac",
+    """
 .....#####......
 ...##11222##....
 ..#111222223#...
@@ -736,8 +924,12 @@ v_('quang_bac', """
 .#2222o222333#..
 ..#333333333#...
 ...#########....
-""", {'m': '#ffffff', 'n': '#d8ecf8'})
-v_('quang_vang', """
+""",
+    {"m": "#ffffff", "n": "#d8ecf8"},
+)
+v_(
+    "quang_vang",
+    """
 .....#####......
 ...##11222##....
 ..#111222223#...
@@ -750,9 +942,14 @@ v_('quang_vang', """
 .#2222j222333#..
 ..#333333333#...
 ...#########....
-""")
+""",
+)
+
+
 def ngoc(n, a, b, c):
-    v_(n, """
+    v_(
+        n,
+        """
 ....########....
 ...#awaabbbc#...
 ..#awaabbbbcc#..
@@ -767,9 +964,21 @@ def ngoc(n, a, b, c):
 .....#bbc#......
 ......#bc#......
 .......##.......
-""", {'a': a, 'b': b, 'c': c})
-ngoc('hong_ngoc', '#ffb0b8', '#f04a68', '#a82848'); ngoc('lam_ngoc', '#b8dcff', '#4a8cf0', '#2a4aa8'); ngoc('hoang_ngoc', '#fff4b0', '#ffc83c', '#c88424'); ngoc('ho_phach', '#ffd8a0', '#f09a3c', '#a85c28'); ngoc('thach_anh', '#ffffff', '#e4d8f8', '#a898d0'); ngoc('ma_nao', '#ffd0b0', '#d86848', '#7a3040'); ngoc('ngoc_trai', '#ffffff', '#f4ecf4', '#c8b8cc')
-v_('ngoc_trai', """
+""",
+        {"a": a, "b": b, "c": c},
+    )
+
+
+ngoc("hong_ngoc", "#ffb0b8", "#f04a68", "#a82848")
+ngoc("lam_ngoc", "#b8dcff", "#4a8cf0", "#2a4aa8")
+ngoc("hoang_ngoc", "#fff4b0", "#ffc83c", "#c88424")
+ngoc("ho_phach", "#ffd8a0", "#f09a3c", "#a85c28")
+ngoc("thach_anh", "#ffffff", "#e4d8f8", "#a898d0")
+ngoc("ma_nao", "#ffd0b0", "#d86848", "#7a3040")
+ngoc("ngoc_trai", "#ffffff", "#f4ecf4", "#c8b8cc")
+v_(
+    "ngoc_trai",
+    """
 ................
 .....######.....
 ...##wwwwtt##...
@@ -782,8 +991,12 @@ v_('ngoc_trai', """
 ..#ttttteeeX#...
 ...#eeeeeXX#....
 ....#######.....
-""", {'t': '#f8ecf4', 'e': '#dcc8dc', 'X': '#b8a2b8'})
-v_('dat_set', """
+""",
+    {"t": "#f8ecf4", "e": "#dcc8dc", "X": "#b8a2b8"},
+)
+v_(
+    "dat_set",
+    """
 ................
 ................
 .....#####......
@@ -797,8 +1010,12 @@ v_('dat_set', """
 .#bbbbbbbbbcc#..
 ..##cccccccc#...
 ....########....
-""", {'a': '#f0a880', 'b': '#c8704c', 'c': '#944630'})
-v_('la_voi', """
+""",
+    {"a": "#f0a880", "b": "#c8704c", "c": "#944630"},
+)
+v_(
+    "la_voi",
+    """
 ..........###...
 ........##lgG#..
 ......##lggGG#..
@@ -814,9 +1031,12 @@ v_('la_voi', """
 .#G###..........
 #c#.............
 .#..............
-""")
-VAT['la_dau'] = VAT['la_voi'].copy()
-v_('bo_canh_cung', """
+""",
+)
+VAT["la_dau"] = VAT["la_voi"].copy()
+v_(
+    "bo_canh_cung",
+    """
 ..##......##....
 .#..#....#..#...
 #....#..#....#..
@@ -831,8 +1051,11 @@ v_('bo_canh_cung', """
 ..##bccqccb##...
 .#..#ccqcc#..#..
 .....#####......
-""")
-v_('len_cuu', """
+""",
+)
+v_(
+    "len_cuu",
+    """
 ................
 .....######.....
 ...##wwWWww##...
@@ -846,8 +1069,11 @@ v_('len_cuu', """
 .#xwwwwWwwxxxx#.
 ..#xxxxxxxxxx#..
 ...##########...
-""")
-v_('trung_vit', """
+""",
+)
+v_(
+    "trung_vit",
+    """
 ......####......
 .....#uwww#.....
 ....#uwwwww#....
@@ -860,8 +1086,12 @@ v_('trung_vit', """
 ....#uuuuUU#....
 .....#UUUU#.....
 ......####......
-""", {'u': '#d8ecf0', 'U': '#a4c4cc'})
-v_('ca_loc', """
+""",
+    {"u": "#d8ecf0", "U": "#a4c4cc"},
+)
+v_(
+    "ca_loc",
+    """
 ................
 ...........###..
 .....#####.#4#..
@@ -874,9 +1104,12 @@ v_('ca_loc', """
 ..#222233##4#...
 ...######.#4#...
 ...........#....
-""")
+""",
+)
 # ------------------------------------------------------------------ food and drink
-v_('com_nam', """
+v_(
+    "com_nam",
+    """
 ................
 ......####......
 .....#wwWW#.....
@@ -892,8 +1125,11 @@ v_('com_nam', """
 #wwwww#GGDG#Wxx#
 .####x#DGGD#x##.
 .....######.....
-""")
-v_('banh_ran', """
+""",
+)
+v_(
+    "banh_ran",
+    """
 ................
 .....#####......
 ...##pPPPO##....
@@ -908,8 +1144,12 @@ v_('banh_ran', """
 .#OPPPPPwPOOO#..
 ..##OOOOOOO##...
 ....#######.....
-""", {'p': '#f8c878', 'P': '#e09a4c', 'O': '#a8622c'})
-v_('khoai_nuong', """
+""",
+    {"p": "#f8c878", "P": "#e09a4c", "O": "#a8622c"},
+)
+v_(
+    "khoai_nuong",
+    """
 .....w...w......
 ....w...w.......
 .....w...w......
@@ -924,8 +1164,11 @@ v_('khoai_nuong', """
 .#qqcc####q#....
 ..#qqqcqq##.....
 ...######.......
-""")
-v_('ca_nuong', """
+""",
+)
+v_(
+    "ca_nuong",
+    """
 .............##.
 ............#a#.
 ......####.#a#..
@@ -941,8 +1184,11 @@ v_('ca_nuong', """
 ..#a#...........
 .#a#............
 ..#.............
-""")
-v_('ca_kho', """
+""",
+)
+v_(
+    "ca_kho",
+    """
 ................
 ....w....w......
 ...w....w.......
@@ -957,8 +1203,11 @@ v_('ca_kho', """
 .#qqbccccccqqq#.
 ..#qqqqqqqqqq#..
 ...##########...
-""")
-v_('ruou_nep', """
+""",
+)
+v_(
+    "ruou_nep",
+    """
 ......###.......
 .....#rrR#......
 .....#rRR#......
@@ -975,8 +1224,11 @@ v_('ruou_nep', """
 ..#wwwwWWWxx#...
 ..#xxwwWWxxx#...
 ...#########....
-""")
-v_('co_kho', """
+""",
+)
+v_(
+    "co_kho",
+    """
 ................
 ...Y..Y...Y.....
 ..##Y##Y##Y##...
@@ -991,8 +1243,11 @@ v_('co_kho', """
 #YjYyYjYyYjYyYj#
 .#jYjYjYjYjYjj#.
 ..############..
-""")
-v_('hat', """
+""",
+)
+v_(
+    "hat",
+    """
 .....#.##.#.....
 ....#W#WW#W#....
 ....#WWWWWx#....
@@ -1008,21 +1263,53 @@ v_('hat', """
 .#WWWWWWWWWxxx#.
 ..#xWWWWWWxxx#..
 ...##########...
-""")
-RIB = [('#f48eb0', '#bc5a82'), ('#80d052', '#42a04a'), ('#f0924e', '#b96036'), ('#7cc4ec', '#3278c4')]
+""",
+)
+RIB = [("#f48eb0", "#bc5a82"), ("#80d052", "#42a04a"), ("#f0924e", "#b96036"), ("#7cc4ec", "#3278c4")]
+
+
 def goi_hat(q, mua):
     """Seed bag: ribbon in the season colour, the plant itself as the emblem (half size, by majority vote)."""
-    a = VAT['hat'].copy(); r, R_ = RIB[mua]
-    for f, t in (('#f2543f', r), ('#b43044', R_)): a[(a[..., :3] == C(f)).all(-1) & (a[..., 3] > 0)] = (*C(t), 255)
-    ys, xs = np.where(q[..., 3] > 0); q = q[ys.min():ys.max()+1, xs.min():xs.max()+1]; n = 8; h, w = q.shape[:2]; o_ = np.zeros((n, n, 4), np.uint8); s = max(h, w)/n; oy, ox = (n-h/s)/2, (n-w/s)/2; ink = C('#40283c')
+    a = VAT["hat"].copy()
+    r, R_ = RIB[mua]
+    for f, t in (("#f2543f", r), ("#b43044", R_)):
+        a[(a[..., :3] == C(f)).all(-1) & (a[..., 3] > 0)] = (*C(t), 255)
+    ys, xs = np.where(q[..., 3] > 0)
+    q = q[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
+    n = 8
+    h, w = q.shape[:2]
+    o_ = np.zeros((n, n, 4), np.uint8)
+    s = max(h, w) / n
+    oy, ox = (n - h / s) / 2, (n - w / s) / 2
+    ink = C("#40283c")
     for j in range(n):
         for i in range(n):
-            y0, y1, x0, x1 = int((j-oy)*s), int(math.ceil((j+1-oy)*s)), int((i-ox)*s), int(math.ceil((i+1-ox)*s)); c = q[max(0, y0):max(0, y1), max(0, x0):max(0, x1)].reshape(-1, 4); c = c[c[:, 3] > 0]
-            if len(c)*2 < (y1-y0)*(x1-x0)*.9 or not len(c): continue
-            d_ = c[(c[:, :3] != ink).any(1)]; d_ = d_ if len(d_) else c; u, k = np.unique(d_, axis=0, return_counts=True); o_[j, i] = u[k.argmax()]
-    z = o_[..., 3] > 0; a[6:6+n, 3:3+n][z] = o_[z]; return a
-if __name__ == '__main__':
-    n = list(VAT); p = Pix('#f3e2b8', w=18*19+4, h=((len(n)+17)//18+2)*19+4)
-    for i, k in enumerate(n): a = VAT[k]; p.blit(a, 3+(i % 18)*19+(17-a.shape[1])//2, 3+(i//18)*19+(17-a.shape[0])//2)
-    for i, k in enumerate([k for k in CAY if k in VAT]): p.blit(goi_hat(VAT[k], i % 4), 3+(i % 18)*19, 3+((len(n)+17)//18+i//18)*19)
-    p.out('/tmp/vat.png', 5); print([k for k in CAY if k not in VAT])
+            y0, y1, x0, x1 = (
+                int((j - oy) * s),
+                int(math.ceil((j + 1 - oy) * s)),
+                int((i - ox) * s),
+                int(math.ceil((i + 1 - ox) * s)),
+            )
+            c = q[max(0, y0) : max(0, y1), max(0, x0) : max(0, x1)].reshape(-1, 4)
+            c = c[c[:, 3] > 0]
+            if len(c) * 2 < (y1 - y0) * (x1 - x0) * 0.9 or not len(c):
+                continue
+            d_ = c[(c[:, :3] != ink).any(1)]
+            d_ = d_ if len(d_) else c
+            u, k = np.unique(d_, axis=0, return_counts=True)
+            o_[j, i] = u[k.argmax()]
+    z = o_[..., 3] > 0
+    a[6 : 6 + n, 3 : 3 + n][z] = o_[z]
+    return a
+
+
+if __name__ == "__main__":
+    n = list(VAT)
+    p = Pix("#f3e2b8", w=18 * 19 + 4, h=((len(n) + 17) // 18 + 2) * 19 + 4)
+    for i, k in enumerate(n):
+        a = VAT[k]
+        p.blit(a, 3 + (i % 18) * 19 + (17 - a.shape[1]) // 2, 3 + (i // 18) * 19 + (17 - a.shape[0]) // 2)
+    for i, k in enumerate([k for k in CAY if k in VAT]):
+        p.blit(goi_hat(VAT[k], i % 4), 3 + (i % 18) * 19, 3 + ((len(n) + 17) // 18 + i // 18) * 19)
+    p.out("/tmp/vat.png", 5)
+    print([k for k in CAY if k not in VAT])

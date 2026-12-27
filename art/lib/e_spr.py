@@ -1,13 +1,70 @@
 """Version E sprites: hand-placed pixels on a 16x16 grid, handheld-console style. One shared palette, soft outlines."""
+
 from pix import *
-PAL={'#':'#40283c','%':'#7a4a50','a':'#f4bf80','b':'#cd8649','c':'#985532','q':'#6b3a2c','m':'#f2f8fa','n':'#b8cad8','o':'#7f94b0','p':'#ffcf98','P':'#f0924e','O':'#b96036','l':'#d2f27c','g':'#80d052','G':'#42a04a','D':'#256f48','r':'#f2543f','R':'#b43044','i':'#ff9a80','y':'#fff2a8','Y':'#fbce50','j':'#d6943c','w':'#ffffff','W':'#f8ecd2','x':'#dcc6b2','X':'#b8a2aa','u':'#b0e8ff','U':'#5ab2ec','V':'#3278c4','v':'#234f90','s':'#ffe0ba','S':'#f4b58e','z':'#cf8266','t':'#ffcade','T':'#f48eb0','Q':'#bc5a82','e':'#d2a8ea','E':'#9264ba','F':'#623e88','1':'#ece8e8','2':'#b8b4c0','3':'#807e94','4':'#58566e','h':'#7a5666','H':'#4e3448','B':'#6f97e8'}
-S={}
-def d(name,s,swap=None):
-    k=dict(PAL)
-    if swap: k.update({a:PAL[b] if b in PAL else b for a,b in swap.items()})
-    S[name]=spr(s,k); return S[name]
+
+PAL = {
+    "#": "#40283c",
+    "%": "#7a4a50",
+    "a": "#f4bf80",
+    "b": "#cd8649",
+    "c": "#985532",
+    "q": "#6b3a2c",
+    "m": "#f2f8fa",
+    "n": "#b8cad8",
+    "o": "#7f94b0",
+    "p": "#ffcf98",
+    "P": "#f0924e",
+    "O": "#b96036",
+    "l": "#d2f27c",
+    "g": "#80d052",
+    "G": "#42a04a",
+    "D": "#256f48",
+    "r": "#f2543f",
+    "R": "#b43044",
+    "i": "#ff9a80",
+    "y": "#fff2a8",
+    "Y": "#fbce50",
+    "j": "#d6943c",
+    "w": "#ffffff",
+    "W": "#f8ecd2",
+    "x": "#dcc6b2",
+    "X": "#b8a2aa",
+    "u": "#b0e8ff",
+    "U": "#5ab2ec",
+    "V": "#3278c4",
+    "v": "#234f90",
+    "s": "#ffe0ba",
+    "S": "#f4b58e",
+    "z": "#cf8266",
+    "t": "#ffcade",
+    "T": "#f48eb0",
+    "Q": "#bc5a82",
+    "e": "#d2a8ea",
+    "E": "#9264ba",
+    "F": "#623e88",
+    "1": "#ece8e8",
+    "2": "#b8b4c0",
+    "3": "#807e94",
+    "4": "#58566e",
+    "h": "#7a5666",
+    "H": "#4e3448",
+    "B": "#6f97e8",
+}
+S = {}
+
+
+def d(name, s, swap=None):
+    k = dict(PAL)
+    if swap:
+        k.update({a: PAL[b] if b in PAL else b for a, b in swap.items()})
+    S[name] = spr(s, k)
+    return S[name]
+
+
 # ---------------------------------------------------------------- tools
-d('cuoc',"""
+d(
+    "cuoc",
+    """
 .......#####....
 ......#mmnnn##..
 ......#nnnnnno#.
@@ -23,8 +80,11 @@ d('cuoc',"""
 #bb#............
 #c#.............
 .#..............
-""")
-d('liem',"""
+""",
+)
+d(
+    "liem",
+    """
 ....#####.......
 ..##mmnnn##.....
 .#mnn###nno#....
@@ -41,8 +101,11 @@ d('liem',"""
 ...#ab#.........
 ...#b#..........
 ....#...........
-""")
-d('riu',"""
+""",
+)
+d(
+    "riu",
+    """
 .............##.
 ......####..#ab#
 .....#mmnn##ab#.
@@ -59,8 +122,11 @@ d('riu',"""
 .#ab#...........
 .#b#............
 ..#.............
-""")
-d('bua',"""
+""",
+)
+d(
+    "bua",
+    """
 ......###.......
 .....#mnn##.....
 ....#mnnnno##...
@@ -76,8 +142,11 @@ d('bua',"""
 .#ab#...........
 .#b#............
 ..#.............
-""")
-d('tuoi',"""
+""",
+)
+d(
+    "tuoi",
+    """
 ........####....
 .......#PPPP#...
 ......#P####P#..
@@ -92,8 +161,11 @@ d('tuoi',"""
 .....#pPPPPO#...
 .....#PPPOOO#...
 ......######....
-""")
-d('can',"""
+""",
+)
+d(
+    "can",
+    """
 ...........##...
 ..........#ab#..
 .........#ab#X..
@@ -109,9 +181,12 @@ d('can',"""
 #bc#..........4.
 #c#.........4.4.
 .#...........4..
-""")
+""",
+)
 # ---------------------------------------------------------------- produce and goods
-d('cucai',"""
+d(
+    "cucai",
+    """
 ....##...##.....
 ...#lg#.#gG#....
 ...#lgG#lgG#....
@@ -128,8 +203,11 @@ d('cucai',"""
 ......#Wx#......
 .......#x#......
 ........#.......
-""")
-d('khoai',"""
+""",
+)
+d(
+    "khoai",
+    """
 .....######.....
 ...##aaaabb#....
 ..#aaaaabbbb#...
@@ -140,8 +218,11 @@ d('khoai',"""
 ..#bbbbbbbcc#...
 ...#cbbccccc#...
 ....########....
-""")
-d('trung',"""
+""",
+)
+d(
+    "trung",
+    """
 ......####......
 .....#wwWW#.....
 ....#wwwWWW#....
@@ -154,8 +235,11 @@ d('trung',"""
 ....#WWWWxx#....
 .....#xxxx#.....
 ......####......
-""")
-d('sua',"""
+""",
+)
+d(
+    "sua",
+    """
 ......####......
 .....#uUUV#.....
 .....#UUVV#.....
@@ -171,8 +255,11 @@ d('sua',"""
 ...#wwwwWWWx#...
 ...#wwwwWWxx#...
 ....########....
-""")
-d('mang',"""
+""",
+)
+d(
+    "mang",
+    """
 .......##.......
 ......#lg#......
 ......#gG#......
@@ -188,8 +275,11 @@ d('mang',"""
 .#b%aaabbbb%c#..
 .#c%cbbbbcc%c#..
 ..############..
-""")
-d('nam',"""
+""",
+)
+d(
+    "nam",
+    """
 .....######.....
 ...##bbbbbb##...
 ..#bbWWbbbbbb#..
@@ -204,8 +294,11 @@ d('nam',"""
 ....#wwWWxx#....
 ....#wWWWxx#....
 .....######.....
-""")
-d('cachep',"""
+""",
+)
+d(
+    "cachep",
+    """
 .....##.........
 ....#OP###......
 ...##PPPPP#...##
@@ -219,8 +312,11 @@ d('cachep',"""
 ...###WW##......
 .....#O#........
 ......#.........
-""")
-d('quang',"""
+""",
+)
+d(
+    "quang",
+    """
 .....#####......
 ...##11222##....
 ..#111222223#...
@@ -233,8 +329,11 @@ d('quang',"""
 .#2222O222333#..
 ..#333333333#...
 ...#########....
-""")
-d('go',"""
+""",
+)
+d(
+    "go",
+    """
 ...#########....
 ..#aa#bbbbbb#...
 .#aYYa#bbcbbb#..
@@ -248,9 +347,12 @@ d('go',"""
 #aYYa#cbbcc#aYY#
 .#aa#cccccc##aa#
 ..############..
-""")
-S['go']=S['go']
-d('go',"""
+""",
+)
+S["go"] = S["go"]
+d(
+    "go",
+    """
 ................
 ..############..
 .#aa#bbbbbbbbb#.
@@ -265,8 +367,11 @@ d('go',"""
 #aYYa#cbbbbcccc#
 .#aa#cccccccc#..
 ..##########....
-""")
-d('hoache',"""
+""",
+)
+d(
+    "hoache",
+    """
 .....###........
 ....#www#.###...
 ..###wwwx#www#..
@@ -281,8 +386,11 @@ d('hoache',"""
 ..##.#wwx#lgG#..
 ......###lgGD#..
 ........#####...
-""")
-d('tra',"""
+""",
+)
+d(
+    "tra",
+    """
 .......##.......
 ......#UV#......
 .....######.....
@@ -295,8 +403,9 @@ d('tra',"""
 ...#UUUUUVVV#...
 ....#VVVVVV#....
 .....######.....
-""")
-BAGS="""
+""",
+)
+BAGS = """
 ....#.##.#......
 ...#W#WW#W#.....
 ...#WWWWWx#.....
@@ -313,52 +422,89 @@ BAGS="""
 .#xWWWWWWxxx#...
 ..##########....
 """
-EMB=dict(dau=("""
+EMB = dict(
+    dau=(
+        """
 ..gG..
 rrgGrr
 ryrrrR
 rrryrR
 .rrrR.
 ..rR..
-""",'r','R'),bapcai=("""
+""",
+        "r",
+        "R",
+    ),
+    bapcai=(
+        """
 .ggGG.
 gllgGG
 glwlgG
 gllggG
 gggGGG
 .GGGG.
-""",'g','G'),cucai=("""
+""",
+        "g",
+        "G",
+    ),
+    cucai=(
+        """
 .g..G.
 ..gG..
 .wwwx.
 .wwxx.
 ..wx..
 ..x...
-""",'U','V'),dualeo=("""
+""",
+        "U",
+        "V",
+    ),
+    dualeo=(
+        """
 ....gG
 ...ggG
 ..lgG.
 .lgG..
 lgG...
 gG....
-""",'G','D'),khoai=("""
+""",
+        "G",
+        "D",
+    ),
+    khoai=(
+        """
 ......
 .aaab.
 aaabbb
 abbbbc
 .bbcc.
 ......
-""",'P','O'),co=("""
+""",
+        "P",
+        "O",
+    ),
+    co=(
+        """
 g..l..
 g.lg.G
 .glgG.
 .GlgG.
 ..gG..
 ..GG..
-""",'Y','j'))
-for n,(e,a_,b_) in EMB.items():
-    q=d('h_'+n,BAGS,{'r':a_,'R':b_}).copy(); em=spr(e,PAL); w=em[...,3]>0; q[7:13,3:9][w]=em[w]; S['h_'+n]=q
-d('phan',"""
+""",
+        "Y",
+        "j",
+    ),
+)
+for n, (e, a_, b_) in EMB.items():
+    q = d("h_" + n, BAGS, {"r": a_, "R": b_}).copy()
+    em = spr(e, PAL)
+    w = em[..., 3] > 0
+    q[7:13, 3:9][w] = em[w]
+    S["h_" + n] = q
+d(
+    "phan",
+    """
 ....#######.....
 ...#qqcqqqq#....
 ..#qcqqgqqcq#...
@@ -373,8 +519,11 @@ d('phan',"""
 .#WWWWWWWxxx#...
 .#xWWWWWxxx#....
 ..##########....
-""")
-d('gui',"""
+""",
+)
+d(
+    "gui",
+    """
 ..############..
 .#YyYyYyYyYyYj#.
 .#jqqqqqqqqqqj#.
@@ -390,8 +539,12 @@ r.#jyYjyYjyYj#.r
 ...#jyYjyYjj#...
 ...#cccccccc#...
 ....########....
-""",{'r':'#c0483c'})
-d('xu',"""
+""",
+    {"r": "#c0483c"},
+)
+d(
+    "xu",
+    """
 ...####...
 .##YYYY##.
 #YyyyyyYj#
@@ -402,9 +555,13 @@ d('xu',"""
 #YYYYYYjj#
 .##jjjj##.
 ...####...
-""")
-S['xu'][4:6,4:6]=0; S['xu'][4:6,4:6,3]=0
-d('nang',"""
+""",
+)
+S["xu"][4:6, 4:6] = 0
+S["xu"][4:6, 4:6, 3] = 0
+d(
+    "nang",
+    """
 ......Y......
 ..Y...Y...Y..
 ...Y.....Y...
@@ -418,8 +575,11 @@ YY.YyyyyYY.YY
 ...Y.....Y...
 ..Y...Y...Y..
 ......Y......
-""")
-d('mua',"""
+""",
+)
+d(
+    "mua",
+    """
 .....####....
 ...##wwww#...
 ..#wwwwwwn##.
@@ -430,8 +590,12 @@ d('mua',"""
 ..U..U..U....
 .U..U..U..U..
 ...U..U..U...
-""",{'#':'#6f86b4'})
-d('tim',"""
+""",
+    {"#": "#6f86b4"},
+)
+d(
+    "tim",
+    """
 .##.##.
 #rr#rr#
 #rirrR#
@@ -439,8 +603,12 @@ d('tim',"""
 .#rrR#.
 ..#R#..
 ...#...
-""",{'i':'w'})
-d('timtrong',"""
+""",
+    {"i": "w"},
+)
+d(
+    "timtrong",
+    """
 .##.##.
 #xx#xx#
 #xxxxx#
@@ -448,8 +616,12 @@ d('timtrong',"""
 .#xxx#.
 ..#x#..
 ...#...
-""",{'x':'#e6d6bc','#':'#a08a86'})
-d('chuon',"""
+""",
+    {"x": "#e6d6bc", "#": "#a08a86"},
+)
+d(
+    "chuon",
+    """
 .##......##..
 #uu##..##uu#.
 #wwuu##uuww#.
@@ -462,9 +634,13 @@ d('chuon',"""
 ....#rR#.....
 ....#rR#.....
 .....##......
-""",{'u':'#7cc4ec','w':'#e8faff','#':'#2f3e74'})
+""",
+    {"u": "#7cc4ec", "w": "#e8faff", "#": "#2f3e74"},
+)
 # ---------------------------------------------------------------- crops on the field (bottom sits on the tile)
-d('c_dau',"""
+d(
+    "c_dau",
+    """
 ....gg....gg....
 ...glggD.glgg...
 ..glgGgDglgGgD..
@@ -477,8 +653,11 @@ DDDrrDwYYwDrrDDD
 ..rirrDDDDrrirR.
 ..rrrR.DD.RrrrR.
 ...rR......RrR..
-""")
-d('c_dauhoa',"""
+""",
+)
+d(
+    "c_dauhoa",
+    """
 ....gg....gg....
 ...glggD.glgg...
 ..glgGgDglgGgD..
@@ -489,8 +668,11 @@ gGgDDgGgDDwYYwgD
 DDgGDDDgGDDwwDDD
 .DDgGgDDDgGgDDD.
 ...DDDD..DDDD...
-""")
-d('c_bapcai',"""
+""",
+)
+d(
+    "c_bapcai",
+    """
 ....GG....GG....
 ..DGggGDDGggGD..
 .DGgGglllgGgGGD.
@@ -504,8 +686,11 @@ DGgGgGGggGGgGgGD
 DGGgGGgggggGGgGD
 .DDGGgGGGGgGGDD.
 ...DDDGGGGDDD...
-""")
-d('c_cucai',"""
+""",
+)
+d(
+    "c_cucai",
+    """
 ...gg......gg...
 ..glgD.gg.glgD..
 ..DglgDlgDglgD..
@@ -517,8 +702,11 @@ DglgDGlglgGDglgD
 ....DwwwwwxD....
 ....#wwwWWx#....
 .....######.....
-""")
-d('c_khoai',"""
+""",
+)
+d(
+    "c_khoai",
+    """
 ....gg...gg.....
 ..ggllg.gllgg...
 .gllgGDgllgGlgD.
@@ -529,8 +717,11 @@ DggGllDwwDllgGGD
 .DDgllgDDgllgDD.
 ..DDggGDDGggDD..
 ....DDDDDDDD....
-""")
-d('c_dualeo',"""
+""",
+)
+d(
+    "c_dualeo",
+    """
 c......cc......c
 cgg...gccgg...gc
 glgD.glgclgDgglc
@@ -545,16 +736,22 @@ cglgDDccglgGDglc
 cDglD.cc.DglDglc
 c.DD..cc..DD.DDc
 c......cc......c
-""")
-d('c_mam',"""
+""",
+)
+d(
+    "c_mam",
+    """
 .gg..gg.
 glgDglgD
 DglDlgDD
 .DDlgD..
 ...GD...
 ...GD...
-""")
-d('c_non',"""
+""",
+)
+d(
+    "c_non",
+    """
 ...gg...gg..
 ..glgDDglgD.
 ..DglgDlgD..
@@ -563,9 +760,12 @@ glgDDlgDDglD
 DglgGlgGglD.
 .DDgGlGGDD..
 ...DDGDD....
-""")
-if __name__=='__main__':
-    n=[k for k in S]; p=Pix('#e8d2a0',w=16*20,h=20*((len(n)+15)//16))
-    for i,k in enumerate(n):
-        a=S[k]; p.blit(a,(i%16)*20+(20-a.shape[1])//2,(i//16)*20+(20-a.shape[0])//2)
-    p.out('out/t_e.png',6)
+""",
+)
+if __name__ == "__main__":
+    n = [k for k in S]
+    p = Pix("#e8d2a0", w=16 * 20, h=20 * ((len(n) + 15) // 16))
+    for i, k in enumerate(n):
+        a = S[k]
+        p.blit(a, (i % 16) * 20 + (20 - a.shape[1]) // 2, (i // 16) * 20 + (20 - a.shape[0]) // 2)
+    p.out("out/t_e.png", 6)

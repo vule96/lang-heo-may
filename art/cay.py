@@ -1,16 +1,33 @@
 """Crops: one ripe drawing each (bottom row sits on the tile). Fruit colours are swapped for leaf green to get the stage before ripening."""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib_src'))
+
+import sys
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from e_env import *
+
 CAY = {}
-def cay_(name, s, qua='', swap=None):
+
+
+def cay_(name, s, qua="", swap=None):
     """qua: key letters that are fruit or flower, absent before the last stage."""
     k = dict(PAL)
-    if swap: k.update({a: PAL.get(b, b) for a, b in swap.items()})
-    ripe = spr(s, k); un = dict(k)
-    for q in qua: un[q] = PAL['G'] if q.isupper() else PAL['g']
+    if swap:
+        k.update({a: PAL.get(b, b) for a, b in swap.items()})
+    ripe = spr(s, k)
+    un = dict(k)
+    for q in qua:
+        un[q] = PAL["G"] if q.isupper() else PAL["g"]
     CAY[name] = (spr(s, un), ripe)
-CAY['cu_cai'] = (S['c_non'], S['c_cucai']); CAY['khoai_tay'] = (S['c_non'], S['c_khoai']); CAY['bap_cai'] = (S['c_non'], S['c_bapcai']); CAY['dau_tay'] = (S['c_dauhoa'], S['c_dau'])
-cay_('dua_leo', """
+
+
+CAY["cu_cai"] = (S["c_non"], S["c_cucai"])
+CAY["khoai_tay"] = (S["c_non"], S["c_khoai"])
+CAY["bap_cai"] = (S["c_non"], S["c_bapcai"])
+CAY["dau_tay"] = (S["c_dauhoa"], S["c_dau"])
+cay_(
+    "dua_leo",
+    """
 c......cc......c
 cgg...gccgg...gc
 glgD.glgclgDgglc
@@ -25,8 +42,13 @@ cglgPDccgPgGDglc
 cDglOD.ccODglDglc
 c.DD..cc..DD.DDc
 c......cc......c
-""", 'pPO', {'p': 'l', 'P': 'G', 'O': 'D'})
-cay_('su_hao', """
+""",
+    "pPO",
+    {"p": "l", "P": "G", "O": "D"},
+)
+cay_(
+    "su_hao",
+    """
 ..gg...gg...gg..
 ..DgDDgllgDDgD..
 ...DgDGlgDDgD...
@@ -38,8 +60,13 @@ cay_('su_hao', """
 ...DPppppPPOD...
 ....DPPPPOOD....
 .....DDDDDD.....
-""", 'pPO', {'p': '#dcf8a0', 'P': '#a8e070', 'O': '#78c058'})
-cay_('rau_muong', """
+""",
+    "pPO",
+    {"p": "#dcf8a0", "P": "#a8e070", "O": "#78c058"},
+)
+cay_(
+    "rau_muong",
+    """
 .g...gg...g..gg.
 glg.glgD.glgglgD
 DglDglD.DglDglgD
@@ -50,8 +77,11 @@ DlgDDglDglDDglgD
 ..DGgGlGgGgGD...
 ...DDGGGGGDD....
 .....DDDDD......
-""")
-cay_('dau_xanh', """
+""",
+)
+cay_(
+    "dau_xanh",
+    """
 ....gg...gg.....
 ...glgDDglgD....
 ..glgGDglgGgD...
@@ -62,8 +92,12 @@ DglgYDgDYDglgYD.
 ..DDjgDgjgDDDjD.
 ...DDgGGgGDDDD..
 ....DDDDDDDD....
-""", 'Yj')
-cay_('ca_chua', """
+""",
+    "Yj",
+)
+cay_(
+    "ca_chua",
+    """
 .......c........
 ..gg...c...gg...
 .glgDggcgg.glgD.
@@ -80,8 +114,12 @@ DgGriiDcDriirGgD
 ....DDDcDDDD....
 .......c........
 .......c........
-""", 'riR')
-cay_('bap', """
+""",
+    "riR",
+)
+cay_(
+    "bap",
+    """
 .......YY.......
 ......YjY.......
 ...g..YY..g.....
@@ -104,8 +142,13 @@ cay_('bap', """
 .....DlgGD......
 .....DGGD.......
 ....DDDDDD......
-""", 'pPO', {'p': 'y', 'P': 'Y', 'O': 'j'})
-cay_('dua_hau', """
+""",
+    "pPO",
+    {"p": "y", "P": "Y", "O": "j"},
+)
+cay_(
+    "dua_hau",
+    """
 ..gg........gg..
 .glgD.gggg.glgD.
 .DgGDPpOOpPDGgD.
@@ -118,8 +161,13 @@ cay_('dua_hau', """
 ...DODPpODPOD...
 ....DDOPODDD....
 ......DDDD......
-""", 'pPO', {'p': 'l', 'P': 'g', 'O': '#2f7a48'})
-cay_('ca_tim', """
+""",
+    "pPO",
+    {"p": "l", "P": "g", "O": "#2f7a48"},
+)
+cay_(
+    "ca_tim",
+    """
 ....gg...gg.....
 ...glgDDglgD....
 ..glgGDglgGgD...
@@ -132,8 +180,12 @@ DgDGEDDGDEGDDD..
 ..DeEFD.DeEFD...
 ..DEEFD.DEEFD...
 ...FFD...FFD....
-""", 'eEF')
-cay_('ot', """
+""",
+    "eEF",
+)
+cay_(
+    "ot",
+    """
 ....gg...gg.....
 ...glgDDglgD....
 ..glgGDglgGgD...
@@ -146,8 +198,12 @@ DgDDrRDDrDDDDrR.
 ..DrRDDrrRDDrR..
 ...RD.DrRD..RD..
 ......DRD.......
-""", 'rR')
-cay_('mia', """
+""",
+    "rR",
+)
+cay_(
+    "mia",
+    """
 .g...g....g.....
 ..g.gl..g.lg..g.
 g.lglD.gl.DlggD.
@@ -166,8 +222,13 @@ lg.DlggDlgDDl...
 .gDeEgDeEgDeEg..
 .DgDDgDDgDDDgD..
 ..DDDDDDDDDDD...
-""", 'eEF', {'e': '#d88ab0', 'E': '#a8587e', 'F': '#7a3a5a'})
-cay_('dua_thom', """
+""",
+    "eEF",
+    {"e": "#d88ab0", "E": "#a8587e", "F": "#7a3a5a"},
+)
+cay_(
+    "dua_thom",
+    """
 .......g........
 ...g..lG..g.....
 ...lg.lGDgl.....
@@ -183,8 +244,12 @@ cay_('dua_thom', """
 ..DlgDDDDDglDlD.
 ...DDggGGggDDD..
 .....DDDDDD.....
-""", 'Yj')
-cay_('hanh_tim', """
+""",
+    "Yj",
+)
+cay_(
+    "hanh_tim",
+    """
 ....g...g...g...
 ...g.g.g.g.g....
 ...l.gl.gl.g.g..
@@ -198,8 +263,12 @@ cay_('hanh_tim', """
 ...FeeEEEEEF....
 ....FEEEEFF.....
 .....FFFFF......
-""", '')
-cay_('dau_phong', """
+""",
+    "",
+)
+cay_(
+    "dau_phong",
+    """
 ....gg...gg.....
 ..gglgDDglgg....
 .glgGDglgDGglg..
@@ -212,8 +281,12 @@ DgGDglgDglgDGgD.
 ..DaabD.DaabD...
 ...DbbD..DbbD...
 ....DD....DD....
-""", 'ab')
-cay_('khoai_lang', """
+""",
+    "ab",
+)
+cay_(
+    "khoai_lang",
+    """
 ..gg..gg...gg...
 .glgDglgD.glgD..
 .DgGDDgGDDDgGD..
@@ -226,8 +299,13 @@ DgGDDgDggDgDDgGD
 ...DEEFFDEEFFD..
 ....DFFD.DFFD...
 .....DD...DD....
-""", 'eEF', {'e': '#f088a0', 'E': '#c85a7a', 'F': '#8a3a58'})
-cay_('ca_rot', """
+""",
+    "eEF",
+    {"e": "#f088a0", "E": "#c85a7a", "F": "#8a3a58"},
+)
+cay_(
+    "ca_rot",
+    """
 ...g.g...g.g....
 ..glg.g.g.glg...
 .g.lglg.glgl.g..
@@ -241,8 +319,11 @@ cay_('ca_rot', """
 ....#PPOO#......
 ....#PPOO#......
 .....####.......
-""")
-cay_('cai_thao', """
+""",
+)
+cay_(
+    "cai_thao",
+    """
 .....DDDDDD.....
 ...DDgglgggDD...
 ..DgglgllgggGD..
@@ -256,8 +337,11 @@ DGgGlwWWwlggGgGD
 ..DGgwWWwgGgGD..
 ...DDGwWgGGDD...
 .....DDDDDD.....
-""")
-cay_('ot_chuong', """
+""",
+)
+cay_(
+    "ot_chuong",
+    """
 ....gg...gg.....
 ...glgDDglgD....
 ..glgGDglgGgD...
@@ -270,8 +354,12 @@ DgDYYyYDrrirDDD.
 ..DYYYjDrrrRD...
 ..DjYjjDRrRRD...
 ...DDDD.DDDD....
-""", 'yYjriR')
-cay_('lua_nep', """
+""",
+    "yYjriR",
+)
+cay_(
+    "lua_nep",
+    """
 ..Y....Y...Y....
 .Yj.Y.Yj..Yj.Y..
 Yjg.YjYg.Yjg.Yj.
@@ -286,8 +374,12 @@ j.g.jg.g.jgg.jY.
 ...DglgglgglgD..
 ....DgGgGgGgD...
 .....DDDDDDD....
-""", 'Yj')
-cay_('bi_do', """
+""",
+    "Yj",
+)
+cay_(
+    "bi_do",
+    """
 ..gg....g...gg..
 .glgD..gG..glgD.
 .DgGDDDgGDDDgGD.
@@ -300,8 +392,12 @@ DPPPPOPPPOPPPOOD
 .DOPPOOPPOOPOOD.
 ..DDOOOOOOOODD..
 ....DDDDDDDD....
-""", 'pPO')
-cay_('gung', """
+""",
+    "pPO",
+)
+cay_(
+    "gung",
+    """
 .....g....g.....
 ..g.gl..g.lg....
 ..lg.lggl.lg.g..
@@ -316,8 +412,12 @@ cay_('gung', """
 ..DaabbabbbcD...
 ..DbbbcDbbccD...
 ...DDDD.DDDD....
-""", 'abc')
-cay_('cu_den', """
+""",
+    "abc",
+)
+cay_(
+    "cu_den",
+    """
 ...gg...gg..gg..
 ..gRgD.gRgDgRgD.
 ..DgRDDgRgDRgD..
@@ -329,8 +429,11 @@ cay_('cu_den', """
 ...#QQQQRRR#....
 ....#QQRRR#.....
 .....#####......
-""")
-cay_('khoai_mon', """
+""",
+)
+cay_(
+    "khoai_mon",
+    """
 ...gggg...ggg...
 ..glllgDDglllgD.
 .gllglggDglglggD
@@ -345,8 +448,12 @@ cay_('khoai_mon', """
 ....DabbbbcD....
 ....DbbbbccD....
 .....DDDDDD.....
-""", 'abc')
-cay_('cu_cai_tuyet', """
+""",
+    "abc",
+)
+cay_(
+    "cu_cai_tuyet",
+    """
 ...gg......gg...
 ..glgD.gg.glgD..
 ..DglgDlgDglgD..
@@ -358,9 +465,14 @@ DglgDGlglgGDglgD
 ....DwwwwwuD....
 ....#wwwuuU#....
 .....######.....
-""", '', {'g': '#a8dcf0', 'l': '#e8fbff', 'G': '#6ab0d8', 'D': '#2f6a9c'})
+""",
+    "",
+    {"g": "#a8dcf0", "l": "#e8fbff", "G": "#6ab0d8", "D": "#2f6a9c"},
+)
 # ------------------------------------------------------------------ flowers and grass
-cay_('cuc_hoa_mi', """
+cay_(
+    "cuc_hoa_mi",
+    """
 ...ww....ww.....
 ..wYYw..wYYw....
 ..wYYw..wYYw.ww.
@@ -373,8 +485,12 @@ wYYw.Dww.DgDgD..
 ...DgDgDgDgD....
 ....DgDgDgD.....
 .....DDDDD......
-""", 'wY')
-cay_('hong_do', """
+""",
+    "wY",
+)
+cay_(
+    "hong_do",
+    """
 ....rr....rr....
 ...rirR..rirR...
 ...rRrR.DrRrRg..
@@ -387,8 +503,12 @@ rRrRDDgGDrrDgD..
 ...DGgGDgDDDgGD.
 ....DDDGgGGDDD..
 .......DDDD.....
-""", 'riR')
-cay_('huong_duong', """
+""",
+    "riR",
+)
+cay_(
+    "huong_duong",
+    """
 .....YYYYY......
 ...YYyYyYYY.....
 ..YyYbbbbYyY....
@@ -409,8 +529,12 @@ cay_('huong_duong', """
 ......DgD.......
 .....DGgGD......
 .....DDDDD......
-""", 'yYjbcq')
-cay_('van_tho', """
+""",
+    "yYjbcq",
+)
+cay_(
+    "van_tho",
+    """
 ...pPP...pPP....
 ..PpPPO.PpPPO...
 ..PPOPO.PPOPO...
@@ -423,8 +547,12 @@ PPOPODPPOPODPOPO
 ..DgGDgGDgGDgD..
 ...DDGDGGDGDD...
 .....DDDDDD.....
-""", 'pPO')
-cay_('thuy_tien', """
+""",
+    "pPO",
+)
+cay_(
+    "thuy_tien",
+    """
 ....ww...ww.....
 ...wYYw.wYYw....
 .g.wYYw.wYYw.g..
@@ -437,8 +565,12 @@ cay_('thuy_tien', """
 ....DlgDglD.....
 ....DglDlgD.....
 .....DDDDD......
-""", 'wY')
-cay_('hoa_lam', """
+""",
+    "wY",
+)
+cay_(
+    "hoa_lam",
+    """
 .....u..u.......
 ...uUUuuUUu.....
 ...UuVUUVuU.....
@@ -453,8 +585,12 @@ cay_('hoa_lam', """
 ..DgGDgDGgD.....
 ...DDGgGDD......
 .....DDDD.......
-""", 'uUVy')
-cay_('co', """
+""",
+    "uUVy",
+)
+cay_(
+    "co",
+    """
 .g..g...g...g...
 .lg.lg.gl.g.gl..
 g.lglDglDglDl..g
@@ -464,10 +600,14 @@ lgDlgDlgDlgDlggl
 ..DglDglDglDgD..
 ...DgGDgGDgGD...
 ....DDDDDDDD....
-""")
-if __name__ == '__main__':
-    n = list(CAY); p = Pix('#9cdc66', w=12*34+4, h=((len(n)+11)//12)*32+4)
+""",
+)
+if __name__ == "__main__":
+    n = list(CAY)
+    p = Pix("#9cdc66", w=12 * 34 + 4, h=((len(n) + 11) // 12) * 32 + 4)
     for i, k in enumerate(n):
-        x, y = 4+(i % 12)*34, 4+(i//12)*32
-        for j, a in enumerate(CAY[k]): p.blit(S['datuot'], x+16*j, y+12); p.blit(a, x+16*j, y+26-a.shape[0])
-    p.out('/tmp/cay.png', 4)
+        x, y = 4 + (i % 12) * 34, 4 + (i // 12) * 32
+        for j, a in enumerate(CAY[k]):
+            p.blit(S["datuot"], x + 16 * j, y + 12)
+            p.blit(a, x + 16 * j, y + 26 - a.shape[0])
+    p.out("/tmp/cay.png", 4)
