@@ -289,6 +289,10 @@ func (g *Game) locked(to string) string {
 		return t + "."
 	}
 	switch to {
+	case "nong_trai":
+		if s.Storm() {
+			return "Gió giật muốn bay cửa. Hôm nay ở trong nhà thôi."
+		}
 	case "nha_ti_hon":
 		return "Có tiếng cười khúc khích trong thân cây, rồi im bặt."
 	case "mo_ho":

@@ -163,9 +163,14 @@ func (g *Game) faint() {
 		had := g.S.Money
 		g.S.Sleep(true)
 		g.W.Morning()
-		g.W.Place("phong_kham", "giuong")
-		g.save()
 		t := "Tỉnh rồi à? Người ta khiêng cậu tới lúc nửa đêm đấy. Làm gì thì làm, thấy mệt là phải về."
+		if g.S.Storm() { // nobody can walk home today
+			g.W.Place(g.home(), "giuong")
+			t = "Tỉnh rồi à? Tôi đưa cậu về nhà trước khi bão tới. Hôm nay nằm yên đấy, tôi chạy về phòng khám đây."
+		} else {
+			g.W.Place("phong_kham", "giuong")
+		}
+		g.save()
 		if n := had - g.S.Money; n > 0 {
 			t += fmt.Sprintf(" Tiền thuốc hết %s xu.", Xu(n))
 		}
@@ -215,14 +220,22 @@ func (g *Game) bulletin() string {
 	return "Bảng tin làng.\n" + strings.Join(o, "\n")
 }
 
-func (g *Game) letters() {
-	for _, l := range g.DB.Texts["*thu"] { // tag = day it comes
+// mail is the next letter not read yet; its tag is the day it comes.
+func (g *Game) mail() *data.Line {
+	for i, l := range g.DB.Texts["*thu"] {
 		if n := heartTag(l.Tags[0]); n >= 0 && g.S.Day >= n && g.S.Count["thu:"+l.Tags[0]] == 0 {
-			g.S.Count["thu:"+l.Tags[0]] = 1
-			g.Snd.Play("giay")
-			g.Tell(l.Text, func() { g.letters() })
-			return
+			return &g.DB.Texts["*thu"][i]
 		}
+	}
+	return nil
+}
+
+func (g *Game) letters() {
+	if l := g.mail(); l != nil {
+		g.S.Count["thu:"+l.Tags[0]] = 1
+		g.Snd.Play("giay")
+		g.Tell(l.Text, func() { g.letters() })
+		return
 	}
 	if g.T-g.lastTalk > 4 {
 		g.Tell("Hộp thư trống không.", nil)

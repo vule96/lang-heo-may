@@ -525,6 +525,7 @@ func (s *State) Sleep(faint bool) {
 	}
 	if s.Storm() {
 		s.wreck()
+		s.Count["wreck_day"] = s.Day + 1
 	}
 	for id, r := range s.Rels {
 		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day%3 == 0 {

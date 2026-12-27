@@ -136,6 +136,11 @@ func (g *Game) village(c cast) {
 	}
 	if c.Me != nil {
 		add(int(c.Me.Y), func() { g.player(c, cx, cy, shadow) })
+		if q, ok := m.Places["homthu"]; ok && g.mail() != nil {
+			add(int(q.Y), func() {
+				v.Draw(g.A.S("u/b_than"), int(q.X)-8-cx, int(q.Y)-42-cy+int(1.5*math.Sin(float64(g.T)/12)))
+			})
+		}
 	}
 	sort.SliceStable(ps, func(i, j int) bool { return ps[i].y < ps[j].y })
 	for _, p := range ps {

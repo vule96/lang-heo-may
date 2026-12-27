@@ -574,9 +574,6 @@ func (b *bed) Update(g *Game) {
 		g.Fade(func() {
 			g.S.Count["nights"]++
 			g.S.Sleep(false)
-			if g.S.Storm() || g.S.Count["wreck"] > 0 && g.S.Weather != "nang" {
-				g.S.Count["wreck_day"] = g.S.Day + 1
-			}
 			g.W.Morning()
 			g.W.Place(g.home(), "giuong")
 			g.save()
