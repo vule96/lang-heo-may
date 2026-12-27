@@ -1,0 +1,633 @@
+// Package world is the village in motion: places, walls, and seventy-odd people going about their day.
+package world
+
+import (
+	"container/heap"
+	"heomay/internal/data"
+	"heomay/internal/sim"
+	"math"
+)
+
+type Dir int
+
+const (
+	Down Dir = iota
+	Up
+	Left
+	Right
+)
+
+var DX, DY = [4]float64{0, 0, -1, 1}, [4]float64{1, -1, 0, 0}
+
+func dirOf(s any) Dir {
+	switch s {
+	case "len":
+		return Up
+	case "trai":
+		return Left
+	case "phai":
+		return Right
+	}
+	return Down
+}
+
+type Thing struct {
+	Name string
+	X, Y int
+	Flat bool // hangs on a wall or lies on the floor: drawn before the people
+}
+
+type Door struct {
+	X, Y, W, H int
+	To, Spot   string
+	Edge       bool // the border of a map, not a real door
+}
+
+type Spot struct {
+	X, Y float64
+	Dir  Dir
+}
+
+// Map is a place ready to walk in: 8-pixel cells say where feet may go.
+type Map struct {
+	*data.Map
+	CW, CH int
+	block  []bool
+	Things []Thing
+	Doors  []Door
+	Places map[string]Spot
+	Extra  func(x, y int) bool // moving obstacles in pixels: the field, things the player built
+}
+
+func num(v any) int { f, _ := v.(float64); return int(f) }
+
+func open(m *data.Map) *Map {
+	q := &Map{Map: m, CW: m.W * 2, CH: m.H * 2, Places: map[string]Spot{}}
+	q.block = make([]bool, q.CW*q.CH)
+	for y, r := range m.Block {
+		for x := range r {
+			q.block[y*q.CW+x] = r[x] == '#'
+		}
+	}
+	for _, t := range m.Things {
+		q.Things = append(q.Things, Thing{t[0].(string), num(t[1]), num(t[2]), len(t) > 3})
+	}
+	for _, d := range m.Doors {
+		q.Doors = append(q.Doors, Door{num(d[0]), num(d[1]), num(d[2]), num(d[3]), d[4].(string), d[5].(string), num(d[6]) == 1})
+	}
+	for k, s := range m.Spots {
+		q.Places[k] = Spot{float64(num(s[0])), float64(num(s[1])), dirOf(s[2])}
+	}
+	return q
+}
+
+// Freeze opens or closes the ice of a lake (area "bang" of the map).
+func (m *Map) Freeze(on bool) {
+	a, ok := m.Areas["bang"]
+	if !ok {
+		return
+	}
+	for y := int(a[1]) * 2; y < int(a[1]+a[3])*2; y++ {
+		for x := int(a[0]) * 2; x < int(a[0]+a[2])*2; x++ {
+			if m.Ground[y/2][x/2] == 'w' {
+				m.block[y*m.CW+x] = !on
+			}
+		}
+	}
+}
+
+// Solid tells whether the pixel is inside something.
+func (m *Map) Solid(x, y int) bool {
+	cx, cy := x>>3, y>>3
+	if cx < 0 || cy < 0 || cx >= m.CW || cy >= m.CH || m.block[cy*m.CW+cx] {
+		return true
+	}
+	return m.Extra != nil && m.Extra(x, y)
+}
+
+// Free tells whether a pair of feet fits with its middle at x, y.
+func (m *Map) Free(x, y float64) bool {
+	a, b, c := int(x)-5, int(x)+4, int(y)
+	return !m.Solid(a, c) && !m.Solid(b, c) && !m.Solid(a, c-5) && !m.Solid(b, c-5)
+}
+
+// GroundAt is the letter of the ground under a pixel.
+func (m *Map) GroundAt(x, y int) byte {
+	x, y = x>>4, y>>4
+	if x < 0 || y < 0 || x >= m.W || y >= m.H {
+		return ' '
+	}
+	return m.Ground[y][x]
+}
+
+// DoorAt finds the way out under a pixel.
+func (m *Map) DoorAt(x, y float64) *Door {
+	for i := range m.Doors {
+		d := &m.Doors[i]
+		if int(x) >= d.X && int(x) < d.X+d.W && int(y) >= d.Y && int(y) < d.Y+d.H {
+			return d
+		}
+	}
+	return nil
+}
+
+type Pt struct{ X, Y float64 }
+
+type node struct {
+	at, f int
+}
+type queue []node
+
+func (q queue) Len() int           { return len(q) }
+func (q queue) Less(i, j int) bool { return q[i].f < q[j].f }
+func (q queue) Swap(i, j int)      { q[i], q[j] = q[j], q[i] }
+func (q *queue) Push(v any)        { *q = append(*q, v.(node)) }
+func (q *queue) Pop() any          { o := *q; v := o[len(o)-1]; *q = o[:len(o)-1]; return v }
+
+// Path walks from a to b over free cells, on roads when there are any. nil = no way.
+func (m *Map) Path(a, b Pt) []Pt {
+	cell := func(p Pt) int {
+		return min(m.CH-1, max(0, int(p.Y)>>3))*m.CW + min(m.CW-2, max(0, (int(p.X)-4)>>3))
+	}
+	ok := func(i int) bool {
+		x, y := i%m.CW, i/m.CW
+		if x+1 >= m.CW || m.block[i] || m.block[i+1] {
+			return false
+		}
+		return m.Extra == nil || !m.Extra(x*8+4, y*8+4) && !m.Extra(x*8+12, y*8+4)
+	}
+	s, g := m.near(cell(a), ok), m.near(cell(b), ok)
+	if s < 0 || g < 0 {
+		return nil
+	}
+	n := m.CW * m.CH
+	cost, from := make([]int32, n), make([]int32, n)
+	gx, gy := g%m.CW, g/m.CW
+	h := func(i int) int { return 2 * (abs(i%m.CW-gx) + abs(i/m.CW-gy)) }
+	q := &queue{{s, h(s)}}
+	cost[s], from[s] = 1, int32(s)
+	for q.Len() > 0 {
+		c := heap.Pop(q).(node)
+		if c.at == g {
+			break
+		}
+		x := c.at % m.CW
+		for k, d := range [4]int{1, -1, m.CW, -m.CW} {
+			t := c.at + d
+			if t < 0 || t >= n || k == 0 && x == m.CW-1 || k == 1 && x == 0 || !ok(t) {
+				continue
+			}
+			w := int32(3)
+			switch m.Ground[t/m.CW/2][t%m.CW/2] {
+			case 'p', 'v', 'f':
+				w = 2
+			}
+			if p := int(from[c.at]); p != c.at && c.at-p != d { // a turn costs a little: straight walks look human
+				w++
+			}
+			if v := cost[c.at] + w; cost[t] == 0 || v < cost[t] {
+				cost[t], from[t] = v, int32(c.at)
+				heap.Push(q, node{t, int(v) + h(t)})
+			}
+		}
+	}
+	if cost[g] == 0 {
+		return nil
+	}
+	pt := func(i int) Pt { return Pt{float64(i%m.CW)*8 + 8, float64(i/m.CW)*8 + 6} }
+	var o []Pt
+	for i, last := g, 0; ; {
+		p := int(from[i])
+		if d := i - p; d != last || i == g {
+			o = append(o, pt(i))
+			last = d
+		}
+		if p == i {
+			break
+		}
+		i = p
+	}
+	o = append(o, pt(s))
+	for i, j := 0, len(o)-1; i < j; i, j = i+1, j-1 {
+		o[i], o[j] = o[j], o[i]
+	}
+	return append(o, b)
+}
+
+// near finds the closest free cell when the wanted one is taken.
+func (m *Map) near(i int, ok func(int) bool) int {
+	if ok(i) {
+		return i
+	}
+	x, y := i%m.CW, i/m.CW
+	for r := 1; r < 6; r++ {
+		for dy := r; dy >= -r; dy-- {
+			for dx := -r; dx <= r; dx++ {
+				a, b := x+dx, y+dy
+				if (abs(dx) == r || abs(dy) == r) && a >= 0 && b >= 0 && a < m.CW-1 && b < m.CH && ok(b*m.CW+a) {
+					return b*m.CW + a
+				}
+			}
+		}
+	}
+	return -1
+}
+
+func abs(v int) int {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+// Body is anything with feet and a direction.
+type Body struct {
+	Map  string
+	X, Y float64
+	Dir  Dir
+	Walk float64 // distance walked, drives the steps
+	Go   bool    // moving this frame
+}
+
+// Actor is a villager on the move.
+type Actor struct {
+	Body
+	P      *data.Person
+	Away   bool // not to be seen: asleep, in the back room or out of the village
+	Goal   data.Stop
+	off    float64
+	path   []Pt
+	next   *Door // where the present walk leaves the map
+	think  bool  // waits for its turn to look for a way
+	stuck  int
+	Face   int // frames left looking at the player
+	Speed  float64
+	Bubble string // little sign over the head
+	BubT   int
+}
+
+type World struct {
+	DB     *data.DB
+	S      *sim.State
+	Maps   map[string]*Map
+	Me     Body
+	Folk   []*Actor
+	ByID   map[string]*Actor
+	routes map[[2]string][]string
+	turn   int
+}
+
+func New(db *data.DB, s *sim.State) *World {
+	w := &World{DB: db, S: s, Maps: map[string]*Map{}, ByID: map[string]*Actor{}, routes: map[[2]string][]string{}}
+	for id, m := range db.Maps {
+		w.Maps[id] = open(m)
+	}
+	w.Maps["nong_trai"].Extra = func(x, y int) bool {
+		t := s.At(x>>4, y>>4)
+		if t == nil || !t.Solid() {
+			return false
+		}
+		return t.K != sim.Sapling || abs(x&15-8) < 6 // only the trunk
+	}
+	for _, p := range db.Folk {
+		a := &Actor{P: p, Speed: 1}
+		if p.Age >= 60 {
+			a.Speed = .72
+		} else if p.Age < 14 {
+			a.Speed = 1.25
+		}
+		w.Folk = append(w.Folk, a)
+		w.ByID[p.ID] = a
+	}
+	w.Place("nha_minh", "giuong")
+	w.Morning()
+	return w
+}
+
+// Place moves the player to a spot.
+func (w *World) Place(m, spot string) {
+	s, ok := w.Maps[m].Places[spot]
+	if !ok {
+		s = w.Maps[m].Places["cua"]
+	}
+	w.Me.Map, w.Me.X, w.Me.Y, w.Me.Dir = m, s.X, s.Y, s.Dir
+}
+
+// today returns the stops of a person's day.
+func (w *World) today(p *data.Person) []data.Stop {
+	if w.S.Storm() {
+		return nil
+	}
+	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow()}
+	var best []data.Stop
+	score := -1
+	for _, pl := range p.Plans {
+		n, days, ok := 0, 0, true
+		for _, c := range pl.When {
+			if isDay(c) { // several weekdays in one line mean any of them
+				days++
+				if now[c] {
+					n, days = n+1, -99
+				}
+			} else if now[c] {
+				n++
+			} else {
+				ok = false
+			}
+		}
+		if ok && days <= 0 && n >= score {
+			best, score = pl.Stops, n
+		}
+	}
+	return best
+}
+
+func isDay(c string) bool {
+	for _, k := range data.DayKeys {
+		if k == c {
+			return true
+		}
+	}
+	return false
+}
+
+// Where says which stop a person should be at now. ok = false: at home, out of sight.
+func (w *World) Where(p *data.Person) (st data.Stop, ok bool) {
+	for _, s := range w.today(p) {
+		if s.Min <= w.S.Clock() {
+			st, ok = s, true
+		}
+	}
+	return st, ok && st.Spot != "trong"
+}
+
+// Morning puts everybody where the hour wants them, without walking.
+func (w *World) Morning() {
+	w.Maps["nui"].Freeze(w.S.Season() == 3)
+	for _, a := range w.Folk {
+		st, ok := w.Where(a.P)
+		a.Away, a.Goal, a.path, a.next, a.think, a.Go = !ok, st, nil, nil, false, false
+		if ok {
+			s := w.seat(a, st)
+			a.Map, a.X, a.Y, a.Dir = st.Map, s.X, s.Y, s.Dir
+		} else if a.P.Home != "" && w.Maps[a.P.Home] != nil {
+			s := w.Maps[a.P.Home].Places["trong"]
+			a.Map, a.X, a.Y = a.P.Home, s.X, s.Y
+		}
+	}
+}
+
+// seat shifts a person sideways when the spot is already somebody's.
+func (w *World) seat(a *Actor, st data.Stop) Spot {
+	s := w.Maps[st.Map].Places[st.Spot]
+	n := 0
+	for _, b := range w.Folk {
+		if b != a && !b.Away && b.Goal.Map == st.Map && b.Goal.Spot == st.Spot {
+			n++
+		}
+	}
+	for k := 0; k < n*2; k++ {
+		o := float64((k/2+1)*16) * float64(1-k%2*2)
+		if w.Maps[st.Map].Free(s.X+o, s.Y) {
+			n--
+			if n <= 0 {
+				s.X += o
+				return s
+			}
+		}
+	}
+	return s
+}
+
+// route lists the maps from a to b.
+func (w *World) route(a, b string) []string {
+	k := [2]string{a, b}
+	if r, ok := w.routes[k]; ok {
+		return r
+	}
+	from, q := map[string]string{a: a}, []string{a}
+	for len(q) > 0 && from[b] == "" {
+		m := q[0]
+		q = q[1:]
+		for _, d := range w.Maps[m].Doors {
+			if d.To != "" && from[d.To] == "" && (d.To == b || w.Maps[d.To].Outdoor) {
+				from[d.To] = m
+				q = append(q, d.To)
+			}
+		}
+	}
+	var r []string
+	if from[b] != "" {
+		for m := b; m != a; m = from[m] {
+			r = append([]string{m}, r...)
+		}
+	}
+	w.routes[k] = r
+	return r
+}
+
+// Step moves the villagers one frame. clock = outdoor time is running; otherwise only the room of the player lives.
+func (w *World) Step(clock bool) {
+	if clock {
+		for _, a := range w.Folk {
+			st, ok := w.Where(a.P)
+			if !ok && st.Spot == "" { // before the first stop, or a stormy day
+				if !a.Away {
+					st, ok = data.Stop{Map: a.P.Home, Spot: "trong"}, a.P.Home != ""
+				} else {
+					continue
+				}
+			}
+			if st != a.Goal && (ok || st.Spot == "trong") {
+				a.Goal, a.think = st, true
+				if a.Away {
+					a.Away = false
+				}
+			}
+		}
+	}
+	for i := range w.Folk { // one search for a way per frame keeps every frame short
+		a := w.Folk[(w.turn+i)%len(w.Folk)]
+		if a.think {
+			w.turn += i + 1
+			w.plan(a)
+			break
+		}
+	}
+	for _, a := range w.Folk {
+		if a.BubT > 0 {
+			a.BubT--
+		}
+		a.Go = false
+		if a.Away || !clock && a.Map != w.Me.Map {
+			continue
+		}
+		if a.Face > 0 {
+			a.Face--
+			continue
+		}
+		w.walk(a)
+	}
+}
+
+func (w *World) plan(a *Actor) {
+	a.think, a.path, a.next, a.stuck = false, nil, nil, 0
+	m := w.Maps[a.Map]
+	if m == nil || w.Maps[a.Goal.Map] == nil {
+		return
+	}
+	if a.Map == a.Goal.Map {
+		s := w.seat(a, a.Goal)
+		a.path = m.Path(Pt{a.X, a.Y}, Pt{s.X, s.Y})
+		if a.path == nil {
+			a.X, a.Y, a.Dir = s.X, s.Y, s.Dir
+			w.arrive(a)
+		}
+		return
+	}
+	r := w.route(a.Map, a.Goal.Map)
+	if len(r) == 0 {
+		return
+	}
+	for i := range m.Doors {
+		if d := &m.Doors[i]; d.To == r[0] {
+			a.next = d
+			a.path = m.Path(Pt{a.X, a.Y}, Pt{float64(d.X + d.W/2), float64(d.Y + d.H/2)})
+			if a.path == nil {
+				w.through(a)
+			}
+			return
+		}
+	}
+}
+
+func (w *World) through(a *Actor) {
+	d := a.next
+	s, ok := w.Maps[d.To].Places[d.Spot]
+	if !ok {
+		s = w.Maps[d.To].Places["cua"]
+	}
+	a.Map, a.X, a.Y, a.Dir, a.next, a.think = d.To, s.X, s.Y, s.Dir, nil, true
+}
+
+func (w *World) arrive(a *Actor) {
+	if a.Goal.Spot == "trong" {
+		a.Away = true
+	}
+	a.Dir = w.Maps[a.Goal.Map].Places[a.Goal.Spot].Dir
+}
+
+func (w *World) walk(a *Actor) {
+	if len(a.path) == 0 {
+		return
+	}
+	if a.Map == w.Me.Map && a.stuck < 40 { // wait a moment for the player to step aside, then squeeze past
+		if x, y := w.Me.X-a.X-DX[a.Dir]*8, w.Me.Y-a.Y-DY[a.Dir]*6; math.Abs(x) < 9 && math.Abs(y) < 7 {
+			a.stuck++
+			return
+		}
+	}
+	p := a.path[0]
+	dx, dy := p.X-a.X, p.Y-a.Y
+	if math.Abs(dx) <= a.Speed && math.Abs(dy) <= a.Speed {
+		a.X, a.Y = p.X, p.Y
+		if a.path = a.path[1:]; len(a.path) == 0 {
+			if a.next != nil {
+				w.through(a)
+			} else {
+				a.stuck = 0
+				w.arrive(a)
+			}
+		}
+		return
+	}
+	a.Go = true
+	a.Walk += a.Speed
+	if math.Abs(dx) > a.Speed {
+		a.X += math.Copysign(a.Speed, dx)
+		a.Dir = Left
+		if dx > 0 {
+			a.Dir = Right
+		}
+	} else {
+		a.Y += math.Copysign(a.Speed, dy)
+		a.Dir = Up
+		if dy > 0 {
+			a.Dir = Down
+		}
+	}
+}
+
+// Here lists the visible people of a map.
+func (w *World) Here(m string) []*Actor {
+	var o []*Actor
+	for _, a := range w.Folk {
+		if !a.Away && a.Map == m {
+			o = append(o, a)
+		}
+	}
+	return o
+}
+
+// Someone finds the person the player faces.
+func (w *World) Someone(reach float64) *Actor {
+	var best *Actor
+	bd := reach * reach
+	fx, fy := w.Me.X+DX[w.Me.Dir]*13, w.Me.Y+DY[w.Me.Dir]*13
+	for _, a := range w.Here(w.Me.Map) {
+		dx, dy := a.X-fx, (a.Y-fy)*1.2
+		if d := dx*dx + dy*dy; d < bd {
+			best, bd = a, d
+		}
+		// a counter keeps people apart: look one tile further across it
+		dx, dy = a.X-w.Me.X-DX[w.Me.Dir]*36, (a.Y-w.Me.Y-DY[w.Me.Dir]*36)*1.2
+		if d := dx*dx + dy*dy; d < bd && w.Maps[w.Me.Map].Solid(int(fx), int(fy)) {
+			best, bd = a, d
+		}
+	}
+	return best
+}
+
+// Move walks the player, sliding along walls and slipping round corners. It reports whether the feet moved.
+func (w *World) Move(dx, dy float64) bool {
+	m, b := w.Maps[w.Me.Map], &w.Me
+	blocked := func(x, y float64) bool {
+		if !m.Free(x, y) {
+			return true
+		}
+		for _, a := range w.Folk {
+			if a.Away || a.Go || a.Map != b.Map {
+				continue
+			}
+			if math.Abs(a.X-x) < 10 && math.Abs(a.Y-y) < 7 && (math.Abs(a.X-b.X) >= 10 || math.Abs(a.Y-b.Y) >= 7) {
+				return true
+			}
+		}
+		return false
+	}
+	ox, oy := b.X, b.Y
+	if dx != 0 && !blocked(b.X+dx, b.Y) {
+		b.X += dx
+	} else if dx != 0 && dy == 0 {
+		for _, s := range [2]float64{-1, 1} {
+			if !blocked(b.X+dx*2, b.Y+s*7) && !blocked(b.X, b.Y+s) {
+				b.Y += s
+				break
+			}
+		}
+	}
+	if dy != 0 && !blocked(b.X, b.Y+dy) {
+		b.Y += dy
+	} else if dy != 0 && dx == 0 {
+		for _, s := range [2]float64{-1, 1} {
+			if !blocked(b.X+s*8, b.Y+dy*2) && !blocked(b.X+s, b.Y) {
+				b.X += s
+				break
+			}
+		}
+	}
+	d := math.Hypot(b.X-ox, b.Y-oy)
+	b.Walk += d
+	b.Go = d > .01
+	return b.Go
+}

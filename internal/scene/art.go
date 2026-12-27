@@ -1,0 +1,198 @@
+// Package scene is everything on the screen: the village, the boards of bamboo, the talk, the menus.
+package scene
+
+import (
+	"encoding/json"
+	"fmt"
+	"heomay/internal/data"
+	"heomay/internal/gfx"
+	"heomay/internal/world"
+	"io/fs"
+)
+
+// Art hands out pictures by name. Portraits and grounds are decoded when first needed.
+type Art struct {
+	fs     fs.FS
+	F      *gfx.Font
+	sp     map[string]gfx.Sprite
+	big    map[string]gfx.Sprite
+	face   map[string]*gfx.Image
+	ground map[string]*gfx.Image
+	made   map[string]*gfx.Image // frames and leaves already drawn, by size
+	folk   *gfx.Image
+	me     *gfx.Image
+	Lang   [4]*gfx.Image
+	small  *gfx.Image
+	Places map[string][2]int // labels of the painted village map
+	fw, fh int
+	cols   int
+}
+
+func (a *Art) png(name string) (*gfx.Image, error) {
+	b, err := fs.ReadFile(a.fs, "assets/"+name+".png")
+	if err != nil {
+		return nil, err
+	}
+	return gfx.DecodePNG(b)
+}
+
+func LoadArt(f fs.FS) (*Art, error) {
+	a := &Art{fs: f, sp: map[string]gfx.Sprite{}, big: map[string]gfx.Sprite{}, face: map[string]*gfx.Image{}, ground: map[string]*gfx.Image{}, made: map[string]*gfx.Image{}}
+	sheet, err := a.png("hinh")
+	if err != nil {
+		return nil, err
+	}
+	var at map[string][4]int
+	var folk struct{ W, H, Cot int }
+	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places} {
+		b, err := fs.ReadFile(f, "assets/"+n+".json")
+		if err == nil {
+			err = json.Unmarshal(b, v)
+		}
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", n, err)
+		}
+	}
+	for n, r := range at {
+		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
+	}
+	a.fw, a.fh, a.cols = folk.W, folk.H, folk.Cot
+	b, err := fs.ReadFile(f, "assets/chu.txt")
+	if err != nil {
+		return nil, err
+	}
+	if a.F, err = gfx.ParseFont(b); err != nil {
+		return nil, err
+	}
+	for n, p := range map[string]**gfx.Image{"nguoi": &a.folk, "nguoi_choi": &a.me, "nho": &a.small, "lang.0": &a.Lang[0], "lang.1": &a.Lang[1], "lang.2": &a.Lang[2], "lang.3": &a.Lang[3]} {
+		if *p, err = a.png(n); err != nil {
+			return nil, err
+		}
+	}
+	return a, nil
+}
+
+// S finds a sprite; a name nobody drew gives an empty one.
+func (a *Art) S(n string) gfx.Sprite { return a.sp[n] }
+
+// Has reports whether a picture exists.
+func (a *Art) Has(n string) bool { return a.sp[n].Ok() }
+
+// In finds the picture for a season: name.2 before plain name.
+func (a *Art) In(n string, season int) gfx.Sprite {
+	if n[0] == '@' {
+		n = "n/" + n[1:]
+	} else {
+		n = "v/" + n
+	}
+	if s, ok := a.sp[fmt.Sprintf("%s.%d", n, season)]; ok {
+		return s
+	}
+	return a.sp[n]
+}
+
+// Item is the 16-pixel picture of a thing in the bag.
+func (a *Art) Item(i *data.Item) gfx.Sprite {
+	if i.Icon != "" {
+		return a.sp[i.Icon]
+	}
+	if s, ok := a.sp["i/"+i.ID]; ok {
+		return s
+	}
+	return a.sp["i/co_dai"]
+}
+
+// Big is a sprite enlarged twice.
+func (a *Art) Big(key string, s gfx.Sprite) gfx.Sprite {
+	if b, ok := a.big[key]; ok {
+		return b
+	}
+	b := gfx.Double(s).Whole()
+	a.big[key] = b
+	return b
+}
+
+var moods = map[string]int{"": 0, "vui": 0, "cuoi": 1, "buon": 2, "gian": 3, "ngac": 4, "ngai": 5}
+
+// Face is a portrait in one of six moods.
+func (a *Art) Face(id, mood string) gfx.Sprite {
+	m, ok := a.face[id]
+	if !ok {
+		m, _ = a.png("chan_dung/" + id)
+		a.face[id] = m
+	}
+	if m == nil {
+		return gfx.Sprite{}
+	}
+	return m.Whole().Sub(moods[mood]*168, 0, 168, m.H)
+}
+
+// Bust is the small portrait used at counters and in the book of people.
+func (a *Art) Bust(index int) gfx.Sprite {
+	return gfx.Sprite{Img: a.small, X: index % 10 * 106, Y: index / 10 * 116, W: 106, H: 116}
+}
+
+// Ground is the painted floor of a map. Only a few are kept: each is a few megabytes.
+func (a *Art) Ground(m *data.Map, season int) *gfx.Image {
+	k := "ban_do/" + m.ID
+	if m.Outdoor {
+		k = fmt.Sprintf("%s.%d", k, season)
+	}
+	if g, ok := a.ground[k]; ok {
+		return g
+	}
+	if len(a.ground) > 5 {
+		clear(a.ground)
+	}
+	g, err := a.png(k)
+	if err != nil {
+		g = gfx.New(m.W*16, m.H*16)
+	}
+	a.ground[k] = g
+	return g
+}
+
+// stand picks the walking frame: 0 still, then left step, still, right step.
+func stand(b *world.Body) int {
+	if !b.Go {
+		return 0
+	}
+	return [4]int{1, 0, 2, 0}[int(b.Walk/9)%4]
+}
+
+// Folk is a villager's frame; flip mirrors it.
+func (a *Art) Folk(index int, d world.Dir, f int) (s gfx.Sprite, flip bool) {
+	row, col := int(d), 0
+	if d == world.Right {
+		row, flip = 2, true
+	}
+	col = index%a.cols*9 + row*3 + f
+	return gfx.Sprite{Img: a.folk, X: col * a.fw, Y: index / a.cols * a.fh, W: a.fw, H: a.fh}, flip
+}
+
+// Head is the head and shoulders of a villager's sprite, whatever his height: 26 wide, h tall.
+func (a *Art) Head(index, h int) gfx.Sprite {
+	s, _ := a.Folk(index, world.Down, 0)
+	top := 0
+scan:
+	for ; top < s.H-h; top++ {
+		for x := 0; x < s.W; x++ {
+			if s.Img.Pix[(s.Y+top)*s.Img.W+s.X+x]>>24 > 0 {
+				break scan
+			}
+		}
+	}
+	return s.Sub(2, top, 26, h)
+}
+
+// Me is the player: frames 3 and 4 raise and swing a tool.
+func (a *Art) Me(d world.Dir, f int, hat bool) (s gfx.Sprite, flip bool) {
+	row, y := int(d), 0
+	if d == world.Right {
+		row, flip = 2, true
+	}
+	if !hat {
+		y = a.fh
+	}
+	return gfx.Sprite{Img: a.me, X: (row*5 + f) * a.fw, Y: y, W: a.fw, H: a.fh}, flip
+}

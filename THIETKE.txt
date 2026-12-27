@@ -1,0 +1,371 @@
+
+# Làng Heo May: thiết kế game · Một game nông trại chơi lâu dài trên Windows: thừa hưởng nông trại bỏ hoang ở làng Heo May, gây dựng lại, làm quen 70 dân làng, lấy vợ sinh con, sau ba năm cả làng đánh giá rồi chơi tiếp không giới hạn.
+## Tóm tắt
+- Hình: pixel kiểu máy GBA, góc nhìn rộng 40 × 22 ô, khung tre lá. Phóng to, thu nhỏ được trong game.
+- Công nghệ: Go và Ebitengine. Ra đúng một file .exe nhỏ, không cài thêm gì, chạy không cần mạng. Luật chơi tách khỏi phần hiển thị nên máy tự chơi hết ba năm trong vài phút để tìm lỗi.
+- Dữ liệu: cây trồng, đồ vật, cá, dân làng, lời thoại, lễ hội nằm trong file riêng, thêm mới không phải sửa code.
+- Cách giao: năm chặng. Mỗi chặng một bản .exe chơi được, mã nguồn và một video ngắn có tiếng.
+- Nội dung tự nghĩ: tên, nhân vật, bản đồ, lời thoại, hình và nhạc đều làm mới.
+## Năm chặng và tiến độ Hết mỗi chặng có một bản .exe chơi được, một video ngắn có tiếng và mã nguồn. Tính năng nào xong thì ô của nó ở các mục dưới được đánh dấu.
+- Chặng 1, ruộng và làng: nông trại, tám vùng ngoài trời, nhà của mọi người, giờ giấc, thời tiết, trồng trọt, bán hàng, lưu game
+- Chặng 2, lao động: nâng cấp dụng cụ, hai hầm mỏ, câu cá, hái lượm, nấu ăn, nới nhà
+- Chặng 3, vật nuôi: gà, vịt, bò, cừu, dê, trâu, ong, tằm, chó mèo, ngựa
+- Chặng 4, con người: lời thoại theo độ thân, nhờ vả, tán tỉnh, đám cưới, con cái
+- Chặng 5, trọn ba năm: lễ hội, tình huống bất ngờ, kết cục, sổ sưu tầm, cân bằng tiền và độ khó
+## Thời gian, mùa, thời tiết, thể lực Một ngày chạy từ 6:00 sáng, khoảng 13 phút ngoài đời nếu ở ngoài trời tới nửa đêm.
+- 4 mùa, mỗi mùa 30 ngày, tuần 7 ngày; ngày đầu tiên là thứ Hai, mùng 1 mùa xuân
+- Đồng hồ chạy khi ở ngoài, dừng khi vào nhà; chỉnh được nhanh, vừa, chậm
+- Trời sáng, trưa, chiều, tối đổi màu; đèn nhà bật khi trời tối
+- Tivi 5 đài: thời tiết ngày mai, mẹo làm nông, dạy nấu ăn, tin trong làng, truyện nhiều kỳ
+- Thể lực 100, tăng tới 200 nhờ 10 quả sao mai giấu khắp làng
+- Mệt ngầm tăng khi làm quá sức, thức quá nửa đêm, dầm mưa; quá mức thì ngất, tỉnh dậy ở phòng khám
+- Hồi sức bằng ăn, ngủ sớm, ngâm suối nóng, uống thuốc
+| | Mùa | | Nắng | | Mưa, tuyết | | Bão | 
+| 
+| | Xuân | | 78% | | 22% mưa | | không | 
+| 
+| | Hạ | | 80% | | 14% mưa | | 6% bão, không ra khỏi nhà được | 
+| 
+| | Thu | | 80% | | 20% mưa | | không | 
+| 
+| | Đông | | 60% | | 33% tuyết | | 7% bão tuyết, không ra khỏi nhà được | 
+| 
+- Mưa thì ruộng khỏi tưới; bão có thể làm hỏng cây, hàng rào, nhà kính
+## Trồng trọt và bán hàng Có 27 loại rau củ, 6 loại hoa, 8 loại cây ăn quả và cỏ cho gia súc. Một gói hạt gieo được 9 ô.
+- Dọn cỏ, đá, cành khô, gốc cây; đá và cỏ có thể mọc lại
+- Cuốc, gieo, tưới, thu hoạch; quên tưới thì cây ngừng lớn, sang mùa khác thì héo
+- Phân ủ và chăm đều cho nông sản hạng ngon, hảo hạng, bán cao giá hơn
+- Cây ăn quả trồng một lần, lớn trong 25 ngày, tới mùa thì mỗi ngày có quả
+- Cỏ cắt bằng liềm, cất vào kho rơm
+- Nhà kính trồng được mọi mùa
+- Thùng gửi bán: Bưởi kéo xe tới lúc 17:00, trả tiền ngay trong ngày
+- Tạp hóa, lái buôn, chợ phiên bán hạt, đồ ăn, đồ dùng Số trong ngoặc là số ngày chín, số sau dấu cộng là số ngày giữa hai lần hái.
+| | Mùa | | Cây trồng | 
+| 
+| | Xuân | | củ cải (5), khoai tây (8), su hào (7), bắp cải (14), rau muống (4 + 2), dâu tây (9 + 3), dưa leo (10 + 5), đậu xanh (12 + 4) | 
+| 
+| | Hạ | | hành tím (8), đậu phộng (10), bí đỏ (15), dưa hấu (15), mía (16), ớt (8 + 3), cà chua (10 + 3), cà tím (10 + 3), bắp (15 + 4), dứa (18 + 5) | 
+| 
+| | Thu | | củ dền (7), cà rốt (8), cải thảo (9), khoai môn (11), gừng (12), lúa nếp (14), khoai lang (6 + 3), ớt chuông (8 + 3) | 
+| 
+| | Đông | | củ cải tuyết (10), chỉ nhóm tí hon mới có hạt | 
+| 
+| | Hoa | | cúc họa mi, hồng đỏ, hướng dương, vạn thọ, thủy tiên, hoa lam (rất hiếm) | 
+| 
+| | Cây ăn quả | | đào, mận (xuân); vải, xoài, chuối (hạ); hồng, bưởi (thu); cam (đông) | 
+| 
+## Dụng cụ và nâng cấp Sáu dụng cụ (cuốc, liềm, rìu, búa, bình tưới, cần câu) lên được sáu bậc. Mỗi lần nâng ở lò rèn mất 2 ngày, trong lúc đó không dùng được món ấy.
+| | Bậc | | Cần có | | Giữ nút thì làm được | 
+| 
+| | Thường | | có sẵn | | 1 ô | 
+| 
+| | Đồng | | 5 quặng đồng, 1.000 xu | | 3 ô thẳng hàng | 
+| 
+| | Bạc | | 5 quặng bạc, 2.500 xu | | 6 ô | 
+| 
+| | Vàng | | 5 quặng vàng, 5.000 xu | | 9 ô | 
+| 
+| | Huyền thiết | | 5 quặng huyền thiết, 12.000 xu | | 25 ô | 
+| 
+| | Nguyền, rồi thần | | nhặt ở tầng sâu Mỏ Hồ, giải lời nguyền ở đền | | 49 ô; khi còn nguyền thì tốn sức gấp mấy lần | 
+| 
+- Nâng cấp ở lò rèn bằng quặng và tiền
+- Giữ nút để dồn sức, thả ra làm cả vùng; bậc thấp hơn vẫn chọn được
+- Rìu bạc chặt gốc cây to, búa bạc đập đá cứng, búa vàng đập đá tảng
+- Cần câu bậc cao quăng xa, gặp cá hiếm
+- Dụng cụ nguyền và cách giải
+- Túi đồ 24 ô, lên 32 rồi 40 ô
+- Rương, tủ lạnh, kho nông cụ nâng được sức chứa
+- Đồ nghề phụ: bàn chải, kéo lông, bình sữa, còi gọi ngựa, vợt bắt côn trùng
+## Hai hầm mỏ, quặng và đá quý Mỏ Thác nằm sau thác nước, mở quanh năm, 100 tầng. Mỏ Hồ nằm giữa hồ Gương, sâu 255 tầng, chỉ tới được khi hồ đóng băng mùa đông.
+- Tầng nào cũng xếp lại mỗi ngày: đá, quặng, cầu thang giấu dưới đất, dơi quấy phá
+- Càng sâu càng hiếm
+- Hố sụt làm rơi xuống vài tầng, mất thể lực
+- Rương kho báu, công thức, quả sao mai, dụng cụ nguyền
+- Thang máy: cứ 10 tầng mở thêm một điểm dừng
+- Bộ sưu tập đá quý ghép thành trang sức ở lò rèn
+| | Nhóm | | Loại | 
+| 
+| | Quặng nâng cấp (5) | | than đá, quặng đồng, quặng bạc, quặng vàng, quặng huyền thiết | 
+| 
+| | Đá quý (13) | | thạch anh, mã não, hổ phách, hoàng ngọc, ngọc bích, lam ngọc, hồng ngọc, lục bảo, đá mắt mèo, đá trăng, kim cương, kim cương hồng, đá sao | 
+| 
+| | Đồ cổ (4) | | mảnh gốm cổ, trống đồng nhỏ, tiền cổ, hóa thạch | 
+| 
+## Gia cầm, gia súc, thú cưng, ngựa Mỗi con có tên, độ thân 0–10 tim và sức khỏe riêng. Con càng thân thì trứng, sữa, lông càng quý, có bốn hạng: thường, ngon, hảo hạng, vàng.
+| | Con vật | | Có từ | | Cho | 
+| 
+| | Gà | | mua ở trại gà, ấp trứng 3 ngày | | trứng, xốt trứng | 
+| 
+| | Vịt | | mua, ấp trứng 5 ngày | | trứng vịt, trứng muối | 
+| 
+| | Bò | | mua ở trại bò, phối giống 20 ngày | | sữa, phô mai | 
+| 
+| | Cừu | | mua, phối giống 20 ngày | | len, len cuộn | 
+| 
+| | Dê | | mua, phối giống 15 ngày | | sữa dê, phô mai dê | 
+| 
+| | Trâu | | mua | | cày cả luống, kéo xe | 
+| 
+| | Ong | | tổ ong ở vườn | | mật ong theo loại hoa trồng gần đó | 
+| 
+| | Tằm | | nong tằm, ăn lá dâu | | tơ, lụa | 
+| 
+- Cho ăn, chải lông, vuốt ve, trò chuyện, lùa ra đồng bằng chuông
+- Bỏ đói, dầm mưa, ở ngoài đêm thì buồn, ốm, rồi có thể chết; có thuốc chữa
+- Ấp trứng, phối giống, con non lớn dần
+- Máy làm xốt trứng, phô mai, len cuộn, dệt lụa
+- Nâng cấp chuồng gà 8 rồi 16 con, chuồng gia súc 8 rồi 16 con
+- Chó: cỏ vàng, mực, đốm, Phú Quốc, corgi, lông xù; mèo: mướp, mun, tam thể, trắng, xám, vàng
+- Đặt tên, huấn luyện: ngồi, nằm, sủa đuổi trộm, dắt đàn, ném đĩa; mèo bắt chuột giữ kho
+- Ngựa nuôi từ nhỏ, một năm thì cưỡi được, chở nông sản, đi đua
+## Câu cá Có 42 loại cá, tôm, cua, mực và 6 con huyền thoại. Mỗi loại có mùa, giờ, thời tiết và bậc cần câu riêng.
+| | Chỗ câu | | Bắt được | 
+| 
+| | Sông | | cá chép, cá diếc, cá rô đồng, cá lóc, cá trê, cá bống, cá chạch, lươn, cá linh, cá lăng, tôm càng xanh | 
+| 
+| | Hồ và ao | | cá mè, cá trắm, cá rô phi, cá vàng, cá chim trắng, ếch, cá tầm, cá hồi hồ | 
+| 
+| | Thác | | cá niên, cá bỗng, cá chình, cá hồi vân, cua đá | 
+| 
+| | Biển | | cá cơm, cá nục, cá trích, cá bạc má, cá đối, cá chim biển, cá hồng, cá mú, cá thu, cá ngừ, cá đuối, cá nóc, cá kiếm, mực ống, bạch tuộc, ghẹ xanh, tôm hùm, sứa | 
+| 
+| | Huyền thoại | | Cụ Chép Vàng (sông), Lão Trê Râu Bạc (ao), Bà Trắm Đen (hồ Gương), Chình Thác Ngọc (thác), Ngừ Vây Sao (biển), Đuối Trăng (biển đêm rằm) | 
+| 
+- Quăng cần, chờ phao chìm, giật đúng lúc
+- Giằng co: giữ dây trong vùng an toàn cho cá mệt rồi kéo lên
+- Kỷ lục cỡ của từng loại, có bảng kỷ lục ở nhà ông Chài
+- Ao nuôi cá: thả vào, cho ăn thì cá sinh sôi
+- Câu trúng rác, chai thư, vỏ sò, rương nhỏ
+## Hái lượm, côn trùng, nấu ăn Mỗi vùng mỗi mùa mọc thứ khác nhau; bếp nhà mình nấu được 72 món.
+| | Mùa | | Hái được | | Côn trùng | 
+| 
+| | Xuân | | măng, ngải cứu, dâu rừng, cúc họa mi | | bướm trắng, bướm phượng, ong vò vẽ, bọ rùa, ốc sên | 
+| 
+| | Hạ | | sim rừng, lá sen, nấm rơm, sả | | ve sầu, chuồn chuồn ớt, chuồn chuồn ngô, đom đóm, kiến vương, bọ cánh cung, cánh cam, nhện nước | 
+| 
+| | Thu | | nấm hương, nấm đỏ (độc), hạt dẻ, nho rừng, linh chi | | dế mèn, dế than, châu chấu, cào cào, bọ ngựa, xén tóc, bọ que | 
+| 
+| | Đông | | củ mài, nấm tuyết, thủy tiên | | bướm đêm, cà cuống | 
+| 
+| | Quanh năm | | gỗ, đá, đất sét, lá dâu, cỏ dại, vỏ sò, san hô, rong biển | | bọ hung, nhện sương | 
+| 
+- Nhặt đồ mọc theo vùng và theo mùa
+- Vợt bắt côn trùng, có con chỉ ra ban đêm hay lúc mưa
+- Bếp, dao thớt, nồi, chảo, lò nướng, máy xay, thêm dần khi nới bếp
+- 72 món, nấu đúng nguyên liệu cũng tự nghĩ ra công thức
+- Học công thức từ tivi, dân làng, lễ hội, rương dưới mỏ
+- Món ăn hồi thể lực, giảm mệt, làm quà, đi thi nấu ăn, bán ở chợ phiên
+## Dân làng Làng có 70 người ở 26 nhà, 8 khách hay ghé, nhóm tí hon trong rừng và Nàng Nguồn ở suối. Ai cũng có chân dung, sinh nhật, món thích, món ghét và lịch đi lại.
+| | Nhà | | Ai ở | | Mở cửa | 
+| 
+| | Tạp hóa | | bà Đong, ông Đấu, Mận | | 8:00–17:00, nghỉ Chủ nhật | 
+| 
+| | Lò rèn | | chú Đe, cô Hồng, Nhiên | | 9:00–16:00, nghỉ thứ Năm | 
+| 
+| | Xưởng mộc | | chú Xoan, cô Lim, Kiên, Gụ | | 9:00–17:00, nghỉ thứ Tư | 
+| 
+| | Trại gà | | cô Mơ, chú Cồ, Nhép, Ri | | 9:00–16:00, nghỉ thứ Hai | 
+| 
+| | Trại bò | | ông Nghé, bà Sữa, Bê, Trúc | | 9:00–16:00, nghỉ thứ Ba | 
+| 
+| | Quán Ba Nồi | | chú Ba Nồi, cô Vung, Nếp, Tẻ, Họa | | 10:00–21:00, nghỉ thứ Sáu | 
+| 
+| | Phòng khám | | Thiện, cô Cúc, bà Gừng | | 8:00–16:00, nghỉ thứ Tư | 
+| 
+| | Thư viện | | Thư, thầy Nghiên | | 9:00–17:00, nghỉ thứ Hai | 
+| 
+| | Nhà dệt | | Chàm, bà Tơ, cô Lụa, chị Tằm | | 10:00–17:00, nghỉ thứ Bảy | 
+| 
+| | Lò gốm | | chú Nung, cô Men, Bình, Vại | | 9:00–16:00, nghỉ thứ Năm | 
+| 
+| | Bưu trạm | | Phi, chú Trạm | | 7:00–12:00, nghỉ Chủ nhật | 
+| 
+| | Tiệm tóc | | chú Kéo | | 9:00–18:00, nghỉ thứ Ba | 
+| 
+| | Vườn quả | | bác Nho, cô Sim, Bưởi | | 9:00–16:00, nghỉ thứ Bảy | 
+| 
+| | Nhà ong | | ông Mật, bà Phấn | | 9:00–15:00, nghỉ thứ Hai | 
+| 
+| | Hàng nước gốc đa | | bà Vối | | 6:00–18:00, nghỉ ngày mưa bão | 
+| 
+| | Nhà chài | | ông Chài, Yến, Cua | | 7:00–15:00, nghỉ ngày bão | 
+| 
+| | Nhà chè | | Sương, bà Búp | | 8:00–16:00, nghỉ thứ Bảy | 
+| 
+| | Nhà ở | | nhà trưởng làng (ông Thuận, bà Hòa), nhà lưới (chú Lưới, Lộng), nhà mỏ (Tùng, chú Đá), nhà rừng (bác Rừng, Thông, Dẻ), nhà rối (ông Rối, Tò, He), đền (ông Từ), anh Canh và chị Mõ, cô Quẻ và chú Tỉnh, nhà ông Hào (bà Ngân, cậu Kim) | | | 
+| Khách ghé: lái buôn Xa (mỗi Chủ nhật), gánh hát Sao Khuê (cô Khuê, anh Trống, cụ Nhị), thuyền trưởng Sóng, cậu Ve, cô Ngoạn, ông Lạc.
+- Lịch đi lại theo giờ, thứ, mùa, thời tiết
+- Lời thoại đổi theo độ thân, mùa, thời tiết, lễ hội và chuyện vừa xảy ra
+- Tặng quà, quà sinh nhật, món thích và món ghét
+- Dân làng nhờ vả trên bảng tin đình làng; việc làm thêm theo mùa
+- Bán hàng đúng giờ, nghỉ đúng ngày
+- Chín chú tí hon (Thóc, Kê, Mè, Đỗ, Cốm, Tấm, Mầm, Trấu, Rơm): thân rồi thì thuê tưới cây, gặt, chăm vật nuôi
+- Nàng Nguồn ở suối: thả quà xuống nước thì có chuyện lạ
+## Tán tỉnh, cưới vợ, con cái Có 6 cô gái để theo đuổi, cả sáu từ 22 tuổi trở lên, và một người thứ bảy rất khó là Nàng Nguồn.
+| | Cô gái | | Nghề, tuổi | | Tính | | Chuyện riêng | | Người cùng theo đuổi | 
+| 
+| | Mận | | bán hàng ở tạp hóa, 22 | | lanh lợi, hay ghẹo | | muốn mở tiệm bánh, sợ để bà một mình | | Phi, đưa thư | 
+| 
+| | Sương | | giữ đồi chè, 24 | | dịu dàng, lo xa | | giữ đồi chè của ông nội khỏi tay ông Hào | | Kiên, thợ mộc | 
+| 
+| | Nhiên | | thợ rèn trẻ, 23 | | thẳng tính, nóng, thương người | | muốn cha nhận mình là thợ cả | | Tùng, thợ mỏ | 
+| 
+| | Thư | | cô giáo, giữ thư viện, 24 | | trầm, hay ngượng | | viết truyện giấu tên, mơ được in | | Thiện, bác sĩ | 
+| 
+| | Yến | | lái đò, mò ngọc trai, 22 | | liều, vui, ham thi thố | | tìm chiếc thuyền mất tích của mẹ | | Lộng, ngư dân | 
+| 
+| | Chàm | | thợ nhuộm, dệt vải, 25 | | trầm tĩnh, hóm, khó gần | | tìm lại màu chàm mẹ để lại | | Họa, họa sĩ | 
+| 
+- 10 tim; trò chuyện, tặng quà, sinh nhật, rủ đi lễ hội
+- Mỗi mức 2, 4, 6, 8, 10 tim mở một cảnh riêng, có câu trả lời để chọn
+- Người cùng theo đuổi có chuyện riêng với cô ấy; mình chậm chân thì họ cưới nhau
+- Cầu hôn bằng cơi trầu đỏ khi đủ tim và nhà đủ rộng
+- Đám cưới ở đình làng, cả làng tới dự
+- Vợ về ở cùng, nấu ăn, phụ việc, vui giận theo cách mình đối xử
+- Sinh con, con biết bò, biết đi, biết nói, theo mình ra vườn
+- Nàng Nguồn: cưới được nếu làm đủ những việc nàng thử
+## Nhà cửa, nội thất Chú Xoan nhận làm từng việc một, mỗi việc cần gỗ hoặc đá, tiền và vài ngày.
+| | Công trình | | Vật liệu | | Giá (xu) | | Số ngày | 
+| 
+| | Nhà bậc 2: thêm bếp | | 150 gỗ | | 3.000 | | 4 | 
+| 
+| | Nhà bậc 3: gian lớn, giường đôi | | 300 gỗ | | 8.000 | | 5 | 
+| 
+| | Nhà bậc 4: phòng cho con | | 500 gỗ | | 18.000 | | 6 | 
+| 
+| | Phòng tắm | | 150 gỗ, 60 đá | | 4.000 | | 3 | 
+| 
+| | Chuồng gà lớn | | 180 gỗ | | 5.000 | | 4 | 
+| 
+| | Chuồng gia súc lớn | | 300 gỗ | | 8.000 | | 5 | 
+| 
+| | Chuồng ngựa | | 120 gỗ | | 2.500 | | 3 | 
+| 
+| | Nhà kính | | 200 gỗ, 150 đá | | 30.000 | | 6 | 
+| 
+| | Mương và guồng nước | | 180 gỗ, 120 đá | | 15.000 | | 5 | 
+| 
+| | Ao cá đào rộng | | 100 đá | | 6.000 | | 4 | 
+| 
+| | Nhà nghỉ: trên núi, ngoài biển, giữa đồi chè | | 400 gỗ mỗi căn | | 60.000 | | 7 | 
+| 
+- Thợ tới làm thật ngoài sân trong những ngày thi công
+- Rào gỗ, rào đá, rào tre tự đặt
+- Mua nội thất, kéo đặt trong nhà: bàn, ghế, thảm, tranh, đèn, chậu hoa, kệ sách, tủ thờ
+- Đổi màu tường, sàn, mái nhà
+## Lễ hội trong năm Mỗi năm 20 lễ hội, 14 hội có trò chơi hoặc thi đấu.
+| | Ngày | | Lễ hội | | Làm gì | 
+| 
+| | Xuân 1 | | Năm mới | | chúc tết, lì xì, gói bánh | 
+| 
+| | Xuân 8 | | Hội xuống đồng | | thi cấy nhanh | 
+| 
+| | Xuân 14 | | Thi nấu ăn | | chấm món mình mang tới | 
+| 
+| | Xuân 21 | | Đua ngựa đầu xuân | | đua và đặt cược bằng phiếu | 
+| 
+| | Xuân 28 | | Thi gà | | chấm gà, chọi gà không cựa | 
+| 
+| | Hạ 1 | | Hội bơi | | thi bơi bấm nhịp | 
+| 
+| | Hạ 7 | | Đua thuyền | | chèo theo nhịp trống | 
+| 
+| | Hạ 13 | | Múa rối nước | | xem diễn, thử giật dây rối | 
+| 
+| | Hạ 20 | | Thi bò | | chấm bò | 
+| 
+| | Hạ 24 | | Pháo hoa | | xem cùng người mình mời | 
+| 
+| | Thu 3 | | Hội hát | | gõ theo nhạc | 
+| 
+| | Thu 9 | | Hội mùa | | góp món vào nồi canh chung | 
+| 
+| | Thu 15 | | Rằm trông trăng | | rước đèn, phá cỗ, ngắm trăng | 
+| 
+| | Thu 21 | | Thi cừu | | chấm cừu | 
+| 
+| | Thu 27 | | Đua ngựa mùa thu | | đua và đặt cược bằng phiếu | 
+| 
+| | Đông 5 | | Ném tuyết | | hai phe ném nhau | 
+| 
+| | Đông 12 | | Thi câu cá | | ai câu con dài nhất | 
+| 
+| | Đông 20 | | Chó ném đĩa | | thi cùng chó nhà | 
+| 
+| | Đông 24 | | Đêm lửa trại | | quây quần, tặng quà | 
+| 
+| | Đông 30 | | Giao thừa | | nấu bánh, đếm giờ, xem sao | 
+| 
+- Dân làng tụ về chỗ hội, có lời nói riêng cho từng hội
+- Rủ cô gái mình thích đi cùng, có cảnh riêng
+- Giải thưởng: tiền, công thức, đồ hiếm, quả sao mai
+- Phiếu đua ngựa đổi quà
+## Tình huống bất ngờ Có 32 chuyện, 8 chuyện rất hiếm (★). Cách mình xử lý được ghi lại và về sau có người nhắc tới hoặc có hậu quả.
+| | Nhóm | | Chuyện | 
+| 
+| | Trời đất | | bão quật hỏng cây và rào; hạn hán ba ngày; lũ cuốn trôi cầu; sương muối; mưa đá; mưa sao băng ★; cầu vồng đôi ★ | 
+| 
+| | Nông trại | | chó hoang vào chuồng; sâu cuốn lá; chuột phá kho; vật nuôi đi lạc; trộm đêm; đàn chim sà xuống ruộng; cây đột biến khổng lồ ★; bò sinh đôi ★ | 
+| 
+| | Chợ búa | | giá một món tăng vọt; giá rớt; khách lạ đặt hàng lớn; lái buôn gạt hàng giả; thùng hàng rơi giữa đường | 
+| 
+| | Người làng | | trẻ con đi lạc trong rừng; thợ mỏ kẹt dưới hầm; dịch cúm cả làng; cháy bếp quán Ba Nồi; thuyền chú Lưới mất tích; hai nhà giận nhau; ông Từ mất chuông đền; Thư đánh rơi bản thảo | 
+| 
+| | Lạ lùng | | chai thư trôi vào bờ; bản đồ kho báu ★; người lạ xin ngủ nhờ; hồ ly trắng ★; đoàn thuyền ma ★; thiên thạch rơi giữa ruộng ★ | 
+| 
+- Mỗi chuyện có ít nhất hai cách xử lý
+- Ghi vào sổ, về sau có người nhắc, giá cả hoặc đường đi thay đổi theo
+- Chuyện hiếm không bao giờ báo trước
+## Mục tiêu ba năm, kết cục, sổ sưu tầm Ông nội để lại nông trại bỏ hoang. Làng cho mình ba năm; tối cuối đông năm thứ ba cả làng họp ở đình để đánh giá.
+- Cảnh mở đầu: nhận nhà, gặp trưởng làng, hẹn ba năm
+- Cuối mỗi năm trưởng làng ghé xem và nói mình đang thiếu gì
+- Chấm tám mặt: ruộng vườn, tiền gửi bán, vật nuôi, tình làng, gia đình, lễ hội, sưu tầm, góp công cho làng
+- Chơi tiếp không giới hạn sau ba năm
+| | Kết cục | | Khi nào | 
+| 
+| | Người của làng | | cả tám mặt đều tốt | 
+| 
+| | Vua chợ | | gửi bán nhiều nhất vùng | 
+| 
+| | Mái nhà đông vui | | có vợ con, vật nuôi thân thiết | 
+| 
+| | Bạn của cả làng | | thân với hơn 40 người | 
+| 
+| | Tay săn của lạ | | sổ sưu tầm gần đầy | 
+| 
+| | Người dựng lại làng | | sửa xong mọi công trình chung | 
+| 
+| | Người giữ suối | | được Nàng Nguồn và nhóm tí hon quý mến | 
+| 
+| | Thêm một năm | | chưa đạt, làng gia hạn, chơi tiếp | 
+| 
+| | Đành chia tay | | bỏ bê hoàn toàn, chọn rời làng hoặc xin ở lại | 
+| 
+- Sổ sưu tầm 7 trang: cây, cá, khoáng sản, món ăn, côn trùng, đồ hái lượm, chuyện đã gặp
+- Thưởng khi đầy từng trang
+## Tính năng thêm Phần này không có trong yêu cầu ban đầu; tôi lấy ý từ lối chơi bản GBA và nghĩ thêm vài thứ hợp với làng quê.
+- Nút thu phóng: nhìn rộng cả nông trại hoặc nhìn gần nhân vật
+- Hầm 255 tầng, dụng cụ nguyền, dụng cụ thần
+- Ném đĩa với chó
+- Cưới được Nàng Nguồn
+- Mua thêm ba căn nhà nghỉ
+- Chợ phiên sáng thứ Bảy ở sân đình: tự bày sạp, tự đặt giá, khách trả giá
+- Góp gỗ, đá, tiền dựng lại cầu, đình, bến thuyền; xong thì mở khu mới và có người mới dọn về
+- Mương và guồng nước tưới ruộng tự động
+- Sao chè, ủ rượu, muối dưa, làm mứt: để càng lâu càng quý
+- Nuôi ong, nuôi tằm, trâu cày
+- Thang máy hầm mỏ
+- Bảng tin nhờ vả ở đình làng
+## Yêu cầu chung, kiểm thử, chỗ làm gọn Game viết bằng Go với thư viện Ebitengine: ra đúng một file .exe, nhẹ, chạy nhanh và không phải cài thêm gì.
+- Một file .exe, bấm đúp là chơi, không cần mạng
+- Toàn bộ tiếng Việt có dấu
+- Chơi bằng bàn phím, chuột hoặc tay cầm
+- Lưu khi đi ngủ, 10 ô lưu; bản sau mở được file lưu của bản trước
+- Chỉ cách chơi trong mấy ngày đầu bằng việc nhỏ, mỗi lần một câu
+- Nhạc riêng từng mùa, nhạc đêm, nhạc hội, nhạc hầm mỏ; tiếng mưa gió, vật nuôi, dụng cụ
+- 60 khung hình mỗi giây
+- Cây, đồ vật, cá, nhân vật, lời thoại, lễ hội nằm trong file dữ liệu riêng
+- Máy tự chơi hết ba năm để tìm lỗi, chỗ kẹt, chỗ kiếm tiền quá dễ hoặc quá khó
+- Tự xem ảnh từng khu, từng mùa, từng nhân vật
+- Chạy thử trên máy Windows của anh Vũ sau khi được cho phép Chỗ làm gọn sẽ được ghi vào đây khi có, kèm lý do. Hiện chưa có chỗ nào.

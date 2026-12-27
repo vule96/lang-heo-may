@@ -1,0 +1,386 @@
+package scene
+
+import (
+	"fmt"
+	"heomay/internal/data"
+	"heomay/internal/gfx"
+	"heomay/internal/sim"
+	"heomay/internal/world"
+	"math"
+	"sort"
+	"strings"
+)
+
+// cast is who stands where when the village is painted: the player's walk and the cut scenes both use it.
+type cast struct {
+	Map   string
+	X, Y  float64 // the camera looks here
+	Folk  []*world.Actor
+	Me    *world.Body
+	Pose  int    // 0 = by walking, 3 raise, 4 swing
+	Tool  string // picture in the hand
+	Lift  gfx.Sprite
+	Zoom  int // 0 = the player's choice
+	Shake int
+	Clock int // -1 = the farm's own clock
+}
+
+type piece struct {
+	y    int
+	draw func()
+}
+
+// village paints a map. Order: ground, water, field, flat things, then everything by its feet, then weather and light.
+func (g *Game) village(c cast) {
+	m, se := g.W.Maps[c.Map], g.S.Season()
+	z := g.Scale + g.Set.Zoom
+	if !m.Outdoor { // rooms are shown as large as they fit
+		for z = g.Scale * 2; z > g.Scale && (640*g.Scale/z < m.W*16+8 || 360*g.Scale/z < m.H*16+8); z-- {
+		}
+	}
+	if c.Zoom > 0 {
+		z = c.Zoom
+	}
+	g.zoom(z)
+	v := g.View
+	look := func(p float64, size, full int) int {
+		if full <= size {
+			return (full - size) / 2
+		}
+		return min(full-size, max(0, int(math.Round(p))-size/2))
+	}
+	cx, cy := look(c.X, v.W, m.W*16), look(c.Y-12, v.H, m.H*16)
+	if c.Shake > 0 {
+		cx, cy = cx+g.T%4/2*2-1, cy+(g.T/2)%3-1
+	}
+	g.cam = [2]float64{float64(cx), float64(cy)}
+	if cx < 0 || cy < 0 {
+		v.Clear(gfx.RGB(0x1c1424))
+	}
+	v.Copy(g.A.Ground(m.Map, se), cx, cy)
+	if m.Outdoor {
+		g.water(m, cx, cy)
+	}
+	var ps []piece
+	add := func(y int, f func()) { ps = append(ps, piece{y, f}) }
+	if m.ID == "nong_trai" {
+		g.field(cx, cy, c.Me, add)
+	}
+	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
+	prefix := "@"
+	for _, t := range m.Things {
+		if se == 3 && gone(t.Name) {
+			continue
+		}
+		var s gfx.Sprite
+		if m.Outdoor {
+			s = g.A.In(t.Name, se)
+		} else {
+			s = g.A.S("p/" + t.Name)
+		}
+		x, y := t.X-cx, t.Y-cy
+		if x > v.W || y > v.H+8 || x+s.W < -8 || y+s.H < -8 {
+			continue
+		}
+		if t.Flat {
+			v.Draw(s, x, y)
+			continue
+		}
+		foot := t.Y + s.H
+		n := t.Name
+		switch {
+		case strings.HasPrefix(n, prefix):
+			v.Shade(x+4, y+s.H-7, s.W-4, 8, night, 54)
+			foot -= 10
+		case n == "cay_da":
+			shadow(t.X+s.W/2, foot-4, 54, 9)
+		case strings.HasPrefix(n, "cay_"):
+			shadow(t.X+s.W/2, foot-3, s.W*36/100, 5)
+		case !m.Outdoor:
+			shadow(t.X+s.W/2, foot-1, s.W*48/100, 2)
+		case s.W > 12 && !strings.HasPrefix(n, "co") && !strings.HasPrefix(n, "sen") && !strings.HasPrefix(n, "lasen") && !strings.HasPrefix(n, "vuon_") && !strings.HasPrefix(n, "thuyen") && !strings.HasPrefix(n, "suoi") && n != "hoa_dai":
+			shadow(t.X+s.W/2, foot-2, max(4, s.W*46/100), 3)
+		}
+		a := uint32(255)
+		if c.Me != nil && s.H > 30 && int(c.Me.Y) < foot-4 && int(c.Me.X) > t.X+4 && int(c.Me.X) < t.X+s.W-4 && int(c.Me.Y) > t.Y+10 && !strings.HasPrefix(n, "suoi") {
+			a = 130 // the player stands behind it
+		}
+		bob := 0
+		if strings.HasPrefix(n, "thuyen") {
+			bob = int(1.4 * math.Sin(float64(g.T)/38+float64(t.X)))
+		}
+		add(foot, func() { v.DrawEx(s, x, y+bob, false, a) })
+	}
+	for _, f := range m.Falls {
+		f := f
+		add(f[1]+f[3], func() { g.fall(f, cx, cy) })
+	}
+	for _, p := range c.Folk {
+		p := p
+		if x, y := int(p.X)-cx, int(p.Y)-cy; x < -20 || y < -4 || x > v.W+20 || y > v.H+44 {
+			continue
+		}
+		add(int(p.Y), func() {
+			s, fl := g.A.Folk(p.P.Index, p.Dir, stand(&p.Body))
+			shadow(int(p.X), int(p.Y), 8, 2)
+			v.DrawEx(s, int(p.X)-15-cx, int(p.Y)-40-cy, fl, 255)
+			if p.BubT > 0 {
+				b := g.A.S("u/b_" + p.Bubble)
+				v.Draw(b, int(p.X)-8-cx, int(p.Y)-58-cy+int(1.5*math.Sin(float64(g.T)/12)))
+			}
+		})
+	}
+	if c.Me != nil {
+		add(int(c.Me.Y), func() { g.player(c, cx, cy, shadow) })
+	}
+	sort.SliceStable(ps, func(i, j int) bool { return ps[i].y < ps[j].y })
+	for _, p := range ps {
+		p.draw()
+	}
+	clock := c.Clock
+	if clock < 0 {
+		clock = g.S.Clock()
+	}
+	a := air(clock, g.S.Weather, m.Outdoor)
+	if a.mul != [3]float64{1, 1, 1} || a.add != [3]float64{} {
+		var light []uint8
+		if dark := 1 - (a.mul[0]+a.mul[1])/2; dark > .22 && m.Outdoor {
+			l := &g.lamp
+			l.start(len(v.Pix))
+			pw := min(1, (dark-.2)*2.6)
+			for _, t := range m.Things {
+				switch {
+				case t.Name == "cot_den":
+					l.add(v, t.X+6-cx, t.Y+8-cy, 52, pw)
+				case t.Name[0] == '@' && t.Name != "@cong_lang" && t.Name != "@thuy_dinh" && !strings.Contains(t.Name, "chuong"):
+					s := g.A.In(t.Name, 0)
+					l.add(v, t.X+s.W/2-cx, t.Y+s.H-18-cy, min(80, s.W/2+8), pw*.86)
+				}
+			}
+			if c.Me != nil {
+				l.add(v, int(c.Me.X)-cx, int(c.Me.Y)-16-cy, 34, pw*.45)
+			}
+			if l.any {
+				light = l.buf
+			}
+		}
+		if g.airKey != a {
+			g.airKey, g.airLut = a, gfx.Curve(a.mul, a.add)
+		}
+		v.Grade(g.airLut, light, warm)
+	}
+	g.weatherFX(cx, cy, m.Outdoor)
+}
+
+// gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.
+func gone(n string) bool {
+	return n == "sen" || n == "lasen" || strings.HasPrefix(n, "vuon_") && n != "vuon_cai_thao" && n != "vuon_bap_cai"
+}
+
+// board turns a village pixel into a place on the 640x360 board.
+func (g *Game) board(x, y float64) (int, int) {
+	return int((x - g.cam[0]) * float64(g.ViewZ) / float64(g.Scale)), int((y - g.cam[1]) * float64(g.ViewZ) / float64(g.Scale))
+}
+
+func (g *Game) player(c cast, cx, cy int, shadow func(x, y, rx, ry int)) {
+	v, b := g.View, c.Me
+	f := c.Pose
+	if f == 0 {
+		f = stand(b)
+	}
+	s, fl := g.A.Me(b.Dir, f, true)
+	x, y := int(b.X)-cx, int(b.Y)-cy
+	shadow(int(b.X), int(b.Y), 8, 2)
+	tool := func() {
+		if c.Tool == "" {
+			return
+		}
+		up := c.Pose == 3
+		q := func(r int) gfx.Sprite { return g.A.S(fmt.Sprintf("t/%s.%d", c.Tool, r)) }
+		if c.Tool == "tuoi" { // the can is tipped, not swung
+			switch b.Dir {
+			case world.Right:
+				v.DrawEx(q(0), x+6, y-22, true, 255)
+			case world.Left:
+				v.Draw(q(0), x-22, y-22)
+			case world.Up:
+			default:
+				v.Draw(q(0), x-8, y-16)
+			}
+			return
+		}
+		switch {
+		case up && b.Dir == world.Left:
+			v.DrawEx(q(0), x-20, y-46, true, 255)
+		case up:
+			v.Draw(q(0), x+2, y-48)
+		case b.Dir == world.Right:
+			v.Draw(q(1), x+7, y-22)
+		case b.Dir == world.Left:
+			v.DrawEx(q(1), x-23, y-22, true, 255)
+		case b.Dir == world.Up:
+			v.Draw(q(0), x-2, y-46)
+		default:
+			v.Draw(q(1), x-6, y-12)
+		}
+	}
+	if b.Dir == world.Up {
+		tool()
+	}
+	v.DrawEx(s, x-15, y-40, fl, 255)
+	if b.Dir != world.Up {
+		tool()
+	}
+	if c.Lift.Ok() {
+		v.Draw(c.Lift, x-c.Lift.W/2, y-42-c.Lift.H)
+	}
+}
+
+// water glints: dashes that come and go on rivers, lakes and the sea.
+func (g *Game) water(m *world.Map, cx, cy int) {
+	v := g.View
+	ice, frozen := m.Areas["bang"]
+	frozen = frozen && g.S.Season() == 3
+	for ty := max(0, cy/16); ty <= min(m.H-1, (cy+v.H)/16); ty++ {
+		row := m.Ground[ty]
+		for tx := max(0, cx/16); tx <= min(m.W-1, (cx+v.W)/16); tx++ {
+			k := row[tx]
+			if k != 'w' && k != 'n' || frozen && float64(tx) >= ice[0] && float64(tx) < ice[0]+ice[2] && float64(ty) >= ice[1] && float64(ty) < ice[1]+ice[3] {
+				continue
+			}
+			h := (tx*7 + ty*13) % 11
+			if h > 6 {
+				continue
+			}
+			p := (g.T/14 + h*3) % 20
+			if p > 11 {
+				continue
+			}
+			x, y, w := tx*16+h-cx+p/3, ty*16+(h*5)%13-cy, 5
+			if p < 2 || p > 9 {
+				w = 3
+			}
+			c := gfx.RGB(0xa8dcff)
+			if h == 3 {
+				c = gfx.RGB(0x3f8fd4)
+			}
+			if gx := (x + cx + w) / 16; gx < m.W && (row[gx] == k) {
+				v.Fill(x, y+1, 1, 1, c)
+				v.Fill(x+1, y, w-2, 1, c)
+				v.Fill(x+w-1, y+1, 1, 1, c)
+			}
+		}
+	}
+}
+
+// fall is a curtain of running water with foam at its foot.
+func (g *Game) fall(f [4]int, cx, cy int) {
+	v, x0, y0, w, h := g.View, f[0]-cx, f[1]-cy, f[2], f[3]
+	cs := [4]gfx.Color{gfx.RGB(0x5cb4ee), gfx.RGB(0x8fd0f8), gfx.RGB(0xc8ecff), gfx.RGB(0x4ba2e2)}
+	for i := 0; i < w; i++ {
+		for j := 0; j < h; j++ {
+			k := (j - g.T*2 + int(hash(i/3)*97)) & 31
+			c := cs[0]
+			switch {
+			case k < 9:
+				c = cs[1]
+			case k < 13:
+				c = cs[2]
+			case i%7 == 0:
+				c = cs[3]
+			}
+			if i < 2 || i > w-3 {
+				c = cs[2]
+			}
+			v.Set(x0+i, y0+j, c)
+		}
+	}
+	for i := 0; i < w/4+2; i++ {
+		r := 3 + int(2*math.Sin(float64(g.T)/7+float64(i*3)))
+		v.Oval(x0-2+i*4, y0+h, r+1, r, white, 200)
+	}
+}
+
+// field draws the ploughland tile by tile.
+func (g *Game) field(cx, cy int, me *world.Body, add func(int, func())) {
+	v, s, se := g.View, g.S, g.S.Season()
+	A := g.A
+	mid := func(q gfx.Sprite, tx, ty, foot int) { v.Draw(q, tx*16+8-q.W/2-cx, ty*16+foot-q.H-cy) }
+	for ty := max(sim.FieldY, cy/16); ty < min(sim.FieldY+sim.FieldH, (cy+v.H)/16+3); ty++ {
+		for tx := max(sim.FieldX, cx/16-1); tx < min(sim.FieldX+sim.FieldW, (cx+v.W)/16+2); tx++ {
+			t := s.At(tx, ty)
+			tx, ty, h := tx, ty, (tx*31+ty*17)%5
+			switch t.K {
+			case sim.Weed:
+				mid(A.In([]string{"co1", "co2", "co1", "co1", "co2"}[h], se), tx, ty, 14)
+			case sim.Stone:
+				n := "da"
+				if h < 2 {
+					n = "danho"
+				}
+				add(ty*16+12, func() { v.Oval(tx*16+8-cx, ty*16+12-cy, 7, 3, night, 60); mid(A.In(n, se), tx, ty, 13) })
+			case sim.Branch:
+				mid(A.In("canh", se), tx, ty, 13)
+			case sim.Stump:
+				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 8, 3, night, 60); mid(A.In("gocay", se), tx, ty, 15) })
+			case sim.BigStump:
+				add(ty*16+13, func() {
+					v.Oval(tx*16+8-cx, ty*16+13-cy, 13, 4, night, 60)
+					mid(A.Big("gocay", A.S("v/gocay")), tx, ty, 17)
+				})
+			case sim.Rock:
+				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 14, 4, night, 60); mid(A.In("da_to1", se), tx, ty, 16) })
+			case sim.Fence:
+				add(ty*16+12, func() { mid(A.In("rao", se), tx, ty, 14) })
+			case sim.Sapling:
+				n, f := "cay_con", 10
+				if t.Age < 4 {
+					n = "mam_cay"
+				}
+				q := A.In(n, se)
+				if t.Grown() {
+					q = A.In("cay_an_qua", se)
+					if t.Ripe {
+						q = A.S("v/qua_" + t.Crop)
+					}
+				}
+				add(ty*16+f, func() { v.Oval(tx*16+8-cx, ty*16+f+2-cy, q.W/3, 4, night, 62); mid(q, tx, ty, f+4) })
+			case sim.Tilled:
+				d := "c/dat"
+				if t.Wet {
+					d = "c/datuot"
+				}
+				v.Draw(A.S(d), tx*16-cx, ty*16-cy)
+				if t.Fert > 0 && t.Crop == "" {
+					for i := 0; i < int(t.Fert)*3; i++ {
+						v.Fill(tx*16+3+(i*5+h)%11-cx, ty*16+3+(i*7)%10-cy, 2, 1, gfx.RGB(0x4a2f24))
+					}
+				}
+				if t.Crop == "" {
+					break
+				}
+				var q gfx.Sprite
+				switch st := s.Stage(t); {
+				case t.Dead:
+					q = A.S("c/heo")
+				case st >= 3:
+					q = A.S(fmt.Sprintf("c/%s.%d", t.Crop, st))
+				default:
+					q = A.S(fmt.Sprintf("c/%d", st))
+				}
+				foot := 14
+				if q.H <= 16 {
+					foot = 8 + (q.H+1)/2
+				}
+				if q.H <= 16 {
+					mid(q, tx, ty, foot)
+				} else {
+					add(ty*16+13, func() { mid(q, tx, ty, foot) })
+				}
+			}
+		}
+	}
+}
+
+// itemOf is a shortcut used all over the menus.
+func (g *Game) itemOf(st sim.Stack) *data.Item { return g.DB.Items[st.ID] }

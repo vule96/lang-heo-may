@@ -1,0 +1,426 @@
+# Làng Giữa: tạp hóa, quán Ba Nồi, nhà trưởng làng, thư viện, phòng khám, nhà dệt, bưu trạm, tiệm tóc, đền, nhà ở.
+
+@ba_dong
+gap ~cuoi: Con là cháu nội ông Lành hả? Giống ổng y đúc, nhứt là cái trán! Bà là Đong, bán tạp hóa. Thiếu gì cứ qua bà.
+0: Hạt mùa nào gieo mùa đó nghe con. Ham gieo trái mùa là nó chết queo, bà không thối tiền đâu.
+0 sang: Tám giờ mở, năm giờ đóng, Chủ nhật bà nghỉ đi đền. Ba chục năm nay không sai một bữa.
+0 mua: Mưa là trời tưới giùm con đó. Bữa nay khỏi xách nước, ngủ thêm chút cho khỏe.
+0 mai_bao ~ngac: Ti vi nói mai bão đó con! Cái gì chín thì hái hết vô, để ngoài là mất trắng!
+0 sau_bao ~buon: Bão giật tung mái hiên nhà bà rồi. Ruộng con có sao không?
+0 ha: Nắng này con nhớ mang đồ ăn ra ruộng. Bụng đói mà cuốc là xỉu đó.
+0 thu: Khoai lang dễ trồng, dễ bán, nướng lên thơm cả xóm. Con trồng đi, bà nói thiệt.
+0 dong: Ruộng nghỉ thì mình nghỉ. Qua đây ngồi hơ tay nói chuyện với bà.
+0 cuoi_mua: Sắp hết mùa rồi. Cây nào không kịp chín thì đừng gieo thêm, uổng hạt con à.
+0 dau_mua: Sang mùa mới rồi đó con. Bà vừa thay hết hạt trên kệ, còn thơm mùi bao mới.
+cn: Bữa nay bà nghỉ bán. Đừng có gõ cửa, bà giả bộ điếc đó.
+3 ~gian: Ông già nhà bà đánh cờ từ sáng tới tối. Bà nói bán bàn cờ mua nồi cơm, ổng giận ba bữa.
+3: Con Mận coi vậy chớ nó giỏi. Có điều bột nhà bà dạo này cứ hụt hoài, không biết tại sao.
+6: Con Mận nó tưởng bà không biết nó mê làm bánh. Bà biết. Bà đợi nó mở miệng thôi.
+8: Hồi ông Lành mất, bà tưởng cái nông trại đó thành bãi cỏ luôn. Giờ chiều chiều thấy đèn nhà con sáng, bà mừng lắm.
+thich ~cuoi: Trời đất ơi, cái này bà khoái lắm! Con khéo quá, ai dạy vậy?
+ghet ~gian: Con đem cái này tới tiệm bà là sao? Khách thấy người ta tưởng bà bán đồ dỏm!
+
+@ong_dau
+gap ~ngac: Khoan, đừng nói… Con xe này mà đi thì mất pháo. Hả? Cháu là ai? À, cháu ông Lành! Ông ấy còn nợ ông một ván cờ.
+0: Làm ruộng cũng như đánh cờ. Tính trước một nước thì mùa sau mới có ăn.
+0 sang: Sáng ra đầu óc tỉnh nhất. Ông vừa thắng chính ông hai ván liền.
+0 chieu: Ông đợi lão Nghiên. Hẹn ba giờ mà giờ này chưa thấy. Sợ thua chứ gì.
+0 mua: Nắng thì đánh cờ gốc đa, mưa thì đánh cờ trong nhà. Trời nào ông cũng có việc.
+0 dong: Quân cờ lạnh ngắt, nhấc lên đặt xuống phải nghĩ cho kỹ. Thành ra mùa đông ông đánh hay hơn.
+0 ~buon: Bà nhà ông đòi bán bàn cờ. Cháu nói giùm ông một tiếng, bà ấy nghe người ngoài hơn nghe chồng.
+3: Ông từng thua một thằng bé tám tuổi bán vé số trên tỉnh. Thua tâm phục khẩu phục. Cao thủ ở khắp nơi cháu ạ.
+6: Ông nội cháu đánh cờ dở mà gan. Biết thua vẫn đi tới cùng. Ông nể cái gan đó.
+8 ~cuoi: Ngồi xuống, ông chỉ cho thế "pháo đầu". Truyền cho cháu là truyền cho người nhà rồi đấy.
+thich ~cuoi: Có cái này nhâm nhi thì ván cờ dài mấy ông cũng ngồi được!
+ghet: Để thứ này gần bàn cờ là ông mất tập trung. Cầm về đi cháu.
+
+@chu_noi
+gap ~cuoi: Vô đây, vô đây! Chú là Ba Nồi. Nồi lớn, nồi vừa, nồi nhỏ, nồi nào cũng ngon! Khách mới phải ăn cá kho của chú!
+0: Bí quyết cá kho hả? Nhỏ lửa, nhiều tiêu, và cấm mở vung ra coi hoài.
+0 sang: Năm giờ sáng chú đã ra bến lựa cá. Mắt cá phải trong như mắt em bé mới mua.
+0 trua: Trưa đông lắm, cháu ngồi góc kia đi. Chỗ đó mát mà gần bếp, ngửi cũng no nửa bụng.
+0 toi: Khách về gần hết rồi. Còn ông Tỉnh. Ông Tỉnh thì chưa bữa nào về gần hết.
+0 mua ~cuoi: Trời mưa mà có nồi lẩu thì khỏi nói nhiều!
+0 ha: Cà chua chín cây mùa này nấu canh chua khỏi cần thêm me.
+0 dong: Đông tới là ba cái nồi chạy hết công suất. Chú đứng bếp đổ mồ hôi như mùa hè.
+t6: Thứ Sáu quán nghỉ. Đầu bếp cũng phải có bữa được người khác nấu cho ăn chớ.
+3: Ai khó quá thì chú cho ghi sổ. Cuốn sổ đó chú giấu kỹ lắm, vợ chú không biết đâu.
+6 ~cuoi: Cháu trồng, chú nấu, cả làng ăn. Thấy chưa, hai chú cháu mình nuôi cả làng đó!
+8: Con Nếp với con Tẻ mà đứa nào cũng chê nghề bếp thì chú truyền công thức nước dùng cho cháu. Nghe oai chưa?
+thich ~cuoi: Đồ tươi! Nhìn là biết nấu món gì liền! Cháu đúng là tri kỷ của cái nồi!
+ghet: Cháu đem cái này vô quán chú? Vợ chú mà thấy là bả ghi tên cháu vô sổ đen đó.
+
+@co_vung
+gap: Ngồi bàn nào? Gọi món gì? Không có ghi sổ đâu nhé. Cô là Vung, giữ tiền quán này.
+0: Chú Nồi nấu ngon thật, nhưng để chú ấy tính tiền thì quán này sập từ lâu rồi.
+0 trua: Bàn hai cá kho, bàn bốn rượu nếp, bàn năm là ông Tỉnh. Bàn năm thì khỏi hỏi.
+0 chieu: Cháu biết gì chưa? Bà Ngân lại mua vòng mới. Cô không nói gì đâu nhé. Cô chỉ nói là cái thứ mười bốn.
+0 mua: Trời mưa khách ngồi lâu mà gọi ít. Cô vẫn cho ngồi, nhưng cô nhìn.
+0 xuan: Rau nhà cháu trồng được thì cứ theo giá mà bán. Bán giá người quen là hay lỗ lắm.
+0 dong: Cô đếm tiền cho ấm tay.
+t6: Hôm nay nghỉ. Đóng cửa rồi mà đầu cô vẫn tính xem nghỉ một ngày mất bao nhiêu.
+3: Sổ ghi nợ chú Nồi giấu dưới chum gạo, cô biết từ năm ngoái. Cô để yên. Người ta khó thật thì mình đòi làm gì.
+6: Ăn đi, nhìn cháu làm lụng mà cô xót. Hôm nay cô tính rẻ. Rẻ thôi, không phải cho không.
+8 ~cuoi: Cô mà có thằng con trai thì cô cũng muốn nó đâu ra đấy như cháu.
+thich ~cuoi: Thứ này ngoài chợ bán đắt lắm đấy! Cháu cho cô thật à? Không đòi lại đâu nhé?
+ghet: Cái này bán không ai mua, cho không ai lấy. Cháu tính kém rồi.
+
+@nep
+gap ~ngac: Dạ chào anh, anh đi mấy ngư… Á! … Không sao, cái tô này cũng cũ rồi. Em là Nếp ạ!
+0 ~cuoi: Hôm nay em mới làm vỡ có một cái thôi. Kỷ lục luôn đó anh!
+0 sang: Em lau bàn từ sáng. Lau xong em làm đổ nước lên, nên giờ lau lại.
+0 chieu: Hai chị em em sinh đôi, mà chị Tẻ ăn ớt như ăn kẹo, còn em ăn kẹo như ăn cơm.
+0 mua: Khách mắc mưa chạy vô, em đưa khăn. Em đưa nhầm khăn lau bàn. Cô Vung nhìn em quá trời.
+0 ha: Mùa hè ai cũng khen nước em rót đầy. Đầy tới mức nó tràn luôn đó anh.
+0 dong: Đứng gần nồi lẩu là chỗ ấm nhất làng. Em xin đứng đó mà chị Tẻ giành mất.
+t6: Thứ Sáu em không bưng gì hết. Hai tay trống không thấy kỳ ghê.
+3: Hồi nhỏ người ta hay gọi nhầm hai chị em. Giờ hết nhầm rồi. Ai làm đổ thì là em.
+6 ~ngai: Em muốn đi hát với gánh Sao Khuê. Trên sân khấu đâu có cái tô nào cho em làm bể, đúng không anh?
+8 ~cuoi: Anh {ten} là khách đặc biệt đó nha. Em để dành cái tô đẹp nhất, chưa sứt miếng nào, cho anh.
+thich ~cuoi: Ôi, em thích lắm! Khoan, để em đặt xuống đã, không lại rơi.
+ghet ~buon: Dạ… cái này mùi hơi… Thôi em cầm ra ngoài hiên giúp anh nha.
+
+@te
+gap: Nhìn gì? Con Nếp ngoài kia sinh sau em mười phút. Em là Tẻ. Không, hai đứa em không giống nhau.
+0: Món nào ở quán mà cay là món em nấu. Món nào không cay là chú Nồi cản kịp.
+0 sang: Dao em mài rồi. Đừng đứng sau lưng em.
+0 trua ~gian: Bàn năm chê canh mặn. Bàn năm là chú Tỉnh. Chú ấy rót rượu vô canh.
+0 chieu: Chiều em ra hồ sen ngồi. Ai cũng đừng nói chuyện với em. … Anh thì được. Nói ít thôi.
+0 ha: Ớt phơi đủ nắng mới đỏ. Người thì phơi quá là quạu.
+0 dong: Lạnh thì ăn ớt. Hết lạnh liền. Khóc luôn cho ấm.
+0 mua: Mưa. Quán đông. Nếp làm bể hai tô. Một ngày bình thường.
+3: Nếp nó hậu đậu mà khách thương. Em nấu ngon mà khách sợ. Đời là vậy đó.
+6: Ớt nhà anh trồng được lắm. Em khen là hiếm đó, anh ghi lại đi.
+8 ~ngai: Tô canh bữa anh mệt là em nấu. Không bỏ ớt. Cấm kể với ai.
+thich ~cuoi: Ờ. Được. Rất được. Em đang cười đó, nhìn kỹ đi.
+ghet ~gian: Cái này hợp với con Nếp hơn. Đem cho nó đi.
+
+@hoa_si
+gap ~ngac: Đừng cử động! … Thôi xong, nắng tắt mất rồi. Tôi là Họa. Cậu vừa thành cái cây bên trái bức tranh.
+0: Cô Vung nhắc tiền trọ, tôi trả bằng tranh. Quán treo chín bức rồi, cô ấy bảo bức nào cũng giống cá kho.
+0 sang: Buổi sáng là của người đi ngủ sớm. Tôi chỉ nghe kể lại.
+0 chieu: Nắng xiên thế này chỉ kéo dài mười một phút. Cậu đứng che mất hai phút rồi.
+0 toi: Đèn dầu, rượu nếp, toan trắng. Thế là đủ sống qua mùa.
+0 mua: Cậu có để ý không, mưa làm mọi thứ có viền.
+0 ha: Cả làng xanh. Tôi hết sạch màu xanh từ giữa tháng.
+0 dong: Vẽ tuyết rẻ nhất. Để giấy trắng là xong.
+3: Tôi vẽ một cô gái suốt hai năm. Cô ấy hỏi sao bức nào em cũng buồn. Thì… tôi vẽ tôi đấy chứ.
+6: Có người trả giá cao cho bức "Ruộng sớm". Tôi không bán. Trong đó có cái mũ của cậu.
+8: Ai cũng hỏi tôi bao giờ vẽ xong. Cậu hỏi tôi vẽ có vui không. Khác nhau nhiều lắm.
+thich ~cuoi: Màu này! Đừng nói gì hết, để tôi nhìn đã.
+ghet: Về bố cục thì được. Về mọi thứ khác thì không.
+
+@ong_thuan
+gap ~cuoi: Cháu về được là ông mừng. Có gì chưa rõ cứ tìm ông, nhà ông cửa mở suốt.
+0: Ba năm nghe dài, chứ mùa vụ nó cuốn đi nhanh lắm. Cháu cứ làm từng luống một.
+0 sang: Sáng ông đi một vòng làng. Hỏi thăm mỗi nhà một câu là vừa hết buổi.
+0 chieu: Cháu xem bảng tin chưa? Ai mất gì, ai cần gì, sắp có chuyện gì, dán ở đó cả.
+0 mua ~cuoi: Người ta hay chúc "mưa thuận gió hòa". Ông nghe cứ như gọi tên hai vợ chồng ông.
+0 ha: Mùa này hay có bão. Nghe ti vi báo thì chằng chống cẩn thận cháu nhé.
+0 dong: Cuối năm họp làng, ông sẽ khoe ruộng nhà cháu. Nhớ để ông có cái mà khoe.
+0 dau_game: Mấy hôm đầu đừng ham. Chín ô củ cải tưới cho đều còn hơn chín mươi ô bỏ khát.
+0 moi_ngat ~gian: Nghe nói cháu ngất phải khiêng vào phòng khám? Đất nó đợi được, người thì không. Nhớ lấy.
+0 giau: Hàng nhà cháu gửi đi, trên huyện người ta hỏi tên làng mình đấy. Ông nói to lắm: làng Heo May!
+cn: Chủ nhật ông ra đền thắp hương rồi ngồi đình. Việc làng không có ngày nghỉ, nhưng có ngày làm chậm.
+3: Cái giếng nhà cháu là ông với ông nội cháu đào. Đào ba ngày, cãi nhau ba ngày, uống nước ba mươi năm.
+6: Có người muốn mua lại đất nhà cháu. Ông chưa gật. Đất ấy phải có người thương nó mới giữ được.
+8 ~cuoi: Ông già rồi, cũng tính xem mai này ai thay ông. Thôi, nói thế thôi, cháu cứ lo củ cải đi đã.
+thich ~cuoi: Quý hóa quá. Làng mình có cháu là có phúc.
+ghet: Cảm ơn cháu… Ông xin phép để bà nhà ông xử lý cái này.
+
+@ba_hoa
+gap: Cháu {ten} phải không? Bà ghi tên cháu vào sổ làng rồi. Trang 214, ngay dưới tên ông nội cháu.
+0: Sổ làng ghi đủ cả: ai sinh, ai cưới, năm nào lụt, con trâu nào thắng giải.
+0 sang: Chữ bà bé vì giấy thì quý mà làng thì lắm chuyện.
+0 mua: Có năm mưa hai mươi mốt ngày liền. Trang ấy còn ố nước đây này. Hôm nay đã thấm gì.
+0 xuan ~cuoi: Mùa xuân sổ dày nhất. Trẻ con toàn đẻ mùa này.
+0 dong: Cuối năm bà đọc lại sổ, năm nào cũng có người nói "năm nay rét nhất".
+0 chieu: Bà ra gốc đa nghe chuyện rồi về chép. Cô Vung kể thì bà chia ba, chị Mõ kể thì bà chia hai.
+3: Trong sổ có một dòng bà nhớ mãi: "Mùa thu, ông Lành cho cả làng mượn trâu, không lấy thóc."
+6: Cháu cứ sống tử tế. Bà chỉ viết được những gì có thật, không thêm vào được đâu.
+8 ~cuoi: Trang của cháu sắp hết chỗ rồi. Bà phải dán thêm tờ nữa.
+thich ~cuoi: Đẹp quá. Bà ép một ít vào sổ nhé, trang hôm nay.
+ghet: Bà sẽ không ghi chuyện này vào sổ. Coi như bà nể cháu.
+
+@thay_nghien
+gap: Anh học trò nào đấy? À, cháu ông Lành. Ông Lành chữ xấu nhưng bụng tốt. Ngồi thẳng lưng lên con.
+0: Tiên học lễ, hậu học văn. Làm ruộng thì tiên nhổ cỏ, hậu mới gieo hạt. Đạo lý như nhau cả.
+0 sang: Thời giờ là vàng bạc. Lạ một điều, hễ con bước vào nhà là thầy thấy kim đồng hồ đứng im.
+0 chieu: Thầy ra gốc đa dạy ông Đấu đánh cờ. Ông ấy thì nói là ông ấy dạy thầy.
+0 mua: Nghe mưa đọc sách là cái thú của bậc quân tử. Dột thì không thú lắm.
+0 thu: "Thu ăn măng trúc, đông ăn giá." Cụ Trạng viết thế gần năm trăm năm rồi, đem ra ăn vẫn đúng.
+0 dong: Tay cóng không cầm bút được, thầy đọc thuộc lòng cho đỡ quên.
+0 ~gian: Bọn trẻ bây giờ viết chữ như gà bới. Mà gà nhà cô Mơ bới còn có hàng lối.
+3: Cô Thư là học trò giỏi nhất của thầy. Cũng là đứa hay cãi thầy nhất. Hai việc ấy đi với nhau.
+6: Thầy có sáu trăm học trò. Đứa làm quan, đứa đi buôn. Về làm ruộng thì con là đứa đầu tiên.
+8: Lại đây thầy bảo. Hơn nhau không phải ở bao nhiêu mẫu ruộng, mà ở chỗ tối ngủ có yên không.
+thich ~cuoi: Của một đồng, công một nén. Con có lòng, thầy nhận.
+ghet ~gian: Thầy không nhận thứ này. Con về nghĩ, mai nói lại cho thầy nghe vì sao.
+
+@thien
+gap: Cậu là chủ nông trại mới? Tôi là Thiện, bác sĩ. Mong là ít gặp cậu. Ý tôi là… ở phòng khám.
+0: Thấy hoa mắt, nặng chân thì về nghỉ. Ngất ngoài ruộng thì tôi phải khiêng, mà cậu nặng lắm.
+0 sang: Cậu ăn sáng chưa? Tôi thì chưa. Cậu đừng bắt chước tôi.
+0 met_moi ~ngac: Đứng yên đó. Mắt trũng, môi khô. Về ngủ ngay, lệnh bác sĩ đấy.
+0 moi_ngat: Mạch ổn rồi. Nhưng cậu mà vào đây lần nữa thì tôi dán hình cậu lên tường, làm gương cho cả làng.
+0 chieu: Mỗi chiều tôi đi dạo mười lăm phút. Phải ghi vào lịch hẳn hoi, không thì tôi quên.
+0 mua: Dầm mưa thì mau mệt lắm. Cảm lạnh không chết ai, nhưng làm tôi bận.
+0 dong: Mùa này nửa làng ho, nửa còn lại sắp ho.
+t4: Thứ Tư tôi vào rừng hái thuốc với bà Gừng. Nói đúng hơn là bà ấy hái, tôi nghe mắng.
+3: Ngày đầu về đây tôi run hơn cả bệnh nhân. Bà Gừng đưa cho cốc nước gừng, bảo "chú mày còn xanh lắm".
+6 ~ngai: Thư viện có quyển sách tôi mượn ba lần rồi. Không phải tại sách hay… Thôi, cậu đừng hỏi.
+8: Cả làng này chỉ có cậu hỏi tôi "hôm nay bác sĩ có mệt không". Cảm ơn cậu.
+thich ~cuoi: Đúng thứ tôi cần. Cậu chu đáo hơn cả bệnh án.
+ghet: Thứ này tôi phải khuyên cậu đừng dùng. Cả cậu lẫn tôi.
+
+@co_cuc
+gap: Em là người mới đấy hả? Cô là Cúc, y tá. Đưa tay cô bắt mạch nào. … Ổn, hơi thiếu ngủ. Ai mới về làng cũng thiếu ngủ.
+0 ~cuoi: Cô tiêm không đau đâu. Cả làng đều nói thế, sau khi khóc xong.
+0 sang: Bác sĩ Thiện lại bỏ bữa. Cô đặt bát cháo lên chồng hồ sơ, không ăn thì khỏi mở hồ sơ.
+0 met_moi ~gian: Này, nhìn em như cái khăn vắt ấy! Đi ngâm suối nóng ngay cho cô!
+0 mua: Nhớ lau khô tóc. Cô nói một lần thôi, lần hai là cô cầm kim ra nói.
+0 ha: Say nắng là chuyện không đùa được. Đội mũ, uống nước, vào bóng râm. Nhắc lại cô nghe xem.
+0 dong: Cô trồng cúc ở cửa sổ phòng khám. Người ốm nhìn thấy hoa là đỡ ho một nửa.
+3: Cô biết bác sĩ Thiện để ý ai. Cả làng biết. Mỗi cậu ấy tưởng là không ai biết.
+6: Làm y tá vui ở chỗ được thấy người ta khỏe lên. Em cũng thế, mỗi hôm ruộng xanh thêm một tí.
+8: Cô không có em trai. Mà nếu có thì chắc cô cũng mắng nó y như mắng em.
+thich ~cuoi: Ôi xinh thế! Em mà khéo thế này thì mấy cô trong làng khổ rồi.
+ghet: Cái này á? Để cô khử trùng tay đã.
+
+@ba_gung
+gap ~gian: Hừm. Lưỡi đâu, thè ra bà xem. … Nóng trong, ngủ muộn, hay nghĩ. Gặp bà Gừng là đúng rồi đấy.
+0: Thuốc tây thuốc nam gì thì cũng phải ngủ đủ. Thằng Thiện kê đơn thế, mà nó có ngủ đâu.
+0 sang: Lá thuốc hái lúc sương chưa ráo mới có vị. Trưa mới đi hái thì chỉ được bó rau.
+0 xuan: Xuân có ngải cứu non. Ăn với trứng, bổ đầu. Cháu cần đấy.
+0 ha: Rau má, lá vối. Khỏi cần quạt.
+0 thu: Nấm hương đẹp. Nấm đỏ cũng đẹp, mà đẹp kiểu ấy thì đừng có dại.
+0 dong: Gừng, gừng, và gừng. Gọi tên bà ba lần là đủ hết rét.
+0 mua: Khớp bà đau từ hôm qua, bà biết mưa rồi. Cái ti vi nó học bà đấy.
+0 moi_ngat ~gian: Ngất hả? Bà nghe rồi. Còn trẻ mà phí sức như thế thì già lấy gì mà dùng!
+3: Con Dẻ trèo núi hái thuốc giỏi lắm. Bà đang dạy nó. Dạy kiểu bà là mắng.
+6: Thằng Thiện khá đấy. Bà mắng nó vì nó khá. Đứa dở thì mắng làm gì cho tốn hơi.
+8: Bà có ba thang thuốc quý, để dành cho ba người. Cháu là người thứ ba. Mong là đừng phải dùng.
+thich ~cuoi: Hừ. Đúng loại bà cần. Cháu tinh mắt đấy.
+ghet ~gian: Đồ ngọt, đồ lạnh, hỏng hết tì vị! Cầm về!
+
+@ba_to
+gap: Lại gần đây cho bà nhìn. Mắt bà nhìn sợi tơ thì rõ, nhìn người thì mờ.
+0: Một cái kén kéo được nghìn sải tơ. Kiên nhẫn như con tằm thì việc gì cũng xong.
+0 chieu: Chiều bà ra gốc đa ngồi. Nghe chuyện làng cũng như kéo tơ, phải gỡ từng mối.
+0 mua: Trời nồm sợi nó dính. Bà ngồi đợi nắng, vội cũng chẳng được.
+0 xuan: Lộc dâu non là lúc tằm ăn khỏe, nghe rào rào như mưa.
+0 dong: Áo lụa mặc trong cùng mới biết ấm. Của tốt hay nằm chỗ người ta không thấy.
+3: Con Chàm ít nói từ bé. Nó không buồn đâu, nó đang nghe đấy.
+6: Ông nhà bà ngày xưa tặng bà cái trâm gỗ. Gãy ba lần, vá ba lần. Vẫn cài.
+8 ~cuoi: Lúc nào cháu cưới vợ, bà dệt cho tấm lụa. Tơ bà để sẵn rồi, đừng để bà đợi lâu.
+thich ~cuoi: Quý quá cháu ạ. Bà để ngay đầu giường.
+ghet: Thứ này bẩn tơ của bà mất. Mang ra ngoài đi cháu.
+
+@co_lua
+gap: Khoan, đứng yên. … Vai trái thấp hơn vai phải, tay áo dài hai phân. Cô là Lụa, thợ may. Cháu vừa được đo rồi đấy.
+0: Quần áo cháu mặc, cô nhìn mà ngứa kim.
+0 trua ~gian: Cả làng đặt áo cùng một lúc, xong cả làng giục cùng một lúc!
+0 chieu: Cô đi dạo để xem người ta mặc gì. Đi một vòng về là đau đầu.
+0 mua: Nghe mưa đạp máy khâu, nhịp nào ra nhịp ấy.
+0 xuan: Đầu xuân ai cũng muốn áo mới. Bà Ngân thì bốn mùa đều là đầu xuân.
+0 ha: Nóng thì mặc lụa, mặc đũi. Đừng có cởi trần ra đường.
+0 dong: Cô may áo bông cho bọn trẻ. Đứa nào cũng lớn nhanh hơn kim của cô.
+3: Chú Kéo bên tiệm tóc cũng nhận may. May gì mà ống thấp ống cao. Ai hỏi thì nhớ nói là cô Lụa nhé.
+6: Dáng cháu dạo này chắc ra rồi. Làm ruộng đúng là đẹp vai. Cô nói theo nghề thôi.
+8: Cô cắt sẵn một bộ áo dài nam, đúng số đo của cháu. Ngày nào cháu cần thì ngày đó có.
+thich ~cuoi: Chà, chất này, màu này! Cháu có mắt đấy!
+ghet ~ngac: Trời ơi, dính vào vải là cô khóc! Cất ngay!
+
+@chi_tam
+gap: Suỵt… tằm đang ngủ. … Chị cũng đang ngủ. Chị là Tằm. Tên thật đấy.
+0: Tằm ăn ba hôm, ngủ một hôm. Chị thấy lịch đó rất hợp lý.
+0 trua: Cho ăn nửa đêm, cho ăn ba giờ, cho ăn sáu giờ. Nuôi con mọn cũng chỉ đến thế.
+0 chieu: Hái đầy một gùi lá dâu mà sáng mai lại hết veo.
+0 mua: Lá ướt thì phải lau từng lá một. Tằm ăn lá ướt là đau bụng.
+0 xuan ~cuoi: Dâu ra lộc rồi! Chị nghe thấy cả nong tằm reo lên.
+0 dong ~cuoi: Đông không có dâu, trứng tằm ngủ. Chị được ngủ theo. Mùa chị yêu nhất.
+3: Có người hỏi chị không sợ sâu à. Nó không phải sâu. Nó là bướm chưa tới giờ.
+6: Chị thức khuya nên hay thấy đèn nhà em. Ngủ sớm đi, chị ngủ hộ em không nổi đâu.
+8 ~cuoi: Chị đặt tên một con tằm theo tên em. Nó ăn khỏe nhất nong.
+thich ~cuoi: Ôi, chị tỉnh cả ngủ! Cảm ơn em nhé.
+ghet: Mùi này tằm nó ngất mất. Em mang ra xa giúp chị.
+
+@phi
+gap ~cuoi: A, nông trại ông Lành có người ở rồi! Vậy là hòm thư có việc làm. Tôi là Phi, đưa thư, hai chân này là ngựa của làng!
+0 sang: Sáng nào tôi cũng ghé nhà cậu đầu tiên. Không có thư tôi cũng ghé, cho khỏi lệch nhịp chân.
+0: Một ngày tôi đi mười bốn cây số. Dép mòn một tháng một đôi. Chú Trạm bắt tôi điền đơn xin dép.
+0 trua ~ngai: Trưa tôi ghé tạp hóa… mua nước. Hôm qua mua ba lần. Khát thôi.
+0 mua: Mưa thì thư cất trong áo. Người ướt được, chữ ướt là mất.
+0 ha ~cuoi: Có quả dưa leo mát là tôi chạy thêm được hai vòng làng!
+0 thu: Mùa này thư nhiều. Gió lạnh là người ta nhớ nhau.
+0 dong: Tuyết rơi, dấu chân tôi vòng quanh làng thành cái nơ. Đứng trên núi nhìn là thấy.
+cn: Được nghỉ mà chân nó cứ đòi đi. Đi không có thư, thấy như mặc thiếu áo.
+3: Có lá thư không đề tên người nhận, tôi giữ ba năm rồi. Chữ đẹp lắm. Chắc người ta không dám gửi.
+6: Mận hay hỏi tôi chuyện ngoài làng. Tôi đi có mười bốn cây số, mà phải kể như đi nghìn dặm.
+8: Cậu là người nhận thư mà hỏi "đi đường có mệt không". Cậu biết bao nhiêu người hỏi câu đó không? Một.
+thich ~cuoi: Tiếp sức! Tôi chạy thêm được năm cây nữa!
+ghet: Nặng quá, tôi còn phải chạy mà. Cậu giữ đi.
+
+@chu_tram
+gap: Họ tên, địa chỉ, nghề nghiệp. … Xong. Chú là Trạm, trưởng bưu trạm. Cháu vừa được lập hồ sơ.
+0: Thư thường ba ngày, thư nhanh hai ngày rưỡi. Nửa ngày kia là chú đóng dấu.
+0 sang: Dấu phải đóng thẳng. Dấu mà lệch là người ta đọc thư cũng thấy lệch.
+0 chieu: Hết giờ làm việc. Nói chuyện riêng thì được. Chuyện riêng hôm nay là: trời đẹp.
+0 mua: Mưa là lý do chậm thư số ba. Có mẫu đơn cả.
+0 dong: Chú vừa dán thông báo: trẻ con gửi thư cho người tuyết cũng phải dán tem.
+cn: Chủ nhật bưu trạm nghỉ. Cháu gõ cửa chú vẫn ra, nhưng ra với tư cách hàng xóm.
+3: Thằng Phi lanh lẹ nhưng ẩu. Nó đưa nhầm thư tình vào nhà ông Đấu. Ông ấy đánh cờ thua nguyên tuần.
+6: Con gái chú lấy chồng xa. Thư nó gửi, chú tự đóng dấu, tự đưa cho chú, tự ký nhận. Đàng hoàng.
+8 ~cuoi: Đơn xin làm người nhà. Không có mẫu đó, chú vừa nghĩ ra. Thôi, coi như đã duyệt.
+thich ~cuoi: Chú xin ký nhận. Hàng tốt, không móp méo.
+ghet: Trả lại người gửi.
+
+@chu_keo
+gap ~ngac: Ối giời ơi, ai cắt tóc cho cháu thế? Kéo rỉ à? Chú là Kéo, cắt tóc, may đo. Ngồi xuống chú sửa!
+0: Kiểu tóc này ba năm nữa ở phố mới có. Làng mình đi trước thời đại là nhờ chú.
+0 sang: Buổi sáng tay chú còn lạ kéo. Muốn cắt thì chiều hẵng tới.
+0 chieu: Khách ngồi lên ghế này là kể hết. Chú biết nhiều hơn cô Vung, mà chú không nói. Chú chỉ gật.
+0 mua: Trời ẩm tóc xù. Cả làng như đàn cừu.
+0 ha ~cuoi: Hè cắt ngắn cho mát. Ông Từ hỏi chú có giảm giá không. Ông ấy có sợi nào đâu!
+0 dong ~buon: Đông ai cũng để tóc dài. Chú đói.
+t3: Thứ Ba nghỉ, chú ra bến ngồi. Gió biển nó sấy tóc miễn phí.
+3: Cô Lụa chê chú may ống thấp ống cao. Ấy là mốt! Đời này ít người hiểu mốt.
+6: Chú cắt tóc cho ông nội cháu lần cuối. Ông bảo "cắt gọn thôi, mai tôi còn ra ruộng".
+8 ~cuoi: Đầu cháu thì chú cắt không lấy tiền. Coi như biển quảng cáo đi lại trong làng.
+thich ~cuoi: Quá sang! Quá hợp! Cháu có gu rồi đấy!
+ghet: Thô. Thô lắm. Cháu làm hỏng cả không khí tiệm chú.
+
+@ong_tu
+gap: Cháu mới về à? Đất cũ đón người mới. Vào thắp nén hương, báo với các cụ một câu.
+0: Ông quét sân ba mươi năm. Lá vẫn rụng. Ông vẫn quét. Chưa bên nào chịu thua.
+0 sang: Người ta tới cầu được mùa, cầu được vợ. Chẳng ai cầu cho cái lưng của ông.
+0 chieu: Nghe chuông thì đứng lại một nhịp. Không phải để khấn đâu, để thở.
+0 mua: Mưa là trời cũng quét sân đấy.
+0 thu: Gió heo may qua đền trước rồi mới xuống làng. Ông biết trước mọi người chừng mười phút.
+0 dong: Cả cái đền này một lò than với ông. Thế mà ấm.
+3: Suối trong rừng có vị thần nữ. Người ta kể thế. Ông chỉ biết là thả quả xuống đấy, quả không nổi lên.
+6: Ông nội cháu mỗi năm lên đây một lần, khấn đúng một câu: "Cho thằng cháu nó muốn về."
+8 ~cuoi: Cháu chẳng cần khấn gì nữa đâu. Ngồi đây với ông một lúc là được.
+thich ~cuoi: Lành thay. Ông đặt lên bàn thờ trước đã, rồi ông ăn.
+ghet: Cái này các cụ không dùng. Ông cũng không.
+
+@ba_voi
+gap: Ngồi xuống đây cháu. Nước vối vừa ủ. Khách mới bà rót đầy, khách quen bà rót tràn.
+0: Cái chõng này ba đời chủ rồi. Chuyện làng nghe từ đây, khỏi cần báo.
+0 sang: Sáu giờ kém mười bà đã ngồi đây. Cây đa nó quen, hôm nào bà trễ là nó rụng lá.
+0 trua: Uống ngụm nước đi. Khát mà đợi tới nhà mới uống là dại.
+0 chieu: Chiều là đông nhất. Người ngoài ruộng về, người ngoài biển về, ngồi lẫn vào nhau.
+0 mua ~buon: Mưa bà không dọn hàng được, nhớ cái gốc đa quá.
+0 ha: Nắng này bán hết ba ấm. Riêng chú Tỉnh uống một ấm, giải rượu.
+0 dong: Cốc nước nóng ôm hai tay. Uống hay không kệ, ôm đã.
+3: Ông nội cháu ngồi đúng chỗ này, ngày nào cũng một cốc, để lại hai xu. Một xu nước, một xu trò chuyện.
+6: Ai buồn thì bà không hỏi. Bà rót thêm nước. Một lúc là họ tự kể.
+8 ~cuoi: Cháu là khách rót tràn cốc của bà rồi đấy. Cả làng mới có bảy người thôi.
+thich ~cuoi: Quý quá. Ngồi đây ăn với bà, ăn một mình buồn lắm.
+ghet: Thứ này nóng cổ. Uống nước vối đi cho mát, cháu.
+
+@canh
+gap ~ngac: Đứng lại! Ai đó? … À, ban ngày mà. Anh quen miệng. Anh là Canh, tuần làng.
+0: Làng mình yên lắm, hai năm mất đúng một con gà. Mà con gà đó nó tự đi.
+0 sang: Anh mới ngủ được ba tiếng. Em nói nhỏ thôi.
+0 chieu: Sắp tới ca. Đèn pin, gậy, củ tỏi. Tỏi… để ăn với mì.
+0 toi ~ngac: Em có nghe tiếng gì sau gốc đa không? Không hả? Vậy em đi với anh tới đầu ngõ nha. Cho vui.
+0 mua: Đêm mưa là cực nhất. Bóng cây nào cũng giống người đứng.
+0 ha: Lần đầu thấy đom đóm bay cả đàn, anh chạy một mạch về nhà. Kể cho em cười thôi đó.
+0 dong: Đêm đông đi một vòng làng, râu đóng băng. Anh đâu có râu. Vậy mà nó đóng.
+3: Đi tuần mà sợ ma thì ai cũng cười. Nhưng đêm nào anh cũng đi mà. Vậy là gan chớ, phải không?
+6: Em hay về khuya. Đi ngang ruộng em anh soi đèn thêm một vòng. Không có gì đâu, quen chân thôi.
+8: Nửa đêm có chuyện gì thì em la tên anh trước nha. Anh sợ, nhưng anh sẽ tới.
+thich ~cuoi: Cái này cứu anh cả ca đêm! Em là ân nhân!
+ghet: Anh cầm cái này đi tuần thì trộm nó cười anh mất.
+
+@mo_
+gap ~cuoi: CỐC CỐC CỐC! TIN MỚI! NÔNG TRẠI ÔNG LÀNH CÓ NGƯỜI VỀ! … Chị rao em đó. Chị là Mõ.
+0: Tin hôm nay: bà Đong mất cái rổ, cô Vung thấy cái rổ, hai bên đang thương lượng.
+0 sang ~cuoi: CỐC CỐC! Dậy đi cả làng! … Ủa, dậy hết rồi hả?
+0 chieu: Chị nói nhỏ được mà. Nè: NHỎ NÈ. Nghe không?
+0 mai_bao ~ngac: TIN GẤP! MAI BÃO! Cột thuyền, chống mái, gặt lúa! Em còn đứng đó hả?
+0 mua: Mưa thì mõ ướt, kêu bẹp bẹp. Mất oai ghê.
+0 ha: Tin nóng: trời nóng.
+0 dong: Khản tiếng rồi… Bà Gừng cho uống nước gừng, giờ giọng chị vừa khản vừa cay.
+0 sau_bao: TIN SAU BÃO: người đủ, nhà còn, ba cái nón bay sang xóm bên!
+0 moi_ngat: TIN NÓNG: có người ngất ngoài ruộng! … Chị không nói tên đâu. Chị chỉ nhìn em thôi.
+3: Hai vợ chồng chị, chị kêu ban ngày, anh Canh kêu ban đêm. Con mèo là đứa khổ nhất.
+6: Chuyện gì chị cũng rao, nhưng ai khóc thì chị không rao. Nghề nào cũng có luật.
+8 ~cuoi: Hôm nào em có tin vui thì báo chị đầu tiên nha! Chị rao cho tới khi tỉnh bên nghe thấy!
+thich ~cuoi: TIN VUI! CHỊ ĐƯỢC TẶNG QUÀ! CỐC CỐC CỐC!
+ghet ~gian: Tin buồn: chị không thích cái này.
+
+@co_que
+gap: Cô biết cháu sẽ tới. … Không phải bói đâu, chị Mõ rao từ sáng.
+0: Quẻ hôm nay: hướng đông có nước, hướng tây có đất. À, đó là cái làng.
+0 sang: Sáng sớm chớ hỏi chuyện tình duyên. Sao còn chưa rửa mặt.
+0 chieu: Cô thấy trong tay cháu có… cục chai. Số làm lụng. Số này không nghèo được.
+0 toi: Đêm nay sao Khuê sáng. Người đi xa sẽ nhớ nhà.
+0 mai_mua: Quẻ nói mai có mưa. Ti vi cũng nói. Nhưng quẻ nói trước nhé.
+0 mua: Cô có nói hôm nay mưa chưa? Nói rồi. Cô luôn nói rồi.
+0 dong: Cô thấy màu trắng. Rất nhiều màu trắng. À, cửa sổ mở.
+0 giau: Cung tài lộc của cháu sáng choang. Cô nhìn mà phải nheo mắt.
+3: Nói thật nhé, mười quẻ cô đúng ba. Riêng quẻ "hôm nay chú Tỉnh say" thì đúng mười.
+6 ~ngac: Khoan. Lần này cô thấy thật. Có một người đang nghĩ về cháu, ngay lúc này. … Không, cô không đùa.
+8 ~cuoi: Cô rút cho cháu ba lá, lá nào cũng là mặt trời. Trộn lại, vẫn ra mặt trời.
+thich ~cuoi: Vũ trụ bảo cô nhận. Cô nghe lời vũ trụ.
+ghet: Khí của vật này xấu lắm. Cháu đem chôn hướng tây bắc giùm cô.
+
+@chu_tinh
+gap ~cuoi: Ô, hai anh em nhà nào đây? … Có một người à? Chú là Tỉnh. Hôm nay chú hơi… trái tên.
+0: Chú không say. Cái đất nó đi trước đấy chứ.
+0 sang: Sáng nay chú tỉnh. Cháu nhìn cho kỹ, hiếm lắm đấy.
+0 chieu: Một chén là người. Hai chén là tiên. Ba chén… là nợ cô Vung.
+0 toi ~cuoi: Trăng kìa. Hai mặt trăng luôn. Làng mình sang thật.
+0 mua: Trời uống nhiều quá nó đổ ra đấy.
+0 ha: Nóng thì uống rượu ướp lạnh, lạnh thì uống rượu nóng. Chú là người biết tùy mùa.
+0 dong: Cô Quẻ khóa tủ rượu rồi. Chú ngồi nghĩ về cuộc đời. Dài quá.
+3: Hồi trẻ chú là thợ khắc đá giỏi nhất vùng. Cái bia ngoài đình là chú khắc. Chữ "Heo May", nét nào cũng thẳng.
+6 ~buon: Chú uống vì có chuyện không quên được. Uống vào vẫn không quên, chỉ là… nó mờ hơn.
+8: Hôm nay chú uống có một chén. Chú hứa với cháu rồi mà. Cháu không nhớ hả? Chú nhớ.
+thich ~cuoi: Cháu ơi! Cháu là người tốt! Cả hai cháu đều là người tốt!
+ghet: Cái này làm chú tỉnh. Cất đi.
+
+@ong_hao
+gap ~gian: Cậu là cháu lão Lành? Đất ấy ông trả giá ba lần rồi. Ba năm nữa cậu chán thì nhớ tìm ông trước.
+0: Đồng tiền đi liền khúc ruột. Cậu đứng gần ruột ông quá đấy.
+0 sang: Nhà ông có bảy cái đồng hồ. Cái nào cũng báo rằng thời giờ của ông đắt hơn của cậu.
+0 chieu: Sân đình này ông góp mười hai viên gạch, có khắc tên. Cậu đang giẫm lên đấy.
+0 mua ~gian: Mưa làm ướt hàng rào mới sơn. Ông sẽ gửi đơn.
+0 ha: Quạt nhà ông chạy bằng tiền. Nên ông tắt.
+0 dong: Lạnh thì mặc thêm áo. Đốt củi là đốt tiền.
+0 giau: Nghe nói vụ này cậu bán được khá? Hừm. Ăn may. Ăn may ba vụ liền thì vẫn là ăn may.
+3: Năm đói, lão Lành cho ông mượn một đấu gạo. Ông trả gấp đôi, lão không lấy. Bực mình tới giờ.
+6: Cậu đừng tưởng ông ghét cậu. Ông ghét cả làng. Cậu thì ghét ít hơn.
+8: Chuyện mua đất… thôi, ông rút lại. Cậu giữ đi. Nhìn nó xanh, ông cũng đỡ ngứa mắt.
+thich ~ngac: Ồ. Ồ! Cậu muốn gì? Không muốn gì à? … Lạ thật. Cho mà không muốn gì.
+ghet ~gian: Thứ này mà cũng mang đến cửa nhà ông? Người làm đâu! … À, ông cho nghỉ hết rồi.
+
+@ba_ngan
+gap ~ngac: Ôi, cậu là nông dân à? Cô tưởng nông dân phải già hơn. Đứng xa chút nhé, giày cô mới.
+0: Vòng này mua ở phố, nhẫn này mua ở phố. Cô cũng ở phố… à không, cô đẻ ở đây. Cậu quên câu đó đi.
+0 trua: Tiệm vải làng này có ba màu: nâu, nâu đậm, và Chàm.
+0 chieu: Chú Kéo bảo kiểu tóc này trẻ ra mười tuổi. Cô trả tiền đủ mười tuổi ấy rồi.
+0 mua ~gian: Cô ghét mưa. Phấn nó trôi.
+0 ha: Nắng thế này cô chỉ đeo ngọc ban đêm, cho chồng xem. Ông ấy nhìn rồi hỏi "hết bao nhiêu".
+0 dong: Áo lông này ấm lắm, mỗi tội chẳng ai khen.
+3: Nói nhỏ, ông Hào giấu tiền dưới viên gạch thứ ba. Cô biết. Cô chỉ lấy tiền lẻ thôi.
+6: Hồi con gái cô bán trà đá ở bến xe. Đừng nói ai biết. Mà thật ra… vui hơn bây giờ.
+8 ~cuoi: Cậu là người đầu tiên khen cô mà không nhìn cái vòng. Cô nhớ đấy.
+thich ~cuoi: Ôi trời đất ơi! Cậu có mắt thẩm mỹ hơn cả phố!
+ghet ~gian: Cậu… cậu đưa cô CÁI GÌ đây?
+
+@kim
+gap: Anh là ai? Nông dân hả? Nhà tôi có ti vi màu đấy. Nhà anh có không?
+0: Cha tôi bảo chơi với ai cũng được, miễn nhà có gạch. Nhà anh có gạch không?
+0 trua: Tôi mới ngủ dậy. Đừng nhìn, người thành phố cũng ngủ giờ này.
+0 chieu: Tôi ra đây hóng mát thôi. Không phải đợi ai rủ chơi đâu.
+0 mua ~buon: Chán. Nhà rộng mà chẳng có gì. Có bảy cái đồng hồ, cái nào cũng kêu tích tắc.
+0 ha: Tôi không biết bơi. Đã sao. Nhà tôi có bồn tắm.
+0 dong: Đôi găng này bằng da đấy. … Cho anh mượn một chiếc nè. Một chiếc thôi.
+3: Thằng Bê mời tôi đi tắm trâu. Tôi bảo bẩn. Tối về tôi nghĩ mãi, không biết tắm trâu thì vui thế nào.
+6 ~ngai: Hôm qua tôi cuốc thử một ô đất sau nhà. Phồng tay. Đừng kể cha tôi. Mà… hạt củ cải gieo sâu bao nhiêu vậy anh?
+8 ~cuoi: Củ cải của tôi lên rồi! Ba cây! Sáng nào tôi cũng tưới. Anh là người đầu tiên tôi khoe đó.
+thich ~cuoi: Cũng… tạm được. Tạm được thôi. Tôi cất vào tủ kính.
+ghet: Đồ nhà quê. … Xin lỗi, tôi quen miệng.

@@ -157,6 +157,50 @@ KS_LEG1 = g("""
 .....#88#..#89#.......
 ......##....##........
 """)
+# poses of the player: 3 arms up, 4 blow or push forwards
+F_TOP3 = g("\n".join(["......#22222222#......"]*5+["......#22222233#......"]))
+F_TOP4 = g("""
+.....##11222233##.....
+....#112222222233#....
+....#112222222233#....
+....#11#ssss#2233#....
+.....##.sSSs.###......
+......#22222233#......
+""")
+S_TOP3 = g("\n".join(["......##112223##......"]+["......#122222233#....."]*5))
+S_TOP4 = g("""
+......##112223##......
+...###1122222233#.....
+..#ss112222222333#....
+..#sS#122222233##.....
+...##.#22222233#......
+......#222222233#.....
+""")
+B_TOP4 = g("""
+.....##11222233##.....
+....#112222222233#....
+....#112222222233#....
+....#112222222233#....
+.....##22222233##.....
+......#22222233#......
+""")
+TAY = """
+.##.
+#ss#
+#sS#
+#12#
+#12#
+#122
+.#22
+..##"""
+TAY_NGANG = """
+.##...
+#ss#..
+#sS#..
+.#12#.
+.#122#
+..#22#
+...##."""
 HEADW = {9: (7, 14), 10: (6, 15), 11: (5, 16), 19: (5, 16), 20: (6, 15), 21: (8, 13)}
 def hm(y): return HEADW.get(y, (4, 17)) if 9 <= y <= 21 else None
 class Grid:
@@ -400,12 +444,14 @@ def them_hang(q, at, n):
         elif y <= at+n: o[x, y-n] = c
     return o
 def frame(p, d, f):
-    kid = p.get('age') == 'tre'; robe = p.get('ao') in ('ao_dai', 'the', 'yem') or p.get('vay'); gr = Grid(); s = p.get('toc', 'dai' if p.get('sex', 'nu') == 'nu' else 'ngan_nam'); bob = 1 if f else 0; hy = (5 if kid else 0)
+    kid = p.get('age') == 'tre'; robe = p.get('ao') in ('ao_dai', 'the', 'yem') or p.get('vay'); gr = Grid(); s = p.get('toc', 'dai' if p.get('sex', 'nu') == 'nu' else 'ngan_nam'); bob = 1 if f in (1, 2, 4) else 0; hy = (5 if kid else 0)
     H_ = Grid(); 
     if p.get('hat') != 'moqua': extras_behind(H_, s, d)
-    top, leg = {('trai', 0): (S_TOP, S_LEG), ('trai', 1): (S_TOP1, S_LEG1), ('trai', 2): (S_TOP2, S_LEG1)}.get((d, f), ((F_TOP, F_LEG), (F_TOP1, F_LEG1), (F_TOP1, F_LEG1))[f])
-    if robe and not kid: leg = {('trai', 0): S_ROBE, ('trai', 1): S_ROBE1, ('trai', 2): S_ROBE1}.get((d, f), (F_ROBE, F_ROBE1, F_ROBE1)[f])
-    if kid: top, leg = {('trai', 0): (KS_TOP, KS_LEG), ('trai', 1): (KS_TOP1, KS_LEG1), ('trai', 2): (KS_TOP1, KS_LEG1)}.get((d, f), ((K_TOP, K_LEG), (K_TOP1, K_LEG1), (K_TOP1, K_LEG1))[f])
+    top, leg = {('trai', 0): (S_TOP, S_LEG), ('trai', 1): (S_TOP1, S_LEG1), ('trai', 2): (S_TOP2, S_LEG1)}.get((d, f), ((F_TOP, F_LEG), (F_TOP1, F_LEG1), (F_TOP1, F_LEG1))[min(f, 2)])
+    if f == 3: top, leg = (S_TOP3 if d == 'trai' else F_TOP3), (S_LEG if d == 'trai' else F_LEG)
+    if f == 4: top, leg = {'trai': S_TOP4, 'len': B_TOP4}.get(d, F_TOP4), (S_LEG1 if d == 'trai' else F_LEG)
+    if robe and not kid and f < 3: leg = {('trai', 0): S_ROBE, ('trai', 1): S_ROBE1, ('trai', 2): S_ROBE1}.get((d, f), (F_ROBE, F_ROBE1, F_ROBE1)[min(f, 2)])
+    if kid: top, leg = {('trai', 0): (KS_TOP, KS_LEG), ('trai', 1): (KS_TOP1, KS_LEG1), ('trai', 2): (KS_TOP1, KS_LEG1)}.get((d, f), ((K_TOP, K_LEG), (K_TOP1, K_LEG1), (K_TOP1, K_LEG1))[min(f, 2)])
     n = 4 if kid else 6; y_leg = 33-n; y_top = y_leg-n
     B_ = Grid(); B_.art(leg, y_leg); B_.art(top, y_top+(bob if False else 0)); dress(B_, p, d, y_top, kid)
     if p.get('ao') == 'ba_ba' and not kid:
@@ -500,6 +546,11 @@ def frame(p, d, f):
             if (a, b) not in pb: out[a, b] = '#'
     out.update(bh); out.update(B_.p)
     for G_ in (O, M, X): out.update({(x+dxh, y+dyh): c for (x, y), c in G_.p.items()})
+    if f == 3:
+        ar = Grid()
+        if d == 'trai': art(ar, TAY_NGANG, 14, 0)
+        else: art(ar, TAY, 14, 0); art(ar, TAY, 14, 18); [ar.put(21-x, y, c) for (x, y), c in list(ar.p.items()) if x < 4]
+        out.update(ar.p) if d != 'len' else [out.setdefault(k_, c) for k_, c in ar.p.items()]
     if f == 2 and d != 'trai': out = {(21-x, y): c for (x, y), c in out.items()}
     im = np.zeros((FH, FW, 4), np.uint8); k = key(p)
     for (x, y), c in out.items():

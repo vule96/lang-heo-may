@@ -1,0 +1,647 @@
+package scene
+
+import (
+	"fmt"
+	"heomay/internal/data"
+	"heomay/internal/gfx"
+	"heomay/internal/sim"
+	"sort"
+	"strings"
+)
+
+// ---------------------------------------------------------------- calendar and map
+
+// calendar shows the month on bamboo and the painted village beside it.
+type calendar struct {
+	day   int // chosen day of the season, 1..30
+	place string
+	hits  hits
+	names []string
+}
+
+func newCalendar(g *Game) *calendar {
+	c := &calendar{day: g.S.Date()}
+	for n := range g.A.Places {
+		c.names = append(c.names, n)
+	}
+	sort.Strings(c.names)
+	c.place = "Nông trại"
+	for n, m := range placeOf {
+		if m == g.W.Me.Map {
+			c.place = n
+		}
+	}
+	return c
+}
+
+func (c *calendar) Covers() bool { return true }
+
+// placeOf ties the names on the painted map to doors or whole maps.
+var placeOf = map[string]string{"Nông trại": "nong_trai", "Xưởng mộc": "xuong_moc", "Lò rèn": "lo_ren", "Trại gà": "trai_ga", "Trại bò": "trai_bo", "Thư viện": "thu_vien", "Tạp hóa": "tap_hoa", "Phòng khám": "phong_kham", "Quán Ba Nồi": "quan_ba_noi", "Đình làng": "dinh_lang", "Bến thuyền": "ben_thuyen", "Mỏ Thác": "mo_thac", "Suối nóng": "nui", "Hồ Gương": "nui", "Đồi chè": "doi_che", "Rừng": "rung"}
+var placeIcon = map[string]string{"Nông trại": "n_nha", "Xưởng mộc": "n_cua", "Lò rèn": "n_ren", "Trại gà": "n_gatrai", "Trại bò": "n_botrai", "Thư viện": "n_sach", "Tạp hóa": "n_quay", "Phòng khám": "n_thuoc", "Quán Ba Nồi": "n_noi", "Đình làng": "n_dinh", "Bến thuyền": "n_thuyen", "Mỏ Thác": "n_mo", "Suối nóng": "n_nong"}
+var placeNote = map[string]string{"Nông trại": "Nhà mình", "Đình làng": "Chỗ họp làng, chỗ mở hội", "Bến thuyền": "Biển, thuyền, cá tươi", "Mỏ Thác": "Hầm sau thác nước", "Suối nóng": "Ngâm một tiếng là khỏe", "Hồ Gương": "Mùa đông đóng băng", "Đồi chè": "Nhà Sương và bà Búp", "Rừng": "Nấm, măng, gỗ và nhiều thứ lạ"}
+
+func (c *calendar) Update(g *Game) {
+	if g.hit(BBack|BMap|BOk) && !g.In.Click {
+		g.Snd.Play("dong")
+		g.Pop()
+		return
+	}
+	if g.In.Moved {
+		if i := c.hits.at(g.In.MX, g.In.MY); i > 0 && i <= 30 {
+			c.day = i
+		} else if i >= 100 {
+			c.place = c.names[i-100]
+		}
+	}
+	d := 0
+	switch {
+	case g.rep(BLeft):
+		d = -1
+	case g.rep(BRight):
+		d = 1
+	case g.rep(BUp):
+		d = -7
+	case g.rep(BDown):
+		d = 7
+	case g.hit(BNext | BPrev):
+		for i, n := range c.names {
+			if n == c.place {
+				c.place = c.names[(i+1)%len(c.names)]
+				break
+			}
+		}
+	}
+	if n := c.day + d; d != 0 && n >= 1 && n <= 30 {
+		c.day = n
+		g.Snd.Play("chon")
+	}
+}
+
+func (c *calendar) Draw(g *Game) {
+	g.Still(gfx.RGB(0x9adcf8))
+	v, p, s := g.View, &g.P, g.S
+	for i, q := range [6]uint32{0x7cc8f4, 0x8cd2f6, 0x9adcf8, 0xaee6fa, 0xc0eefc, 0xd2f4fc} {
+		v.Fill(0, i*60, 640, 60, gfx.RGB(q))
+	}
+	for i, q := range [6][2]int{{-6, 6}, {204, 12}, {262, 12}, {598, 8}, {-14, 352}, {252, 356}} { // clouds behind the boards
+		x := q[0] + int(4*hash(i))
+		v.Oval(x+20, q[1]+4, 22, 6, white, 255)
+		v.Oval(x+14, q[1]-1, 10, 7, white, 255)
+		v.Oval(x+27, q[1]-3, 9, 7, white, 255)
+	}
+	c.hits = c.hits[:0]
+	se := s.Season()
+	p.Board(8, 16, 256, 252)
+	gx, gy, cw, ch := 20, 54, 33, 39
+	for i := range 7 {
+		q := gfx.RGB(0x58b44c)
+		if i == 6 {
+			q = gfx.RGB(0xe0463c)
+		}
+		p.Fill(gx+i*cw, gy-15, cw-1, 13, q)
+		p.Flat([7]string{"T2", "T3", "T4", "T5", "T6", "T7", "CN"}[i], gx+i*cw+cw/2, gy-12, white, gfx.Center)
+	}
+	first := (s.Day - s.Date() + 1) % 7
+	rows := (first + 29) / 7
+	if rows > 4 {
+		ch = 32
+	}
+	base := s.Day - s.Date()
+	for n := 1; n <= 30; n++ {
+		k := first + n - 1
+		x, y := gx+k%7*cw, gy+k/7*(ch+1)
+		past, now := n < s.Date(), n == s.Date()
+		e, f, t := edge, paper, ink
+		switch {
+		case now:
+			e, f, t = gfx.RGB(0xa34a24), gfx.RGB(0xffe07a), gfx.RGB(0xd8342f)
+		case past:
+			f, t = gfx.RGB(0xefdfb8), gfx.RGB(0xa8947c)
+		}
+		if k%7 == 6 {
+			t = gfx.RGB(0xd8342f)
+		}
+		p.Fill(x, y, cw-1, ch, e)
+		p.Fill(x+1, y+1, cw-3, ch-2, f)
+		p.Text(g.A.F, fmt.Sprint(n), x+3, y+4, gfx.Style{Col: t, Bold: now})
+		if ev := g.events(base + n); len(ev) > 0 {
+			ic := g.A.Big(ev[0].Icon, g.A.S(ev[0].Icon))
+			if ic.H > ch-6 {
+				ic = g.A.S(ev[0].Icon)
+			}
+			a := uint32(255)
+			if past {
+				a = 120
+			}
+			if w := ev[0].Who; w != nil { // whose birthday it is
+				ic = g.A.Head(w.Index, min(24, ch-13))
+			}
+			p.DrawEx(ic, x+(cw-1-ic.W)/2+2, y+ch-ic.H-2, false, a)
+		}
+		if n == c.day {
+			p.Frame(x-1, y-1, cw+1, ch+2, gfx.RGB(0xd8342f))
+		}
+		c.hits.add(x, y, cw, ch+1, n)
+	}
+	p.BigLeaf(136, 4, "Mùa "+data.Seasons[se])
+	p.Board(8, 280, 256, 72)
+	y := 293
+	if ev := g.events(base + c.day); c.day != s.Date() || len(ev) > 0 {
+		if len(ev) == 0 {
+			p.T(fmt.Sprintf("Ngày %d, %s", c.day, strings.ToLower(data.Weekdays[(base+c.day)%7])), 20, y, ink)
+			p.TR("chưa có gì", 254, y, sub)
+			y += 18
+		}
+		for _, q := range ev {
+			y = c.event(g, q, c.day, y)
+		}
+	}
+	for n := max(s.Date(), 1); n <= 30 && y < 340; n++ {
+		if n == c.day {
+			continue
+		}
+		for _, q := range g.events(base + n) {
+			if y < 340 {
+				y = c.event(g, q, n, y)
+			}
+		}
+	}
+	// the village
+	p.Board(272, 16, 360, 336)
+	p.Fill(281, 25, 342, 288, gfx.RGB(0x5a352c))
+	p.Draw(g.A.Lang[se].Whole(), 282, 26)
+	for i, n := range c.names {
+		x, y := g.A.Places[n][0], g.A.Places[n][1]
+		w := g.A.F.Width(n) + 8
+		sel := n == c.place
+		tx := min(max(2, x-w/2), 340-w-2)
+		ty := y + 9
+		if n == "Rừng" || n == "Đồi chè" || n == "Hồ Gương" {
+			ty = y - 2
+		}
+		e, f := gfx.RGB(0x1f5a3c), fill
+		if sel {
+			e, f = gfx.RGB(0x8a4a1c), gfx.RGB(0xffe07a)
+		}
+		tx, ty = tx+282, ty+26
+		p.Fill(tx+1, ty, w-2, 15, e)
+		p.Fill(tx, ty+1, w, 13, e)
+		p.Fill(tx+1, ty+1, w-2, 13, f)
+		p.Flat(n, tx+4, ty+5, ink, gfx.Left)
+		c.hits.add(tx-6, y+26-16, w+12, 42, 100+i)
+	}
+	mx, my := c.me(g)
+	p.Draw(g.A.Big("mat_nd", g.A.S("u/mat_nd")), mx-14, my-38+g.T/16%2)
+	for i := range 4 {
+		p.Fill(mx-3+i, my-13+i+g.T/16%2, 7-2*i, 1, dark)
+	}
+	p.BigLeaf(452, 4, "Làng "+"Heo May")
+	if ic := placeIcon[c.place]; ic != "" {
+		p.Draw(g.A.S("u/"+ic), 284, 323)
+	}
+	if sh := g.DB.Shops[placeOf[c.place]]; sh != nil {
+		p.T(sh.Name, 304, 327, ink)
+		h := func(v int) string { return fmt.Sprintf("%d:%02d", v/100, v%100) }
+		if s.Open(sh) {
+			p.T("Đang mở, đóng lúc "+h(sh.Open[1]), 420, 327, green)
+		} else {
+			p.T("Đóng cửa, mở "+h(sh.Open[0])+"–"+h(sh.Open[1]), 420, 327, red)
+		}
+		if len(sh.Rest) > 0 {
+			p.TR("nghỉ "+data.Weekdays[sh.Rest[0]], 620, 327, sub)
+		}
+	} else {
+		p.T(c.place, 304, 327, ink)
+		p.T(placeNote[c.place], 400, 327, sub)
+	}
+}
+
+func (c *calendar) event(g *Game, q day, n, y int) int {
+	p := &g.P
+	ic := g.A.S(q.Icon)
+	p.Draw(ic, 28-ic.W/2, y+4-ic.H/2)
+	p.TR(fmt.Sprint(n), 50, y, red)
+	p.T(q.Name, 56, y, ink)
+	d := "hôm nay"
+	if k := n - g.S.Date(); k > 0 {
+		d = fmt.Sprintf("còn %d ngày", k)
+	} else if k < 0 {
+		d = "đã qua"
+	}
+	p.TR(d, 254, y, sub)
+	return y + 18
+}
+
+// me is where the little head stands on the painted map.
+func (c *calendar) me(g *Game) (int, int) {
+	at := func(n string) (int, int) { q := g.A.Places[n]; return q[0] + 282, q[1] + 26 }
+	m := g.W.Me.Map
+	for n, id := range placeOf {
+		if id == m && n != "Suối nóng" && n != "Hồ Gương" {
+			return at(n)
+		}
+	}
+	switch m {
+	case "xom_nghe":
+		return at("Lò rèn")
+	case "xom_tren", "nha_ong", "lo_gom", "nha_roi", "nha_mo":
+		return at("Xưởng mộc")
+	case "nui", "mo_ho":
+		return at("Mỏ Thác")
+	case "nha_chai", "nha_luoi":
+		return at("Bến thuyền")
+	case "nha_che":
+		return at("Đồi chè")
+	case "nha_rung", "nha_ti_hon":
+		return at("Rừng")
+	case "vuon_qua", "nha_canh":
+		return at("Trại bò")
+	}
+	if len(m) >= 8 && m[:8] == "nha_minh" || strings.HasPrefix(m, "chuong") {
+		return at("Nông trại")
+	}
+	return at("Đình làng")
+}
+
+// ---------------------------------------------------------------- the book of people
+
+type folk struct {
+	cur  int
+	hits hits
+}
+
+func newFolk(g *Game) *folk { return &folk{} }
+
+func (f *folk) Update(g *Game) {
+	if g.hit(BBack|BFolk) || g.hit(BOk) && !g.In.Click {
+		g.Snd.Play("dong")
+		g.Pop()
+		return
+	}
+	if g.In.Moved {
+		if i := f.hits.at(g.In.MX, g.In.MY); i >= 0 {
+			f.cur = i
+		}
+	}
+	d := 0
+	switch {
+	case g.rep(BLeft):
+		d = -1
+	case g.rep(BRight):
+		d = 1
+	case g.rep(BUp):
+		d = -11
+	case g.rep(BDown):
+		d = 11
+	}
+	if n := f.cur + d; d != 0 && n >= 0 && n < len(g.DB.Folk) {
+		f.cur = n
+		g.Snd.Play("chon")
+	}
+}
+
+func (f *folk) Draw(g *Game) {
+	p := &g.P
+	p.Shade(0, 0, 640, 360, night, 110)
+	p.Board(14, 24, 386, 316)
+	p.BigLeaf(207, 10, "Người làng")
+	f.hits = f.hits[:0]
+	met := 0
+	for i, q := range g.DB.Folk {
+		x, y := 26+i%11*33, 48+i/11*34
+		r := g.S.Rel(q.ID)
+		p.Slot(x, y, 31, i == f.cur, !r.Met, 0)
+		h := g.A.Head(i, 27)
+		if r.Met {
+			met++
+			p.Draw(h, x+3, y+3)
+			if n := r.Hearts(); n > 0 {
+				p.Fill(x+2, y+27, 27, 2, gfx.RGB(0xd8b48c))
+				p.Fill(x+2, y+27, 27*n/10, 2, red)
+			}
+		} else {
+			p.DrawTint(h, x+3, y+3, gfx.RGB(0xb89870), 255)
+		}
+		f.hits.add(x, y, 33, 34, i)
+	}
+	p.T(fmt.Sprintf("Đã quen %d trên %d người", met, len(g.DB.Folk)), 26, 324, sub)
+	p.Board(410, 24, 216, 316)
+	q := g.DB.Folk[f.cur]
+	r := g.S.Rel(q.ID)
+	if !r.Met {
+		p.TC("Chưa gặp người này.", 518, 160, sub)
+		return
+	}
+	b := g.A.Bust(q.Index)
+	p.Fill(424, 44, 188, 110, gfx.RGB(0xcdeeb0))
+	p.DrawTint(b.Sub(0, 0, 106, 112), 469, 45, night, 60)
+	p.Draw(b.Sub(0, 0, 106, 112), 465, 42)
+	p.Fill(424, 153, 188, 1, edge)
+	p.BigLeaf(518, 146, q.Title())
+	y := 180
+	row := func(a, b string) {
+		p.T(a, 424, y, sub)
+		for _, l := range g.A.F.Wrap(b, 126) {
+			p.T(l, 484, y, ink)
+			y += 13
+		}
+		y += 2
+	}
+	row("Việc", data.Upper(q.Job))
+	if m := g.DB.Maps[q.Home]; m != nil {
+		row("Ở", m.Name)
+	}
+	row("Sinh", fmt.Sprintf("%d mùa %s", q.Birth[1], data.Seasons[q.Birth[0]]))
+	var likes []string
+	for _, id := range q.Likes {
+		if g.S.Count["thich:"+q.ID+":"+id] > 0 {
+			likes = append(likes, data.Lower(g.DB.Items[id].Name))
+		}
+	}
+	if len(likes) < len(q.Likes) {
+		likes = append(likes, "…")
+	}
+	row("Thích", strings.Join(likes, ", "))
+	p.Hearts(458, 296, r.Hearts())
+	n := "Tặng quà, trò chuyện để thân hơn"
+	if r.Hearts() >= 10 {
+		n = "Thân như người nhà"
+	}
+	p.TC(n, 518, 316, sub)
+}
+
+// ---------------------------------------------------------------- pause and settings
+
+type pause struct {
+	cur  int
+	hits hits
+	set  bool // settings only: opened from the title
+}
+
+func newPause(g *Game) *pause { return &pause{} }
+
+func (q *pause) rows(g *Game) [][2]string {
+	s := g.Set
+	bar := func(n int) string { return fmt.Sprintf("%d", n) }
+	on := func(b bool) string {
+		if b {
+			return "Có"
+		}
+		return "Không"
+	}
+	r := [][2]string{{"Nhạc", bar(s.Music)}, {"Tiếng động", bar(s.Effects)}, {"Đồng hồ chạy", [3]string{"Chậm", "Vừa", "Nhanh"}[s.Pace]}, {"Chữ hiện", [3]string{"Chậm", "Vừa", "Hiện ngay"}[s.Words]}, {"Luôn chạy (Shift để đi bộ)", on(s.Run)}, {"Toàn màn hình", on(s.Full)}, {"Phím điều khiển", ""}}
+	if !q.set {
+		r = append(r, [2]string{"Bỏ dòng chỉ dẫn", on(g.S.Count["bo_chi_dan"] > 0)}, [2]string{"Về màn hình đầu", ""}, [2]string{"Chơi tiếp", ""})
+	} else {
+		r = append(r, [2]string{"Xong", ""})
+	}
+	return r
+}
+
+func (q *pause) Update(g *Game) {
+	r := q.rows(g)
+	if g.hit(BBack | BMenu) {
+		q.close(g)
+		return
+	}
+	if g.In.Moved {
+		if i := q.hits.at(g.In.MX, g.In.MY); i >= 0 {
+			q.cur = i % 100
+			if g.In.Click {
+				d := 1
+				if i >= 100 && i < 200 {
+					d = -1
+				}
+				q.change(g, d)
+				return
+			}
+		} else if g.In.Click {
+			return
+		}
+	}
+	switch {
+	case g.rep(BUp):
+		q.cur = (q.cur + len(r) - 1) % len(r)
+		g.Snd.Play("chon")
+	case g.rep(BDown):
+		q.cur = (q.cur + 1) % len(r)
+		g.Snd.Play("chon")
+	case g.rep(BLeft):
+		q.change(g, -1)
+	case g.rep(BRight) || g.hit(BOk):
+		q.change(g, 1)
+	}
+}
+
+func (q *pause) close(g *Game) {
+	g.saveSettings()
+	g.Snd.Play("dong")
+	g.Pop()
+}
+
+func (q *pause) change(g *Game, d int) {
+	s := &g.Set
+	switch q.rows(g)[q.cur][0] {
+	case "Nhạc":
+		s.Music = max(0, min(10, s.Music+d))
+	case "Tiếng động":
+		s.Effects = max(0, min(10, s.Effects+d))
+	case "Đồng hồ chạy":
+		s.Pace = (s.Pace + d + 3) % 3
+	case "Chữ hiện":
+		s.Words = (s.Words + d + 3) % 3
+	case "Luôn chạy (Shift để đi bộ)":
+		s.Run = !s.Run
+	case "Toàn màn hình":
+		s.Full = !s.Full
+	case "Phím điều khiển":
+		g.Push(&keys{})
+		return
+	case "Bỏ dòng chỉ dẫn":
+		g.S.Count["bo_chi_dan"] ^= 1
+	case "Về màn hình đầu":
+		g.saveSettings()
+		g.Ask(nil, "", "Về màn hình đầu? Chuyện từ sáng nay tới giờ sẽ mất, vì game chỉ lưu khi đi ngủ.", []string{"Về", "Ở lại"}, func(i int) {
+			if i == 0 {
+				g.Fade(func() { g.Reset(newTitle(g)) })
+			}
+		})
+		return
+	default:
+		q.close(g)
+		return
+	}
+	g.applySound()
+	g.Snd.Play("chon")
+}
+
+func (q *pause) Draw(g *Game) {
+	p := &g.P
+	p.Shade(0, 0, 640, 360, night, 120)
+	r := q.rows(g)
+	h := len(r)*23 + 46
+	x, y, w := 160, (360-h)/2+6, 320
+	p.Board(x, y, w, h)
+	p.BigLeaf(320, y-14, "Cài đặt")
+	q.hits = q.hits[:0]
+	for i, l := range r {
+		Y := y + 24 + i*23
+		sel := i == q.cur
+		if sel {
+			p.Fill(x+12, Y-3, w-24, 21, gold)
+			p.Draw(g.A.S("u/chuon"), x+4, Y-1)
+		}
+		p.T(l[0], x+26, Y+4, ink)
+		q.hits.add(x+12, Y-3, w-24, 21, i)
+		if l[1] == "" {
+			continue
+		}
+		if i < 2 {
+			n := [2]int{g.Set.Music, g.Set.Effects}[i]
+			for k := range 10 {
+				c := gfx.RGB(0x58c84c)
+				if k >= n {
+					c = line
+				}
+				p.Fill(x+w-128+k*10, Y+3, 8, 9, c)
+			}
+		} else {
+			p.TC(l[1], x+w-80, Y+4, red)
+		}
+		p.T("<", x+w-142, Y+4, sub)
+		p.T(">", x+w-24, Y+4, sub)
+		q.hits.add(x+w-152, Y-3, 22, 21, 100+i)
+	}
+}
+
+type keys struct{}
+
+func (k *keys) Update(g *Game) {
+	if g.hit(BBack | BOk | BMenu) {
+		g.Snd.Play("dong")
+		g.Pop()
+	}
+}
+
+func (k *keys) Draw(g *Game) {
+	p := &g.P
+	p.Shade(0, 0, 640, 360, night, 120)
+	p.Board(70, 34, 500, 300)
+	p.BigLeaf(320, 20, "Phím điều khiển")
+	for i, h := range [3]string{"Việc", "Bàn phím, chuột", "Tay cầm"} {
+		p.T(h, [3]int{92, 236, 440}[i], 60, sub)
+	}
+	p.Fill(86, 72, 468, 1, line)
+	for i, r := range [][3]string{{"Đi lại", "WASD, mũi tên, bấm chuột xuống đất", "Cần trái"}, {"Làm, nói chuyện, chọn", "E, Enter, chuột trái", "A"}, {"Tặng, ăn", "F, chuột phải", "X"}, {"Đổi đồ trên tay", "1–8, Q, R, lăn chuột", "LB, RB"}, {"Đi bộ, chạy", "Giữ Shift", "LT"}, {"Túi đồ", "Tab", "Y"}, {"Lịch và bản đồ", "M", "Back"}, {"Người làng", "J", "Nhấn cần trái"}, {"Phóng to, thu nhỏ", "Phím + và –, Z", "Lên, xuống trên cần phải"}, {"Cài đặt, quay lại", "Esc", "Start, B"}, {"Toàn màn hình", "F11", ""}} {
+		y := 80 + i*21
+		if i%2 == 1 {
+			p.Fill(86, y-4, 468, 19, gfx.RGB(0xf8ecc8))
+		}
+		p.T(r[0], 92, y+2, ink)
+		p.T(r[1], 236, y+2, ink)
+		p.T(r[2], 440, y+2, ink)
+	}
+}
+
+// ---------------------------------------------------------------- going to bed
+
+type bed struct {
+	stage int
+	t     int
+	sold  []sim.Sale
+	sum   int
+}
+
+func newSleep(g *Game) *bed {
+	b := &bed{}
+	b.sold = append(b.sold, g.S.Sold...)
+	for _, q := range g.S.Bin { // left after the cart: counted tonight
+		b.sold = append(b.sold, sim.Sale{Stack: q, Xu: g.S.Price(q.ID, q.Q) * q.N})
+	}
+	for _, q := range b.sold {
+		b.sum += q.Xu
+	}
+	return b
+}
+
+func (b *bed) Update(g *Game) {
+	b.t++
+	if b.stage == 0 && b.t > 20 && (g.hit(BOk|BBack) || g.In.Click) {
+		b.stage = 1
+		g.Snd.Play("ngu")
+		g.Snd.Music("")
+		g.Fade(func() {
+			g.S.Count["nights"]++
+			g.S.Sleep(false)
+			if g.S.Storm() || g.S.Count["wreck"] > 0 && g.S.Weather != "nang" {
+				g.S.Count["wreck_day"] = g.S.Day + 1
+			}
+			g.W.Morning()
+			g.W.Place(g.home(), "giuong")
+			g.save()
+			b.stage, b.t = 2, 0
+			g.Snd.Play("ga_gay")
+		})
+	}
+	if b.stage == 2 && (b.t > 150 || b.t > 40 && (g.hit(BOk|BBack) || g.In.Click)) {
+		b.stage = 3
+		g.Fade(func() { g.Pop(); g.wake() })
+	}
+}
+
+// wake is where the morning's news is told.
+func (g *Game) wake() {
+	s := g.S
+	if s.Storm() {
+		g.Tell("Ngoài kia gió rít, mái nhà rung bần bật. Hôm nay không ra ngoài được rồi.", nil)
+		return
+	}
+	if s.Count["wreck_day"] == s.Day && s.Count["wreck"] > 0 {
+		g.Tell("Bão tan. Phải ra xem ruộng nương thế nào.", nil)
+	}
+	for _, e := range g.events(s.Day) {
+		g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
+	}
+}
+
+func (b *bed) Covers() bool { return b.stage >= 2 }
+
+func (b *bed) Draw(g *Game) {
+	p := &g.P
+	if b.stage >= 2 { // the new day on a leaf
+		g.Still(gfx.RGB(0x1c1830))
+		s := g.S
+		p.BigLeaf(320, 120, data.Weekdays[s.Weekday()]+fmt.Sprintf(" %d, mùa %s", s.Date(), data.Seasons[s.Season()]))
+		p.Text(g.A.F, fmt.Sprintf("Năm thứ %d", s.Year()), 320, 162, gfx.Style{Col: gfx.RGB(0xffe48a), Al: gfx.Center})
+		w := map[string]string{"nang": "Trời nắng", "mua": "Trời mưa", "bao": "Trời bão", "tuyet": "Tuyết rơi", "bao_tuyet": "Bão tuyết"}[s.Weather]
+		p.Mid(g.A.Big("troi"+s.Weather, g.A.S("u/"+s.Weather)), 296, 180, 48)
+		p.Text(g.A.F, w, 320, 236, gfx.Style{Col: white, Al: gfx.Center})
+		return
+	}
+	p.Shade(0, 0, 640, 360, night, 130)
+	n := len(b.sold)
+	h := 84 + max(1, min(n, 9))*20
+	x, y := 170, (360-h)/2
+	p.Board(x, y, 300, h)
+	p.BigLeaf(320, y-14, "Sổ hôm nay")
+	if n == 0 {
+		p.TC("Hôm nay chưa gửi bán gì.", 320, y+34, sub)
+	}
+	for i, q := range b.sold {
+		yy := y + 26 + i*20
+		if i == 8 && n > 9 {
+			p.TC(fmt.Sprintf("và %d thứ nữa", n-8), 320, yy+5, sub)
+			break
+		}
+		it := g.itemOf(q.Stack)
+		p.Mid(g.A.Item(it), x+16, yy-2, 20)
+		p.T(fmt.Sprintf("%s × %d", it.Name, q.N), x+42, yy+5, ink)
+		p.TR(Xu(q.Xu)+" xu", x+282, yy+5, green)
+	}
+	p.Fill(x+14, y+h-50, 272, 1, line)
+	p.T("Tổng cộng", x+18, y+h-42, ink)
+	p.TR(Xu(b.sum)+" xu", x+282, y+h-42, green)
+	w := p.Key(x+18, y+h-24, g.keyName(BOk))
+	p.T("Ngủ và lưu game", x+22+w, y+h-23, sub)
+}

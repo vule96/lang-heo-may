@@ -1,0 +1,153 @@
+// Xuong is the workshop: pictures of the game made without a window.
+//
+//	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
+//	xuong anh out.png scene=toan map=rung day=60                              the whole map
+//	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
+package main
+
+import (
+	"fmt"
+	"heomay"
+	"heomay/internal/data"
+	"heomay/internal/gfx"
+	"heomay/internal/scene"
+	"heomay/internal/sim"
+	"log"
+	"os"
+	"strconv"
+	"strings"
+)
+
+func main() {
+	log.SetFlags(0)
+	if len(os.Args) < 3 {
+		log.Fatal("xuong anh|luoi out.png key=value ...")
+	}
+	db, err := data.Load(heomay.FS)
+	if err != nil {
+		log.Fatal(err)
+	}
+	art, err := scene.LoadArt(heomay.FS)
+	if err != nil {
+		log.Fatal(err)
+	}
+	sets := []map[string]string{{}}
+	for _, a := range os.Args[3:] {
+		k, v, _ := strings.Cut(a, "=")
+		var next []map[string]string
+		vs := []string{v}
+		if os.Args[1] == "luoi" && k != "scene" {
+			vs = strings.Split(v, ",")
+		}
+		for _, m := range sets {
+			for _, x := range vs {
+				n := map[string]string{k: x}
+				for a, b := range m {
+					n[a] = b
+				}
+				next = append(next, n)
+			}
+		}
+		sets = next
+	}
+	var shots []*gfx.Image
+	for _, m := range sets {
+		shots = append(shots, shot(db, art, m))
+	}
+	o := shots[0]
+	if len(shots) > 1 {
+		cols := num(sets[0], "cols", 2)
+		w, h := o.W, o.H
+		o = gfx.New(w*cols, h*((len(shots)+cols-1)/cols))
+		for i, s := range shots {
+			o.Copy(s, -(i % cols * w), -(i / cols * h))
+		}
+	}
+	f, err := os.Create(os.Args[2])
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+	if err := o.PNG(f); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(os.Args[2], o.W, o.H)
+}
+
+func num(m map[string]string, k string, d int) int {
+	if n, err := strconv.Atoi(m[k]); err == nil {
+		return n
+	}
+	return d
+}
+
+func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
+	dir, _ := os.MkdirTemp("", "xuong")
+	defer os.RemoveAll(dir)
+	g := scene.NewGame(db, art, scene.Mute{}, dir)
+	s := sim.New(db, "Vũ", "Heo May", uint64(num(m, "seed", 7)))
+	s.Day = num(m, "day", 0)
+	at := num(m, "at", 900)
+	s.Min = float64(at/100*60 + at%100)
+	if m["w"] != "" {
+		s.Weather = m["w"]
+	}
+	s.Count["mo_dau"] = 1
+	for _, p := range db.Folk {
+		if num(m, "met", 0) > 0 {
+			s.Rel(p.ID).Met, s.Rel(p.ID).Pts = true, len(p.Name)*37%900
+		}
+	}
+	if m["bag"] != "" {
+		for _, i := range strings.Split(m["bag"], "+") {
+			id, n, _ := strings.Cut(i, "*")
+			k, _ := strconv.Atoi(n)
+			s.Add(id, max(1, k), k%4)
+		}
+	}
+	if m["field"] != "" {
+		demoField(db, s)
+	}
+	g.Farm(s)
+	g.Set.Zoom = num(m, "zoom", 0)
+	if m["map"] != "" {
+		g.W.Place(m["map"], m["spot"])
+		if x, ok := m["x"]; ok {
+			v, _ := strconv.ParseFloat(x, 64)
+			g.W.Me.X = v * 16
+			g.W.Me.Y = float64(num(m, "y", 10) * 16)
+		}
+	}
+	if m["scene"] == "" {
+		m["scene"] = "play"
+	}
+	if m["scene"] == "toan" {
+		return g.Panorama(m["map"])
+	}
+	g.Peek(m["scene"])
+	n := num(m, "frames", 30)
+	for i := 0; i < n; i++ {
+		g.Update(scene.Input{})
+		g.Draw()
+	}
+	return g.Shot(num(m, "k", 2))
+}
+
+// demoField shows every crop of the season at every stage.
+func demoField(db *data.DB, s *sim.State) {
+	for i := range s.Tiles {
+		s.Tiles[i] = sim.Tile{}
+	}
+	x := 1
+	for _, c := range db.CropL {
+		if !c.Grows(s.Season()) || x > sim.FieldW-3 {
+			continue
+		}
+		for y := 0; y < 20; y++ {
+			t := &s.Tiles[(y+1)*sim.FieldW+x]
+			*t = sim.Tile{K: sim.Tilled, Crop: c.ID, Wet: y%2 == 0, Age: c.Days * (y / 2) / 6}
+			t.Ripe = t.Age >= c.Days
+		}
+		x += 2
+	}
+}

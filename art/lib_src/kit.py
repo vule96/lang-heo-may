@@ -1,7 +1,7 @@
 """Shared drawing kit: SVG paths -> skia, splines, variable-width strokes, fonts, numpy bridge."""
 import math, os, re, functools
 import numpy as np, skia, cv2
-FD='/home/claude/work/fonts/'
+FD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts/')
 _tok=re.compile(r'([MmLlHhVvCcSsQqTtAaZz])|(-?\d*\.?\d+(?:e-?\d+)?)')
 def P(d):
     """Parse an SVG path string (M L H V C S Q Z, abs+rel)."""

@@ -1,0 +1,92 @@
+# Khách ghé làng.
+
+@lai_xa
+gap ~cuoi: Chào ông chủ trẻ! Tôi là Xa, lái buôn. Chủ nhật nào tôi cũng ghé. Hàng lạ thì có, giá lạ thì cũng có.
+0: Cái lọ này của vua dùng đấy. Vua nào hả? Vua… cờ.
+0: Hàng đi trăm dặm về tới đây, cậu phải trả cả tiền đôi dép của tôi nữa chứ.
+0 mua: Mưa thì hàng ướt, hàng ướt thì giảm giá. Giảm một xu.
+0 dong: Đường trơn thế mà tôi vẫn tới. Cậu thấy tình cảm của tôi với túi tiền cậu chưa.
+0 giau: Ông chủ dạo này ăn nên làm ra! Tôi có món này chỉ dành cho người có tiền. Ai cũng được dành, nhưng cậu trước.
+3: Làng này lạ. Nơi khác người ta mặc cả, ở đây người ta mời nước.
+6: Đi buôn ba mươi năm, chỗ nào tôi cũng là khách. Về đây có bà rót nước vối tràn cốc. Nghĩ cũng lạ.
+8 ~cuoi: Giá này tôi chỉ bán cho cậu. Lần này là thật đấy.
+thich ~cuoi: Chà, món này tôi bán lại được gấp ba! Đùa đấy, tôi giữ.
+ghet: Cái này tôi trả cậu không đồng. Mà được cho thì tôi cũng lỗ.
+
+@khue
+gap: Chào em. Chị là Khuê, đào hát gánh Sao Khuê. Làng em có mùi rơm, chị nhớ lâu rồi.
+0: Đi qua trăm làng, chị nhớ làng bằng tiếng vỗ tay. Làng này vỗ không đều, nhưng vỗ lâu.
+0 chieu: Trước khi diễn chị không nói to. Em nói nhỏ theo chị cho vui.
+0 toi: Đèn sân khấu tắt rồi thì chị cũng chỉ là người đang đói bụng.
+0 mua: Mưa thì hát cho mái nhà nghe. Mái nhà cũng là khán giả.
+3: Em Nếp ở quán nhờ chị dạy hát. Giọng hay lắm. Chỉ có điều múa tới đâu đổ tới đó.
+6: Có vai diễn chị hát mười năm mới hiểu. Vai người đàn bà đợi thuyền.
+8 ~cuoi: Nếu mệt, chị sẽ dừng ở một làng như làng này. Em giữ giùm chị một chỗ nhé.
+thich ~cuoi: Chị nhận. Tối nay chị hát tặng em một câu.
+ghet: Thứ này hỏng giọng chị mất. Em cất đi nhé.
+
+@trong_
+gap ~cuoi: Tùng! Anh là Trống, đánh trống. Tên cha đặt, nghề trời đặt. Cắc!
+0: Đi đường anh gõ vô cái gì cũng thành trống. Cô Khuê cấm anh gõ vô đầu cụ Nhị rồi.
+0 mua: Da trống ẩm, kêu như người bị nghẹt mũi.
+0 toi: Đêm nay em nghe ba hồi trống là chạy ra nha! Chậm là hết chỗ!
+3: Anh gõ nhanh hay chậm là cô Khuê biết anh vui hay buồn. Khỏi cần nói.
+6: Trống mà không có đàn thì ồn. Đàn mà không có trống thì buồn. Đi với nhau mới thành gánh hát.
+thich ~cuoi: Tùng tùng cắc! Cảm ơn em!
+ghet: Cắc. Một tiếng cắc rất buồn.
+
+@cu_nhi
+gap: Cháu nghe tiếng nhị bao giờ chưa? … Chưa à. Thế thì cụ kéo khẽ thôi, kẻo cháu nhớ nhà.
+0: Cây nhị này có hai dây. Một dây kể chuyện, một dây nghe.
+0 thu: Tiếng nhị hợp nhất với gió heo may. Nên đi đâu cụ cũng tính đường về làng này đúng mùa.
+0 dong: Dây lạnh, tay lạnh. Tiếng đàn vẫn ấm. Cụ cũng chẳng biết vì sao.
+0 mua: Trời mưa kéo nhị thì thừa. Trời kéo rồi.
+3: Cụ mắt kém, nghe bước chân mà biết người. Bước của cháu giống người vừa đặt cái gì nặng xuống.
+6: Có một cô bé ngày xưa hay ngồi nghe cụ đàn, giờ tóc bạc rồi. Bà Búp trên đồi chè ấy. Cháu đừng nhắc.
+thich ~cuoi: Cảm ơn cháu. Cụ kéo một bài, coi như bỏ vào túi cháu.
+ghet: Cái này lạnh bụng. Người già kiêng cháu ạ.
+
+@song_
+gap: Hô! Dân cạn! Ta là Sóng, thuyền trưởng tàu buôn. Bến này nhỏ mà cá kho ngon, nên ta ghé.
+0: Đất liền đứng yên quá, ta chóng mặt.
+0 sang: Tàu dỡ hàng xong là nhổ neo. Biển nó không đợi, vợ ta cũng không đợi.
+0 mua: Mưa này mà gọi là mưa? Ngoài khơi mưa từ dưới lên!
+0 dong: Có vùng biển nước đóng thành núi. Đi giữa mấy ngọn núi đó, không ai nói to.
+3: Ta từng thấy một chiếc thuyền sơn xanh, mũi vẽ con cá cười, trôi ngoài xa mà không có người. Lâu lắm rồi.
+6: Cậu hợp đi biển đấy. Biết nhìn trời, biết im. Nhưng thôi, mặt đất cần cậu hơn.
+thich ~cuoi: Hô hô! Món này làm ta nhớ quê!
+ghet: Cho xuống biển!
+
+@ve_
+gap ~cuoi: Suỵt! Trên vai anh có con cánh cam! … Bay mất rồi. Em là Ve, đi tìm côn trùng khắp nước.
+0: Em đi bộ ba tháng vì một con bướm. Nó đậu lên mũi em đúng hai giây. Đáng lắm.
+0 ha ~cuoi: Tiếng ve này là ve sầu nâu, kia là ve xanh. Anh nghe ra không? Nghe ra là ghiền đó!
+0 toi: Đom đóm nhấp nháy là đang nói chuyện. Em học được chữ "chào" rồi. Chớp hai cái.
+0 mua: Mưa thì bướm núp dưới lá. Em núp cạnh bướm.
+3: Người ta hỏi học côn trùng làm gì. Em hỏi lại, thế không học thì làm gì?
+6: Gụ ở xưởng mộc có con bọ khỏe thật. Em trả mười cái vợt nó không đổi.
+thich ~cuoi: Trời ơi! Trời ơi! Anh bắt được hả! Cho em xem kỹ!
+ghet: Thứ này kiến còn đi vòng.
+
+@co_ngoan
+gap: Em đứng im nhé. … Không, đất dưới chân em chẳng có gì. Chị là Ngoạn, khảo cổ. Chị nói câu ấy với tất cả mọi người.
+0: Chị đào bằng chổi, không bằng cuốc. Em nhìn cái chổi này mà học.
+0 thu ~cuoi: Mùa thu đất khô, đào dễ. Cả năm chị đợi có mùa này.
+0 mua: Mưa là hố của chị thành ao. Hôm qua có con vịt vào ở rồi.
+0: Người xưa cũng để quên chìa khóa, cũng làm vỡ bát. Tự nhiên thấy gần nhau hẳn.
+3: Dưới Mỏ Thác có mảnh gốm nghìn năm. Hoa văn giống hệt men của cô Men. Chị nổi da gà.
+6: Em biết không, làng này từng có tên khác. Chị chưa đọc hết chữ. Đọc xong chị nói em trước.
+thich ~cuoi: Em có biết đây là cái gì không? Không à? Ôi, để chị kể ba tiếng.
+ghet: Cảm ơn em. Chị chỉ nhận đồ trên một trăm tuổi.
+
+@ong_lac
+gap: Ta đi lạc. Lạc bảy mươi năm rồi. Lạc riết thành quen, đi đâu cũng tới nơi.
+0: Ta kể chuyện đổi lấy chỗ ngồi. Chỗ này gốc đa mát, đáng ba chuyện.
+0 toi: Có cái làng nọ, đêm nào cũng có người quét trăng trên sân. Sáng ra sân sạch bong. Hết chuyện.
+0 mua: Chuyện của trời hôm nay dài quá, ta nhường.
+0 dong: Ta từng gặp một con cáo trắng, nó hỏi đường ta. Hai đứa cùng lạc.
+3: Chuyện nào ta kể cũng thật một nửa. Nửa nào thì ta quên rồi.
+6: Trong rừng làng cháu có chín cái mũ nhỏ. Dưới mũ có gì thì cháu tự nhìn.
+8: Có người hỏi ta sao không dừng lại. Ta nói ta đang đợi một chuyện hay hơn. Chuyện của cháu nghe được đấy.
+thich ~cuoi: Đổi cho cháu một chuyện. Ngày xưa có một người tốt bụng. Hết. Chuyện hay thì ngắn.
+ghet: Thứ này cay như chuyện buồn. Ta không kể chuyện buồn.

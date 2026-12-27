@@ -1,0 +1,10 @@
+[
+{"id":"trai_dao","ten":"Đào","mua":0,"gia_cay":1500,"gia":70,"hoi":7},
+{"id":"trai_man","ten":"Mận","mua":0,"gia_cay":1400,"gia":60,"hoi":6},
+{"id":"trai_vai","ten":"Vải","mua":1,"gia_cay":1800,"gia":80,"hoi":7},
+{"id":"xoai","ten":"Xoài","mua":1,"gia_cay":2000,"gia":95,"hoi":9},
+{"id":"chuoi","ten":"Chuối","mua":1,"gia_cay":1200,"gia":45,"hoi":8},
+{"id":"trai_hong","ten":"Hồng","mua":2,"gia_cay":1800,"gia":85,"hoi":7},
+{"id":"buoi_da_xanh","ten":"Bưởi da xanh","mua":2,"gia_cay":2200,"gia":110,"hoi":10},
+{"id":"cam","ten":"Cam","mua":3,"gia_cay":2400,"gia":120,"hoi":9}
+]

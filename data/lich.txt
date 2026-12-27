@@ -1,0 +1,147 @@
+# Lịch đi lại: ai | điều kiện (trống = ngày thường) | giờ bản_đồ:chỗ, ...
+# Điều kiện: t2..t7 cn, xuan ha thu dong, mua (mưa hoặc tuyết). Dòng có nhiều điều kiện đúng nhất được dùng. Trước giờ đầu tiên thì ở trong nhà.
+# --- Tạp hóa
+ba_dong | | 630 lang_giua:gieng, 730 tap_hoa:quay, 1710 lang_giua:hang_nuoc, 1830 tap_hoa:trong
+ba_dong | cn | 730 den_lang:le, 930 lang_giua:ghe_san1, 1130 tap_hoa:trong, 1500 lang_giua:goc_da, 1800 tap_hoa:trong
+ba_dong | mua | 730 tap_hoa:quay, 1710 tap_hoa:xem, 1900 tap_hoa:trong
+ong_dau | | 700 tap_hoa:co, 930 lang_giua:ghe_da1, 1130 tap_hoa:co, 1500 lang_giua:ghe_da1, 1800 tap_hoa:co, 2030 tap_hoa:trong
+ong_dau | mua | 730 tap_hoa:co, 2030 tap_hoa:trong
+man | | 700 lang_giua:san7, 800 tap_hoa:quay2, 1200 lang_giua:ghe_da2, 1300 tap_hoa:quay2, 1710 ben_thuyen:ghe1, 1930 tap_hoa:trong
+man | cn | 800 lang_giua:san3, 1000 quan_ba_noi:ban1, 1230 ben_thuyen:ghe1, 1700 lang_giua:goc_da, 1930 tap_hoa:trong
+man | t4 | 700 lang_giua:san7, 800 tap_hoa:quay2, 1300 lang_giua:ho_sen, 1600 tap_hoa:quay2, 1730 quan_ba_noi:ban1, 2000 tap_hoa:trong
+man | mua | 800 tap_hoa:quay2, 1730 tap_hoa:xem, 2000 tap_hoa:trong
+# --- Đồi chè
+suong | | 610 doi_che:hai_che1, 800 nha_che:quay, 1200 doi_che:ghe, 1300 nha_che:quay, 1600 doi_che:hai_che2, 1800 doi_che:ngam, 1930 nha_che:trong
+suong | t7 | 630 doi_che:hai_che1, 900 lang_giua:san1, 1200 lang_giua:goc_da, 1500 lang_giua:ho_sen2, 1730 doi_che:ngam, 1930 nha_che:trong
+suong | mua | 800 nha_che:quay, 1600 nha_che:sao, 1930 nha_che:trong
+suong | dong | 800 nha_che:quay, 1200 doi_che:ghe, 1300 nha_che:sao, 1700 nha_che:ghe1, 1930 nha_che:trong
+ba_bup | | 700 doi_che:san_che, 1000 nha_che:ghe2, 1500 doi_che:san_che, 1730 nha_che:trong
+ba_bup | mua | 800 nha_che:ghe2, 1730 nha_che:trong
+# --- Lò rèn
+chu_de | | 730 lo_ren:be, 900 lo_ren:quay, 1610 lo_ren:de, 1800 quan_ba_noi:ban3, 2030 lo_ren:trong
+chu_de | t5 | 800 nui:mo, 1130 lo_ren:nghi, 1500 quan_ba_noi:ban3, 2000 lo_ren:trong
+co_hong | | 640 xom_nghe:ben_song, 830 lo_ren:bep, 1330 lang_giua:goc_da, 1600 lang_giua:gieng, 1730 lo_ren:bep, 2000 lo_ren:trong
+co_hong | mua | 830 lo_ren:bep, 2000 lo_ren:trong
+nhien | | 700 lo_ren:de, 1200 xom_nghe:cau, 1300 lo_ren:de, 1620 nui:ho, 1900 lo_ren:nghi, 2030 lo_ren:trong
+nhien | t5 | 800 nui:ho, 1100 rung:bo_suoi, 1400 quan_ba_noi:ban2, 1700 xom_nghe:cau, 1930 lo_ren:trong
+nhien | mua | 730 lo_ren:de, 1700 lo_ren:nghi, 2030 lo_ren:trong
+# --- Xưởng mộc
+chu_xoan | | 730 xuong_moc:bao, 900 xuong_moc:quay, 1710 xom_tren:nga_ba, 1830 xuong_moc:trong
+chu_xoan | t4 | 800 rung:hai1, 1200 xuong_moc:bao, 1500 quan_ba_noi:ban4, 1930 xuong_moc:trong
+co_lim | | 800 xuong_moc:son, 1200 xom_tren:gieng, 1330 xuong_moc:son, 1700 xom_tren:vuon_hoa, 1900 xuong_moc:trong
+kien | | 700 xom_tren:sau_xuong, 900 xuong_moc:dong, 1200 xom_tren:gieng, 1300 xuong_moc:dong, 1720 doi_che:cuoi, 1930 xuong_moc:trong
+kien | t4 | 730 rung:hai2, 1100 xuong_moc:dong, 1400 doi_che:cuoi, 1800 quan_ba_noi:ban2, 2000 xuong_moc:trong
+kien | mua | 800 xuong_moc:dong, 1900 xuong_moc:trong
+gu | | 740 xuong_moc:choi, 900 thu_vien:doc1, 1130 xuong_moc:choi, 1400 xom_tren:cho_choi1, 1730 xuong_moc:choi, 1930 xuong_moc:trong
+gu | t2 | 800 xom_tren:cho_choi1, 1130 xuong_moc:choi, 1400 xom_nghe:cho_choi1, 1700 xuong_moc:trong
+gu | cn | 800 rung:hai2, 1100 xuong_moc:choi, 1400 lang_giua:cho_choi1, 1700 xuong_moc:trong
+# --- Trại gà
+co_mo | | 620 xom_nghe:san_ga, 850 trai_ga:quay, 1610 xom_nghe:san_ga, 1800 trai_ga:ghe1, 2000 trai_ga:trong
+co_mo | t2 | 620 xom_nghe:san_ga, 900 lang_giua:goc_da, 1200 tap_hoa:xem, 1500 xom_nghe:san_ga, 1800 trai_ga:ghe1, 2000 trai_ga:trong
+co_mo | mua | 830 trai_ga:quay, 1700 trai_ga:ghe1, 2000 trai_ga:trong
+chu_co | | 610 xom_nghe:goc_xom, 900 xom_nghe:san_ga, 1200 trai_ga:ghe2, 1500 lang_giua:san4, 1730 quan_ba_noi:ban5, 2030 trai_ga:trong
+nhep | | 730 trai_ga:choi, 900 thu_vien:doc2, 1130 trai_ga:choi, 1400 xom_nghe:cho_choi1, 1700 trai_ga:choi, 1930 trai_ga:trong
+nhep | t2 cn | 800 xom_nghe:cho_choi1, 1200 trai_ga:choi, 1500 xom_nghe:cho_choi2, 1700 trai_ga:trong
+ri | | 740 trai_ga:choi, 900 thu_vien:doc3, 1130 xom_nghe:cho_choi2, 1500 xom_nghe:cho_choi1, 1700 trai_ga:choi, 1930 trai_ga:trong
+# --- Trại bò
+ong_nghe | | 610 xom_nghe:san_bo, 850 trai_bo:quay, 1610 xom_nghe:san_bo, 1830 trai_bo:ghe1, 2000 trai_bo:trong
+ong_nghe | t3 | 700 xom_nghe:san_bo, 1000 lang_giua:ghe_da2, 1500 xom_nghe:san_bo, 1800 trai_bo:trong
+ba_sua | | 700 trai_bo:may, 1200 trai_bo:ghe2, 1400 xom_nghe:ghe, 1630 trai_bo:may, 1930 trai_bo:trong
+be_ | | 740 trai_bo:choi, 900 thu_vien:doc4, 1130 xom_nghe:san_bo, 1500 xom_nghe:cho_choi2, 1730 trai_bo:choi, 1930 trai_bo:trong
+be_ | t2 | 800 rung:hai1, 1130 xom_nghe:san_bo, 1500 xom_nghe:cho_choi2, 1730 trai_bo:trong
+truc | | 630 xom_nghe:ben_song, 930 xom_tren:ruong3, 1200 trai_bo:ghe2, 1330 thu_vien:doc1, 1600 xom_tren:ruong1, 1800 xom_nghe:cau, 1930 trai_bo:trong
+# --- Quán Ba Nồi
+chu_noi | | 620 ben_thuyen:va_luoi, 830 quan_ba_noi:bep, 1000 quan_ba_noi:quay, 2110 quan_ba_noi:trong
+chu_noi | t6 | 700 ben_thuyen:va_luoi, 1000 vuon_qua:ghe1, 1400 lang_giua:goc_da, 1800 quan_ba_noi:trong
+co_vung | | 900 quan_ba_noi:chay_ban, 1100 quan_ba_noi:bep, 2100 quan_ba_noi:trong
+nep | | 730 lang_giua:hien_quan, 930 quan_ba_noi:chay_ban, 1500 lang_giua:san8, 1630 quan_ba_noi:chay_ban, 2100 quan_ba_noi:trong
+nep | t6 | 900 lang_giua:san6, 1200 ben_thuyen:ghe2, 1700 lang_giua:goc_da, 1930 quan_ba_noi:trong
+te | | 800 quan_ba_noi:bep, 1400 lang_giua:ho_sen, 1600 quan_ba_noi:bep, 2100 quan_ba_noi:trong
+te | t6 | 1000 thu_vien:doc3, 1300 lang_giua:ho_sen, 1700 quan_ba_noi:ban6, 1930 quan_ba_noi:trong
+hoa_si | | 830 quan_ba_noi:gac, 930 lang_giua:ho_sen2, 1300 quan_ba_noi:ban6, 1430 lang_giua:cho_choi2, 1700 quan_ba_noi:ve, 2130 quan_ba_noi:trong
+hoa_si | t7 | 900 nui:thac, 1400 rung:bo_suoi, 1800 quan_ba_noi:ve, 2100 quan_ba_noi:trong
+hoa_si | mua | 900 quan_ba_noi:ve, 2100 quan_ba_noi:trong
+# --- Nhà trưởng làng
+ong_thuan | | 700 lang_giua:san2, 900 nha_truong_lang:quay, 1130 lang_giua:bang_tin, 1300 nha_truong_lang:ghe1, 1530 lang_giua:ghe_san2, 1800 nha_truong_lang:trong
+ong_thuan | cn | 730 den_lang:le, 1000 dinh_lang:quay, 1500 lang_giua:goc_da, 1800 nha_truong_lang:trong
+ong_thuan | mua | 800 nha_truong_lang:ghe1, 1000 dinh_lang:quay, 1600 nha_truong_lang:quay, 1900 nha_truong_lang:trong
+ba_hoa | | 730 nha_truong_lang:so, 1000 lang_giua:gieng, 1130 nha_truong_lang:ghe2, 1500 lang_giua:goc_da, 1730 nha_truong_lang:so, 1930 nha_truong_lang:trong
+# --- Thư viện
+thu_ | | 720 lang_giua:sau_dinh, 850 thu_vien:giang, 1130 thu_vien:quay, 1710 lang_giua:ho_sen, 1900 thu_vien:trong
+thu_ | t2 | 800 thu_vien:viet, 1100 lang_giua:goc_da, 1400 ben_thuyen:ghe2, 1700 thu_vien:viet, 2000 thu_vien:trong
+thu_ | mua | 850 thu_vien:giang, 1130 thu_vien:quay, 1710 thu_vien:viet, 2000 thu_vien:trong
+thay_nghien | | 830 thu_vien:ke, 1130 thu_vien:viet, 1500 lang_giua:ghe_da2, 1730 thu_vien:trong
+thay_nghien | mua | 830 thu_vien:ke, 1130 thu_vien:viet, 1800 thu_vien:trong
+# --- Phòng khám
+thien | | 750 phong_kham:quay, 1200 lang_giua:san5, 1300 phong_kham:kham2, 1620 lang_giua:truoc_nha_hao, 1830 phong_kham:trong
+thien | t4 | 900 rung:hai1, 1200 phong_kham:bao_che, 1500 thu_vien:doc2, 1800 phong_kham:trong
+co_cuc | | 750 phong_kham:kham, 1610 lang_giua:san8, 1800 phong_kham:trong
+co_cuc | t4 | 900 lang_giua:goc_da, 1200 tap_hoa:xem, 1500 ben_thuyen:ghe2, 1800 phong_kham:trong
+ba_gung | | 620 rung:hai2, 930 phong_kham:bao_che, 1300 phong_kham:doi, 1500 lang_giua:goc_da, 1730 phong_kham:trong
+ba_gung | mua | 800 phong_kham:bao_che, 1730 phong_kham:trong
+# --- Bến thuyền
+ong_chai | | 610 ben_thuyen:cau_tau, 700 nha_chai:quay, 1510 ben_thuyen:mui_cau, 1800 nha_chai:trong
+yen | | 620 ben_thuyen:mui_cau2, 900 ben_thuyen:do, 1200 nha_chai:ghe2, 1330 ben_thuyen:cau_nho, 1630 ben_thuyen:bai1, 1800 quan_ba_noi:ban2, 2000 nha_chai:trong
+yen | cn | 700 ben_thuyen:mui_cau2, 1000 lang_giua:san4, 1300 quan_ba_noi:ban2, 1600 ben_thuyen:bai3, 1930 nha_chai:trong
+yen | mua | 800 nha_chai:ghe2, 1300 nha_chai:ky_luc, 1930 nha_chai:trong
+cua | | 740 ben_thuyen:bai1, 900 thu_vien:doc4, 1130 ben_thuyen:thung, 1500 ben_thuyen:bai2, 1730 nha_chai:ghe1, 1930 nha_chai:trong
+cua | t2 cn | 800 ben_thuyen:bai1, 1200 nha_chai:ghe1, 1400 ben_thuyen:thung, 1730 nha_chai:trong
+chu_luoi | | 610 ben_thuyen:cau_nho, 900 ben_thuyen:va_luoi, 1300 nha_luoi:ghe1, 1500 nha_luoi:va, 1730 quan_ba_noi:ban4, 2030 nha_luoi:trong
+long | | 610 ben_thuyen:cau_nho, 830 ben_thuyen:bai2, 1200 nha_luoi:ghe1, 1330 ben_thuyen:bai1, 1730 quan_ba_noi:ban1, 2030 nha_luoi:trong
+long | mua | 900 nha_luoi:va, 1730 quan_ba_noi:ban1, 2030 nha_luoi:trong
+# --- Nhà dệt
+cham | | 700 lang_giua:ho_sen2, 930 nha_det:quay, 1200 nha_det:det1, 1710 rung:suoi, 1930 nha_det:trong
+cham | t7 | 800 rung:hai2, 1130 nha_det:det1, 1500 xom_nghe:ben_song, 1800 nha_det:trong
+cham | mua | 930 nha_det:quay, 1200 nha_det:det1, 1930 nha_det:trong
+ba_to | | 900 nha_det:to, 1500 lang_giua:goc_da, 1700 nha_det:to, 1900 nha_det:trong
+co_lua | | 930 nha_det:may, 1200 lang_giua:san1, 1330 nha_det:may, 1730 lang_giua:ghe_san1, 1900 nha_det:trong
+chi_tam | | 1000 nha_det:tam, 1400 xom_tren:vuon_hoa, 1630 nha_det:tam, 1900 nha_det:trong
+# --- Nhà mỏ
+tung | | 700 nui:mo, 1130 nha_mo:ghe1, 1300 nui:mo, 1700 xom_nghe:de, 1830 quan_ba_noi:ban2, 2030 nha_mo:trong
+tung | cn | 900 xom_nghe:cau, 1300 quan_ba_noi:ban1, 1700 nha_mo:trong
+chu_da | | 730 nui:mo, 1200 nha_mo:ghe2, 1330 nui:mo, 1730 quan_ba_noi:ban3, 2030 nha_mo:trong
+chu_da | cn | 900 lang_giua:ghe_da1, 1200 nha_mo:ghe2, 1700 nha_mo:trong
+# --- Bưu trạm
+phi | | 640 buu_tram:quay2, 800 nong_trai:homthu, 930 xom_nghe:bang_tin, 1030 xom_tren:nga_ba, 1300 tap_hoa:khach, 1430 ben_thuyen:ghe2, 1730 buu_tram:trong
+phi | cn | 900 lang_giua:san7, 1200 quan_ba_noi:ban5, 1600 ben_thuyen:ghe2, 1900 buu_tram:trong
+phi | mua | 700 buu_tram:quay2, 900 nong_trai:homthu, 1100 tap_hoa:khach, 1500 buu_tram:quay2, 1900 buu_tram:trong
+chu_tram | | 650 buu_tram:quay, 1210 lang_giua:ghe_san2, 1500 lang_giua:ghe_da2, 1800 buu_tram:trong
+# --- Lò gốm
+chu_nung | | 720 lo_gom:lo, 900 lo_gom:quay, 1610 lo_gom:xoay, 1830 lo_gom:trong
+chu_nung | t5 | 800 xom_nghe:ben_song, 1100 lo_gom:lo, 1500 quan_ba_noi:ban5, 1930 lo_gom:trong
+co_men | | 800 lo_gom:ve, 1200 xom_tren:phoi_gom, 1330 lo_gom:ve, 1700 xom_tren:gieng, 1830 lo_gom:trong
+binh | | 740 lo_gom:choi, 900 thu_vien:doc2, 1130 thu_vien:doc3, 1500 xom_tren:phoi_gom, 1700 lo_gom:choi, 1930 lo_gom:trong
+vai_ | | 800 lo_gom:choi, 1000 xom_tren:cho_choi2, 1200 lo_gom:choi, 1430 xom_tren:cho_choi2, 1700 lo_gom:trong
+# --- Nhà ong
+ong_mat | | 630 xom_tren:to_ong, 850 nha_ong:quay, 1510 xom_tren:to_ong, 1800 nha_ong:trong
+ong_mat | t2 | 700 xom_tren:to_ong, 1000 lang_giua:goc_da, 1400 xom_tren:vuon_hoa, 1730 nha_ong:trong
+ba_phan | | 800 nha_ong:nen, 1200 xom_tren:vuon_hoa, 1400 nha_ong:nen, 1700 lang_giua:ghe_san1, 1900 nha_ong:trong
+# --- Vườn quả
+bac_nho | | 630 xom_nghe:vuon, 850 vuon_qua:quay, 1610 vuon_qua:u, 1800 quan_ba_noi:ban5, 2030 vuon_qua:trong
+bac_nho | t7 | 800 xom_nghe:vuon, 1100 vuon_qua:u, 1500 lang_giua:ghe_da1, 1800 vuon_qua:trong
+co_sim | | 730 vuon_qua:quay2, 1200 xom_nghe:vuon, 1400 vuon_qua:u, 1700 vuon_qua:ghe1, 1930 vuon_qua:trong
+buoi | | 640 xom_nghe:vuon, 900 lang_giua:xa, 1200 vuon_qua:ghe2, 1330 ben_thuyen:cau_tau, 1550 nong_trai:xe, 1730 xom_nghe:goc_xom, 1930 vuon_qua:trong
+buoi | mua | 800 vuon_qua:ghe2, 1550 nong_trai:xe, 1730 vuon_qua:ghe2, 1930 vuon_qua:trong
+# --- Rừng
+bac_rung | | 610 rung:sau1, 1000 rung:hai1, 1200 nha_rung:ghe1, 1400 rung:sau2, 1800 nha_rung:trong
+thong | | 700 rung:ghe, 930 nong_trai:cho_cho, 1130 xom_nghe:san_bo, 1400 rung:hai1, 1730 quan_ba_noi:ban4, 2000 nha_rung:trong
+de_nho | | 640 rung:sau2, 1000 nui:sau_ho, 1330 nha_rung:ghe2, 1500 phong_kham:doi2, 1700 rung:suoi, 1900 nha_rung:trong
+de_nho | mua | 800 nha_rung:ghe2, 1900 nha_rung:trong
+# --- Nhà rối
+ong_roi | | 800 nha_roi:quay, 1200 xom_tren:xem_roi, 1400 nha_roi:quay, 1700 xom_tren:ghe1, 1900 nha_roi:trong
+to_ | | 740 nha_roi:choi, 900 thu_vien:doc1, 1130 nha_roi:choi, 1400 xom_tren:ghe2, 1600 xom_tren:cho_choi2, 1800 nha_roi:choi, 1930 nha_roi:trong
+he_ | | 740 nha_roi:choi2, 900 thu_vien:doc3, 1130 nha_roi:got, 1400 xom_tren:ghe1, 1700 nha_roi:choi2, 1930 nha_roi:trong
+# --- Đền, nhà ở
+ong_tu | | 610 den_lang:quet, 900 den_lang:quay, 1500 lang_giua:goc_da, 1700 den_lang:le, 1900 den_lang:trong
+canh | | 900 nha_canh:ghe1, 1200 xom_nghe:canh_gac, 1500 lang_giua:cong, 1800 lang_giua:san6, 2000 lang_giua:nga_tu, 2230 xom_nghe:canh_gac, 2350 nha_canh:trong
+mo_ | | 700 lang_giua:rao_tin, 1000 xom_nghe:bang_tin, 1200 nha_canh:quay, 1400 xom_tren:nga_ba, 1700 lang_giua:rao_tin, 1900 nha_canh:trong
+chu_keo | | 850 tiem_toc:quay, 1200 lang_giua:cho_choi1, 1300 tiem_toc:quay, 1810 quan_ba_noi:ban6, 2030 tiem_toc:trong
+chu_keo | t3 | 900 lang_giua:goc_da, 1200 quan_ba_noi:ban6, 1500 ben_thuyen:ghe1, 1800 tiem_toc:trong
+ba_voi | | 550 lang_giua:hang_nuoc, 1800 nha_ba_voi:quay, 1930 nha_ba_voi:trong
+ba_voi | mua | 800 nha_ba_voi:ghe, 1930 nha_ba_voi:trong
+co_que | | 900 nha_que:quay, 1800 lang_giua:nga_tu, 1930 nha_que:quay, 2130 nha_que:trong
+chu_tinh | | 1000 nha_que:goc, 1130 lang_giua:goc_da, 1500 quan_ba_noi:ban5, 2100 nha_que:trong
+ong_hao | | 800 nha_hao:quay, 1000 lang_giua:truoc_nha_hao, 1130 nha_hao:ghe1, 1500 dinh_lang:goi1, 1730 nha_hao:ruong, 1930 nha_hao:trong
+ong_hao | t2 | 900 doi_che:cuoi, 1200 nha_hao:ghe1, 1500 lang_giua:ghe_san2, 1730 nha_hao:trong
+ba_ngan | | 930 nha_hao:guong, 1100 nha_det:khach, 1300 nha_hao:ghe2, 1500 tiem_toc:ghe1, 1700 lang_giua:truoc_nha_hao, 1900 nha_hao:trong
+kim | | 1000 nha_hao:gac, 1130 lang_giua:san3, 1400 quan_ba_noi:ban1, 1700 lang_giua:cho_choi2, 1900 nha_hao:trong

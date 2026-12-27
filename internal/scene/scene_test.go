@@ -1,0 +1,79 @@
+package scene
+
+import (
+	"fmt"
+	"heomay"
+	"heomay/internal/data"
+	"strings"
+	"testing"
+)
+
+func load(t *testing.T) *Game {
+	db, err := data.Load(heomay.FS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a, err := LoadArt(heomay.FS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return NewGame(db, a, Mute{}, t.TempDir())
+}
+
+// Every word must be drawable, every tag known, every scene file playable, and everybody must have enough to say.
+func TestWords(t *testing.T) {
+	g := load(t)
+	known := map[string]bool{"gap": true, "thich": true, "ghet": true, "qua": true, "sinh_nhat": true, "xuan": true, "ha": true, "thu": true, "dong": true, "t2": true, "t3": true, "t4": true, "t5": true, "t6": true, "t7": true, "cn": true, "c2": true, "c3": true, "c4": true, "c5": true}
+	for k := range g.tags() {
+		known[k] = true
+	}
+	text := func(who, s string) {
+		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "").Replace(s))
+		if strings.ContainsAny(q, "{}") {
+			t.Errorf("%s: unknown name in braces: %s", who, s)
+		}
+		for _, r := range q {
+			if !g.A.F.Has(string(r)) {
+				t.Errorf("%s: no letter %q in: %s", who, r, s)
+			}
+		}
+	}
+	lines := 0
+	for _, p := range g.DB.Folk {
+		has := map[string]int{}
+		for _, l := range p.Lines {
+			lines++
+			text(p.ID, l.Text)
+			if _, ok := moods[l.Mood]; !ok {
+				t.Errorf("%s: no face %q", p.ID, l.Mood)
+			}
+			has[l.Tags[0]]++
+			for _, k := range l.Tags {
+				if heartTag(k) < 0 && !known[strings.TrimPrefix(k, "-")] {
+					t.Errorf("%s: unknown tag %q", p.ID, k)
+				}
+			}
+			if n := len(g.A.F.Wrap(g.Fill(p, l.Text), 580)); n > 3 {
+				t.Errorf("%s: %d lines long: %s", p.ID, n, l.Text)
+			}
+		}
+		if has["gap"] != 1 || has["thich"] == 0 || has["ghet"] == 0 || len(p.Lines) < 7 {
+			t.Errorf("%s has too little to say: %v", p.ID, has)
+		}
+	}
+	for k, ls := range g.DB.Texts {
+		for _, l := range ls {
+			text(k, l.Text)
+		}
+	}
+	for _, i := range g.DB.Items {
+		text(i.ID, i.Name+i.Desc)
+		if g.A.Item(i).Img == nil || i.Icon == "" && !g.A.Has("i/"+i.ID) {
+			t.Errorf("no picture of %s", i.ID)
+		}
+	}
+	for _, s := range g.CheckCuts() {
+		t.Error(s)
+	}
+	fmt.Println(lines, "lines of talk")
+}

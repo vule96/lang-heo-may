@@ -1,0 +1,525 @@
+// Package sim holds the rules of the farm: pure state and arithmetic, no drawing, so a program can play it too.
+package sim
+
+import (
+	"heomay/internal/data"
+	"math/rand/v2"
+)
+
+// Version of the save format. Raise it when a field changes meaning and add a step to migrate.
+const Version = 1
+
+const (
+	DaysInSeason = 30
+	Morning      = 6 * 60
+	PassOut      = 26 * 60 // two in the morning
+	Collect      = 17 * 60
+)
+
+type Stack struct {
+	ID string `json:"i"`
+	N  int    `json:"n"`
+	Q  int    `json:"q,omitempty"` // 0 plain, 1 good, 2 fine, 3 gold
+}
+
+// Rel is how one villager stands with the player. 100 points make a heart, ten hearts at most.
+type Rel struct {
+	Pts    int  `json:"p,omitempty"`
+	Met    bool `json:"m,omitempty"`
+	Talked bool `json:"t,omitempty"` // today
+	Gifted bool `json:"g,omitempty"` // today
+}
+
+func (r *Rel) Hearts() int { return r.Pts / 100 }
+
+type State struct {
+	Version  int
+	Name     string
+	Farm     string
+	Seed     uint64
+	Day      int // days since the first of spring, year one
+	Min      float64
+	Weather  string // nang, mua, bao, tuyet, bao_tuyet
+	Tomorrow string
+	Money    int
+	Stam     int
+	StamMax  int
+	Tired    int // 0..100, hidden; the face and a hint show it
+	Bag      []Stack
+	Chest    []Stack
+	Bin      []Stack
+	Water    int            // left in the can
+	Tools    map[string]int // tool -> tier
+	Fodder   int
+	Tiles    []Tile
+	Rels     map[string]*Rel
+	Count    map[string]int // everything worth counting: tilled, shipped:cu_cai, day events, answers given
+	Sold     []Sale         // today's shipments, shown before sleeping
+	Earned   int            // over all time
+	TV       int            // instalment of the serial already seen
+
+	db *data.DB
+}
+
+type Sale struct {
+	Stack
+	Xu int
+}
+
+// New starts a farm nobody has touched for years.
+func New(db *data.DB, name, farm string, seed uint64) *State {
+	s := &State{Version: Version, Name: name, Farm: farm, Seed: seed, Min: Morning, Weather: "nang", Money: 500, Stam: 100, StamMax: 100, Bag: make([]Stack, 24), Chest: make([]Stack, 40),
+		Tools: map[string]int{"cuoc": 0, "liem": 0, "riu": 0, "bua": 0, "binh_tuoi": 0}, Rels: map[string]*Rel{}, Count: map[string]int{}, db: db}
+	for i, t := range []string{"cuoc", "liem", "riu", "bua", "binh_tuoi"} {
+		s.Bag[i] = Stack{ID: t, N: 1}
+	}
+	s.Add("hat_cu_cai", 2, 0)
+	s.Tomorrow = "nang"
+	s.wildField()
+	return s
+}
+
+// Attach gives a loaded state its data and repairs what older versions did not have.
+func (s *State) Attach(db *data.DB) {
+	s.db = db
+	if s.Rels == nil {
+		s.Rels = map[string]*Rel{}
+	}
+	if s.Count == nil {
+		s.Count = map[string]int{}
+	}
+	if len(s.Tiles) != FieldW*FieldH {
+		t := make([]Tile, FieldW*FieldH)
+		copy(t, s.Tiles)
+		s.Tiles = t
+	}
+	keep := s.Bag[:0]
+	for _, b := range s.Bag { // things that no longer exist become empty slots
+		if b.N > 0 && db.Items[b.ID] == nil {
+			b = Stack{}
+		}
+		keep = append(keep, b)
+	}
+	s.Bag = keep
+	s.Version = Version
+}
+
+func (s *State) DB() *data.DB     { return s.db }
+func (s *State) Year() int        { return s.Day/(DaysInSeason*4) + 1 }
+func (s *State) Season() int      { return s.Day / DaysInSeason % 4 }
+func (s *State) Date() int        { return s.Day%DaysInSeason + 1 }
+func (s *State) Weekday() int     { return s.Day % 7 }
+func (s *State) Wet() bool        { return s.Weather == "mua" || s.Weather == "bao" }
+func (s *State) Storm() bool      { return s.Weather == "bao" || s.Weather == "bao_tuyet" }
+func (s *State) Snow() bool       { return s.Weather == "tuyet" || s.Weather == "bao_tuyet" }
+func (s *State) Clock() int       { return int(s.Min) }
+func (s *State) Rand() *rand.Rand { return rand.New(rand.NewPCG(s.Seed, uint64(s.Day)*7919+17)) }
+
+// Rel of a person, created on first use.
+func (s *State) Rel(id string) *Rel {
+	r := s.Rels[id]
+	if r == nil {
+		r = &Rel{}
+		s.Rels[id] = r
+	}
+	return r
+}
+
+// Warm changes how someone feels, between nothing and ten hearts.
+func (s *State) Warm(id string, pts int) {
+	r := s.Rel(id)
+	r.Pts = min(1000, max(0, r.Pts+pts))
+}
+
+func maxStack(i *data.Item) int {
+	if i.Kind == "dung_cu" {
+		return 1
+	}
+	return 99
+}
+
+// Room says how many of a thing would still fit.
+func (s *State) Room(id string, q int) int {
+	i := s.db.Items[id]
+	if i == nil {
+		return 0
+	}
+	m, n := maxStack(i), 0
+	for _, b := range s.Bag {
+		if b.N == 0 {
+			n += m
+		} else if b.ID == id && b.Q == q {
+			n += m - b.N
+		}
+	}
+	return n
+}
+
+// Add puts things in the bag and returns how many did not fit.
+func (s *State) Add(id string, n, q int) int { return put(s.db, s.Bag, id, n, q) }
+
+// Store puts things in the chest and returns how many did not fit.
+func (s *State) Store(id string, n, q int) int { return put(s.db, s.Chest, id, n, q) }
+
+func put(db *data.DB, bag []Stack, id string, n, q int) int {
+	i := db.Items[id]
+	if i == nil {
+		return n
+	}
+	m := maxStack(i)
+	for k := range bag {
+		if b := &bag[k]; b.N > 0 && b.ID == id && b.Q == q && b.N < m {
+			t := min(n, m-b.N)
+			b.N, n = b.N+t, n-t
+		}
+	}
+	for k := range bag {
+		if b := &bag[k]; b.N == 0 && n > 0 {
+			t := min(n, m)
+			*b, n = Stack{id, t, q}, n-t
+		}
+	}
+	return n
+}
+
+// Has counts a thing over all qualities.
+func (s *State) Has(id string) int {
+	n := 0
+	for _, b := range s.Bag {
+		if b.ID == id {
+			n += b.N
+		}
+	}
+	return n
+}
+
+// Take removes n of a thing, the plainest first; false and nothing happens when there are too few.
+func (s *State) Take(id string, n int) bool {
+	if s.Has(id) < n {
+		return false
+	}
+	for q := 0; q < 4 && n > 0; q++ {
+		for k := range s.Bag {
+			if b := &s.Bag[k]; b.ID == id && b.Q == q && n > 0 {
+				t := min(n, b.N)
+				n -= t
+				s.TakeAt(k, t)
+			}
+		}
+	}
+	return true
+}
+
+// TakeAt removes n things from one slot.
+func (s *State) TakeAt(k, n int) {
+	b := &s.Bag[k]
+	if b.N -= n; b.N <= 0 {
+		*b = Stack{}
+	}
+}
+
+// Tidy sorts everything after the first eight slots: tools, seeds, then the rest by kind and name.
+func (s *State) Tidy() {
+	old := append([]Stack{}, s.Bag[8:]...)
+	for k := 8; k < len(s.Bag); k++ {
+		s.Bag[k] = Stack{}
+	}
+	for _, kinds := range [][]string{{"dung_cu"}, {"hat", "cay_giong"}, nil} {
+		for len(old) > 0 {
+			best := -1
+			for i, b := range old {
+				if b.N == 0 || kinds != nil && !in(kinds, s.db.Items[b.ID].Kind) {
+					continue
+				}
+				if best < 0 || less(s.db, b, old[best]) {
+					best = i
+				}
+			}
+			if best < 0 {
+				break
+			}
+			put(s.db, s.Bag[8:], old[best].ID, old[best].N, old[best].Q)
+			old = append(old[:best], old[best+1:]...)
+		}
+	}
+}
+
+func in(l []string, s string) bool {
+	for _, x := range l {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}
+
+func less(db *data.DB, a, b Stack) bool {
+	x, y := db.Items[a.ID], db.Items[b.ID]
+	if x.Kind != y.Kind {
+		return x.Kind < y.Kind
+	}
+	if x.ID != y.ID {
+		return x.ID < y.ID
+	}
+	return a.Q > b.Q
+}
+
+// Price of one thing when sold. Better quality is worth a quarter, a half, twice as much.
+func (s *State) Price(id string, q int) int {
+	i := s.db.Items[id]
+	if i == nil {
+		return 0
+	}
+	return i.Price * [4]int{100, 125, 150, 200}[q] / 100
+}
+
+// Spend uses strength. When none is left the work goes into tiredness instead. False = too worn out to lift a tool.
+func (s *State) Spend(n int) bool {
+	if s.Stam >= n {
+		s.Stam -= n
+		return true
+	}
+	s.Tired = min(100, s.Tired+(n-s.Stam)*3)
+	s.Stam = 0
+	return s.Tired < 100
+}
+
+// Eat something from a slot.
+func (s *State) Eat(k int) bool {
+	i := s.db.Items[s.Bag[k].ID]
+	if s.Bag[k].N == 0 || i == nil || !i.Eat() {
+		return false
+	}
+	s.Heal(i.Heal, i.Tire)
+	if i.ID == "sao_mai" {
+		s.StamMax = min(200, s.StamMax+10)
+		s.Stam = s.StamMax
+	}
+	s.Count["eat"]++
+	s.TakeAt(k, 1)
+	return true
+}
+
+// Heal adds strength and changes tiredness (negative = rest).
+func (s *State) Heal(stam, tired int) {
+	s.Stam = min(s.StamMax, max(0, s.Stam+stam))
+	s.Tired = min(100, max(0, s.Tired+tired))
+}
+
+// Tick lets outdoor time pass and reports the moments the world must answer to.
+func (s *State) Tick(minutes float64) (collect, collapse bool) {
+	was := s.Min
+	s.Min += minutes
+	if was < Collect && s.Min >= Collect {
+		collect = true
+	}
+	if s.Min >= 24*60 && int(was)/30 != int(s.Min)/30 { // every half hour past midnight costs
+		s.Heal(-2, 4)
+	}
+	if s.Wet() && int(was)/60 != int(s.Min)/60 {
+		s.Tired = min(100, s.Tired+1)
+	}
+	return collect, s.Min >= PassOut || s.Tired >= 100
+}
+
+// Ship empties the bin and pays.
+func (s *State) Ship() int {
+	sum := 0
+	for _, b := range s.Bin {
+		if b.N == 0 {
+			continue
+		}
+		x := s.Price(b.ID, b.Q) * b.N
+		s.Sold = append(s.Sold, Sale{b, x})
+		s.Count["ship:"+b.ID] += b.N
+		sum += x
+	}
+	s.Bin = s.Bin[:0]
+	s.Money += sum
+	s.Earned += sum
+	return sum
+}
+
+// Open tells whether a shop is open now.
+func (s *State) Open(sh *data.Shop) bool {
+	for _, d := range sh.Rest {
+		if d == s.Weekday() {
+			return false
+		}
+	}
+	m, f := s.Clock(), func(v int) int { return v/100*60 + v%100 }
+	return !s.Storm() && m >= f(sh.Open[0]) && m < f(sh.Open[1])
+}
+
+// Good is one line of a shop's list today.
+type Good struct {
+	Item *data.Item
+	Cost int
+}
+
+// Goods lists what a shelf offers today: "@hat" stands for this season's seeds, "@cay" for saplings.
+func (s *State) Goods(list []string) []Good {
+	var o []Good
+	add := func(id string) {
+		if i := s.db.Items[id]; i != nil && s.canBuy(id) {
+			o = append(o, Good{i, i.Buy})
+		}
+	}
+	for _, g := range list {
+		switch g {
+		case "@hat":
+			for _, c := range s.db.CropL {
+				if c.Grows(s.Season()) && !c.Rare {
+					add("hat_" + c.ID)
+				}
+			}
+			if s.Season() == 3 { // nothing grows in winter but people like to look ahead
+				for _, c := range s.db.CropL {
+					if c.Grows(0) && !c.Rare {
+						add("hat_" + c.ID)
+					}
+				}
+			}
+		case "@cay":
+			for _, f := range s.db.FruitL {
+				add("cay_" + f.ID)
+			}
+		default:
+			add(g)
+		}
+	}
+	return o
+}
+
+func (s *State) canBuy(id string) bool {
+	switch id {
+	case "gui_may":
+		return len(s.Bag) < 32
+	case "gui_song":
+		return len(s.Bag) == 32
+	}
+	return true
+}
+
+// Buy pays for n things. Upgrades act at once instead of going into the bag.
+func (s *State) Buy(g Good, n int) string {
+	if s.Money < g.Cost*n {
+		return "Không đủ tiền."
+	}
+	if g.Item.Kind == "nang_cap" {
+		s.Money -= g.Cost
+		s.Bag = append(s.Bag, make([]Stack, 8)...)
+		return ""
+	}
+	if s.Room(g.Item.ID, 0) < n {
+		return "Túi đồ đầy rồi."
+	}
+	s.Money -= g.Cost * n
+	s.Add(g.Item.ID, n, 0)
+	s.Count["buy"] += n
+	return ""
+}
+
+// Gift gives one thing from a slot. The answer is thich, ghet, thuong or, on a birthday, sinh_nhat.
+func (s *State) Gift(p *data.Person, k int) string {
+	id, r := s.Bag[k].ID, s.Rel(p.ID)
+	s.TakeAt(k, 1)
+	r.Gifted = true
+	res, pts := "qua", 25
+	switch {
+	case in(p.Likes, id):
+		res, pts = "thich", 70
+	case in(p.Hates, id):
+		res, pts = "ghet", -40
+	case s.db.Items[id].Kind == "vat_lieu" || id == "co_dai" || s.db.Items[id].Heal < 0:
+		res, pts = "ghet", -25
+	}
+	if s.Birthday(p) && res != "ghet" {
+		res, pts = "sinh_nhat", pts*3
+	}
+	s.Warm(p.ID, pts)
+	s.Count["gift"]++
+	return res
+}
+
+func (s *State) Birthday(p *data.Person) bool {
+	return p.Birth[0] == s.Season() && p.Birth[1] == s.Date()
+}
+
+// Greet counts the first talk of the day.
+func (s *State) Greet(p *data.Person) (first bool) {
+	r := s.Rel(p.ID)
+	first = !r.Met
+	r.Met = true
+	if !r.Talked {
+		r.Talked = true
+		s.Warm(p.ID, 10)
+		s.Count["talk"]++
+		if first {
+			s.Count["met"]++
+		}
+	}
+	return first
+}
+
+// chance of rain, storm per season; snow in winter.
+var sky = [4][2]int{{22, 0}, {14, 6}, {20, 0}, {33, 7}}
+
+func (s *State) roll(day int) string {
+	r := rand.New(rand.NewPCG(s.Seed^0x5eed, uint64(day)))
+	if day < 3 || day%DaysInSeason == 0 {
+		return "nang"
+	}
+	se, n := day/DaysInSeason%4, r.IntN(100)
+	switch p := sky[se]; {
+	case n < p[1]:
+		if se == 3 {
+			return "bao_tuyet"
+		}
+		return "bao"
+	case n < p[0]+p[1]:
+		if se == 3 {
+			return "tuyet"
+		}
+		return "mua"
+	}
+	return "nang"
+}
+
+// Sleep ends the day: the later to bed, the less it helps. faint = carried to the clinic.
+func (s *State) Sleep(faint bool) {
+	if s.Min < Collect || len(s.Bin) > 0 {
+		s.Ship() // things put in after the cart left are fetched at dawn, before the day is counted
+	}
+	late := max(0, int(s.Min)-22*60) / 60
+	switch {
+	case faint:
+		s.Stam, s.Tired = s.StamMax/2, 40
+		s.Money -= min(s.Money, s.Money/10)
+		s.Count["faint"]++
+		s.Count["faint_day"] = s.Day + 1
+	default:
+		s.Stam = min(s.StamMax, s.Stam+s.StamMax*max(30, 100-15*late)/100)
+		s.Tired = max(0, s.Tired-max(5, 45-10*late))
+	}
+	s.grow()
+	s.Day++
+	s.Min = Morning
+	s.Weather, s.Tomorrow = s.Tomorrow, s.roll(s.Day+1)
+	if s.Date() == 1 {
+		s.newSeason()
+	}
+	if s.Wet() {
+		s.soak()
+	}
+	if s.Storm() {
+		s.wreck()
+	}
+	for id, r := range s.Rels {
+		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day%3 == 0 {
+			r.Pts-- // friendships cool slowly
+		}
+		r.Talked, r.Gifted = false, false
+	}
+	s.Sold = nil
+}

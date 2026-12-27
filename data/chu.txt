@@ -1,0 +1,187 @@
+# Chữ dùng chung. @*nhóm rồi mỗi dòng: thẻ: câu.
+# *thu: thẻ là ngày thư tới (0 = mùng 1 mùa xuân năm đầu). *phim: chiếu lần lượt. Các nhóm khác: lấy xoay vòng.
+
+@*thu
+1: Cháu {ten}, cuốc liềm của ông cháu ông lau dầu rồi, để trong túi cho cháu cả đấy. Hai gói hạt củ cải là phần ông tặng. Tưới mỗi ngày, năm hôm là có ăn. Ông Thuận.
+3: Con ơi, ở dưới đó ăn uống thế nào? Mẹ gửi lời thôi chứ không gửi cơm được. Đừng thức quá nửa đêm. Mẹ.
+5: Anh {ten} ơi, em Bưởi đây. Năm giờ chiều em qua. Anh bỏ gì vô thùng gỗ cạnh giếng em cũng lấy, tiền trả liền. Chữ em xấu, anh thông cảm.
+8: Gửi chủ đất {trai}. Đất ấy toàn sỏi với cỏ. Tôi trả 5.000 xu, bán sớm cho đỡ khổ. Tem tôi tự dán, mong hoàn lại hai xu. Hào.
+11: Bố không viết thư bao giờ nên viết ngắn. Trồng cho ra trồng. Bố.
+14: Thông báo của phòng khám: ai thấy nặng chân, hoa mắt thì lên suối nóng trên núi ngâm một tiếng. Đi hết Xóm Trên là tới. Cô Cúc.
+18: Thư viện xin nhắc: quyển "Trị sâu bắp cải" ông Lành mượn đã quá hạn 11 năm. Tiền phạt tính ra mua được cái thư viện mới, nên em xin miễn. Thư.
+26: Cháu {ten}, còn mấy hôm nữa sang hè. Hết xuân là cây mùa xuân héo sạch. Cái gì chín thì hái, đừng gieo thêm. Ông Thuận.
+33: Con à, mẹ xem ti vi thấy nói mùa hè dưới đó hay có bão. Con nhớ mỗi tối xem dự báo. Báo bão thì ở trong nhà, đừng có ra ruộng. Mẹ.
+41: Anh {ten}! Hội trẻ con làng Heo May mời anh làm hội viên danh dự. Điều một: không mách mẹ. Điều hai: có dưa hấu thì chia. Ký tên: Nhép (hội trưởng), Ri, Cua, Gụ, Vại (thủ quỹ kẹo).
+52: Bố đọc được là đất trồng một thứ mãi thì bạc. Con thử bón phân ủ. Bố.
+58: Cháu ơi, xoài ông cháu trồng chung với bác ngày xưa năm nay trĩu cành. Muốn có vườn cây thì ghé chỗ bác lấy cây giống. Trồng sớm được ăn sớm. Bác Nho.
+64: Gió heo may về làng rồi đấy anh. Vụ này trồng khoai lang, cà rốt là đẹp. Em gửi anh lời mời lên đồi uống chén trà mới. Sương.
+73: Kính gửi: chủ nông trại {trai}. Căn cứ sổ thư quý này, ông là người nhận nhiều thư thứ hai trong làng. Thứ nhất là tôi. Trân trọng. Trạm.
+82: Con dạo này viết thư ít quá. Bận hay là vui? Vui thì mẹ mừng. Mẹ.
+89: Sắp đông. Đất nghỉ thì cháu cũng nghỉ. Để dành ít tiền mua hạt đầu xuân, đừng tiêu hết. Ông Thuận.
+101: Hồ Gương đóng băng rồi! Anh lên coi đi! Đi sát mép thôi nha, em té ba lần rồi. Dẻ.
+112: Năm nay bố với mẹ không về dưới đó được. Bố nhìn tấm hình con gửi, ruộng thẳng hàng. Được. Bố.
+119: Hết một năm rồi đấy cháu. Bà nhà ông đọc lại sổ làng, dừng ở trang của cháu lâu lắm. Sang năm cứ thế mà làm. Ông Thuận.
+150: Anh {ten}, nhà em mới xay mẻ gạo nếp đầu tiên từ lúa làng mình. Ngon tới nỗi em quên cả làm bể tô. Nếp.
+205: Con còn nhớ cái xích đu ông làm sau nhà không? Hồi năm tuổi con té, con giận nó cả mùa hè. Mẹ.
+239: Hai năm. Ông đi ngang ruộng cháu, đứng lại hơi lâu. Còn một năm nữa thôi, mà ông thấy hình như không cần đợi. Ông Thuận.
+300: Này. Tôi không trả giá nữa. Đất ấy giờ đắt quá, tôi mua không nổi. Khỏi trả lời. Hào.
+359: Cháu {ten}, tối nay cả làng ngồi lại ở đình. Mặc cái áo sạch sạch một chút nhé. Ông Thuận.
+
+@*le
+0: Khói hương bay thẳng. Người xưa bảo hôm nay làm gì cũng thuận.
+0: Có con chim sẻ đậu lên mái đền, nhìn mình một lúc rồi bay về phía ruộng.
+0: Trong lòng tự nhiên nhẹ đi. Ngoài kia gió thổi qua hàng tre.
+0: Tàn hương cong thành hình lưỡi liềm. Chắc là sắp được mùa.
+0: Xăm số mười một: "Gieo chậm mà đều, hái nhiều không vội."
+0: Xăm số bốn: "Người mình nhớ cũng đang nhớ mình."
+0: Xăm số hai mươi: "Hôm nay nên ngủ sớm." Nghe giống lời bà Gừng hơn là lời các cụ.
+0: Xăm số bảy: "Đi về phía có nước." Phía nào trong làng này mà chẳng có nước.
+0: Mùi trầm lẫn mùi rơm mới. Giống mùi áo ông nội ngày xưa.
+0: Trên cột đền có vạch bút chì đo chiều cao trẻ con trong làng. Một vạch ghi tên ông nội.
+
+@*sach
+0: "Ruộng nhỏ vụ xuân", trang 7: Một gói hạt gieo vừa chín ô vuông vức. Đứng vào ô giữa mà gieo thì không phí hạt nào.
+0: "Sổ tay người tưới nước", trang 2: Cây chỉ lớn vào những ngày có nước. Quên tưới thì nó không chết, nó chỉ dỗi, đứng yên một ngày.
+0: "Phân ủ và những điều chưa kể", trang 15: Bón càng dày, chăm càng đều thì nông sản càng ngon, bán được gấp rưỡi, gấp đôi.
+0: "Trời của làng Heo May", trang 1: Xuân và thu mưa vừa. Hạ có bão, đông có bão tuyết. Hai ngày ấy đừng mở cửa.
+0: "Cây ăn quả cho người biết đợi", trang 4: Trồng ở chỗ trống, quanh gốc chừa một ô. Hai mươi lăm ngày sau, đúng mùa, ngày nào cũng có quả.
+0: "Lễ phép căn bản", thầy Nghiên soạn: Ai cũng có món thích và món ghét. Tặng nhầm một lần thì học, tặng nhầm hai lần thì tệ.
+0: "Lễ phép căn bản", phần hai: Quà đúng ngày sinh nhật quý gấp ba ngày thường.
+0: "Người làm quá sức", bác sĩ Thiện sưu tầm: Hết thể lực mà vẫn cố thì mệt ngấm vào người. Mệt quá thì ngất, ngất thì tốn tiền thuốc.
+0: "Địa chí Heo May", trang 30: Từ nông trại đi về phía đông là Xóm Nghề, qua cầu là Làng Giữa. Lên phía bắc là Xóm Trên, đi nữa là rừng và núi.
+0: "Địa chí Heo May", trang 44: Giữa hồ Gương có một hang đá. Chỉ khi hồ đóng băng người ta mới đi bộ ra được.
+0: "Chuyện rừng già", trang cuối: … chín cái mũ nhỏ xếp hàng dưới gốc cây to. Người đốn củi dụi mắt. Chỉ còn chín cây nấm.
+0: "Chuyện suối": Có cô gái đánh rơi quả dưa xuống suối. Từ đó ruộng nhà cô không năm nào mất mùa.
+0: Một quyển sổ tay chép tay, nét chữ ông nội: "Hôm nay thằng cháu gọi điện. Nó hỏi con nghé còn sống không. Mình vui cả ngày."
+0: "Thơ con cóc tuyển chọn". Đọc xong chẳng nhớ gì, mà cứ buồn cười.
+
+@*meo_xuan
+0: củ cải năm ngày là nhổ, vốn ít, hợp người mới. Gieo liền tay thì một mùa được năm lứa.
+0: dâu tây trồng một lần, hái nhiều đợt. Gieo trước mùng 10 mới bõ công.
+0: khoai tây tám ngày, su hào bảy ngày. Nhà nào ít thời gian tưới thì trồng hai thứ này.
+0: rau muống cứ hai ngày cắt một đợt. Rẻ mà đều, có đồng ra đồng vào.
+0: bắp cải chín lâu nhưng bán được giá. Đừng gieo sau ngày 16, hết mùa là mất.
+0: đất cuốc mà bỏ trống lâu ngày nó chai lại. Cuốc tới đâu gieo tới đó.
+0: hoa cúc họa mi, hoa hồng để làm quà thì hơn bán. Nhiều người trong làng thích hoa.
+0: tối nào cũng nên xem dự báo. Mai mưa thì sáng ra khỏi xách nước.
+
+@*meo_ha
+0: cà chua, cà tím, ớt hái được nhiều đợt. Gieo từ đầu mùa thì hái tới cuối mùa.
+0: mùa này có bão. Đài báo bão thì hái hết quả chín, đừng tiếc quả xanh.
+0: dưa hấu, bí đỏ mười lăm ngày. Một mùa chỉ kịp hai lứa, nhớ tính ngày.
+0: dứa mười tám ngày mới có quả đầu, nhưng quả nào cũng đắt.
+0: gieo ít cỏ, đủ nắng thì mười ngày cắt được. Có cỏ khô thì mùa đông đỡ lo.
+0: trồng cây ăn quả bây giờ thì cuối hè đã lớn. Vải, xoài, chuối ra quả mùa hạ.
+0: nắng to thì nghỉ trưa. Ra suối nóng ngâm nghe ngược đời, mà đỡ mệt thật.
+
+@*meo_thu
+0: khoai lang sáu ngày có củ, rồi cứ ba ngày bới một đợt. Mùa thu không trồng khoai lang là phí.
+0: cà rốt, củ dền ngắn ngày. Xen với khoai lang thì tuần nào cũng có hàng gửi.
+0: lúa nếp mười bốn ngày. Trồng ít để dành làm bánh, làm rượu.
+0: gừng lâu mà được giá. Tới đông ai cũng tìm gừng.
+0: mùa thu không có bão. Muốn trồng lớn thì trồng mùa này.
+0: hồng, bưởi chín mùa thu. Ai trồng từ hè thì giờ ngày nào cũng hái.
+0: cuối mùa để dành tiền mua hạt xuân. Mùa đông ruộng không đẻ ra tiền.
+
+@*meo_dong
+0: đất đông cứng, hạt thường không mọc được. Tranh thủ dọn đá, dọn gốc cây.
+0: cam chín mùa đông. Nhà nào có cây cam thì mùa này vẫn có đồng ra đồng vào.
+0: đài báo bão tuyết thì ở yên trong nhà. Một ngày không ra ruộng chẳng mất gì.
+0: sang xuân mở hàng củ cải với khoai tây là chắc ăn. Tính trước chỗ gieo đi là vừa.
+0: chặt gỗ, đập đá bây giờ để dành. Mùa bận không có tay mà làm.
+0: mùa đông rảnh nhất, đi thăm người trong làng. Tình làng cũng phải tưới mới tốt.
+
+@*bep
+0: củ cải kho với cá, lửa nhỏ, nửa tiếng. Củ cải hút hết vị ngon, cá thành ra phụ.
+0: canh rau muống dầm cà chua, thêm nhánh gừng đập. Chan cơm nguội vẫn hết nồi.
+0: khoai tây chiên hai lần mới giòn. Lần đầu cho chín, lần sau cho thích.
+0: bắp nướng quết mỡ hành. Đứng xa bếp ba bước vẫn thấy đói.
+0: chè bí đỏ, đường thốt nốt, nước cốt dừa. Ăn nóng ngày mưa, ăn lạnh ngày nắng.
+0: gỏi dưa leo: đập dập, đừng thái. Dập nó mới thấm.
+0: xôi đậu xanh, đậu phải đồ riêng. Vội mà đồ chung là nhão.
+0: khoai lang vùi tro. Món này không cần công thức, cần người ngồi đợi cùng.
+0: bắp cải cuộn thịt, buộc bằng cọng hành. Buộc xấu cũng được, vào nồi hết.
+0: trứng cuộn: ba quả trứng, một thìa kiên nhẫn. Lật sớm là hỏng.
+
+@*tin
+0: ông Đấu và thầy Nghiên hòa cờ lần thứ 212. Hai bên đều tuyên bố mình thắng.
+0: ai nhặt được ba cái nón bay sau bão xin gửi lại chị Mõ. Một cái có tên, hai cái có tóc.
+0: gà nhà chú Cồ gáy lúc hai giờ sáng. Chú Cồ khẳng định đó là ý kiến riêng của con gà.
+0: quán Ba Nồi vừa treo thêm một bức tranh. Khách khen bức cá kho đẹp. Họa sĩ nói đó là hoàng hôn.
+0: cô Lụa và chú Kéo cùng nhận may một cái áo. Áo có ba tay.
+0: thư viện nhận thêm hai mươi quyển sách mới. Em Vại đã mượn quyển dạy nấu ăn và gặm một góc.
+0: ông Hào gửi đơn kiện cơn mưa hôm nọ. Trưởng làng đã nhận đơn và cho vào ngăn cùng các đơn trước.
+0: anh Canh báo cáo đêm qua bình yên. Tiếng la lúc nửa đêm là của anh Canh.
+0: bà Sữa ra lò mẻ phô mai mới. Ông Nghé nhận xét: "Ừ."
+0: em Cua thả một con cáy trong lớp học. Lớp học được nghỉ mười phút.
+0: đoàn hát Sao Khuê hẹn ghé làng giữa mùa. Rạp ở cuối Làng Giữa, vào cửa tự do.
+0: thuyền buôn của thuyền trưởng Sóng cập bến mỗi mùa ba lần. Trẻ con không được leo cột buồm.
+0: có người thấy ánh sáng nhỏ di chuyển trong rừng già. Bác Rừng nói: "Đom đóm." Hôm ấy là mùa đông.
+0: cô Quẻ đoán tuần này có tin vui. Tuần trước cô cũng đoán vậy.
+0: lái buôn Xa mở sạp ở sân đình mỗi Chủ nhật. Bà con nhớ mặc cả.
+
+@*phim
+0: Cô lái đò tên Nhài đợi người yêu ở bến. Trời mưa. Người tới không phải người yêu, mà là một con vịt.
+0: Con vịt không chịu xuống đò. Nhài mới phát hiện chân nó buộc một mẩu giấy ướt nhòe, chỉ còn đọc được chữ "đợi".
+0: Nhài đợi ba năm. Con vịt cũng đợi. Hai bên bắt đầu quen nhau.
+0: Ông lái buôn giàu nhất vùng tới hỏi cưới Nhài. Con vịt cắn ông một phát. Nhạc nổi lên.
+0: Hóa ra ông lái buôn chính là em trai thất lạc của người yêu Nhài! Con vịt biết từ đầu.
+0: Mẹ chồng tương lai xuất hiện, tay cầm cái gáo. Bà hỏi: "Con vịt này của ai?" Màn hình tối dần.
+0: Cả tập là cảnh mẹ chồng và con vịt nhìn nhau.
+0: Người yêu Nhài trở về! Nhưng anh mất trí nhớ, chỉ nhớ mỗi cách bơi ngửa.
+0: Nhài đẩy anh xuống sông cho nhớ lại. Anh nhớ lại được tên của con vịt: Thu Vân.
+0: Thu Vân đẻ một quả trứng. Cả bến đò nín thở.
+0: Lũ về. Cây cầu gãy. Quả trứng trôi. Nhài nhảy xuống. Hết tập.
+0: Nhài ôm quả trứng ngồi trên mái nhà. Người yêu bơi ngửa tới. Anh nói: "Anh nhớ rồi, anh nợ em hai xu tiền đò."
+0: Trứng nở. Vịt con nhìn mọi người và kêu một tiếng. Ông lái buôn khóc.
+0: Đám cưới! Mẹ chồng tặng Nhài cái gáo. Khán giả cũng khóc theo dù không hiểu vì sao.
+0: Tập cuối: con đò sang sông, trên đò có hai người, một bầy vịt. Dòng chữ hiện ra: "Hết phần một."
+
+@*thich_lon
+0: Trời, đúng thứ tôi thích! Sao cậu biết hay vậy?
+0: Quý quá. Hôm nay ra đường gặp may rồi.
+
+@*thich_tre
+0: Oa! Cho em thật hả? Em thích lắm!
+
+@*thich_gia
+0: Quý hóa quá! Lâu lắm rồi mới có người nhớ món này.
+
+@*ghet_lon
+0: Cảm ơn… nhưng thứ này thì thôi nhé.
+
+@*ghet_tre
+0: Ọe! Em không lấy đâu!
+
+@*ghet_gia
+0: Cảm ơn cháu, mà cái này già rồi không dùng được.
+
+@*qua_lon
+0: Cho {toi} à? Cảm ơn {ban} nhé.
+0: Ồ, có quà cơ đấy. {Toi} nhận nhé.
+0: Tốt quá. Đang không biết chiều nay làm gì với cái bụng trống.
+0: {Ban} giữ mà dùng chứ… Thôi, đã cho thì {toi} xin.
+0: Cảm ơn {ban}. Để {toi} mang về khoe cả nhà.
+
+@*qua_tre
+0: Cho em hả? Em cảm ơn anh!
+0: Hì hì. Em cất vô túi liền!
+0: Em được quà nè! Em đi khoe đã!
+
+@*qua_gia
+0: Cảm ơn {ban}. Có lòng nhớ tới người già là quý rồi.
+0: Chà, cho {toi} à? {Toi} nhận cho {ban} vui.
+0: {Ban} khéo quá. Để {toi} cất vào tủ.
+
+@*sinh_nhat_lon
+0: {Ban} nhớ sinh nhật {toi} à? {Toi} vui lắm, cảm ơn {ban}!
+0: Sinh nhật mà có quà thì đúng là sinh nhật rồi. Cảm ơn {ban} nhiều!
+0: Trời, đến {toi} còn quên hôm nay sinh nhật mình!
+
+@*sinh_nhat_tre
+0: Hôm nay sinh nhật em mà anh cũng nhớ! Anh là nhất!
+0: Quà sinh nhật! Em lớn thêm một tuổi rồi nè, anh thấy không?
+
+@*sinh_nhat_gia
+0: Tuổi này rồi mà còn có người nhớ ngày sinh. {Toi} cảm động lắm.
+0: Thêm một tuổi, thêm một món quà. {Ban} làm {toi} trẻ lại đấy.
