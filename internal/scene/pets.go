@@ -556,15 +556,21 @@ func clip(f *gfx.Font, s string, w int) string {
 func (q *stock) card(g *Game, b *sim.Beast) {
 	p, s, k := &g.P, g.S, g.S.Of(b)
 	const x, w = 424, 188
-	p.Fill(x, 34, w, 104, gfx.RGB(0xcdeeb0))
+	l := q.acts(g, b)
+	tall, step := 104, 19
+	if len(l) > 5 { // a dog has much to learn: the picture makes room
+		tall, step = 70, 17
+	}
+	p.Fill(x, 34, w, tall, gfx.RGB(0xcdeeb0))
 	pic := g.A.Twice(g.portrait(k, b.Coat, !s.Grown(b)))
-	if pic.H < 50 {
+	if pic.H*2 < tall-2 {
 		pic = g.A.Twice(pic)
 	}
-	p.Oval(518, 130, pic.W/2-4, 4, night, 60)
-	p.Draw(pic, 518-pic.W/2, 133-pic.H)
-	p.Fill(x, 137, w, 1, edge)
-	p.BigLeaf(518, 132, b.Name)
+	y := 34 + tall
+	p.Oval(518, y-8, pic.W/2-4, 4, night, 60)
+	p.Draw(pic, 518-pic.W/2, y-5-pic.H)
+	p.Fill(x, y-1, w, 1, edge)
+	p.BigLeaf(518, y-6, b.Name)
 	kind := k.Name
 	if !s.Grown(b) {
 		kind = k.Young
@@ -572,9 +578,9 @@ func (q *stock) card(g *Game, b *sim.Beast) {
 	if c := k.Colour[b.Coat]; c != "" {
 		kind += " " + c
 	}
-	p.TC(fmt.Sprintf("%s, %d ngày tuổi", kind, b.Age+1), 518, 166, sub)
-	p.Hearts(458, 180, b.Hearts())
-	y := 198
+	p.TC(fmt.Sprintf("%s, %d ngày tuổi", kind, b.Age+1), 518, y+28, sub)
+	p.Hearts(458, y+42, b.Hearts())
+	y += 60
 	row := func(a string, c gfx.Color) {
 		for _, l := range g.A.F.Wrap(a, w) {
 			p.T(l, x, y, c)
@@ -616,15 +622,14 @@ func (q *stock) card(g *Game, b *sim.Beast) {
 	if n := s.Count["dia"]; k.ID == "cho" && n > 0 {
 		row(fmt.Sprintf("Bắt đĩa xa nhất %d bước.", n), ink)
 	}
-	l := q.acts(g, b)
-	Y := 340 - len(l)*19
+	Y := 340 - len(l)*step
 	for i, c := range l {
 		sel := i == q.act
-		p.Button(x, Y+i*19, w, 17, c.name, sel)
+		p.Button(x, Y+i*step, w, step-2, c.name, sel)
 		if sel {
-			p.Draw(g.A.S("u/chuon"), x-9, Y+i*19-1)
+			p.Draw(g.A.S("u/chuon"), x-9, Y+i*step-1)
 		}
-		q.hits.add(x, Y+i*19, w, 18, 500+i)
+		q.hits.add(x, Y+i*step, w, step-1, 500+i)
 	}
 }
 

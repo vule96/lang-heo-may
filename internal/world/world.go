@@ -192,7 +192,8 @@ func (m *Map) Path(a, b Pt) []Pt {
 				return false
 			}
 		}
-		return !m.moving(x*8+4, y*8+4) && !m.moving(x*8+12, y*8+4)
+		l, r, t, b := x*8+3, x*8+12, y*8+1, y*8+6 // where the feet are when they stand on this node
+		return !m.moving(l, b) && !m.moving(r, b) && !m.moving(l, t) && !m.moving(r, t)
 	}
 	s, g := m.near(cell(a), ok), m.near(cell(b), ok)
 	if s < 0 || g < 0 {

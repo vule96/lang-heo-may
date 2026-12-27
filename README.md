@@ -9,10 +9,10 @@ Game nông trại cho Windows. Go + Ebitengine, đóng thành một file .exe, c
 | Đi; giữ để đi nhẹ | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái, LT/RT |
 | Làm, nói chuyện, chọn | E, Enter, Cách | chuột trái | A |
 | Dồn sức cho dụng cụ, quăng cần | giữ E rồi thả | giữ chuột trái rồi thả | giữ A rồi thả |
-| Tặng, ăn thứ đang cầm | F | chuột phải | X |
+| Tặng, ăn thứ đang cầm, xem con vật trước mặt | F | chuột phải | X |
 | Quay lại, tạm dừng | Esc | | B, Start |
 | Đổi đồ đang cầm | 1–8, Q, R | con lăn, hoặc bấm vào ô | LB, RB |
-| Túi đồ, bản đồ, người làng | Tab, M, J | | Y, Back, bấm cần trái |
+| Túi đồ, bản đồ, sổ người làng và vật nuôi | Tab, M, J | | Y, Back, bấm cần trái |
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter | | |
 
@@ -35,8 +35,8 @@ go build -trimpath -ldflags "-s -w -H windowsgui" ./cmd/heomay         ra heomay
 | `data/` | mọi nội dung: cây, đồ vật, người, lịch đi lại, lời thoại, cửa hàng, cảnh, bản nhạc |
 | `assets/` | hình đã vẽ xong, bản đồ, chữ |
 | `internal/data` | đọc `data/`, soát chéo mọi mã; sai mã nào thì báo tên file và dòng |
-| `internal/sim` | luật chơi: giờ, mùa, ruộng, tiền, thân thiết, lưu. Không biết gì về hình |
-| `internal/world` | bản đồ, tìm đường, dân làng đi lại theo lịch |
+| `internal/sim` | luật chơi: giờ, mùa, ruộng, vật nuôi, tiền, thân thiết, lưu. Không biết gì về hình |
+| `internal/world` | bản đồ, tìm đường, dân làng đi lại theo lịch, con vật đi lại theo ý nó |
 | `internal/scene` | các màn: đi trong làng, nói chuyện, túi, cửa hàng, lịch, cảnh truyện |
 | `internal/gfx` | vẽ điểm ảnh |
 | `internal/audio` | nhạc cụ, bản nhạc, tiếng động, đều tổng hợp lúc chạy, không có file ghi âm |
@@ -57,6 +57,7 @@ Sửa file trong `data/` rồi `go test ./...`; mã gõ sai sẽ được báo.
 - **Đồ vật**: `do_vat.json`. **Cửa hàng**: `cua_hang.json`.
 - **Cá**: `ca.json` (chỗ, mùa, giờ, trời, bậc cần, cỡ, sức kéo). **Côn trùng**: `con_trung.json`. **Đồ hái lượm**: `hai_luom.json`. **Món ăn**: `mon_an.json` (`can` là nguyên liệu, `hoc` là chỗ học).
 - **Hầm mỏ**: `ham_mo.json`. **Bậc dụng cụ**: `bac_dung_cu.json`. **Trang sức**: `trang_suc.json`. **Đồ ủ trong chum**: `do_u.json`.
+- **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng). Hình ở `art/thu.py`.
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
@@ -70,5 +71,7 @@ go run ./cmd/xuong anh a.png map=lang_giua spot=san5 day=36 at=1930       một 
 go run ./cmd/xuong luoi b.png map=rung spot=ghe day=0,30,60,90            bảng ảnh bốn mùa
 go run ./cmd/xuong choi ngay=360 luong=6 seed=1 tho=1                     máy tự chơi ba năm; tho=1 thì cả đào mỏ, câu cá, nấu ăn, xây nhà
 go run ./cmd/xuong choi ngay=90 seed=1 tho=1 luu=thu_muc o=2              như trên rồi cất nông trại thành ô lưu số 2
-go run ./cmd/xuong phim c.mp4 chang2                                      quay phim (cần ffmpeg)
+go run ./cmd/xuong anh c.png map=chuong_bo2 nuoi=bo:3+cuu:2 tim=6         có vật nuôi; các chữ khác xem đầu file main.go
+go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
+go run ./cmd/xuong phim c.mp4 chang3                                      quay phim (cần ffmpeg)
 ```

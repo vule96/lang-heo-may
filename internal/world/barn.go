@@ -13,7 +13,7 @@ func (w *World) Fit() {
 		put := func(name, spot string, wide, high int) bool {
 			q, ok := m.Places[spot]
 			if x, y := int(q.X)-wide/2, int(q.Y)-4; ok {
-				m.Stalls = append(m.Stalls, Stall{Thing{name, x, y - high, false}, Box{x, y - 9, wide, 9}}) // nine deep: a path looks at every eighth pixel
+				m.Stalls = append(m.Stalls, Stall{Thing{name, x, y - high, false}, Box{x, y - 7, wide, 7}})
 			}
 			return ok
 		}

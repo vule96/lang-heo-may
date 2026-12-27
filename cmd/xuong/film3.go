@@ -102,7 +102,7 @@ func stage3(f *film) {
 
 	// the coop in the morning
 	join("ga", "trang", "Bông", 700)
-	join("ga", "ri", "Tép", 650)
+	join("ga", "ri", "Nhót", 650)
 	join("ga", "hoa", "Cườm", 420)
 	join("vit", "co", "Lạch", 500)
 	join("vit", "trang", "Sen", 640)

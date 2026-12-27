@@ -77,7 +77,7 @@ func (w *World) raise() {
 	}
 	for i := range s.Hives {
 		x, y := HiveAt(m, i)
-		m.Stalls = append(m.Stalls, Stall{Thing{"to_ong", x - 9, y - 16, false}, Box{x - 9, y - 9, 18, 9}})
+		m.Stalls = append(m.Stalls, Stall{Thing{"to_ong", x - 9, y - 16, false}, Box{x - 9, y - 7, 18, 7}})
 	}
 	for id, b := range map[string][3]int{"chuong_ga_lon": {624, 176, 52}, "chuong_bo_lon": {841, 188, 80}} { // wider than what stood here before
 		if built(id) {

@@ -45,7 +45,7 @@ func hashed(try int, o [2]float64) float64 {
 func (b *Bot) wants(a *world.Animal) bool {
 	s := b.G.S
 	q := a.B
-	return !q.Petted || !q.Brushed && a.K.Size > 9 && s.Owns("ban_chai") || s.Ready(q) && s.Owns(a.K.How) && s.Room(a.K.Give, 0) > 0 || q.Sick > 0 && s.Has("thuoc_thu_y") > 0
+	return !q.Petted || !q.Brushed && a.K.Size > 9 && s.Owns("ban_chai") || s.Ready(q) && s.Owns(a.K.How) && s.Room(a.K.Give, a.B.Grade()) > 0 || q.Sick > 0 && s.Has("thuoc_thu_y") > 0
 }
 
 // Tend sees to every animal of the present map, then gathers the eggs.
