@@ -75,10 +75,6 @@ func (g *Game) caveHint(x, y float64, tx, ty int) hint {
 				g.Snd.Play("thang")
 				g.goDown(f.Mine, f.N+1, nil)
 			})
-		case sim.Rope:
-			if math.Hypot(float64(p[0]*16+8)-g.W.Me.X, float64(p[1]*16+10)-g.W.Me.Y) < 15 && g.W.Me.Dir == world.Up {
-				return at(p[0], p[1], "Leo dây lên", g.climb)
-			}
 		case sim.Lift:
 			return at(p[0], p[1], "Thang máy", func() {
 				g.Push(&lift{mine: f.Mine, stops: append([]int{1}, g.S.Stops(f.Mine)...), cur: f.N / sim.Stop, up: true})
@@ -87,6 +83,9 @@ func (g *Game) caveHint(x, y float64, tx, ty int) hint {
 		case sim.ShutChest:
 			return at(p[0], p[1], "Mở rương", func() { g.openChest(f, c) })
 		}
+	}
+	if g.W.Me.Dir == world.Up && math.Hypot(float64(f.X*16+8)-g.W.Me.X, float64(f.Y*16+10)-g.W.Me.Y) < 17 {
+		return at(f.X, f.Y, "Leo dây lên", g.climb)
 	}
 	return hint{}
 }

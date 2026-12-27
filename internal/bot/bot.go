@@ -8,6 +8,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"strings"
 )
 
 // Bot owns the loop: every press goes through do, one frame at a time.
@@ -158,7 +159,7 @@ func (b *Bot) Travel(to, spot string) bool {
 	for i := 0; i < 12 && b.G.W.Me.Map != to; i++ {
 		w := b.G.W
 		from := w.Me.Map
-		r := w.Route(from, to)
+		r := w.Route(from, strings.TrimRight(to, "0123456789")) // the bigger houses stand behind the same door
 		if len(r) == 0 {
 			b.fail("no road from %s to %s", from, to)
 			return false
@@ -256,7 +257,10 @@ func (b *Bot) Reach(tx, ty int) bool {
 
 // Work uses the thing in the hand on a tile. Not getting there is a fault only when something grows in it.
 func (b *Bot) Work(tx, ty int, id string) bool {
-	if !b.Hold(id) || !b.Reach(tx, ty) {
+	if !b.Hold(id) {
+		return false
+	}
+	if !b.Reach(tx, ty) {
 		if b.G.S.At(tx, ty).Crop != "" && b.G.W.Me.Map == "nong_trai" {
 			b.fail("cannot get to the crop at %d, %d", tx, ty)
 		}

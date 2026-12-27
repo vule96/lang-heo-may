@@ -414,7 +414,7 @@ func (w *World) today(p *data.Person) []data.Stop {
 			best = lay(best, pl.Stops, p.Home)
 		}
 	}
-	if l := builders[p.ID]; l != nil && w.S.Job != nil && w.S.Weekday() != 2 {
+	if l := Builders[p.ID]; l != nil && w.S.Job != nil && w.S.Weekday() != 2 {
 		best = lay(best, l, p.Home)
 	}
 	return best
@@ -748,24 +748,29 @@ func (w *World) Move(dx, dy float64) bool {
 		return false
 	}
 	ox, oy := b.X, b.Y
+	// slip looks for an opening a few pixels to either side and says which way it is, 0 = none
+	slip := func(open func(off float64) bool) float64 {
+		for k := 1.; k <= 9; k++ {
+			for _, s := range [2]float64{-1, 1} {
+				if open(s * k) {
+					return s
+				}
+			}
+		}
+		return 0
+	}
 	if dx != 0 && !blocked(b.X+dx, b.Y) {
 		b.X += dx
 	} else if dx != 0 && dy == 0 {
-		for _, s := range [2]float64{-1, 1} {
-			if !blocked(b.X+dx*2, b.Y+s*7) && !blocked(b.X, b.Y+s) {
-				b.Y += s
-				break
-			}
+		if s := slip(func(o float64) bool { return !blocked(b.X+dx, b.Y+o) }); s != 0 && !blocked(b.X, b.Y+s) {
+			b.Y += s
 		}
 	}
 	if dy != 0 && !blocked(b.X, b.Y+dy) {
 		b.Y += dy
 	} else if dy != 0 && dx == 0 {
-		for _, s := range [2]float64{-1, 1} {
-			if !blocked(b.X+s*8, b.Y+dy*2) && !blocked(b.X+s, b.Y) {
-				b.X += s
-				break
-			}
+		if s := slip(func(o float64) bool { return !blocked(b.X+o, b.Y+dy) }); s != 0 && !blocked(b.X+s, b.Y) {
+			b.X += s
 		}
 	}
 	if met {

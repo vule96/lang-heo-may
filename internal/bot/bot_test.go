@@ -44,6 +44,69 @@ func TestSeason(t *testing.T) {
 	}
 }
 
+// A year of mining, fishing, gathering and building must bring better tools and a bigger house.
+func TestWorker(t *testing.T) {
+	g := game(t)
+	g.Begin("Vũ", "Heo May", 0, 2)
+	f := NewFarmer(New(g), 3)
+	f.Worker = true
+	f.Hush(nil)
+	for range sim.DaysInSeason * 4 {
+		f.Day()
+	}
+	for _, b := range f.Bad {
+		t.Error(b)
+	}
+	s := g.S
+	if s.Tools["bua"] < 1 || s.Count["nha"] < 1 || s.Count["cau"] < 50 || s.Count["hai"] < 100 || s.Count["sau:mo_thac"] < 5 {
+		t.Errorf("tools %v, house %d, %d fish, %d things found, floor %d", s.Tools, s.Count["nha"], s.Count["cau"], s.Count["hai"], s.Count["sau:mo_thac"])
+	}
+}
+
+// The stove: a known dish from the book, then a new one found by trying.
+func TestStove(t *testing.T) {
+	g := game(t)
+	g.Begin("Vũ", "Heo May", 0, 2)
+	b := New(g)
+	b.Hush(nil)
+	s := g.S
+	for _, p := range g.DB.Projects {
+		if p.ID == "nha2" {
+			s.Raise(p)
+		}
+	}
+	s.Add("gao", 2, 0)
+	s.Add("gia_vi", 1, 0)
+	had := s.Has("com_nam")
+	g.Peek("play")
+	if !b.Travel(s.House(), "bep") {
+		t.Fatal(b.Bad)
+	}
+	b.Press(scene.BOk)
+	b.Press(scene.BOk)
+	b.Wait(90)
+	b.Press(scene.BOk)
+	if s.Has("com_nam") != had+1 || s.Has("gao") != 1 {
+		t.Fatalf("no rice ball: %v", s.Bag[:10])
+	}
+	b.Press(scene.BNext) // the other tab: everything there is goes into the pot
+	b.do(scene.Input{Slot: 1})
+	b.do(scene.Input{})
+	for range 2 {
+		b.Press(scene.BOk)
+		b.Press(scene.BRight)
+	}
+	for i := 0; i < 9 && g.Look().Cur < 200; i++ {
+		b.Press(scene.BRight)
+	}
+	b.Press(scene.BDown)
+	b.Press(scene.BOk)
+	b.Wait(90)
+	if s.Has("gao")+s.Has("gia_vi") != 0 || s.Has("mon_hong") != 1 {
+		t.Fatalf("the pot did not take what was put in: %v, %+v", s.Bag[:10], g.Look())
+	}
+}
+
 // A monkey presses anything, in any weather, on any map. Nothing may panic.
 func TestMonkey(t *testing.T) {
 	g := game(t)
@@ -56,12 +119,33 @@ func TestMonkey(t *testing.T) {
 		if round%6 == 0 {
 			g.Begin("Khỉ", "Chuối", round/6, uint64(round))
 			g.S.Money = 90000
+			if round >= 24 { // a farm with everything on it
+				for _, p := range g.DB.Projects {
+					if !p.Given {
+						g.S.Raise(p)
+					}
+				}
+				for k := range g.S.Tools {
+					g.S.Tools[k] = r.IntN(7)
+				}
+				for _, id := range []string{"can_cau", "vot", "chai_thu", "cam_ca", "ca_chep", "gao", "quang_dong", "nam_do"} {
+					g.S.Add(id, 9, 0)
+				}
+				g.S.Tools["can_cau"] = r.IntN(5)
+				g.S.Job = &sim.Job{ID: "nha_kinh", End: 400}
+			}
 		}
 		g.S.Day = r.IntN(360)
 		g.S.Weather = [5]string{"nang", "mua", "bao", "tuyet", "bao_tuyet"}[r.IntN(5)]
 		g.S.Min = float64(360 + r.IntN(1200))
 		g.W.Place(maps[r.IntN(len(maps))], "cua")
 		g.W.Morning()
+		if round%5 == 3 {
+			g.W.Enter(g.S.Descend([2]string{"mo_thac", "mo_ho"}[r.IntN(2)], 1+r.IntN(100)))
+		}
+		if round >= 24 && round%5 == 1 {
+			g.W.Place(g.S.House(), [4]string{"bep", "ruong", "tu_lanh", "giuong"}[r.IntN(4)])
+		}
 		held := scene.Btn(0)
 		for i := range 1500 {
 			if i%7 == 0 {

@@ -16,6 +16,7 @@ gap ~cuoi: Anh là người mới về nông trại ông Lành hả? Em là Mậ
 0 ha: Nóng quá trời! Em mới nhúng chân xuống hồ sen, bị thầy Nghiên giảng cho nguyên bài đạo đức.
 0 thu: Lá rụng đầy sân, em quét xong quay lại thấy y như chưa quét. Lá nó ghẹo em đó anh.
 0 dong: Mùa này bán chạy nhất là than với chuyện tào lao. Than hết rồi, còn chuyện tào lao, anh lấy mấy ký?
+0 c2 ~cuoi: Anh có lò nướng chưa? Có rồi thì em chỉ anh làm bánh. Cháy mẻ đầu là chuyện bình thường, em cháy ba mẻ lận.
 cn ~cuoi: Chủ nhật em được nghỉ! Trưa ăn quán Ba Nồi, chiều nằm bến thuyền. Cả tuần em sống nhờ bữa nay.
 0 met_moi ~ngac: Mặt anh nhìn như cái bánh bao chiều! Về ngủ liền đi, ruộng nó có chạy đâu mà lo.
 3: Nói anh nghe thôi nha. Em muốn mở tiệm bánh. Tủ kính, đèn vàng, sáng ra thơm nguyên con đường. Đừng nói bà, bà lo.
@@ -39,6 +40,7 @@ gap: Anh là cháu ông Lành? Ông hay ghé đây uống trà lắm. Em là Sư
 0 ha: Chè mùa hạ chát hơn. Nhiều người không thích, nhưng bà em bảo có chát rồi mới biết ngọt.
 0 thu ~cuoi: Heo may về rồi. Làng mình gọi theo tên cơn gió này đấy anh.
 0 dong: Mùa đông cây chè ngủ. Em cũng được ngủ thêm nửa tiếng.
+0 c2: Búp chè hái về bỏ chum ủ được đó anh. Bốn tuần mở ra là thơm nhất. Em toàn quên, tới tuần thứ sáu mới nhớ.
 t7: Thứ Bảy em gánh chè ra sân đình bán. Nói chuyện với nhiều người quá, tối về em mệt hơn đi hái.
 0 mai_bao ~ngac: Mai bão đấy anh. Em phải che mấy luống chè non. Ruộng anh có gì chín thì hái vào nhé.
 0 met_moi: Anh ngồi xuống đã. Uống hết chén này rồi hẵng đi. Em không cho anh cãi đâu.
@@ -62,6 +64,7 @@ gap: Người mới hả? Em là Nhiên, thợ rèn. Ừ, con gái đấy. Anh m
 0 mua: Mưa gõ lên mái nghe y như ai đang quai búa. Em ngồi nghe mà ngứa tay.
 0 ha ~gian: Ngoài trời ba chín độ, trong lò còn hơn. Anh than nóng thêm câu nữa là em xách anh vô đứng thử!
 0 dong ~cuoi: Cứ tới mùa đông là cả xóm tự nhiên thân với em. Ghé "hỏi thăm" xong đứng sưởi nguyên buổi.
+0 c2: Búa bạc mới đập nổi đá cứng, búa vàng mới nứt được tảng to. Đừng cố bằng búa thường, tội cái búa.
 t5: Thứ Năm lò nghỉ. Em vô rừng, lội suối, ăn vặt. Đừng rủ em làm việc.
 0 -c2: Ống bễ hỏng, chưa nhận nâng đồ được đâu. Mấy bữa nữa anh ghé lại. Đừng hối em.
 0 c2: Đem quặng tới đây, đồng trước bạc sau. Anh mà đem đá thường tới là em chọi lại đó.
@@ -87,6 +90,7 @@ gap: Chào anh. Em là Thư, sáng dạy học, chiều giữ thư viện. Sách
 0 ha: Nghỉ hè thư viện đông hẳn. Vì mát, chứ không phải vì sách đâu.
 0 thu: Sách nào cũng tả mùa thu buồn. Em thấy mùa thu chỉ hơi lười thôi.
 0 dong: Thầy Nghiên bảo mùa đông nên đọc sử. Em thì đọc truyện trinh thám, đắp chăn, tắt đèn trễ.
+0 c2: Em xếp riêng một kệ sách về côn trùng cho Gụ. Có quyển chỉ cách đi nhón chân. Anh cũng nên đọc.
 t2: Thứ Hai thư viện đóng cửa. Em ngồi soạn bài. Soạn được ba dòng thì vẽ bậy mất hai dòng.
 0 toi: Đèn thư viện em hay để muộn. Có ai hỏi thì anh nói giùm là em soạn bài nhé.
 3: Anh có hay đọc trước khi ngủ không? Không à. Chắc làm ruộng về đọc được ba chữ là ngáy.
@@ -110,6 +114,7 @@ gap ~cuoi: A, người mới! Em là Yến, chèo đò, lặn mò ngọc. Muốn
 0 ha ~cuoi: Hè là mùa của em! Thi bơi không? Em chấp anh nửa vòng.
 0 thu: Biển động, ngọc trai nằm sâu hơn. Cha dặn em đừng ham. Mà em ham.
 0 dong ~buon: Lạnh cắt da, em phải lên bờ ngồi vá áo. Ngồi yên một chỗ khó hơn lặn mười sải nước.
+0 c2 ~cuoi: Anh câu được con gì to thì khoan ăn! Vác qua nhà em, bảng kỷ lục còn trống nhiều chỗ lắm.
 cn: Chủ nhật em lên làng chơi. Đất liền nó không lắc lư, em đi mà cứ thấy kỳ kỳ.
 0 met_moi ~ngac: Anh đi mà nghiêng như thuyền gãy cột buồm vậy! Kiếm chỗ nằm đi!
 3: Mẹ em ra khơi năm em mười hai tuổi. Người không về, thuyền cũng không về. Người ta nói thôi đi, mà em chưa thôi.
@@ -133,6 +138,7 @@ gap: Chàm. Em nhuộm vải. Tay em màu này rửa không ra, anh khỏi hỏi
 0 ha: Nắng to thì vải khô nhanh. Mùa hè được mỗi chỗ ấy.
 0 thu: Mùa thu màu gì cũng giống sắp phai. Đẹp là vì thế.
 0 dong ~cuoi: Tuyết rơi lên tấm vải chàm, trông như sao. Em để nguyên đấy, không phủi.
+0 c2: Đeo vòng đá quý vào người thấy nhẹ hẳn, đỡ mỏi tay. Mẹ em bảo vậy. Em thì chỉ thấy đẹp.
 t7: Thứ Bảy em vào rừng tìm lá. Gặp ai em cũng gật đầu. Gật với cả cây.
 0 met_moi: Mặt anh màu tro bếp. Em không nhuộm màu ấy bao giờ. Về nghỉ đi.
 3: Người ta bảo em khó gần. Không phải đâu. Em chỉ chậm thôi.

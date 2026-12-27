@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"heomay/internal/data"
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"heomay/internal/world"
@@ -89,7 +90,8 @@ func (b *Bot) safe(p world.Pt) bool {
 	return true
 }
 
-// Mine goes down floor by floor, breaking what looks worth it, until strength runs low or it is late. It returns the depth reached.
+// Mine goes down floor by floor until strength runs low, breaking the rocks that hold what is wanted; every floor costs a few
+// idle strokes of the hoe as well, since a person does not find the way at once. It returns the depth reached.
 func (b *Bot) Mine(mine string, least int, want func(item string) bool) int {
 	g := b.G
 	if !b.Travel(mine, "xuong") {
@@ -115,14 +117,14 @@ func (b *Bot) Mine(mine string, least int, want func(item string) bool) int {
 			break
 		}
 	}
-	if g.W.Me.Map == world.Cave {
+	for i := 0; i < 6 && g.W.Me.Map == world.Cave; i++ { // the floor may give way on the way back
 		f := g.W.Floor
-		if b.Go(float64(f.X*16+8), float64(f.Y*16+12)) || true {
-			b.Face(world.Up)
-			b.Press(scene.BOk)
-			b.Hush(func([]string) int { return 0 })
-			b.Quiet()
-		}
+		b.Go(float64(f.X*16+8), float64(f.Y*16+12))
+		b.Hush(nil)
+		b.Face(world.Up)
+		b.Press(scene.BOk)
+		b.Hush(func([]string) int { return 0 })
+		b.Quiet()
 	}
 	if g.W.Me.Map == world.Cave { // no way to the rope: the farmer would call for help, the bot starts anew
 		b.fail("shut in on floor %d of %s", g.W.Floor.N, mine)
@@ -176,6 +178,7 @@ func (b *Bot) down() bool {
 		if c.K != sim.Ladder && b.Hold("cuoc") {
 			b.Press(scene.BOk)
 			b.Quiet()
+			g.S.Spend(8)
 		}
 		if c.K != sim.Ladder {
 			return false
@@ -245,4 +248,177 @@ func (b *Bot) Order(shop, spot string, answer int, want func(name string) bool) 
 	b.Press(scene.BBack)
 	b.Hush(nil)
 	return k >= 0
+}
+
+// labour is the middle of a worker's day: errands with the craftsmen first, then the mine, the rod or the woods.
+func (f *Farmer) labour() {
+	g := f.G
+	s := g.S
+	switch {
+	case s.Clock() > 14*60 || s.Stam < 40:
+	case s.Day%3 == 0 && s.Has("bua") > 0 && s.Has("cuoc") > 0:
+		mine := "mo_thac"
+		if s.Season() == 3 {
+			mine = "mo_ho"
+		}
+		deep := s.Count["sau:"+mine]/sim.Stop*sim.Stop + sim.Stop // down to the next stop of the lift first, then for ore
+		f.Mine(mine, 22, func(id string) bool {
+			return id != "da" && (g.W.Floor.N >= deep || g.DB.Items[id].Price > 60 || f.short(id))
+		})
+	case s.Day%3 == 1:
+		m, spot := [4]string{"ben_thuyen", "nui", "xom_nghe", "lang_giua"}[s.Day/3%4], [4]string{"mui_cau2", "ho2", "ben_song", "ho_sen2"}[s.Day/3%4]
+		if !f.Travel(m, spot) {
+			return
+		}
+		for range 14 {
+			if s.Stam < 26 || s.Clock() > 16*60 || !f.fish() {
+				break
+			}
+		}
+	default:
+		if f.Travel([3]string{"rung", "nui", "doi_che"}[s.Day/3%3], "") {
+			f.Forage()
+		}
+	}
+	f.cook()
+}
+
+// fish casts from where the farmer stands, turning to the water first. False = there is none.
+func (f *Farmer) fish() bool {
+	g := f.G
+	before := g.S.Stam
+	for d := range 4 {
+		f.Face(world.Dir(d))
+		if f.Cast(60); g.S.Stam < before {
+			return true
+		}
+		f.Hush(nil)
+	}
+	return false
+}
+
+// rod fetches the one grandfather left with the old fisherman.
+func (f *Farmer) rod() {
+	g := f.G
+	a := g.W.ByID["ong_chai"]
+	if a.Away || !f.Travel(a.Map, "") {
+		return
+	}
+	f.Greet("ong_chai")
+	f.Hush(nil)
+	for i := 8; i < len(g.S.Bag); i++ { // into the hand's reach, in place of the sickle
+		if g.S.Bag[i].ID == "can_cau" {
+			f.bring(i, 1)
+		}
+	}
+}
+
+// short tells whether the smith wants more of an ore for one of the tools.
+func (f *Farmer) short(id string) bool {
+	s, db := f.G.S, f.G.DB
+	for _, t := range s.Tools {
+		if t < data.Best && db.Tiers[t+1].Ore == id && s.Has(id) < 2*db.Tiers[t+1].N {
+			return true
+		}
+	}
+	return false
+}
+
+// keeps holds back a few of everything the known dishes need, while there is room and a kitchen.
+func (f *Farmer) keeps(b sim.Stack) bool {
+	s, db := f.G.S, f.G.DB
+	free := 0
+	for _, q := range s.Bag {
+		if q.N == 0 {
+			free++
+		}
+	}
+	if !f.Worker || s.Count["nha"] == 0 || b.N > 3 || free < 6 {
+		return false
+	}
+	for _, d := range db.Dishes {
+		for _, n := range d.Order {
+			if s.Knows(d.ID) && slices.Contains(db.Fits(n), b.ID) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// errands: fetch and order tools, have the house enlarged.
+func (f *Farmer) errands() {
+	g := f.G
+	s := g.S
+	if s.Count["qua:can_cau"] == 0 && s.Day > 2 {
+		f.rod()
+	}
+	if sh := g.DB.Shops["lo_ren"]; f.opens(sh) {
+		if o := s.Order; o != nil && s.Day >= o.Day {
+			f.Order("lo_ren", "khach", 0, func(string) bool { return false })
+			if s.Order != nil && g.W.Me.Map == "lo_ren" && g.W.Someone(17) != nil {
+				f.fail("the smith keeps the finished tool")
+			}
+		} else if o == nil {
+			for _, t := range []string{"bua", "cuoc", "binh_tuoi", "riu", "liem", "can_cau"} {
+				n, own := s.Tools[t]
+				if !own || n >= data.Best || s.Has(t) == 0 || t == "binh_tuoi" && s.Season() != 3 && s.Tomorrow != "mua" {
+					continue
+				}
+				if q := g.DB.Tiers[n+1]; s.Has(q.Ore) >= q.N && s.Money >= q.Cost+600 {
+					name := g.DB.Tools[t][n+1].Name
+					f.Order("lo_ren", "khach", 0, func(x string) bool { return x == name })
+					if g.W.Me.Map == "lo_ren" && s.Order == nil && g.W.Someone(17) != nil {
+						f.fail("the smith does not take the %s", t)
+					}
+					break
+				}
+			}
+		}
+	}
+	if sh := g.DB.Shops["xuong_moc"]; s.Job == nil && f.opens(sh) {
+		for _, p := range s.Offers() {
+			if s.Has("go") >= p.Wood && s.Has("da") >= p.Stone && s.Money >= p.Cost+1500 {
+				f.Order("xuong_moc", "khach", 0, func(x string) bool { return x == p.Name })
+				if g.W.Me.Map == "xuong_moc" && s.Job == nil && g.W.Someone(17) != nil {
+					f.fail("the carpenter does not build %s", p.ID)
+				}
+				break
+			}
+		}
+	}
+}
+
+// opens tells whether it is worth walking to a shop now.
+func (f *Farmer) opens(sh *data.Shop) bool {
+	s := f.G.S
+	return s.Open(sh) && s.Clock() < sh.Open[1]/100*60-90
+}
+
+// cook makes whatever the recipe book and the larder allow, and eats it when tired.
+func (f *Farmer) cook() {
+	g := f.G
+	s := g.S
+	if s.Count["nha"] == 0 {
+		return
+	}
+	can := slices.IndexFunc(g.DB.Dishes, func(d *data.Dish) bool {
+		_, missing := s.Portion(d)
+		return s.Knows(d.ID) && len(missing) == 0
+	})
+	if can < 0 || !f.Travel(s.House(), "bep") {
+		return
+	}
+	n := s.Count["nau"]
+	f.Press(scene.BOk)
+	f.Quiet()
+	f.Press(scene.BOk)
+	f.Wait(90)
+	f.Press(scene.BOk)
+	f.Wait(2)
+	f.Press(scene.BBack)
+	f.Hush(nil)
+	if s.Count["nau"] == n {
+		f.fail("the stove does not cook %s", g.DB.Dishes[can].ID)
+	}
 }

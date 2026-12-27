@@ -4,7 +4,7 @@
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
 //	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 dem=nha:1 ham=mo_thac:30   what the farm has come to
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
-//	xuong choi ngay=360 luong=6 seed=1                                         the bot farms for so many days
+//	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1]                        the bot farms for so many days; tho = he also mines, fishes, builds
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
 package main
@@ -20,8 +20,10 @@ import (
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"log"
+	"maps"
 	"math"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -268,15 +270,31 @@ func play(db *data.DB, art *scene.Art, args []string) {
 	g.Set.Words = 2
 	g.Begin("Vũ", "Heo May", 0, uint64(num(m, "seed", 1)))
 	f := bot.NewFarmer(bot.New(g), num(m, "luong", 6))
-	f.Reckless = m["lieu"] != ""
+	f.Reckless, f.Worker = m["lieu"] != "", m["tho"] != ""
 	f.Hush(nil)
 	n := num(m, "ngay", 120)
 	for d := 0; d < n; d++ {
 		f.Day()
 		if s := g.S; s.Date() == 1 || s.Date() == 16 {
-			fmt.Printf("year %d season %d date %2d  money %7d  earned %7d  met %2d  talks %4d  strength %d/%d  fainted %d\n", s.Year(), s.Season(), s.Date(), s.Money, s.Earned, s.Count["met"], s.Count["talk"], s.Stam, s.StamMax, s.Count["faint"])
+			fmt.Printf("year %d season %d date %2d  money %7d  earned %7d  met %2d  talks %4d  strength %d/%d  fainted %d", s.Year(), s.Season(), s.Date(), s.Money, s.Earned, s.Count["met"], s.Count["talk"], s.Stam, s.StamMax, s.Count["faint"])
+			if f.Worker {
+				fmt.Printf("  tools %v  floor %d  fish %d  found %d  cooked %d  house %d", []int{s.Tools["cuoc"], s.Tools["liem"], s.Tools["riu"], s.Tools["bua"], s.Tools["binh_tuoi"], s.Tools["can_cau"]}, s.Count["sau:mo_thac"], s.Count["cau"], s.Count["hai"], s.Count["nau"], s.Count["nha"])
+			}
+			fmt.Println()
 		}
 	}
+	sum := map[string]int{} // where the money came from
+	for id, i := range db.Items {
+		if n := g.S.Count["ship:"+id]; n > 0 {
+			sum[i.Kind] += n * i.Price
+			sum[id] += n * i.Price
+		}
+	}
+	keys := slices.SortedFunc(maps.Keys(sum), func(a, b string) int { return sum[b] - sum[a] })
+	for _, k := range keys[:min(26, len(keys))] {
+		fmt.Printf("  %s %d", k, sum[k])
+	}
+	fmt.Println()
 	fmt.Println(f.Frames, "frames")
 	for i, b := range f.Bad {
 		if i < 25 {

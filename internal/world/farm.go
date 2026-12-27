@@ -2,8 +2,8 @@ package world
 
 import "heomay/internal/data"
 
-// builders are the carpenters: the nephew works all day, the master comes after lunch.
-var builders = map[string][]data.Stop{
+// Builders are the carpenters: the nephew works all day, the master comes after lunch.
+var Builders = map[string][]data.Stop{
 	"kien":     {{Min: 8 * 60, Map: "nong_trai", Spot: "xay1"}, {Min: 17 * 60}},
 	"chu_xoan": {{Min: 13 * 60, Map: "nong_trai", Spot: "xay2"}, {Min: 17 * 60}},
 }

@@ -39,7 +39,7 @@ func TestSounds(t *testing.T) {
 	}
 	m.Music("")
 	listen(3)
-	for _, n := range []string{"mua", "bao", "mua_nha", "gio", "gio_nhe", "song", "thac", "de", "ve", "chim"} {
+	for _, n := range []string{"mua", "bao", "mua_nha", "gio", "gio_nhe", "song", "thac", "de", "ve", "chim", "hang"} {
 		m.Ambient(n)
 		listen(2)
 		r, p := listen(12)

@@ -58,7 +58,7 @@ func (c *Cell) Solid() bool {
 }
 
 // Stop is every how many floors the elevator halts.
-const Stop = 10
+const Stop = 5
 
 // Floor returns a storey; it stays as it was left until the night, then the mine shifts.
 func (s *State) Floor(mine string, n int) *Floor {

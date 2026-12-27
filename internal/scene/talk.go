@@ -250,7 +250,7 @@ func (g *Game) keyName(b Btn) string {
 }
 
 // Chapter is how much of the game exists: lines tagged c2 are kept until the second stage, -c2 only before it.
-const Chapter = 1
+const Chapter = 2
 
 // Words chooses what a person says now and the face that goes with it: only lines whose every tag holds, the more
 // particular the likelier.

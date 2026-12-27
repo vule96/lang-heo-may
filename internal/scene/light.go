@@ -189,6 +189,8 @@ func b2f(b bool) float64 {
 func (g *Game) ambientSound(m *world.Map) {
 	n := ""
 	switch s := g.S; {
+	case m.ID == world.Cave:
+		n = "hang"
 	case s.Weather == "bao":
 		n = "bao"
 	case s.Weather == "mua" && m.Outdoor:

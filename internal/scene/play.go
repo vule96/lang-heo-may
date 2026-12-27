@@ -1005,10 +1005,13 @@ func (g *Game) tune(m *world.Map) {
 	s := g.S
 	n := [4]string{"xuan", "ha", "thu", "dong"}[s.Season()]
 	switch {
-	case s.Storm():
+	case s.Storm() && m.ID != world.Cave:
 		n = ""
 	case m.ID == world.Cave:
 		n = "ham"
+		if f := g.W.Floor; f.N > 60 || f.Mine == "mo_ho" {
+			n = "ham_sau"
+		}
 	case m.Outdoor && s.Clock() >= 1140:
 		n = "dem"
 	case m.ID == "quan_ba_noi":
@@ -1020,4 +1023,11 @@ func (g *Game) tune(m *world.Map) {
 	}
 	g.Snd.Music(n)
 	g.ambientSound(m)
+	if g.T%32 == 0 && m.ID == "nong_trai" { // the carpenters can be heard before they are seen
+		for id := range world.Builders {
+			if a := g.W.ByID[id]; !a.Away && !a.Go && a.Map == m.ID && math.Hypot(a.X-g.W.Me.X, a.Y-g.W.Me.Y) < 260 {
+				g.Snd.Play("bua_xa")
+			}
+		}
+	}
 }

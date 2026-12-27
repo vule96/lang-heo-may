@@ -208,6 +208,7 @@ gap: Chào cháu. Chú là Xoan. Mái nhà ông Lành chú lợp năm kia, lệc
 0 mua: Trời ẩm gỗ nó nở. Hôm nay chú không ghép gì cả, chỉ nghe nó kêu thôi.
 0 thu: Chặt cây thì chặt mùa này. Cây rụng lá là cây ngủ, nó đỡ đau.
 0 dong: Đông khô, gỗ đẹp. Chú mà được chọn thì cho cả năm là mùa đông.
+0 c2: Gỗ thì cháu bổ gốc cây mà lấy, đá thì đập trong ruộng. Còn mồ hôi chú góp. Tiền công tính sau… mà cũng không sau lắm đâu.
 t4: Thứ Tư chú vào rừng chọn gỗ. Gõ vào thân cây, nó trả lời thì mới chặt.
 3: Thằng Kiên theo chú học nghề bảy năm. Nó bào ván thì thẳng, nói chuyện thì cong.
 6: Cái nôi chú đóng hồi thằng Gụ mới đẻ vẫn còn tốt. Ai cần thì chú cho mượn. Chú nói vậy thôi.
@@ -236,6 +237,7 @@ gap: À… chào cậu. Tôi là Kiên. Thợ mộc. … Hết rồi.
 0 chieu ~ngai: Chiều nào tôi cũng đi bộ lên đồi chè. Cho… cho giãn chân thôi.
 0 mua: Mưa thì tôi đóng ghế. Được mười hai cái rồi, chưa biết cho ai ngồi.
 0 dong: Cậu có lạnh không? Dăm bào đốt lên ấm lắm.
+0 c2: Tôi… hôm nào cậu dựng nhà, tôi xuống làm. Cậu cứ ngủ, tôi gõ nhẹ thôi.
 t4: Hôm nay theo chú Xoan vào rừng. Tôi vác cây, chú nói chuyện với cây.
 3 ~ngai: Tôi đóng cho Sương cái nong phơi chè. Cô ấy cảm ơn ba lần. Tôi đếm.
 6: Cậu nói chuyện dễ thật đấy. Chỉ tôi với. … Thôi, để hôm khác.
@@ -251,6 +253,7 @@ gap ~ngac: Anh là người ở nhà ma hả? Cả lớp em nói nhà ông Lành
 0 ha ~cuoi: Mùa hè bọ cánh cứng ra nhiều nhất! Đêm nó bu đầy cột đèn!
 0 dong ~buon: Mùa đông con Đô ngủ suốt. Em kể chuyện nó cũng không nghe.
 0 mua: Mưa là ếch ra! Mẹ không cho em nuôi ếch trong ngăn kéo nữa.
+0 c2 ~ngac: Bắt bọ phải đi nhẹ ơi là nhẹ! Anh chạy rầm rầm là nó bay hết trơn! Mà nhớ mua cái vợt của bà Đong nha!
 cn: Chủ nhật em đi rừng với bác Rừng. Bác nói em đi ồn như đàn trâu.
 3: Lớn lên em làm thợ mộc, đóng nhà cho bọ. Có cầu thang luôn.
 6: Bí mật nha. Em giấu một cái hộp sau xưởng. Trong đó có răng sữa của em.
@@ -268,6 +271,7 @@ gap: Chào cậu. Tôi là Tùng, gác Mỏ Thác. Ai vào mỏ thì phải qua 
 0 chieu ~ngai: Tan ca tôi hay ghé lò rèn. Mang than cho chú Đe. … Ừ, hôm nào cũng mang.
 0 mua: Mưa thì mỏ ngập tầng một. Tát nước còn mệt hơn đào.
 0 dong: Mùa đông trong mỏ ấm hơn ngoài này. Dơi nó biết, người thì không.
+0 c2: Đồng ở trên, bạc ở giữa, vàng ở dưới. Muốn huyền thiết thì phải chờ Hồ Gương đóng băng.
 cn: Nghỉ, tôi ra cầu phơi nắng. Cả tuần mới gặp mặt trời một bữa cho đàng hoàng.
 3: Tôi nhặt được hòn đá màu như lửa. Định tặng một người, mà người đó hay nạt tôi quá.
 6: Nhiên nói gì cũng to tiếng, nhưng đèn mỏ của tôi hỏng là cô ấy sửa suốt đêm. Cậu hiểu không?
@@ -282,6 +286,8 @@ gap: Mũ đâu? À, cháu không phải thợ mỏ. Vẫn nên có mũ. Chú là
 0 chieu: Hai mươi ba năm không mất người nào. Cái đó chú khoe được.
 0 mua: Đất no nước là đất nói dối. Nhìn chắc mà không chắc đâu.
 0 dong: Hồ Gương đóng băng thì giữa hồ có cái hầm cũ. Ông chú dặn đừng vào. Chú thì dặn: vào thì mang đèn.
+0 c2: Cứ năm tầng có một chỗ thang máy dừng. Tới được rồi thì lần sau khỏi leo. Nhớ lấy số năm.
+0 c2: Nền nứt như chân chim là rỗng ở dưới. Có người bước vào, rơi một mạch bốn tầng. Người đó là chú.
 cn: Chủ nhật chú ngồi ngoài gốc đa. Trần ở đây cao, chú thích.
 3: Chú với lão Đe là bạn nối khố. Lão gọi chú là cục đá, chú gọi lão là cái đe. Có sai đâu.
 6: Thằng Tùng làm được việc. Chú đang tập cho nó biết sợ. Thợ mỏ biết sợ mới sống lâu.
@@ -297,6 +303,7 @@ gap: Vào đi, coi chừng cái bình. … Cái bình kia nữa. Chú là Nung.
 0 chieu: Bàn xoay quay thì tay phải đứng yên. Cả đời chú chỉ tập đứng yên.
 0 mua: Trời ẩm phôi lâu khô. Vội thì nó nứt, nứt thì làm lại. Vậy vội làm gì.
 0 dong: Cái lò này sưởi được nửa xóm. Mèo cả xóm ngủ trên nóc.
+0 c2: Muối dưa bằng chum thì để hai mươi tám ngày. Mở sớm cũng ăn được, mà tiếc.
 t5: Thứ Năm chú ra bờ sông lấy đất. Chỗ khúc cua đất mịn nhất.
 3: Bình nứt chú trám bằng sơn. Có cái trám xong đẹp hơn lúc lành. Người cũng thế.
 6: Thằng Vại hỏi đất bị nung có đau không. Chú nghĩ ba hôm rồi chưa trả lời được.
@@ -447,6 +454,8 @@ gap: Dân ruộng xuống biển hả? Ông là Chài. Nhìn kỹ dưới chân,
 0 mai_bao ~ngac: Kéo thuyền lên bãi hết! Mai bão! Ông ngửi thấy rồi!
 0 mua: Không ra khơi được thì ông kể chuyện. Cháu ngồi xuống, chuyện này dài.
 0 dong: Mùa đông biển xám. Nó buồn, mình kệ nó, xuân nó lại vui.
+0 c2: Giữ tay lâu thì quăng xa. Con lớn nằm ngoài xa, con nhỏ quanh chân cầu. Đời nó vậy.
+0 c2 dong: Trong vùng có sáu con cá già, sống từ hồi ông còn bé. Mỗi con ở một chỗ, tính nết mỗi khác. Ông gặp hai con, sẩy cả hai.
 3 ~buon: Vợ ông đặt tên con Yến, là con chim bay ra biển rồi bay về. Nó bay ra suốt. May là lần nào cũng về.
 6: Thằng Cua hỏi sao cá không ngủ. Ông nói cá mở mắt mà ngủ. Như ông hồi canh lưới.
 8: Ông đi biển bốn chục năm, nhìn mắt người là biết neo được hay không. Cháu là người neo được.
@@ -475,6 +484,7 @@ gap: Ừ. Chú là Lưới. Vá lưới. Tên sao nghề vậy.
 0 mua: Biển động. Nhà cũng động. Thằng Lộng đi ra đi vô mòn cái nền.
 0 ha: Mực nhiều. Chú phơi đầy giàn. Mèo nhiều theo.
 0 dong: Ngồi nhà. Vá. Uống chén rượu. Vá tiếp.
+0 c2: Nuôi cá thì ra xin ông Chài gói cám. Cá no là nó đẻ, ao nhà cậu vài tuần là lao xao.
 3: Thằng Lộng là cháu, mà chú nuôi từ nhỏ. Nó mê con Yến. Nó tưởng chú không biết.
 6: Cháu ít nói. Được. Đứng đây chơi.
 8 ~cuoi: Có hôm biển lặng, chú nghĩ giá có thêm người ngồi cho vui. Thì cháu tới.
@@ -505,6 +515,8 @@ gap: Dừng. … Chân trái. Cháu suýt giẫm tổ chim. Bác là Rừng.
 0 thu: Lá rụng dày thì đông lạnh. Năm nay dày.
 0 dong: Để lại ít hạt dẻ cho sóc. Nó nhớ mặt đấy.
 0 ha ~gian: Đốt lửa trong rừng mùa này là bác không nói hai lời.
+0 c2: Mỗi sáng rừng bày ra một ít. Chỗ nào lóe sáng thì cúi xuống. Chiều là hết.
+0 c2 mua: Măng, nấm rơm. Chỉ hôm mưa mới có. Mang giỏ to.
 3 ~buon: Vợ bác mất đã lâu. Có hôm gió qua ngọn thông, nghe như bà ấy gọi về ăn cơm.
 6: Trong cái cây to kia có tiếng cười. Không phải ai cũng nghe được. Cháu nghe được thì đừng làm ồn.
 8 ~cuoi: Rừng quen hơi cháu rồi. Chim không bay nữa.
@@ -535,6 +547,7 @@ gap ~cuoi: Anh ơi tránh ra! … Phù. Em vừa tuột từ trên đó xuống.
 0 ha ~cuoi: Sim chín tím cả sườn đồi! Lưỡi em tím luôn nè, lêu lêu!
 0 thu ~cuoi: Hạt dẻ rụng lộp bộp. Tên em đó! Mùa này là mùa của em!
 0 dong: Em tính leo thác lúc nó đóng băng. Suỵt. Bác Rừng đang đứng sau lưng anh hả?
+0 c2 ~cuoi: Trên núi có nấm linh chi đó anh! Em thấy đúng hai lần. Lần nào em cũng la to quá, quay lại là hết biết chỗ.
 3: Em mồ côi từ bé, bác Rừng nhặt được em dưới gốc dẻ. Nên em tên Dẻ. May mà không phải gốc mít.
 6: Trên vách có bông hoa trắng, mười năm mới nở. Em canh được ba năm rồi.
 8: Anh mà lạc trên núi thì cứ hú một tiếng dài. Em nghe là em tới. Em hứa đó.

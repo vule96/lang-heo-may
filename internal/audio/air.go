@@ -134,6 +134,19 @@ func (a *air) fill(L, R []float64, vol float64) {
 			L[i] += (x + y*.35) * g
 			R[i] += (x*.35 + y) * g
 		}
+	case "hang": // the breath of a cave, and drops that echo
+		a.c.k = pole(110)
+		for i := range L {
+			x := a.c.run(a.r.next()) * .16 * (.7 + .3*math.Sin(t*.5)) * g
+			L[i] += x
+			R[i] += x * .9
+		}
+		if (a.r.next()+1)/2 < block/float64(Rate)/1.5 {
+			pan, hz := a.r.next()*.8, 850+500*(a.r.next()+1)
+			for j, v := range [4]float64{.05, .022, .011, .005} {
+				a.drops = append(a.drops, blip{t: -j * Rate * 29 / 100, d: Rate / 26, hz: hz, bend: 8, vol: v, pan: pan * float64(1-2*(j%2))})
+			}
+		}
 	case "chim": // now and then a bird
 		if (a.r.next()+1)/2 < block/float64(Rate)/2.6 {
 			pan, base := a.r.next()*.8, 2300+900*(a.r.next()+1)

@@ -12,6 +12,7 @@ gap ~cuoi: Con là cháu nội ông Lành hả? Giống ổng y đúc, nhứt l�
 0 dong: Ruộng nghỉ thì mình nghỉ. Qua đây ngồi hơ tay nói chuyện với bà.
 0 cuoi_mua: Sắp hết mùa rồi. Cây nào không kịp chín thì đừng gieo thêm, uổng hạt con à.
 0 dau_mua: Sang mùa mới rồi đó con. Bà vừa thay hết hạt trên kệ, còn thơm mùi bao mới.
+0 c2: Nhà có bếp chưa con? Có rồi thì qua đây bà bán cho cái chảo. Chưa có thì bảo ông Xoan làm gian bếp đi.
 cn: Bữa nay bà nghỉ bán. Đừng có gõ cửa, bà giả bộ điếc đó.
 3 ~gian: Ông già nhà bà đánh cờ từ sáng tới tối. Bà nói bán bàn cờ mua nồi cơm, ổng giận ba bữa.
 3: Con Mận coi vậy chớ nó giỏi. Có điều bột nhà bà dạo này cứ hụt hoài, không biết tại sao.
@@ -58,6 +59,7 @@ gap: Ngồi bàn nào? Gọi món gì? Không có ghi sổ đâu nhé. Cô là V
 0 mua: Trời mưa khách ngồi lâu mà gọi ít. Cô vẫn cho ngồi, nhưng cô nhìn.
 0 xuan: Rau nhà cháu trồng được thì cứ theo giá mà bán. Bán giá người quen là hay lỗ lắm.
 0 dong: Cô đếm tiền cho ấm tay.
+0 c2 ~cuoi: Bữa trước chú Nồi cho lộn đường vô canh chua. Khách khen! Nấu ăn cứ thử bậy đi, hư thì bỏ, trúng thì ghi.
 t6: Hôm nay nghỉ. Đóng cửa rồi mà đầu cô vẫn tính xem nghỉ một ngày mất bao nhiêu.
 3: Sổ ghi nợ chú Nồi giấu dưới chum gạo, cô biết từ năm ngoái. Cô để yên. Người ta khó thật thì mình đòi làm gì.
 6: Ăn đi, nhìn cháu làm lụng mà cô xót. Hôm nay cô tính rẻ. Rẻ thôi, không phải cho không.
@@ -121,6 +123,7 @@ gap ~cuoi: Cháu về được là ông mừng. Có gì chưa rõ cứ tìm ông
 0 dau_game: Mấy hôm đầu đừng ham. Chín ô củ cải tưới cho đều còn hơn chín mươi ô bỏ khát.
 0 moi_ngat ~gian: Nghe nói cháu ngất phải khiêng vào phòng khám? Đất nó đợi được, người thì không. Nhớ lấy.
 0 giau: Hàng nhà cháu gửi đi, trên huyện người ta hỏi tên làng mình đấy. Ông nói to lắm: làng Heo May!
+0 c2: Ông Lành để lại cái ao cho cháu là có ý cả đấy. Thả vài con cá vào, chiều chiều ra ngồi, nghĩ gì cũng thông.
 cn: Chủ nhật ông ra đền thắp hương rồi ngồi đình. Việc làng không có ngày nghỉ, nhưng có ngày làm chậm.
 3: Cái giếng nhà cháu là ông với ông nội cháu đào. Đào ba ngày, cãi nhau ba ngày, uống nước ba mươi năm.
 6: Có người muốn mua lại đất nhà cháu. Ông chưa gật. Đất ấy phải có người thương nó mới giữ được.
@@ -151,6 +154,7 @@ gap: Anh học trò nào đấy? À, cháu ông Lành. Ông Lành chữ xấu nh
 0 thu: "Thu ăn măng trúc, đông ăn giá." Cụ Trạng viết thế gần năm trăm năm rồi, đem ra ăn vẫn đúng.
 0 dong: Tay cóng không cầm bút được, thầy đọc thuộc lòng cho đỡ quên.
 0 ~gian: Bọn trẻ bây giờ viết chữ như gà bới. Mà gà nhà cô Mơ bới còn có hàng lối.
+0 c2: Sách chép đá dưới hồ có thứ sáng như sao. Thầy cho là người xưa nói quá. Con mang về được một viên thì thầy xin viết lại sách.
 3: Cô Thư là học trò giỏi nhất của thầy. Cũng là đứa hay cãi thầy nhất. Hai việc ấy đi với nhau.
 6: Thầy có sáu trăm học trò. Đứa làm quan, đứa đi buôn. Về làm ruộng thì con là đứa đầu tiên.
 8: Lại đây thầy bảo. Hơn nhau không phải ở bao nhiêu mẫu ruộng, mà ở chỗ tối ngủ có yên không.
@@ -166,6 +170,7 @@ gap: Cậu là chủ nông trại mới? Tôi là Thiện, bác sĩ. Mong là í
 0 chieu: Mỗi chiều tôi đi dạo mười lăm phút. Phải ghi vào lịch hẳn hoi, không thì tôi quên.
 0 mua: Dầm mưa thì mau mệt lắm. Cảm lạnh không chết ai, nhưng làm tôi bận.
 0 dong: Mùa này nửa làng ho, nửa còn lại sắp ho.
+0 c2: Trong hầm không có gió nên mệt mà không biết. Cậu mang theo chai dầu gió, xoa hai bên thái dương.
 t4: Thứ Tư tôi vào rừng hái thuốc với bà Gừng. Nói đúng hơn là bà ấy hái, tôi nghe mắng.
 3: Ngày đầu về đây tôi run hơn cả bệnh nhân. Bà Gừng đưa cho cốc nước gừng, bảo "chú mày còn xanh lắm".
 6 ~ngai: Thư viện có quyển sách tôi mượn ba lần rồi. Không phải tại sách hay… Thôi, cậu đừng hỏi.
@@ -197,6 +202,7 @@ gap ~gian: Hừm. Lưỡi đâu, thè ra bà xem. … Nóng trong, ngủ muộn,
 0 dong: Gừng, gừng, và gừng. Gọi tên bà ba lần là đủ hết rét.
 0 mua: Khớp bà đau từ hôm qua, bà biết mưa rồi. Cái ti vi nó học bà đấy.
 0 moi_ngat ~gian: Ngất hả? Bà nghe rồi. Còn trẻ mà phí sức như thế thì già lấy gì mà dùng!
+0 c2 ~gian: Cầm phải thứ đồ bị ám thì đừng có vứt bừa. Làm cho hết nợ, rồi mang lên đền gặp ông Từ. Nghe chưa?
 3: Con Dẻ trèo núi hái thuốc giỏi lắm. Bà đang dạy nó. Dạy kiểu bà là mắng.
 6: Thằng Thiện khá đấy. Bà mắng nó vì nó khá. Đứa dở thì mắng làm gì cho tốn hơi.
 8: Bà có ba thang thuốc quý, để dành cho ba người. Cháu là người thứ ba. Mong là đừng phải dùng.
@@ -298,6 +304,7 @@ gap: Cháu mới về à? Đất cũ đón người mới. Vào thắp nén hư�
 0 mua: Mưa là trời cũng quét sân đấy.
 0 thu: Gió heo may qua đền trước rồi mới xuống làng. Ông biết trước mọi người chừng mười phút.
 0 dong: Cả cái đền này một lò than với ông. Thế mà ấm.
+0 c2: Đồ sắt nằm lâu trong bóng tối hay sinh tật. Cháu dùng nó làm việc tử tế đủ sáu chục nhát, rồi mang tới trước bàn thờ.
 3: Suối trong rừng có vị thần nữ. Người ta kể thế. Ông chỉ biết là thả quả xuống đấy, quả không nổi lên.
 6: Ông nội cháu mỗi năm lên đây một lần, khấn đúng một câu: "Cho thằng cháu nó muốn về."
 8 ~cuoi: Cháu chẳng cần khấn gì nữa đâu. Ngồi đây với ông một lúc là được.
@@ -391,6 +398,7 @@ gap ~gian: Cậu là cháu lão Lành? Đất ấy ông trả giá ba lần rồ
 0 ha: Quạt nhà ông chạy bằng tiền. Nên ông tắt.
 0 dong: Lạnh thì mặc thêm áo. Đốt củi là đốt tiền.
 0 giau: Nghe nói vụ này cậu bán được khá? Hừm. Ăn may. Ăn may ba vụ liền thì vẫn là ăn may.
+0 c2: Hồng ngọc, lam ngọc, kim cương. Có thì mang tới. Tôi không mua đâu, tôi chỉ xem. Xem lâu một chút.
 3: Năm đói, lão Lành cho ông mượn một đấu gạo. Ông trả gấp đôi, lão không lấy. Bực mình tới giờ.
 6: Cậu đừng tưởng ông ghét cậu. Ông ghét cả làng. Cậu thì ghét ít hơn.
 8: Chuyện mua đất… thôi, ông rút lại. Cậu giữ đi. Nhìn nó xanh, ông cũng đỡ ngứa mắt.

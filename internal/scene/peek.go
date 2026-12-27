@@ -116,6 +116,8 @@ func (g *Game) Look() Glance {
 			q.Picks = append(q.Picks, i.Item.ID)
 		}
 		return q
+	case *trial:
+		return Glance{Screen: "trial", Cur: t.cur, Ready: true}
 	case *bench:
 		q := Glance{Screen: "bench", Cur: t.cur, Ready: true}
 		for _, o := range t.all {

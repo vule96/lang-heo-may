@@ -1,7 +1,6 @@
 package bot
 
 import (
-	"heomay/internal/data"
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"heomay/internal/world"
@@ -16,6 +15,7 @@ type Farmer struct {
 	Money    []int          // at the end of each day
 	Visited  map[string]int // people talked to
 	Reckless bool           // works until he drops, once in a while
+	Worker   bool           // also mines, fishes, forages, cooks and builds
 }
 
 func NewFarmer(b *Bot, beds int) *Farmer {
@@ -38,6 +38,11 @@ func (f *Farmer) Day() {
 	f.water()
 	f.plant()
 	f.ship()
+	if f.Worker && g.S.Clock() < 15*60 {
+		f.labour()
+		f.Travel("nong_trai", "")
+		f.ship()
+	}
 	if g.S.Clock() < 15*60 {
 		f.town()
 	}
@@ -71,6 +76,9 @@ func (f *Farmer) harvest() {
 
 func (f *Farmer) water() {
 	g := f.G
+	if g.S.Has("binh_tuoi") == 0 { // at the smith's
+		return
+	}
 	for _, t := range f.Tiles(func(t *sim.Tile) bool { return !t.Wet && !t.Dead && t.Crop != "" && t.K == sim.Tilled }) {
 		if g.S.At(t[0], t[1]).Wet || f.weary() {
 			continue
@@ -121,24 +129,30 @@ func (f *Farmer) ready() {
 			if f.useful(g.S.Bag[j]) {
 				continue
 			}
-			f.Press(scene.BBag)
-			for n := 0; n < 40 && g.Look().Cur != i; n++ {
-				if g.Look().Cur/8 < i/8 {
-					f.Press(scene.BDown)
-				} else if g.Look().Cur < i {
-					f.Press(scene.BRight)
-				} else {
-					f.Press(scene.BLeft)
-				}
-			}
-			id := g.S.Bag[i].ID
-			f.do(scene.Input{Slot: j + 1})
-			f.Press(scene.BBag)
-			if g.S.Bag[j].ID != id || g.Look().Screen != "play" {
-				f.fail("the bag does not sort")
-			}
+			f.bring(i, j)
 			break
 		}
+	}
+}
+
+// bring swaps two places of the bag on its own screen, j being one of the first eight.
+func (b *Bot) bring(i, j int) {
+	g := b.G
+	b.Press(scene.BBag)
+	for n := 0; n < 40 && g.Look().Cur != i; n++ {
+		if g.Look().Cur/8 < i/8 {
+			b.Press(scene.BDown)
+		} else if g.Look().Cur < i {
+			b.Press(scene.BRight)
+		} else {
+			b.Press(scene.BLeft)
+		}
+	}
+	id := g.S.Bag[i].ID
+	b.do(scene.Input{Slot: j + 1})
+	b.Press(scene.BBag)
+	if g.S.Bag[j].ID != id || g.Look().Screen != "play" {
+		b.fail("the bag does not sort")
 	}
 }
 
@@ -198,11 +212,17 @@ func (f *Farmer) plant() {
 // clear breaks up to n strokes of rubbish.
 func (f *Farmer) clear(n int) {
 	g := f.G
-	for _, t := range f.Tiles(func(t *sim.Tile) bool { return t.K == sim.Stone || t.K == sim.Branch || t.K == sim.Weed }) {
+	for _, t := range f.Tiles(func(t *sim.Tile) bool {
+		return t.K == sim.Stone || t.K == sim.Branch || t.K == sim.Weed || t.K == sim.Stump && f.Worker
+	}) {
 		if n--; n < 0 || g.S.Stam < 30 && n < 100 || g.S.Clock() > 21*60 || g.S.Weather != "nang" {
 			return
 		}
-		f.Work(t[0], t[1], map[uint8]string{sim.Weed: "liem", sim.Stone: "bua", sim.Branch: "riu"}[g.S.At(t[0], t[1]).K])
+		for k := g.S.At(t[0], t[1]).K; k != sim.Bare && g.S.At(t[0], t[1]).K == k; {
+			if !f.Work(t[0], t[1], map[uint8]string{sim.Weed: "liem", sim.Stone: "bua", sim.Branch: "riu", sim.Stump: "riu"}[k]) {
+				break
+			}
+		}
 	}
 }
 
@@ -210,7 +230,7 @@ func (f *Farmer) ship() {
 	g := f.G
 	any := false
 	for _, b := range g.S.Bag {
-		any = any || b.N > 0 && sells(g.DB.Items[b.ID])
+		any = any || f.sells(b)
 	}
 	if !any || !f.Travel("nong_trai", "thung") {
 		return
@@ -221,7 +241,7 @@ func (f *Farmer) ship() {
 		return
 	}
 	for i := range g.S.Bag {
-		if b := g.S.Bag[i]; b.N > 0 && sells(g.DB.Items[b.ID]) {
+		if b := g.S.Bag[i]; f.sells(b) {
 			for n := 0; n < 60 && g.Look().Cur != i; n++ {
 				switch c := g.Look().Cur; {
 				case c/6 < i/6:
@@ -243,10 +263,22 @@ func (f *Farmer) ship() {
 	f.Press(scene.BBack)
 }
 
-func sells(i *data.Item) bool {
+// sells tells whether a stack goes into the bin: wood, stone and ore are kept while something can still be made of them.
+func (f *Farmer) sells(b sim.Stack) bool {
+	if b.N == 0 {
+		return false
+	}
+	i := f.G.DB.Items[b.ID]
+	if f.keeps(b) {
+		return false
+	}
 	switch i.Kind {
-	case "nong_san", "hoa", "qua", "hai", "vat_lieu":
-		return i.Price > 0
+	case "nong_san", "hoa", "qua", "hai", "ca", "da_quy", "do_co", "con_trung":
+		return i.Price > 0 && b.ID != "ngoc_trai"
+	case "vat_lieu":
+		return !f.Worker && i.Price > 0
+	case "quang":
+		return b.N > 25
 	}
 	return false
 }
@@ -296,6 +328,12 @@ func (f *Farmer) town() {
 		if g.S.Open(sh) && f.Travel("tap_hoa", "khach") {
 			f.shop(need)
 		}
+	}
+	if f.Worker && f.Travel("xom_nghe", "") { // the clock runs only out of doors
+		for i := 0; i < 700 && g.S.Clock() < 9*60+5; i++ {
+			f.Wait(30)
+		}
+		f.errands()
 	}
 	f.visit(4)
 	if m := [5]string{"lang_giua", "xom_nghe", "xom_tren", "ben_thuyen", "quan_ba_noi"}[g.S.Day%5]; f.Travel(m, "") {
@@ -419,7 +457,7 @@ func (b *Bot) Greet(id string) bool {
 func (f *Farmer) sleep() {
 	g := f.G
 	day := g.S.Day
-	if !f.Travel("nha_minh", "giuong") {
+	if !f.Travel(g.S.House(), "giuong") {
 		f.fail("cannot reach the bed")
 	}
 	f.Press(scene.BOk)
