@@ -245,6 +245,32 @@ func (s *State) Take(id string, n int) bool {
 	return true
 }
 
+// Stock counts a thing in the bag and in the chest at home: craftsmen send a boy to fetch what lies there.
+func (s *State) Stock(id string) int {
+	n := s.Has(id)
+	for _, b := range s.Chest {
+		if b.ID == id {
+			n += b.N
+		}
+	}
+	return n
+}
+
+// Draw takes n of a thing out of the bag, then out of the chest.
+func (s *State) Draw(id string, n int) {
+	k := min(n, s.Has(id))
+	s.Take(id, k)
+	n -= k
+	for i := range s.Chest {
+		if b := &s.Chest[i]; b.ID == id && n > 0 {
+			t := min(n, b.N)
+			if n, b.N = n-t, b.N-t; b.N == 0 {
+				*b = Stack{}
+			}
+		}
+	}
+}
+
 // TakeAt removes n things from one slot.
 func (s *State) TakeAt(k, n int) {
 	b := &s.Bag[k]

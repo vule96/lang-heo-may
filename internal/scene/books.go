@@ -603,6 +603,9 @@ func (g *Game) wake() {
 	if s.Count["wreck_day"] == s.Day && s.Count["wreck"] > 0 {
 		g.Tell("Bão tan. Phải ra xem ruộng nương thế nào.", nil)
 	}
+	if s.Count["kinh_vo"] == s.Day {
+		g.Tell("Đêm qua gió hất vỡ mấy ô nhà kính. Cây trái mùa sẽ đứng yên tới khi xưởng mộc thay kính mới.", nil)
+	}
 	for _, e := range g.events(s.Day) {
 		g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
 	}

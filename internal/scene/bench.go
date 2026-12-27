@@ -408,7 +408,7 @@ func smith(g *Game) []offer {
 		i, q := g.DB.Tools[id][t+1], g.DB.Tiers[t+1]
 		ore := g.DB.Items[q.Ore]
 		o = append(o, offer{icon: g.A.Item(i), name: i.Name, note: "đang " + map[bool]string{true: "bậc thường", false: g.DB.Tiers[t].Name}[t == 0], desc: g.gain(id, t+1), cost: q.Cost, verb: "Nâng cấp",
-			needs: []need{{g.A.Item(ore), ore.Name, s.Has(q.Ore), q.N}},
+			needs: []need{{g.A.Item(ore), ore.Name, s.Stock(q.Ore), q.N}},
 			done:  "Để đấy cho {toi}. Hai ngày nữa quay lại lấy.", do: func() string { return s.Upgrade(id) }, area: map[bool]int{true: t + 1}[id != "can_cau"]})
 	}
 	return o
@@ -429,6 +429,9 @@ func (g *Game) gain(tool string, tier int) string {
 	return g.DB.Tiers[tier].Desc
 }
 
+// fetched reminds that nothing heavy has to be carried here.
+func fetched(*Game) string { return "Tính cả đồ cất trong rương ở nhà." }
+
 func jewels(g *Game) []offer {
 	var o []offer
 	s := g.S
@@ -440,7 +443,7 @@ func jewels(g *Game) []offer {
 		}
 		for _, n := range j.Order {
 			m := g.DB.Items[n]
-			q.needs = append(q.needs, need{g.A.Item(m), m.Name, s.Has(n), j.Needs[n]})
+			q.needs = append(q.needs, need{g.A.Item(m), m.Name, s.Stock(n), j.Needs[n]})
 		}
 		o = append(o, q)
 	}
@@ -463,10 +466,10 @@ func builds(g *Game) []offer {
 	for _, p := range s.Offers() {
 		q := offer{icon: g.sitePic(p.ID), pic: g.sitePic(p.ID), name: p.Name, note: fmt.Sprintf("%d ngày", p.Days), desc: p.Desc, cost: p.Cost, verb: "Thuê thợ", done: fmt.Sprintf("Chốt. Sáng mai chú cháu {toi} xuống, %d ngày là xong.", p.Days), do: func() string { return s.Hire(p) }}
 		if p.Wood > 0 {
-			q.needs = append(q.needs, need{g.A.Item(wood), wood.Name, s.Has("go"), p.Wood})
+			q.needs = append(q.needs, need{g.A.Item(wood), wood.Name, s.Stock("go"), p.Wood})
 		}
 		if p.Stone > 0 {
-			q.needs = append(q.needs, need{g.A.Item(stone), stone.Name, s.Has("da"), p.Stone})
+			q.needs = append(q.needs, need{g.A.Item(stone), stone.Name, s.Stock("da"), p.Stone})
 		}
 		o = append(o, q)
 	}
@@ -478,7 +481,7 @@ func (g *Game) sitePic(id string) gfx.Sprite {
 	switch id {
 	case "nha2", "nha3", "nha4":
 		return g.A.S(fmt.Sprintf("n/nha_minh%c.%d", id[3], g.S.Paint[2]))
-	case "nha_kinh":
+	case "nha_kinh", "thay_kinh":
 		return g.A.S("n/nha_kinh")
 	case "guong":
 		return g.A.S("v/guong0")

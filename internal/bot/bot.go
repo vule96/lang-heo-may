@@ -141,7 +141,7 @@ func (b *Bot) Go(x, y float64) bool {
 				}
 			}
 		}
-		if math.Hypot(w.Me.X-x, w.Me.Y-y) < 13 {
+		if math.Hypot(w.Me.X-x, w.Me.Y-y) < 14 {
 			b.do(scene.Input{})
 			return true
 		}

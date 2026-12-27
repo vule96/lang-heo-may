@@ -5,6 +5,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"slices"
 	"strings"
 )
 
@@ -139,15 +140,7 @@ func (f *Farmer) ready() {
 func (b *Bot) bring(i, j int) {
 	g := b.G
 	b.Press(scene.BBag)
-	for n := 0; n < 40 && g.Look().Cur != i; n++ {
-		if g.Look().Cur/8 < i/8 {
-			b.Press(scene.BDown)
-		} else if g.Look().Cur < i {
-			b.Press(scene.BRight)
-		} else {
-			b.Press(scene.BLeft)
-		}
-	}
+	b.point(i, 8)
 	id := g.S.Bag[i].ID
 	b.do(scene.Input{Slot: j + 1})
 	b.Press(scene.BBag)
@@ -242,18 +235,7 @@ func (f *Farmer) ship() {
 	}
 	for i := range g.S.Bag {
 		if b := g.S.Bag[i]; f.sells(b) {
-			for n := 0; n < 60 && g.Look().Cur != i; n++ {
-				switch c := g.Look().Cur; {
-				case c/6 < i/6:
-					f.Press(scene.BDown)
-				case c/6 > i/6:
-					f.Press(scene.BUp)
-				case c < i:
-					f.Press(scene.BRight)
-				default:
-					f.Press(scene.BLeft)
-				}
-			}
+			f.point(i, 6)
 			f.Press(scene.BOk)
 			if g.S.Bag[i].N > 0 {
 				f.fail("%s cannot be put in the bin", b.ID)
@@ -276,10 +258,12 @@ func (f *Farmer) sells(b sim.Stack) bool {
 	case "nong_san", "hoa", "qua", "hai", "ca", "da_quy", "do_co", "con_trung":
 		return i.Price > 0 && b.ID != "ngoc_trai"
 	case "vat_lieu", "rac":
-		most := map[string]int{"go": 520, "da": 180}[b.ID] // for the carpenter
-		return i.Price > 0 && (!f.Worker || f.G.S.Has(b.ID) > most)
+		most := map[string]int{"go": 700, "da": 300}[b.ID] // for the carpenter
+		return i.Price > 0 && (!f.Worker || f.G.S.Stock(b.ID) > most)
 	case "quang":
-		return b.N > 25
+		return b.N > 25 || f.G.S.Stock(b.ID) > 60
+	case "mon":
+		return b.N > 4
 	}
 	return false
 }
@@ -321,10 +305,11 @@ func (f *Farmer) town() {
 			need -= b.N
 		}
 	}
-	if sh := g.DB.Shops["tap_hoa"]; need > 0 && g.S.Season() != 3 && g.S.Date() < 26 && g.S.Weekday() != 6 && g.S.Money > 60 {
+	if sh := g.DB.Shops["tap_hoa"]; (need > 0 && g.S.Season() != 3 && g.S.Date() < 26 || len(f.pantry()) > 3) && g.S.Weekday() != 6 && g.S.Money > 60 {
 		f.Travel("lang_giua", "san5")
-		for g.S.Clock() < 8*60 {
+		for i := 0; i < 400 && g.S.Clock() < 8*60; i++ {
 			f.Wait(30)
+			f.Hush(nil)
 		}
 		if g.S.Open(sh) && f.Travel("tap_hoa", "khach") {
 			f.shop(need)
@@ -364,6 +349,7 @@ func (f *Farmer) visit(n int) {
 	}
 }
 
+// shop buys seed for so many beds, then what the kitchen lacks.
 func (f *Farmer) shop(need int) {
 	g := f.G
 	f.Press(scene.BOk)
@@ -372,41 +358,18 @@ func (f *Farmer) shop(need int) {
 		f.fail("the shop does not open")
 		return
 	}
-	for need > 0 {
-		id := f.best(g.Look().Picks)
-		if id == "" {
+	for ; need > 0; need-- {
+		if id := f.best(g.Look().Picks); id == "" || !f.buy(id) {
 			break
 		}
-		for n := 0; n < 60; n++ {
-			q := g.Look()
-			if q.Picks[q.Cur] == id {
-				break
-			}
-			want := 0
-			for i, p := range q.Picks {
-				if p == id {
-					want = i
-				}
-			}
-			switch {
-			case q.Cur/2 < want/2:
-				f.Press(scene.BDown)
-			case q.Cur/2 > want/2:
-				f.Press(scene.BUp)
-			case q.Cur < want:
-				f.Press(scene.BRight)
-			default:
-				f.Press(scene.BLeft)
-			}
+	}
+	for _, id := range f.pantry() {
+		for t := 0; t < 6 && !slices.Contains(g.Look().Picks, id); t++ {
+			f.Press(scene.BNext)
 		}
-		had, money := g.S.Has(id), g.S.Money
-		f.Press(scene.BOk)
-		f.Press(scene.BOk)
-		if g.S.Has(id) != had+1 || g.S.Money >= money {
-			f.fail("buying %s does nothing", id)
+		if !slices.Contains(g.Look().Picks, id) || !f.buy(id) {
 			break
 		}
-		need--
 	}
 	for i := 0; i < 5 && g.Look().Screen == "shop"; i++ {
 		f.Press(scene.BBack)
@@ -415,6 +378,40 @@ func (f *Farmer) shop(need int) {
 	if g.Look().Screen != "play" {
 		f.fail("the shop does not close")
 	}
+}
+
+// buy moves to a thing on the open shelf and takes one.
+func (f *Farmer) buy(id string) bool {
+	g := f.G
+	f.point(slices.Index(g.Look().Picks, id), 2)
+	had := g.S.Money
+	f.Press(scene.BOk)
+	f.Press(scene.BOk)
+	if g.S.Money >= had {
+		f.fail("buying %s does nothing", id)
+		return false
+	}
+	return true
+}
+
+// pantry lists what the kitchen lacks: a tool when there is money, and a few of the plain things.
+func (f *Farmer) pantry() (o []string) {
+	s := f.G.S
+	if !f.Worker || s.Count["nha"] == 0 || s.Money < 3000 {
+		return nil
+	}
+	for _, t := range []string{"chao", "lo", "xay"} {
+		if !s.Kitchen(t) && s.Money > 9000 {
+			o = append(o, "bep_"+t)
+			break
+		}
+	}
+	for _, id := range []string{"gia_vi", "gao", "dau_an", "bot", "duong"} {
+		for n := s.Larder(id); n < 3; n++ {
+			o = append(o, id)
+		}
+	}
+	return o
 }
 
 // Greet walks up to a person and hears him out.
@@ -455,9 +452,58 @@ func (b *Bot) Greet(id string) bool {
 	return false
 }
 
+// stow puts wood, stone and ore into the chest at home, once there is a load of it.
+func (f *Farmer) stow() {
+	g := f.G
+	heavy := func(b sim.Stack) bool {
+		return b.N > 0 && (b.ID == "go" || b.ID == "da" || g.DB.Items[b.ID].Kind == "quang")
+	}
+	n := 0
+	for _, b := range g.S.Bag {
+		if heavy(b) {
+			n++
+		}
+	}
+	free := slices.ContainsFunc(g.S.Chest, func(b sim.Stack) bool { return b.N == 0 })
+	if n < 3 || !free || !f.Travel(g.S.House(), "ruong") {
+		return
+	}
+	f.Press(scene.BOk)
+	if g.Look().Screen != "bag" {
+		f.fail("the chest does not open")
+		return
+	}
+	for i := range g.S.Bag {
+		if b := g.S.Bag[i]; heavy(b) {
+			f.point(i, 6)
+			f.Press(scene.BOk)
+		}
+	}
+	f.Press(scene.BBack)
+}
+
+// point moves the cursor of a grid of so many columns to a place in it.
+func (b *Bot) point(want, cols int) {
+	for n := 0; n < 60 && b.G.Look().Cur != want; n++ {
+		switch c := b.G.Look().Cur; {
+		case c/cols < want/cols:
+			b.Press(scene.BDown)
+		case c/cols > want/cols:
+			b.Press(scene.BUp)
+		case c < want:
+			b.Press(scene.BRight)
+		default:
+			b.Press(scene.BLeft)
+		}
+	}
+}
+
 func (f *Farmer) sleep() {
 	g := f.G
 	day := g.S.Day
+	if f.Worker {
+		f.stow()
+	}
 	if !f.Travel(g.S.House(), "giuong") {
 		f.fail("cannot reach the bed")
 	}

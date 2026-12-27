@@ -448,7 +448,7 @@ func (s *State) wreck() {
 	}
 	s.Count["wreck"] = n
 	if len(s.Glass) > 0 && r.IntN(100) < 30 {
-		s.Count["kinh_vo"] = 1
+		s.Count["kinh_vo"] = s.Day + 1 // the morning it is seen
 	}
 }
 

@@ -16,6 +16,8 @@ type site struct {
 
 func siteOf(job string) site {
 	switch job {
+	case "thay_kinh":
+		return site{[]Thing{{"dong_go", 216, 300, false}, {"ngua_go", 62, 322, false}}, [2]Spot{{122, 350, Up}, {184, 350, Up}}}
 	case "nha_kinh":
 		return site{[]Thing{{"nen_mong", 96, 284, true}, {"dong_go", 200, 312, false}, {"ngua_go", 62, 322, false}}, [2]Spot{{122, 332, Down}, {182, 334, Left}}}
 	case "guong":
@@ -44,7 +46,11 @@ func (w *World) raise() {
 	if built("nha_kinh") {
 		q := m.Places["nha_kinh"]
 		x, y := int(q.X), int(q.Y)
-		m.Stalls = append(m.Stalls, Stall{Thing{"@nha_kinh", x - 56, y - 96, false}, Box{x - 52, y - 46, 44, 41}})
+		name := "@nha_kinh"
+		if s.Count["kinh_vo"] > 0 {
+			name = "@nha_kinh_vo"
+		}
+		m.Stalls = append(m.Stalls, Stall{Thing{name, x - 56, y - 96, false}, Box{x - 52, y - 46, 44, 41}})
 		wall(Box{x + 8, y - 46, 44, 41})
 		wall(Box{x - 8, y - 46, 16, 28})
 		m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, "nha_kinh", "cua", false})

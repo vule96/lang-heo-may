@@ -363,7 +363,7 @@ func (f *Farmer) rod() {
 func (f *Farmer) short(id string) bool {
 	s, db := f.G.S, f.G.DB
 	for _, t := range s.Tools {
-		if t < data.Best && db.Tiers[t+1].Ore == id && s.Has(id) < 2*db.Tiers[t+1].N {
+		if t < data.Best && db.Tiers[t+1].Ore == id && s.Stock(id) < 2*db.Tiers[t+1].N {
 			return true
 		}
 	}
@@ -411,7 +411,7 @@ func (f *Farmer) errands() {
 				if !own || n >= data.Best || s.Has(t) == 0 || t == "binh_tuoi" && s.Season() != 3 && s.Tomorrow != "mua" {
 					continue
 				}
-				if q := g.DB.Tiers[n+1]; s.Has(q.Ore) >= q.N && s.Money >= q.Cost+600 {
+				if q := g.DB.Tiers[n+1]; s.Stock(q.Ore) >= q.N && s.Money >= q.Cost+600 {
 					name := g.DB.Tools[t][n+1].Name
 					f.Order("lo_ren", "khach", 0, func(x string) bool { return x == name })
 					if g.W.Me.Map == "lo_ren" && s.Order == nil && g.W.Someone(17) != nil {
@@ -424,7 +424,7 @@ func (f *Farmer) errands() {
 	}
 	if sh := g.DB.Shops["xuong_moc"]; s.Job == nil && f.opens(sh) {
 		for _, p := range s.Offers() {
-			if s.Has("go") >= p.Wood && s.Has("da") >= p.Stone && s.Money >= p.Cost+1500 {
+			if s.Stock("go") >= p.Wood && s.Stock("da") >= p.Stone && s.Money >= p.Cost+1500 {
 				f.Order("xuong_moc", "khach", 0, func(x string) bool { return x == p.Name })
 				if g.W.Me.Map == "xuong_moc" && s.Job == nil && g.W.Someone(17) != nil {
 					f.fail("the carpenter does not build %s", p.ID)
@@ -458,8 +458,16 @@ func (f *Farmer) cook() {
 	n := s.Count["nau"]
 	f.Press(scene.BOk)
 	f.Quiet()
-	f.Press(scene.BOk)
-	f.Wait(90)
+	for range s.Day % 7 { // not the same dish every day
+		f.Press(scene.BDown)
+	}
+	for i := 0; i < 9 && s.Count["nau"] == n; i++ { // up the list to one that can be made
+		f.Press(scene.BOk)
+		f.Wait(90)
+		if s.Count["nau"] == n {
+			f.Press(scene.BUp)
+		}
+	}
 	f.Press(scene.BOk)
 	f.Wait(2)
 	f.Press(scene.BBack)

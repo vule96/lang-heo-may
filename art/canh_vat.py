@@ -651,7 +651,25 @@ def rap_hat(w=136, h=108):
 NHA["rap_hat"] = (*rap_hat(), (4, 25))
 
 
-def nha_kinh(w=112, h=96):
+VO = spr(  # a hole in a pane, with cracks running away from it
+    """
+.k....k....
+..k..k...k.
+..kddk..k..
+kkddddkk...
+..dhhddk...
+..dhhhdd...
+.kddhhhdkkk
+k..ddhddk..
+...kdddk...
+..k..k..k..
+.k...k.....
+""",
+    {"k": "#7c9cb4", "d": "#54748c", "h": "#304858"},
+)
+
+
+def nha_kinh(vo=False, w=112, h=96):
     b = Be(w, h)
     b.B(8, 30, w - 16, 60, "#c8eef8", "#6d7c8a")
     for x in range(8, w - 8, 12):
@@ -668,6 +686,9 @@ def nha_kinh(w=112, h=96):
         b.dan(CAY[k][1], x, y - CAY[k][1].shape[0])
         for k, x, y in (("ca_chua", 14, 86), ("huong_duong", 28, 86), ("hong_do", 72, 86), ("bap", 86, 86))
     ]
+    for i, (x, y) in enumerate(((22, 32), (34, 56), (70, 32), (82, 44), (45, 14), (63, 20)) if vo else ()):
+        a = VO[:, ::-1] if i % 2 else VO
+        b.dan(a[::-1] if i % 3 == 1 else a, x, y)
     b.B(w // 2 - 10, 56, 20, 34, "#e8f8ff", "#6d7c8a")
     b.R(w // 2, 57, 1, 32, "#6d7c8a")
     b.R(w // 2 - 3, 72, 2, 4, "#ffd24d")
@@ -676,6 +697,7 @@ def nha_kinh(w=112, h=96):
 
 
 NHA["nha_kinh"] = (*nha_kinh(), (4, 30))
+NHA["nha_kinh_vo"] = (*nha_kinh(True), (4, 30))
 
 
 def kho_rom(w=44, h=92):

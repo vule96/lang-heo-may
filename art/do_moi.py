@@ -403,6 +403,48 @@ v_(
 ...#####........
 """,
 )
+v_(
+    "ruong_nho",
+    """
+................
+....########....
+..##aabbbbbb##..
+.#abbbgbbbbbbc#.
+#YYYYgGgYYYYYYj#
+#abbbbGbbbbbbcc#
+###YY######YY###
+#abb##Yyyj##bcc#
+#bbbb#Y##j#bbcc#
+#gbbb#Y##j#bbcc#
+#GgbbbYYYjbbccw#
+#YGYYYYYYYYYYwuw
+#ccGcccccccccGw#
+.##############.
+""",
+    {"g": "#8cb85c", "G": "#4c7a4c", "a": "#a08c6c", "b": "#7c6450", "c": "#54403c", "w": "#e8e4d8", "u": "#b8b0a4"},
+)
+v_(
+    "sao_mai",
+    """
+.......G........
+......#gG.##....
+.....##G##gG#...
+......#a#GG#....
+.....#aab#......
+.....#aab#......
+######aabb######
+#aaaWaaaabbbbcc#
+.#aWWaaabbbbcc#.
+..#aaaaabbbcc#..
+...#aaabbbbc#...
+...#aabbbbbc#...
+..#aabbb#bbbc#..
+..#abbc#.#bcc#..
+.#bbc##...##cc#.
+.####.......###.
+""",
+    {"a": "#ffd8e0", "b": "#f890a8", "c": "#d0587c", "W": "#ffffff", "g": "#9cd860", "G": "#4c9a4c", "#": "#702c50"},
+)
 VAT["go_vot"] = VAT["go"]
 v_(
     "vot",

@@ -120,8 +120,8 @@ func (g *Game) meet(a *world.Actor) {
 }
 
 var (
-	forge   = []benchTab{{name: "Nâng dụng cụ", list: smith, shelf: []string{"bua", "than_da", "quang_dong", "riu", "quang_bac", "liem", "quang_vang"}}, {name: "Trang sức", list: jewels}}
-	joinery = []benchTab{{name: "Xây dựng", list: builds, shelf: []string{"go", "riu", "rao", "bua", "go", "rao_tre"}}, {name: "Nội thất", list: pieces}, {name: "Sơn nhà", list: coats}, {name: "Đồ dùng", list: goods("ruong_lim", "tu_lanh_lon", "kho_do")}}
+	forge   = []benchTab{{name: "Nâng dụng cụ", list: smith, foot: fetched, shelf: []string{"bua", "than_da", "quang_dong", "riu", "quang_bac", "liem", "quang_vang"}}, {name: "Trang sức", list: jewels}}
+	joinery = []benchTab{{name: "Xây dựng", list: builds, foot: fetched, shelf: []string{"go", "riu", "rao", "bua", "go", "rao_tre"}}, {name: "Nội thất", list: pieces}, {name: "Sơn nhà", list: coats}, {name: "Đồ dùng", list: goods("ruong_lim", "tu_lanh_lon", "kho_do")}}
 )
 
 // trades are the counters where things are made to order.

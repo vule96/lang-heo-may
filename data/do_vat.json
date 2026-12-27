@@ -41,7 +41,7 @@
   {"id": "hoang_ngoc", "ten": "Hoàng ngọc", "loai": "da_quy", "gia": 150, "mo_ta": "Vàng như nắng chiều."},
   {"id": "lam_ngoc", "ten": "Lam ngọc", "loai": "da_quy", "gia": 220, "mo_ta": "Xanh như đáy hồ Gương."},
   {"id": "hong_ngoc", "ten": "Hồng ngọc", "loai": "da_quy", "gia": 260, "mo_ta": "Ông Hào săn lùng loại này."},
-  {"id": "sao_mai", "ten": "Quả sao mai", "loai": "dac_biet", "gia": 0, "mua": 25000, "hoi": 100, "hinh": "u/sao", "mo_ta": "Ăn vào khỏe hẳn ra. Thể lực tối đa tăng 10."},
+  {"id": "sao_mai", "ten": "Quả sao mai", "loai": "dac_biet", "gia": 0, "mua": 25000, "hoi": 100, "mo_ta": "Ăn vào khỏe hẳn ra. Thể lực tối đa tăng 10."},
   {"id": "vot", "ten": "Vợt côn trùng", "loai": "dung_cu", "mua": 500, "mo_ta": "Rón rén lại gần rồi hãy vung. Chạy là con nào cũng bay."},
   {"id": "gao", "ten": "Gạo", "loai": "nau", "gia": 15, "mua": 40, "mo_ta": "Gạo làng mình, dẻo và thơm."},
   {"id": "bot", "ten": "Bột mì", "loai": "nau", "gia": 15, "mua": 40, "mo_ta": "Rây trước khi trộn."},

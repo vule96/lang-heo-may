@@ -11,7 +11,7 @@ import (
 
 // Peek opens any screen by name, without playing up to it: for pictures and tests.
 //
-//	play  title  bag  ship  chest  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
+//	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -27,6 +27,10 @@ func (g *Game) Peek(what string) {
 		g.Push(newBag(g, bagShip))
 	case "chest":
 		g.Push(newBag(g, bagChest))
+	case "rack":
+		g.Push(newBag(g, bagRack))
+	case "fridge":
+		g.Push(newBag(g, bagFridge))
 	case "calendar":
 		g.Push(newCalendar(g))
 	case "folk":

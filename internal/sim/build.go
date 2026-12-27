@@ -31,16 +31,16 @@ func (s *State) Hire(p *data.Project) string {
 	switch {
 	case s.Job != nil:
 		return "Đang dở việc kia mà. Làm xong đã."
-	case s.Has("go") < p.Wood:
-		return fmt.Sprintf("Cần %d gỗ, mới có %d.", p.Wood, s.Has("go"))
-	case s.Has("da") < p.Stone:
-		return fmt.Sprintf("Cần %d đá, mới có %d.", p.Stone, s.Has("da"))
+	case s.Stock("go") < p.Wood:
+		return fmt.Sprintf("Cần %d gỗ, mới có %d.", p.Wood, s.Stock("go"))
+	case s.Stock("da") < p.Stone:
+		return fmt.Sprintf("Cần %d đá, mới có %d.", p.Stone, s.Stock("da"))
 	case s.Money < p.Cost:
 		return "Không đủ tiền công."
 	}
 	s.Money -= p.Cost
-	s.Take("go", p.Wood)
-	s.Take("da", p.Stone)
+	s.Draw("go", p.Wood)
+	s.Draw("da", p.Stone)
 	s.Job = &Job{p.ID, s.Day + p.Days}
 	return ""
 }

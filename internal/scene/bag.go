@@ -360,7 +360,8 @@ func (b *bag) Draw(g *Game) {
 		p.TR("Được "+Xu(sum)+" xu", X+W-14, y+h-20, green)
 	case bagChest, bagRack, bagFridge:
 		X, W, l := 314, 8*size+26, *b.other(g)
-		p.Board(X-14, y, W, h+33)
+		h := max(h, min(storeRows, (len(l)+7)/8)*size+50)
+		p.Board(X-14, y, W, h)
 		p.BigLeaf(X-14+W/2, y-14, stores[b.mode])
 		b.top = max(0, min(b.top, (len(l)+7)/8-storeRows))
 		b.grid(g, l[b.top*8:min(len(l), (b.top+storeRows)*8)], X-1, y+18, 8, 100+b.top*8)
@@ -370,12 +371,12 @@ func (b *bag) Draw(g *Game) {
 			p.Fill(X+8*size+1, y+18+H*b.top/rows, 3, H*storeRows/rows, gfx.RGB(0x4a9a44))
 		}
 		if b.mode != bagFridge {
-			w := p.Key(X, y+h+13, g.keyName(BPrev))
-			p.T(stores[bagChest+bagRack-b.mode], X+w+4, y+h+14, sub)
-			b.hits.add(X, y+h+10, 110, 16, 902)
-			w = p.Key(X+120, y+h+13, g.keyName(BNext))
-			p.T("Kho nội thất", X+124+w, y+h+14, sub)
-			b.hits.add(X+120, y+h+10, 130, 16, 903)
+			w := p.Key(X, y+h-20, g.keyName(BPrev))
+			p.T(stores[bagChest+bagRack-b.mode], X+w+4, y+h-19, sub)
+			b.hits.add(X, y+h-23, 110, 16, 902)
+			w = p.Key(X+120, y+h-20, g.keyName(BNext))
+			p.T("Kho nội thất", X+124+w, y+h-19, sub)
+			b.hits.add(X+120, y+h-23, 130, 16, 903)
 		}
 	}
 	b.info(g)

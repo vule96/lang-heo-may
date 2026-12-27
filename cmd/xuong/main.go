@@ -2,7 +2,7 @@
 //
 //	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
-//	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 dem=nha:1 ham=mo_thac:30   what the farm has come to
+//	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 ren=riu:2 dem=nha:1 ham=mo_thac:30 cat=tu   what the farm has come to
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
 //	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1]                        the bot farms for so many days; tho = he also mines, fishes, builds
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
@@ -145,6 +145,12 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 			s.Add(id, max(1, k), k%4)
 		}
 	}
+	if m["cat"] != "" { // put the bag away: into the chest, the rack or the fridge
+		to := map[string][]sim.Stack{"ruong": s.Chest, "gia": s.Rack, "tu": s.Fridge}[m["cat"]]
+		for i, b := range s.Bag {
+			s.TakeAt(i, b.N-s.Store(to, b.ID, b.N, b.Q))
+		}
+	}
 	if m["field"] != "" {
 		demoField(db, s)
 	}
@@ -161,6 +167,7 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	s.Money = num(m, "tien", s.Money)
 	pairs("dem", func(id string, n int) { s.Count[id] = n })
 	pairs("bac", func(id string, n int) { s.Tools[id] = n })
+	pairs("ren", func(id string, n int) { s.Order = &sim.Order{Tool: id, Tier: n, Day: s.Day} })
 	pairs("ao", func(id string, n int) { s.Pond[id] = n })
 	for _, id := range strings.Fields(strings.ReplaceAll(m["xay"], "+", " ")) {
 		for _, p := range db.Projects {

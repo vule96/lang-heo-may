@@ -133,13 +133,13 @@ func (s *State) Upgrade(tool string) string {
 	switch {
 	case s.Has(tool) == 0:
 		return "Phải mang theo món đồ cần nâng."
-	case s.Has(q.Ore) < q.N:
+	case s.Stock(q.Ore) < q.N:
 		return fmt.Sprintf("Cần %d %s.", q.N, data.Lower(s.db.Items[q.Ore].Name))
 	case s.Money < q.Cost:
 		return "Không đủ tiền công."
 	}
 	s.Money -= q.Cost
-	s.Take(q.Ore, q.N)
+	s.Draw(q.Ore, q.N)
 	s.Take(tool, 1)
 	s.Order = &Order{tool, t, s.Day + 2}
 	return ""
@@ -195,7 +195,7 @@ func (s *State) Bless() (tool string, missing int) {
 // Craft makes a jewel at once.
 func (s *State) Craft(j *data.Jewel) string {
 	for _, n := range j.Order {
-		if s.Has(n) < j.Needs[n] {
+		if s.Stock(n) < j.Needs[n] {
 			return "Còn thiếu " + data.Lower(s.db.Items[n].Name) + "."
 		}
 	}
@@ -207,7 +207,7 @@ func (s *State) Craft(j *data.Jewel) string {
 	}
 	s.Money -= j.Fee
 	for _, n := range j.Order {
-		s.Take(n, j.Needs[n])
+		s.Draw(n, j.Needs[n])
 	}
 	s.Add(j.ID, 1, 0)
 	s.Count["lam:"+j.ID]++
