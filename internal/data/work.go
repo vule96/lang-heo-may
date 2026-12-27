@@ -251,13 +251,12 @@ func (d *DB) work() error {
 		j.Order = keysOf(j.Needs)
 		add(&Item{ID: j.ID, Name: j.Name, Kind: "trang_suc", Price: j.Price, Desc: j.Desc})
 	}
-	var pics map[string][4]int
-	if err := read(d.FS, "assets/hinh.json", &pics); err != nil {
+	if err := read(d.FS, "assets/hinh.json", &d.Pics); err != nil {
 		return err
 	}
 	for _, f := range d.FurnL {
 		d.Furn[f.ID] = f
-		f.W, f.H = pics[f.Pic][2], pics[f.Pic][3]
+		f.W, f.H = d.Pics[f.Pic][2], d.Pics[f.Pic][3]
 	}
 	// a tool has a face for every tier
 	for _, i := range d.Items {

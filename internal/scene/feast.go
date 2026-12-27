@@ -3,8 +3,9 @@ package scene
 import (
 	"fmt"
 	"heomay/internal/data"
-	"heomay/internal/sim"
+	"heomay/internal/gfx"
 	"heomay/internal/world"
+	"math"
 	"strings"
 )
 
@@ -26,6 +27,28 @@ func (g *Game) festive() bool {
 	g.Banner(f.Name)
 	g.Snd.Play("trong_hoi")
 	g.address(g.DB.People[f.Host], f.Open, nil)
+	return true
+}
+
+// midnight rings in the new year: for those in the square with everybody around, for others from far away.
+func (g *Game) midnight() bool {
+	s := g.S
+	if f := s.Feast(); f == nil || f.ID != "giao_thua" || s.Clock() < 24*60 || s.Count["nua_dem"] == s.Day+1 || !g.W.Maps[g.W.Me.Map].Outdoor {
+		return false
+	}
+	s.Count["nua_dem"] = s.Day + 1
+	if g.W.Me.Map != s.Feast().Map {
+		g.Snd.Play("chuong_dinh")
+		g.Note("Chuông đình vọng lại. Sang năm mới rồi!", g.A.S("u/sao"))
+		return false
+	}
+	g.Cut("dem_giao_thua", func() {
+		for _, a := range g.W.Here(g.W.Me.Map) {
+			s.Warm(a.P.ID, 10)
+		}
+		g.Fade(func() {})
+		g.Tell("Tàn pháo còn vương trên mái đình. Bà con lục tục về ngủ. Mai là mùng một rồi.", nil)
+	})
 	return true
 }
 
@@ -70,6 +93,16 @@ func (g *Game) feasting(a *world.Actor, end func()) bool {
 	case p.ID == f.Host:
 		g.host(f, p, end)
 	case f.ID == "nam_moi" && g.luck(p, end):
+	case f.Game == "dua" && p.ID == "co_vung":
+		l := g.feastWords(f, p)
+		s.Greet(p)
+		g.Ask(p, l.Mood, l.Text, []string{"Đổi phiếu lấy quà", "Để sau"}, func(i int) {
+			end()
+			if i == 0 {
+				g.Snd.Play("mo")
+				g.Push(&exchange{})
+			}
+		})
 	default:
 		l := g.feastWords(f, p)
 		s.Greet(p)
@@ -294,4 +327,43 @@ func (g *Game) merry() {
 // Banner shows a name in large letters for a moment.
 func (g *Game) Banner(s string) { g.banner, g.bannerT = s, 200 }
 
-var _ = sim.Morning
+// fireworks open over the village: every shot goes its own way for a while, one after the other.
+func (g *Game) fireworks() {
+	v := g.View
+	colours := [6][2]uint32{{0xff6a5a, 0xffd0a0}, {0xffd24d, 0xfff8d8}, {0x7cd0ff, 0xe0f4ff}, {0x8ae07c, 0xe8ffd0}, {0xf48eb0, 0xffe0ec}, {0xc89cff, 0xf0e4ff}}
+	const life, gap = 110, 34
+	for k := g.T / gap; k > g.T/gap-4; k-- {
+		t := g.T - k*gap
+		if t > life {
+			continue
+		}
+		x, y := int((.12+.76*hash(k*3))*float64(v.W)), int((.1+.34*hash(k*7+1))*float64(v.H))
+		c := colours[int(hash(k*11)*6)]
+		if t < 22 { // the way up
+			q := float64(t) / 22
+			Y := int(float64(v.H) - (float64(v.H)-float64(y))*q)
+			for i := range 9 {
+				v.Shade(x, Y+i*3, 1, 3, gfx.RGB(0xffe9b0), uint32(220-i*24))
+			}
+			continue
+		}
+		s := float64(t-22) / (life - 22)
+		r := (30 + 34*hash(k*5)) * (1 - math.Pow(1-s, 3))
+		a := uint32(255 * (1 - s*s))
+		n := 22 + int(hash(k*13)*14)
+		for i := range n {
+			q := float64(i) / float64(n) * 2 * math.Pi
+			for ring := range 3 {
+				rr := r * (1 - float64(ring)*.3)
+				X, Y := x+int(rr*math.Cos(q+float64(ring)*.2)), y+int(rr*.86*math.Sin(q+float64(ring)*.2)+s*s*22)
+				v.Shade(X, Y, 2, 2, gfx.RGB(c[ring%2]), a)
+				if ring == 0 && s < .5 {
+					v.Shade(X-int(4*math.Cos(q)), Y-int(4*math.Sin(q)), 1, 1, gfx.RGB(c[1]), a/2)
+				}
+			}
+		}
+		if s < .16 {
+			v.Shade(0, 0, v.W, v.H, gfx.RGB(c[1]), uint32((.16-s)*170))
+		}
+	}
+}

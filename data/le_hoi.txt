@@ -7,7 +7,7 @@
 # loi ai|tre|lon|gia: lời người đi hội.
 
 @nam_moi | xuan 1 | Năm mới | u/i_banhchung | lang_giua | 780 384 | 800-1700 | ba_hoa | banh |
-dung vong 4 9
+dung vong 4 11.5
 cho ba_hoa 0,-1.6 xuong
 cho ong_thuan -2,-1.8 xuong
 bay cay_neu -9,-4
@@ -92,7 +92,7 @@ loi gia: Nhìn mạ xanh là bụng no một nửa rồi.
 loi gia: Xưa cả làng cấy ba ngày mới xong. Giờ một buổi. Mà vui thì vẫn y vậy.
 
 @nau_an | xuan 14 | Thi nấu ăn | u/i_noi | lang_giua | 780 384 | 900-1600 | chu_noi | nau |
-dung vong 4 9
+dung vong 4 11.5
 cho chu_noi -1.2,-1.8 xuong
 cho co_vung 1,-1.8 xuong
 cho thay_nghien 2.4,-1.8 xuong
@@ -163,11 +163,11 @@ loi gia: Nghe vó ngựa là thấy mình trẻ lại hai chục tuổi. Đứng
 
 @thi_ga | xuan 28 | Thi gà | u/i_ga | xom_nghe | 176 640 | 900-1500 | co_mo | ga |
 dung vong 3.4 11
-cho co_mo -1,-1.2 xuong
-cho chu_co 1.2,-1.2 xuong
+cho co_mo -2.4,-.4 xuong
+cho chu_co 2.6,-.4 xuong
 bay san_dau 0,1.4 phang
-bay long_ga -3,-1
-bay long_ga 3.4,-1
+bay long_ga -4.4,-1
+bay long_ga 4.6,-1
 bay co_hoi -4.6,-2.4
 bay co_hoi 5,-2.4
 giai 1 tien:2500 cam_ga:1 trung:10
@@ -348,8 +348,8 @@ loi gia: Bò béo là nhờ chủ dậy sớm. Nhìn bò là biết người.
 @phao_hoa | ha 24 | Pháo hoa | u/i_phao | ben_thuyen | 592 420 | 1800-2300 | song_ | | doi
 dung bo 400 3
 cho song_ 0,.6 xuong
-bay ong_phao -.6,9.4
-bay ong_phao .8,9.4
+bay ong_phao -4.6,13
+bay ong_phao 4.4,13
 bay day_den -6,-2.6
 bay day_den 6,-2.6
 bay sap_banh -10,-1.4
@@ -411,7 +411,7 @@ loi gia: Bài này hồi trẻ bà nghe ở bến sông. Người hát cho bà n
 loi gia: Hát xưa chậm, người xưa cũng chậm, nên nghe xong còn kịp nhớ.
 
 @hoi_mua | thu 9 | Hội mùa | u/i_noi | lang_giua | 780 384 | 900-1500 | ong_thuan | canh |
-dung vong 4 9
+dung vong 4 11.5
 cho ong_thuan -2.4,-.6 xuong
 cho chu_noi 2.2,-.8 xuong
 bay noi_to 0,.4
@@ -445,7 +445,7 @@ loi gia: Năm lụt, cả làng cũng nấu chung một nồi thế này. Toàn 
 loi gia: Ăn miếng này là biết đất năm nay tốt.
 
 @trung_thu | thu 15 | Rằm trông trăng | v/den_sao | lang_giua | 780 384 | 1700-2230 | thay_nghien | do | doi
-dung vong 4 9
+dung vong 4 11.5
 cho thay_nghien 0,-1.8 xuong
 bay mam_co -3,-1.6
 bay mam_co 3,-1.6
@@ -555,7 +555,7 @@ loi gia: Con Lụi của ông Lành năm cuối cùng về nhất. Ông ấy kh�
 loi gia: Ngồi đây vừa thấy ngựa vừa thấy nắng. Còn đòi gì nữa.
 
 @nem_tuyet | dong 5 | Ném tuyết | v/nguoi_tuyet | lang_giua | 780 384 | 900-1500 | canh | tuyet |
-dung vong 5.4 9.6
+dung vong 5.4 12
 cho canh 0,-2.4 xuong
 bay thanh_tuyet -3,-.6
 bay thanh_tuyet 3,-.6
@@ -665,7 +665,7 @@ loi gia: Con vàng nhà tôi già rồi, nằm trên chân tôi xem. Chân tôi 
 loi gia: Chó nó không cần giải. Nó cần mình khen.
 
 @lua_trai | dong 24 | Đêm lửa trại | v/lua_trai0 | lang_giua | 780 384 | 1700-2230 | bac_rung | qua | doi
-dung vong 3.6 8.6
+dung vong 3.6 11
 cho bac_rung 1.6,-2.2 xuong
 bay lua_trai 0,.4
 bay cui_ghe -4.6,-1.6
@@ -696,7 +696,7 @@ loi gia: Ngày trước ông Lành ngồi chỗ cháu đang đứng, nướng kh
 loi gia: Ấm quá. Ngủ gật thì gọi bà dậy nhé, bà còn đợi bốc quà.
 
 @giao_thua | dong 30 | Giao thừa | u/sao | lang_giua | 780 384 | 1800-2559 | ong_thuan | | doi
-dung vong 4 9
+dung vong 4 11.5
 cho ong_thuan 0,-1.8 xuong
 bay noi_banh -3.4,-1.8
 bay lua_trai 0,.6

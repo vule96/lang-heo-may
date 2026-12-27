@@ -1,0 +1,186 @@
+# Cảnh hai người ở lễ hội. $em là người mình rủ, hoặc vợ mình. Chữ trong ngoặc nhọn lấy từ @*hen_<ai> trong loi_thoai/hoi_he.txt.
+
+@cap_phao_hoa
+canh ben_thuyen bai2+-1,3
+gio 2030
+ta bai2+-2,1 phai
+dat $em bai2+-0.4,1 trai
+cho 30
+quay ta xuong
+quay $em xuong
+phao 420
+tieng phao
+cho 80
+noi $em ngac {phao_hoa1}
+tieng phao
+cho 70
+noi $em ngai {phao_hoa2}
+chon Nắm tay cô ấy. | Nói: “Đẹp thật”, mà không nhìn trời. | Đứng yên, ngắm hết phát cuối cùng.
+=1
+bong $em tim
+ke Tay cô ấy giật mình một cái, rồi để yên.
+tim $em 70
+=2
+bong $em le
+ke Cô ấy quay đi, tai đỏ ửng. Chắc là tại ánh pháo.
+tim $em 60
+=3
+bong $em nhac
+ke Phát cuối nở ra bằng nửa bầu trời. Không ai nói gì, mà cả hai cùng thở ra một lúc.
+tim $em 50
+==
+phao 200
+tieng phao
+cho 100
+
+@cap_hoi_hat
+canh lang_giua 75 58.5
+gio 1830
+ta 74.2 60 len
+dat $em 75.8 60 len
+dat khue 75 57 xuong
+dat cu_nhi 77 57 xuong
+dat trong_ 73 57 xuong
+cho 40
+ke Đèn rạp bật lên. Cụ Nhị kéo một tiếng dài, cả bãi im bặt.
+noi $em vui {hoi_hat1}
+cho 50
+bong khue nhac
+noi $em ngai {hoi_hat2}
+chon Hát khẽ theo cho cô ấy nghe. | Khoác áo ngoài lên vai cô ấy. | Vỗ tay thật to.
+=1
+bong $em nhac
+ke Mình hát trật hai chữ. Cô ấy bụm miệng cười, rồi hát tiếp hai chữ ấy cho đúng.
+tim $em 60
+=2
+bong $em tim
+ke Cô ấy không nói gì, chỉ kéo vạt áo lại gần hơn.
+tim $em 70
+=3
+bong khue tim
+ke Cô Khuê cúi chào về phía mình. Người bên cạnh hích khuỷu tay mình một cái, cười.
+tim $em 50
+==
+roi hoa
+cho 80
+
+@cap_trung_thu
+canh doi_che ngam+0,1
+gio 1950
+ta ngam+-0.8,1 len
+dat $em ngam+0.8,1 len
+cho 40
+ke Hai người đi khỏi chỗ rước đèn, lên tới mỏm đồi. Dưới kia, đèn lồng bé như hạt đậu.
+quay $em trai
+noi $em cuoi {trung_thu1}
+quay ta phai
+cho 30
+noi $em vui {trung_thu2}
+chon Bẻ đôi cái bánh, đưa cô ấy nửa to hơn. | Chỉ cho cô ấy ngôi sao gần trăng nhất. | Kể chuyện ông nội ngắm trăng ngày xưa.
+=1
+bong $em tim
+ke Cô ấy nhìn hai nửa bánh, đổi lại, rồi lại đổi lại. Cuối cùng mỗi người cắn chung một miếng.
+tim $em 70
+=2
+bong $em nhac
+ke Cô ấy nheo mắt tìm mãi. Tìm thấy rồi, cô ấy bảo từ nay ngôi đó là của hai người.
+tim $em 60
+=3
+bong $em le
+ke Cô ấy nghe tới cuối, không ngắt lời. Rồi hỏi: sang năm mình lại lên đây chứ?
+tim $em 60
+==
+roi dom
+cho 90
+
+@cap_lua_trai
+canh lang_giua 48.75 24
+gio 1930
+ta 47.8 27 len
+dat $em 49.6 27 len
+cho 30
+ke Củi nổ lách tách. Có người chừa cho hai đứa khúc gỗ sát lửa nhất.
+noi $em vui {lua_trai1}
+cho 30
+quay $em trai
+noi $em ngai {lua_trai2}
+chon Ngồi sát lại một chút. | Thổi nguội củ khoai rồi đưa cho cô ấy. | Hỏi cô ấy năm nay vui nhất hôm nào.
+=1
+bong $em tim
+ke Vai chạm vai. Ông Lạc kể tới đoạn gay cấn, mà chẳng ai trong hai người nghe được chữ nào.
+tim $em 70
+=2
+bong $em nhac
+ke Khoai cháy vỏ, ruột vàng. Cô ấy bẻ cho mình nửa ngọt hơn.
+tim $em 60
+=3
+bong $em cham
+ke Cô ấy nhìn lửa, nghĩ một lúc lâu. Rồi nói nhỏ: “Chắc là hôm nay.”
+tim $em 70
+==
+roi sao
+cho 80
+
+@cap_giao_thua
+canh lang_giua 48.75 26
+gio 2310
+ta 47.8 28.5 len
+dat $em 49.6 28.5 len
+cho 30
+ke Nồi bánh sôi lục bục. Trẻ con ngủ gục hết, chỉ còn người lớn thì thầm.
+noi $em vui {giao_thua1}
+cho 30
+quay $em trai
+noi $em ngai {giao_thua2}
+chon Nói cho cô ấy nghe điều mình ước. | Đưa tay ra, đợi. | “Năm mới, mình lại ngồi đây nhé.”
+=1
+bong $em tim
+ke Cô ấy nghe xong, gật đầu một cái rất nhẹ, như sợ làm rơi điều ước.
+tim $em 70
+=2
+bong $em tim
+ke Một lúc sau, có bàn tay đặt vào tay mình. Ấm như vừa hơ lửa.
+tim $em 70
+=3
+bong $em nhac
+ke “Ngéo tay đi.” Hai ngón út móc vào nhau. Ông Thuận ho một tiếng, quay sang nhìn nồi bánh.
+tim $em 60
+==
+roi sao
+cho 80
+
+@dem_giao_thua
+canh lang_giua 48.75 23
+gio 2359
+ta 48.75 27.5 len
+dat ong_thuan 46.6 21.6 xuong
+dat ba_hoa 51 21.6 xuong
+dat mo_ 45 25 phai
+dat chu_noi 52.6 25 trai
+dat nhep 46.4 28.4 len
+dat ri 47.4 29 len
+dat ba_dong 50.4 28.6 len
+dat ong_dau 51.6 29.2 len
+dat thien 44.4 27 phai
+dat nep 53.4 27 trai
+cho 30
+noi ong_thuan vui Suỵt… Sắp rồi. Bà con đếm với ông nào.
+noi nhep cuoi Năm! Bốn!
+noi ba_dong cuoi Ba! Hai!
+noi chu_noi cuoi MỘT!
+tieng chuong_dinh
+rung 20
+phao 420
+nhay nhep
+nhay ri
+bong ba_hoa tim
+bong ba_dong tim
+bong thien nhac
+cho 70
+tieng phao
+cho 60
+noi ong_thuan cuoi Chúc mừng năm mới! Chúc cả làng, chúc cháu nữa.
+noi ba_hoa vui Bà viết nốt dòng cuối đây. “Đủ mặt.” Rồi. Sang trang.
+nhay nep
+tieng phao
+cho 90

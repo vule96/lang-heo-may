@@ -28,6 +28,7 @@ import (
 //	cho_do item 3         tien 500       hoc dish             neu flag nhan  jump to label when set; nhan name; toi_nhan name
 //	quen id id ...        they have met now                   duyen girl 50  she and the other man come closer
 //	hang 6                the village stands in rows          chen scene     another scene goes in here
+//	phao 300              fireworks for so many frames
 //	hoa_giai 60           the wife forgives                   dat_ten        the baby gets its name    bong_con sign
 //
 // $em and $re stand for the couple of the scene, {co} {re} {con} {trai_gai} for their names, and {vao_nha} and the like for
@@ -54,6 +55,7 @@ type cut struct {
 	fast  bool // the player skips it: everything still happens, but at once
 	bits  string
 	bitsT int
+	rocks int // frames of fireworks left
 }
 
 type stroll struct {
@@ -224,6 +226,9 @@ func (c *cut) animate() (hold bool) {
 	if c.bitsT > 0 {
 		c.bitsT--
 	}
+	if c.rocks > 0 {
+		c.rocks--
+	}
 	for i := 0; i < len(c.walks); i++ {
 		w := c.walks[i]
 		if len(w.path) == 0 {
@@ -267,6 +272,9 @@ func (c *cut) fill(g *Game, s string) string {
 	em, re := g.DB.People[c.vars["em"]], g.DB.People[c.vars["re"]]
 	if em != nil && strings.Contains(s, "{") {
 		for _, l := range g.DB.Texts["*vo_"+em.ID] {
+			s = strings.ReplaceAll(s, "{"+l.Tags[0]+"}", l.Text)
+		}
+		for _, l := range g.DB.Texts["*hen_"+em.ID] {
 			s = strings.ReplaceAll(s, "{"+l.Tags[0]+"}", l.Text)
 		}
 		s = strings.ReplaceAll(s, "{co}", em.Name)
@@ -389,6 +397,8 @@ func (c *cut) run(g *Game, l string) {
 		}
 	case "roi":
 		c.bits, c.bitsT = a[0], 260
+	case "phao":
+		c.rocks = num(0)
 	case "cho":
 		c.wait = num(0)
 	case "noi":
@@ -536,6 +546,9 @@ func (c *cut) Draw(g *Game) {
 	if c.bitsT > 0 {
 		c.shower(g)
 	}
+	if c.rocks > 0 {
+		g.fireworks()
+	}
 	if c.dark > 0 {
 		g.View.Shade(0, 0, g.View.W, g.View.H, gfx.RGB(0x140c1c), uint32(c.dark*255))
 	}
@@ -671,7 +684,7 @@ func (g *Game) CheckCuts() []string {
 					person()
 					a = a[1:]
 				}
-			case "gio", "cho", "tieng", "nhac", "ke", "chon", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten":
+			case "gio", "cho", "tieng", "nhac", "ke", "chon", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao":
 			default:
 				if cmd[0] != '=' {
 					e = "unknown command"

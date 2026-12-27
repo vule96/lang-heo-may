@@ -53,6 +53,7 @@ var songs = [3]string{
 
 func newBeats(g *Game, f *data.Feast, done func(int)) *beats {
 	b := &beats{arcade: newArcade(g, f.Rule, "", done), kind: f.Game}
+	g.Snd.Music("") // the drum, or the song itself, is all that should be heard
 	y := float64(min(4, g.S.Year()-1))
 	t := 90
 	switch b.kind {
@@ -462,7 +463,7 @@ func (b *beats) stage(g *Game) {
 func init() {
 	for _, k := range []string{"boi", "thuyen", "hat"} {
 		contests[k] = func(g *Game, f *data.Feast, done func(int)) {
-			g.Fade(func() { g.Snd.Music(""); g.Push(newBeats(g, f, done)) })
+			g.Fade(func() { g.Push(newBeats(g, f, done)) })
 		}
 	}
 }

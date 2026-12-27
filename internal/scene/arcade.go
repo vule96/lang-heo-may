@@ -21,6 +21,7 @@ type arcade struct {
 const beatsIn = 150 // frames of rule and countdown
 
 func newArcade(g *Game, rule, how string, then func(int)) arcade {
+	g.Snd.Music("thi")
 	return arcade{r: rand.New(rand.NewPCG(g.S.Seed+uint64(g.S.Day), 11)), rule: rule, how: how, t: -beatsIn, then: then}
 }
 

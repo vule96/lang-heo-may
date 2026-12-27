@@ -66,10 +66,30 @@ func (b *Bot) Quiet() {
 // Hush answers every talk on the screen: pick says which answer to take, by its number, for each question.
 func (b *Bot) Hush(pick func([]string) int) {
 	b.Quiet()
+	n := 0
 	for i := 0; i < 4000; i++ {
 		q := b.G.Look()
 		if q.Screen == "cut" {
 			b.do(scene.Input{})
+			continue
+		}
+		if q.Screen == "contest" { // a game that knows how it is played
+			k, _ := b.G.Help()
+			b.do(scene.Input{Held: k})
+			i-- // it takes as long as it takes
+			if n++; n > 40000 {
+				b.fail("a game that never ends")
+				return
+			}
+			continue
+		}
+		if q.Screen == "choose" {
+			b.Press(scene.BOk)
+			b.Quiet()
+			continue
+		}
+		if q.Screen == "exchange" {
+			b.Press(scene.BBack)
 			continue
 		}
 		if q.Screen == "litter" || q.Screen == "naming" { // the first will do

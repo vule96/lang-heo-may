@@ -13,7 +13,7 @@ import (
 //
 //	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
-//	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi
+//	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -68,6 +68,19 @@ func (g *Game) Peek(what string) {
 		q := g.W.Maps["lang_giua"].Places["sap_minh"]
 		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", q.X, q.Y
 		g.Push(newStall(g))
+	case "race": // race:2 = he rides in the third lane, race:-1 = he watches
+		n, _ := strconv.Atoi(arg)
+		r := g.S.Rand()
+		h, _ := field(r)
+		if n >= 0 {
+			h[n].name = "Gió"
+		}
+		g.Push(newRace(g, h, n, "Vòng 3", r, func(int) {}))
+	case "bets":
+		h, odds := field(g.S.Rand())
+		g.Push(&bets{h: h, odds: odds, title: "Vòng 1", then: func([5]int, bool) {}})
+	case "exchange":
+		g.Push(&exchange{})
 	case "contest": // contest:hoi_boi
 		for _, f := range g.DB.Feasts {
 			if f.ID == arg {
@@ -204,6 +217,16 @@ func (g *Game) Look() Glance {
 		return Glance{Screen: "catch", Ready: t.over > 30, Me: t.x, Aim: t.aim()}
 	case *litter:
 		return Glance{Screen: "litter", Ready: true}
+	case *chooser:
+		q := Glance{Screen: "choose", Cur: t.cur, Ready: true}
+		for _, o := range t.l {
+			q.Picks = append(q.Picks, o.name)
+		}
+		return q
+	case *exchange:
+		return Glance{Screen: "exchange", Cur: t.cur, Ready: true}
+	case sport: // Help knows what to press
+		return Glance{Screen: "contest"}
 	}
 	return Glance{Screen: "menu"}
 }

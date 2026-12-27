@@ -593,12 +593,14 @@ func (b *bed) Update(g *Game) {
 		g.Fade(func() {
 			g.S.Count["nights"]++
 			at := g.W.Me.Map // a lodge, or home
-			if strings.HasPrefix(at, "nghi_") {
+			away := strings.HasPrefix(at, "nghi_")
+			if away {
 				g.S.Count["ngu_ngoai"] = g.S.Day + 1
-			} else {
-				at = g.S.House()
 			}
 			g.S.Sleep(false)
+			if !away {
+				at = g.S.House() // the carpenters may have finished a bigger one overnight
+			}
 			g.W.Morning()
 			g.W.Place(at, "giuong")
 			g.save()

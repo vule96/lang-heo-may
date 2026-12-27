@@ -137,10 +137,6 @@ func (d *DB) feasts() error {
 	if err != nil {
 		return err
 	}
-	var pics map[string][4]int
-	if err := read(d.FS, "assets/hinh.json", &pics); err != nil {
-		return err
-	}
 	var f *Feast
 	for n, l := range strings.Split(string(b), "\n") {
 		if l = strings.TrimSpace(l); l == "" || l[0] == '#' {
@@ -223,9 +219,9 @@ func (d *DB) feasts() error {
 			if p.X, p.Y, err = pair(w[2]); err != nil {
 				return bad(err)
 			}
-			q, ok := pics["v/"+p.Name]
+			q, ok := d.Pics["v/"+p.Name]
 			if !ok { // some move: name0, name1
-				q, ok = pics["v/"+p.Name+"0"]
+				q, ok = d.Pics["v/"+p.Name+"0"]
 			}
 			if !ok {
 				return bad("no such picture")
@@ -258,10 +254,6 @@ func index(l []string, s string) int {
 
 // checkFeasts finds feasts that name things, places or pictures that do not exist.
 func (d *DB) checkFeasts(add func(string, ...any)) {
-	var pics map[string][4]int
-	if err := read(d.FS, "assets/hinh.json", &pics); err != nil {
-		add("%v", err)
-	}
 	for _, f := range d.Feasts {
 		if d.Maps[f.Map] == nil || d.People[f.Host] == nil || len(f.Open) == 0 || f.After.Text == "" || f.News == "" || f.Shape == "" {
 			add("feast %s is not complete", f.ID)
@@ -269,7 +261,7 @@ func (d *DB) checkFeasts(add func(string, ...any)) {
 		if f.Game != "" && (f.Rule == "" || f.Ask == "") && f.Game != "dua" {
 			add("feast %s: no words for its game", f.ID)
 		}
-		if _, ok := pics[f.Icon]; !ok {
+		if _, ok := d.Pics[f.Icon]; !ok {
 			add("feast %s: no picture %q", f.ID, f.Icon)
 		}
 		for _, l := range f.Prize {

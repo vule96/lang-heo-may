@@ -50,6 +50,7 @@ func (f *Farmer) Day() {
 		f.chores()
 		f.Travel("nong_trai", "")
 		f.keeper()
+		f.feast()
 		f.neighbour()
 	}
 	if f.Worker && g.S.Clock() < 15*60 {
@@ -75,6 +76,7 @@ func (f *Farmer) Day() {
 	f.ship()
 	if f.Worker {
 		f.bell(false)
+		f.feast()
 		f.dusk()
 	}
 	f.sleep()
@@ -451,6 +453,9 @@ func (b *Bot) Greet(id string) bool {
 	b.Hush(func(p []string) int {
 		if len(p) == 3 {
 			return 1
+		}
+		if p[0] == "Rủ đi" { // gladly
+			return 0
 		}
 		return len(p) - 1
 	})

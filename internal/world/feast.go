@@ -6,6 +6,7 @@ import (
 	"math"
 	"slices"
 	"strconv"
+	"strings"
 )
 
 // posts are decorations that stand on poles: only these stop the feet, given as [from, width] in the picture.
@@ -48,7 +49,9 @@ func (w *World) gather() {
 		taken = append(taken, Pt{x, y})
 	}
 	for _, q := range f.Seats {
-		sit(q.Who, f.X+q.X*16, f.Y+q.Y*16, dirOf(q.Dir))
+		x, y := f.X+q.X*16, f.Y+q.Y*16
+		sit(q.Who, x, y, dirOf(q.Dir))
+		taken = append(taken, Pt{x, y + 18}, Pt{x, y + 34}) // one must be able to walk up to them
 	}
 	m.Places["hoi_giua"] = Spot{f.X, f.Y + 14, Up}
 	if id := w.S.Company(w.S.Day); f.Pair && id != "" && w.seats[id] == "" { // she waits where he will see her first
@@ -56,12 +59,30 @@ func (w *World) gather() {
 			sit(id, p.X, p.Y, Down)
 		}
 	}
+	var crowns []Box // nobody likes to stand behind a tree
+	for _, t := range m.Things {
+		if strings.HasPrefix(t.Name, "cay") {
+			q := w.DB.Pics["v/"+t.Name+".0"]
+			crowns = append(crowns, Box{t.X + 2, t.Y + 8, q[2] - 4, q[3] - 12})
+		}
+	}
+	lanes := w.lanes(m, f)
 	free := func(x, y float64) bool {
-		if !m.Free(x, y) || !m.Free(x-6, y) || !m.Free(x+6, y) {
+		for _, p := range lanes {
+			if math.Abs(p.X-x) < 17 && math.Abs(p.Y-y) < 11 {
+				return false
+			}
+		}
+		for _, b := range crowns {
+			if b.has(int(x), int(y)) || b.has(int(x), int(y)-20) {
+				return false
+			}
+		}
+		if !m.Free(x, y) || !m.Free(x-8, y) || !m.Free(x+8, y) || !m.Free(x, y-10) || !m.Free(x, y+14) { // room to walk up to him
 			return false
 		}
 		for _, p := range taken {
-			if math.Abs(p.X-x) < 21 && math.Abs(p.Y-y) < 17 {
+			if math.Abs(p.X-x) < 23 && math.Abs(p.Y-y) < 19 {
 				return false
 			}
 		}
@@ -89,10 +110,10 @@ func (w *World) gather() {
 		}
 		return
 	}
-	for r := f.R[0] * 16; r <= f.R[1]*16; r += 24 {
-		k := math.Floor(2 * math.Pi * r * .82 / 25)
+	for r := f.R[0] * 16; r <= f.R[1]*16; r += 26 {
+		k := math.Floor(2 * math.Pi * r * .82 / 26)
 		for i := 0.; i < k; i++ {
-			a := (i + math.Mod(r/24, 1)) / k * 2 * math.Pi
+			a := (i + math.Mod(r/26, 1)) / k * 2 * math.Pi
 			if math.Abs(a-math.Pi/2)*r < 20 { // a gap in the south, to walk in
 				continue
 			}
@@ -109,6 +130,34 @@ func (w *World) gather() {
 			next(f.X+x, f.Y+y, d)
 		}
 	}
+}
+
+// lanes are the ways that must stay open: from every door and every road to the middle of the feast.
+func (w *World) lanes(m *Map, f *data.Feast) (o []Pt) {
+	to := Pt{f.X, f.Y + 30}
+	for _, d := range m.Doors {
+		from := Pt{float64(d.X + d.W/2), float64(d.Y + d.H + 8)}
+		if d.Edge {
+			s, ok := m.Places["tu_"+d.To]
+			if !ok {
+				continue
+			}
+			from = Pt{s.X, s.Y}
+		} else if math.Hypot(from.X-f.X, from.Y-f.Y) > f.R[1]*16+80 {
+			continue
+		}
+		l := m.Path(from, to)
+		for i := 1; i < len(l); i++ {
+			a, b := l[i-1], l[i]
+			n := math.Ceil(math.Hypot(b.X-a.X, b.Y-a.Y) / 8)
+			for k := 0.; k < n; k++ {
+				if p := (Pt{a.X + (b.X-a.X)*k/n, a.Y + (b.Y-a.Y)*k/n}); f.Shape != "bo" || p.Y < f.R[0]-70 || math.Abs(p.X-f.X) < 24 {
+					o = append(o, p)
+				}
+			}
+		}
+	}
+	return o
 }
 
 // beside finds a clear spot near the way in, for the one who has come for the player's sake.

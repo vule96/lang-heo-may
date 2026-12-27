@@ -90,7 +90,7 @@ func (p *play) Update(g *Game) {
 			return
 		}
 	}
-	if g.festive() {
+	if g.festive() || g.midnight() {
 		return
 	}
 	g.merry()
@@ -295,7 +295,7 @@ func (p *play) door(g *Game, d *world.Door) {
 	}
 	inside := !g.W.Maps[g.W.Me.Map].Outdoor
 	if why := g.locked(to); why != "" && (!d.Edge || inside) && g.S.Story(to) == nil { // when a story waits, she has left the door open
-		g.W.Me.Y += map[bool]float64{true: -3, false: 3}[inside]
+		g.W.Me.Y += map[bool]float64{true: -9, false: 9}[inside] // far enough that the way back does not begin on the doorstep
 		p.way = nil
 		if to == "nha_ti_hon" && g.knock(p) {
 			return

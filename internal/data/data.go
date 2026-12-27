@@ -257,6 +257,8 @@ type DB struct {
 	Chores  []*Chore
 	Feasts  []*Feast
 	Riddles []Riddle
+
+	Pics map[string][4]int // where every picture lies in the atlas: x, y, width, height
 }
 
 func read(f fs.FS, name string, v any) error {

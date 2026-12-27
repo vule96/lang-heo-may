@@ -412,7 +412,7 @@ func (s *State) Tick(minutes float64) (collect, collapse bool) {
 	if was < Collect && s.Min >= Collect {
 		collect = true
 	}
-	if s.Min >= 24*60 && int(was)/30 != int(s.Min)/30 { // every half hour past midnight costs
+	if f := s.Feast(); s.Min >= 24*60 && int(was)/30 != int(s.Min)/30 && (f == nil || f.To < 24*60) { // every half hour past midnight costs, but not on the night when nobody sleeps
 		s.Heal(-2, 4)
 	}
 	if s.Wet() && int(was)/60 != int(s.Min)/60 {

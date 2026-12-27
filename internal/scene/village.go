@@ -246,6 +246,15 @@ func (g *Game) village(c cast) {
 					l.add(v, t.X+s.W/2-cx, t.Y+s.H-18-cy, min(80, s.W/2+8), pw*.86)
 				}
 			}
+			for _, t := range m.Stalls { // the lanterns and fires of a feast
+				if q := glow[t.Name]; q[0] > 0 {
+					pic := g.DB.Pics["v/"+t.Name]
+					if pic[2] == 0 {
+						pic = g.DB.Pics["v/"+t.Name+"0"]
+					}
+					l.add(v, t.X+pic[2]/2-cx, t.Y+q[1]-cy, q[0]+int(1.5*math.Sin(float64(g.T)/9+float64(t.X))), pw)
+				}
+			}
 			if c.Me != nil {
 				l.add(v, int(c.Me.X)-cx, int(c.Me.Y)-16-cy, 34, pw*.45)
 			}
@@ -264,10 +273,16 @@ func (g *Game) village(c cast) {
 		v.Grade(g.airLut, light, warm)
 	}
 	g.weatherFX(cx, cy, m.Outdoor)
+	if f := g.S.Feasting(); f != nil && c.Clock < 0 && f.Map == m.ID && (f.ID == "phao_hoa" && clock >= 20*60 && clock < 21*60+40 || f.ID == "giao_thua" && clock >= 24*60 && clock < 24*60+25) {
+		g.fireworks()
+	}
 }
 
 // moving are the things of a feast that have several pictures: flags in the wind, fires.
 var moving = map[string]int{"co_hoi": 2, "noi_banh": 2, "noi_to": 2, "lua_trai": 3}
+
+// glow is the light that things of a feast give in the evening: how far, and how high in the picture it sits.
+var glow = map[string][2]int{"day_den": {74, 20}, "den_sao": {42, 16}, "mam_co": {40, 14}, "lua_trai": {128, 44}, "noi_banh": {58, 44}, "noi_to": {70, 60}, "ban_phieu": {40, 24}}
 
 // gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.
 func gone(n string) bool {

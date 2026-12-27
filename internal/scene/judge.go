@@ -8,6 +8,7 @@ import (
 	"heomay/internal/sim"
 	"maps"
 	"slices"
+	"strings"
 )
 
 // mark is one line of a verdict.
@@ -273,7 +274,7 @@ func swap(g *Game, f *data.Feast, done func(int)) {
 		g.Tell(fmt.Sprintf("%s bốc trúng %s của mình.", data.Upper(p.Name), data.Lower(it.Name)), func() {
 			g.Say(p, mood, l[s.Day%len(l)].Text, func() {
 				g.Tell(fmt.Sprintf("Tới lượt mình nhắm mắt, thò tay vào đống quà. Mảnh giấy ghi: “%s, %s.”", gift.Text, from.Name), func() {
-					give, _ := data.Gives(gift.Tags[0])
+					give, _ := data.Gives(strings.NewReplacer("=", ":", "+", " ").Replace(gift.Tags[0]))
 					s.Warm(from.ID, 30)
 					g.prize(give)
 				})

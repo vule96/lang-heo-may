@@ -1,0 +1,160 @@
+# Chữ của các cuộc thi trong lễ hội, và lời của người mình rủ đi hội.
+# *hen_<ai>: nhan = nhận lời; nho = trách vì chờ mà mình không tới; các thẻ khác được cảnh trong canh/hen_hoi.txt gọi bằng {thẻ}.
+
+@*dua_nhat
+0: Con ngựa nhìn cậu suốt đường chạy. Nó không đua với mấy con kia đâu, nó đua cho cậu xem đấy.
+0: Tôi chưa nói gì với nó cả. Nó tự biết đường về nhất.
+@*dua_nhi
+0: Suýt nữa! Nó tiếc hơn cậu đấy, đừng nhắc lại trước mặt nó.
+0: Chạy đẹp. Mùa sau cho nó ăn thêm cà rốt trước ba hôm.
+@*dua_sau
+0: Nó dừng lại ngửi hoa ở khúc cua. Tôi thấy rồi. Hoa đẹp thật.
+0: Về sau mà không vấp là giỏi. Con số ba vấp ba lần kia kìa.
+
+@*canh_ngon
+0: Ai bỏ món này vô vậy?! Cháu hả? Chú khóc đây! Nồi canh ngon nhất từ hồi chú mở quán!
+0: Trời đất ơi! Nồi này mà bán thì chú đóng cửa quán theo cháu luôn! Múc thêm! Múc thêm!
+@*canh_vua
+0: Vừa miệng! Cứ mỗi nhà một chút vậy là thành nồi canh của làng rồi.
+0: Được! Ấm bụng! Chú có nêm thêm chút xíu thôi, chút xíu bằng cái vá.
+@*canh_hong
+0: Khoan… Cái gì đây? Ai bỏ cái này vô nồi? …Cả làng đang ôm bụng kìa cháu ơi.
+0: Mặt ai cũng xanh như tàu lá… Bà Gừng! Bà Gừng đâu rồi! Đem gừng ra đây!
+
+@*boc_thich
+0: Ôi, đúng thứ {toi} đang thích! Ai bỏ vậy? {Ban} hả? {Toi} nhớ hoài đó nghe!
+0: Của {ban} hả? {Toi} giữ kỹ, không đem đổi với ai đâu!
+@*boc_vua
+0: Cảm ơn {ban}. Quà đêm lửa trại là {toi} quý, bất kể là gì.
+0: Có quà là vui rồi! Tay {toi} vừa thò vô là đụng ngay món này.
+@*boc_la
+0: …Ủa. Cái này để… làm gì ta? Thôi, {toi} cảm ơn. Chắc có ý sâu xa.
+0: {Toi} xin nhận. Nhưng {toi} nói thiệt là {toi} chưa hiểu.
+
+@*qua_trai
+tra_gung=2+com_nam=1: Trà gừng, uống đêm lạnh
+mat_ong=1: Mật ong, đừng ăn một lần hết
+len_cuon=1: Cuộn len, đan gì cũng được
+banh_quy=3: Bánh quy, cháy có một cái
+thuoc_bo=2: Thuốc bổ, mong bạn khỏi cần dùng
+ngoc_trai=1: Nhặt được, thấy hợp với bạn
+tien_co=2: Đồng tiền cổ, giữ lấy may
+sam_vien=1: Của nhà để dành, tặng bạn
+hat_huong_duong=2: Hạt hướng dương, gieo mùa hạ nhé
+hoang_ngoc=1: Hòn đá này sáng lên khi có lửa
+
+@*do_dung
+0: Đúng rồi! Ngồi thẳng lưng lên, câu tiếp đây.
+0: Khá! Khá! Thầy ra câu này mất ba hôm đấy.
+0: Trúng phóc. Lũ trẻ sau lưng con đang vỗ tay kìa.
+@*do_sai
+0: Chưa phải. Không sao, đến thầy cũng từng đáp trật câu này.
+0: Tiếc quá. Nghĩ nhanh quá thì chữ nó chạy mất.
+
+@*ru_xa
+0 ~ngai: Dạ… em với anh mới quen mà. Để hội sau nha.
+0 ~ngac: Rủ em hả? Em… em hứa đi với nhà em rồi.
+@*ru_nguoi_ta
+0 ~ngai: Có người rủ em trước rồi. Em xin lỗi nha.
+0 ~buon: Anh nói trễ một ngày. Em lỡ nhận lời người ta rồi.
+@*ru_roi
+0 ~ngac: Ủa, em nghe chị Mõ rao anh hẹn người khác rồi mà?
+0 ~gian: Anh rủ một lúc hai người hả? Làng này nhỏ lắm đó nha.
+
+@*hen_man
+nhan: Đi chớ! Em đi liền! Ý là… để em coi lại đã. Coi xong rồi. Đi!
+phao_hoa1: Đẹp quá trời… Anh đừng ngó em, ngó lên kìa!
+phao_hoa2: Hồi nhỏ em tưởng pháo hoa là đường rắc lên trời. Tới giờ em vẫn muốn làm cái bánh giống vậy.
+hoi_hat1: Em thuộc tuồng này nhờ bà hát trong tiệm. Bà hát dở lắm. Mà em nghe hoài không chán.
+hoi_hat2: Khúc này người ta chờ nhau mười năm đó. Em thì… em chờ được chừng nửa tiếng thôi nha.
+trung_thu1: Em giấu hai cái bánh trong tay áo nè. Suỵt, một cái của anh. Cái méo là của em.
+trung_thu2: Trăng tròn như cái chảo của bà. Em nói vậy là khen đó.
+lua_trai1: Ngồi xích vô đây. Em lạnh. …Em nói thiệt mà, cười gì!
+lua_trai2: Em nướng khoai cháy rồi. Người ta bán bánh mà nướng khoai cháy. Anh đừng kể ai nghe.
+giao_thua1: Năm ngoái giờ này em ngủ gục trên bao gạo. Năm nay có người nói chuyện nên em tỉnh queo.
+giao_thua2: Em ước rồi. Không nói đâu. Nói ra là mất linh… mà nó có tên anh trong đó á.
+nho: Tối qua em mặc áo mới, đứng chờ tới lúc người ta dọn ghế. Anh bận gì thì cũng nhắn em một tiếng chớ.
+
+@*hen_suong
+nhan: Dạ được. Để em pha sẵn bình trà mang theo.
+phao_hoa1: Ở trên đồi nhìn xuống, pháo chỉ bằng bông chè thôi. Đứng gần mới biết nó lớn vậy.
+phao_hoa2: Bà em nói cái gì sáng nhanh thì tắt nhanh. Nhưng mình nhớ nó lâu, vậy là nó còn.
+hoi_hat1: Ông nội em hay hát câu này lúc sao chè. Sai lời, nhưng đúng lửa.
+hoi_hat2: Anh nghe đoạn nhị không? Giống gió qua đồi lúc chiều, em nghe là nhớ nhà, dù nhà em ngay đằng kia.
+trung_thu1: Em rót trà vô chén, có mặt trăng trong đó. Anh uống khẽ thôi, đừng làm nó vỡ.
+trung_thu2: Rằm nào em cũng ngồi một mình ngắm từ trên đồi. Năm nay em xuống đây. Em thấy xuống là đúng.
+lua_trai1: Lửa này đượm quá. Sao chè mà có lửa vậy thì em khỏi phải canh.
+lua_trai2: Tay anh lạnh ngắt. Anh cầm chén trà đi, em cầm giùm cái khăn cho.
+giao_thua1: Cả năm em lo đủ thứ. Tối nay em xếp hết lại, để dưới chân đồi, mai tính.
+giao_thua2: Sang năm… em mong đồi chè tốt, bà khỏe, và anh vẫn ghé uống trà. Vậy là nhiều rồi hén?
+nho: Em có chờ. Trà nguội rồi em rót lại, ba lần. Anh không sao là được rồi.
+
+@*hen_nhien
+nhan: Đi. Mà anh tới trễ là em vác búa đi kiếm đó.
+phao_hoa1: Thuốc nổ mà bắn ra bông hoa. Em rèn dao mười năm, chưa rèn được cái gì hiền vậy.
+phao_hoa2: …Đẹp. Anh đừng quay qua. Em đang nói pháo.
+hoi_hat1: Em nghe hát là buồn ngủ. Mà nay không buồn ngủ. Chắc tại ghế cứng.
+hoi_hat2: Cha em nghe tuồng là khóc. Ổng giấu. Ổng nói bụi than bay vô mắt. Ở rạp thì lấy đâu ra than.
+trung_thu1: Cái đèn này em hàn khung đó. Gió thổi không méo. Anh thử bóp coi.
+trung_thu2: Người ta nhìn trăng thấy chị Hằng. Em nhìn thấy cái mâm đồng chưa đánh bóng.
+lua_trai1: Lửa trại cháy lung tung quá. Để em xếp lại củi. …Đó. Cháy đều chưa?
+lua_trai2: Ngồi cạnh lửa cả đời, nay em mới biết ngồi không mà ấm.
+giao_thua1: Hồi nhỏ giao thừa cha cho em gõ một búa lấy hên. Nay em gõ rồi. Chừa cho anh một búa, mai qua gõ.
+giao_thua2: Năm nay em rèn được nhiều thứ. Được nhứt là… thôi, tự hiểu đi.
+nho: Em chờ hai tiếng. Hai tiếng là em rèn xong con dao rồi đó. Anh coi mà liệu.
+
+@*hen_thu_
+nhan: Dạ… em đi. Em có đọc về hội này rồi, nhưng đọc thì không giống đi, phải không anh?
+phao_hoa1: Trong sách tả pháo hoa hết nửa trang. Tác giả đó chắc chưa đi xem với ai.
+phao_hoa2: Em muốn viết lại cảnh này. Mà em không biết tả tiếng tim đập thế nào cho khỏi trùng tiếng pháo.
+hoi_hat1: Chữ trong tuồng hay lắm anh. Người ta không nói "nhớ", người ta nói "đèn khuya hao dầu".
+hoi_hat2: Em thuộc lời, nhưng em chỉ dám hát thầm. Anh ngồi gần vậy chắc nghe thấy rồi.
+trung_thu1: Câu đố thứ tư của thầy là em nghĩ ra đó. Anh đáp trúng thì em vui, đáp sai em cũng vui.
+trung_thu2: Trăng đêm nay sáng tới mức đọc được chữ. Em có mang sách. …Em không mở ra đâu, em nói vậy thôi.
+lua_trai1: Người xưa ngồi quanh lửa mà kể chuyện, thành ra mới có sách. Mình đang ngồi ở trang đầu tiên đó anh.
+lua_trai2: Kính em mờ hết rồi. Hơi nóng thôi ạ. …Anh lau giùm em hả? Dạ, cảm ơn anh.
+giao_thua1: Em có thói quen đêm cuối năm đọc lại trang nhật ký đầu năm. Trang đó em viết: "Hôm nay làng có người mới về."
+giao_thua2: Em mong năm tới mình viết được một chuyện kết thúc có hậu. Em nghĩ em có mẫu rồi.
+nho: Em ngồi chờ, đọc hết một quyển. Truyện buồn lắm anh ạ. Có thể tại hôm đó em buồn sẵn.
+
+@*hen_yen
+nhan: Chịu liền! Ai tới sau phải cõng người kia một vòng bến!
+phao_hoa1: Coi dưới nước kìa! Pháo dưới biển còn rõ hơn trên trời! Nhảy xuống bắt không?
+phao_hoa2: Mẹ em nói đêm nào ngoài khơi thấy bến sáng thì đêm đó ngủ ngon. Chắc đêm nay mẹ ngủ ngon.
+hoi_hat1: Em ngồi yên được mười phút rồi đó! Kỷ lục!
+hoi_hat2: Khúc chèo đò này hát sai rồi. Chèo ngược nước ai mà hát dài hơi vậy được. Mà… nghe vẫn đã.
+trung_thu1: Rằm là nước lớn. Em nghe được dưới chân luôn á. Anh không nghe thấy hả?
+trung_thu2: Hồi nhỏ em bơi ra khơi kiếm mặt trăng rớt xuống nước. Ông vớt em lên, ổng không la, ổng cười.
+lua_trai1: Nướng mực đi! Khoai hoài chán lắm! Em có đem mực trong túi áo nè!
+lua_trai2: Lửa ấm ghê. Biển thì không có chỗ nào ngồi ấm vậy hết. …Em nói về lửa á nha.
+giao_thua1: Nửa đêm là em la to nhứt cho coi! Năm ngoái em la xong mất tiếng ba ngày!
+giao_thua2: Năm tới em cho anh ngồi mũi thuyền ra khơi một chuyến. Em chưa cho ai ngồi chỗ đó đâu.
+nho: Anh thua cuộc rồi, mà còn không thèm tới để cõng em. Em bơi về một mình đó, biết không?
+
+@*hen_cham
+nhan: Được. Em hay đứng xa. Hôm đó em sẽ đứng gần hơn một chút.
+phao_hoa1: Đỏ, tím, vàng… tan nhanh hơn em kịp gọi tên. Nhuộm vải thì mình bắt màu ở lại. Trời thì không chịu.
+phao_hoa2: Trong lúc tối giữa hai phát, em thấy rõ mặt anh. Lạ không.
+hoi_hat1: Tay áo cô Khuê là vải nhà em. Khi cô ấy múa, em mới thấy hết màu của nó.
+hoi_hat2: Mẹ em hát câu này lúc giặt vải. Em quên lời lâu rồi. Hôm nay nhớ lại đủ.
+trung_thu1: Trăng làm mọi thứ thành một màu. Đêm nay em khỏi phải chọn.
+trung_thu2: Anh ít nói đi rồi. Em thích vậy. Người ta tưởng im là không có gì, chứ thiệt ra là nhiều quá.
+lua_trai1: Than hồng dưới cùng là màu em tìm hoài. Nó chỉ có lúc lửa sắp tàn.
+lua_trai2: Anh khoác cái khăn này đi. Em dệt dư một khổ. …Ừ, em tính trước rồi.
+giao_thua1: Đêm giao thừa mẹ em hay ngâm mẻ chàm mới, để năm mới có màu mới. Năm nay em cũng ngâm rồi.
+giao_thua2: Em ước một chuyện. Chuyện đó đang ngồi cạnh em, nên em thôi, không ước nữa.
+nho: Em về lúc lửa còn nửa khúc. Không giận. Chỉ là… hôm đó áo em nhuộm riêng cho buổi ấy.
+
+@*hen_nang_nguon
+nhan: Nơi đông người? …Ta sẽ tới, nếu người dắt tay ta.
+phao_hoa1: Người trần đốt lửa cho nở hoa trên trời. Các người thật là lạ. Ta thích.
+phao_hoa2: Suối của ta soi trời ngàn năm, chưa đêm nào soi được thứ này. Ta phải kể cho nó nghe.
+hoi_hat1: Tiếng đàn hai dây ấy… Có lần nó trôi theo nước tới chỗ ta. Ta đã tưởng là một con chim.
+hoi_hat2: Người hát thì già đi, bài hát thì không. Các người giữ ngàn năm bằng cách đó sao?
+trung_thu1: Trăng là bạn cũ của ta. Nàng ấy ít nói. Hôm nay nàng bảo: đừng về sớm.
+trung_thu2: Lũ trẻ cho ta một cái đèn. Nhẹ quá. Ta cầm mà sợ nước trong tay làm nó tắt.
+lua_trai1: Ta sợ lửa. …Người ngồi giữa ta với nó đi. Thế. Giờ thì ta không sợ.
+lua_trai2: Ấm. Ta đi tìm chữ ấy lâu rồi. Dưới suối không có.
+giao_thua1: Các người đếm từng năm một. Ta trôi qua chúng mà chẳng đếm. Từ khi có người, ta đếm.
+giao_thua2: Chuông điểm rồi. Một năm của ta vừa có tên.
+nho: Ta chờ. Chờ thì ta quen. Nhưng chờ một người có hẹn thì khác, lần đầu ta biết.
