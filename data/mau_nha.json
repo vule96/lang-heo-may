@@ -1,0 +1,30 @@
+{
+  "tuong": [
+    {"ma": "voi", "ten": "Vôi vàng", "gia": 0},
+    {"ma": "trang", "ten": "Vôi trắng", "gia": 400},
+    {"ma": "hong", "ten": "Hồng phấn", "gia": 600},
+    {"ma": "xanh", "ten": "Xanh da trời", "gia": 600},
+    {"ma": "luc", "ten": "Xanh lá mạ", "gia": 600},
+    {"ma": "tim", "ten": "Tím sim", "gia": 600},
+    {"ma": "tre", "ten": "Vách tre", "gia": 800},
+    {"ma": "go", "ten": "Ván gỗ", "gia": 1000},
+    {"ma": "gach", "ten": "Gạch mộc", "gia": 1000}
+  ],
+  "san": [
+    {"ma": "go", "ten": "Sàn gỗ", "gia": 0},
+    {"ma": "go_dam", "ten": "Gỗ sẫm", "gia": 600},
+    {"ma": "gach", "ten": "Gạch nung", "gia": 800},
+    {"ma": "chieu", "ten": "Chiếu cói", "gia": 800},
+    {"ma": "da", "ten": "Đá xám", "gia": 1000},
+    {"ma": "trang", "ten": "Gạch men trắng", "gia": 1200},
+    {"ma": "bong", "ten": "Gạch bông", "gia": 1800}
+  ],
+  "mai": [
+    {"ma": "do", "ten": "Ngói đỏ", "gia": 0},
+    {"ma": "nau", "ten": "Ngói nâu", "gia": 1000},
+    {"ma": "xanh", "ten": "Ngói lam", "gia": 1500},
+    {"ma": "luc", "ten": "Ngói lục", "gia": 1500},
+    {"ma": "tim", "ten": "Ngói tím", "gia": 1500},
+    {"ma": "ngoc", "ten": "Ngói lưu ly", "gia": 2500}
+  ]
+}

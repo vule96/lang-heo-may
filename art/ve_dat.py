@@ -180,9 +180,7 @@ class Dat:
             f
             & sh(m, 0, 4, False)
             & (
-                np.array(FR)[xx % 8] >= (yy - 0) % 4
-                if False
-                else (sh(m, 0, 2, False) | (sh(m, 0, 4, False) & (xx % 5 < 2)))
+                sh(m, 0, 2, False) | (sh(m, 0, 4, False) & (xx % 5 < 2))
             )
         )
         s.p.fill(ov, GR["D"])
@@ -436,7 +434,7 @@ def luu_png(a, f):
     u = np.unique(a.reshape(-1, a.shape[-1]), axis=0)
     im = Image.fromarray(a)
     if a.shape[-1] == 3 and len(u) <= 256:
-        im = im.quantize(256, dither=0) if False else im.convert("P", palette=Image.ADAPTIVE, colors=min(256, len(u)))
+        im = im.convert("P", palette=Image.ADAPTIVE, colors=min(256, len(u)))
     im.save(f)
 
 

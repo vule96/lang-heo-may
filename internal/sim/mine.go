@@ -344,7 +344,7 @@ func (s *State) OpenChest(f *Floor, c *Cell) Loot {
 		}
 		l.Curse = b
 	case "mon":
-		if l.Dish = s.secret(r); l.Dish == nil {
+		if l.Dish = s.Secret(); l.Dish == nil {
 			l.Money = 300 + 40*f.N
 			s.Money += l.Money
 		}
@@ -360,8 +360,8 @@ func (s *State) OpenChest(f *Floor, c *Cell) Loot {
 	return l
 }
 
-// secret picks a recipe nobody has taught yet.
-func (s *State) secret(r *rand.Rand) *data.Dish {
+// Secret writes a recipe in the book that is not there yet; nil when all are known.
+func (s *State) Secret() *data.Dish {
 	var l []*data.Dish
 	for _, d := range s.db.Dishes {
 		if !s.Knows(d.ID) {
@@ -371,7 +371,7 @@ func (s *State) secret(r *rand.Rand) *data.Dish {
 	if len(l) == 0 {
 		return nil
 	}
-	d := l[r.IntN(len(l))]
+	d := l[s.Rand2(len(l)).IntN(len(l))]
 	s.Learn(d.ID)
 	return d
 }

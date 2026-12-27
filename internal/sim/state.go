@@ -115,6 +115,11 @@ func (s *State) Attach(db *data.DB) {
 	if len(s.Jars) == 0 {
 		s.Jars = make([]Jar, 1)
 	}
+	for _, p := range db.Projects {
+		if p.Given && s.Count["xay:"+p.ID] == 0 {
+			s.Raise(p)
+		}
+	}
 	if len(s.Tiles) != FieldW*FieldH {
 		t := make([]Tile, FieldW*FieldH)
 		copy(t, s.Tiles)
@@ -184,8 +189,8 @@ func (s *State) Room(id string, q int) int {
 // Add puts things in the bag and returns how many did not fit.
 func (s *State) Add(id string, n, q int) int { return put(s.db, s.Bag, id, n, q) }
 
-// Store puts things in the chest and returns how many did not fit.
-func (s *State) Store(id string, n, q int) int { return put(s.db, s.Chest, id, n, q) }
+// Store puts things in the chest, the fridge or the rack and returns how many did not fit.
+func (s *State) Store(l []Stack, id string, n, q int) int { return put(s.db, l, id, n, q) }
 
 func put(db *data.DB, bag []Stack, id string, n, q int) int {
 	i := db.Items[id]

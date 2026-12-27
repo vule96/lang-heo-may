@@ -185,3 +185,25 @@
 @*sinh_nhat_gia
 0: Tuổi này rồi mà còn có người nhớ ngày sinh. {Toi} cảm động lắm.
 0: Thêm một tuổi, thêm một món quà. {Ban} làm {toi} trẻ lại đấy.
+
+# Thư trong chai trôi vào bờ. Thẻ: 0 = chỉ có chữ, mon = kèm một công thức nấu ăn, xu = kèm tiền, còn lại là tên một món đồ.
+@*chai
+0: "Gửi người nhặt được. Hôm nay biển lặng, tôi buồn. Nếu chỗ bạn có gió, cho tôi xin một ít." Không ký tên.
+mon: Mẩu giấy ố vàng dính vệt mỡ: "Má ghi lại đây cho con khỏi quên món con thích." Dưới là cách nấu, nét chữ run run.
+0: "Đảo này không có ai, chỉ có dừa. Tôi viết thư cho đỡ nói một mình. Dừa nghe hoài cũng chán."
+xu: "Ai nhặt được chai này thì cầm lấy mà mua bánh. Hồi nhỏ tôi cũng hay ngồi chờ chai trôi vô." Trong chai có mấy đồng bạc gói giấy dầu.
+0: Một bức vẽ con thuyền ba cột buồm, góc dưới đề: "Vẽ lúc say sóng nên biển mới nghiêng."
+mon: Trang sách nấu ăn xé vội. Mặt sau ghi: "Đầu bếp tàu Cánh Én chỉ truyền cho biển." Vậy là truyền cho mình rồi.
+ngoc_trai: "Anh hứa mang ngọc về mà tàu hỏng máy. Nhờ sóng đưa giùm." Ngày viết là ba mươi năm trước. Chẳng biết trả cho ai.
+0: "Nếu bạn đọc được dòng này thì chai của tôi đi xa hơn tôi rồi. Đi tiếp giùm nhé." Mình vặn nút lại, thả nó xuống nước.
+manh_gom: Không có thư, chỉ có một mảnh gốm men xanh bọc trong rơm. Người gửi chắc sợ nó vỡ thêm lần nữa.
+mon: "Nấu cho người mình thương thì đừng nếm nhiều quá, để phần người ta khen." Kèm theo là một công thức.
+0: Chữ trẻ con: "Bạn ơi bạn tên gì? Mình tên Sò. Mình bảy tuổi rồi. Khi nào bạn nhận được chắc mình tám tuổi."
+xu: "Tiền thua cờ, trả lại cho biển." Đếm ra cũng được kha khá.
+
+# Câu nói khi dạy nấu một món (%s là tên món).
+@*day_nau
+0: Này, lại đây {toi} bảo. Nhà {toi} có cách nấu %s riêng, cả làng chưa ai biết đâu. Ghi vào sổ đi.
+0: {Ban} ăn uống thế nào mà gầy vậy? Học {toi} món %s, nấu cho tử tế mà ăn.
+0: Coi {ban} như người nhà nên {toi} mới chỉ. Món %s, lửa phải nhỏ, tay phải đều.
+0: Hôm trước {ban} hỏi món %s phải không? {Toi} chép ra giấy rồi đây.

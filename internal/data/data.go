@@ -181,6 +181,7 @@ type DB struct {
 	Furn       map[string]*Furniture
 	FurnL      []*Furniture
 	Mines      map[string]*Mine
+	Coats      map[string][]Coat // tuong, san, mai
 }
 
 func read(f fs.FS, name string, v any) error {

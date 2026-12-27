@@ -5,6 +5,11 @@ import sys
 import json
 import unicodedata
 from noi_that import *
+import ca  # these add their icons to VAT
+import mon
+import do_moi
+import ham
+import nha_minh
 import ve_dat
 import nguoi
 import pixfont as pf
@@ -33,6 +38,20 @@ for n, a in ND.items():
     A["p/" + n] = a
 for n, a in VAT.items():
     A["i/" + n] = a
+for n, two in ca.KIND.items():
+    A[f"b/{n}.0"], A[f"b/{n}.1"] = two
+for n, a in do_moi.SIGN.items():
+    A["u/" + n] = a
+for n, a in do_moi.THAM.items():
+    A["p/" + n] = a
+for n, a in do_moi.CONG.items():
+    A["v/" + n] = a
+for n, a in ham.HAM.items():
+    A["m/" + n] = a
+for lv in range(4):  # the player's house by size and roof
+    for i, roof in enumerate(nha_minh.ROOFS):
+        a = nha_minh.doi_mai(nha_minh.nha_cap(lv), roof)
+        A[f"n/nha_minh{lv + 1}.{i}"], A[f"n/nha_minh{lv + 1}.{i}.3"] = a, nha_minh.tuyet(a, roof)
 MUA_CAY = json.load(open("../data/cay_trong.json")) if os.path.exists("../data/cay_trong.json") else []
 SEASON = {c["id"]: c["mua"][0] for c in MUA_CAY}
 for n, (u, r) in CAY.items():
@@ -161,6 +180,8 @@ for n_, c_ in enumerate(
     A[f"u/o{n_}"] = o_che(*c_)
 # tools in the hand: as drawn (raised), a quarter turn (struck)
 TAY_ = dict(cuoc="cuoc", liem="liem", riu="riu", bua="bua", tuoi="binh_tuoi", can="can_cau")
+TAY_ |= {f"{t}{b}": f"{k}.{b}" for t, k in TAY_.items() for b in range(1, 7)}
+TAY_["vot"] = "vot"
 for t, k in TAY_.items():
     a = VAT[k]
     a = (

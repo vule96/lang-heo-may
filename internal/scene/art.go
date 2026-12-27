@@ -112,6 +112,45 @@ func (a *Art) Big(key string, s gfx.Sprite) gfx.Sprite {
 	return b
 }
 
+// Twice is Big for a sprite without a name of its own.
+func (a *Art) Twice(s gfx.Sprite) gfx.Sprite {
+	return a.Big(fmt.Sprintf("%p %d,%d %dx%d x2", s.Img, s.X, s.Y, s.W, s.H), s)
+}
+
+// Small is a sprite shrunk to fit into n by n pixels: every new pixel is the average of the old ones it covers.
+func (a *Art) Small(s gfx.Sprite, n int) gfx.Sprite {
+	k := fmt.Sprintf("%p %d,%d %dx%d in %d", s.Img, s.X, s.Y, s.W, s.H, n)
+	if b, ok := a.big[k]; ok {
+		return b
+	}
+	b := gfx.Shrink(s, n).Whole()
+	a.big[k] = b
+	return b
+}
+
+// Swatch is a sample of a colour for walls (0), floors (1) or roofs (2).
+func (a *Art) Swatch(kind, i int) gfx.Sprite {
+	if kind == 2 {
+		return a.S(fmt.Sprintf("n/nha_minh1.%d", i)).Sub(40, 12, 22, 22)
+	}
+	return a.Room("nha_minh", i).Whole().Sub(20, [2]int{12, 64}[kind], 22, 22)
+}
+
+// Room is a room of the player's house in one of its colours.
+func (a *Art) Room(id string, coat int) *gfx.Image {
+	k := "ban_do/" + id
+	if coat > 0 {
+		k = fmt.Sprintf("%s.%d", k, coat)
+	}
+	return a.keep(k, func() *gfx.Image {
+		m, err := a.png(k)
+		if err != nil {
+			m = gfx.New(640, 360)
+		}
+		return m
+	})
+}
+
 var moods = map[string]int{"": 0, "vui": 0, "cuoi": 1, "buon": 2, "gian": 3, "ngac": 4, "ngai": 5}
 
 // Face is a portrait in one of six moods.

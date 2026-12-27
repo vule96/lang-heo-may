@@ -315,7 +315,7 @@ func (c *cut) run(g *Game, l string) {
 		it := g.DB.Items[a[0]]
 		n := max(1, num(1))
 		if left := g.S.Add(a[0], n, 0); left > 0 { // a full bag never swallows a present
-			g.S.Store(a[0], left, 0)
+			g.S.Store(g.S.Chest, a[0], left, 0)
 		}
 		g.Snd.Play("qua")
 		g.Note(fmt.Sprintf("+%d %s", n, it.Name), g.A.Item(it))

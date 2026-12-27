@@ -174,166 +174,48 @@ def phong(id, ten, w, h, s, t, items, cho=None, ra=None, tham=(), cao=3, cx=None
 
 W_ = lambda *xs: [("cua_so", x, 2.1) for x in xs]
 # ------------------------------------------------------------------ home and farm
-phong(
-    "nha_minh",
-    "Nhà mình",
-    12,
-    11,
-    "go",
-    "voi",
-    W_(3, 9)
-    + [
-        ("giuong_xanh", 2.1, 5.8),
-        ("tivi", 5.2, 4.2),
-        ("lich", 6.6, 2),
-        ("ruong", 9.9, 4.2),
-        ("ban_vua", 6, 7.4),
-        ("ghe", 4.4, 7.4),
-        ("tranh2", 5, 1.9),
-        ("chum_to", 10.2, 9.4),
-        ("den_dung", 3.7, 4.2),
-        ("bang_den", 6, 2) if False else ("cui_nho", 9.8, 10) if False else ("chau", 1.4, 9.6),
-    ],
-    dict(
-        giuong=(3.4, 5.4, "trai"),
-        tivi=(5.2, 4.8, "len"),
-        ruong=(9.9, 4.8, "len"),
-        lich=(6.7, 3.9, "len"),
-        vo=(8, 6),
-        con=(4, 8.6),
-    ),
-    "nong_trai",
-    [(4.4, 5, 3.6, 3.6, "#7cb870")],
-)
-phong(
+MAU = json.load(open("../data/mau_nha.json"))  # colours the player can buy for his walls and floors
+
+
+def nha_rieng(n, w, h, items, cho):
+    """The player's house, only what is built in: the rest is furniture he sets out himself (cong_trinh.json).
+    One picture per colour: the game takes the wall of one and the floor of another."""
+    fixed = [("tivi", 5.2, 4.2), ("lich", 6.6, 2), ("ruong", 9.9, 4.2)]
+    spots = dict(tivi=(5.2, 4.8, "len"), ruong=(9.9, 4.8, "len"), lich=(6.7, 3.9, "len"), giuong=(3.4, 5.4, "trai"))
+    for k in range(max(len(MAU["tuong"]), len(MAU["san"]))):
+        f, t = (MAU[q][k % len(MAU[q])]["ma"] for q in ("san", "tuong"))
+        phong(n, "Nhà mình", w, h, f, t, fixed + items, {**spots, **cho}, "nong_trai")
+        if k:
+            RM[f"{n}.{k}"] = (RM[n][0], None)
+        else:
+            base = RM[n]
+    RM[n] = base
+
+
+BEP = lambda x: [("bep", x, 4.2), ("ban_nau", x + 2.4, 4.4), ("tu_lanh", x + 4.4, 4.4)]
+BEP_ = lambda x: dict(bep=(x, 4.8, "len"), tu_lanh=(x + 3.9, 5.2, "len"))
+nha_rieng("nha_minh", 12, 11, W_(3, 9) + [("giuong_xanh", 2.1, 5.8)], dict(vo=(8, 6), con=(4, 8.6)))
+nha_rieng(
     "nha_minh2",
-    "Nhà mình",
     18,
     12,
-    "go",
-    "voi",
-    W_(3, 8.6, 15)
-    + [
-        ("giuong_xanh", 2.1, 5.8),
-        ("tivi", 5.2, 4.2),
-        ("lich", 6.4, 2),
-        ("ruong", 8.8, 4.2),
-        ("tranh2", 4.8, 1.9),
-        ("ban_an", 8, 8.2),
-        ("ghe", 6, 8.2),
-        ("ghe", 10, 8.2),
-        ("den_dung", 3.7, 4.2),
-        ("bep", 12.6, 4.2),
-        ("ban_nau", 15, 4.4),
-        ("tu_lanh", 16.9, 4.4),
-        ("tu_go", 11, 4.2),
-        ("chum_to", 16.6, 10.6),
-        ("cay_canh", 1.4, 10.6),
-    ],
-    dict(
-        giuong=(3.4, 5.4, "trai"),
-        tivi=(5.2, 4.8, "len"),
-        ruong=(8.8, 4.8, "len"),
-        lich=(6.4, 3.9, "len"),
-        bep=(12.6, 4.8, "len"),
-        tu_lanh=(16.4, 5.2, "len"),
-        vo=(13.6, 6),
-        con=(5, 10),
-    ),
-    "nong_trai",
-    [(5.4, 5.8, 5.2, 3.6, "#7cb870")],
+    W_(3, 8.6, 14.6) + [("giuong_xanh", 2.1, 5.8)] + BEP(12.5),
+    dict(vo=(13.6, 6), con=(5, 10), **BEP_(12.5)),
 )
-phong(
+DOI = [("giuong2_do", 2.5, 5.8)]
+nha_rieng(
     "nha_minh3",
-    "Nhà mình",
     24,
     14,
-    "go",
-    "voi",
-    W_(3.4, 9, 15, 20)
-    + [
-        ("giuong2_do", 2.5, 5.8),
-        ("tu_ao", 5, 4.4),
-        ("tivi", 7.6, 4.2),
-        ("lich", 6.4, 2),
-        ("tranh", 11.8, 2),
-        ("ruong", 9.6, 4.2),
-        ("ban_tho", 12, 4.4),
-        ("ban_an", 8, 10),
-        ("ghe", 6, 10),
-        ("ghe", 10, 10),
-        ("den_dung", 4.2, 6) if False else ("den_dung", 1.2, 8),
-        ("bep", 16.2, 4.2),
-        ("ban_nau", 18.6, 4.4),
-        ("tu_go", 20.6, 4.2),
-        ("tu_lanh", 22.4, 4.4),
-        ("chum_to", 22.4, 12.4),
-        ("cay_canh", 1.4, 12.6),
-        ("ke_sach3", 16, 10) if False else ("dong_ho", 14, 2),
-        ("ban_viet", 17, 10),
-        ("ghe", 17, 11),
-    ],
-    dict(
-        giuong=(4.4, 5.6, "trai"),
-        tivi=(7.6, 4.8, "len"),
-        ruong=(9.6, 4.8, "len"),
-        lich=(6.4, 5, "len"),
-        bep=(16.2, 4.8, "len"),
-        tu_lanh=(21.8, 5.2, "len"),
-        vo=(17.4, 6),
-        con=(6, 12),
-        noi=(5.4, 7.4),
-    ),
-    "nong_trai",
-    [(5.4, 7.6, 5.2, 3.6, "#e07a6c"), (15, 8, 4, 3.6, "#6cacd8")],
+    W_(3.4, 8.6, 14.6, 20) + DOI + BEP(18.4),
+    dict(giuong=(4.4, 5.6, "trai"), vo=(17.4, 6), con=(6, 12), noi=(8, 5.4), **BEP_(18.4)),
 )
-phong(
+nha_rieng(
     "nha_minh4",
-    "Nhà mình",
     30,
     14,
-    "go",
-    "voi",
-    W_(3.4, 9, 15, 20, 26)
-    + [
-        ("giuong2_do", 2.5, 5.8),
-        ("tu_ao", 5, 4.4),
-        ("tivi", 7.6, 4.2),
-        ("lich", 6.4, 2),
-        ("tranh", 11.8, 2),
-        ("ruong", 9.6, 4.2),
-        ("ban_tho", 12, 4.4),
-        ("ban_an", 8, 10),
-        ("ghe", 6, 10),
-        ("ghe", 10, 10),
-        ("den_dung", 1.2, 8),
-        ("bep", 16.2, 4.2),
-        ("ban_nau", 18.6, 4.4),
-        ("tu_go", 20.6, 4.2),
-        ("tu_lanh", 22.4, 4.4),
-        ("chum_to", 15, 12.4),
-        ("cay_canh", 1.4, 12.6),
-        ("dong_ho", 14, 2),
-        ("ban_viet", 17, 10),
-        ("ghe", 17, 11),
-        ("giuong_vang", 28.4, 5.8),
-        ("giuong_hong", 25.8, 5.8),
-        ("ruong", 28.4, 8.6),
-        ("ke_sach2", 24.6, 9.6) if False else ("tu_go", 24, 9.6) if False else ("cay_canh", 28.6, 12.6),
-    ],
-    dict(
-        giuong=(4.4, 5.6, "trai"),
-        tivi=(7.6, 4.8, "len"),
-        ruong=(9.6, 4.8, "len"),
-        lich=(6.4, 5, "len"),
-        bep=(16.2, 4.8, "len"),
-        tu_lanh=(21.8, 5.2, "len"),
-        vo=(17.4, 6),
-        con=(26, 8.4),
-        noi=(24, 6),
-    ),
-    "nong_trai",
-    [(5.4, 7.6, 5.2, 3.6, "#e07a6c"), (15, 8, 4, 3.6, "#6cacd8"), (24.6, 7, 4, 3.6, "#f0c050")],
+    W_(3.4, 8.6, 14.6, 20, 26.2) + DOI + BEP(18.4) + [("giuong_vang", 28.4, 5.8), ("giuong_hong", 25.8, 5.8)],
+    dict(giuong=(4.4, 5.6, "trai"), vo=(17.4, 6), con=(26, 8.4), noi=(24, 6.6), **BEP_(18.4)),
 )
 phong(
     "chuong_ga",
@@ -363,6 +245,66 @@ phong(
 )
 
 
+
+def nha_kinh():
+    """Glass walls and a bed 15 x 8 at tile 2, 5: internal/sim/field.go knows the same rectangle."""
+    w, h, cao = 19, 15, 3
+    phong(
+        "nha_kinh",
+        "Nhà kính",
+        w,
+        h,
+        "da",
+        "trang",
+        [("ke_hat", 3, 4.1), ("chau", 5.4, 3.9), ("chau", 6.2, 3.9), ("chum_nho", 13, 4), ("cay_canh", 14.4, 3.9)]
+        + [("chum_nho", 17.4, 14)],
+        dict(gieng=(16.4, 4.6, "len")),
+        "nong_trai",
+        cx=9.5,
+    )
+    p, j = RM["nha_kinh"]
+    X0, X1 = 8, w * T - 8
+    p.rect(X0, 9, X1 - X0, 32, "#c8eef8")  # panes, with the trees outside showing through
+    r = rng(5)
+    for x in range(X0, X1, 3):
+        y = 24 + int(5 * np.sin(x * 0.09) + 3 * np.sin(x * 0.31)) + int(r.integers(0, 2))
+        p.rect(x, y, 3, 41 - y, "#a4dcb4")
+        p.rect(x, y + 6, 3, 35 - y, "#84c898")
+    for x in range(X0, X1, 24):
+        p.rect(x, 9, 2, 32, "#ffffff")
+        p.rect(x + 2, 9, 1, 32, "#94b4c8")
+        for i in range(10):
+            p.rect(x + 14 - i, 11 + i, 3, 1, "#f0fcff")
+    for y in (9, 24):
+        p.rect(X0, y, X1 - X0, 1, "#ffffff")
+        p.rect(X0, y + 1, X1 - X0, 1, "#94b4c8")
+    a, b, A, B_ = 2 * T, 5 * T, 15 * T, 8 * T
+    p.rect(a - 5, b - 5, A + 10, B_ + 10, "#5a352c")
+    p.rect(a - 4, b - 4, A + 8, B_ + 8, "#c06a50")
+    for i in range(0, A + 8, 9):  # a kerb of bricks
+        for y in (b - 4, b + B_):
+            p.rect(a - 4 + i, y, 1, 4, "#8f4a40")
+            p.rect(a - 3 + i, y, 7, 1, "#e8937c")
+    for i in range(0, B_ + 8, 7):
+        for x in (a - 4, a + A):
+            p.rect(x, b - 4 + i, 4, 1, "#8f4a40")
+    p.rect(a, b, A, B_, "#a8744c")
+    for _ in range(A * B_ // 26):
+        i, k = a + int(r.integers(0, A - 3)), b + int(r.integers(0, B_))
+        p.rect(i, k, int(r.integers(1, 4)), 1, ("#8c5a3a", "#c08c5e", "#96643f")[int(r.integers(3))])
+    p.shade(np.ones((3, A), bool), a, b, col="#3a2040", k=0.3)
+    q = p.a.astype(np.uint16) >> 3
+    p.a[:] = ((q << 3) | (q >> 2)).astype(np.uint8)
+    j["vat"].append(["be_nuoc", 252, 46])  # the basin to fill the can at
+    c = [list(v) for v in j["chan"]]
+    for y in (7,):
+        c[y][31:35] = "####"
+    j["chan"] = ["".join(v) for v in c]
+
+
+nha_kinh()
+
+
 # ------------------------------------------------------------------ shops and homes
 def tiem(id, ten, w, h, s, t, items, cho, o="lang_giua", **k):
     phong(id, ten, w, h, s, t, items + [("cua_trong", 1.5, 3.05, 0)], dict(trong=(1.5, 3.9), **cho), o, **k)
@@ -380,7 +322,7 @@ tiem(
         ("quay_tap_hoa", 6, 6),
         ("ke_hat", 9.6, 3.9),
         ("ke_an", 12.8, 3.9),
-        ("ke_do", 15.2, 7.2) if False else ("ke_do", 14.8, 7.4),
+        ("ke_do", 14.8, 7.4),
         ("lich", 7.4, 2),
         ("chum_to", 11.6, 7.4),
         ("bao_hat", 3.2, 9.6),
@@ -417,7 +359,7 @@ tiem(
         ("ban_xoi", 11.6, 7.8),
         ("ban_sang", 16.6, 6),
         ("ban3_do", 16.4, 10.4),
-        ("ban_do", 11, 11.2) if False else ("ban_do", 10.8, 11.4),
+        ("ban_do", 10.8, 11.4),
         ("ghe", 14.9, 5.8),
         ("ghe", 18.3, 5.8),
         ("ghe", 14, 10.2),
@@ -460,7 +402,7 @@ tiem(
         ("ghe_dua", 6.2, 7.8),
         ("ghe_dua", 9.8, 7.8),
         ("ke_sach3", 13, 4),
-        ("giuong_tim", 14.6, 9.6) if False else ("tu_ao", 14.4, 8),
+        ("tu_ao", 14.4, 8),
         ("dong_ho", 6, 2),
         ("tranh2", 10, 2),
         ("cay_canh", 1.3, 10.6),
@@ -483,7 +425,7 @@ tiem(
         ("ke_sach3", 19, 4),
         ("ke_sach3", 19, 7.6),
         ("quay3_vua", 5, 6.4),
-        ("bang_den", 14.4, 2.2) if False else ("bang_den", 13.6, 2.1),
+        ("bang_den", 13.6, 2.1),
         ("ban3_vua", 13.4, 8),
         ("ban3_vua", 13.4, 11),
         ("ghe", 11.4, 8),
@@ -525,7 +467,7 @@ tiem(
         ("giuong_benh", 16.6, 7.4),
         ("ban_viet", 10.6, 8),
         ("ghe", 12.2, 7.8),
-        ("ghe_dai_", 4, 10) if False else ("ghe", 3.4, 9.8),
+        ("ghe", 3.4, 9.8),
         ("ghe", 5, 9.8),
         ("cay_canh", 16.6, 10.6),
         ("dong_ho", 7.2, 2),
@@ -553,7 +495,7 @@ tiem(
         ("quay_thu", 6, 6),
         ("ke_thu3", 10, 4),
         ("ke_thu2", 4, 4),
-        ("tranh", 9.8, 1.6) if False else ("dong_ho", 8, 2),
+        ("dong_ho", 8, 2),
         ("ban_viet", 10.4, 8.6),
         ("cay_canh", 1.3, 9.6),
     ],
@@ -595,7 +537,7 @@ tiem(
         ("ke_vai3", 15.4, 4),
         ("ban_may", 14, 8),
         ("quay3_do", 5.4, 8.6),
-        ("ke_vai2", 8.6, 9.6) if False else ("nong_tam", 9.6, 9.6),
+        ("nong_tam", 9.6, 9.6),
         ("nong_tam", 11.8, 10.4),
         ("ghe", 15.9, 7.8),
         ("tranh2", 8, 1.8),
@@ -604,7 +546,7 @@ tiem(
     dict(
         quay=(5.4, 7.2),
         khach=(5.4, 9.6, "len"),
-        det1=(3.6, 6, "phai") if False else (5, 5.8, "len"),
+        det1=(5, 5.8, "len"),
         det2=(9, 5.8, "len"),
         to=(12, 5.7, "len"),
         may=(15.9, 7.6, "trai"),
@@ -665,7 +607,7 @@ tiem(
         ("cay_canh", 1.4, 12.6),
         ("cay_canh", 22.6, 12.6),
         ("guong", 17.6, 2.2),
-        ("ban_boi", 5, 10) if False else ("ban1_do", 5, 9.6),
+        ("ban1_do", 5, 9.6),
         ("den_treo", 10.4, 1.6),
         ("den_treo", 13.6, 1.6),
     ],
@@ -936,7 +878,7 @@ tiem(
         ("ke_an", 8.4, 4),
         ("ban_ve", 11, 7),
         ("ghe", 9.2, 6.8),
-        ("to_ong_", 12, 4) if False else ("chum_to", 12.6, 4),
+        ("chum_to", 12.6, 4),
         ("chum_to", 11.4, 4),
         ("cay_canh", 1.3, 9.6),
         ("cay_canh", 12.6, 9.6),
@@ -1001,8 +943,8 @@ tiem(
         ("ban_tra", 11, 8),
         ("ghe", 9.4, 7.8),
         ("ghe", 12.6, 7.8),
-        ("nong_tam", 3.4, 9.6) if False else ("cay_canh", 1.3, 9.6),
-        ("tranh2", 8, 1.6) if False else ("lich", 7.4, 1.9),
+        ("cay_canh", 1.3, 9.6),
+        ("lich", 7.4, 1.9),
     ],
     dict(
         quay=(5.6, 4.6),
@@ -1026,10 +968,10 @@ tiem(
         ("ban_an", 7, 7),
         ("ghe", 5.2, 6.8),
         ("ghe", 8.8, 6.8),
-        ("be_ren", 9, 4.4) if False else ("cui", 8.6, 4),
+        ("cui", 8.6, 4),
         ("cui", 9.8, 4.2),
         ("giuong_luc", 12.4, 5.6),
-        ("ke_lo2", 11.6, 9.6) if False else ("chum_to", 12.4, 9.4),
+        ("chum_to", 12.4, 9.4),
         ("cay_canh", 1.3, 9.6),
     ],
     dict(quay=(7, 5.4), khach=(7, 8.2, "len"), ghe1=(5.2, 6.6, "phai"), ghe2=(8.8, 6.6, "trai")),
@@ -1052,7 +994,7 @@ tiem(
         ("ghe", 9.2, 8.2),
         ("ghe", 12.8, 8.2),
         ("chum_to", 13.6, 4),
-        ("bang_den", 7.4, 2) if False else ("dong_ho", 7.4, 2),
+        ("dong_ho", 7.4, 2),
         ("cay_canh", 1.3, 9.6),
     ],
     dict(quay=(6, 4.6), khach=(6, 6.9, "len"), ghe1=(9.2, 8, "phai"), ghe2=(12.8, 8, "trai"), ky_luc=(9.4, 5, "len")),
@@ -1096,7 +1038,7 @@ phong(
         ("den_treo", 4, 1.6),
         ("den_treo", 12, 1.6),
         ("tranh2", 8, 1.9),
-        ("ke_an", 14, 9.6) if False else ("chum_to", 14.4, 9.4),
+        ("chum_to", 14.4, 9.4),
         ("cay_canh", 1.4, 10.4),
     ],
     dict(
@@ -1139,14 +1081,16 @@ for id_, ten_ in (("mo_thac", "Mỏ Thác"), ("mo_ho", "Mỏ Hồ")):
 if __name__ == "__main__":
     d = "../assets/ban_do"
     os.makedirs(d, exist_ok=True)
-    for n in sys.argv[1:] or RM:
+    for n in [n for n in sys.argv[1:] if n != "chan"] or RM:
         p, j = RM[n]
         luu_png(p.a, f"{d}/{n}.png")
-        json.dump(j, open(f"{d}/{n}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        j and json.dump(j, open(f"{d}/{n}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     X = Pix("#000000", w=1290, h=1330)
     x = y = 0
     hh = 0
     for n, (p, j) in RM.items():
+        if not j:
+            continue
         q = Pix(w=p.w, h=p.h)
         q.a[:] = p.a
         for v in sorted(j["vat"], key=lambda v: (0 if len(v) > 3 else 1, v[2] + ND[v[0]].shape[0])):

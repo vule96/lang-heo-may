@@ -107,6 +107,7 @@ type Game struct {
 	msg      []note
 	parts    particles
 	lamp     lamps
+	bugs     swarm
 	airKey   tint
 	airLut   *[3][256]uint8
 	said     []string // lines heard lately

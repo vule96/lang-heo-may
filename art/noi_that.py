@@ -809,9 +809,7 @@ N["quay_gom"] = quay(48, "vua", ("chum",))
 N["quay_qua"] = quay(48, "luc", ("cam", "trai_man"))
 N["quay_ca"] = quay(48, "xanh", ("ca_chep", "ca_loc"))
 N["ke_hat"] = (
-    tu(48, 2, [[f"x{i}" for i in ()], ()], "sang")
-    if False
-    else tu(48, 2, [("cu_cai", "khoai_tay", "bap_cai"), ("dua_leo", "dau_tay", "su_hao")])
+    tu(48, 2, [("cu_cai", "khoai_tay", "bap_cai"), ("dua_leo", "dau_tay", "su_hao")])
 )
 N["ke_do"] = tu(48, 2, [("gui_may", "phan_u", "binh_tuoi"), ("go", "chum", "da")])
 N["ke_an"] = tu(48, 2, [("com_nam", "banh_ran", "mat_ong"), ("tra_kho", "trung", "sua_bo")])
@@ -822,7 +820,7 @@ for i, w in ((2, 32), (3, 48)):
     N[f"ke_thu{i}"] = tu(w, 2, [hang_thu], "luc")
 N["ke_ruou"] = tu(48, 2, [("ruou_nep", "ruou_nep", "ruou_nep"), ("mat_ong", "ruou_nep", "mat_ong")], "dam")
 N["ke_gom"] = tu(
-    48, 2, [("chum", "chau_", "chum") if False else ("chum", "chum", "chum"), ("tra_kho", "chum", "tra_kho")], "vua"
+    48, 2, [("chum", "chum", "chum"), ("tra_kho", "chum", "tra_kho")], "vua"
 )
 N["ke_dung_cu"] = tu(48, 2, [("cuoc", "riu", "bua"), ("liem", "can_cau", "cuoc")], "dam")
 N["ke_ca"] = tu(48, 2, [("ca_chep", "vo_so", "ca_loc"), ("can_cau", "ngoc_trai", "vo_so")], "xanh")
@@ -861,7 +859,7 @@ t_.dan(a_, 0, 22)
 t_.B(10, 2, 28, 22, "#c8463c", "#5c2433")
 t_.B(14, 5, 20, 16, "#ffe9a8", "#8a5a1c")
 t_.dan(ND["bat_huong"], 16, 17)
-[t_.dan(S["chau"] if False else VAT["hong_do"], x, 12) for x in (0, 33)]
+[t_.dan(VAT["hong_do"], x, 12) for x in (0, 33)]
 N["ban_tho"] = t_.a
 N["tu_thuoc"] = tu(48, 1, [hang_lo], "vua", 48)
 q_ = N["tu_thuoc"]
@@ -896,6 +894,55 @@ N["cui_nho"] = VT["cui"]
 N["tui_len"] = VAT["len_cuu"]
 N["luoi_treo"] = VT["chai_luoi"]
 N["den_treo"] = (lambda b: (den_long(b, 1, 4), b.a)[1])(Be(9, 18))
+N["ghe_dai"] = VT["ghe_dai"]
+
+
+def be_nuoc():
+    """A stone basin of water: the greenhouse has one."""
+    b = Be(34, 22)
+    b.B(0, 4, 34, 17, "#a09cb0", "#4e4c68")
+    b.B(0, 0, 34, 11, "#c8c4d2", "#4e4c68")
+    b.B(3, 2, 28, 7, "#5cb4ee", "#34588c")
+    b.R(4, 3, 26, 1, "#a8dcff")
+    b.R(8, 5, 6, 1, "#d8f2ff")
+    b.R(20, 6, 7, 1, "#d8f2ff")
+    b.R(1, 11, 32, 1, "#ece8f4")
+    for x in (9, 17, 25):
+        b.R(x, 12, 1, 8, "#7c788e")
+    b.R(1, 16, 32, 1, "#7c788e")
+    return b.a
+
+
+def bon_tam():
+    """The wooden tub of the bathroom, with a stool, a towel and a petal or two."""
+    b = Be(42, 28)
+    yy, xx = np.mgrid[0:28, 0:42]
+    el = lambda cx, cy, rx, ry: ((xx - cx + 0.5) / rx) ** 2 + ((yy - cy + 0.5) / ry) ** 2 <= 1
+    body = (el(17, 9, 17, 8) | el(17, 19, 16, 8)) | ((yy >= 9) & (yy < 19) & (np.abs(xx - 17 + 0.5) < 16.6))
+    b.put(body, "#c98348")
+    for x in range(1, 34, 5):
+        b.put(body & (xx == x) & (yy > 10), "#8a5236")
+        b.put(body & (xx == x + 1) & (yy > 10), "#e8b074")
+    for y in (17, 23):
+        b.put(body & (yy == y), "#6c6c88")
+        b.put(body & (yy == y - 1), "#b8b4c8")
+    b.put(nb(body) & ~body | (body & ~sh(body, 0, -1)), "#5a352c")
+    b.put(el(17, 9, 16, 7), "#e8b074")
+    b.put(el(17, 9, 14, 5.4), "#5a352c")
+    b.put(el(17, 9.6, 13.4, 4.6), "#7cc8f0")
+    b.R(9, 8, 8, 1, "#d8f2ff")
+    b.R(18, 11, 7, 1, "#d8f2ff")
+    for x, y, c in ((12, 10, "#f48eb0"), (20, 8, "#f48eb0"), (24, 10, "#ffc4d4")):
+        b.R(x, y, 2, 1, c)
+    b.B(33, 17, 9, 4, "#d9985e")  # stool and towel
+    b.R(34, 21, 2, 6, "#5a352c")
+    b.R(39, 21, 2, 6, "#5a352c")
+    b.B(34, 13, 7, 5, "#ffffff", "#8a7a88")
+    b.R(35, 15, 5, 1, "#f48eb0")
+    return b.a
+
+
+N["be_nuoc"], N["bon_tam"] = be_nuoc(), bon_tam()
 if __name__ == "__main__":
     p = Pix("#e8c898", w=760, h=560)
     x = y = 5

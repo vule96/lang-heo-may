@@ -2,6 +2,7 @@
 //
 //	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
+//	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 dem=nha:1 ham=mo_thac:30   what the farm has come to
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
 //	xuong choi ngay=360 luong=6 seed=1                                         the bot farms for so many days
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
@@ -145,6 +146,30 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	if m["field"] != "" {
 		demoField(db, s)
 	}
+	pairs := func(k string, f func(id string, n int)) { // key=a:1+b:2
+		for _, q := range strings.FieldsFunc(m[k], func(r rune) bool { return r == '+' }) {
+			i := strings.LastIndex(q, ":")
+			n, err := strconv.Atoi(q[i+1:])
+			if err != nil {
+				log.Fatal(k, ": ", q)
+			}
+			f(q[:i], n)
+		}
+	}
+	s.Money = num(m, "tien", s.Money)
+	pairs("dem", func(id string, n int) { s.Count[id] = n })
+	pairs("bac", func(id string, n int) { s.Tools[id] = n })
+	pairs("ao", func(id string, n int) { s.Pond[id] = n })
+	for _, id := range strings.Fields(strings.ReplaceAll(m["xay"], "+", " ")) {
+		for _, p := range db.Projects {
+			if p.ID == id {
+				s.Raise(p)
+			}
+		}
+	}
+	if m["tho"] != "" {
+		s.Job = &sim.Job{ID: m["tho"], End: s.Day + 3}
+	}
 	g.Farm(s)
 	g.Set.Zoom = num(m, "zoom", 0)
 	if m["map"] != "" {
@@ -154,6 +179,10 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 			g.W.Me.X = v * 16
 			g.W.Me.Y = float64(num(m, "y", 10) * 16)
 		}
+	}
+	if mine, n, ok := strings.Cut(m["ham"], ":"); ok {
+		k, _ := strconv.Atoi(n)
+		g.W.Enter(s.Descend(mine, k))
 	}
 	if m["scene"] == "" {
 		m["scene"] = "play"

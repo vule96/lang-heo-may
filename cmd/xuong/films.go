@@ -7,7 +7,21 @@ import (
 )
 
 // films are the scripts, by name.
-var films = map[string]func(*film){"mo_dau": opening, "chang1": stage1}
+var films = map[string]func(*film){"mo_dau": opening, "chang1": stage1, "cau": angling}
+
+// angling is a morning with the rod: to look at it.
+func angling(f *film) {
+	g := f.G
+	g.Begin("Vũ", "Heo May", 0, 7)
+	g.S.Add("can_cau", 1, 0)
+	g.S.Tools["can_cau"] = 1
+	f.at(12, 900, "nang", "ben_thuyen", "mui_cau")
+	g.Set.Zoom = 2
+	for range 4 {
+		f.Cast(70)
+		f.Wait(30)
+	}
+}
 
 // opening is only the first scene: to look at it.
 func opening(f *film) {

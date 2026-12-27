@@ -1,4 +1,5 @@
 [
+  {"id": "ban_vua", "ten": "Bàn gỗ cũ", "hinh": "p/ban_vua", "gia": 260},
   {"id": "ban_tre", "ten": "Bàn tre", "hinh": "p/ban_tre", "gia": 320},
   {"id": "ban_sang", "ten": "Bàn gỗ sồi", "hinh": "p/ban_sang", "gia": 480},
   {"id": "ban_do", "ten": "Bàn sơn đỏ", "hinh": "p/ban_do", "gia": 480},
@@ -10,7 +11,7 @@
   {"id": "ban_ve", "ten": "Giá vẽ", "hinh": "p/ban_ve", "gia": 780},
   {"id": "ghe", "ten": "Ghế đẩu", "hinh": "p/ghe", "gia": 90},
   {"id": "ghe_dua", "ten": "Ghế dựa", "hinh": "p/ghe_dua", "gia": 220},
-  {"id": "ghe_dai", "ten": "Ghế dài", "hinh": "v/ghe_dai", "gia": 260},
+  {"id": "ghe_dai", "ten": "Ghế dài", "hinh": "p/ghe_dai", "gia": 260},
   {"id": "ke_sach2", "ten": "Kệ sách nhỏ", "hinh": "p/ke_sach2", "gia": 1200},
   {"id": "ke_sach3", "ten": "Kệ sách lớn", "hinh": "p/ke_sach3", "gia": 1900},
   {"id": "ke_gom", "ten": "Kệ gốm", "hinh": "p/ke_gom", "gia": 1600},
@@ -35,5 +36,7 @@
   {"id": "tham_do", "ten": "Thảm đỏ", "hinh": "p/tham_do", "gia": 540, "kieu": "tham"},
   {"id": "tham_xanh", "ten": "Thảm xanh", "hinh": "p/tham_xanh", "gia": 540, "kieu": "tham"},
   {"id": "tham_luc", "ten": "Thảm lục", "hinh": "p/tham_luc", "gia": 540, "kieu": "tham"},
-  {"id": "tham_vang", "ten": "Thảm vàng", "hinh": "p/tham_vang", "gia": 540, "kieu": "tham"}
+  {"id": "tham_vang", "ten": "Thảm vàng", "hinh": "p/tham_vang", "gia": 540, "kieu": "tham"},
+  {"id": "chum_to", "ten": "Chum sành", "hinh": "p/chum_to", "gia": 0},
+  {"id": "bon_tam", "ten": "Bồn tắm gỗ", "hinh": "p/bon_tam", "gia": 0}
 ]

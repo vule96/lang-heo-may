@@ -17,8 +17,9 @@
   ],
   "nhom": [
     {"ten": "Hạt giống", "do": ["@hat"]},
+    {"ten": "Đồ nấu", "do": ["gao", "bot", "duong", "gia_vi", "dau_an", "dua_nao", "bun", "dau_phu", "thit_heo"]},
     {"ten": "Đồ ăn", "do": ["com_nam", "banh_ran", "tra_kho", "khoai_nuong"]},
-    {"ten": "Đồ dùng", "do": ["phan_u", "rao", "gui_may", "gui_song"]}
+    {"ten": "Đồ dùng", "do": ["phan_u", "rao", "rao_tre", "rao_da", "vot", "gui_may", "gui_song", "bep_chao", "bep_lo", "bep_xay"]}
   ]
  },
  {
@@ -33,7 +34,8 @@
     "Hôm nay có món mới, nếm rồi hẵng trả tiền."
   ],
   "nhom": [
-    {"ten": "Món ăn", "do": ["ca_kho", "ca_nuong", "khoai_nuong", "com_nam"]},
+    {"ten": "Món mặn", "do": ["ca_kho", "ca_nuong", "canh_chua", "bun_ca", "pho_nam", "banh_xeo", "goi_cuon", "com_nam"]},
+    {"ten": "Quà bánh", "do": ["khoai_nuong", "xoi_dau_xanh", "che_dau_xanh", "che_bi_do"]},
     {"ten": "Thức uống", "do": ["tra_kho", "ruou_nep"]}
   ]
  },
@@ -77,14 +79,24 @@
   "ten": "Lò rèn",
   "nguoi": ["chu_de", "nhien"],
   "mo": [900, 1600],
-  "nghi": [3]
+  "nghi": [3],
+  "chao": [
+    "Lò đang đỏ. Có quặng thì đưa đây, có chuyện thì nói lẹ.",
+    "Đồ cùn thì mài, đồ non thì rèn lại. {Ban} mang món gì tới?",
+    "Sắt nóng không đợi ai. {Ban} cần gì?"
+  ]
  },
  {
   "id": "xuong_moc",
   "ten": "Xưởng mộc",
   "nguoi": ["chu_xoan", "kien"],
   "mo": [900, 1700],
-  "nghi": [2]
+  "nghi": [2],
+  "chao": [
+    "Đo hai lần, cưa một lần. {Ban} tính dựng cái gì nào?",
+    "Nhà ông Lành ngày xưa cũng tay {toi} dựng đấy. Giờ nới thêm gian cho {ban} chứ?",
+    "Gỗ mới về, thơm nức. Coi bàn ghế hay bàn chuyện xây nhà?"
+  ]
  },
  {
   "id": "trai_ga",
@@ -105,7 +117,15 @@
   "ten": "Phòng khám",
   "nguoi": ["thien", "co_cuc"],
   "mo": [800, 1600],
-  "nghi": [2]
+  "nghi": [2],
+  "chao": [
+    "Thấy mệt thì nghỉ, đừng thấy mệt mới mua thuốc.",
+    "Thuốc chỉ đỡ được hôm nay. Ngủ sớm mới đỡ được cả mùa.",
+    "Trong người thế nào? Cần thuốc bổ hay chỉ cần ngồi nghỉ một lát?"
+  ],
+  "nhom": [
+    {"ten": "Thuốc", "do": ["dau_gio", "thuoc_bo", "sam_vien"]}
+  ]
  },
  {
   "id": "thu_vien",
@@ -126,7 +146,14 @@
   "ten": "Lò gốm",
   "nguoi": ["chu_nung"],
   "mo": [900, 1600],
-  "nghi": [3]
+  "nghi": [3],
+  "chao": [
+    "Chum này {toi} nung ba ngày ba đêm. Gõ thử đi, kêu như chuông.",
+    "Dưa muối chum sành mới giòn. Chum nhựa thì thôi, đừng nhắc với {toi}."
+  ],
+  "nhom": [
+    {"ten": "Chum vại", "do": ["chum_sanh"]}
+  ]
  },
  {
   "id": "tiem_toc",
@@ -147,7 +174,14 @@
   "ten": "Nhà ông Chài",
   "nguoi": ["ong_chai"],
   "mo": [700, 1500],
-  "nghi": []
+  "nghi": [],
+  "chao": [
+    "Cá với người giống nhau, vội là hỏng. {Ban} cần gì?",
+    "Bảng kỷ lục treo bên kia. Có con nào to hơn thì vác lại đây {toi} đo cho."
+  ],
+  "nhom": [
+    {"ten": "Đồ nuôi cá", "do": ["cam_ca"]}
+  ]
  },
  {
   "id": "lai_xa",

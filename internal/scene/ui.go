@@ -320,6 +320,60 @@ func (p *Pen) Button(x, y, w, h int, s string, on bool) {
 	p.Flat(s, x+w/2, y+(h-7)/2, ink, gfx.Center)
 }
 
+// RedButton is the big button that does the thing.
+func (p *Pen) RedButton(x, y, w, h int, s string) {
+	p.Shade(x+1, y+4, w, h, night, 76)
+	p.Fill(x, y, w, h, gfx.RGB(0x8f2f38))
+	p.Fill(x+1, y+1, w-2, h-2, gfx.RGB(0xee4e40))
+	p.Fill(x+1, y+1, w-2, 2, gfx.RGB(0xff9a80))
+	p.Fill(x+1, y+h-6, w-2, 5, gfx.RGB(0xc23a3c))
+	p.Text(p.A.F, s, x+w/2, y+(h-9)/2, gfx.Style{Col: white, Shadow: gfx.RGB(0x8f2f38), Al: gfx.Center})
+}
+
+// Tab is one of the ears over a list; it returns its width.
+func (p *Pen) Tab(x, y int, s string, on bool) int {
+	w := p.A.F.Width(s) + 16
+	e, f, c, sd := edge, gfx.RGB(0xefdcb0), sub, gfx.Color(0)
+	if on {
+		e, f, c, sd = gfx.RGB(0x4a9a44), gfx.RGB(0x6cc050), white, gfx.RGB(0x2a7a42)
+	}
+	p.Fill(x, y, w, 16, e)
+	p.Fill(x+1, y+1, w-2, 15, f)
+	p.Text(p.A.F, s, x+8, y+6, gfx.Style{Col: c, Shadow: sd})
+	return w
+}
+
+// Row is the paper under one line of a two-column list, 32 high.
+func (p *Pen) Row(x, y, w int, sel bool) {
+	e, f := edge, paper
+	if sel {
+		e, f = gfx.RGB(0xe0862e), gold
+	}
+	p.Fill(x+1, y, w-2, 32, e)
+	p.Fill(x, y+1, w, 30, e)
+	p.Fill(x+1, y+1, w-2, 30, f)
+	if sel {
+		p.Frame(x-1, y-1, w+2, 34, gfx.RGB(0xa34a24))
+	}
+}
+
+// Scroll shows how far down a list one is; nothing when all of it fits.
+func (p *Pen) Scroll(x, y, h, top, shown, rows int) {
+	if rows <= shown {
+		return
+	}
+	p.Fill(x, y, 3, h, line)
+	p.Fill(x, y+h*top/rows, 3, max(4, h*shown/rows), gfx.RGB(0x4a9a44))
+}
+
+// Fit draws a sprite in the middle of a square, made smaller when it is too large.
+func (p *Pen) Fit(s gfx.Sprite, x, y, n int) {
+	if n -= 2; s.W > n || s.H > n {
+		s = p.A.Small(s, n)
+	}
+	p.Draw(s, x+1+(n-s.W)/2, y+1+(n-s.H+1)/2)
+}
+
 // Hearts draws n of ten doubled hearts.
 func (p *Pen) Hearts(x, y, n int) {
 	a, b := p.A.Big("tim", p.A.S("u/tim")), p.A.Big("timtrong", p.A.S("u/timtrong"))
@@ -330,6 +384,17 @@ func (p *Pen) Hearts(x, y, n int) {
 		}
 		p.Draw(s, x+i*12, y)
 	}
+}
+
+// caption is one line of help at the foot of the screen.
+func (g *Game) caption(s string) {
+	if s == "" {
+		return
+	}
+	w := g.A.F.Width(s) + 26
+	g.P.Shade(322-w/2, 335, w-2, 19, night, 86)
+	g.P.Plate(320-w/2, 332, w, 20, gfx.RGB(0xf0c050), fill, gfx.RGB(0x8a5a1c))
+	g.P.TC(s, 320, 339, ink)
 }
 
 // Xu writes money with dots: 1.234.567.

@@ -147,7 +147,7 @@ func (t *title) open(g *Game, i int) {
 		}
 		g.S, g.Slot = s, i
 		g.W = world.New(g.DB, s)
-		g.W.Place(g.home(), "giuong")
+		g.W.Place(g.S.House(), "giuong")
 		g.Reset(newPlay())
 		g.wake()
 	})

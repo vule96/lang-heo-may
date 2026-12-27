@@ -240,3 +240,45 @@ func TestThingsLieAboutInEverySeason(t *testing.T) {
 		}
 	}
 }
+
+// Everything that comes with the house must find its place, whatever the order of building, and leave the ways free.
+func TestRooms(t *testing.T) {
+	db := farm(t).db
+	project := func(id string) *data.Project {
+		for _, p := range db.Projects {
+			if p.ID == id {
+				return p
+			}
+		}
+		t.Fatal(id)
+		return nil
+	}
+	for _, order := range [][]string{{"nha2", "nha3", "nha4", "phong_tam"}, {"nha2", "phong_tam", "nha3", "nha4"}} {
+		s := New(db, "Vũ", "Thử", 1)
+		for _, id := range append([]string{"nha1"}, order...) {
+			if id != "nha1" {
+				s.Raise(project(id))
+			}
+			for i, p := range s.Rooms {
+				if p.Out {
+					t.Errorf("%v: after %s the %s stays outside: %s", order, id, p.ID, s.CanStand(db.Furn[p.ID], p.X, p.Y, i))
+				}
+			}
+		}
+		if why := s.Put(1, 40, 64); why == "" {
+			t.Error("a table stands in the wall")
+		}
+	}
+	s := New(db, "Vũ", "Thử", 1)
+	s.Rooms = nil
+	n := 0
+	for x := 12; x < 176; x += 26 { // stools across the whole room must be refused before they shut the way
+		s.Rooms = append(s.Rooms, Placed{ID: "ban_vua", Out: true})
+		if s.Put(len(s.Rooms)-1, x, 120) != "" {
+			n++
+		}
+	}
+	if n == 0 {
+		t.Error("a wall of tables shuts the player off from his bed")
+	}
+}

@@ -138,6 +138,11 @@ type Project struct {
 	Days  int    `json:"ngay"`
 	After string `json:"can"`
 	Desc  string `json:"mo_ta"`
+	Given bool   `json:"san"` // stands from the first day
+	Set   []struct {
+		ID   string  `json:"i"`
+		X, Y float64 // middle and foot, in tiles
+	} `json:"bay"` // furniture that comes with it
 }
 
 type Furniture struct {
@@ -146,7 +151,18 @@ type Furniture struct {
 	Pic  string `json:"hinh"`
 	Cost int    `json:"gia"`
 	Kind string `json:"kieu"` // "" stands, tuong hangs on the wall, tham lies on the floor
+	W, H int    `json:"-"`    // size of the picture
 }
+
+// Coat is a colour for the walls, the floor or the roof of the house.
+type Coat struct {
+	Code string `json:"ma"` // for art/phong.py and art/nha_minh.py
+	Name string `json:"ten"`
+	Cost int    `json:"gia"`
+}
+
+// CoatKinds are the three lists of mau_nha.json in the order the state counts them.
+var CoatKinds = [3]string{"tuong", "san", "mai"}
 
 // Lode is a row of a mine's table: thing, first floor, last floor, weight.
 type Lode struct {
@@ -200,7 +216,7 @@ func (d *DB) work() error {
 		Names  map[string]string   `json:"ten_nhom"`
 		Dishes []*Dish             `json:"mon"`
 	}
-	for name, v := range map[string]any{"bac_dung_cu": &d.Tiers, "ca": &d.FishL, "con_trung": &d.BugL, "hai_luom": &d.Forage, "mon_an": &food, "do_u": &d.Brews, "trang_suc": &d.JewelL, "cong_trinh": &d.Projects, "noi_that": &d.FurnL, "ham_mo": &d.Mines} {
+	for name, v := range map[string]any{"bac_dung_cu": &d.Tiers, "ca": &d.FishL, "con_trung": &d.BugL, "hai_luom": &d.Forage, "mon_an": &food, "do_u": &d.Brews, "trang_suc": &d.JewelL, "cong_trinh": &d.Projects, "noi_that": &d.FurnL, "ham_mo": &d.Mines, "mau_nha": &d.Coats} {
 		if err := read(d.FS, "data/"+name+".json", v); err != nil {
 			return err
 		}
@@ -234,8 +250,13 @@ func (d *DB) work() error {
 		j.Order = keysOf(j.Needs)
 		add(&Item{ID: j.ID, Name: j.Name, Kind: "trang_suc", Price: j.Price, Desc: j.Desc})
 	}
+	var pics map[string][4]int
+	if err := read(d.FS, "assets/hinh.json", &pics); err != nil {
+		return err
+	}
 	for _, f := range d.FurnL {
 		d.Furn[f.ID] = f
+		f.W, f.H = pics[f.Pic][2], pics[f.Pic][3]
 	}
 	// a tool has a face for every tier
 	for _, i := range d.Items {
@@ -340,6 +361,18 @@ func (d *DB) checkWork(add func(string, ...any)) {
 	for _, j := range d.JewelL {
 		for _, n := range j.Order {
 			thing("trang_suc "+j.ID, n)
+		}
+	}
+	for _, p := range d.Projects {
+		for _, q := range p.Set {
+			if d.Furn[q.ID] == nil {
+				add("cong_trinh %s: no furniture %q", p.ID, q.ID)
+			}
+		}
+	}
+	for _, f := range d.FurnL {
+		if f.W == 0 {
+			add("noi_that %s: no picture %q", f.ID, f.Pic)
 		}
 	}
 	for k, m := range d.Mines {

@@ -32,7 +32,17 @@ func init() {
 	spots = map[string][]act{
 		"nong_trai": {well,
 			{"thung", 14, say("Thùng gửi bán"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newBag(g, bagShip)) }},
-			{"homthu", 10, say("Xem hộp thư"), func(g *Game, _ *play) { g.letters() }}},
+			{"homthu", 10, say("Xem hộp thư"), func(g *Game, _ *play) { g.letters() }},
+			{"ao", 14, func(g *Game) string {
+				if st := g.S.Bag[g.walker().slot]; st.ID == "can_cau" {
+					return "" // the rod knows better
+				}
+				return "Xem ao cá"
+			}, func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&pond{}) }}},
+		"nha_kinh": {well},
+		"nha_chai": {{"ky_luc", 12, say("Xem kỷ lục cá"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&records{}) }}},
+		"mo_thac":  {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_thac") }}},
+		"mo_ho":    {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_ho") }}},
 		"xom_tren": {well}, "lang_giua": {well, board}, "xom_nghe": {board},
 		"nui":      {{"suoi_nong", 20, say("Ngâm suối nóng"), func(g *Game, _ *play) { g.bathe() }}},
 		"den_lang": {{"le", 12, say("Thắp hương"), func(g *Game, _ *play) { g.pray() }}},
@@ -49,11 +59,16 @@ func init() {
 		{"tivi", 10, say("Xem tivi"), func(g *Game, _ *play) { g.telly() }},
 		{"ruong", 10, say("Mở rương"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newBag(g, bagChest)) }},
 		{"lich", 8, say("Xem lịch"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newCalendar(g)) }},
+		{"bep", 10, say("Nấu ăn"), func(g *Game, _ *play) { cookbook(g) }},
+		{"tu_lanh", 10, say("Mở tủ lạnh"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(newBag(g, bagFridge)) }},
 	}
 	for _, n := range []string{"nha_minh", "nha_minh2", "nha_minh3", "nha_minh4"} {
 		spots[n] = home
 	}
 }
+
+// walker is the village scene at the bottom of the stack.
+func (g *Game) walker() *play { return g.stack[0].(*play) }
 
 // meet starts a conversation: at a counter in opening hours it offers the goods first.
 func (g *Game) meet(a *world.Actor) {
@@ -62,6 +77,9 @@ func (g *Game) meet(a *world.Actor) {
 	a.Dir = [4]world.Dir{world.Up, world.Down, world.Right, world.Left}[g.W.Me.Dir]
 	end := func() { a.Face = 0; a.Dir = g.W.Maps[a.Map].Places[a.Goal.Spot].Dir }
 	chat := func() {
+		if g.present(p, end) || g.lesson(p, end) {
+			return
+		}
 		l := g.Words(p)
 		if g.S.Greet(p) {
 			g.Snd.Play("quen")
@@ -75,8 +93,12 @@ func (g *Game) meet(a *world.Actor) {
 	if q := g.DB.Shops[p.ID]; q != nil { // a pedlar carries his shop with him
 		sh, counter = q, true
 	}
-	if sh == nil || len(sh.Groups) == 0 || !g.S.Open(sh) || !counter {
+	if sh == nil || !g.S.Open(sh) || !counter || len(sh.Hello) == 0 {
 		chat()
+		return
+	}
+	if f := trades[sh.ID]; f != nil {
+		f(g, p, sh.Hello[(g.S.Day+g.S.Count["talk"])%len(sh.Hello)], chat, end)
 		return
 	}
 	hi := sh.Hello[(g.S.Day+g.S.Count["talk"])%len(sh.Hello)]
@@ -95,6 +117,97 @@ func (g *Game) meet(a *world.Actor) {
 			end()
 		}
 	})
+}
+
+var (
+	forge   = []benchTab{{name: "Nâng dụng cụ", list: smith, shelf: []string{"bua", "than_da", "quang_dong", "riu", "quang_bac", "liem", "quang_vang"}}, {name: "Trang sức", list: jewels}}
+	joinery = []benchTab{{name: "Xây dựng", list: builds, shelf: []string{"go", "riu", "rao", "bua", "go", "rao_tre"}}, {name: "Nội thất", list: pieces}, {name: "Sơn nhà", list: coats}, {name: "Đồ dùng", list: goods("ruong_lim", "tu_lanh_lon", "kho_do")}}
+)
+
+// trades are the counters where things are made to order.
+var trades = map[string]func(g *Game, p *data.Person, hi string, chat, end func()){
+	"lo_ren": func(g *Game, p *data.Person, hi string, chat, end func()) {
+		if i, ok := g.S.Fetch(); ok { // a finished tool comes before everything else
+			g.S.Greet(p)
+			g.Snd.Play("vang")
+			w := g.walker()
+			w.lift, w.liftT = g.A.Item(i), 200
+			g.Say(p, "cuoi", i.Name+" của {ban} đây. Nhấc thử coi, vừa tay không?", end)
+			return
+		}
+		g.Ask(p, "", hi, []string{"Nâng dụng cụ", "Làm trang sức", "Nói chuyện chút", "Để sau"}, func(i int) {
+			switch i {
+			case 0, 1:
+				g.S.Greet(p)
+				g.Push(newBench(g, p, hi, end, i, forge...))
+			case 2:
+				chat()
+			default:
+				end()
+			}
+		})
+	},
+	"xuong_moc": func(g *Game, p *data.Person, hi string, chat, end func()) {
+		g.Ask(p, "", hi, []string{"Bàn việc xây dựng", "Xem nội thất", "Nói chuyện chút", "Để sau"}, func(i int) {
+			switch i {
+			case 0, 1:
+				g.S.Greet(p)
+				g.Push(newBench(g, p, hi, end, i, joinery...))
+			case 2:
+				chat()
+			default:
+				end()
+			}
+		})
+	},
+}
+
+// present is a thing somebody has kept for the newcomer and hands over once.
+func (g *Game) present(p *data.Person, end func()) bool {
+	q, ok := map[string]struct{ item, words string }{
+		"ong_chai": {"can_cau", "{Ban} là cháu ông Lành phải không? Cần này ông Lành gửi {toi} giữ từ hồi còn khỏe. Giờ trả lại đúng chủ. Đứng quay mặt ra nước, giữ nút cho lâu thì quăng xa."},
+	}[p.ID]
+	if !ok || g.S.Count["qua:"+q.item] > 0 {
+		return false
+	}
+	if g.S.Room(q.item, 0) == 0 {
+		g.Say(p, "", "{Toi} có món này để dành cho {ban}, mà túi {ban} đầy quá. Dọn bớt rồi quay lại nhé.", end)
+		return true
+	}
+	g.S.Count["qua:"+q.item] = 1
+	g.S.Add(q.item, 1, 0)
+	if q.item == "can_cau" {
+		g.S.Tools["can_cau"] = 0
+	}
+	g.S.Greet(p)
+	g.Say(p, "cuoi", q.words, func() {
+		i := g.S.Item(q.item)
+		w := g.walker()
+		w.lift, w.liftT = g.A.Item(i), 90
+		g.Snd.Play("vang")
+		g.Note("Nhận được "+data.Lower(i.Name)+"!", g.A.Item(i))
+		end()
+	})
+	return true
+}
+
+// lesson: whoever likes the player well enough teaches him a dish, one a day.
+func (g *Game) lesson(p *data.Person, end func()) bool {
+	d := g.S.Lesson(p)
+	if d == nil || g.S.Count["hoc"] == g.S.Day+1 {
+		return false
+	}
+	g.S.Count["hoc"] = g.S.Day + 1
+	g.S.Learn(d.ID)
+	g.S.Greet(p)
+	i := g.DB.Items[d.ID]
+	word := fmt.Sprintf(g.pickText("*day_nau"), data.Lower(d.Name))
+	g.Say(p, "cuoi", word, func() {
+		g.Snd.Play("quen")
+		g.Note("Học được món "+data.Lower(d.Name)+"!", g.A.Item(i))
+		end()
+	})
+	return true
 }
 
 // gift hands over one thing and shows how it was taken.
@@ -165,7 +278,7 @@ func (g *Game) faint() {
 		g.W.Morning()
 		t := "Tỉnh rồi à? Người ta khiêng cậu tới lúc nửa đêm đấy. Làm gì thì làm, thấy mệt là phải về."
 		if g.S.Storm() { // nobody can walk home today
-			g.W.Place(g.home(), "giuong")
+			g.W.Place(g.S.House(), "giuong")
 			t = "Tỉnh rồi à? Tôi đưa cậu về nhà trước khi bão tới. Hôm nay nằm yên đấy, tôi chạy về phòng khám đây."
 		} else {
 			g.W.Place("phong_kham", "giuong")
@@ -266,6 +379,19 @@ func (g *Game) bathe() {
 }
 
 func (g *Game) pray() {
+	if t, missing := g.S.Bless(); t != "" {
+		i := g.S.Item(t)
+		if missing > 0 {
+			g.Snd.Play("nguyen")
+			g.Tell(fmt.Sprintf("%s rung lên bần bật trước bàn thờ. Nó còn đòi thêm %d nhát nữa mới chịu buông.", i.Name, missing), nil)
+			return
+		}
+		g.Snd.Play("vang")
+		w := g.walker()
+		w.lift, w.liftT = g.A.Item(i), 200
+		g.Tell("Khói hương quấn quanh, lớp han đen bong ra từng mảng. Bên dưới là "+data.Lower(i.Name)+", sáng như trăng rằm, nhẹ như không.", nil)
+		return
+	}
 	if g.S.Count["le"] == g.S.Day+1 {
 		g.Tell("Nén hương lúc nãy còn chưa tàn.", nil)
 		return
@@ -295,8 +421,19 @@ func (g *Game) telly() {
 			l := g.DB.Texts["*meo_"+data.SeasonID[s.Season()]]
 			g.Tell("Mẹo nhà nông: "+l[s.Day%len(l)].Text, again)
 		case 2:
+			d := s.TVDish()
+			t := g.DB.Items[d.ID].Desc
 			l := g.DB.Texts["*bep"]
-			g.Tell("Vào bếp cùng cô Tám: "+l[s.Day/7%len(l)].Text, again)
+			if s.Knows(d.ID) {
+				g.Tell("Vào bếp cùng cô Tám: "+l[s.Day%len(l)].Text, again)
+				return
+			}
+			s.Learn(d.ID)
+			g.Tell("Vào bếp cùng cô Tám. Hôm nay làm món "+data.Lower(d.Name)+". "+t, func() {
+				g.Snd.Play("quen")
+				g.Note("Chép được món "+data.Lower(d.Name)+"!", g.A.Item(g.DB.Items[d.ID]))
+				again()
+			})
 		case 3:
 			l := g.DB.Texts["*tin"]
 			g.Tell("Tin trong làng: "+l[(s.Day*5+3)%len(l)].Text, again)

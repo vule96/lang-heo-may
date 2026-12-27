@@ -178,7 +178,7 @@ def dua(m, w=66, h=78):
         put(a, e <= 2.4, "#c0884c")
         put(a, np.hypot(xx - x + 1, yy - y + 1) <= 0.9, "#ecc088")
     z = a[..., 3] > 0
-    put(a, nb(z) & ~z, "#4e2c2c" if False else L[3])
+    put(a, nb(z) & ~z, L[3])
     return a
 
 
@@ -610,9 +610,7 @@ def chuong(w=132, h=104, c="do"):
 
 NHA["chuong_bo"] = (*chuong(), (5, 46))
 NHA["chuong_ngua"] = (
-    (*chuong(96, 88, "nau"), (5, 44))
-    if False
-    else (*nha_lang(w=88, roof="nau", wall="go", door=("mo", 0.5), wins=())[:2], (4, 39))
+    (*nha_lang(w=88, roof="nau", wall="go", door=("mo", 0.5), wins=())[:2], (4, 39))
 )
 NHA["chuong_ga_lon"] = (
     *nha_lang(w=112, straw=True, hr=34, wall="go", door=("mot", 0.5), wins=(0.2, 0.8), wink="song")[:2],

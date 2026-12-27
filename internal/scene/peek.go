@@ -1,15 +1,18 @@
 package scene
 
 import (
+	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"strconv"
 	"strings"
 )
 
 // Peek opens any screen by name, without playing up to it: for pictures and tests.
 //
 //	play  title  bag  ship  chest  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
+//	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
 	if name == "title" {
@@ -46,6 +49,33 @@ func (g *Game) Peek(what string) {
 		g.Say(g.DB.People[a[0]], a[1], a[2], nil)
 	case "cut":
 		g.Cut(arg, nil)
+	case "smith", "carpenter":
+		n, _ := strconv.Atoi(arg)
+		q := map[string]struct {
+			who  string
+			tabs []benchTab
+		}{"smith": {"chu_de", forge}, "carpenter": {"chu_xoan", joinery}}[name]
+		g.Push(newBench(g, g.DB.People[q.who], "Lò đang đỏ. Có quặng thì đưa đây, có chuyện thì nói lẹ.", nil, n, q.tabs...))
+	case "cook":
+		cookbook(g)
+	case "try":
+		g.Push(newTrial(g))
+	case "served":
+		cookbook(g)
+		g.Push(&served{id: arg, q: 2, tools: g.DB.Dish[arg].Tools, t: 60})
+	case "jars":
+		g.Push(&jars{})
+	case "attic":
+		g.Push(&attic{})
+	case "placing":
+		n, _ := strconv.Atoi(arg)
+		g.Push(newPlacing(g, n))
+	case "pond":
+		g.Push(&pond{})
+	case "records":
+		g.Push(&records{})
+	case "lift":
+		g.shaft(arg)
 	}
 }
 
@@ -54,7 +84,10 @@ type Glance struct {
 	Screen string
 	Picks  []string
 	Cur    int
-	Ready  bool // the words have all appeared
+	Ready  bool    // the words have all appeared
+	Rod    string  // while fishing: nem, doi (waiting), can (a bite), keo (the fight), xong
+	Line   float64 // tension of the line, and the middle of its safe zone
+	Safe   float64
 }
 
 func (g *Game) Look() Glance {
@@ -62,7 +95,15 @@ func (g *Game) Look() Glance {
 	case *title:
 		return Glance{Screen: "title"}
 	case *play:
-		return Glance{Screen: "play", Cur: t.slot, Ready: t.act == 0 && !g.Busy()}
+		q := Glance{Screen: "play", Cur: t.slot, Ready: t.act == 0 && t.hold == 0 && t.rod == nil && !g.Busy()}
+		if r := t.rod; r != nil {
+			q.Rod = [6]string{"nem", "nem", "doi", "can", "keo", "xong"}[r.stage]
+			if r.stage == fighting {
+				lo, hi := r.zone(min(g.S.Tools["can_cau"], data.Best))
+				q.Line, q.Safe = r.line, (lo+hi)/2
+			}
+		}
+		return q
 	case *talk:
 		q := Glance{Screen: "talk", Cur: t.cur, Ready: int(t.shown) >= t.full()}
 		if t.page == len(t.pages)-1 {
@@ -73,6 +114,12 @@ func (g *Game) Look() Glance {
 		q := Glance{Screen: "shop", Cur: t.cur, Ready: true}
 		for _, i := range t.goods {
 			q.Picks = append(q.Picks, i.Item.ID)
+		}
+		return q
+	case *bench:
+		q := Glance{Screen: "bench", Cur: t.cur, Ready: true}
+		for _, o := range t.all {
+			q.Picks = append(q.Picks, o.name)
 		}
 		return q
 	case *bag:

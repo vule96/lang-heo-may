@@ -37,10 +37,10 @@ const GlassX, GlassY, GlassW, GlassH = 2, 5, 15, 8
 
 // Plot of a map, nil where nothing can be ploughed.
 func (s *State) Plot(m string) *Plot {
-	switch m {
-	case "nong_trai":
+	switch {
+	case m == "nong_trai":
 		return &Plot{FieldX, FieldY, FieldW, FieldH, s.Tiles, false}
-	case "nha_kinh":
+	case m == "nha_kinh" && len(s.Glass) > 0:
 		return &Plot{GlassX, GlassY, GlassW, GlassH, s.Glass, true}
 	}
 	return nil
@@ -366,6 +366,9 @@ func (t *Tile) Grown() bool { return t.K == Sapling && t.Age >= fruitDays }
 func (s *State) grow() {
 	r := s.Rand()
 	for _, p := range []*Plot{s.Plot("nong_trai"), s.Plot("nha_kinh")} {
+		if p == nil {
+			continue
+		}
 		for i := range p.T {
 			t := &p.T[i]
 			switch {

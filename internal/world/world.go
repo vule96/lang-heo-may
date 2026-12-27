@@ -59,14 +59,15 @@ type Map struct {
 	Doors  []Door
 	Places map[string]Spot
 	Extra  func(x, y int) bool // moving obstacles in pixels: the field, things the player built
-	Stalls []Stall             // set up for today only
+	Stalls []Stall             // put up by hand: market stands, what the carpenters have built
+	Decks  []Box               // planks over water
 	folk   []Pt                // people standing still, for a path that leads round them
 }
 
-// Stall is a market stand: a picture and the ground it covers, in pixels.
+// Stall is a thing put up during the game: a picture, if it has one, and the ground it covers.
 type Stall struct {
 	Thing
-	Box [4]int // x, y, w, h
+	Box Box
 }
 
 func num(v any) int { f, _ := v.(float64); return int(f) }
@@ -109,15 +110,24 @@ func (m *Map) Freeze(on bool) {
 // Solid tells whether the pixel is inside something.
 func (m *Map) Solid(x, y int) bool {
 	cx, cy := x>>3, y>>3
-	if cx < 0 || cy < 0 || cx >= m.CW || cy >= m.CH || m.block[cy*m.CW+cx] {
+	if cx < 0 || cy < 0 || cx >= m.CW || cy >= m.CH || m.block[cy*m.CW+cx] && !m.deck(x, y) {
 		return true
 	}
 	return m.moving(x, y)
 }
 
+func (m *Map) deck(x, y int) bool {
+	for _, d := range m.Decks {
+		if d.has(x, y) {
+			return true
+		}
+	}
+	return false
+}
+
 func (m *Map) moving(x, y int) bool {
 	for _, s := range m.Stalls {
-		if b := s.Box; x >= b[0] && y >= b[1] && x < b[0]+b[2] && y < b[1]+b[3] {
+		if s.Box.has(x, y) {
 			return true
 		}
 	}
@@ -132,6 +142,9 @@ func (m *Map) Free(x, y float64) bool {
 
 // GroundAt is the letter of the ground under a pixel.
 func (m *Map) GroundAt(x, y int) byte {
+	if m.deck(x, y) {
+		return 'v'
+	}
 	x, y = x>>4, y>>4
 	if x < 0 || y < 0 || x >= m.W || y >= m.H {
 		return ' '
@@ -170,7 +183,7 @@ func (m *Map) Path(a, b Pt) []Pt {
 	}
 	ok := func(i int) bool {
 		x, y := i%m.CW, i/m.CW
-		if x+1 >= m.CW || m.block[i] || m.block[i+1] {
+		if x+1 >= m.CW || (m.block[i] || m.block[i+1]) && !m.deck(x*8+8, y*8+4) {
 			return false
 		}
 		for _, p := range m.folk {
@@ -308,6 +321,8 @@ type Actor struct {
 
 type World struct {
 	DB     *data.DB
+	Floor  *sim.Floor // the storey of a mine that the map "ham" shows
+	Bats   []*Bat
 	S      *sim.State
 	Maps   map[string]*Map
 	Me     Body
@@ -324,12 +339,17 @@ func New(db *data.DB, s *sim.State) *World {
 	for id, m := range db.Maps {
 		w.Maps[id] = open(m)
 	}
-	w.Maps["nong_trai"].Extra = func(x, y int) bool {
-		t := s.At(x>>4, y>>4)
-		if t == nil || !t.Solid() {
-			return false
+	for _, id := range []string{"nong_trai", "nha_kinh"} {
+		w.Maps[id].Extra = func(x, y int) bool {
+			t := s.Plot(id).At(x>>4, y>>4)
+			if t == nil || !t.Solid() {
+				return false
+			}
+			return t.K != sim.Sapling || abs(x&15-8) < 6 // only the trunk
 		}
-		return t.K != sim.Sapling || abs(x&15-8) < 6 // only the trunk
+	}
+	for _, id := range []string{"nha_minh", "nha_minh2", "nha_minh3", "nha_minh4"} {
+		w.Maps[id].Extra = s.Furnished
 	}
 	for _, p := range db.Folk {
 		a := &Actor{P: p, Speed: 1}
@@ -341,8 +361,8 @@ func New(db *data.DB, s *sim.State) *World {
 		w.Folk = append(w.Folk, a)
 		w.ByID[p.ID] = a
 	}
-	w.Place("nha_minh", "giuong")
 	w.Morning()
+	w.Place(s.House(), "giuong")
 	return w
 }
 
@@ -390,32 +410,39 @@ func (w *World) today(p *data.Person) []data.Stop {
 		}
 	}
 	for _, pl := range p.Plans {
-		if _, ok := fits(pl.When); !ok || !pl.More || best == nil {
-			continue
+		if _, ok := fits(pl.When); ok && pl.More && best != nil {
+			best = lay(best, pl.Stops, p.Home)
 		}
-		first, last := pl.Stops[0].Min, pl.Stops[len(pl.Stops)-1]
-		var o []data.Stop
-		back := data.Stop{Map: p.Home, Spot: "trong"}
-		for _, s := range best {
-			if s.Min < first {
-				o = append(o, s)
-			}
-			if s.Min <= last.Min {
-				back = s
-			}
-		}
-		o = append(o, pl.Stops...)
-		if last.Map == "" { // the outing is over: go on with the ordinary day
-			o[len(o)-1] = data.Stop{Min: last.Min, Map: back.Map, Spot: back.Spot}
-			for _, s := range best {
-				if s.Min > last.Min {
-					o = append(o, s)
-				}
-			}
-		}
-		best = o
+	}
+	if l := builders[p.ID]; l != nil && w.S.Job != nil && w.S.Weekday() != 2 {
+		best = lay(best, l, p.Home)
 	}
 	return best
+}
+
+// lay puts an outing over an ordinary day.
+func lay(day, out []data.Stop, home string) []data.Stop {
+	first, last := out[0].Min, out[len(out)-1]
+	var o []data.Stop
+	back := data.Stop{Map: home, Spot: "trong"}
+	for _, s := range day {
+		if s.Min < first {
+			o = append(o, s)
+		}
+		if s.Min <= last.Min {
+			back = s
+		}
+	}
+	o = append(o, out...)
+	if last.Map == "" { // the outing is over: go on with the ordinary day
+		o[len(o)-1] = data.Stop{Min: last.Min, Map: back.Map, Spot: back.Spot}
+		for _, s := range day {
+			if s.Min > last.Min {
+				o = append(o, s)
+			}
+		}
+	}
+	return o
 }
 
 // span reads a condition like d12-14: those days of any season.
@@ -452,6 +479,7 @@ func leaving(spot string) bool { return spot == "trong" || strings.HasPrefix(spo
 func (w *World) Morning() {
 	w.Maps["nui"].Freeze(w.S.Season() == 3)
 	w.stalls()
+	w.raise()
 	for _, a := range w.Folk {
 		w.days[a.P.Index] = w.today(a.P)
 	}
@@ -619,7 +647,7 @@ func (w *World) stalls() {
 	if w.S.Weekday() == 6 && !w.S.Storm() { // the pedlar's stand, left of where he waits
 		s := m.Places["xa"]
 		x, y := int(s.X)-46, int(s.Y)+4
-		m.Stalls = append(m.Stalls, Stall{Thing{"sap_vai", x - 29, y - 54, false}, [4]int{x - 28, y - 14, 56, 14}})
+		m.Stalls = append(m.Stalls, Stall{Thing{"sap_vai", x - 29, y - 54, false}, Box{x - 28, y - 14, 56, 14}})
 	}
 }
 
@@ -749,4 +777,27 @@ func (w *World) Move(dx, dy float64) bool {
 	b.Walk += d
 	b.Go = d > .01
 	return b.Go
+}
+
+// Water names what one fishes in at a pixel: song, ho, ao, thac, bien, or "" on dry land.
+func (m *Map) Water(x, y int) string {
+	in := func(a string) bool {
+		r, ok := m.Areas[a]
+		return ok && float64(x) >= r[0]*16 && float64(x) < (r[0]+r[2])*16 && float64(y) >= r[1]*16 && float64(y) < (r[1]+r[3])*16
+	}
+	switch m.GroundAt(x, y) {
+	case 'n':
+		return "bien"
+	case 'w':
+		switch {
+		case m.ID == "nong_trai" || in("ho_sen") || in("ao"):
+			return "ao"
+		case in("thac"):
+			return "thac"
+		case in("ho"):
+			return "ho"
+		}
+		return "song"
+	}
+	return ""
 }

@@ -39,7 +39,6 @@ def nong_trai():
     d.dat("homthu", 9.0, 12.6)
     d.dat("thung", 24.4, 13.0)
     d.dat("kho_rom", 46.0, 11.6, (34, 20))
-    d.dat("chau", 19.4, 11.6)
     d.dat("dong_rom", 60.4, 11.6)
     d.dat("tre", 26.6, 6.4)
     d.dat("tre", 5, 6.2)

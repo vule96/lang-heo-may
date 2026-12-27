@@ -34,7 +34,10 @@ type piece struct {
 func (g *Game) village(c cast) {
 	m, se := g.W.Maps[c.Map], g.S.Season()
 	z := g.Scale + g.Set.Zoom
-	if !m.Outdoor { // rooms are shown as large as they fit
+	switch {
+	case m.ID == world.Cave: // a storey is smaller than the widest view
+		z = max(z, g.Scale*4/3)
+	case !m.Outdoor: // rooms are shown as large as they fit
 		for z = g.Scale * 2; z > g.Scale && (640*g.Scale/z < m.W*16+8 || 360*g.Scale/z < m.H*16+8); z-- {
 		}
 	}
@@ -57,29 +60,52 @@ func (g *Game) village(c cast) {
 	if cx < 0 || cy < 0 {
 		v.Clear(gfx.RGB(0x1c1424))
 	}
-	v.Copy(g.A.Ground(m.Map, se), cx, cy)
+	var ps []piece
+	add := func(y int, f func()) { ps = append(ps, piece{y, f}) }
+	if m.ID == world.Cave {
+		v.Clear(gfx.RGB(0x0c0a14))
+		g.cave(cx, cy, add)
+	} else {
+		v.Copy(g.A.Ground(m.Map, se), cx, cy)
+		if m.ID == g.S.House() { // its own colours: the wall of one picture, the floor of another
+			v.CopyRows(g.A.Room(m.ID, g.S.Paint[0]), cx, cy, 0, 42)
+			v.CopyRows(g.A.Room(m.ID, g.S.Paint[1]), cx, cy, 42, m.H*16)
+		}
+	}
 	if m.Outdoor {
 		g.water(m, cx, cy)
 	}
-	var ps []piece
-	add := func(y int, f func()) { ps = append(ps, piece{y, f}) }
-	if m.ID == "nong_trai" {
-		g.field(cx, cy, c.Me, add)
+	if m.ID == "nong_trai" && g.S.Count["xay:guong"] > 0 {
+		g.ditch(cx, cy)
 	}
+	if pl := g.S.Plot(m.ID); pl != nil {
+		g.field(pl, cx, cy, add)
+	}
+	g.drawWild(m, cx, cy, add)
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"
 	things := m.Things
+	things = append(things[:len(things):len(things)], g.roomThings(m)...)
 	for _, q := range m.Stalls {
-		things = append(things[:len(things):len(things)], q.Thing)
+		if q.Name != "" {
+			things = append(things, q.Thing)
+		}
 	}
 	for _, t := range things {
 		if se == 3 && gone(t.Name) {
 			continue
 		}
 		var s gfx.Sprite
-		if m.Outdoor {
+		switch {
+		case t.Name == "@nha_minh":
+			foot := t.Y + g.A.S("n/nha_minh").H
+			s = g.A.In(fmt.Sprintf("@nha_minh%d.%d", g.S.Count["nha"]+1, g.S.Paint[2]), se)
+			t.Y = foot - s.H
+		case t.Name == "guong":
+			s = g.A.S("v/guong" + map[bool]string{true: "1", false: "0"}[g.T/9%2 == 1 && se != 3])
+		case m.Outdoor:
 			s = g.A.In(t.Name, se)
-		} else {
+		default:
 			s = g.A.S("p/" + t.Name)
 		}
 		x, y := t.X-cx, t.Y-cy
@@ -131,6 +157,10 @@ func (g *Game) village(c cast) {
 			if m.Outdoor && g.S.Wet() {
 				v.DrawEx(g.A.S("u/o"+string(rune('0'+p.P.Index*7%5))), int(p.X)-15-cx, int(p.Y)-46-(stand(&p.Body)&1)-cy, p.Dir == world.Left, 255)
 			}
+			if strings.HasPrefix(p.Goal.Spot, "xay") && !p.Go && p.Face == 0 { // a carpenter at work
+				k := g.T / 16 % 2
+				v.DrawEx(g.A.S(fmt.Sprintf("t/bua.%d", k)), int(p.X)+3-cx, int(p.Y)-34+k*14-cy, false, 255)
+			}
 			if p.BubT > 0 {
 				b := g.A.S("u/b_" + p.Bubble)
 				v.Draw(b, int(p.X)-8-cx, int(p.Y)-58-cy+int(1.5*math.Sin(float64(g.T)/12)))
@@ -154,9 +184,16 @@ func (g *Game) village(c cast) {
 		clock = g.S.Clock()
 	}
 	a := air(clock, g.S.Weather, m.Outdoor)
+	if m.ID == world.Cave {
+		a = caveAir
+	}
 	if a.mul != [3]float64{1, 1, 1} || a.add != [3]float64{} {
 		var light []uint8
-		if dark := 1 - (a.mul[0]+a.mul[1])/2; dark > .22 && m.Outdoor {
+		if m.ID == world.Cave {
+			g.lamp.start(len(v.Pix))
+			g.caveLight(&g.lamp, cx, cy)
+			light = g.lamp.buf
+		} else if dark := 1 - (a.mul[0]+a.mul[1])/2; dark > .22 && m.Outdoor {
 			l := &g.lamp
 			l.start(len(v.Pix))
 			pw := min(1, (dark-.2)*2.6)
@@ -285,6 +322,31 @@ func (g *Game) water(m *world.Map, cx, cy int) {
 	}
 }
 
+// ditch is the channel from the water wheel along the head of the field.
+func (g *Game) ditch(cx, cy int) {
+	v := g.View
+	const x0, x1, y = (sim.FieldX + sim.DitchX) * 16, 760, 374
+	v.Fill(x0-cx, y-cy, x1-x0, 9, gfx.RGB(0x8a5a3c))
+	v.Fill(x0-cx, y-cy, x1-x0, 1, gfx.RGB(0xc89464))
+	v.Fill(x0+1-cx, y+2-cy, x1-x0-2, 5, gfx.RGB(0x4ba2e2))
+	v.Fill(x0+1-cx, y+2-cy, x1-x0-2, 1, gfx.RGB(0x34588c))
+	if g.S.Season() == 3 {
+		v.Fill(x0+1-cx, y+3-cy, x1-x0-2, 4, gfx.RGB(0xd8ecfa))
+	} else {
+		for x := x0 + 2; x < x1-8; x += 23 {
+			k := (x*7 - g.T/2) % 23
+			v.Fill(x+(k+23)%23-cx, y+4-cy, 6, 1, gfx.RGB(0xc8ecff))
+		}
+	}
+	for _, x := range [2]int{398, 708} { // planks where the two paths cross it
+		v.Fill(x-cx, y-2-cy, 32+x/700*8, 13, gfx.RGB(0x5a352c))
+		for i := 0; i < 32+x/700*8-2; i += 6 {
+			v.Fill(x+1+i-cx, y-1-cy, 5, 11, gfx.RGB(0xd9985e))
+			v.Fill(x+1+i-cx, y-1-cy, 5, 1, gfx.RGB(0xf4cc98))
+		}
+	}
+}
+
 // fall is a curtain of running water with foam at its foot.
 func (g *Game) fall(f [4]int, cx, cy int) {
 	v, x0, y0, w, h := g.View, f[0]-cx, f[1]-cy, f[2], f[3]
@@ -313,14 +375,17 @@ func (g *Game) fall(f [4]int, cx, cy int) {
 	}
 }
 
-// field draws the ploughland tile by tile.
-func (g *Game) field(cx, cy int, me *world.Body, add func(int, func())) {
+// field draws a plot tile by tile.
+func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
 	v, s, se := g.View, g.S, g.S.Season()
+	if pl.Glass {
+		se = 0
+	}
 	A := g.A
 	mid := func(q gfx.Sprite, tx, ty, foot int) { v.Draw(q, tx*16+8-q.W/2-cx, ty*16+foot-q.H-cy) }
-	for ty := max(sim.FieldY, cy/16); ty < min(sim.FieldY+sim.FieldH, (cy+v.H)/16+3); ty++ {
-		for tx := max(sim.FieldX, cx/16-1); tx < min(sim.FieldX+sim.FieldW, (cx+v.W)/16+2); tx++ {
-			t := s.At(tx, ty)
+	for ty := max(pl.Y, cy/16); ty < min(pl.Y+pl.H, (cy+v.H)/16+3); ty++ {
+		for tx := max(pl.X, cx/16-1); tx < min(pl.X+pl.W, (cx+v.W)/16+2); tx++ {
+			t := pl.At(tx, ty)
 			tx, ty, h := tx, ty, (tx*31+ty*17)%5
 			switch t.K {
 			case sim.Weed:
@@ -342,8 +407,11 @@ func (g *Game) field(cx, cy int, me *world.Body, add func(int, func())) {
 				})
 			case sim.Rock:
 				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 14, 4, night, 60); mid(A.In("da_to1", se), tx, ty, 16) })
-			case sim.Fence:
-				add(ty*16+12, func() { mid(A.In("rao", se), tx, ty, 14) })
+			case sim.Boulder:
+				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 19, 5, night, 60); mid(A.In("da_to0", se), tx, ty, 17) })
+			case sim.Fence, sim.StoneFence, sim.CaneFence:
+				n := map[uint8]string{sim.Fence: "rao", sim.StoneFence: "rao_da", sim.CaneFence: "rao_tre"}[t.K]
+				add(ty*16+12, func() { mid(A.In(n, se), tx, ty, 14) })
 			case sim.Sapling:
 				n, f := "cay_con", 10
 				if t.Age < 4 {
@@ -395,4 +463,4 @@ func (g *Game) field(cx, cy int, me *world.Body, add func(int, func())) {
 }
 
 // itemOf is a shortcut used all over the menus.
-func (g *Game) itemOf(st sim.Stack) *data.Item { return g.DB.Items[st.ID] }
+func (g *Game) itemOf(st sim.Stack) *data.Item { return g.S.Item(st.ID) }

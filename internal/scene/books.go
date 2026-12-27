@@ -575,7 +575,7 @@ func (b *bed) Update(g *Game) {
 			g.S.Count["nights"]++
 			g.S.Sleep(false)
 			g.W.Morning()
-			g.W.Place(g.home(), "giuong")
+			g.W.Place(g.S.House(), "giuong")
 			g.save()
 			b.stage, b.t = 2, 0
 			g.Snd.Play("ga_gay")

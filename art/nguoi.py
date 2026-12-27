@@ -311,7 +311,6 @@ def hair_front(gr, s, d, m=None):
             if d == "trai":
                 gr.row(y, 13, 17, "H" if y < 17 else "k")
                 gr.p.pop((3, y), None)
-                gr.p.pop((4, y), None) if False else None
         if d == "trai":
             for y in range(12, 18):
                 gr.put(4, y, "s")
@@ -742,7 +741,7 @@ def frame(p, d, f):
     y_top = y_leg - n
     B_ = Grid()
     B_.art(leg, y_leg)
-    B_.art(top, y_top + (bob if False else 0))
+    B_.art(top, y_top)
     dress(B_, p, d, y_top, kid)
     if p.get("ao") == "ba_ba" and not kid:
         for x in range(7, 15):
@@ -862,7 +861,6 @@ def frame(p, d, f):
                 a, b = (6, 15) if y < 21 else (7, 14) if y < 23 else (8, 13) if y < 25 else (9, 12)
                 o_ = 0 if d == "xuong" else -2
                 M.row(y, a + o_, b + o_, "H" if y < 24 else "k")
-            M.row(18, mx - 1, mx + 2, "s") if False else None
         if rk in ("mep", "ghi_dong", "ca_tre"):
             M.row(18, mx - (2 if rk != "mep" else 1), mx + (3 if rk != "mep" else 2), "H")
         if rk == "ca_tre":

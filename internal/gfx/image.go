@@ -195,8 +195,11 @@ func (m *Image) DrawTint(s Sprite, x, y int, c Color, a uint32) {
 }
 
 // Copy moves the ground under the camera: no alpha, whole rows.
-func (m *Image) Copy(s *Image, sx, sy int) {
-	for y := max(0, -sy); y < min(m.H, s.H-sy); y++ {
+func (m *Image) Copy(s *Image, sx, sy int) { m.CopyRows(s, sx, sy, 0, s.H) }
+
+// CopyRows is Copy for the rows y0 to y1 of the ground only.
+func (m *Image) CopyRows(s *Image, sx, sy, y0, y1 int) {
+	for y := max(0, y0-sy); y < min(m.H, y1-sy, s.H-sy); y++ {
 		x0, x1 := max(0, -sx), min(m.W, s.W-sx)
 		if x0 < x1 {
 			copy(m.Pix[y*m.W+x0:y*m.W+x1], s.Pix[(sy+y)*s.W+sx+x0:])
@@ -231,6 +234,29 @@ func Double(s Sprite) *Image {
 			}
 			i := y*2*o.W + x*2
 			o.Pix[i], o.Pix[i+1], o.Pix[i+o.W], o.Pix[i+o.W+1] = a, b, e, f
+		}
+	}
+	return o
+}
+
+// Shrink makes a sprite fit into n by n pixels; every new pixel is the average of the ones it stands for.
+func Shrink(s Sprite, n int) *Image {
+	big := max(s.W, s.H)
+	o := New(max(1, s.W*n/big), max(1, s.H*n/big))
+	for y := 0; y < o.H; y++ {
+		for x := 0; x < o.W; x++ {
+			var sum [4]uint32
+			k := uint32(0)
+			for j := y * s.H / o.H; j < max(y*s.H/o.H+1, (y+1)*s.H/o.H); j++ {
+				for i := x * s.W / o.W; i < max(x*s.W/o.W+1, (x+1)*s.W/o.W); i++ {
+					c := s.Img.Pix[(s.Y+j)*s.Img.W+s.X+i]
+					a := c >> 24
+					sum[0], sum[1], sum[2], sum[3], k = sum[0]+c&255*a, sum[1]+c>>8&255*a, sum[2]+c>>16&255*a, sum[3]+a, k+1
+				}
+			}
+			if a := sum[3]; a > k*90 { // edges stay hard, as everywhere in the game
+				o.Pix[y*o.W+x] = sum[0]/a | sum[1]/a<<8 | sum[2]/a<<16 | 0xff000000
+			}
 		}
 	}
 	return o

@@ -367,7 +367,6 @@ def moqua(v, c="#3a3048", yem_="#ffffff"):
     ), v.m("M31.6,60 Q31,45 52.4,29 Q71,44 72,58 Q71,69 63,76 Q53,81 43,77 Q33,70 31.6,60 Z")
     hi, ba, sh, dk = ramp(c)
     m = o & ~i
-    v.ring(m, "#1c1424", 2) if False else None
     e = nb(nb(o)) & ~o
     v.put(e, "#1c1424")
     v.put(m, ba)

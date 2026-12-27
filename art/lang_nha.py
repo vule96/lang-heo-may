@@ -639,7 +639,6 @@ def thuy_dinh():
         b.R(x + 1, 41, 2, 46, "#f0806c")
     mai_ngoi(b, "do", 0, w, 21, 45)
     b.B(36, 10, w - 72, 8, "#ffe9a8")
-    mai_ngoi(b, "do", 26, w - 26, 7, 14, flat=True) if False else None
     b.dan(VAT["roi"], w // 2 - 8, 0)
     return b.a, None
 
@@ -689,7 +688,7 @@ def cua_mo(w=84, h=70):
     b.B(x - 8, 15, 54, 8, "#c98348", "#5a352c")
     b.R(x - 7, 16, 52, 1, "#eeb478")
     for i in range(3):
-        b.R(x + 4 + i * 3, h - 12 + i * 4, 30 - i * 6 if False else 30, 1, "#6a5a78")
+        b.R(x + 4 + i * 3, h - 12 + i * 4, 30, 1, "#6a5a78")
     b.R(x + 12, h - 8, 2, 8, "#8a8698")
     b.R(x + 24, h - 8, 2, 8, "#8a8698")
     [b.R(x + 9, y, 20, 2, "#7a5040") for y in (h - 7, h - 3)]

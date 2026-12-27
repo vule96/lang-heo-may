@@ -12,13 +12,6 @@ type Job struct {
 	End int // the morning it stands
 }
 
-// Placed is a piece of furniture in one's own house: X, Y is its lower left corner. Out = still in the store room.
-type Placed struct {
-	ID   string `json:"i"`
-	X, Y int
-	Out  bool `json:"o,omitempty"`
-}
-
 // Offers lists what the carpenter can build now.
 func (s *State) Offers() []*data.Project {
 	var o []*data.Project
@@ -54,23 +47,28 @@ func (s *State) finish() {
 	if s.Job == nil || s.Day < s.Job.End {
 		return
 	}
-	id := s.Job.ID
+	s.Built = s.Job.ID
 	s.Job = nil
-	s.Count["xay:"+id] = 1
-	s.Count["xong"] = s.Day + 1
-	s.Built = id
-	switch id {
-	case "nha2", "nha3", "nha4":
-		s.Count["nha"] = int(id[3] - '1')
-		for i := range s.Rooms { // everything goes to the store room until it is set out again
-			s.Rooms[i].Out = true
+	for _, p := range s.db.Projects {
+		if p.ID == s.Built {
+			s.Raise(p)
 		}
+	}
+}
+
+// Raise is a building finished.
+func (s *State) Raise(p *data.Project) {
+	s.Count["xay:"+p.ID] = 1
+	switch p.ID {
+	case "nha2", "nha3", "nha4":
+		s.Count["nha"] = int(p.ID[3] - '1')
 	case "nha_kinh":
 		s.Glass = make([]Tile, GlassW*GlassH)
 		for i := range s.Glass {
 			s.Glass[i].K = Bare
 		}
 	}
+	s.furnish(p)
 }
 
 // Grow enlarges the bag, the chest, the fridge or the rack, or puts a tool in the kitchen.
@@ -87,6 +85,7 @@ func (s *State) upgrade(id string) {
 		more(&s.Rack, 8)
 	case "chum_sanh":
 		s.Jars = append(s.Jars, Jar{})
+		s.Rooms = append(s.Rooms, Placed{ID: "chum_to", Out: true})
 	case "bep_chao", "bep_lo", "bep_xay":
 		s.Count["bep:"+id[4:]] = 1
 	}
