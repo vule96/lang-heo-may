@@ -295,6 +295,7 @@ func play(db *data.DB, art *scene.Art, args []string) {
 		fmt.Printf("  %s %d", k, sum[k])
 	}
 	fmt.Println()
+	fmt.Println("bag", g.S.Bag)
 	fmt.Println(f.Frames, "frames")
 	for i, b := range f.Bad {
 		if i < 25 {

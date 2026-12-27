@@ -6,6 +6,8 @@ import (
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"math/rand/v2"
+	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -60,6 +62,43 @@ func TestWorker(t *testing.T) {
 	s := g.S
 	if s.Tools["bua"] < 1 || s.Count["nha"] < 1 || s.Count["cau"] < 50 || s.Count["hai"] < 100 || s.Count["sau:mo_thac"] < 5 {
 		t.Errorf("tools %v, house %d, %d fish, %d things found, floor %d", s.Tools, s.Count["nha"], s.Count["cau"], s.Count["hai"], s.Count["sau:mo_thac"])
+	}
+}
+
+// A farm saved by any earlier version opens, and its owner can go on with everything new.
+func TestOldSaves(t *testing.T) {
+	old, _ := filepath.Glob("testdata/ban_*.json.gz")
+	if len(old) == 0 {
+		t.Fatal("no old saves")
+	}
+	for _, p := range old {
+		g := game(t)
+		b, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(g.Dir, "luu1.json.gz"), b, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		s, err := sim.Load(g.DB, g.Dir, 0)
+		if err != nil {
+			t.Fatal(p, err)
+		}
+		day, earned := s.Day, s.Earned
+		g.Farm(s)
+		g.Peek("play")
+		f := NewFarmer(New(g), 3)
+		f.Worker = true
+		f.Hush(nil)
+		for range 60 {
+			f.Day()
+		}
+		for _, b := range f.Bad {
+			t.Error(p, b)
+		}
+		if g.S.Day != day+60 || g.S.Earned <= earned || g.S.Count["cau"] == 0 || g.S.Count["sau:mo_thac"] == 0 {
+			t.Errorf("%s: day %d, earned %d, %v", p, g.S.Day, g.S.Earned-earned, g.S.Count)
+		}
 	}
 }
 

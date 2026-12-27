@@ -51,7 +51,7 @@ func (f *Farmer) Day() {
 	f.water()
 	if f.Reckless && g.S.Day%23 == 11 {
 		f.clear(400)
-	} else {
+	} else if g.S.Clock() < 20*60 {
 		f.clear(25)
 	}
 	f.ship()
@@ -275,8 +275,9 @@ func (f *Farmer) sells(b sim.Stack) bool {
 	switch i.Kind {
 	case "nong_san", "hoa", "qua", "hai", "ca", "da_quy", "do_co", "con_trung":
 		return i.Price > 0 && b.ID != "ngoc_trai"
-	case "vat_lieu":
-		return !f.Worker && i.Price > 0
+	case "vat_lieu", "rac":
+		most := map[string]int{"go": 520, "da": 180}[b.ID] // for the carpenter
+		return i.Price > 0 && (!f.Worker || f.G.S.Has(b.ID) > most)
 	case "quang":
 		return b.N > 25
 	}

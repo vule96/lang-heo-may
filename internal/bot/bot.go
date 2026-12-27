@@ -105,7 +105,7 @@ func toward(dx, dy, near float64) (k scene.Btn) {
 	return k
 }
 
-// Go walks to a point of this map. It gives up when the feet stop moving.
+// Go walks to a point of this map. It gives up when the feet come no nearer.
 func (b *Bot) Go(x, y float64) bool {
 	w := b.G.W
 	at := w.Me.Map
@@ -115,18 +115,16 @@ func (b *Bot) Go(x, y float64) bool {
 			b.fail("no way to %.0f, %.0f", x, y)
 			return false
 		}
-		still := 0
 	nodes:
 		for i, p := range path {
 			if i == len(path)-1 && !w.Maps[at].Free(p.X, p.Y) {
 				break
 			}
-			for {
+			for near, still := math.Inf(1), 0; ; {
 				k := toward(p.X-w.Me.X, p.Y-w.Me.Y, 2.4)
 				if k == 0 {
 					break
 				}
-				ox, oy := w.Me.X, w.Me.Y
 				b.do(scene.Input{Held: k})
 				if b.G.Look().Screen != "play" { // a locked door says so
 					b.Hush(nil)
@@ -136,12 +134,10 @@ func (b *Bot) Go(x, y float64) bool {
 					b.Quiet()
 					return true
 				}
-				if math.Abs(w.Me.X-ox)+math.Abs(w.Me.Y-oy) < .1 {
-					if still++; still > 50 {
-						break nodes // someone stands in the way, or something grew: look for another way
-					}
-				} else {
-					still = 0
+				if d := math.Hypot(p.X-w.Me.X, p.Y-w.Me.Y); d < near-.1 {
+					near, still = d, 0
+				} else if still++; still > 50 {
+					break nodes // someone stands in the way, or something grew: look for another way
 				}
 			}
 		}
@@ -234,10 +230,10 @@ func (b *Bot) Hold(id string) bool {
 // Reach stands beside a field tile and looks at it.
 func (b *Bot) Reach(tx, ty int) bool {
 	w := b.G.W
-	m := w.Maps["nong_trai"]
+	m := w.Maps[w.Me.Map]
 	cx, cy := float64(tx*16+8), float64(ty*16+10)
 	best, bd, dir := world.Pt{}, 1e9, world.Down
-	if w.Me.Map != m.ID {
+	if !m.Outdoor { // fainted on the way: the tile is far off now
 		return false
 	}
 	for i, o := range [4][2]float64{{0, -13}, {0, 14}, {14, 0}, {-14, 0}} {
@@ -261,7 +257,7 @@ func (b *Bot) Work(tx, ty int, id string) bool {
 		return false
 	}
 	if !b.Reach(tx, ty) {
-		if b.G.S.At(tx, ty).Crop != "" && b.G.W.Me.Map == "nong_trai" {
+		if b.G.W.Me.Map == "nong_trai" && b.G.S.At(tx, ty).Crop != "" {
 			b.fail("cannot get to the crop at %d, %d", tx, ty)
 		}
 		return false

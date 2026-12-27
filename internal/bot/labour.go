@@ -250,10 +250,42 @@ func (b *Bot) Order(shop, spot string, answer int, want func(name string) bool) 
 	return k >= 0
 }
 
+// useUp opens caskets and bottles and eats the fruits that make one stronger.
+func (f *Farmer) useUp() {
+	g := f.G
+	for i := range g.S.Bag {
+		id := g.S.Bag[i].ID
+		if g.S.Bag[i].N == 0 || !slices.Contains([]string{"ruong_nho", "chai_thu", "sao_mai"}, id) {
+			continue
+		}
+		if i >= 8 {
+			f.bring(i, 7)
+		}
+		slot := min(i, 7)
+		for g.S.Bag[slot].ID == id && g.S.Bag[slot].N > 0 {
+			n := g.S.Bag[slot].N
+			f.do(scene.Input{Slot: slot + 1})
+			f.do(scene.Input{})
+			f.Press(scene.BAlt)
+			f.Wait(3)
+			f.Hush(nil)
+			f.Quiet()
+			if g.S.Bag[slot].N == n && g.S.Bag[slot].ID == id {
+				f.fail("the %s does not open", id)
+				break
+			}
+		}
+		if i >= 8 {
+			f.bring(i, 7)
+		}
+	}
+}
+
 // labour is the middle of a worker's day: errands with the craftsmen first, then the mine, the rod or the woods.
 func (f *Farmer) labour() {
 	g := f.G
 	s := g.S
+	f.useUp()
 	switch {
 	case s.Clock() > 14*60 || s.Stam < 40:
 	case s.Day%3 == 0 && s.Has("bua") > 0 && s.Has("cuoc") > 0:
@@ -278,9 +310,23 @@ func (f *Farmer) labour() {
 	default:
 		if f.Travel([3]string{"rung", "nui", "doi_che"}[s.Day/3%3], "") {
 			f.Forage()
+			f.fell()
 		}
 	}
 	f.cook()
+}
+
+// fell breaks the stumps and rocks of this map while strength lasts.
+func (f *Farmer) fell() {
+	g := f.G
+	at := g.W.Me.Map
+	for _, l := range slices.Clone(g.S.Logs) {
+		if l.Map != at || g.S.Stam < 30 || g.S.Has(l.Tool()) == 0 || l.K == sim.BigStump && g.S.Tools["riu"] < data.Silver || l.K == sim.Rock && g.S.Tools["bua"] < data.Silver || l.K == sim.Boulder && g.S.Tools["bua"] < data.Gold {
+			continue
+		}
+		for i := 0; i < 12 && g.S.LogAt(at, l.X, l.Y) != nil && f.Work(l.X, l.Y, l.Tool()); i++ {
+		}
+	}
 }
 
 // fish casts from where the farmer stands, turning to the water first. False = there is none.
