@@ -5,6 +5,7 @@ import (
 	"heomay"
 	"heomay/internal/audio"
 	"heomay/internal/data"
+	"heomay/internal/sim"
 	"io/fs"
 	"strings"
 	"testing"
@@ -113,4 +114,43 @@ func TestWords(t *testing.T) {
 		}
 	}
 	fmt.Println(lines, "lines of talk")
+}
+
+// Every scene must come to its end, played through as well as skipped, and leave nobody on the stack.
+func TestCutsEnd(t *testing.T) {
+	g := load(t)
+	who := map[string]map[string]string{}
+	for _, q := range g.DB.Tales {
+		who[q.ID] = map[string]string{"em": q.Who, "re": q.Suitor}
+	}
+	for name := range g.DB.Cuts {
+		for _, skip := range []bool{false, true} {
+			s := sim.New(g.DB, "Vũ", "Heo May", 3)
+			s.Day = 130
+			s.Count["nha"], s.Count["mo_dau"] = 3, 1
+			s.Wife = &sim.Wife{ID: "man", Day: 20, Mood: 80}
+			s.Kids = []*sim.Kid{{Name: "Na", Girl: true, Mum: "man", Born: 40}}
+			g.Farm(s)
+			g.Reset(newPlay())
+			v := who[name]
+			if v == nil {
+				v = map[string]string{"em": "suong", "re": "kien"}
+			}
+			done := false
+			g.CutWith(name, v, func() { done = true })
+			for n := 0; !done && n < 30000; n++ {
+				in := Input{}
+				if n%2 == 0 {
+					in.Held = BOk
+				}
+				if skip && n%2 == 0 && !g.Typing() {
+					in.Held = BMenu
+				}
+				g.Update(in)
+			}
+			if !done || len(g.stack) != 1 {
+				t.Errorf("%s (skipped: %v): ended %v, %d screens open", name, skip, done, len(g.stack))
+			}
+		}
+	}
 }

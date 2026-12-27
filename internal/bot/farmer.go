@@ -17,6 +17,7 @@ type Farmer struct {
 	Visited  map[string]int // people talked to
 	Reckless bool           // works until he drops, once in a while
 	Worker   bool           // also mines, fishes, forages, cooks and builds
+	Girl     string         // whom he courts; "" = nobody
 }
 
 func NewFarmer(b *Bot, beds int) *Farmer {
@@ -29,20 +30,27 @@ func bed(k int) (x, y int) { return sim.FieldX + 2 + k%8*4, sim.FieldY + 2 + k/8
 func (f *Farmer) Day() {
 	g := f.G
 	f.Hush(nil)
+	if f.Worker && g.S.Clock() < 9*60 {
+		f.home()
+	}
 	if g.S.Storm() {
 		f.sleep()
 		return
 	}
 	f.Travel("nong_trai", "")
 	f.Hush(nil)
+	f.spouse()
 	f.harvest()
 	f.water()
 	f.plant()
-	f.ship()
+	if !f.Worker || !g.W.Market() { // on a market day the harvest goes to the square
+		f.ship()
+	}
 	if f.Worker {
 		f.chores()
 		f.Travel("nong_trai", "")
 		f.keeper()
+		f.neighbour()
 	}
 	if f.Worker && g.S.Clock() < 15*60 {
 		f.labour()
@@ -52,7 +60,11 @@ func (f *Farmer) Day() {
 	if g.S.Clock() < 15*60 {
 		f.town()
 	}
+	if f.Worker && g.S.Day > 4 && g.S.Clock() < 17*60 && f.Girl != "" && !g.S.Rel(f.Girl).Talked {
+		f.court()
+	}
 	f.Travel("nong_trai", "")
+	f.spouse()
 	f.plant()
 	f.water()
 	if f.Reckless && g.S.Day%23 == 11 {
@@ -63,6 +75,7 @@ func (f *Farmer) Day() {
 	f.ship()
 	if f.Worker {
 		f.bell(false)
+		f.dusk()
 	}
 	f.sleep()
 }
@@ -431,20 +444,28 @@ func (f *Farmer) pantry() (o []string) {
 
 // Greet walks up to a person and hears him out.
 func (b *Bot) Greet(id string) bool {
+	if !b.Approach(id) {
+		return false
+	}
+	b.Press(scene.BOk)
+	b.Hush(func(p []string) int {
+		if len(p) == 3 {
+			return 1
+		}
+		return len(p) - 1
+	})
+	return true
+}
+
+// Approach walks up to a person until he can be spoken to.
+func (b *Bot) Approach(id string) bool {
 	g := b.G
 	a := g.W.ByID[id]
-	for try := 0; try < 4; try++ {
-		if a.Away || a.Map != g.W.Me.Map {
+	for try := 0; try < 5; try++ {
+		if a == nil || a.Away || a.Map != g.W.Me.Map || g.W.Abed(a) {
 			return false
 		}
 		if q := g.W.Someone(17); q == a {
-			b.Press(scene.BOk)
-			b.Hush(func(p []string) int {
-				if len(p) == 3 {
-					return 1
-				}
-				return len(p) - 1
-			})
 			return true
 		}
 		m := g.W.Maps[a.Map]
@@ -515,6 +536,7 @@ func (f *Farmer) sleep() {
 	if f.Worker {
 		f.stow()
 	}
+	f.home()
 	if !f.Travel(g.S.House(), "giuong") {
 		f.fail("cannot reach the bed")
 	}
@@ -524,7 +546,7 @@ func (f *Farmer) sleep() {
 		switch g.Look().Screen {
 		case "naming":
 			f.name()
-		case "talk":
+		case "talk", "cut":
 			f.Hush(nil)
 		default:
 			f.Press(scene.BOk)

@@ -8,7 +8,6 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
-	"strings"
 )
 
 // Bot owns the loop: every press goes through do, one frame at a time.
@@ -176,17 +175,18 @@ func (b *Bot) Go(x, y float64) bool {
 
 // Travel goes to a spot of any map, through doors and over borders. "" = just get to the map.
 func (b *Bot) Travel(to, spot string) bool {
+	to = b.G.W.Real(to)
 	for i := 0; i < 12 && b.G.W.Me.Map != to; i++ {
 		w := b.G.W
 		from := w.Me.Map
-		r := w.Route(from, strings.TrimRight(to, "0123456789")) // the bigger houses stand behind the same door
+		r := w.Route(from, to)
 		if len(r) == 0 {
 			b.fail("no road from %s to %s", from, to)
 			return false
 		}
 		var d *world.Door
 		for k := range w.Maps[from].Doors {
-			if q := &w.Maps[from].Doors[k]; q.To == r[0] || len(q.To) > 7 && len(r[0]) > 7 && q.To[:8] == "nha_minh" && r[0][:8] == "nha_minh" {
+			if q := &w.Maps[from].Doors[k]; w.Real(q.To) == r[0] {
 				d = q
 			}
 		}
@@ -209,6 +209,12 @@ func (b *Bot) Travel(to, spot string) bool {
 			}
 		}
 		b.Quiet()
+		if s := b.G.Look().Screen; s == "cut" || s == "talk" { // a story begins on the doorstep
+			b.Hush(nil)
+			if b.G.W.Me.Map != to && b.G.W.Me.Map != from {
+				continue
+			}
+		}
 		if b.G.W.Me.Map == from {
 			b.fail("the door from %s to %s does not open", from, r[0])
 			return false

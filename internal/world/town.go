@@ -125,10 +125,13 @@ func (w *World) stalls() {
 	}
 }
 
-// real turns the name of the player's house in a door or a timetable into the house he lives in.
-func (w *World) real(m string) string {
-	if m == "nha_minh" || m == data.Hearth {
+// Real turns the name of the player's house or barn in a door or a timetable into the one that stands there by now.
+func (w *World) Real(m string) string {
+	switch m {
+	case "nha_minh", data.Hearth:
 		return w.S.House()
+	case "chuong_ga", "chuong_bo":
+		return w.S.Barn(m)
 	}
 	return m
 }
@@ -143,14 +146,14 @@ func (w *World) indoors(p *data.Person) ([]data.Stop, bool) {
 		return []data.Stop{{Min: 0, Map: w.S.House(), Spot: spot}}, true
 	}
 	if w.S.AtHome() && w.S.Wife.ID == p.ID {
-		return []data.Stop{{Min: 0, Map: w.S.House(), Spot: "bep"}}, true
+		return []data.Stop{{Min: 0, Map: w.S.House(), Spot: "bep_vo"}}, true
 	}
 	return nil, false
 }
 
 // kids are the days of a child that runs about by itself: fine weather, and bad.
 var kids = [2][]data.Stop{
-	{{Min: 6 * 60, Map: data.Hearth, Spot: "con"}, {Min: 8 * 60, Map: yard, Spot: "gieng"}, {Min: 9*60 + 30, Map: "lang_giua", Spot: "cho_choi1"}, {Min: 11*60 + 30, Map: data.Hearth, Spot: "tivi"}, {Min: 14 * 60, Map: yard, Spot: "xe"}, {Min: 16 * 60, Map: yard, Spot: "homthu"}, {Min: 17*60 + 30, Map: data.Hearth, Spot: "con"}},
+	{{Min: 6 * 60, Map: data.Hearth, Spot: "con"}, {Min: 8 * 60, Map: yard, Spot: "san3"}, {Min: 9*60 + 30, Map: "lang_giua", Spot: "cho_choi1"}, {Min: 11*60 + 30, Map: data.Hearth, Spot: "tivi"}, {Min: 14 * 60, Map: yard, Spot: "san3"}, {Min: 16 * 60, Map: yard, Spot: "san2"}, {Min: 17*60 + 30, Map: data.Hearth, Spot: "con"}},
 	{{Min: 6 * 60, Map: data.Hearth, Spot: "con"}, {Min: 10 * 60, Map: data.Hearth, Spot: "tivi"}, {Min: 16 * 60, Map: data.Hearth, Spot: "con"}},
 }
 
@@ -208,8 +211,7 @@ func (w *World) crew() {
 			a.Away, a.Go = true, false
 			continue
 		}
-		x, y := 340., 214.+float64(a.P.Index%9)*2 // by the well when there is nothing left to do
-		x += float64(a.P.Index%9)*18 - 40
+		x, y := 254+float64(a.P.Index%9)*15, 334. // on the grass above the field when there is nothing left to do
 		switch {
 		case h.Rest:
 		case h.Job == "chan":
@@ -222,8 +224,8 @@ func (w *World) crew() {
 		case h.X > 0:
 			x, y = float64(h.X*16+8), float64(h.Y*16+15)
 		}
-		if a.Away || a.Map != yard { // they come out from behind the well
-			a.Away, a.Map, a.X, a.Y, a.path, a.think = false, yard, 330+float64(a.P.Index%9)*8, 214, nil, false
+		if a.Away || a.Map != yard {
+			a.Away, a.Map, a.X, a.Y, a.path, a.think = false, yard, x, y, nil, false
 		}
 		if a.Face > 0 {
 			a.Face--

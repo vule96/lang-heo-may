@@ -481,7 +481,11 @@ func (f *Farmer) errands() {
 		}
 	}
 	if sh := g.DB.Shops["xuong_moc"]; s.Job == nil && f.opens(sh) {
-		for _, p := range s.Offers() {
+		offers := s.Offers()
+		if want := map[bool]string{true: "nha4", false: "nha3"}[s.Count["nha"] > 1]; (f.Girl != "" || s.Wife != nil) && s.Count["xay:"+want] == 0 { // first of all a house for two, then a room for the child
+			offers = slices.DeleteFunc(offers, func(p *data.Project) bool { return p.ID != want && p.ID != "nha2" })
+		}
+		for _, p := range offers {
 			if s.Stock("go") >= p.Wood && s.Stock("da") >= p.Stone && s.Money >= p.Cost+1500 {
 				f.Order("xuong_moc", "khach", 0, func(x string) bool { return x == p.Name })
 				if g.W.Me.Map == "xuong_moc" && s.Job == nil && g.W.Someone(17) != nil {

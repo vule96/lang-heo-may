@@ -370,6 +370,10 @@ func play(db *data.DB, art *scene.Art, args []string) {
 	g.Begin("Vũ", "Heo May", 0, uint64(num(m, "seed", 1)))
 	f := bot.NewFarmer(bot.New(g), num(m, "luong", 6))
 	f.Reckless, f.Worker = m["lieu"] != "", m["tho"] != ""
+	f.Girl = [7]string{"man", "suong", "nhien", "thu_", "yen", "cham", "nang_nguon"}[(num(m, "seed", 1)-1)%7]
+	if m["ai"] != "" {
+		f.Girl = m["ai"]
+	}
 	f.Hush(nil)
 	n := num(m, "ngay", 120)
 	for d := 0; d < n; d++ {
@@ -386,6 +390,20 @@ func play(db *data.DB, art *scene.Art, args []string) {
 					}
 				}
 				fmt.Printf("  animals %v, %d ill, %d lost", kinds, sick, s.Count["mat"])
+				wife, hearts, works := "-", 0, ""
+				if f.Girl != "" {
+					hearts = s.Rel(f.Girl).Hearts()
+				}
+				if s.Wife != nil {
+					wife = fmt.Sprintf("%s since %d mood %d", s.Wife.ID, s.Wife.Day, s.Wife.Mood)
+				}
+				for _, p := range db.Publics {
+					if s.Stands(p.ID) {
+						works += " " + p.ID
+					}
+				}
+				fmt.Printf("  wood %d stone %d", s.Stock("go"), s.Stock("da"))
+				fmt.Printf("  courts %s (%d)  wife %s  children %d  helped %d  built%s  market %d  gigs %d  hired %d", f.Girl, hearts, wife, len(s.Kids), s.Count["giup"], works, s.Count["ban_cho"], s.Count["lam_thue_tong"], s.Count["thue"])
 			}
 			fmt.Println()
 		}

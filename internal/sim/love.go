@@ -381,7 +381,7 @@ func (s *State) dawn(r *rand.Rand) {
 		w.Due = 0
 		s.Kids = append(s.Kids, &Kid{Girl: r.IntN(2) == 0, Mum: w.ID, Born: s.Day})
 		s.Morn = append(s.Morn, "sinh_con")
-	case w.Due == 0 && s.Day-w.Day >= Honeymoon && w.Mood >= 60 && s.Count["nha"] >= 3 && len(s.Kids) < MaxKids && (last < 0 || s.Age(s.Kids[last]) >= 4*KidDays) && r.IntN(8) == 0:
+	case w.Due == 0 && s.Day-w.Day >= Honeymoon && w.Mood >= 60 && s.Count["nha"] >= 3 && len(s.Kids) < MaxKids && (last < 0 || s.Baby() == nil) && r.IntN(8) == 0:
 		w.Due = s.Day + Waiting
 		s.Morn = append(s.Morn, "bao_tin")
 	}

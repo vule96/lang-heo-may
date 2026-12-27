@@ -193,7 +193,7 @@ def nha_rieng(n, w, h, items, cho):
 
 
 BEP = lambda x: [("bep", x, 4.2), ("ban_nau", x + 2.4, 4.4), ("tu_lanh", x + 4.4, 4.4)]
-BEP_ = lambda x: dict(bep=(x, 4.8, "len"), tu_lanh=(x + 3.9, 5.2, "len"))
+BEP_ = lambda x: dict(bep=(x, 4.8, "len"), bep_vo=(x + 2.1, 5.2, "len"), tu_lanh=(x + 3.9, 5.2, "len"))  # she cooks beside the stove, not in front of it
 nha_rieng("nha_minh", 12, 11, W_(3, 9) + [("giuong_xanh", 2.1, 5.8)], dict(vo=(8, 6), con=(4, 8.6)))
 nha_rieng(
     "nha_minh2",

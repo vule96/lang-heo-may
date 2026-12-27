@@ -225,8 +225,9 @@ class Dat:
                 s.p.rect(X + i + 4, Y, 1, H_, "#b87846")
                 s.p.rect(X + i + 2, Y + 2, 1, 1, "#7a442f")
                 s.p.rect(X + i + 2, Y + H_ - 3, 1, 1, "#7a442f")
-        s.kind[Y : Y + H_, X : X + W_] = "v"
-        s.busy[Y - 4 : Y + H_ + 4, X : X + W_] = True
+        x0 = max(0, X)  # a bridge may come in over the edge of the map
+        s.kind[Y : Y + H_, x0 : X + W_] = "v"
+        s.busy[Y - 4 : Y + H_ + 4, x0 : X + W_] = True
 
     def lua(s, x, y, w, h):
         """Flooded rice field with rows of seedlings."""
@@ -278,7 +279,7 @@ class Dat:
         s.chan[max(0, y0) : max(0, y1), max(0, x0) : max(0, x1)] = True
 
     def mo(s, x, y, w, h):
-        s.chan[int(y // 8) : int(math.ceil((y + h) / 8)), int(x // 8) : int(math.ceil((x + w) / 8))] = False
+        s.chan[max(0, int(y // 8)) : int(math.ceil((y + h) / 8)), max(0, int(x // 8)) : int(math.ceil((x + w) / 8))] = False
 
     def nha(s, n, x, y, to=None, at=None):
         """Building with its door column centred at tile x and the bottom of its step at tile y. to = map behind the door."""

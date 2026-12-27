@@ -138,6 +138,8 @@ type Glance struct {
 	Who    *world.Animal // and to which animal
 	Line   float64       // tension of the line, and the middle of its safe zone
 	Safe   float64
+	Me     float64 // in a job of the season: where the basket is, and where it should be
+	Aim    float64
 }
 
 func (g *Game) Look() Glance {
@@ -182,6 +184,18 @@ func (g *Game) Look() Glance {
 		return Glance{Screen: "cut"}
 	case *naming:
 		return Glance{Screen: "naming", Ready: true}
+	case *notices:
+		q := Glance{Screen: "notices", Cur: t.cur, Ready: true}
+		for _, a := range g.S.Board {
+			q.Picks = append(q.Picks, a.ID)
+		}
+		return q
+	case *giving:
+		return Glance{Screen: "giving", Cur: t.row*3 + t.step, Ready: true}
+	case *stall:
+		return Glance{Screen: "stall", Ready: t.stage == 0}
+	case *catching:
+		return Glance{Screen: "catch", Ready: t.over > 30, Me: t.x, Aim: t.aim()}
 	case *litter:
 		return Glance{Screen: "litter", Ready: true}
 	}

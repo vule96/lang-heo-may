@@ -279,26 +279,26 @@ trau_ | | 500 nha_ti_hon:t8
 rom_ | | 500 nha_ti_hon:t9
 
 # ---- Vợ của mình. nha = căn nhà đang ở. Đã là vợ thì chỉ theo các dòng có thẻ vo; đã lấy người khác thì theo dòng có thẻ cuoi.
-man | vo | 600 nha:bep, 730 nong_trai:gieng, 900 tap_hoa:quay2, 1200 nha:bep, 1400 nong_trai:homthu, 1530 nha:vo, 1700 nha:bep, 1930 nha:vo
-man | vo cn | 630 nha:bep, 900 lang_giua:san3, 1130 nha:bep, 1400 ben_thuyen:ghe1, 1700 nha:bep, 1930 nha:vo
-man | vo mua | 600 nha:bep, 900 tap_hoa:quay2, 1200 nha:bep, 1430 nha:vo, 1700 nha:bep, 1930 nha:vo
-suong | vo | 600 nong_trai:gieng, 730 nha:bep, 900 nha_che:quay, 1200 nha:bep, 1400 nong_trai:to_ong, 1600 doi_che:hai_che2, 1730 nha:bep, 1930 nha:vo
-suong | vo t7 | 600 nong_trai:gieng, 730 nha:bep, 900 lang_giua:san1, 1130 nha:bep, 1400 doi_che:ngam, 1700 nha:bep, 1930 nha:vo
-suong | vo mua | 630 nha:bep, 900 nha_che:sao, 1200 nha:bep, 1430 nha:vo, 1700 nha:bep, 1930 nha:vo
-nhien | vo | 600 nha:bep, 730 lo_ren:de, 1130 nha:bep, 1330 lo_ren:de, 1630 nong_trai:gieng, 1800 nha:bep, 1930 nha:vo
-nhien | vo cn | 630 nha:bep, 900 lo_ren:nghi, 1130 nha:bep, 1400 nui:ho, 1700 nha:bep, 1930 nha:vo
-nhien | vo mua | 600 nha:bep, 800 lo_ren:de, 1200 nha:bep, 1430 nha:vo, 1700 nha:bep, 1930 nha:vo
-thu_ | vo | 600 nha:bep, 850 thu_vien:giang, 1130 nha:bep, 1330 thu_vien:quay, 1600 nong_trai:xe, 1730 nha:bep, 1930 nha:vo
-thu_ | vo cn | 630 nha:bep, 900 nha:vo, 1130 nha:bep, 1430 lang_giua:ho_sen, 1700 nha:bep, 1930 nha:vo
-thu_ | vo mua | 600 nha:bep, 850 thu_vien:giang, 1130 nha:bep, 1400 nha:vo, 1700 nha:bep, 1930 nha:vo
-yen | vo | 600 nha:bep, 700 ben_thuyen:mui_cau2, 1100 nha:bep, 1330 nong_trai:gieng, 1500 ben_thuyen:bai1, 1700 nha:bep, 1930 nha:vo
-yen | vo cn | 630 nha:bep, 900 nha_chai:ghe2, 1130 nha:bep, 1430 ben_thuyen:bai3, 1700 nha:bep, 1930 nha:vo
-yen | vo mua | 600 nha:bep, 900 nha_chai:ky_luc, 1130 nha:bep, 1430 nha:vo, 1700 nha:bep, 1930 nha:vo
-cham | vo | 600 nha:bep, 730 nong_trai:gieng, 930 nha_det:quay, 1200 nha:bep, 1400 nong_trai:cho_cho, 1600 rung:suoi, 1730 nha:bep, 1930 nha:vo
-cham | vo cn | 630 nha:bep, 900 nha:vo, 1130 nha:bep, 1430 xom_nghe:ben_song, 1700 nha:bep, 1930 nha:vo
-cham | vo mua | 600 nha:bep, 930 nha_det:det1, 1200 nha:bep, 1430 nha:vo, 1700 nha:bep, 1930 nha:vo
-nang_nguon | vo | 600 nong_trai:gieng, 800 nha:bep, 1000 nong_trai:ao, 1130 nha:bep, 1400 rung:suoi, 1630 nong_trai:to_ong, 1800 nha:bep, 1930 nha:vo
-nang_nguon | vo mua | 600 nong_trai:ao, 800 nha:bep, 1000 nong_trai:to_ong, 1130 nha:bep, 1500 nha:vo, 1700 nha:bep, 1930 nha:vo
+man | vo | 600 nha:bep_vo, 730 nong_trai:san1, 900 tap_hoa:quay2, 1200 nha:bep_vo, 1400 nong_trai:san2, 1530 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+man | vo cn | 630 nha:bep_vo, 900 lang_giua:san3, 1130 nha:bep_vo, 1400 ben_thuyen:ghe1, 1700 nha:bep_vo, 1930 nha:vo
+man | vo mua | 600 nha:bep_vo, 900 tap_hoa:quay2, 1200 nha:bep_vo, 1430 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+suong | vo | 600 nong_trai:san1, 730 nha:bep_vo, 900 nha_che:quay, 1200 nha:bep_vo, 1400 nong_trai:san3, 1600 doi_che:hai_che2, 1730 nha:bep_vo, 1930 nha:vo
+suong | vo t7 | 600 nong_trai:san1, 730 nha:bep_vo, 900 lang_giua:san1, 1130 nha:bep_vo, 1400 doi_che:ngam, 1700 nha:bep_vo, 1930 nha:vo
+suong | vo mua | 630 nha:bep_vo, 900 nha_che:sao, 1200 nha:bep_vo, 1430 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+nhien | vo | 600 nha:bep_vo, 730 lo_ren:de, 1130 nha:bep_vo, 1330 lo_ren:de, 1630 nong_trai:san1, 1800 nha:bep_vo, 1930 nha:vo
+nhien | vo cn | 630 nha:bep_vo, 900 lo_ren:nghi, 1130 nha:bep_vo, 1400 nui:ho, 1700 nha:bep_vo, 1930 nha:vo
+nhien | vo mua | 600 nha:bep_vo, 800 lo_ren:de, 1200 nha:bep_vo, 1430 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+thu_ | vo | 600 nha:bep_vo, 850 thu_vien:giang, 1130 nha:bep_vo, 1330 thu_vien:quay, 1600 nong_trai:san2, 1730 nha:bep_vo, 1930 nha:vo
+thu_ | vo cn | 630 nha:bep_vo, 900 nha:vo, 1130 nha:bep_vo, 1430 lang_giua:ho_sen, 1700 nha:bep_vo, 1930 nha:vo
+thu_ | vo mua | 600 nha:bep_vo, 850 thu_vien:giang, 1130 nha:bep_vo, 1400 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+yen | vo | 600 nha:bep_vo, 700 ben_thuyen:mui_cau2, 1100 nha:bep_vo, 1330 nong_trai:san1, 1500 ben_thuyen:bai1, 1700 nha:bep_vo, 1930 nha:vo
+yen | vo cn | 630 nha:bep_vo, 900 nha_chai:ghe2, 1130 nha:bep_vo, 1430 ben_thuyen:bai3, 1700 nha:bep_vo, 1930 nha:vo
+yen | vo mua | 600 nha:bep_vo, 900 nha_chai:ky_luc, 1130 nha:bep_vo, 1430 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+cham | vo | 600 nha:bep_vo, 730 nong_trai:san1, 930 nha_det:quay, 1200 nha:bep_vo, 1400 nong_trai:san3, 1600 rung:suoi, 1730 nha:bep_vo, 1930 nha:vo
+cham | vo cn | 630 nha:bep_vo, 900 nha:vo, 1130 nha:bep_vo, 1430 xom_nghe:ben_song, 1700 nha:bep_vo, 1930 nha:vo
+cham | vo mua | 600 nha:bep_vo, 930 nha_det:det1, 1200 nha:bep_vo, 1430 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
+nang_nguon | vo | 600 nong_trai:san1, 800 nha:bep_vo, 1000 nong_trai:san4, 1130 nha:bep_vo, 1400 rung:suoi, 1630 nong_trai:san3, 1800 nha:bep_vo, 1930 nha:vo
+nang_nguon | vo mua | 600 nong_trai:san4, 800 nha:bep_vo, 1000 nong_trai:san3, 1130 nha:bep_vo, 1500 nha:vo, 1700 nha:bep_vo, 1930 nha:vo
 
 # ---- Các đôi khác, sau ngày cưới
 man | cuoi | 700 lang_giua:san7, 800 tap_hoa:quay2, 1200 buu_tram:quay, 1330 tap_hoa:quay2, 1710 ben_thuyen:ghe1, 1930 buu_tram:trong

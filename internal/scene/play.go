@@ -285,17 +285,11 @@ func (p *play) walk(g *Game, m *world.Map) {
 
 // door walks through, or tells why not.
 func (p *play) door(g *Game, d *world.Door) {
-	to, spot := d.To, d.Spot
-	switch to {
-	case "nha_minh":
-		to = g.S.House()
-	case "chuong_ga", "chuong_bo":
-		to = g.S.Barn(to)
-	}
+	to, spot := g.W.Real(d.To), d.Spot
 	if to == "" {
 		return
 	}
-	if why := g.locked(to); why != "" && !d.Edge {
+	if why := g.locked(to); why != "" && !d.Edge && g.S.Story(to) == nil { // she has left the door open for him
 		g.W.Me.Y += 3
 		p.way = nil
 		if to == "nha_ti_hon" && g.knock(p) {

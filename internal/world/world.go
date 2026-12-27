@@ -183,10 +183,22 @@ func (m *Map) Path(a, b Pt) []Pt {
 	cell := func(p Pt) int {
 		return min(m.CH-1, max(0, int(p.Y)>>3))*m.CW + min(m.CW-2, max(0, (int(p.X)-4)>>3))
 	}
+	goal := m.DoorAt(b.X, b.Y)
+	var shut []Box // nobody walks through a door on his way past it
+	for i := range m.Doors {
+		if d := &m.Doors[i]; d != goal {
+			shut = append(shut, Box{d.X - 6, d.Y, d.W + 12, d.H})
+		}
+	}
 	ok := func(i int) bool {
 		x, y := i%m.CW, i/m.CW
 		if x+1 >= m.CW || (m.block[i] || m.block[i+1]) && !m.deck(x*8+8, y*8+4) {
 			return false
+		}
+		for _, d := range shut {
+			if d.has(x*8+8, y*8+6) {
+				return false
+			}
 		}
 		for _, p := range m.folk {
 			if math.Abs(p.X-float64(x*8+8)) < 10 && math.Abs(p.Y-float64(y*8+6)) < 7 {
@@ -448,7 +460,7 @@ func (w *World) today(p *data.Person) []data.Stop {
 	}
 	out := slices.Clone(best)
 	for i := range out {
-		out[i].Map = w.real(out[i].Map)
+		out[i].Map = w.Real(out[i].Map)
 	}
 	return out
 }
@@ -577,7 +589,7 @@ func (w *World) Route(a, b string) []string {
 		m := q[0]
 		q = q[1:]
 		for _, d := range w.Maps[m].Doors {
-			if to := w.real(d.To); to != "" && from[to] == "" && (to == b || w.Maps[to].Outdoor) {
+			if to := w.Real(d.To); to != "" && from[to] == "" && (to == b || w.Maps[to].Outdoor) {
 				from[to] = m
 				q = append(q, to)
 			}
@@ -666,7 +678,7 @@ func (w *World) plan(a *Actor) {
 		return
 	}
 	for i := range m.Doors {
-		if d := &m.Doors[i]; w.real(d.To) == r[0] {
+		if d := &m.Doors[i]; w.Real(d.To) == r[0] {
 			a.next = d
 			a.path = m.Path(Pt{a.X, a.Y}, Pt{float64(d.X + d.W/2), float64(d.Y + d.H/2)})
 			if a.path == nil {
@@ -679,7 +691,7 @@ func (w *World) plan(a *Actor) {
 
 func (w *World) through(a *Actor) {
 	d := a.next
-	to := w.real(d.To)
+	to := w.Real(d.To)
 	s, ok := w.Maps[to].Places[d.Spot]
 	if !ok {
 		s = w.Maps[to].Places["cua"]

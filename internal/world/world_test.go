@@ -7,17 +7,35 @@ import (
 	"testing"
 )
 
+// grown is a farm late in the game: everything built, a wife, two children, three of the little folk hired.
+func grown(db *data.DB, wife string) *sim.State {
+	s := sim.New(db, "Thử", "Heo May", 3)
+	s.Day = 370
+	for _, p := range db.Publics {
+		s.Count["lang:"+p.ID] = 1
+	}
+	for _, p := range db.Projects {
+		s.Raise(p)
+	}
+	s.Wife = &sim.Wife{ID: wife, Day: 100, Mood: 90}
+	s.Kids = []*sim.Kid{{Name: "Thóc", Mum: wife, Born: 90}, {Name: "Na", Girl: true, Mum: wife, Born: 290}}
+	for i, id := range []string{"thoc", "ke", "me"} {
+		s.Crew = append(s.Crew, &sim.Hand{ID: id, Job: sim.Crafts[i].ID, Till: s.Day + 3})
+	}
+	return s
+}
+
 // Everyone must be able to walk to every stop of every plan, and one full week must leave nobody stranded.
 func TestEveryStopCanBeReached(t *testing.T) {
 	db, err := data.Load(heomay.FS)
 	if err != nil {
 		t.Fatal(err)
 	}
-	w := New(db, sim.New(db, "Thử", "Heo May", 3))
+	w := New(db, grown(db, "man"))
 	seen := map[string]bool{}
 	for id, m := range w.Maps {
 		var anchor *Spot
-		for _, k := range []string{"cua", "tu_trai", "tu_xom_nghe", "tu_lang_giua", "tu_xom_tren"} {
+		for _, k := range []string{"cua", "tu_trai", "tu_xom_nghe", "tu_lang_giua", "tu_xom_tren", "ben"} {
 			if s, ok := m.Places[k]; ok {
 				anchor = &s
 				break
@@ -25,7 +43,7 @@ func TestEveryStopCanBeReached(t *testing.T) {
 		}
 		m.Freeze(true)
 		for k, s := range m.Places {
-			if k == "truoc_thuy_dinh" { // stands in the pond
+			if k == "truoc_thuy_dinh" || k == "cau_moi" { // stands in the pond; the corner of a picture
 				continue
 			}
 			p := m.Path(Pt{anchor.X, anchor.Y}, Pt{s.X, s.Y})
@@ -41,7 +59,7 @@ func TestEveryStopCanBeReached(t *testing.T) {
 			for _, st := range pl.Stops {
 				if k := p.Home + ">" + st.Map; !seen[k] && p.Home != "" && st.Map != "" && p.Home != st.Map {
 					seen[k] = true
-					if len(w.Route(p.Home, st.Map)) == 0 {
+					if len(w.Route(p.Home, w.Real(st.Map))) == 0 {
 						t.Errorf("no road %s", k)
 					}
 				}
@@ -52,7 +70,26 @@ func TestEveryStopCanBeReached(t *testing.T) {
 
 func TestADayPasses(t *testing.T) {
 	db, _ := data.Load(heomay.FS)
-	s := sim.New(db, "Thử", "Heo May", 3)
+	passes(t, db, sim.New(db, "Thử", "Heo May", 3))
+}
+
+// The same with a family, newcomers and hired hands, whoever the wife is.
+func TestAFamilyDayPasses(t *testing.T) {
+	db, _ := data.Load(heomay.FS)
+	for _, p := range db.Folk {
+		if p.Love {
+			w := passes(t, db, grown(db, p.ID))
+			if a := w.ByID[p.ID]; a.Away || a.Map != w.S.House() || w.ByID["ba_dau"].Map == "" {
+				t.Errorf("%s spends the evening at %s", p.ID, a.Map)
+			}
+			if a := w.ByID["thoc"]; !a.Away {
+				t.Error("the hired hand does not go home")
+			}
+		}
+	}
+}
+
+func passes(t *testing.T, db *data.DB, s *sim.State) *World {
 	w := New(db, s)
 	w.Place("lang_giua", "san2")
 	late := 0
@@ -71,6 +108,7 @@ func TestADayPasses(t *testing.T) {
 	if late > 12 {
 		t.Fatalf("%d late arrivals", late)
 	}
+	return w
 }
 
 // Whatever lies about in the open can be walked to, on every seventh day of a year.

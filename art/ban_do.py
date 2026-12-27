@@ -87,6 +87,10 @@ def nong_trai():
         xe=(26, 15.4, "len"),
         to_ong=(14.6, 19.8),
         ra_co=(54.8, 36),
+        san1=(17, 13.7),  # where the family stands about without being in the way of the well, the bin or the mailbox
+        san2=(27.6, 15.4),
+        san3=(21, 18.9),
+        san4=(49.2, 28, "phai"),
     )
     d.vung["san_ga"] = [35, 12, 10, 2]
     return d
