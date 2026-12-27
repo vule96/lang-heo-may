@@ -214,7 +214,7 @@ func (g *Game) promise(i int) bool {
 }
 
 // plea: whoever has pinned something on the board says it himself, once a day. chat goes on with the ordinary talk.
-func (g *Game) plea(p *data.Person, chat, end func()) bool {
+func (g *Game) plea(p *data.Person, chat func()) bool {
 	for i, a := range g.S.Board {
 		f := g.DB.Favour[a.ID]
 		if f.Who != p.ID || g.S.Rel(p.ID).Talked {
@@ -222,9 +222,8 @@ func (g *Game) plea(p *data.Person, chat, end func()) bool {
 		}
 		g.S.Greet(p)
 		g.Ask(p, "", f.Ask, []string{"Để tôi lo cho", "Bữa khác vậy"}, func(k int) {
-			if k == 0 && g.promise(i) {
-				end()
-				return
+			if k == 0 {
+				g.promise(i)
 			}
 			chat()
 		})

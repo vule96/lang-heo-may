@@ -130,7 +130,7 @@ func (g *Game) meet(a *world.Actor) {
 	case p.Tiny():
 		g.tiny(a, end)
 		return
-	case !g.asked && g.plea(p, func() { g.asked = true; g.meet(a); g.asked = false }, end):
+	case !g.asked && g.plea(p, func() { g.asked = true; g.meet(a); g.asked = false }):
 		return
 	case !g.asked && g.hiring(p, func() { g.asked = true; g.meet(a); g.asked = false }, end):
 		return

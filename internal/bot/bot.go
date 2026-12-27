@@ -76,6 +76,10 @@ func (b *Bot) Hush(pick func([]string) int) {
 			b.Press(scene.BOk)
 			continue
 		}
+		if q.Screen == "notices" || q.Screen == "giving" { // opened by the way
+			b.Press(scene.BBack)
+			continue
+		}
 		if q.Screen != "talk" {
 			return
 		}
@@ -164,7 +168,7 @@ func (b *Bot) Go(x, y float64) bool {
 				}
 			}
 		}
-		if math.Hypot(w.Me.X-x, w.Me.Y-y) < 14 {
+		if math.Hypot(w.Me.X-x, w.Me.Y-y) < 16 {
 			b.do(scene.Input{})
 			return true
 		}

@@ -12,7 +12,7 @@ Game nông trại cho Windows. Go + Ebitengine, đóng thành một file .exe, c
 | Tặng, ăn thứ đang cầm, xem con vật trước mặt | F | chuột phải | X |
 | Quay lại, tạm dừng | Esc | | B, Start |
 | Đổi đồ đang cầm | 1–8, Q, R | con lăn, hoặc bấm vào ô | LB, RB |
-| Túi đồ, bản đồ, sổ người làng và vật nuôi | Tab, M, J | | Y, Back, bấm cần trái |
+| Túi đồ, bản đồ, sổ (người làng, vật nuôi, gia đình, việc đã nhận) | Tab, M, J | | Y, Back, bấm cần trái |
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter | | |
 
@@ -61,6 +61,8 @@ Sửa file trong `data/` rồi `go test ./...`; mã gõ sai sẽ được báo.
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
+- **Việc góp của cho làng** (cầu, đình, bến): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`.
+- **Cảnh truyện mới**: thêm một đoạn `@mã | người số_tim | bản đồ | giờ | điều kiện` vào một file trong `canh/`; `go test ./internal/scene` tự diễn thử tới hết.
 
 Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py`.
 
@@ -72,6 +74,8 @@ go run ./cmd/xuong luoi b.png map=rung spot=ghe day=0,30,60,90            bảng
 go run ./cmd/xuong choi ngay=360 luong=6 seed=1 tho=1                     máy tự chơi ba năm; tho=1 thì cả đào mỏ, câu cá, nấu ăn, xây nhà
 go run ./cmd/xuong choi ngay=90 seed=1 tho=1 luu=thu_muc o=2              như trên rồi cất nông trại thành ô lưu số 2
 go run ./cmd/xuong anh c.png map=chuong_bo2 nuoi=bo:3+cuu:2 tim=6         có vật nuôi; các chữ khác xem đầu file main.go
+go run ./cmd/xuong anh d.png vo=man con=130 lang=cau+dinh at=1900         có vợ con, cầu và đình đã dựng
+go run ./cmd/xuong canh e.png man_4 yen_10                                ba ảnh của mỗi cảnh truyện
 go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
-go run ./cmd/xuong phim c.mp4 chang3                                      quay phim (cần ffmpeg)
+go run ./cmd/xuong phim c.mp4 chang4                                      quay phim (cần ffmpeg)
 ```

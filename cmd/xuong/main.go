@@ -255,7 +255,7 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 }
 
 // household gives the farm a wife (vo=man), children by their age in days (con=130+30), what the village has built
-// (lang=cau+dinh), hired little folk (thue=thoc:tuoi) and a full board (bang=1).
+// (lang=cau+dinh), hired little folk (thue=thoc:tuoi), a full board (bang=1) and a wedding today (hoi=man).
 func household(db *data.DB, s *sim.State, m map[string]string) {
 	if w := m["vo"]; w != "" {
 		s.Wife = &sim.Wife{ID: w, Day: max(0, s.Day-60), Mood: num(m, "long", 85), Due: num(m, "bau", 0)}
@@ -285,6 +285,10 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 				s.Taken = append(s.Taken, a)
 			}
 		}
+	}
+	if w := m["hoi"]; w != "" { // today is the wedding
+		s.Fiancee, s.WedDay = w, s.Day
+		s.Rel(w).Met, s.Rel(w).Pts = true, 1000
 	}
 	if j := m["cong"]; j != "" {
 		s.Public = &sim.Job{ID: j, End: s.Day + 3}
