@@ -39,7 +39,7 @@ func init() {
 		"thu_vien": {{"ke", 12, say("Đọc sách"), func(g *Game, _ *play) { g.readBook() }}},
 	}
 	home := []act{
-		{"giuong", 14, say("Đi ngủ"), func(g *Game, _ *play) {
+		{"giuong", 22, say("Đi ngủ"), func(g *Game, _ *play) {
 			g.Ask(nil, "", "Ngủ tới sáng mai chứ?", []string{"Ngủ thôi", "Chưa buồn ngủ"}, func(i int) {
 				if i == 0 {
 					g.Push(newSleep(g))

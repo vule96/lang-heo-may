@@ -327,16 +327,21 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		}
 		return h
 	}
+	var best hint
+	near := 1.0 // the closest thing wins, measured by its own reach
 	for _, sp := range spots[m.ID] {
 		q, ok := m.Places[sp.at]
 		if !ok {
 			continue
 		}
-		if d := math.Hypot(q.X+world.DX[q.Dir]*10-x, (q.Y+world.DY[q.Dir]*10-y)*1.1); d < sp.reach+10 {
+		if d := math.Hypot(q.X+world.DX[q.Dir]*10-x, (q.Y+world.DY[q.Dir]*10-y)*1.1) / (sp.reach + 10); d < near {
 			if t := sp.text(g); t != "" {
-				return hint{key: BOk, text: t, x: q.X, y: q.Y - 30, do: func() { sp.do(g, p) }}
+				best, near = hint{key: BOk, text: t, x: q.X, y: q.Y - 30, do: func() { sp.do(g, p) }}, d
 			}
 		}
+	}
+	if best.do != nil {
+		return best
 	}
 	st := p.hand(g)
 	if k := m.GroundAt(int(x), int(y)); k == 'w' && st.ID == "binh_tuoi" && g.S.Water < g.S.CanSize() {
