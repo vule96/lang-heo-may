@@ -16,6 +16,13 @@ var lots = map[string]int{"rung": 9, "nui": 7, "doi_che": 6, "ben_thuyen": 6, "x
 func (s *State) scatter() {
 	r := s.Rand()
 	s.Finds = s.Finds[:0]
+	if s.Count["hai"] >= 150 && s.Count["sao:nui"] == 0 { // one of the ten, on the peak, for whoever knows the woods
+		if q := s.db.Maps["nui"].Spots["dinh_nui"]; q[0] != nil {
+			x, _ := q[0].(float64)
+			y, _ := q[1].(float64)
+			s.Finds = append(s.Finds, Find{"nui", int(x) + 26, int(y), "sao_mai"})
+		}
+	}
 	for _, id := range []string{"rung", "nui", "doi_che", "ben_thuyen", "xom_tren", "xom_nghe", "lang_giua", "nong_trai"} {
 		m := s.db.Maps[id]
 		var l []data.Lode
@@ -32,7 +39,7 @@ func (s *State) scatter() {
 			thing, ground := q[:len(q)-2], q[len(q)-1]
 			for try := 0; try < 40; try++ {
 				x, y := 1+r.IntN(m.W-2), 2+r.IntN(m.H-3)
-				if m.Ground[y][x] != ground || id == "nong_trai" && s.At(x, y) != nil || !open2(m, x, y) || s.near(id, x*16+8, y*16+12, 30) >= 0 {
+				if m.Ground[y][x] != ground || !m.Reached(x, y) || id == "nong_trai" && s.At(x, y) != nil || !open2(m, x, y) || s.LogAt(id, x, y) != nil || s.near(id, x*16+8, y*16+12, 30) >= 0 {
 					continue
 				}
 				s.Finds = append(s.Finds, Find{id, x*16 + 8, y*16 + 12, thing})
@@ -90,6 +97,9 @@ func (s *State) Gather(f *Find) bool {
 	}
 	s.Count["hai"]++
 	s.Count["gap:"+f.ID]++
+	if f.ID == "sao_mai" {
+		s.Count["sao:nui"] = 1
+	}
 	for i := range s.Finds {
 		if &s.Finds[i] == f {
 			s.Finds = append(s.Finds[:i], s.Finds[i+1:]...)

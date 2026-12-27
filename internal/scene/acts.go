@@ -132,7 +132,11 @@ var trades = map[string]func(g *Game, p *data.Person, hi string, chat, end func(
 			g.Snd.Play("vang")
 			w := g.walker()
 			w.lift, w.liftT = g.A.Item(i), 200
-			g.Say(p, "cuoi", i.Name+" của {ban} đây. Nhấc thử coi, vừa tay không?", end)
+			word := i.Name + " của {ban} đây. Nhấc thử coi, vừa tay không?"
+			if g.S.Count["nang_do"] == 1 {
+				word = i.Name + " của {ban} đây. Đồ này khác đồ cũ: giữ " + g.keyName(BOk) + " một lúc rồi hãy thả, một nhát làm được mấy ô liền."
+			}
+			g.Say(p, "cuoi", word, end)
 			return
 		}
 		g.Ask(p, "", hi, []string{"Nâng dụng cụ", "Làm trang sức", "Nói chuyện chút", "Để sau"}, func(i int) {

@@ -377,6 +377,9 @@ func (s *State) grow() {
 				t.Ripe = t.Age >= fruitDays && (p.Glass || s.db.Fruits[t.Crop].Season == s.Season())
 			case t.Crop != "" && !t.Dead:
 				c := s.db.Crops[t.Crop]
+				if p.Glass && s.Count["kinh_vo"] > 0 && !c.Grows(s.Season()) {
+					break // the season comes in through the broken panes: it waits for new glass
+				}
 				if t.Wet || c.Grass {
 					t.Age++
 					if t.Wet {
@@ -444,6 +447,9 @@ func (s *State) wreck() {
 		}
 	}
 	s.Count["wreck"] = n
+	if len(s.Glass) > 0 && r.IntN(100) < 30 {
+		s.Count["kinh_vo"] = 1
+	}
 }
 
 func lowerFirst(s string) string {

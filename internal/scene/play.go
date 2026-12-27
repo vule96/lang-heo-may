@@ -365,6 +365,9 @@ func (p *play) look(g *Game, m *world.Map) hint {
 	if f := g.S.FindAt(m.ID, int(x), int(y)+2); f != nil {
 		return hint{key: BOk, text: "Nhặt " + data.Lower(g.DB.Items[f.ID].Name), x: float64(f.X), y: float64(f.Y - 26), do: func() { p.pickUp(g, f) }}
 	}
+	if l := g.S.LogAt(m.ID, tx, ty); l != nil && st.N > 0 && st.ID == l.Tool() {
+		return hint{key: BOk, text: p.verb(g, st), x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }}
+	}
 	if pl := g.S.Plot(m.ID); pl != nil {
 		if t := pl.At(tx, ty); t != nil && t.Ripe && !t.Dead && !(g.DB.Crops[t.Crop] != nil && g.DB.Crops[t.Crop].Grass) {
 			n := "Hái"
@@ -432,6 +435,9 @@ func (g *Game) ground() sim.Ground {
 	}
 	if pl := g.S.Plot(g.W.Me.Map); pl != nil {
 		return pl
+	}
+	if g.W.Maps[g.W.Me.Map].Outdoor {
+		return sim.Woods{Map: g.W.Me.Map}
 	}
 	return nil
 }
@@ -703,9 +709,21 @@ func (p *play) click(g *Game, m *world.Map) {
 		walk(float64(f.X), float64(f.Y+9), func() { face(float64(f.X), float64(f.Y-6)); try() })
 		return
 	}
+	if m.ID == g.S.House() {
+		for i := range g.S.Rooms {
+			if q, f := g.furniture(i); !q.Out && f.Kind == "" && x >= float64(q.X) && x < float64(q.X+f.W) && y >= float64(q.Y-f.H) && y < float64(q.Y) {
+				walk(float64(q.X+f.W/2), float64(q.Y+8), func() { face(float64(q.X+f.W/2), float64(q.Y-6)); try() })
+				return
+			}
+		}
+	}
 	tx, ty := int(x)>>4, int(y)>>4
-	pl := g.S.Plot(m.ID)
-	if t := pl.At(tx, ty); t != nil || g.inMine() && g.W.Floor.At(tx, ty) != nil {
+	pl, log := g.S.Plot(m.ID), g.S.LogAt(m.ID, tx, ty)
+	if log == nil { // a big stump is taller than its tile
+		log = g.S.LogAt(m.ID, tx, ty+1)
+		ty += map[bool]int{true: 1}[log != nil]
+	}
+	if t := pl.At(tx, ty); t != nil || log != nil || g.inMine() && g.W.Floor.At(tx, ty) != nil {
 		cx, cy := float64(tx*16+8), float64(ty*16+10)
 		act := func() {
 			face(cx, cy)
@@ -715,6 +733,15 @@ func (p *play) click(g *Game, m *world.Map) {
 		}
 		st := p.hand(g)
 		busy := st.N > 0 && p.verb(g, st) != ""
+		if log != nil {
+			for i := range 8 { // the right tool comes to the hand by itself
+				if st.ID != log.Tool() && g.S.Bag[i].ID == log.Tool() {
+					p.slot, p.leafT = i, 130
+					st = p.hand(g)
+				}
+			}
+			busy = st.ID == log.Tool()
+		}
 		if g.inMine() {
 			c := g.W.Floor.At(tx, ty)
 			busy = busy && (c.K == sim.Earth || c.Solid()) || c.K >= sim.Ladder
@@ -789,7 +816,7 @@ func (p *play) Draw(g *Game) {
 		g.View.Frame(x-r, y-r, r*2+1, r*2+1, white)
 	}
 	if _, _, tx, ty := g.front(); p.act == 0 && p.rod == nil && g.Top() == Scene(p) {
-		if g.S.Plot(m.ID).At(tx, ty) != nil || g.inMine() {
+		if g.S.Plot(m.ID).At(tx, ty) != nil || g.S.LogAt(m.ID, tx, ty) != nil || g.inMine() {
 			p.corners(g, tx, ty)
 		}
 	}

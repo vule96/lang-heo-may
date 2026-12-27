@@ -148,6 +148,45 @@ type Map struct {
 	Spots   map[string][3]any     `json:"cho"`
 	Areas   map[string][4]float64 `json:"vung"`
 	Falls   [][4]int              `json:"thac"`
+
+	walk []bool // eight-pixel cells of the largest piece of ground that hangs together
+}
+
+// Reached tells whether a tile belongs to the ground one walks on: ledges and islands do not.
+func (m *Map) Reached(x, y int) bool {
+	i := (y*2+1)*m.W*2 + x*2
+	return i >= 0 && i < len(m.walk) && m.walk[i]
+}
+
+// flood finds that ground; a body is two cells wide.
+func (m *Map) flood() {
+	w, h := m.W*2, m.H*2
+	free := func(i int) bool {
+		return i >= 0 && i < w*h && i%w < w-1 && m.Block[i/w][i%w] != '#' && m.Block[i/w][i%w+1] != '#'
+	}
+	seen, best := make([]bool, w*h), []int{}
+	for start := range seen {
+		if seen[start] || !free(start) {
+			continue
+		}
+		seen[start] = true
+		q := []int{start}
+		for k := 0; k < len(q); k++ {
+			for _, d := range [4]int{1, -1, w, -w} {
+				if t := q[k] + d; free(t) && !seen[t] {
+					seen[t] = true
+					q = append(q, t)
+				}
+			}
+		}
+		if len(q) > len(best) {
+			best = q
+		}
+	}
+	m.walk = make([]bool, w*h)
+	for _, i := range best {
+		m.walk[i] = true
+	}
 }
 
 type DB struct {
@@ -249,6 +288,7 @@ func Load(f fs.FS) (*DB, error) {
 		if err := read(f, m, q); err != nil {
 			return nil, err
 		}
+		q.flood()
 		d.Maps[strings.TrimSuffix(path.Base(m), ".json")] = q
 	}
 	if err := d.words(); err != nil {

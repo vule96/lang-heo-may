@@ -209,6 +209,11 @@ func (g *Game) village(c cast) {
 			if c.Me != nil {
 				l.add(v, int(c.Me.X)-cx, int(c.Me.Y)-16-cy, 34, pw*.45)
 			}
+			for _, b := range g.bugs.l {
+				if a := .5 + .5*math.Sin(float64(b.t)/15); b.b.ID == "dom_dom" && g.bugs.at == m.ID && a > .1 {
+					l.add(v, int(b.x)-cx, int(b.y-b.z)-cy, 13, a)
+				}
+			}
 			if l.any {
 				light = l.buf
 			}
@@ -390,25 +395,10 @@ func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
 			switch t.K {
 			case sim.Weed:
 				mid(A.In([]string{"co1", "co2", "co1", "co1", "co2"}[h], se), tx, ty, 14)
-			case sim.Stone:
-				n := "da"
-				if h < 2 {
-					n = "danho"
-				}
-				add(ty*16+12, func() { v.Oval(tx*16+8-cx, ty*16+12-cy, 7, 3, night, 60); mid(A.In(n, se), tx, ty, 13) })
+			case sim.Stone, sim.Stump, sim.BigStump, sim.Rock, sim.Boulder:
+				add(ty*16+13, g.lump(t.K, tx, ty, cx, cy))
 			case sim.Branch:
 				mid(A.In("canh", se), tx, ty, 13)
-			case sim.Stump:
-				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 8, 3, night, 60); mid(A.In("gocay", se), tx, ty, 15) })
-			case sim.BigStump:
-				add(ty*16+13, func() {
-					v.Oval(tx*16+8-cx, ty*16+13-cy, 13, 4, night, 60)
-					mid(A.Big("gocay", A.S("v/gocay")), tx, ty, 17)
-				})
-			case sim.Rock:
-				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 14, 4, night, 60); mid(A.In("da_to1", se), tx, ty, 16) })
-			case sim.Boulder:
-				add(ty*16+13, func() { v.Oval(tx*16+8-cx, ty*16+13-cy, 19, 5, night, 60); mid(A.In("da_to0", se), tx, ty, 17) })
 			case sim.Fence, sim.StoneFence, sim.CaneFence:
 				n := map[uint8]string{sim.Fence: "rao", sim.StoneFence: "rao_da", sim.CaneFence: "rao_tre"}[t.K]
 				add(ty*16+12, func() { mid(A.In(n, se), tx, ty, 14) })
@@ -459,6 +449,30 @@ func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
 				}
 			}
 		}
+	}
+}
+
+// lump draws a stump or a rock on its tile, on the farm as in the woods.
+func (g *Game) lump(k uint8, tx, ty, cx, cy int) func() {
+	se := g.S.Season()
+	q, foot, w := g.A.In("da", se), 13, 7
+	switch k {
+	case sim.Stone:
+		if (tx*31+ty*17)%5 < 2 {
+			q = g.A.In("danho", se)
+		}
+	case sim.Stump:
+		q, foot, w = g.A.In("gocay", se), 15, 8
+	case sim.BigStump:
+		q, foot, w = g.A.Big("gocay", g.A.S("v/gocay")), 17, 13
+	case sim.Rock:
+		q, foot, w = g.A.In("da_to1", se), 16, 14
+	case sim.Boulder:
+		q, foot, w = g.A.In("da_to0", se), 17, 19
+	}
+	return func() {
+		g.View.Oval(tx*16+8-cx, ty*16+13-cy, w, 2+w/6, night, 60)
+		g.View.Draw(q, tx*16+8-q.W/2-cx, ty*16+foot-q.H-cy)
 	}
 }
 

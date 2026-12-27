@@ -72,3 +72,47 @@ func TestADayPasses(t *testing.T) {
 		t.Fatalf("%d late arrivals", late)
 	}
 }
+
+// Whatever lies about in the open can be walked to, on every seventh day of a year.
+func TestFindsCanBeReached(t *testing.T) {
+	db, _ := data.Load(heomay.FS)
+	s := sim.New(db, "Thử", "Heo May", 8)
+	s.Count["hai"] = 200 // the fruit on the peak lies there too
+	w := New(db, s)
+	from := map[string]string{"rung": "tu_xom_tren", "nui": "tu_xom_tren", "nong_trai": "homthu"}
+	for day := 0; day < 120; day++ {
+		s.Sleep(false)
+		if day%7 > 0 {
+			continue
+		}
+		w.Morning()
+		reach := func(m string, x, y float64) bool {
+			q := w.Maps[m]
+			a, ok := q.Places[from[m]]
+			if !ok {
+				for k, p := range q.Places {
+					if len(k) > 3 && k[:3] == "tu_" {
+						a = p
+						break
+					}
+				}
+			}
+			p := q.Path(Pt{a.X, a.Y}, Pt{x, y})
+			if len(p) < 2 {
+				return p != nil
+			}
+			e := p[len(p)-2]
+			return (e.X-x)*(e.X-x)+(e.Y-y)*(e.Y-y) < 26*26
+		}
+		for _, f := range s.Finds {
+			if !reach(f.Map, float64(f.X), float64(f.Y+10)) {
+				t.Errorf("day %d: %s on %s at %d,%d", s.Day, f.ID, f.Map, f.X/16, f.Y/16)
+			}
+		}
+		for _, l := range s.Logs {
+			if !reach(l.Map, float64(l.X*16+8), float64(l.Y*16+24)) {
+				t.Errorf("day %d: a stump on %s at %d,%d", s.Day, l.Map, l.X, l.Y)
+			}
+		}
+	}
+}

@@ -1,15 +1,16 @@
 [
   {"id": "nha1", "ten": "Nhà ông nội", "ngay": 0, "san": true, "mo_ta": "Gian nhà cũ, mái còn chắc.",
    "bay": [{"i": "tham_luc", "x": 6, "y": 9.1}, {"i": "ban_vua", "x": 6, "y": 7.6}, {"i": "ghe", "x": 4.4, "y": 7.6}, {"i": "ghe", "x": 7.6, "y": 7.6}, {"i": "tranh2", "x": 5.1, "y": 1.9}, {"i": "den_dung", "x": 3.9, "y": 4.2}, {"i": "chum_to", "x": 1.4, "y": 9.9}, {"i": "chau", "x": 10.7, "y": 9.9}]},
-  {"id": "nha2", "ten": "Nhà bậc 2: thêm bếp", "go": 150, "da": 0, "gia": 3000, "ngay": 4, "can": "", "mo_ta": "Gian nhà rộng hơn, có bếp và tủ lạnh. Có bếp là nấu ăn được.",
+  {"id": "nha2", "ten": "Nhà bậc 2: thêm bếp", "go": 150, "da": 0, "gia": 3000, "ngay": 4, "can": "", "mo_ta": "Gian nhà rộng hơn, có bếp và tủ lạnh. Có bếp là nấu ăn được.", "xong": "Thợ dọn đồ về từ tối qua. Nhà có thêm gian bếp, còn thơm mùi gỗ mới. Bếp nhóm được rồi.",
    "bay": [{"i": "ban_an", "x": 12.4, "y": 8.8}, {"i": "ghe", "x": 10.7, "y": 8.8}, {"i": "ghe", "x": 14.1, "y": 8.8}, {"i": "cay_canh", "x": 16.8, "y": 11.2}, {"i": "tranh", "x": 11.6, "y": 1.9}]},
-  {"id": "nha3", "ten": "Nhà bậc 3: gian lớn", "go": 300, "da": 0, "gia": 8000, "ngay": 5, "can": "nha2", "mo_ta": "Gian lớn, giường đôi. Đủ chỗ cho hai người.",
+  {"id": "nha3", "ten": "Nhà bậc 3: gian lớn", "go": 300, "da": 0, "gia": 8000, "ngay": 5, "can": "nha2", "mo_ta": "Gian lớn, giường đôi. Đủ chỗ cho hai người.", "xong": "Nhà rộng hẳn ra, có gác, có giường đôi. Nằm giữa giường mà thấy hơi thừa chỗ.",
    "bay": [{"i": "ban_tho", "x": 13.4, "y": 4.4}, {"i": "tu_ao", "x": 22, "y": 8.6}, {"i": "tham_do", "x": 17.4, "y": 11.6}, {"i": "ban_viet", "x": 17.4, "y": 10}, {"i": "ghe_dua", "x": 17.4, "y": 11.2}, {"i": "dong_ho", "x": 16.6, "y": 2}]},
-  {"id": "nha4", "ten": "Nhà bậc 4: phòng cho con", "go": 500, "da": 0, "gia": 18000, "ngay": 6, "can": "nha3", "mo_ta": "Thêm một phòng nhỏ có nôi.",
+  {"id": "nha4", "ten": "Nhà bậc 4: phòng cho con", "go": 500, "da": 0, "gia": 18000, "ngay": 6, "can": "nha3", "mo_ta": "Thêm một phòng nhỏ có nôi.", "xong": "Xong căn phòng nhỏ có cửa sổ nhìn ra ruộng. Chú Xoan bảo để dành, rồi có lúc cần.",
    "bay": [{"i": "tham_vang", "x": 26.8, "y": 10.4}, {"i": "chau", "x": 28.7, "y": 12.8}, {"i": "tui_len", "x": 24.6, "y": 4.2}]},
-  {"id": "phong_tam", "ten": "Phòng tắm", "go": 150, "da": 60, "gia": 4000, "ngay": 3, "can": "nha2", "mo_ta": "Bồn gỗ nước nóng ngay trong nhà. Mỗi ngày ngâm một lần cho lại sức.",
+  {"id": "phong_tam", "ten": "Phòng tắm", "go": 150, "da": 60, "gia": 4000, "ngay": 3, "can": "nha2", "mo_ta": "Bồn gỗ nước nóng ngay trong nhà. Mỗi ngày ngâm một lần cho lại sức.", "xong": "Bồn tắm gỗ đặt trong nhà rồi. Mỗi ngày đun được một nồi nước nóng.",
    "bay": [{"i": "bon_tam", "x": 4.4, "y": 11.2}]},
-  {"id": "nha_kinh", "ten": "Nhà kính", "go": 200, "da": 150, "gia": 30000, "ngay": 6, "can": "", "mo_ta": "Trồng được mọi mùa, bão không vào."},
-  {"id": "guong", "ten": "Mương và guồng nước", "go": 180, "da": 120, "gia": 15000, "ngay": 5, "can": "", "mo_ta": "Mỗi sáng nước ao tự chảy vào nửa ruộng phía ao."},
-  {"id": "ao", "ten": "Ao cá đào rộng", "go": 0, "da": 100, "gia": 6000, "ngay": 4, "can": "", "mo_ta": "Thả được nhiều cá gấp ba, có cầu ao để đứng câu."}
+  {"id": "nha_kinh", "ten": "Nhà kính", "go": 200, "da": 150, "gia": 30000, "ngay": 6, "can": "", "mo_ta": "Trồng được mọi mùa. Bão lớn có khi làm vỡ kính.", "xong": "Nhà kính dựng xong bên lối vào ruộng. Bên trong lúc nào cũng ấm như cuối xuân."},
+  {"id": "thay_kinh", "ten": "Thay kính nhà kính", "go": 0, "da": 20, "gia": 1500, "ngay": 1, "can": "nha_kinh", "mo_ta": "Kính vỡ thì cây trái mùa đứng yên, không lớn. Thay xong lại ấm như cũ.", "xong": "Kính mới sáng choang. Nhà kính kín gió rồi."},
+  {"id": "guong", "ten": "Mương và guồng nước", "go": 180, "da": 120, "gia": 15000, "ngay": 5, "can": "", "mo_ta": "Mỗi sáng nước ao tự chảy vào nửa ruộng phía ao.", "xong": "Guồng nước quay rồi! Sáng nào nước cũng tự chảy vào nửa ruộng phía ao."},
+  {"id": "ao", "ten": "Ao cá đào rộng", "go": 0, "da": 100, "gia": 6000, "ngay": 4, "can": "", "mo_ta": "Thả được nhiều cá gấp ba, có cầu ao để đứng câu.", "xong": "Ao đào xong, rộng gấp ba, có cầu gỗ bắc ra giữa. Thả cá được rồi."}
 ]

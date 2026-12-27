@@ -282,3 +282,30 @@ func TestRooms(t *testing.T) {
 		t.Error("a wall of tables shuts the player off from his bed")
 	}
 }
+
+// The woods keep their stumps out of everybody's way, give wood for blows, and grow back.
+func TestWoods(t *testing.T) {
+	s := farm(t)
+	full := len(s.Logs)
+	if full < 20 {
+		t.Fatalf("only %d stumps and rocks", full)
+	}
+	s.Tools["riu"], s.Tools["bua"] = data.Gold, data.Gold
+	for len(s.Logs) > 0 {
+		l := s.Logs[0]
+		s.Stam = 100
+		w := Work{}
+		for i := 0; i < 12 && len(w.Give) == 0; i++ {
+			w = s.Swing(Woods{l.Map}, l.Tool(), 0, l.X, l.Y, 0, 1)
+		}
+		if len(w.Give) == 0 {
+			t.Fatalf("%v does not break", l)
+		}
+	}
+	for range 40 {
+		s.Sleep(false)
+	}
+	if len(s.Logs) < full {
+		t.Errorf("%d of %d grew back", len(s.Logs), full)
+	}
+}

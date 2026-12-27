@@ -594,6 +594,12 @@ func (g *Game) wake() {
 		g.Tell("Ngoài kia gió rít, mái nhà rung bần bật. Hôm nay không ra ngoài được rồi.", nil)
 		return
 	}
+	for _, p := range g.DB.Projects {
+		if p.ID == s.Built && p.Done != "" {
+			g.Snd.Play("vang")
+			g.Tell(p.Done, nil)
+		}
+	}
 	if s.Count["wreck_day"] == s.Day && s.Count["wreck"] > 0 {
 		g.Tell("Bão tan. Phải ra xem ruộng nương thế nào.", nil)
 	}

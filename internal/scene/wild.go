@@ -1,6 +1,7 @@
 package scene
 
 import (
+	"fmt"
 	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
@@ -56,7 +57,7 @@ func (g *Game) spawnBugs(m *world.Map) {
 		}
 	}
 	r := rand.New(rand.NewPCG(s.Seed+uint64(s.Day), uint64(s.Clock()/60*131+len(m.ID)*7+int(m.ID[0]))))
-	for i := 0; i < m.W*m.H/210; i++ {
+	for i := 0; i < m.W*m.H/140; i++ {
 		k := r.IntN(sum)
 		var b *data.Bug
 		for _, b = range kinds {
@@ -92,7 +93,7 @@ func (g *Game) spawnBugs(m *world.Map) {
 // stepBugs moves them; whoever runs at them sees them leave.
 func (p *play) stepBugs(g *Game, m *world.Map) {
 	w := &g.bugs
-	if w.at != m.ID || w.hour != g.S.Clock()/60 && m.Outdoor && len(w.l) < m.W*m.H/420 {
+	if w.at != m.ID || w.hour != g.S.Clock()/60 && m.Outdoor && len(w.l) < m.W*m.H/300 {
 		g.spawnBugs(m)
 	}
 	me := &g.W.Me
@@ -198,6 +199,11 @@ func (p *play) swat(g *Game) {
 // drawWild paints what lies on the ground and what crawls and flies over it.
 func (g *Game) drawWild(m *world.Map, cx, cy int, add func(int, func())) {
 	v := g.View
+	for _, l := range g.S.Logs {
+		if x, y := l.X*16-cx, l.Y*16-cy; l.Map == m.ID && x > -40 && y > -40 && x < v.W+40 && y < v.H+40 {
+			add(l.Y*16+13, g.lump(l.K, l.X, l.Y, cx, cy))
+		}
+	}
 	for i := range g.S.Finds {
 		f := &g.S.Finds[i]
 		if f.Map != m.ID {
@@ -250,7 +256,27 @@ func abs(v int) int { return max(v, -v) }
 
 // special uses up things that are neither eaten nor worked with.
 func (g *Game) special(p *play, i *data.Item) bool {
-	if i.ID != "chai_thu" {
+	switch i.ID {
+	case "ruong_nho":
+		g.S.TakeAt(p.slot, 1)
+		l := g.S.Casket()
+		g.Snd.Play("ruong")
+		word := fmt.Sprintf("Cạy được nắp rương. Bên trong có %s xu.", Xu(l.Money))
+		if l.Item != "" {
+			word = fmt.Sprintf("Cạy được nắp rương. Bên trong có %s, bọc trong vải dầu.", data.Lower(g.DB.Items[l.Item].Name))
+		}
+		g.Tell(word, func() {
+			if l.Item != "" {
+				p.receive(g, []sim.Stack{{ID: l.Item, N: 1}})
+				return
+			}
+			g.S.Money += l.Money
+			g.Snd.Play("tien")
+			g.Note("+"+Xu(l.Money)+" xu", g.A.S("i/xu"))
+		})
+		return true
+	case "chai_thu":
+	default:
 		return false
 	}
 	l := g.DB.Texts["*chai"]

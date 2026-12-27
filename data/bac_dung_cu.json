@@ -4,6 +4,6 @@
   {"ten": "bạc", "quang": "quang_bac", "so": 5, "gia": 2500, "mo_ta": "Giữ nút: làm tới 6 ô."},
   {"ten": "vàng", "quang": "quang_vang", "so": 5, "gia": 5000, "mo_ta": "Giữ nút: làm tới 9 ô."},
   {"ten": "huyền thiết", "quang": "huyen_thiet", "so": 5, "gia": 12000, "mo_ta": "Giữ nút: làm tới 25 ô."},
-  {"ten": "nguyền", "mo_ta": "Làm tới 49 ô mà rút sức kinh người. Không bỏ xuống được."},
+  {"ten": "nguyền", "mo_ta": "Làm tới 49 ô mà rút sức kinh người. Không cất đi được."},
   {"ten": "thần", "mo_ta": "Giữ nút: làm tới 49 ô, nhẹ như không."}
 ]

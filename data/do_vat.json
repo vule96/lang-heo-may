@@ -84,6 +84,7 @@
   {"id": "rong_reu", "ten": "Rong rêu", "loai": "rac", "gia": 1, "mo_ta": "Câu cả buổi được từng này."},
   {"id": "giay_cu", "ten": "Chiếc giày cũ", "loai": "rac", "gia": 1, "mo_ta": "Chiếc còn lại chắc ở nhà chú Tỉnh."},
   {"id": "chai_thu", "ten": "Chai thư", "loai": "dac_biet", "gia": 5, "mo_ta": "Trong chai có mẩu giấy cuộn tròn."},
+  {"id": "ruong_nho", "ten": "Rương nhỏ", "loai": "dac_biet", "gia": 0, "mo_ta": "Gỗ ngâm nước lâu năm mà khóa vẫn còn. Cầm trên tay rồi bấm nút phụ để mở."},
   {"id": "mon_hong", "ten": "Món cháy khét", "loai": "mon", "gia": 1, "hoi": -8, "met": 2, "mo_ta": "Không ai nhận là mình nấu."},
   {"id": "ruong_lim", "ten": "Rương gỗ lim", "loai": "nang_cap", "mua": 3000, "hinh": "p/ruong", "mo_ta": "Rương ở nhà thêm 40 ô."},
   {"id": "tu_lanh_lon", "ten": "Tủ lạnh lớn", "loai": "nang_cap", "mua": 5000, "hinh": "p/tu_lanh", "mo_ta": "Tủ lạnh thêm 24 ô."},

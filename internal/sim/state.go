@@ -64,6 +64,7 @@ type State struct {
 	Fridge  []Stack        // comes with the kitchen
 	Rack    []Stack        // tools only
 	Jars    []Jar          // for pickles, wine, jam and tea
+	Logs    []Log          // stumps and rocks in the woods and on the mountain
 	Glass   []Tile         // the bed in the greenhouse
 	Finds   []Find         // what lies about in the open today
 	Pond    map[string]int // fish in the farm's pond
@@ -114,6 +115,9 @@ func (s *State) Attach(db *data.DB) {
 	}
 	if len(s.Jars) == 0 {
 		s.Jars = make([]Jar, 1)
+	}
+	if s.Logs == nil {
+		s.regrow(rand.New(rand.NewPCG(s.Seed, 77)), true)
 	}
 	for _, p := range db.Projects {
 		if p.Given && s.Count["xay:"+p.ID] == 0 {

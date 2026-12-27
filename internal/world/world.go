@@ -351,6 +351,9 @@ func New(db *data.DB, s *sim.State) *World {
 	for _, id := range []string{"nha_minh", "nha_minh2", "nha_minh3", "nha_minh4"} {
 		w.Maps[id].Extra = s.Furnished
 	}
+	for _, id := range []string{"rung", "nui", "xom_tren", "doi_che"} {
+		w.Maps[id].Extra = func(x, y int) bool { return s.LogAt(id, x>>4, y>>4) != nil }
+	}
 	for _, p := range db.Folk {
 		a := &Actor{P: p, Speed: 1}
 		if p.Age >= 60 {

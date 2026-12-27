@@ -16,6 +16,9 @@ type Job struct {
 func (s *State) Offers() []*data.Project {
 	var o []*data.Project
 	for _, p := range s.db.Projects {
+		if p.ID == "thay_kinh" && s.Count["kinh_vo"] == 0 {
+			continue
+		}
 		if s.Count["xay:"+p.ID] == 0 && (p.After == "" || s.Count["xay:"+p.After] > 0) {
 			o = append(o, p)
 		}
@@ -67,6 +70,8 @@ func (s *State) Raise(p *data.Project) {
 		for i := range s.Glass {
 			s.Glass[i].K = Bare
 		}
+	case "thay_kinh": // can be needed again
+		s.Count["xay:thay_kinh"], s.Count["kinh_vo"] = 0, 0
 	}
 	s.furnish(p)
 }
@@ -94,6 +99,7 @@ func (s *State) upgrade(id string) {
 // night is everything that happens to labour between two days.
 func (s *State) night(r *rand.Rand) {
 	s.floors = nil
+	s.regrow(r, false)
 	s.spawn(r)
 	s.finish()
 }

@@ -26,8 +26,13 @@ func (s *State) Bite(place string, far int) Catch {
 		}
 		return Catch{ID: l[r.IntN(len(l))]}
 	}
-	if r.IntN(100) < 2 {
+	switch k := r.IntN(100); {
+	case k < 2:
 		return Catch{ID: "chai_thu"}
+	case k < 3+tier/2:
+		return Catch{ID: "ruong_nho"}
+	case k < 10 && place == "ho" && s.Count["cau"] >= 120 && s.Count["sao:ho"] == 0:
+		return Catch{ID: "sao_mai"} // one of the ten, for a patient angler at the mountain lake
 	}
 	var l []*data.Fish
 	sum := 0
@@ -113,6 +118,9 @@ func (s *State) Land(c *Catch) (Stack, bool) {
 		return st, false
 	}
 	s.Count["cau"]++
+	if c.ID == "sao_mai" {
+		s.Count["sao:ho"] = 1
+	}
 	if c.Fish != nil {
 		k := "dai:" + c.ID
 		c.First, c.Best = s.Count[k] == 0, c.Cm > s.Count[k]
@@ -123,6 +131,17 @@ func (s *State) Land(c *Catch) (Stack, bool) {
 		}
 	}
 	return st, true
+}
+
+// Casket is what a small chest from the water holds.
+func (s *State) Casket() Loot {
+	s.Count["ruong_nho"]++
+	r := s.Rand2(s.Count["ruong_nho"])
+	l := []string{"ngoc_trai", "tien_co", "hoang_ngoc", "lam_ngoc", "hong_ngoc", "trong_dong", "san_ho", "quang_vang"}
+	if k := r.IntN(2 * len(l)); k < len(l) {
+		return Loot{Item: l[k]}
+	}
+	return Loot{Money: 200 + 100*r.IntN(12)}
 }
 
 // PondSize is how many fish the farm's pond feeds.

@@ -138,7 +138,8 @@ type Project struct {
 	Days  int    `json:"ngay"`
 	After string `json:"can"`
 	Desc  string `json:"mo_ta"`
-	Given bool   `json:"san"` // stands from the first day
+	Done  string `json:"xong"` // the news on the morning it stands
+	Given bool   `json:"san"`  // stands from the first day
 	Set   []struct {
 		ID   string  `json:"i"`
 		X, Y float64 // middle and foot, in tiles
