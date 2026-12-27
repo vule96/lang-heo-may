@@ -257,6 +257,9 @@ type DB struct {
 	Chores  []*Chore
 	Feasts  []*Feast
 	Riddles []Riddle
+	OmenL   []*Omen
+	Omen    map[string]*Omen
+	Caches  []Cache
 
 	Pics map[string][4]int // where every picture lies in the atlas: x, y, width, height
 }
@@ -315,6 +318,13 @@ func Load(f fs.FS) (*DB, error) {
 	}
 	for i, p := range d.Folk {
 		p.Index = i
+		d.People[p.ID] = p
+	}
+	var strangers []*Person // they come by in a story and are not of the village
+	if err := read(f, "data/nguoi_la.json", &strangers); err != nil {
+		return nil, err
+	}
+	for _, p := range strangers {
 		d.People[p.ID] = p
 	}
 	for _, s := range d.ShopL {
@@ -498,6 +508,7 @@ func (d *DB) check() error {
 	d.checkHerd(add)
 	d.checkStory(add)
 	d.checkFeasts(add)
+	d.checkOmens(add)
 	for id, m := range d.Maps {
 		if len(m.Ground) != m.H || len(m.Block) != m.H*2 {
 			add("map %s: wrong size", id)

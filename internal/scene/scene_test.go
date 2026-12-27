@@ -116,17 +116,33 @@ func TestWords(t *testing.T) {
 	fmt.Println(lines, "lines of talk")
 }
 
-// Every scene must come to its end, played through as well as skipped, and leave nobody on the stack.
+// Every scene must come to its end with every answer, played through as well as skipped, and leave nobody on the stack.
 func TestCutsEnd(t *testing.T) {
 	g := load(t)
 	who := map[string]map[string]string{}
 	for _, q := range g.DB.Tales {
 		who[q.ID] = map[string]string{"em": q.Who, "re": q.Suitor}
 	}
-	for name := range g.DB.Cuts {
-		for _, skip := range []bool{false, true} {
+	for name, cmds := range g.DB.Cuts {
+		answers := 1
+		for _, l := range cmds {
+			if rest, ok := strings.CutPrefix(l, "chon "); ok {
+				o, _ := choices(rest)
+				answers = max(answers, len(o))
+			}
+		}
+		for i := range 2 * answers {
+			skip, answer := i%2 == 1, i/2
 			s := sim.New(g.DB, "Vũ", "Heo May", 3)
-			s.Day = 130
+			s.Day, s.Money, s.Stam = 130, 90000, s.StamMax
+			for _, id := range []string{"go", "da", "gung", "quang_dong", "ruou_nep", "com_nam", "thit_heo", "trong_dong"} {
+				s.Add(id, 60, 0)
+			}
+			for _, k := range []string{"ga", "bo", "cuu"} {
+				s.Join(k, "", k, 0).Age = 200
+			}
+			s.Do("dat_hang", "12")
+			s.Do("gia", "?", "200", "5")
 			s.Count["nha"], s.Count["mo_dau"] = 3, 1
 			s.Wife = &sim.Wife{ID: "man", Day: 20, Mood: 80}
 			s.Kids = []*sim.Kid{{Name: "Na", Girl: true, Mum: "man", Born: 40}}
@@ -140,16 +156,20 @@ func TestCutsEnd(t *testing.T) {
 			g.CutWith(name, v, func() { done = true })
 			for n := 0; !done && n < 30000; n++ {
 				in := Input{}
-				if n%2 == 0 {
-					in.Held = BOk
-				}
-				if skip && n%2 == 0 && !g.Typing() {
+				q := g.Look()
+				switch {
+				case n%2 == 1:
+				case len(q.Picks) > 0 && q.Ready && q.Cur != min(answer, len(q.Picks)-1):
+					in.Held = BDown
+				case len(q.Picks) == 0 && skip && !g.Typing():
 					in.Held = BMenu
+				default:
+					in.Held = BOk
 				}
 				g.Update(in)
 			}
 			if !done || len(g.stack) != 1 {
-				t.Errorf("%s (skipped: %v): ended %v, %d screens open", name, skip, done, len(g.stack))
+				t.Errorf("%s (skipped: %v, answer %d): ended %v, %d screens open", name, skip, answer+1, done, len(g.stack))
 			}
 		}
 	}

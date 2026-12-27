@@ -34,7 +34,11 @@ func (s *State) scatter() {
 		if m == nil || len(l) == 0 {
 			continue
 		}
-		for i := 0; i < lots[id]; i++ {
+		n := lots[id]
+		if s.Count["chuong_bac"] > 0 && (id == "rung" || id == "nui") { // the fox's bell
+			n = n * 3 / 2
+		}
+		for i := 0; i < n; i++ {
 			q := pick(r, l, 0)
 			thing, ground := q[:len(q)-2], q[len(q)-1]
 			for try := 0; try < 40; try++ {

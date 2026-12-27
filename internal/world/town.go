@@ -56,6 +56,9 @@ func (w *World) raiseTown() {
 		m.Decks = append(m.Decks, bridge)
 	}
 	m.Stalls = append(m.Stalls, Stall{Thing: Thing{name, bridge[0], bridge[1] - 6, true}})
+	if s.Flood() {
+		m.Stalls = append(m.Stalls, Stall{Thing{"lu", river[0], river[1], true}, river})
+	}
 	if id := w.worksite(); id != "" {
 		w.scaffold(siteOf(id))
 	}
@@ -267,3 +270,20 @@ func sign(v float64) float64 {
 	}
 	return 1
 }
+
+// Refresh looks again at what may have changed during a scene: closed bridges, animals that came or went.
+func (w *World) Refresh() {
+	clear(w.routes)
+	w.raise()
+	w.raiseTown()
+	w.gather()
+	w.muster()
+}
+
+// flooded marks the way over the river while the water has taken the bridge.
+func (w *World) flooded(a, b string) bool {
+	return w.S.Flood() && (a == "xom_nghe" && b == "lang_giua" || a == "lang_giua" && b == "xom_nghe")
+}
+
+// river lies where the bridge between the two villages was.
+var river = Box{898, 276, 164, 58}

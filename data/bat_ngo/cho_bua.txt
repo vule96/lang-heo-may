@@ -1,0 +1,313 @@
+# Chuyện bất ngờ: mua bán. Cách viết: xem đầu file troi_dat.txt.
+# {mon_gia} món đang lên hay xuống giá; {mon_dat} {so_dat} {han_dat} của đơn hàng lớn.
+
+@gia_tang | Giá tăng vọt | sang | ngay:9 | 10 45
+lam gia ? 220 5
+toi
+canh nong_trai 12 14.6
+gio 640
+ta 14.4 14.4 trai
+dat phi 11.4 14.6 phai
+sang
+noi phi cuoi Tin nóng từ tỉnh! Có ông nhà giàu ăn {mon_gia} xong hết đau răng! Giờ cả tỉnh giành nhau mua!
+noi phi vui Chú Trạm đo rồi: năm ngày tới, một đồng thành hai đồng hai. Sau đó chắc họ đau răng lại.
+chon Có bao nhiêu gửi lên tỉnh hết! | Gửi, nhưng chừa phần cho tạp hóa với giá cũ.
+=1
+noi phi vui Vậy tôi báo Bưởi ăn thêm hai bát cơm!
+tim ba_dong -15
+tim buoi 10
+sau 6 gia_tang.het
+so gia_tang.het {mon_gia} tăng giá gấp đôi. Gửi hết lên tỉnh.
+=2
+lam gia = 175 5
+noi phi ngac Lỗ đó nghe! … Mà bà Đong biết chắc bà khóc.
+tim ba_dong 60
+tim man 20
+lam than 6
+sau 4 gia_tang.chua
+so gia_tang.chua {mon_gia} tăng giá gấp đôi. Mình chừa phần cho làng với giá cũ.
+==
+
+@gia_tang.het | | lang_giua 800-1700
+canh lang_giua tap_hoa+0,2
+ta tap_hoa+-1.6,1.8 phai
+dat ba_dong tap_hoa+1.4,1.6 trai
+noi ba_dong buon Năm ngày trời kệ của bà trống trơn. Khách vô hỏi, bà chỉ lên tỉnh.
+noi ba_dong vui Mà thôi, buôn bán ai chẳng vậy. Có tiền rồi thì ăn cho no, đừng như ông Hào.
+tim ba_dong 5
+
+@gia_tang.chua | | sang
+toi
+canh nong_trai 16.6 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ba_dong 17.4 14.4 trai
+dat man 19.2 14.9 trai
+sang
+noi ba_dong cuoi Cả tỉnh hết hàng mà tiệm bà vẫn có bán. Bà nở mày nở mặt năm ngày nay!
+noi man cuoi Bà đứng trước cửa tiệm bà cười suốt, em phải nhắc bà ngậm miệng lại kẻo ruồi vô!
+noi ba_dong vui Đây, ít đồ khô. Bà không tính tiền. Lần này thôi đó.
+cho_do gao 5
+cho_do dau_an 3
+cho_do duong 5
+
+@gia_rot | Giá rớt | sang | ngay:12 | 9 45
+lam gia ? 45 5
+toi
+canh nong_trai 12 14.6
+gio 640
+ta 14.4 14.4 trai
+dat phi 11.4 14.6 phai
+sang
+noi phi buon Tin buồn từ tỉnh. Có ông nhà giàu đau răng, đổ tại {mon_gia}. Giờ cả tỉnh không ai dám ăn.
+noi phi ngai Năm ngày tới bán chưa được nửa giá. Tôi đưa tin thôi nha, đừng giận hai cái chân tôi.
+chon Nhờ quán Ba Nồi nghĩ món mới, bán cho khách trong làng. | Rẻ thì rẻ, mời cả làng ăn cho hết. | Để dành trong rương, đợi giá lên lại.
+=1
+toi
+phut 60
+canh quan_ba_noi khach
+gio 900
+ta khach+0,0.4 len
+dat chu_noi quay xuong
+dat te quay+2,0.4 xuong
+cho 20
+sang
+noi chu_noi cuoi {mon_gia} hả? Kho! Xào! Nấu chè! Kho rồi xào rồi nấu chè!
+noi te vui Bỏ thêm ớt là cả tỉnh hết đau răng. Hết cảm giác luôn.
+lam gia = 85 5
+tim chu_noi 40
+tim te 20
+so gia_rot.quan {mon_gia} rớt giá. Quán Ba Nồi bày ra chín món mới để bán cho hết.
+=2
+lam than 12
+noi phi cuoi Cho tôi một phần nha! Răng tôi khỏe lắm!
+tim phi 30
+so gia_rot.moi {mon_gia} rớt giá. Mời cả làng ăn cho hết.
+=3
+noi phi vui Khôn. Chú Trạm nói cái gì xuống rồi cũng lên. Trừ dép tôi.
+sau 7 gia_rot.len
+so gia_rot.doi {mon_gia} rớt giá. Mình cất vào rương, chờ.
+==
+
+@gia_rot.len | | sang
+lam gia ? 160 4
+toi
+canh nong_trai 12 14.6
+gio 640
+ta 14.4 14.4 trai
+dat phi 11.4 14.6 phai
+sang
+noi phi cuoi Tôi nói mà! Tỉnh hết đau răng rồi! Bốn ngày tới {mon_gia} lên giá, một đồng thành đồng rưỡi hơn!
+
+@don_hang | Khách đặt hàng lớn | sang | ngay:14 -dem:dang_dat | 10 50
+co dang_dat 1
+lam dat_hang 12
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat song_ 17.4 14.4 trai
+dat ong_chai 19.2 14.9 trai
+sang
+noi song_ cuoi Hô! Dân cạn! Tàu ta sắp đi chuyến dài, thủy thủ ăn khỏe hơn cá mập!
+noi song_ vui Ta cần {so_dat} {mon_dat}, trước ngày {han_dat}. Cứ bỏ vào thùng gửi bán, ta trả hơn hai lần giá.
+noi ong_chai vui Lão này nói to nhưng nói thật. Mà trễ hẹn với lão thì… nghe lão mắng cũng hết một con nước.
+chon Nhận! Đúng hẹn sẽ đủ. | Nhận một nửa, nửa kia chia cho mấy nhà trong xóm. | Đợt này tôi không kham nổi.
+=1
+noi song_ cuoi Được! Bắt tay! … Tay cậu chai hơn tay ta rồi đấy!
+so don_hang.nhan Thuyền trưởng Sóng đặt một đơn hàng lớn. Mình nhận hết.
+=2
+lam chia_dat
+noi song_ vui Biết sức mình là người đi biển được. Nửa của cậu còn {so_dat} thôi.
+tim bac_nho 40
+tim co_sim 40
+lam than 4
+so don_hang.chia Thuyền trưởng Sóng đặt một đơn hàng lớn. Mình chia một nửa cho cả xóm.
+=3
+lam bo_dat
+co dang_dat 0
+noi song_ vui Nói không mà nói sớm thì ta quý. Lần sau vậy!
+so don_hang.khong Thuyền trưởng Sóng đặt một đơn hàng lớn. Mình từ chối.
+==
+
+@don_hang.xong | | sang
+co dang_dat 0
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat song_ 17.4 14.4 trai
+sang
+noi song_ cuoi Đủ, đúng hẹn, không lẫn một củ hỏng! Ta đi ba mươi năm biển, đếm được sáu người như cậu!
+noi song_ vui Cầm lấy. Ngọc trai vùng nước ấm. Ta định tặng vợ, mà bà ấy bảo có đủ rồi, thiếu ta thôi.
+cho_do ngoc_trai 2
+tim song_ 60
+lam than 4
+so don_hang.xong Giao đủ đơn hàng cho thuyền trưởng Sóng, được tặng ngọc trai.
+
+@don_hang.tre | | sang
+co dang_dat 0
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_chai 17.4 14.4 trai
+sang
+noi ong_chai buon Tàu nhổ neo hồi sáng. Lão Sóng chờ thêm nửa con nước, rồi thôi.
+noi ong_chai vui Lão mắng một câu dài từ mũi cầu ra tới cửa biển. Ông không dám nhắc lại, có trẻ con.
+tim song_ -40
+so don_hang.tre Trễ đơn hàng của thuyền trưởng Sóng. Tàu đã nhổ neo.
+
+@hang_gia | Lái buôn bán hàng giả | lang_giua 830-1630 | nang ngay:12 | 9 170
+tin Phía sân đình có tiếng rao lạ, vừa to vừa ngọt.
+canh lang_giua san2+0,1
+ta san2+-2.6,2.2 phai
+dat anh_mom san2+0,0.4 xuong
+dat chi_tam san2+-1.6,2.6 len
+dat ba_voi san2+1.8,2.6 len
+dat chu_tinh san2+3.4,2 trai
+dat ong_hao san2+0.4,3 len
+vat thung_roi san2+1.6,-0.6
+noi anh_mom cuoi Hạt giống thần đây! Gieo sáng, chiều có quả! Gieo chiều, tối có quả! Gieo tối, khỏi ngủ luôn!
+noi chu_tinh cuoi Cái này… giống rượu quá. Uống tối là khỏi ngủ.
+noi ba_voi vui Bà lấy hai gói. Ruộng nhà bà xấu, biết đâu…
+noi anh_mom vui Chú em nông dân! Tám trăm xu thôi! Người khác tôi lấy tám trăm lẻ một!
+chon Lấy một gói xem sao. ?tien:800 | Bà Vối đừng mua. Gieo thử ngay ở đây cho mọi người coi đi. | Mời anh ta về quán ăn bữa cơm, nói chuyện riêng. ?tien:200
+=1
+noi anh_mom cuoi Người sành! Nhớ gieo lúc không ai nhìn nha! Có người nhìn là nó mắc cỡ!
+sau 2 hang_gia.lo
+so hang_gia.mua Có người lạ tên Mồm rao bán hạt giống thần. Mình mua một gói.
+=2
+noi anh_mom ngac Ở… ở đây? Đất này… đất này nó chưa chịu tôi.
+noi ong_hao gian Tôi trả tiền rồi! Gieo!
+cho 60
+ke Cả sân đình đứng nhìn một cái hột nằm trên đất. Một khắc. Hai khắc.
+noi ba_voi vui Hột ớt rang mà. Bà bán nước ba chục năm, bà rang không biết bao nhiêu.
+nhay anh_mom
+noi anh_mom ngai Tôi… quên khóa cửa nhà! Trả tiền nè! Trả hết! Chào bà con!
+di& anh_mom san2+9,3 nhanh
+cho 60
+noi ong_hao vui … Cậu cũng được việc đấy. Ông không nói lần hai đâu.
+lam than 12
+tim ong_hao 60
+tim ba_voi 40
+sau 20 hang_gia.that
+so hang_gia.vach Có người lạ rao bán hạt giống thần. Mình bắt gieo thử trước mặt cả làng.
+=3
+toi
+phut 60
+canh quan_ba_noi ban3
+ta ban3+-1.4,0.2 phai
+an het
+vat_het
+dat anh_mom ban3+1.6,0.2 trai
+cho 20
+sang
+noi anh_mom buon Hồi trước tôi bán hạt thật. Hạt thật thì phải đợi, mà khách đâu có ai chịu đợi.
+ke Hai người ăn hết nồi cá kho. Anh ta không nói gì thêm, lúc đi để lại trên bàn số tiền của mấy bà trong làng.
+lam than 4
+tim ba_voi 20
+sau 16 hang_gia.that
+so hang_gia.com Có người lạ rao bán hạt giống thần. Mình mời anh ta một bữa cơm.
+==
+
+@hang_gia.lo | | sang
+toi
+canh nong_trai 24 23.4
+gio 630
+ta 22 22.8 xuong
+dat canh 25 22.8 trai
+sang
+ke Chỗ gieo hạt thần, hai ngày rồi vẫn trơ đất. Bới lên: một nắm hột ớt rang.
+noi canh buon Em cũng bị hả? Anh mua ba gói. Anh gieo dưới gối, ổng nói vậy.
+noi canh vui Thôi, để anh đi loan tin. Ít ra lần sau cả làng biết mặt.
+tim canh 40
+so hang_gia.lo Hạt giống thần là hột ớt rang. Anh Canh mua tới ba gói.
+
+@hang_gia.that | | sang
+toi
+canh nong_trai 60 15.4
+gio 640
+ta 56 15.2 phai
+dat anh_mom 59.6 15.2 trai
+sang
+noi anh_mom ngai Chú em còn nhớ tôi không? Tôi bán hàng thật rồi. Bán chậm lắm. Mà tối ngủ được.
+noi anh_mom vui Cái này không bán, cho chú em. Hạt thật. Gieo xong nhớ đợi.
+cho_do hat_hoa_lam 1
+cho_do hat_cu_cai_tuyet 2
+so hang_gia.that Anh Mồm quay lại. Anh ta bán hàng thật rồi, tặng mình mấy gói hạt quý.
+
+@thung_roi | Thùng hàng rơi giữa đường | xom_tren 700-1800 | nang ngay:9 | 9 140
+tin Trên Xóm Trên, hình như có cái gì to to nằm chắn giữa đường.
+canh xom_tren nga_ba+0,1
+vat thung_roi nga_ba+1.4,1.6
+ta nga_ba+-1.4,1.6 phai
+ke Một cái thùng gỗ bung nắp nằm giữa ngã ba, dây buộc còn mới. Vết bánh xe đi thẳng, không quay lại.
+ke Trên nắp có chữ: HÀNG ĐẶT, KHÔNG ĐƯỢC… Phần sau bị xước mất.
+chon Vác tới bưu trạm nhờ chú Trạm tìm chủ. ?suc:20 | Mở ra xem là hàng gì. | Ngồi đây trông, thế nào cũng có người quay lại.
+=1
+toi
+phut 90
+canh buu_tram khach
+ta khach+0,0.4 len
+vat_het
+vat thung_roi khach+2,0.6
+dat chu_tram quay xuong
+cho 20
+sang
+noi chu_tram vui Đơn nhặt được của rơi. Ba bản. Ký ở đây, đây, và đây. Bản thứ tư để chú ngắm.
+sau 4 thung_roi.chu
+tim chu_tram 40
+so thung_roi.nop Nhặt được thùng hàng rơi ở Xóm Trên. Mang nộp bưu trạm.
+=2
+ke Trong thùng là bốn mươi chiếc dép. Toàn chiếc trái.
+dat phi nga_ba+6,1.4 trai
+di phi nga_ba+2.8,1.8 nhanh
+noi phi ngac DÉP! Đơn xin dép của tôi! Chín tháng rồi! … Khoan. Sao toàn chiếc trái vậy?
+noi phi buon Chú Trạm… chú điền đơn thiếu một ô rồi.
+tim phi 60
+sau 5 thung_roi.phai
+so thung_roi.mo Nhặt được thùng hàng rơi. Bên trong là bốn mươi chiếc dép trái của Phi.
+=3
+toi
+phut 120
+cho 20
+dat lai_xa nga_ba+3,1.8 trai
+sang
+noi lai_xa ngac Trời! Ông chủ trẻ ngồi đây trông giùm tôi à? Tôi chạy ngược mười dặm, tưởng mất rồi!
+noi lai_xa ngai Đời tôi bán hàng, ít khi phải cảm ơn ai. Để tôi nhớ lại xem nói sao… Cảm ơn.
+tim lai_xa 100
+co giam:lai_xa 25
+so thung_roi.trong Nhặt được thùng hàng rơi. Ngồi trông tới khi lái buôn Xa quay lại.
+ke Từ nay lái buôn Xa bớt cho mình một phần tư giá.
+==
+
+@thung_roi.chu | | sang
+toi
+canh nong_trai 12 14.6
+gio 640
+ta 14.4 14.4 trai
+dat chu_tram 11.4 14.6 phai
+dat phi 9.6 15 phai
+sang
+noi chu_tram vui Tìm được chủ rồi. Chủ là… bưu trạm. Dép của thằng Phi.
+noi phi cuoi Bốn mươi chiếc! Toàn chiếc trái! Tôi đi chiếc trái bên phải, đau mà vui!
+noi chu_tram vui Theo quy định, người nộp của rơi được thưởng một phần mười. Bốn chiếc. Cháu lấy không?
+noi phi ngai Hay lấy tiền đi nha…
+tien 800
+tim phi 40
+so thung_roi.thuong Thùng hàng rơi là dép của Phi, toàn chiếc trái.
+
+@thung_roi.phai | | sang
+toi
+canh nong_trai 12 14.6
+gio 640
+ta 14.4 14.4 trai
+dat phi 11.4 14.6 phai
+sang
+noi phi cuoi Thùng chiếc phải tới rồi! Bốn mươi đôi! Tôi đi được tới năm ba mươi hai tuổi!
+noi phi vui Cho cậu một đôi. Dép này đi êm lắm, đi ruộng cả ngày không mỏi.
+co dep_em 1
+tim phi 40
+ke Từ nay làm việc gì cũng bớt mỏi chân một chút.
+so thung_roi.dep Phi có đủ bốn mươi đôi dép, tặng mình một đôi đi rất êm.

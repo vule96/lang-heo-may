@@ -1,0 +1,180 @@
+[
+ {
+  "id": "khach_la",
+  "ten": "Ông khách lạ",
+  "gioi": "nam",
+  "tuoi": 66,
+  "nghe": "đi ngang qua làng",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "lão",
+  "ban": "cháu",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "ao_dai",
+   "c": "#5a5a72",
+   "c2": "#d8c090",
+   "toc": "nam_dai",
+   "hair": "bac",
+   "hat": "taibeo",
+   "hat_args": [
+    "#4a4a5a"
+   ],
+   "rau": "dai",
+   "skin": "rang",
+   "dau": "dai",
+   "dang": "gay_cao",
+   "mat": "sau",
+   "may": "dai",
+   "net": "hien",
+   "vet": [
+    "nhan3"
+   ],
+   "mui": "khoam"
+  }
+ },
+ {
+  "id": "cau_mot",
+  "ten": "Cậu Mót",
+  "gioi": "nam",
+  "tuoi": 19,
+  "nghe": "chưa có nghề",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "em",
+  "ban": "anh",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "co_tron",
+   "c": "#6a5a4a",
+   "c2": "#8a7a5a",
+   "toc": "xu",
+   "hair": "nau",
+   "khanco": "#7a3a3a",
+   "skin": "ngam",
+   "dau": "nhon",
+   "dang": "om",
+   "mat": "ti_xech",
+   "may": "cong",
+   "net": "lo",
+   "vet": [
+    "lem"
+   ],
+   "mui": "nhon"
+  }
+ },
+ {
+  "id": "anh_mom",
+  "ten": "Anh Mồm",
+  "gioi": "nam",
+  "tuoi": 33,
+  "nghe": "bán hàng rong, nói nhiều hơn hàng",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "anh",
+  "ban": "chú em",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "gi_le",
+   "c": "#b84a6a",
+   "c2": "#ffe08a",
+   "toc": "vuot",
+   "hair": "den",
+   "rau": "chom_cam",
+   "dau": "nhon",
+   "dang": "cao",
+   "mat": "xech",
+   "may": "xech",
+   "net": "nhay",
+   "mieng": "vang",
+   "khuyen": true,
+   "mui": "nhon"
+  }
+ },
+ {
+  "id": "co_trang",
+  "ten": "Cô gái áo trắng",
+  "gioi": "nu",
+  "tuoi": 20,
+  "nghe": "không thấy bóng dưới trăng",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "ta",
+  "ban": "người",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "ao_dai",
+   "c": "#f4f4fa",
+   "c2": "#ff9a5a",
+   "toc": "dai",
+   "hair": "trang",
+   "dau": "tim",
+   "dang": "gay_cao",
+   "mat": "phuong",
+   "may": "manh",
+   "net": "lanh",
+   "vet": [],
+   "mui": "nho"
+  }
+ },
+ {
+  "id": "ma_lai",
+  "ten": "Người lái thuyền",
+  "gioi": "nam",
+  "tuoi": 50,
+  "nghe": "chở những người đã về",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "ta",
+  "ban": "người",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "ba_ba",
+   "c": "#4a6a8a",
+   "toc": "nam_dai",
+   "hair": "bac",
+   "hat": "non",
+   "skin": "suoi",
+   "dau": "dai",
+   "dang": "gay_cao",
+   "mat": "sau",
+   "may": "ram",
+   "net": "mo",
+   "vet": [
+    "quang_tham"
+   ],
+   "mui": "khoam",
+   "quai": false
+  }
+ }
+]

@@ -90,7 +90,7 @@ func (p *play) Update(g *Game) {
 			return
 		}
 	}
-	if g.festive() || g.midnight() {
+	if g.festive() || g.midnight() || g.rumour() {
 		return
 	}
 	g.merry()

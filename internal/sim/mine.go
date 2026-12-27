@@ -289,7 +289,11 @@ func (f *Floor) strike(s *State, tool string, power, x, y int) Work {
 // Fall drops the player through a crack and says to which floor.
 func (s *State) Fall(f *Floor) int {
 	n := 2 + s.Rand2(f.N).IntN(4)
-	s.Heal(-4-2*n, 3)
+	hurt := 4 + 2*n
+	if s.Count["mo_on"] > 0 { // Tùng has shown him how to land
+		hurt /= 2
+	}
+	s.Heal(-hurt, 3)
 	s.Count["sut"]++
 	return min(s.db.Mines[f.Mine].Floors, f.N+n)
 }

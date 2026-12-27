@@ -223,7 +223,16 @@ func (t *Tile) chop(snd string, power, hits int, give Stack) Work {
 }
 
 // CanSize is how many tiles one filling waters.
-func (s *State) CanSize() int { return 20 + 15*s.Tools["binh_tuoi"] }
+func (s *State) CanSize() int {
+	n := 20 + 15*s.Tools["binh_tuoi"]
+	switch {
+	case s.Count["gieng_sau"] > 0: // a deep well of his own
+		n += 5
+	case s.Count["han"] > s.Day:
+		n /= 2
+	}
+	return n
+}
 
 func (s *State) pour(t *Tile) Work {
 	if t == nil || s.Water <= 0 {
@@ -447,10 +456,10 @@ func (s *State) wreck() {
 			t.Dead, t.Ripe = true, false
 			n++
 		case t.K == Fence && r.IntN(100) < 25 || t.K == CaneFence && r.IntN(100) < 40:
-			t.K = Branch
+			t.Age, t.K = int(t.K), Branch // what it was, for whoever puts it up again
 			n++
 		case t.K == Bare && r.IntN(100) < 6:
-			t.K = Branch
+			t.Age, t.K = 0, Branch
 		}
 	}
 	s.Count["wreck"] = n

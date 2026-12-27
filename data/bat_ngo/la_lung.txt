@@ -1,0 +1,497 @@
+# Chuyện bất ngờ: những chuyện lạ. Cách viết: xem đầu file troi_dat.txt.
+
+@chai_thu | Chai thư trôi vào bờ | ben_thuyen 600-2000 | ngay:8 | 9 300
+canh ben_thuyen bai1+0,1
+vat chai_cat bai1+0.6,2 phang
+ta bai1+-1.6,1.4 phai
+ke Dưới chân có cái chai mắc trong đám rong. Bên trong là tờ giấy kẻ ô, chữ bút chì, có chỗ tẩy rách.
+ke "Chào bạn. Tớ tên Na. Tớ chín tuổi. Tớ ở trên tàu với bố, bố nấu cơm cho thủy thủ. Ở đây không có cây. Chỗ bạn có cây không? Cây có cao không?"
+chon Viết thư trả lời, ép kèm một chiếc lá. | Viết thư trả lời, gửi kèm mấy hột giống. | Đọc xong, cuộn lại, thả chai đi tiếp cho người khác.
+=1
+ke Mình viết: "Có. Cây đa ở đây cao hơn mái đình. Lá này hái ở cành thấp nhất, vì cành cao anh với không tới."
+sau 12 chai_thu.dap
+co na_hot 0
+so chai_thu.la Nhặt được chai thư của Na, chín tuổi, sống trên tàu. Mình trả lời, gửi kèm chiếc lá.
+=2
+ke Mình viết: "Có. Nhưng cây cao mấy cũng từ hột nhỏ xíu mà ra. Em bỏ vào lon đất, tưới mỗi sáng một nắp chai nước."
+sau 12 chai_thu.dap
+co na_hot 1
+so chai_thu.hot Nhặt được chai thư của Na, chín tuổi, sống trên tàu. Mình trả lời, gửi kèm hột giống.
+=3
+ke Cái chai chúi đầu xuống nước, rồi nổi lên, rồi trôi. Biết đâu có người trả lời hay hơn mình.
+so chai_thu.tha Nhặt được chai thư của một cô bé trên tàu. Mình thả cho nó trôi tiếp.
+==
+
+@chai_thu.dap | | sang
+toi
+canh nong_trai homthu
+gio 640
+ta homthu+0,1 len
+dat phi homthu+2,0.8 trai
+sang
+noi phi cuoi Thư cho cậu! Đóng dấu ba cảng khác nhau! Chú Trạm đòi giữ cái phong bì!
+ke "Bạn ơi có thư thật! Bố đọc cho cả tàu nghe. Bác thuyền trưởng nói bạn viết chữ xấu nhưng tốt bụng."
+neu_hop dem:na_hot > hot
+ke "Tớ kẹp chiếc lá vào sổ. Nó khô rồi mà vẫn còn mùi. Bố nói đó là mùi đất liền. Tớ gửi bạn mùi biển nhé."
+toi_nhan do
+nhan hot
+ke "Hột của bạn mọc rồi! Hai lá! Cả tàu tưới nó, bố phải lập bảng phân công. Bác thuyền trưởng cho nó nằm cạnh la bàn."
+nhan do
+cho_do vong_oc 1
+sau 30 chai_thu.len_bo
+so chai_thu.dap Na trả lời thư, gửi tặng một chiếc vòng ốc.
+
+@chai_thu.len_bo | | sang
+toi
+canh nong_trai homthu
+gio 640
+ta homthu+0,1 len
+dat song_ homthu+2,0.8 trai
+sang
+noi song_ vui Thư này không qua bưu trạm. Con bé dặn ta đưa tận tay.
+ke "Bạn ơi, mùa này bố xin nghỉ tàu. Bố con tớ sẽ thuê một căn nhà có sân. Tớ sẽ đi học trường có cây. Tớ trồng cái gì bạn cũng phải tới coi nhé."
+noi song_ buon Đầu bếp giỏi nhất của ta đấy. Ta mắng nó một trận… rồi ta tự khiêng hành lý cho hai bố con.
+noi song_ cuoi Cậu gửi có một phong thư mà làm ta mất cả nồi cơm ngon! Đây, tiền công nó gửi, bảo là "tiền tem".
+tien 1200
+cho_do san_ho 3
+tim song_ 60
+so chai_thu.len_bo Bố con Na lên bờ sống. Cô bé sẽ có một cái sân để trồng cây.
+
+@kho_bau | Bản đồ của ông nội | sang | ngay:15 -dem:dang_dao -dem:kho_xong | 3 300 | hiem
+toi
+canh nha giuong
+gio 620
+ta giuong+2.4,1.6 len
+sang
+tieng dat_do
+ke Viên gạch dưới chân giường kêu khác hẳn mấy viên kia. Cạy lên: một hộp thiếc, trong hộp là tấm bản đồ gấp tư.
+ke Chữ ông nội, xấu không lẫn đi đâu được: "Đào ở chỗ que gỗ xếp chữ thập. Đừng nói với lão Hào."
+chon Cất kỹ. Mai mình tự đi đào. | Đem cho thầy Nghiên xem, thầy đọc được chữ xấu của ông. | Bán cho ông Hào. Ông ấy thích của lạ mà.
+=1
+lam kho_bau
+cho_do ban_do_cu 1
+co dang_dao 1
+ke Cầm bản đồ trong túi, mở ra xem lúc nào cũng được. Tới đúng chỗ thì dùng cuốc.
+so kho_bau.giu Dưới viên gạch có bản đồ của ông nội. Mình giữ lại để tự đi tìm.
+=2
+toi
+phut 60
+canh thu_vien khach
+ta khach+0,0.6 len
+dat thay_nghien quay xuong
+dat thu_ quay+2,0.4 xuong
+cho 20
+sang
+noi thay_nghien cuoi Chữ thập, không phải chữ "mười". Ông Lành nhà con mười năm học thầy, nét ngang vẫn thành nét xiên!
+noi thay_nghien vui Ngày xưa ông ấy có đố thầy chuyện này. Thầy nghĩ mãi không ra, giận không thèm hỏi. Con đi đào đi, rồi về kể cho thầy.
+lam kho_bau
+cho_do ban_do_cu 1
+co dang_dao 1
+tim thay_nghien 60
+so kho_bau.thay Dưới viên gạch có bản đồ của ông nội. Thầy Nghiên giúp đọc chữ.
+=3
+toi
+phut 40
+canh nha_hao khach
+ta khach+0,0.6 len
+dat ong_hao quay xuong
+cho 20
+sang
+noi ong_hao ngac Chữ lão Lành! "Đừng nói với lão Hào"… Lão biết ông tìm nó hai mươi năm nay! Bao nhiêu? Ba nghìn! Không, hai nghìn chín!
+tien 2900
+tim ong_hao 60
+sau 9 kho_bau.hao
+co kho_xong 1
+so kho_bau.ban Dưới viên gạch có bản đồ của ông nội. Mình bán cho ông Hào, được hai nghìn chín trăm xu.
+==
+
+@kho_bau.dao | | sang
+tieng dat_do
+rung 14
+ke Cộp. Lưỡi cuốc chạm vào thứ gì đó cứng. Bới lên: một cái hũ sành, miệng bịt sáp ong, bên trong lót lá chuối.
+tieng ruong
+ke Tiền cổ, một cái trống đồng nhỏ, và bức thư: "Cháu đào tới đây tức là cháu biết cầm cuốc rồi. Vậy là ông yên tâm. Còn lại là để cháu mua cái gì vui vui."
+tien 9000
+cho_do trong_dong 1
+cho_do tien_co 5
+co kho_xong 1
+co dang_dao 0
+sau 3 kho_bau.trong
+so kho_bau.dao Đào được cái hũ của ông nội: tiền, trống đồng nhỏ, và một bức thư.
+
+@kho_bau.trong | | sang
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat co_ngoan 17.4 14.4 trai
+sang
+noi co_ngoan ngac Cả làng nói em đào được trống đồng! Cho chị xem mặt trống được không? Chị chỉ xem thôi, chị hứa! Tay chị để sau lưng nè!
+neu_hop -do:trong_dong:1 > het_trong
+chon Tặng làng, để ở đình cho ai cũng xem được. ?trong_dong:1 | Chị mượn về nghiên cứu, xong trả em nhé. | Của ông nội để lại. Em xin giữ.
+=1
+noi co_ngoan buon Chị đi đào mười hai năm. Chưa ai cho mà không hỏi giá…
+noi co_ngoan cuoi Chị sẽ ghi bảng tên: "Ông Lành cất, cháu ông đào".
+lam than 16
+lam gop 4000
+tim co_ngoan 120
+tim ong_thuan 60
+so kho_bau.tang Tặng cái trống đồng của ông nội cho làng, bày ở đình.
+=2
+noi co_ngoan cuoi Ba hôm! Đúng ba hôm! Chị viết giấy mượn đây!
+ke Ba hôm sau, cái trống về, sạch bóng, kèm một bản rập hoa văn và một túi đá lạ chị nhặt dọc đường.
+cho_do ngoc_bich 2
+cho_do hoa_thach 1
+tim co_ngoan 70
+so kho_bau.muon Cho cô Ngoạn mượn trống đồng nghiên cứu ba hôm.
+=3
+noi co_ngoan vui Ừ. Của ông thì phải ở với cháu. Chị vẽ lại một bản là đủ rồi.
+tim co_ngoan 30
+so kho_bau.cat Giữ lại cái trống đồng của ông nội.
+==
+toi_nhan xong
+nhan het_trong
+noi co_ngoan ngac Hả? Em bán rồi hả? … Không sao. Chị ổn. Chị ngồi xuống đây một chút thôi.
+so kho_bau.mat Cô Ngoạn tới xem trống đồng thì mình đã không còn nó nữa.
+nhan xong
+
+@kho_bau.hao | | lang_giua 800-1700
+tin Ông Hào đứng trước cổng nhà, mặt mũi lấm lem đất. Chuyện lạ.
+canh lang_giua nha_hao+0,2.4
+ta nha_hao+-1.6,2.2 phai
+dat ong_hao nha_hao+1.2,2 trai
+dat ba_ngan nha_hao+2.8,2.2 trai
+dat kim nha_hao+4,2.6 trai
+noi kim cuoi Bố con đào chín cái hố! Chín cái! Con chưa thấy bố cầm cuốc bao giờ!
+noi ong_hao gian Tìm được rồi. Một cái hũ. Trong hũ có một bức thư. Gửi cho ông. Gửi đích danh ông!
+ke Ông Hào đọc, giọng nhỏ dần: "Hào ơi, tôi biết thế nào ông cũng mua được bản đồ. Đào đất có mệt không? Mệt thì qua nhà tôi uống rượu, mình làm lành."
+noi ong_hao buon … Lão viết cái này trước khi mất mười hôm.
+noi ong_hao ngai Cậu cầm lấy cái hũ. Tiền thì tôi đếm rồi, còn nguyên. Tôi giữ tờ giấy là đủ.
+tien 9000
+cho_do trong_dong 1
+tim ong_hao 150
+tim kim 60
+tim ba_ngan 30
+sau 3 kho_bau.trong
+so kho_bau.hao Ông Hào đào được hũ của ông nội, trong đó có thư làm lành gửi cho ông ấy.
+
+@khach_la | Người lạ xin ngủ nhờ | nong_trai 1830-2430 | mua ngay:9 | 9 200
+tin Ngoài cổng nông trại có người đứng trú mưa, không che ô.
+canh nong_trai nha_minh+2,2
+ta nha_minh+0,1.6 phai
+dat khach_la nha_minh+5,2 trai
+di khach_la nha_minh+2,1.8
+noi khach_la vui Chào cháu. Lão đi ngang, mà mưa thì không đi ngang với lão. Cho lão đứng nhờ mái hiên một lát.
+ke Ông già ướt sũng từ đầu tới chân. Cái tay nải ôm trong ngực thì khô ráo.
+chon Mời ông vào nhà, cháu nhường giường cho. | Mời ông vào kho rơm, cháu mang chăn với cơm ra. ?com_nam:1 | Trong làng có nhà khách, ông đi thêm một quãng nữa thôi.
+=1
+toi
+gio 2200
+canh nha giuong+2,1
+an het
+ta ruong+0,1.6 trai
+dat khach_la giuong+2,1.6 phai
+cho 20
+sang
+noi khach_la cuoi Bếp nguội thế này là bếp của người làm nhiều hơn ăn. Để lão nấu.
+ke Ông nấu bằng mấy thứ còn sót trong bếp. Mình ăn xong ba bát mới nhớ là chưa hỏi tên ông.
+sau 1 khach_la.di
+co khach_quy 1
+co khach_nha 1
+so khach_la.giuong Người lạ xin trú mưa. Mình nhường giường, ông nấu cho một bữa cơm.
+=2
+toi
+gio 2200
+canh nong_trai chuong_bo+0,1.8
+an het
+ta chuong_bo+-1.6,1.8 phai
+dat khach_la chuong_bo+0.8,1.6 trai
+cho 20
+sang
+noi khach_la cuoi Rơm thơm. Lão ngủ giường của vua rồi, không êm bằng.
+ke Chắc ông nói đùa. Mà mặt ông không giống người đang đùa.
+sau 1 khach_la.di
+co khach_quy 1
+co khach_nha 0
+so khach_la.kho_rom Người lạ xin trú mưa. Mình mang chăn với cơm ra kho rơm.
+=3
+noi khach_la vui Ừ. Cảm ơn cháu chỉ đường.
+di& khach_la nha_minh+12,2
+cho 80
+ke Ông đi vào màn mưa. Tới khúc quanh thì không thấy đâu nữa.
+sau 5 khach_la.tieng
+co khach_quy 0
+so khach_la.chi_duong Người lạ xin trú mưa. Mình chỉ đường cho ông tới nhà khách.
+==
+
+@khach_la.di | | sang
+toi
+canh nha bep+0,1
+gio 610
+ta bep+0,1.6 len
+sang
+ke Sáng ra ông đã đi. Chăn gấp vuông vức. Trên bếp có nồi cháo còn ấm và mảnh giấy: "Cơm ăn hôm qua, công thức trả hôm nay."
+lam cong_thuc
+neu_hop dem:khach_nha > quy
+cho_do mat_ong 2
+toi_nhan xong
+nhan quy
+cho_do sao_mai 1
+ke Cạnh mảnh giấy là một quả nhỏ, sáng như ngôi sao. Dưới giấy còn một dòng nữa: "Lão nấu cho vua ba mươi năm. Chưa vua nào nhường giường."
+nhan xong
+sau 6 khach_la.tieng
+so khach_la.di Người lạ đi từ sớm, để lại nồi cháo ấm và một công thức.
+
+@khach_la.tieng | | lang_giua 900-2000
+tin Phía quán Ba Nồi có tiếng chú Nồi la to lắm. Không biết vui hay buồn.
+canh lang_giua quan_ba_noi+0,2
+ta quan_ba_noi+-3,2.4 phai
+dat chu_noi quan_ba_noi+1,2.4 trai
+dat co_vung quan_ba_noi+2.6,2.2 trai
+dat te quan_ba_noi+-1,3 phai
+noi chu_noi ngac Cháu có biết ai ghé làng mình hôm mưa không?! Bếp trưởng của nhà vua! Về hưu, đi bộ khắp nước tìm món ngon!
+noi co_vung vui Ổng ghé quán, ăn một miếng cá kho, gật đầu. Ông Nồi nhà cô gặp ai cũng khoe cái gật đầu đó.
+neu_hop dem:khach_quy > biet
+noi chu_noi buon Mà hôm đó ổng ướt nhẹp. Ổng nói có nhà không tiện cho trú. Chắc nhà ở vùng khác…
+ke Mình không nói gì. Mưa hôm ấy to thật.
+toi_nhan xong
+nhan biet
+noi chu_noi cuoi Ổng nói cả vùng này ổng nhớ hai thứ: cá kho của chú, với mái hiên nhà cháu!
+lam than 6
+tim chu_noi 40
+nhan xong
+so khach_la.tieng Người khách lạ hôm mưa là bếp trưởng về hưu của nhà vua.
+
+@ho_ly | Hồ ly trắng | rung 1930-2600 | nang ngay:20 | 3 260 | hiem
+tin Trong rừng có tiếng gì kêu, nhỏ và dài, không giống con nào mình biết.
+nhac ky_la
+canh rung sau1
+ta sau1+-2.6,0.6 phai
+vat cao_bay sau1+1,1
+roi dom
+ke Giữa bụi dương xỉ có một con cáo. Trắng toát. Một chân nó mắc trong cái bẫy sắt cũ, không biết của ai bỏ lại từ đời nào.
+ke Nó không gầm. Nó nhìn thẳng vào mình, như chờ xem mình là người thế nào.
+chon Gỡ bẫy cho nó. ?suc:15 | Chạy đi gọi bác Rừng. | Lông đẹp quá. Mang về nhà nuôi.
+=1
+vat_het
+vat cao_trang sau1+2.6,0.4
+tieng dong
+ke Bẫy mở ra. Nó không chạy. Nó liếm chân, đứng dậy, cúi đầu một cái rất chậm.
+vat_het
+ke Chớp mắt một cái, chỗ ấy chỉ còn lá.
+sau 3 ho_ly.den
+so ho_ly.go Gặp một con cáo trắng mắc bẫy trong rừng. Mình gỡ cho nó.
+=2
+toi
+phut 40
+vat_het
+dat bac_rung sau1+0.6,0.4 phai
+vat cao_trang sau1+3,0.6
+cho 20
+sang
+noi bac_rung ngac … Ba mươi năm bác mới thấy lại.
+noi bac_rung vui Đứng yên. Đừng nói gì. Bác gỡ xong rồi. Nó đang nhớ mặt cháu đấy.
+vat_het
+tim bac_rung 100
+sau 3 ho_ly.den
+so ho_ly.goi Gặp một con cáo trắng mắc bẫy trong rừng. Bác Rừng gỡ cho nó.
+=3
+ke Tay vừa chạm tới thì cả đám đom đóm tắt phụt.
+vat_het
+tieng sam
+rung 30
+co xui 1
+ke Lúc sáng lại, bẫy trống không. Trên mu bàn tay có ba vệt cào mảnh như chỉ.
+sau 4 ho_ly.xui
+so ho_ly.bat Gặp một con cáo trắng mắc bẫy. Mình định bắt về, nó biến mất.
+==
+
+@ho_ly.den | | nong_trai 2000-2600
+tin Trời quang mà quanh nông trại lảng vảng sương mờ. Có mùi hoa lạ.
+nhac ky_la
+canh nong_trai 24 23
+ta 21.6 22.8 phai
+dat co_trang 27 22.8 trai
+roi dom
+noi co_trang vui Người đi chậm thật. Ta chờ từ lúc trăng lên.
+ke Cô gái mặc áo trắng, tóc trắng. Dưới ánh trăng, cái gì cũng có bóng. Trừ cô.
+noi co_trang ngai Ta nợ người một cái chân. Ba điều, chọn một. Đừng chọn nhanh, người ta hay chọn nhanh.
+chon Xin cho ruộng được mùa. | Xin tiền. Thật nhiều tiền. | Không cần gì đâu. Chân cô còn đau không?
+=1
+lam lon_cay 5
+lam ngot 10
+noi co_trang vui Được. Đất này nhớ ông cháu nhà người, ta chỉ nhắc nó thôi.
+an co_trang
+ke Gió thổi qua. Khắp ruộng, cây cối trở mình.
+so ho_ly.mua Cô gái áo trắng trả ơn. Mình xin cho ruộng được mùa.
+=2
+tien 12000
+noi co_trang cuoi Đây. Đếm đi.
+an co_trang
+sau 1 ho_ly.la
+so ho_ly.tien Cô gái áo trắng trả ơn. Mình xin thật nhiều tiền.
+=3
+noi co_trang ngac … Người hỏi ta?
+cho 40
+noi co_trang ngai Hết đau rồi. Ba trăm năm nay, người là kẻ thứ hai hỏi câu đó. Kẻ thứ nhất cũng ở nhà này.
+cho_do chuong_bac 1
+co chuong_bac 1
+an co_trang
+ke Trên tay mình có cái chuông bạc nhỏ. Lắc không kêu. Nhưng hễ mang nó vào rừng, chỗ nào có của quý, chỗ ấy đom đóm lại đậu.
+so ho_ly.chuong Cô gái áo trắng trả ơn. Mình chỉ hỏi chân cô còn đau không, được tặng chuông bạc.
+==
+
+@ho_ly.la | | sang
+toi
+canh nha ruong
+gio 610
+ta ruong+0,1.4 len
+sang
+lam mat_tien 9000
+ke Sáng ra mở rương: ba phần tư số tiền đêm qua đã hóa thành lá khô. Lá ngân hạnh, vàng óng, thơm nhẹ.
+ke Dưới cùng còn một ít tiền thật, và mảnh giấy: "Ta có bảo đừng chọn nhanh."
+so ho_ly.la Ba phần tư số tiền cô gái áo trắng cho hóa thành lá khô.
+
+@ho_ly.xui | | sang
+co xui 0
+toi
+canh nong_trai 24 23
+gio 620
+ta 21.6 22.8 phai
+sang
+lam hai_cay 12
+ke Ba hôm nay làm gì cũng vấp. Dép đứt quai, cuốc tuột cán, gieo hạt thì gió thổi. Sáng nay giữa ruộng có một hàng dấu chân cáo.
+ke Dấu chân đi vòng quanh ruộng một vòng, dừng ở chỗ mình hay đứng, rồi đi thẳng về rừng. Vết cào trên tay biến mất.
+so ho_ly.xui Ba ngày xui xẻo vì đụng tới con cáo trắng. Giờ thì hết rồi.
+
+@thuyen_ma | Đoàn thuyền ma | ben_thuyen 2130-2600 | nang ngay:25 | 3 280 | hiem
+tin Ngoài bến đêm nay sáng lạ. Không phải trăng.
+nhac ky_la
+canh ben_thuyen mui_cau+4,1
+ta mui_cau+4,-1 xuong
+vat thuyen_ma 26 45.4 mo
+vat thuyen_ma 47 45.8 mo
+vat thuyen_ma 36.6 46.4 mo
+ke Biển phẳng như gương. Từ trong sương, ba con thuyền đi ra, không gió mà buồm căng, không tay chèo mà nước rẽ.
+dat ma_lai mui_cau+4,1.4 len
+noi ma_lai buon Người trên bờ có thấy đèn hải đăng không? Bọn ta đi bốn mươi năm rồi, chưa thấy đèn.
+ke Dưới vành nón, mặt ông ta xanh nhạt như ánh nước. Nhìn kỹ thì thấy được cả con sóng ở phía sau lưng ông.
+chon Đốt đuốc, đứng ở mũi cầu, giơ thật cao. ?go:3 ?suc:20 | Cho tôi lên thuyền xem với. | Chạy!
+=1
+an ma_lai
+cho 40
+roi sao
+ke Mình giơ đuốc. Một chiếc quay mũi. Rồi hai chiếc. Ba con thuyền nối đuôi nhau đi qua trước mặt, gần tới mức nghe được tiếng người cười.
+vat_het
+noi ma_lai cuoi Thấy rồi! Bờ! Cập bờ thôi anh em ơi…
+ke Đuốc tàn thì trời hửng. Biển trống không. Trên mũi cầu có ngọn đèn bão cũ, còn cháy.
+cho_do den_bao 1
+cho_do ngoc_trai 3
+co bien_lanh 1
+sau 2 thuyen_ma.ong_chai
+so thuyen_ma.duoc Đoàn thuyền ma tìm bờ. Mình giơ đuốc dẫn cho họ về.
+=2
+an ma_lai
+ta an
+toi
+phut 200
+vat_het
+cho 60
+canh ben_thuyen bai1
+gio 550
+ta bai1+0,1 xuong
+sang
+ke Nhớ là mình đã bước lên. Nhớ có người đưa cho bát cháo, có người hát. Rồi không nhớ gì nữa.
+ke Tỉnh dậy trên bãi cát, trời sắp sáng, quần áo khô nguyên. Trong túi có mấy đồng tiền chưa thấy bao giờ.
+cho_do tien_co 6
+lam met 30
+sau 2 thuyen_ma.ong_chai
+so thuyen_ma.len Đoàn thuyền ma ghé bến. Mình bước lên, rồi tỉnh dậy trên bãi cát.
+=3
+di& ta 40 14 nhanh
+cho 50
+noi ma_lai buon … Ừ. Ai cũng chạy.
+an ma_lai
+vat_het
+sau 2 thuyen_ma.ong_chai
+so thuyen_ma.chay Đoàn thuyền ma ghé bến. Mình chạy một mạch về tới nhà.
+==
+
+@thuyen_ma.ong_chai | | ben_thuyen 700-1600
+canh ben_thuyen cau_tau+0,-2
+ta cau_tau+-1.4,-1.6 phai
+dat ong_chai cau_tau+0.8,-1.8 trai
+noi ong_chai vui Đêm kia cháu ở ngoài này. Ông thấy đuốc… thấy dấu chân.
+noi ong_chai buon Bốn mươi năm trước, ba thuyền đi chuyến cuối năm. Đèn hải đăng hôm đó tắt. Anh ruột ông lái chiếc đi đầu.
+neu_hop dem:bien_lanh > ve
+noi ong_chai vui Họ còn quay lại thì nghĩa là họ còn nhớ đường. Lần sau, nếu có lần sau, cháu gọi ông nhé.
+tim ong_chai 60
+toi_nhan xong
+nhan ve
+noi ong_chai ngai Đêm kia ông mơ thấy anh ông vào nhà, cởi nón, ngồi xuống, xin bát cơm. Ăn xong nói: "Tới bờ rồi."
+noi ong_chai cuoi Từ hôm qua cá vào sát bến. Mấy chục năm mới có con nước hiền thế này.
+tim ong_chai 150
+tim yen 60
+tim cua 40
+lam than 6
+nhan xong
+so thuyen_ma.ong_chai Ông Chài kể: bốn mươi năm trước, anh ruột ông lái con thuyền đi đầu.
+
+@thien_thach | Thiên thạch rơi giữa ruộng | sang | cay:4 ngay:20 -dem:da_troi | 3 400 | hiem
+toi
+canh nong_trai 24 32
+gio 330
+nhac ky_la
+ta an
+sang
+roi sao_bang
+cho 90
+tieng phao
+rung 60
+ke ẦM!
+toi
+gio 620
+lam ho 2
+vat ho_da 24 36 phang
+vat da_troi 24 35.4
+ta 20 34.6 phai
+dat chu_da 28.4 34.4 trai
+dat gu 29.8 35 trai
+dat thay_nghien 27.6 36.4 trai
+dat ong_hao 31.4 34.6 trai
+cho 20
+sang
+ke Giữa ruộng có một cái hố. Giữa hố có một tảng đá đen, nứt một đường, trong đường nứt có ánh sáng xanh.
+noi gu ngac Đá từ trên trời! Chạm vô được không? Em chạm nha! Em chạm rồi! ẤM!
+noi thay_nghien vui Sách chép: sao sa xuống đất nào, đất ấy ba đời không đói. Sách cũng hay chép sai.
+noi ong_hao vui Năm nghìn. Trả ngay. Ông cho người khiêng.
+noi chu_da vui Trong ruột nó có huyền thiết. Đập ra là đủ rèn một món. Mà… hơi tiếc.
+chon Bán cho ông Hào. | Đập ra, lấy huyền thiết. ?suc:30 | Để nó nằm đây. Lấp hố lại, cho nó cái góc ruộng.
+=1
+tien 5000
+noi ong_hao cuoi Bày giữa sân! Ai vào cũng phải đi vòng!
+tim ong_hao 60
+tim gu -10
+vat_het
+vat ho_da 24 36 phang
+so thien_thach.ban Sao rơi giữa ruộng. Bán cho ông Hào bày giữa sân.
+=2
+vat_het
+vat ho_da 24 36 phang
+tieng bua_xa
+rung 20
+cho_do huyen_thiet 6
+cho_do da_sao 1
+noi chu_da ngac Đục mới vào có nửa phân mà đã sáng cả mặt chú! Cất kỹ viên trong cùng ấy!
+tim chu_da 40
+so thien_thach.dap Sao rơi giữa ruộng. Đập ra lấy huyền thiết với một viên đá sao.
+=3
+co da_troi 1
+noi chu_da cuoi Vậy để chú với Tùng khiêng ra góc cho. Nặng mà vui.
+noi gu cuoi Mai em tới nữa nha! Ngày nào em cũng tới!
+ke Hòn đá nằm ở góc ruộng, tối đến sáng nhè nhẹ. Cây trồng gần nó, lạ thật, cây nào cũng lớn nhanh hơn.
+tim gu 60
+tim thay_nghien 40
+lam than 6
+so thien_thach.giu Sao rơi giữa ruộng. Mình để nó nằm ở góc ruộng, cây gần đó lớn nhanh hẳn.
+==

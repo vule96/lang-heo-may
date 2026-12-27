@@ -581,7 +581,7 @@ func (s *State) raid(r *rand.Rand) {
 			out = append(out, b)
 		}
 	}
-	if len(out) == 0 || r.IntN(100) >= 25 {
+	if len(out) == 0 || s.Count["rao_chuong"] > 0 || r.IntN(100) >= 25 {
 		return
 	}
 	if d := s.Pet("cho"); d != nil && s.Grown(d) && r.IntN(100) < 20+d.Tricks["sua"] {

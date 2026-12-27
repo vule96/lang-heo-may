@@ -102,6 +102,13 @@ func (g *Game) daybreak(l []string) {
 		em = s.Wife.ID
 	}
 	switch what {
+	case "chuyen":
+		o := g.DB.Omen[arg]
+		s.Begin(o)
+		g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }); next() })
+	case "lo_hen":
+		p := g.DB.People[arg]
+		g.Say(p, "buon", g.dateText(p, "nho"), next)
 	case "thiep":
 		c := g.couple(arg)
 		d := s.Count["hen:"+arg]
@@ -179,6 +186,9 @@ func (g *Game) guest() bool {
 // story starts the scene that waits in this place, if one does.
 func (g *Game) story() bool {
 	if g.guest() {
+		return true
+	}
+	if g.omen() {
 		return true
 	}
 	t := g.S.Story(g.W.Me.Map)

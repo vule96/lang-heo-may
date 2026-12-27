@@ -1,0 +1,430 @@
+# Chuyện bất ngờ: trời đất. Mỗi chuyện là một cảnh, viết bằng lệnh như trong data/canh (danh sách lệnh ở đầu internal/scene/cut.go).
+#
+#   @mã | tên trong sổ | sang  hoặc  bản_đồ từ-đến | điều kiện | nặng nghỉ | hiem
+#
+#   sang: kể lúc thức dậy, ở nhà. Có bản đồ: chờ ở đó, mình bước vào là bắt đầu; dòng "tin ..." báo cho mình biết hướng.
+#   điều kiện: mùa, nang, mua, ngay:9, tien:500, cay:6 (số ô đang trồng), vat:3 (số con trong chuồng), nuoi:bo, chuong_trong:1, co_cho,
+#              co_meo, co_kho:20, sau_bao, tanh_mua, quen:tung, tim:thu_:3, lang:cau, xay:guong, dem:cờ, do:go:20, cuoi:man. Dấu - là ngược lại.
+#   nặng: càng cao càng hay gặp; 100 = hễ hợp điều kiện là tới. nghỉ: bao nhiêu ngày mới gặp lại.
+#   Không có tên, không có nặng: chỉ chuyện khác gọi tới (sau <số ngày> <mã>, hen <mã>). <mã>.bo được gọi khi mình đã hẹn mà không tới.
+#   Dòng "so mã.cách ..." ghi vào sổ, về sau dân làng nhắc bằng thẻ mã.cách trong data/loi_thoai/chuyen_la.txt.
+
+@bao_quat | Bão quật nông trại | sang | sau_bao | 100 40
+toi
+canh nong_trai 24 25
+gio 620
+ta 22 23 phai
+dat kien 26.4 22.6 trai
+dat buoi 28.4 23.2 trai
+sang
+ke Gió lặng. Ngoài ruộng cây nằm rạp, cành khô vương khắp nơi, có cả một chiếc dép không biết của ai.
+noi buoi ngac Anh ơi có sao không? Em với anh Kiên đi một vòng xem nhà nào đổ nặng nhất!
+noi kien vui Mái nhà cậu còn nguyên. Hàng rào thì đi chơi xa rồi. Cần bọn tôi một tay không?
+chon Nhờ hai người dựng lại giúp, tôi trả công. ?tien:600 | Tôi tự dựng được. Hai người qua nhà khác đi. ?suc:40 | Nhà bà Vối yếu hơn. Lo bên đó trước đi.
+=1
+toi
+phut 90
+lam dung_rao
+lam cuu_cay 70
+tieng go
+cho 30
+sang
+noi buoi cuoi Xong! Em dựng cây nào đứng cây nấy! … Có mấy cây em dựng ngược, anh Kiên sửa lại rồi.
+noi kien vui Rễ còn bám đất là còn sống. Tưới vừa thôi, đừng tưới đẫm.
+tim kien 20
+tim buoi 20
+so bao_quat.tho Bão quật ruộng. Thuê Kiên với Bưởi dựng lại, cứu được quá nửa.
+=2
+noi buoi cuoi Anh làm một mình hả? Dữ thiệt! Vậy tụi em chạy qua nhà bà Vối!
+an het
+toi
+phut 150
+lam dung_rao
+lam cuu_cay 40
+tieng go
+cho 30
+sang
+ke Dựng xong gốc cuối cùng thì nắng đã lên cao. Tay phồng rộp, mà nhìn ra ruộng lại thấy ruộng.
+so bao_quat.minh Bão quật ruộng. Một mình dựng lại từng gốc.
+=3
+noi kien ngac Ruộng cậu nằm rạp hết mà cậu lo cho bà Vối à?
+noi buoi ngai Em đi liền! Anh tốt ghê. Để em kể cho cả làng nghe!
+di& buoi 40 22.6 nhanh
+lam than 10
+tim ba_voi 60
+sau 4 bao_quat.tra_on
+so bao_quat.nhuong Bão quật ruộng. Mình nhường thợ sang nhà bà Vối trước.
+==
+
+@bao_quat.tra_on | | sang
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ba_voi 17.6 14.4 trai
+dat buoi 19.4 14.9 trai
+sang
+noi ba_voi cuoi Nhà bà đứng vững rồi. Thằng Bưởi kể, hôm bão cháu biểu nó qua nhà bà trước.
+noi ba_voi vui Bà chẳng có gì quý. Có gói hạt hoa lam bà giữ từ hồi con gái, trồng mấy mùa không lên. Chắc nó đợi đất nhà cháu.
+cho_do hat_hoa_lam 1
+cho_do tra_kho 2
+noi buoi cuoi Còn em không có hạt. Em có hai cái tay! Bữa nay em tưới ruộng cho anh luôn!
+lam tuoi
+lam lon_cay 1
+
+@han_han | Ba ngày hạn | sang | ha nang cay:6 -dem:gieng_sau | 10 110
+lam han 3
+toi
+canh lang_giua 37 43.4
+gio 700
+ta 38.8 45.4 len
+dat ba_voi 34.6 43 phai
+dat ong_thuan 36.8 43.2 phai
+dat bac_nho 41 43.6 trai
+dat ong_tu 43 44.4 trai
+sang
+ke Sáng nay thả gàu xuống giếng, nghe đáy kêu cộp một tiếng. Cả làng kéo ra gốc đa bàn chuyện nước.
+noi bac_nho buon Mười ngày chưa có lấy một giọt. Lá xoài nhà bác cuộn lại như điếu thuốc rồi.
+noi ong_tu vui Trời cũng có lúc quên. Nhắc khéo một câu là nhớ lại thôi.
+noi ong_thuan buon Nước giếng chỉ đủ ăn. Nhà trai tráng thì gánh dưới sông, còn mấy cụ già thì ông chưa biết tính sao.
+chon Để tôi gánh cho mấy nhà có người già. ?suc:40 | Tôi đào một cái giếng sâu cạnh ruộng. ?tien:2000 ?suc:20 | Ruộng nhà nào nhà nấy lo thôi.
+=1
+toi
+phut 150
+cho 40
+sang
+ke Mười tám gánh, từ bờ sông lên tận đồi chè. Vai đỏ rát, mà chum nhà nào cũng đầy.
+noi ba_voi cuoi Cháu uống miếng nước đi. Nước này là nước cháu gánh đó, bà nấu lại thôi.
+lam than 14
+tim ba_bup 40
+tim ba_voi 40
+sau 5 han_han.tra_on
+so han_han.ganh Hạn ba ngày. Mình gánh nước cho mấy cụ già trong làng.
+=2
+toi
+phut 240
+tieng cuoc
+cho 40
+canh nong_trai 24 23
+ta 22.4 22.8 phai
+an het
+dat chu_da 25 22.4 trai
+dat tung 27 23 trai
+sang
+noi tung cuoi Mười một thước rồi! Có nước rồi! Lạnh buốt luôn!
+noi chu_da vui Mạch này xuống tận đá. Trời hạn cỡ nào nó cũng không cạn. Nhớ đậy nắp.
+co gieng_sau 1
+lam than 4
+so han_han.gieng Hạn ba ngày. Đào được cái giếng sâu cạnh ruộng, từ nay hết sợ hạn.
+ke Từ nay bình tưới múc được đầy hơn, trời hạn cũng không thiếu nước.
+=3
+noi ong_thuan vui Ừ. Nắng thế này ai cũng mệt, ông hiểu.
+noi ba_voi buon …
+so han_han.ke Hạn ba ngày. Ruộng ai nấy lo.
+==
+
+@han_han.tra_on | | sang
+toi
+canh nong_trai 16.6 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_thuan 17.4 14.4 trai
+sang
+noi ong_thuan cuoi Mưa rồi, cháu thấy không! Mấy cụ ngồi nhà ngóng mưa xong lại ngóng cháu.
+noi ong_thuan vui Bà Búp gửi trà, bà Phấn gửi mật, thầy Nghiên gửi một câu đối. Câu đối dài quá, ông giữ hộ nhé.
+cho_do tra_kho 2
+cho_do mat_ong 2
+cho_do com_nam 3
+
+@lu_cuon_cau | Lũ cuốn trôi cầu | sang | mua ngay:14 | 9 150
+lam cau_troi 4
+toi
+canh xom_nghe 57 21
+gio 640
+nhac
+ta 52 19.6 phai
+dat canh 54.4 17.8 phai
+dat chu_xoan 53.6 20.6 phai
+dat kien 51.4 21.2 phai
+dat mo_ 50.6 18.4 phai
+sang
+tieng sam
+rung 30
+noi mo_ ngac TIN GẤP! CẦU TRÔI RỒI! CẦU TRÔI RỒI! … Ủa, em tới rồi hả. Chị khỏi rao.
+noi canh buon Anh tuần đêm qua đi ngang, cầu còn. Anh quay lại lấy củ tỏi, cầu hết còn.
+noi chu_xoan vui Trụ vẫn vững. Mất ván với dầm ngang. Có gỗ, có người thì hai ngày. Không thì đợi nước rút, bốn năm ngày.
+ke Mấy hôm này muốn sang làng giữa phải đi vòng lên Xóm Trên.
+chon Góp hai mươi khúc gỗ với một buổi công. ?go:20 ?suc:30 | Góp tiền gọi thêm thợ. ?tien:1200 | Đợi nước rút vậy.
+=1
+noi kien cuoi Đứng đầu dầm bên kia, giữ chặt. Cậu mà buông là tôi thành người vùng khác.
+toi
+phut 180
+tieng go
+cho 40
+sang
+noi chu_xoan cuoi Được việc! Sáng mai đi lại như thường.
+lam cau_troi 1
+lam than 8
+tim kien 40
+tim chu_xoan 30
+sau 3 lu_cuon_cau.ten
+so lu_cuon_cau.gop Lũ cuốn trôi cầu. Mình vác gỗ ra dựng cùng cha con chú Xoan.
+=2
+noi chu_xoan vui Có tiền thì có người. Mai đi được. Còn tay nghề thì chú không tính thêm.
+lam cau_troi 1
+lam than 5
+so lu_cuon_cau.tien Lũ cuốn trôi cầu. Mình góp tiền thuê thợ.
+=3
+noi canh ngai Vậy đêm nay anh khỏi tuần bên kia. … Anh nói vậy chứ anh có mừng đâu.
+so lu_cuon_cau.doi Lũ cuốn trôi cầu. Đợi nước rút, đi đường vòng mấy hôm.
+==
+
+@lu_cuon_cau.ten | | xom_nghe 700-1900
+tin Kiên nhắn: rảnh thì ghé cây cầu Xóm Nghề, có cái này cho xem.
+canh xom_nghe 55 19
+ta 53.6 19.4 phai
+dat kien 55.4 19.4 trai
+noi kien vui Cúi xuống nhìn dưới tay vịn đi. Chỗ người ta không để ý ấy.
+ke Dưới tay vịn có hàng chữ nhỏ xíu, khắc rất khéo: tên cha con chú Xoan, và tên mình.
+noi kien ngai Cầu nào thợ cũng khắc tên. Cậu vác hai mươi khúc gỗ thì cậu là thợ rồi. Đừng khoe với ai, người ta lại đòi khắc.
+tim kien 30
+so lu_cuon_cau.khac Tên mình được khắc dưới tay vịn cây cầu Xóm Nghề.
+
+@suong_muoi | Đêm sương muối | sang | thu nang cay:6 | 9 110
+toi
+canh nong_trai 24 24
+gio 630
+ta 22.4 22.8 phai
+dat ong_mat 25.6 22.6 trai
+sang
+ke Sáng nay thở ra khói. Ông Mật đứng ngoài bờ ruộng, ngửa mặt nhìn trời.
+noi ong_mat vui Ong về tổ từ chiều qua, bịt cửa. Ong mà bịt cửa thì đêm nay có sương muối.
+noi ong_mat buon Sương muối xuống là lá cháy như dội nước sôi. Cháu tính trước đi.
+chon Phủ rơm từng luống trước khi trời tối. ?suc:35 | Đốt mấy đống lửa, thức canh cả đêm. ?go:15 | Cứ để vậy. Cây cũng phải biết lạnh.
+=1
+toi
+phut 120
+cho 30
+sang
+ke Rơm phủ kín từng gốc. Nhìn ra như cả ruộng đang đắp chăn.
+noi ong_mat cuoi Khéo! Ông đắp chăn cho ong cũng y vậy.
+so suong_muoi.rom Đêm sương muối. Phủ rơm cho ruộng, cây còn nguyên.
+=2
+noi ong_mat cuoi Lửa thì ông biết. Tối ông mang nến với mật qua, ngồi cho có bạn.
+sau 1 suong_muoi.lua
+=3
+noi ong_mat vui Ừ, cũng là một cách. Cây nào qua được thì ngọt lắm đấy.
+sau 1 suong_muoi.sang
+==
+
+@suong_muoi.lua | | sang
+toi
+canh nong_trai 24 24
+gio 200
+ta 22.4 23 phai
+dat ong_mat 25.4 23 trai
+dat ba_phan 26.8 23.8 trai
+dat canh 20.4 23.6 phai
+dat bac_nho 24.4 21.6 xuong
+vat lua_trai 23.4 26
+sang
+ke Hai giờ sáng. Bốn đống lửa ở bốn góc ruộng. Người trong làng đi ngang, ghé vào, rồi không ai chịu về.
+noi canh vui Anh đi tuần mười năm, đêm nay là đêm ấm nhất.
+noi ba_phan cuoi Hồi mới cưới, ông ấy cũng rủ tôi đi canh sương. Tôi tưởng ông ấy lãng mạn. Hóa ra ông ấy sợ ma.
+noi ong_mat ngai … Có cả hai.
+toi
+gio 620
+cho 30
+sang
+ke Trời sáng. Lá đọng nước long lanh, không cháy một lá nào.
+lam than 8
+lam met 20
+so suong_muoi.lua Đêm sương muối. Đốt lửa canh ruộng, cả xóm ra ngồi cùng.
+
+@suong_muoi.sang | | sang
+toi
+canh nong_trai 24 24
+gio 620
+ta 22.4 22.8 phai
+sang
+roi suong
+ke Cả ruộng trắng như rắc muối. Nắng vừa lên, từng luống lá rũ xuống.
+lam hai_cay 35
+lam ngot 6
+ke Mấy cây còn đứng được thì khác hẳn. Bẻ thử một lá, ngọt lịm. Đợt này thu lên chắc là hàng ngon.
+so suong_muoi.ngot Đêm sương muối. Mất một phần ba ruộng, chỗ còn lại thì ngọt hẳn.
+
+@mua_da | Trận mưa đá | sang | nang -dong cay:6 | 8 130
+toi
+canh nong_trai 24 23
+gio 640
+ta 22 22.8 xuong
+sang
+ke Trời đang nắng bỗng sầm lại. Cốp một tiếng trên mái. Rồi cốp, cốp, cốp…
+tieng bua_xa
+rung 40
+roi mua_da
+ke Mưa đá! Hột nào hột nấy to bằng trứng chim cút, nảy tưng tưng trên luống.
+chon Lao ra lấy nia, lấy chiếu che luống non. ?suc:35 | Mặc ruộng, lùa hết vật nuôi vào chuồng. ?suc:15 | Chạy vào nhà hứng một thau đá, mang ra quán làm chè đá.
+=1
+roi mua_da
+lam hai_cay 8
+cho 60
+ke Che được luống nào mừng luống ấy. Đầu mọc ba cục u, mà cây gần như còn đủ.
+toi
+canh phong_kham khach
+gio 830
+ta kham len
+dat thien kham+1.6,0 trai
+cho 30
+sang
+noi thien ngac Ba cục, đều nhau, thẳng hàng. Cậu đội cái nia lên đầu có phải hơn không?
+noi thien vui Dầu gió đây, xoa nhẹ thôi. Lần sau nhớ là cái đầu cũng chỉ có một vụ.
+cho_do dau_gio 1
+tim thien 30
+so mua_da.che Mưa đá. Mình lao ra che ruộng, được ba cục u trên đầu.
+=2
+lam hai_cay 28
+lam vui_dan 40
+ke Lùa được con cuối cùng vào thì cửa chuồng kêu lốp bốp như rang bắp. Chúng nó đứng nép sát vào mình, không con nào chịu rời ra.
+so mua_da.chuong Mưa đá. Bỏ ruộng, lùa hết vật nuôi vào chuồng trước.
+=3
+lam hai_cay 28
+toi
+phut 60
+canh quan_ba_noi 10 10
+gio 1000
+ta ban3+1.6,0 trai
+dat nep ban3+-0.4,0.2 phai
+dat te ban3+3.2,0.2 trai
+dat chu_noi khach phai
+dat cua ban5 phai
+cho 30
+sang
+noi nep cuoi Đá trời cho luôn hả anh! Chè đậu xanh, nước cốt dừa, đá trời!
+noi te vui Em bỏ thêm chút ớt được không?
+noi chu_noi ngac KHÔNG!
+ke Lũ trẻ cả làng xếp hàng dài tới sân đình. Ruộng thì dập, mà bữa đó ai cũng cười.
+tim nep 40
+tim te 40
+tim cua 40
+lam than 6
+cho_do che_dau_xanh 2
+so mua_da.che_da Mưa đá. Ruộng dập, nhưng cả làng được ăn chè đá trời cho.
+==
+
+@sao_bang | Mưa sao băng | doi_che 1930-2500 | nang ngay:20 | 3 220 | hiem
+tin Có một vệt sáng dài rơi về phía Đồi Chè. Rồi một vệt nữa.
+nhac ky_la
+canh doi_che ngam
+gio 2130
+ta ngam+0,1.4 len
+dat suong ngam+-2.2,1 len
+dat gu ngam+2,1.2 len
+dat ong_lac ngam+3.4,0.6 len
+roi sao_bang
+noi gu ngac Hai mươi bảy, hai mươi tám… Em đếm không kịp!
+noi suong ngai Suỵt… Anh nhìn kìa. Cả trời rơi xuống mà không nghe một tiếng nào.
+noi ong_lac vui Bảy mươi năm đi đường, ta gặp hai lần. Lần trước ta quên không ước. Cháu đừng có quên.
+chon Ước cho cả làng được mùa. | Ước mình khỏe để làm được lâu. | Ngôi sao kia rơi gần quá! Chạy theo! ?suc:20
+=1
+roi sao_bang
+noi ong_lac cuoi Ước giùm người khác à? Loại ấy trời hay nghe nhất. Vì ít người xin.
+lam lon_cay 3
+lam than 12
+sau 2 sao_bang.mua
+so sao_bang.lang Mưa sao băng trên Đồi Chè. Mình ước cho cả làng được mùa.
+=2
+roi sao_bang
+suc 200
+noi suong cuoi Vậy em ước ké: anh nhớ ngủ sớm.
+tim suong 40
+cho_do sam_vien 1
+so sao_bang.khoe Mưa sao băng trên Đồi Chè. Mình ước được khỏe lâu.
+=3
+noi gu cuoi Anh ơi đợi em với!
+toi
+cho 30
+canh doi_che hai_che2
+ta hai_che2 xuong
+an het
+dat gu hai_che2+1.6,0.4 trai
+sang
+ke Giữa hai hàng chè, cỏ cháy thành một vòng tròn nhỏ. Trong đó là một viên đá còn ấm, tự nó phát sáng.
+cho_do da_sao 1
+noi gu ngac Sao thật luôn! Mai em kể ở lớp, chắc cô Thư không tin. … Mà thôi, em không kể đâu. Anh với em biết thôi.
+tim gu 100
+so sao_bang.nhat Mưa sao băng trên Đồi Chè. Mình với Gụ nhặt được một viên đá sao.
+==
+
+@sao_bang.mua | | sang
+toi
+canh nong_trai 16.6 14.6
+gio 640
+ta 14.4 14.4 phai
+dat bac_nho 17.4 14.4 trai
+sang
+noi bac_nho ngac Cháu ra mà xem! Vườn bác, ruộng cháu, luống rau nhà cô Sim, cái gì cũng vọt lên như có người kéo!
+noi bac_nho cuoi Con bé Sương bảo có người ước giùm. Bác không hỏi ai đâu. Bác chỉ mang sang ít quả thôi.
+cho_do ruou_sim 1
+lam than 4
+
+@cau_vong | Cầu vồng đôi | nong_trai 800-1700 | tanh_mua ngay:12 | 6 160 | hiem
+canh nong_trai 24 22
+ta 22 22.6 phai
+nhac ky_la
+roi cau_vong
+ke Mưa vừa dứt. Trên ruộng bắc ngang một cái cầu vồng. Phía trên nó, mờ hơn một chút, còn một cái nữa.
+dat to_ 37 22.6 trai
+dat he_ 38.4 23 trai
+dat nhep 39.6 22.4 trai
+dat ri 41 22.8 trai
+di& to_ 27 22.6 nhanh
+di& he_ 28.4 23.2 nhanh
+di& nhep 29.8 22.4 nhanh
+di ri 31 23 nhanh
+noi to_ cuoi Hai cái! Hai cái luôn! Chân nó ở trong ruộng anh kìa!
+noi nhep cuoi Dưới chân cầu vồng có hũ vàng! Ông Rối nói đó!
+noi ri ngai Em nói là ông Rối nói vậy cho vui, mà chị Nhép không nghe…
+chon Đi! Anh dẫn tụi em đi tìm chân cầu vồng! ?suc:15 | Đi men bờ thôi nha, đừng giẫm lên luống. | Đứng yên đây ngắm đi. Chạy tới là nó biến mất đó.
+=1
+toi
+roi cau_vong
+cho 30
+canh nong_trai ao
+ta ao+-1.6,0 phai
+an het
+dat to_ ao+0,0.4 trai
+dat he_ ao+1.6,0.6 trai
+dat nhep ao+3,0.2 trai
+dat ri ao+-3.4,0.4 phai
+sang
+ke Đuổi tới bờ ao thì cầu vồng tan. Tò thò tay xuống bùn, lôi lên một cái hũ sành vỡ miệng.
+noi he_ ngac Có tiền thiệt! Mà… tiền gì kỳ vậy, có lỗ ở giữa?
+cho_do tien_co 4
+noi nhep cuoi Chia năm! À, tụi em lấy mỗi đứa một đồng làm bùa thôi, còn lại của anh. Ao nhà anh mà!
+tim to_ 60
+tim he_ 60
+tim nhep 60
+tim ri 60
+so cau_vong.hu Cầu vồng đôi. Chạy theo lũ trẻ, tìm được hũ tiền cổ dưới ao.
+=2
+noi ri cuoi Dạ! Nghe chưa, đi hàng một!
+ke Bốn đứa đi hàng một quanh bờ ruộng, nghiêm trang như rước đèn. Không tìm thấy hũ vàng nào, nhưng đứa nào cũng nói là có thấy.
+lam lon_cay 1
+tim ri 60
+tim nhep 40
+tim to_ 40
+tim he_ 40
+so cau_vong.bo Cầu vồng đôi. Bốn đứa nhỏ đi hàng một quanh bờ ruộng nhà mình.
+=3
+roi cau_vong
+ke Năm người ngồi thành hàng trên bờ ruộng. Chẳng ai nói gì. Trong người nhẹ đi hẳn.
+suc 200
+lam met -60
+tim to_ 30
+tim he_ 30
+tim nhep 30
+tim ri 50
+so cau_vong.ngam Cầu vồng đôi. Ngồi ngắm với lũ trẻ cho tới lúc nó tan.
+==

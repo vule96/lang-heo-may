@@ -12,6 +12,7 @@ import ham
 import nha_minh
 import lang_moi
 import hoi
+import bat_ngo
 import thu
 import ve_dat
 import nguoi

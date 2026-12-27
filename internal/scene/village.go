@@ -25,6 +25,7 @@ type cast struct {
 	Clock int // -1 = the farm's own clock
 	Look  int // what the player wears
 	Rise  int // the picture is moved up by this much, out from under the speech board
+	Props []prop
 }
 
 type piece struct {
@@ -167,6 +168,20 @@ func (g *Game) village(c cast) {
 			bob = int(1.4 * math.Sin(float64(g.T)/38+float64(t.X)))
 		}
 		add(foot, func() { v.DrawEx(s, x, y+bob, false, a) })
+	}
+	for _, q := range c.Props {
+		s := q.now(g)
+		x, y := int(q.x)-s.W/2-cx, int(q.y)-s.H-cy
+		switch {
+		case q.flat:
+			v.Draw(s, x, y)
+		case q.mist:
+			bob := int(2 * math.Sin(float64(g.T)/44+q.x))
+			add(int(q.y), func() { v.DrawEx(s, x, y+bob, false, 150) })
+		default:
+			shadow(int(q.x), int(q.y)-1, s.W*44/100, 2+s.W/20)
+			add(int(q.y), func() { v.Draw(s, x, y) })
+		}
 	}
 	for _, f := range m.Falls {
 		f := f

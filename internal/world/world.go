@@ -417,6 +417,13 @@ func (w *World) today(p *data.Person) []data.Stop {
 		l, _ := w.indoors(p)
 		return l
 	}
+	if w.S.Count["cum"] > w.S.Day && p.Index%2 == w.S.Day%2 && p.Kind == "" && w.S.Feast() == nil && p.ID != "thien" && p.ID != "co_cuc" { // the flu: half the village stays in bed
+		if w.S.AtHome() && w.S.Wife.ID == p.ID {
+			l, _ := w.indoors(p)
+			return l
+		}
+		return nil
+	}
 	wife := w.S.AtHome() && w.S.Wife.ID == p.ID
 	wed := wife || w.S.Spouse(p.ID) != ""
 	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow(),
@@ -599,7 +606,7 @@ func (w *World) Route(a, b string) []string {
 		m := q[0]
 		q = q[1:]
 		for _, d := range w.Maps[m].Doors {
-			if to := w.Real(d.To); to != "" && from[to] == "" && (to == b || w.Maps[to].Outdoor) {
+			if to := w.Real(d.To); to != "" && from[to] == "" && !w.flooded(m, to) && (to == b || w.Maps[to].Outdoor) {
 				from[to] = m
 				q = append(q, to)
 			}

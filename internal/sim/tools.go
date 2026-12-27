@@ -73,6 +73,12 @@ func (s *State) ease() int {
 			best = j.Ease
 		}
 	}
+	if s.Count["dep_em"] > 0 { // Phi's sandals
+		best += 6
+	}
+	if s.Count["xui"] > 0 { // the white fox bears a grudge
+		best -= 20
+	}
 	return best
 }
 

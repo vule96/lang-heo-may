@@ -95,6 +95,14 @@ type State struct {
 	Crew    []*Hand        // little folk hired for the farm
 	Morn    []string       // what happened in the night among people: the morning tells it in this order
 	Escort  *Escort        `json:",omitempty"`
+	Omen    string         `json:",omitempty"` // an event that waits somewhere today
+	Tries   int            `json:",omitempty"` // and for how many days it has waited
+	Later   []Later        `json:",omitempty"`
+	Diary   []Entry        `json:",omitempty"`
+	Bulk    *Bulk          `json:",omitempty"`
+	Trends  []Trend        `json:",omitempty"`
+	Lost    *Beast         `json:",omitempty"` // has run away
+	Dig     *Treasure      `json:",omitempty"`
 	floors  map[string]*Floor
 
 	db *data.DB
@@ -368,7 +376,7 @@ func (s *State) Price(id string, q int) int {
 	if i == nil {
 		return 0
 	}
-	return i.Price * [4]int{100, 125, 150, 200}[q] / 100
+	return i.Price * [4]int{100, 125, 150, 200}[q] / 100 * s.trend(id) / 100
 }
 
 // Spend uses strength. When none is left the work goes into tiredness instead. False = too worn out to lift a tool.
@@ -429,6 +437,14 @@ func (s *State) Ship() int {
 			continue
 		}
 		x := s.Price(b.ID, b.Q) * b.N
+		if o := s.Bulk; o != nil && o.Item == b.ID { // part of the great order
+			n := min(b.N, o.Left)
+			x += s.Price(b.ID, b.Q) * n * (o.Pct - 100) / 100
+			if o.Left -= n; o.Left == 0 {
+				s.Bulk = nil
+				s.After(1, "don_hang.xong")
+			}
+		}
 		s.Sold = append(s.Sold, Sale{b, x})
 		s.Count["ship:"+b.ID] += b.N
 		sum += x
@@ -448,6 +464,9 @@ func (s *State) Open(sh *data.Shop) bool {
 	}
 	m, f := s.Clock(), func(v int) int { return v/100*60 + v%100 }
 	if q := s.Feast(); q != nil && m >= q.From-30 && m < q.To && s.db.People[sh.ID] == nil { // everybody is at the feast; a pedlar has his shop with him
+		return false
+	}
+	if s.Shut(sh.ID) {
 		return false
 	}
 	return !s.Storm() && m >= f(sh.Open[0]) && m < f(sh.Open[1])
@@ -657,6 +676,9 @@ func (s *State) Sleep(faint bool) {
 	r := s.Rand()
 	s.night(r)
 	s.Min = Morning
+	if s.Wet() {
+		s.Count["uot"] = s.Day // it rained yesterday
+	}
 	s.Weather, s.Tomorrow = s.Tomorrow, s.roll(s.Day+1)
 	if s.Feast() != nil && (s.Storm() || s.Wet()) { // forecast by an older version of the game
 		s.Weather = "nang"
@@ -669,6 +691,7 @@ func (s *State) Sleep(faint bool) {
 	} else if s.Count["xay:guong"] > 0 && s.Season() != 3 {
 		s.soak(true)
 	}
+	s.thanks()
 	s.scatter()
 	if s.Storm() {
 		s.wreck()
@@ -679,6 +702,7 @@ func (s *State) Sleep(faint bool) {
 	s.crew()
 	s.pin(r)
 	s.dawn(r)
+	s.omens(r)
 	for id, r := range s.Rels {
 		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day%3 == 0 {
 			r.Pts-- // friendships cool slowly

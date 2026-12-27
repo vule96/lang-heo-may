@@ -1,5 +1,7 @@
 """Other looks of the same people: wedding clothes, and the children the player can have with each of the seven."""
 
+import json
+
 DO, VANG = "#d8342f", "#ffd870"
 CO_DAU = ("man", "suong", "nhien", "thu_", "yen", "cham", "nang_nguon")
 CHU_RE = dict(phi="#3a66b8", kien="#4a7a5a", tung="#5a4a7a", thien="#2f5a7a", long="#2a7a8a", hoa_si="#7a4a8a")
@@ -43,4 +45,6 @@ def bien_dang(L, spec):
                 else:
                     q.update(dang="be", ao=("co_tron", "ca_ro")[k], c=("#5cae8c", "#ffc4d8")[k], c2=("#ffe07a", "#e0507a")[k])
                 o.append((f"{('con_trai', 'con_gai')[k]}.{i}.{('lon', 'nho')[nho]}", q))
+    for p in json.load(open("../data/nguoi_la.json")):  # those who only come by in a story
+        o.append((p["id"], spec(p)))
     return o

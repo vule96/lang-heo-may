@@ -32,6 +32,15 @@ import (
 //	phao 300              fireworks for so many frames
 //	hoa_giai 60           the wife forgives                   dat_ten        the baby gets its name    bong_con sign
 //
+// and for what happens out of the blue (data/bat_ngo, omen.go):
+//
+//	vat name place [phang] [mo]   puts a picture there, flat on the ground, half transparent; "a/..." an animal; $lac the lost one
+//	vat_het                       takes them all away                roi mua_da|suong|chim|buom|khoi|sao_bang|cau_vong
+//	lam deed ...          something happens to the farm (sim.Do)     so key words    a line for the diary, key = event.how
+//	suc -30               strength      phut 60  time passes         sau 3 id        that event comes in three days
+//	neu_hop words > lab   jump when all the words hold (sim.Fits)
+//	an answer may cost something: chon A | B ?go:30 | C ?tien:500 ?suc:40 | D ?can:nuoi:ga=what is said when it does not hold
+//
 // $em and $re stand for the couple of the scene, {co} {re} {con} {trai_gai} for their names, and {vao_nha} and the like for
 // what this wife says at such a moment (loi_thoai/vo.txt).
 type cut struct {
@@ -57,6 +66,9 @@ type cut struct {
 	bits  string
 	bitsT int
 	rocks int // frames of fireworks left
+	props []prop
+	lost  *sim.Beast // the animal that has run away, for as long as the scene talks about it
+	last  string     // the last line said, for whoever skips up to a question
 }
 
 type stroll struct {
@@ -82,7 +94,7 @@ func (g *Game) Cut(name string, done func()) { g.CutWith(name, nil, done) }
 
 // CutWith starts a scene about a certain couple: em and re.
 func (g *Game) CutWith(name string, vars map[string]string, done func()) {
-	c := &cut{cmds: g.loadCut(name, vars), vars: vars, mapID: g.W.Me.Map, clock: -1, done: done}
+	c := &cut{cmds: g.loadCut(name, vars), vars: vars, mapID: g.W.Me.Map, clock: -1, done: done, lost: g.S.Lost}
 	c.cam = [2]float64{g.W.Me.X, g.W.Me.Y}
 	c.want = c.cam
 	if !slices.ContainsFunc(c.cmds, func(l string) bool { return strings.HasPrefix(l, "canh ") }) {
@@ -283,6 +295,7 @@ func (c *cut) fill(g *Game, s string) string {
 	if re != nil {
 		s = strings.ReplaceAll(s, "{re}", re.Name)
 	}
+	s = c.fillOmen(g, s)
 	if k := g.kid(c.vars["con"]); k != nil {
 		s = strings.NewReplacer("{con}", k.Name, "{trai_gai}", map[bool]string{true: "Con gái", false: "Con trai"}[k.Girl]).Replace(s)
 	}
@@ -313,7 +326,7 @@ func (c *cut) run(g *Game, l string) {
 	}
 	switch cmd {
 	case "canh":
-		c.mapID, c.folk, c.walks = g.where(a[0]), nil, nil
+		c.mapID, c.folk, c.walks, c.props = g.where(a[0]), nil, nil, nil
 		if s, n := g.place(c.mapID, a[1:]); n > 0 {
 			c.cam = [2]float64{s.X, s.Y}
 			c.want = c.cam
@@ -416,17 +429,19 @@ func (c *cut) run(g *Game, l string) {
 	case "cho":
 		c.wait = num(0)
 	case "noi":
+		w := strings.SplitN(rest, " ", 3)
 		if c.fast {
+			g.lastWho, c.last = c.person(g, w[0]), w[2]
 			return
 		}
-		w := strings.SplitN(rest, " ", 3)
-		c.block = true
+		c.block, c.last = true, ""
 		g.Say(c.person(g, w[0]), w[1], c.fill(g, w[2]), nil)
 	case "ke":
 		if c.fast {
+			g.lastWho, c.last = nil, rest
 			return
 		}
-		c.block = true
+		c.block, c.last = true, ""
 		g.Tell(c.fill(g, rest), nil)
 	case "chen":
 		c.cmds = slices.Insert(c.cmds, c.pc, g.loadCut(a[0], c.vars)...)
@@ -438,20 +453,7 @@ func (c *cut) run(g *Game, l string) {
 			}
 		}
 	case "chon":
-		if c.fast {
-			c.skip("=1")
-			return
-		}
-		c.block = true
-		o := strings.Split(rest, "|")
-		for i := range o {
-			o[i] = strings.TrimSpace(o[i])
-		}
-		who := g.lastWho
-		g.Ask(who, "", "…", o, func(i int) {
-			c.pick = i + 1
-			c.skip(fmt.Sprintf("=%d", c.pick))
-		})
+		c.ask(g, rest)
 	case "==":
 	case "toi":
 		c.darkT = 1
@@ -502,6 +504,9 @@ func (c *cut) run(g *Game, l string) {
 	case "toi_nhan":
 		c.skip("nhan " + a[0])
 	default:
+		if c.deed(g, cmd, rest, a) {
+			return
+		}
 		if cmd[0] == '=' { // the end of the chosen block: jump over the others
 			for c.pc < len(c.cmds) && c.cmds[c.pc-1] != "==" {
 				c.pc++
@@ -552,7 +557,7 @@ func (c *cut) crowd(g *Game, n int) {
 }
 
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28, Props: c.props}
 	if c.clock < 0 {
 		q.Clock = g.S.Clock()
 	}
@@ -581,6 +586,10 @@ func (c *cut) shower(g *Game) {
 	v, t := g.View, 260-c.bitsT
 	fade := uint32(min(255, c.bitsT*5))
 	mx, my := int(c.cam[0]-g.cam[0]), int(c.cam[1]-g.cam[1])
+	if c.bits == "cau_vong" {
+		c.rainbow(g, fade)
+		return
+	}
 	for i := range 70 {
 		a, b, k := hash(i+3), hash(i+71), hash(i+139)
 		switch c.bits {
@@ -602,6 +611,8 @@ func (c *cut) shower(g *Game) {
 			}
 			x, y := mx+int((b-.5)*q*2.2), my-10-int(q*(1.4+k)-q*q*.045)
 			v.Shade(x, y, 2, 2, gfx.RGB([2]uint32{0xc8ecff, 0x7cc8f6}[i%2]), 230)
+		case "mua_da", "suong", "chim", "buom", "khoi", "sao_bang":
+			c.sky(g, i, t, a, b, k, fade)
 		case "dom":
 			x := int(a*float64(v.W) + 26*math.Sin(float64(t+i*30)/60))
 			y := int(b*float64(v.H) + 18*math.Cos(float64(t+i*50)/50))
@@ -618,7 +629,7 @@ func (g *Game) CheckCuts() []string {
 	var bad []string
 	vars := map[string]string{"em": "man", "re": "phi"}
 	for name := range g.DB.Cuts {
-		m := ""
+		m, fork := "", "" // the map, and the one on which the question is asked
 		for i, l := range g.loadCut(name, vars) {
 			cmd, rest, _ := strings.Cut(l, " ")
 			a := strings.Fields(rest)
@@ -637,7 +648,12 @@ func (g *Game) CheckCuts() []string {
 					e = "no direction"
 				}
 			}
+			if cmd == "chon" {
+				fork = m
+			}
 			switch cmd {
+			case "=1", "=2", "=3", "=4":
+				m = fork
 			case "canh":
 				if m = a[0]; m == data.Hearth {
 					m = "nha_minh3"
@@ -686,7 +702,7 @@ func (g *Game) CheckCuts() []string {
 					e = "no sign"
 				}
 			case "roi":
-				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom"}, a[0]) {
+				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom", "mua_da", "suong", "chim", "buom", "khoi", "sao_bang", "cau_vong"}, a[0]) {
 					e = "nothing like that falls"
 				}
 			case "chen":
@@ -698,10 +714,12 @@ func (g *Game) CheckCuts() []string {
 					person()
 					a = a[1:]
 				}
-			case "gio", "cho", "tieng", "nhac", "ke", "chon", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh":
+			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh":
 			default:
-				if cmd[0] != '=' {
-					e = "unknown command"
+				if known := false; cmd[0] != '=' {
+					if known, e = g.checkDeed(cmd, rest, a, m); !known {
+						e = "unknown command"
+					}
 				}
 			}
 			if e != "" {

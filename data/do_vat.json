@@ -128,5 +128,10 @@
   {"id": "tranh_hoa", "ten": "Tranh của Họa", "loai": "ky_vat", "mo_ta": "Người trong tranh quay mặt lại, và đang cười."},
   {"id": "con_teu", "ten": "Chú Tễu gỗ", "loai": "ky_vat", "mo_ta": "Ông Rối đẽo từ khúc gỗ sung. Đặt đâu nó cũng cười."},
   {"id": "sach_do", "ten": "Sách câu đố", "loai": "ky_vat", "mo_ta": "Thầy Nghiên chép tay một trăm câu. Trang đáp án thầy xé mất rồi."},
+  {"id": "ban_do_cu", "ten": "Bản đồ của ông nội", "loai": "ky_vat", "gia": 0, "mo_ta": "Cầm trên tay rồi bấm nút phụ để mở ra xem."},
+  {"id": "ga_gom", "ten": "Con gà gốm méo", "loai": "ky_vat", "gia": 0, "mo_ta": "Vại nặn. Một mắt to một mắt nhỏ."},
+  {"id": "chuong_bac", "ten": "Chuông bạc", "loai": "ky_vat", "gia": 0, "mo_ta": "Lắc không kêu. Mang vào rừng thì hái được nhiều hơn."},
+  {"id": "vong_oc", "ten": "Vòng ốc của Na", "loai": "ky_vat", "gia": 0, "mo_ta": "Áp vào tai nghe tiếng biển."},
+  {"id": "den_bao", "ten": "Ngọn đèn bão cũ", "loai": "ky_vat", "gia": 0, "mo_ta": "Bốn mươi năm rồi mà dầu chưa cạn."},
   {"id": "goi_do", "ten": "Gói đồ nhờ giao", "loai": "ky_vat", "mo_ta": "Buộc dây gai cẩn thận. Đưa tận tay người nhận."}
 ]

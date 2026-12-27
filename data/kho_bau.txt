@@ -1,0 +1,6 @@
+# Chỗ chôn hũ của ông nội: bản đồ | ô x y | lời ghi trên tấm bản đồ cũ
+rung | 26 40 | Rừng.
+nui | 33 28 | Núi.
+doi_che | 52 34 | Đồi.
+ben_thuyen | 9 25 | Bến.
+xom_tren | 60 24 | Xóm.

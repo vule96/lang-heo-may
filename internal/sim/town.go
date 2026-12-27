@@ -273,14 +273,22 @@ func (s *State) Offer(k int) (res, boon string) {
 // quicken lets n growing fields gain a day.
 func (s *State) quicken(n int) {
 	for i := range s.Tiles {
-		if t := &s.Tiles[i]; n > 0 && t.K == Tilled && t.Crop != "" && !t.Ripe && !t.Dead {
-			t.Age++
-			if c := s.db.Crops[t.Crop]; c != nil && !c.Grass && t.Age >= c.Days {
-				t.Ripe = true
-			}
+		if n > 0 && s.ripen(&s.Tiles[i]) {
 			n--
 		}
 	}
+}
+
+// ripen gives a growing plant one more day.
+func (s *State) ripen(t *Tile) bool {
+	if t == nil || t.K != Tilled || t.Crop == "" || t.Ripe || t.Dead {
+		return false
+	}
+	t.Age++
+	if c := s.db.Crops[t.Crop]; c != nil && !c.Grass && t.Age >= c.Days {
+		t.Ripe = true
+	}
+	return true
 }
 
 // Task is one of the seven things the lady of the spring wants to see done.
