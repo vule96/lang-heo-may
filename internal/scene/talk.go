@@ -81,6 +81,13 @@ func (t *talk) full() int {
 
 func (t *talk) Update(g *Game) {
 	t.in++
+	if n := len(g.stack); n > 1 && g.skipping() {
+		if c, ok := g.stack[n-2].(*cut); ok {
+			g.Pop()
+			c.fast = true
+			return
+		}
+	}
 	n := t.full()
 	if int(t.shown) < n {
 		old := int(t.shown)

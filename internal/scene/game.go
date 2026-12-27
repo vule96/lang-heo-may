@@ -38,7 +38,8 @@ type Input struct {
 	Held   Btn
 	MX, MY int  // mouse on the 640x360 board
 	Moved  bool // the mouse moved or was pressed
-	Click  bool
+	Click  bool // left button: BOk comes with it
+	Drag   bool // the left button stays down
 	Wheel  int
 	Slot   int // 1..8 when a number key was pressed
 	Text   []rune
@@ -148,6 +149,25 @@ func (g *Game) Reset(s Scene) { g.stack = []Scene{s} }
 func (g *Game) hit(b Btn) bool  { return g.Hit&b != 0 }
 func (g *Game) rep(b Btn) bool  { return g.Rep&b != 0 }
 func (g *Game) down(b Btn) bool { return g.In.Held&b != 0 }
+
+// Typing is true while a name is being written, when letters are not commands.
+func (g *Game) Typing() bool {
+	t, ok := g.Top().(*title)
+	return ok && t.mode == 3
+}
+
+// Leave is the closing of the window: the day since the last sleep would be lost, so it asks once.
+func (g *Game) Leave() {
+	if _, asked := g.Top().(*talk); asked || len(g.stack) == 0 {
+		g.Quit = true
+		return
+	}
+	if _, ok := g.stack[0].(*title); ok {
+		g.Quit = true
+		return
+	}
+	g.Ask(nil, "", "Thoát game? Chuyện từ sáng nay tới giờ sẽ mất, vì game chỉ lưu khi đi ngủ.", []string{"Thoát", "Chơi tiếp"}, func(i int) { g.Quit = i == 0 })
+}
 
 // Fade darkens the screen, runs f, and lightens it again.
 func (g *Game) Fade(f func()) {

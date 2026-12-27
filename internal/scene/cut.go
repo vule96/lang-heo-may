@@ -2,9 +2,7 @@ package scene
 
 import (
 	"fmt"
-	"heomay/internal/data"
 	"heomay/internal/gfx"
-	"heomay/internal/sim"
 	"heomay/internal/world"
 	"io/fs"
 	"math"
@@ -22,6 +20,7 @@ import (
 //	toi / sang            fade out / in                       nhac tune      tieng sound   rung 20 (shake)
 //	tim id 50             warmer by half a heart              co flag 1      dem flag 1 (adds)
 //	cho_do item 3         tien 500                            neu flag nhan  jump to label when set; nhan name; toi_nhan name
+//	quen id id ...        they have met now
 type cut struct {
 	cmds  []string
 	pc    int
@@ -39,6 +38,7 @@ type cut struct {
 	dark  float64
 	darkT float64
 	block bool // a talk is open
+	fast  bool // the player skips it: everything still happens, but at once
 }
 
 type stroll struct {
@@ -68,8 +68,14 @@ func (g *Game) Cut(name string, done func()) {
 	c := &cut{cmds: g.loadCut(name), mapID: g.W.Me.Map, clock: -1, done: done}
 	c.cam = [2]float64{g.W.Me.X, g.W.Me.Y}
 	c.want = c.cam
+	if len(c.cmds) > 0 && c.cmds[0] == "toi" { // begins in the dark
+		c.dark, c.darkT = 1, 1
+	}
 	g.Push(c)
 }
+
+// skipping tells whether this frame's press means "enough of this scene".
+func (g *Game) skipping() bool { return g.hit(BMenu) || g.hit(BBack) && !g.In.Pad }
 
 func (c *cut) Covers() bool { return true }
 
@@ -91,6 +97,18 @@ var dirs = map[string]world.Dir{"xuong": world.Down, "len": world.Up, "trai": wo
 
 func (c *cut) Update(g *Game) {
 	c.block = false
+	if c.fast || g.skipping() {
+		c.fast = true
+		for c.pc < len(c.cmds) {
+			c.pc++
+			c.run(g, c.cmds[c.pc-1])
+		}
+		g.Pop()
+		if c.done != nil {
+			c.done()
+		}
+		return
+	}
 	for _, a := range c.folk {
 		if a.BubT > 0 {
 			a.BubT--
@@ -237,13 +255,30 @@ func (c *cut) run(g *Game, l string) {
 	case "cho":
 		c.wait = num(0)
 	case "noi":
+		if c.fast {
+			return
+		}
 		w := strings.SplitN(rest, " ", 3)
 		c.block = true
 		g.Say(g.DB.People[w[0]], w[1], w[2], nil)
 	case "ke":
+		if c.fast {
+			return
+		}
 		c.block = true
 		g.Tell(rest, nil)
+	case "quen":
+		for _, id := range a {
+			if r := g.S.Rel(id); !r.Met {
+				r.Met = true
+				g.S.Count["met"]++
+			}
+		}
 	case "chon":
+		if c.fast {
+			c.skip("=1")
+			return
+		}
 		c.block = true
 		o := strings.Split(rest, "|")
 		for i := range o {
@@ -308,17 +343,22 @@ func (c *cut) skip(l string) {
 }
 
 func (c *cut) Draw(g *Game) {
-	k := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake}
 	if c.clock < 0 {
-		k.Clock = g.S.Clock()
+		q.Clock = g.S.Clock()
 	}
-	g.village(k)
-	for _, y := range [2]int{0, 336} { // cinema bars
-		g.UI.Fill(0, y, 640, 24, gfx.RGB(0x1c1424))
-	}
+	g.village(q)
 	if c.dark > 0 {
 		g.View.Shade(0, 0, g.View.W, g.View.H, gfx.RGB(0x140c1c), uint32(c.dark*255))
 	}
+	for _, y := range [2]int{0, 342} { // cinema bars
+		g.UI.Fill(0, y, 640, 18, gfx.RGB(0x1c1424))
+	}
+	k := "Esc"
+	if g.In.Pad {
+		k = "Start"
+	}
+	g.UI.Text(g.A.F, k+": bỏ qua", 634, 6, gfx.Style{Col: gfx.RGB(0x8a7c98), Al: gfx.Right})
 }
 
 // CheckCuts walks every scene file and reports commands that cannot work: for the tests.
@@ -353,7 +393,7 @@ func (g *Game) CheckCuts() []string {
 				if !g.A.Has("u/b_" + a[1]) {
 					e = "no sign"
 				}
-			case "nhin", "gio", "ta", "an", "di", "di&", "quay", "cho", "ke", "chon", "==", "toi", "sang", "nhac", "tieng", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan":
+			case "nhin", "gio", "ta", "an", "di", "di&", "quay", "cho", "ke", "chon", "==", "toi", "sang", "nhac", "tieng", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "quen":
 			default:
 				if cmd[0] != '=' {
 					e = "unknown command"
@@ -367,6 +407,3 @@ func (g *Game) CheckCuts() []string {
 	})
 	return bad
 }
-
-var _ = sim.Morning
-var _ = data.Upper

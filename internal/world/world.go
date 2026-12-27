@@ -6,6 +6,8 @@ import (
 	"heomay/internal/data"
 	"heomay/internal/sim"
 	"math"
+	"strconv"
+	"strings"
 )
 
 type Dir int
@@ -57,6 +59,13 @@ type Map struct {
 	Doors  []Door
 	Places map[string]Spot
 	Extra  func(x, y int) bool // moving obstacles in pixels: the field, things the player built
+	Stalls []Stall             // set up for today only
+}
+
+// Stall is a market stand: a picture and the ground it covers, in pixels.
+type Stall struct {
+	Thing
+	Box [4]int // x, y, w, h
 }
 
 func num(v any) int { f, _ := v.(float64); return int(f) }
@@ -101,6 +110,15 @@ func (m *Map) Solid(x, y int) bool {
 	cx, cy := x>>3, y>>3
 	if cx < 0 || cy < 0 || cx >= m.CW || cy >= m.CH || m.block[cy*m.CW+cx] {
 		return true
+	}
+	return m.moving(x, y)
+}
+
+func (m *Map) moving(x, y int) bool {
+	for _, s := range m.Stalls {
+		if b := s.Box; x >= b[0] && y >= b[1] && x < b[0]+b[2] && y < b[1]+b[3] {
+			return true
+		}
 	}
 	return m.Extra != nil && m.Extra(x, y)
 }
@@ -154,7 +172,7 @@ func (m *Map) Path(a, b Pt) []Pt {
 		if x+1 >= m.CW || m.block[i] || m.block[i+1] {
 			return false
 		}
-		return m.Extra == nil || !m.Extra(x*8+4, y*8+4) && !m.Extra(x*8+12, y*8+4)
+		return !m.moving(x*8+4, y*8+4) && !m.moving(x*8+12, y*8+4)
 	}
 	s, g := m.near(cell(a), ok), m.near(cell(b), ok)
 	if s < 0 || g < 0 {
@@ -307,6 +325,9 @@ func New(db *data.DB, s *sim.State) *World {
 // Place moves the player to a spot.
 func (w *World) Place(m, spot string) {
 	s, ok := w.Maps[m].Places[spot]
+	if !ok { // the bigger houses all open on the same doorstep
+		s, ok = w.Maps[m].Places[strings.TrimRight(spot, "0123456789")]
+	}
 	if !ok {
 		s = w.Maps[m].Places["cua"]
 	}
@@ -324,9 +345,10 @@ func (w *World) today(p *data.Person) []data.Stop {
 	for _, pl := range p.Plans {
 		n, days, ok := 0, 0, true
 		for _, c := range pl.When {
-			if isDay(c) { // several weekdays in one line mean any of them
+			from, to, dates := span(c)
+			if isDay(c) || dates { // several days in one line mean any of them
 				days++
-				if now[c] {
+				if d := w.S.Date(); now[c] || dates && d >= from && d <= to {
 					n, days = n+1, -99
 				}
 			} else if now[c] {
@@ -340,6 +362,14 @@ func (w *World) today(p *data.Person) []data.Stop {
 		}
 	}
 	return best
+}
+
+// span reads a condition like d12-14: those days of any season.
+func span(c string) (from, to int, ok bool) {
+	a, b, dash := strings.Cut(strings.TrimPrefix(c, "d"), "-")
+	from, e1 := strconv.Atoi(a)
+	to, e2 := strconv.Atoi(b)
+	return from, to, dash && c[0] == 'd' && e1 == nil && e2 == nil
 }
 
 func isDay(c string) bool {
@@ -358,12 +388,16 @@ func (w *World) Where(p *data.Person) (st data.Stop, ok bool) {
 			st, ok = s, true
 		}
 	}
-	return st, ok && st.Spot != "trong"
+	return st, ok && !leaving(st.Spot)
 }
+
+// leaving marks the last stop of a day: into the back room, or for guests the road out of the village.
+func leaving(spot string) bool { return spot == "trong" || strings.HasPrefix(spot, "tu_") }
 
 // Morning puts everybody where the hour wants them, without walking.
 func (w *World) Morning() {
 	w.Maps["nui"].Freeze(w.S.Season() == 3)
+	w.stalls()
 	for _, a := range w.Folk {
 		st, ok := w.Where(a.P)
 		a.Away, a.Goal, a.path, a.next, a.think, a.Go = !ok, st, nil, nil, false, false
@@ -438,11 +472,12 @@ func (w *World) Step(clock bool) {
 					continue
 				}
 			}
-			if st != a.Goal && (ok || st.Spot == "trong") {
+			if st != a.Goal && (ok || leaving(st.Spot) && !a.Away) {
 				a.Goal, a.think = st, true
-				if a.Away {
-					a.Away = false
+				if a.Away && a.P.Home == "" { // a guest comes in by the road
+					w.enter(a, st.Map)
 				}
+				a.Away = false
 			}
 		}
 	}
@@ -510,8 +545,29 @@ func (w *World) through(a *Actor) {
 	a.Map, a.X, a.Y, a.Dir, a.next, a.think = d.To, s.X, s.Y, s.Dir, nil, true
 }
 
+// enter puts a guest at the edge of a map.
+func (w *World) enter(a *Actor, m string) {
+	for _, d := range w.Maps[m].Doors {
+		if s, ok := w.Maps[m].Places["tu_"+d.To]; ok && d.Edge {
+			a.Map, a.X, a.Y = m, s.X, s.Y
+			return
+		}
+	}
+}
+
+// stalls puts up what stands in the square today only.
+func (w *World) stalls() {
+	m := w.Maps["lang_giua"]
+	m.Stalls = nil
+	if w.S.Weekday() == 6 && !w.S.Storm() { // the pedlar's stand, left of where he waits
+		s := m.Places["xa"]
+		x, y := int(s.X)-46, int(s.Y)+4
+		m.Stalls = append(m.Stalls, Stall{Thing{"sap_vai", x - 29, y - 54, false}, [4]int{x - 28, y - 14, 56, 14}})
+	}
+}
+
 func (w *World) arrive(a *Actor) {
-	if a.Goal.Spot == "trong" {
+	if leaving(a.Goal.Spot) {
 		a.Away = true
 	}
 	a.Dir = w.Maps[a.Goal.Map].Places[a.Goal.Spot].Dir

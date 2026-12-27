@@ -71,7 +71,11 @@ func (g *Game) meet(a *world.Actor) {
 		g.Say(p, l.Mood, l.Text, end)
 	}
 	sh := g.DB.Shops[a.Map]
-	if sh == nil || len(sh.Groups) == 0 || !g.S.Open(sh) || !strings.HasPrefix(a.Goal.Spot, "quay") && a.Goal.Spot != "bep" && a.Goal.Spot != "chay_ban" {
+	counter := strings.HasPrefix(a.Goal.Spot, "quay") || a.Goal.Spot == "bep" || a.Goal.Spot == "chay_ban"
+	if q := g.DB.Shops[p.ID]; q != nil { // a pedlar carries his shop with him
+		sh, counter = q, true
+	}
+	if sh == nil || len(sh.Groups) == 0 || !g.S.Open(sh) || !counter {
 		chat()
 		return
 	}
@@ -185,7 +189,7 @@ func (g *Game) task() string {
 		key  string
 		need int
 		text string
-	}{{"till", 9, "Chọn cuốc, xới 9 ô đất"}, {"sow", 9, "Gieo gói hạt vào giữa đất cuốc"}, {"water", 9, "Múc nước ở giếng rồi tưới 9 ô"}, {"met", 5, "Vào làng làm quen 5 người"}, {"nights", 1, "Tối về giường ngủ"}, {"buy", 1, "Ghé tạp hóa bà Đong mua hạt"}, {"ship:cu_cai", 1, "Củ cải chín thì hái, bỏ vào thùng"}} {
+	}{{"till", 9, "Chọn cuốc, xới 9 ô đất"}, {"sow", 9, "Gieo gói hạt vào giữa đất cuốc"}, {"water", 9, "Múc nước ở giếng rồi tưới 9 ô"}, {"met", 12, "Vào làng làm quen thêm người"}, {"nights", 1, "Tối về giường ngủ"}, {"buy", 1, "Ghé tạp hóa bà Đong mua hạt"}, {"ship:cu_cai", 1, "Củ cải chín thì hái, bỏ vào thùng"}} {
 		if n := c[t.key]; n < t.need {
 			if t.need > 1 {
 				return fmt.Sprintf("%s (%d/%d)", t.text, n, t.need)

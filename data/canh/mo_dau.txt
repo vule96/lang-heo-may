@@ -1,0 +1,67 @@
+# Mở đầu. Lệnh từng dòng, giải thích ở internal/scene/cut.go
+toi
+nhac mo_dau
+canh nong_trai 26 15
+gio 740
+ke Cuối đông năm ấy ông nội mất. Lá thư ông để lại chỉ có một dòng.
+ke "Ruộng vẫn ở đó. Lúc nào muốn về thì về."
+ke Sáng mùng một mùa xuân, {ten} xuống xe ở đầu làng Heo May.
+ta 37 15.8 trai
+dat ong_thuan 14.6 14.8 phai
+dat ba_dong 12.8 15.6 phai
+dat man 11.2 16.2 phai
+dat buoi 16.6 17 phai
+sang
+di& ta 17.8 15.6
+nhin 17 14
+cho 90
+bong man hoi
+noi man ngac Bà ơi bà! Có người đi vô nhà ông Lành kìa!
+cho 60
+quay ta trai
+noi ba_dong cuoi Giống quá… Cái trán, cái dáng đi. Đúng là cháu nội ông Lành rồi!
+noi ong_thuan cuoi {ten} phải không cháu? Ông là Thuận, trưởng làng. Bà con đợi cháu từ hôm qua.
+nhin 24 28
+cho 70
+ke Nông trại {trai}. Cỏ mọc ngang đầu gối. Đá, gốc cây, cành khô nằm ngổn ngang.
+nhin 17 14
+cho 50
+noi ong_thuan buon Ông Lành đi rồi, đất bỏ hoang ba năm nay. Riêng cái nhà thì bà con thay nhau quét, vẫn y như cũ.
+dat ong_hao 33 15.2 trai
+nhac
+di ong_hao 20.4 15.4
+quay ta phai
+bong ong_hao gian
+noi ong_hao gian Khoan đã! Đất bỏ hoang thì phải bán. Tôi trả giá ba lần rồi, ông Thuận đừng có lờ đi!
+noi ong_thuan vui Lệ làng ta là thế này: người nhà về làm thì được ba năm. Hết ba năm, cả làng ngồi lại xem đất có sống dậy không.
+noi ong_hao gian Ba năm? Đất này mà mọc được cây củ cải nào thì tôi… tôi ăn luôn cái đồng hồ!
+noi man cuoi Ông có bảy cái lận mà. Ăn cái nào ông Hào?
+bong ong_hao mo_hoi
+noi ong_hao gian Hừ! Ba năm nữa gặp lại!
+di& ong_hao 40 15.4
+nhac mo_dau
+quay ta trai
+noi ong_thuan vui Thế {ten} tính sao, cháu?
+chon Cháu sẽ làm cho ruộng xanh lại. | Thật ra cháu chưa cầm cuốc bao giờ. | Cháu đói quá, cho cháu ăn đã.
+=1
+noi ong_thuan cuoi Nghe y như ông nội cháu ngày xưa. Được!
+tim ong_thuan 30
+=2
+noi ong_thuan cuoi Không sao. Ông nội cháu ngày đầu còn cuốc trúng chân mình. Cứ tập từng luống một.
+tim ong_thuan 30
+=3
+noi ba_dong cuoi Trời đất, sao không nói sớm! Nè, cơm nắm còn nóng, ăn đi con!
+cho_do com_nam 2
+tim ba_dong 30
+==
+noi ong_thuan vui Cuốc, liềm, rìu, búa, bình tưới ông để sẵn trong túi cho cháu. Có hai gói hạt củ cải nữa. Gieo đi, năm hôm là có ăn.
+noi buoi cuoi Em là Bưởi! Anh hái được gì cứ bỏ vô cái thùng gỗ cạnh giếng. Năm giờ chiều em tới lấy, trả tiền liền!
+noi man cuoi Em là Mận, bán ở tạp hóa. Rảnh thì vô làng chơi nha! Đi về phía mặt trời mọc, qua cầu là tới. Làng mình đông lắm!
+noi ong_thuan cuoi Thôi, để cháu nó nghỉ. Nhớ ngủ trước nửa đêm nhé.
+quen ong_thuan ba_dong man buoi ong_hao
+di& ong_thuan 40 15
+di& ba_dong 40 15.6
+di& man 40 16
+di& buoi 40 16.4
+cho 130
+toi

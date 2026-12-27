@@ -165,14 +165,15 @@ func (t *title) type_(g *Game) {
 		return
 	}
 	n := &t.name[t.line]
+	if g.In.Rub && len(*n) > 0 { // first: Vietnamese keyboards rub out a letter and send it again with its mark
+		*n = (*n)[:len(*n)-1]
+		g.Snd.Play("chu")
+	}
 	for _, r := range g.In.Text {
 		if len(*n) < 12 && r != '\n' && g.A.F.Has(string(r)) {
 			*n = append(*n, r)
 			g.Snd.Play("chu")
 		}
-	}
-	if g.In.Rub && len(*n) > 0 {
-		*n = (*n)[:len(*n)-1]
 	}
 	// letters are typed here, so only keys that are not letters steer
 	switch {

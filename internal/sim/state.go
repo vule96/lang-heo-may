@@ -357,7 +357,8 @@ type Good struct {
 	Cost int
 }
 
-// Goods lists what a shelf offers today: "@hat" stands for this season's seeds, "@cay" for saplings.
+// Goods lists what a shelf offers today: "@hat" stands for this season's seeds, "@hat_sau" for the next one's,
+// "@cay" for saplings.
 func (s *State) Goods(list []string) []Good {
 	var o []Good
 	add := func(id string) {
@@ -380,6 +381,13 @@ func (s *State) Goods(list []string) []Good {
 					}
 				}
 			}
+		case "@hat_sau": // a season early, and dearer
+			for _, c := range s.db.CropL {
+				if se := s.Season(); c.Grows((se+1)%4) && !c.Grows(se) && !c.Rare {
+					i := s.db.Items["hat_"+c.ID]
+					o = append(o, Good{i, i.Buy * 5 / 4})
+				}
+			}
 		case "@cay":
 			for _, f := range s.db.FruitL {
 				add("cay_" + f.ID)
@@ -397,6 +405,8 @@ func (s *State) canBuy(id string) bool {
 		return len(s.Bag) < 32
 	case "gui_song":
 		return len(s.Bag) == 32
+	case "sao_mai": // there is only one to be had for money
+		return s.Count["mua:sao_mai"] == 0
 	}
 	return true
 }
@@ -417,6 +427,7 @@ func (s *State) Buy(g Good, n int) string {
 	s.Money -= g.Cost * n
 	s.Add(g.Item.ID, n, 0)
 	s.Count["buy"] += n
+	s.Count["mua:"+g.Item.ID] += n
 	return ""
 }
 

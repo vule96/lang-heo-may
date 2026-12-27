@@ -68,7 +68,11 @@ func (g *Game) village(c cast) {
 	}
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"
-	for _, t := range m.Things {
+	things := m.Things
+	for _, q := range m.Stalls {
+		things = append(things[:len(things):len(things)], q.Thing)
+	}
+	for _, t := range things {
 		if se == 3 && gone(t.Name) {
 			continue
 		}

@@ -2,17 +2,21 @@
 //
 //	xuong anh out.png map=lang_giua spot=san2 day=35 at=1015 w=nang zoom=0 k=2 scene=play frames=5
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
+//	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
 package main
 
 import (
+	"encoding/binary"
 	"fmt"
 	"heomay"
+	"heomay/internal/audio"
 	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"log"
+	"math"
 	"os"
 	"strconv"
 	"strings"
@@ -22,6 +26,12 @@ func main() {
 	log.SetFlags(0)
 	if len(os.Args) < 3 {
 		log.Fatal("xuong anh|luoi out.png key=value ...")
+	}
+	if os.Args[1] == "nhac" {
+		if err := tune(os.Args[2], os.Args[3:]); err != nil {
+			log.Fatal(err)
+		}
+		return
 	}
 	db, err := data.Load(heomay.FS)
 	if err != nil {
@@ -150,4 +160,41 @@ func demoField(db *data.DB, s *sim.State) {
 		}
 		x += 2
 	}
+}
+
+// tune writes seconds of music to a wave file.
+func tune(out string, a []string) error {
+	m, err := audio.New(heomay.FS)
+	if err != nil {
+		return err
+	}
+	m.Wait()
+	m.Music(a[0])
+	if len(a) > 2 {
+		m.Ambient(a[2])
+	}
+	sec, err := strconv.Atoi(a[1])
+	if err != nil {
+		return err
+	}
+	b := make([]byte, sec*audio.Rate*8)
+	m.Read(b)
+	return os.WriteFile(out, wave(b), 0o644)
+}
+
+// wave wraps float samples as a 16-bit stereo wave file.
+func wave(b []byte) []byte {
+	n := len(b) / 2
+	o := append([]byte("RIFF"), 0, 0, 0, 0)
+	o = append(o, "WAVEfmt \x10\x00\x00\x00\x01\x00\x02\x00"...)
+	o = binary.LittleEndian.AppendUint32(o, audio.Rate)
+	o = binary.LittleEndian.AppendUint32(o, audio.Rate*4)
+	o = append(o, "\x04\x00\x10\x00data"...)
+	o = binary.LittleEndian.AppendUint32(o, uint32(n))
+	binary.LittleEndian.PutUint32(o[4:], uint32(n+36))
+	for i := 0; i < len(b); i += 4 {
+		v := math.Float32frombits(binary.LittleEndian.Uint32(b[i:]))
+		o = binary.LittleEndian.AppendUint16(o, uint16(int16(v*32767)))
+	}
+	return o
 }

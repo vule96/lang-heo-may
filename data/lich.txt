@@ -1,5 +1,5 @@
 # Lịch đi lại: ai | điều kiện (trống = ngày thường) | giờ bản_đồ:chỗ, ...
-# Điều kiện: t2..t7 cn, xuan ha thu dong, mua (mưa hoặc tuyết). Dòng có nhiều điều kiện đúng nhất được dùng. Trước giờ đầu tiên thì ở trong nhà.
+# Điều kiện: t2..t7 cn, xuan ha thu dong, mua (mưa hoặc tuyết), d12-14 (từ ngày 12 tới ngày 14 của mùa). Dòng có nhiều điều kiện đúng nhất được dùng. Trước giờ đầu tiên thì ở trong nhà.
 # --- Tạp hóa
 ba_dong | | 630 lang_giua:gieng, 730 tap_hoa:quay, 1710 lang_giua:hang_nuoc, 1830 tap_hoa:trong
 ba_dong | cn | 730 den_lang:le, 930 lang_giua:ghe_san1, 1130 tap_hoa:trong, 1500 lang_giua:goc_da, 1800 tap_hoa:trong
@@ -145,3 +145,15 @@ ong_hao | | 800 nha_hao:quay, 1000 lang_giua:truoc_nha_hao, 1130 nha_hao:ghe1, 1
 ong_hao | t2 | 900 doi_che:cuoi, 1200 nha_hao:ghe1, 1500 lang_giua:ghe_san2, 1730 nha_hao:trong
 ba_ngan | | 930 nha_hao:guong, 1100 nha_det:khach, 1300 nha_hao:ghe2, 1500 tiem_toc:ghe1, 1700 lang_giua:truoc_nha_hao, 1900 nha_hao:trong
 kim | | 1000 nha_hao:gac, 1130 lang_giua:san3, 1400 quan_ba_noi:ban1, 1700 lang_giua:cho_choi2, 1900 nha_hao:trong
+# --- Khách ghé. Dòng nào cũng có ngày; hôm không có dòng nào đúng thì khách không tới. Chặng cuối tu_... là đường ra khỏi làng.
+lai_xa | cn | 700 lang_giua:xa, 1730 lang_giua:tu_ben_thuyen
+khue | d12-14 d27-29 | 900 lang_giua:dien2, 1130 lang_giua:hang_nuoc, 1400 lang_giua:dien2, 2130 lang_giua:tu_ben_thuyen
+khue | d12-14 d27-29 mua | 900 quan_ba_noi:ban6, 2100 lang_giua:tu_ben_thuyen
+trong_ | d12-14 d27-29 | 900 lang_giua:dien1, 1130 quan_ba_noi:ban4, 1430 lang_giua:dien1, 2130 lang_giua:tu_ben_thuyen
+cu_nhi | d12-14 d27-29 | 930 lang_giua:dien3, 1100 lang_giua:goc_da, 1500 lang_giua:dien3, 2100 lang_giua:tu_ben_thuyen
+song_ | d5-6 d15-16 d25-26 | 700 ben_thuyen:cau_tau, 1100 quan_ba_noi:ban3, 1400 ben_thuyen:mui_cau, 1800 ben_thuyen:tu_lang_giua
+ve_ | xuan d8-24 | 800 rung:sau1, 1100 nui:ho2, 1500 rung:bo_suoi, 1900 rung:tu_xom_tren
+ve_ | ha d3-28 | 900 rung:sau2, 1200 doi_che:ghe, 1500 nui:ho2, 1900 rung:sau1, 2200 rung:tu_xom_tren
+co_ngoan | thu d2-28 | 830 nui:mo, 1200 lang_giua:ghe_da2, 1330 thu_vien:doc1, 1600 nui:mo, 1830 nui:tu_lang_giua
+co_ngoan | thu d2-28 mua | 900 thu_vien:doc1, 1700 lang_giua:tu_ben_thuyen
+ong_lac | d9-9 d19-19 d23-23 | 1400 lang_giua:goc_da, 1800 lang_giua:nga_tu, 2200 lang_giua:tu_nui
