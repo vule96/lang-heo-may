@@ -252,6 +252,7 @@ func (b *Bot) Net() bool {
 			still++
 		}
 	}
+	b.Hush(nil) // the net may have come down before somebody who took it for a greeting
 	return g.S.Count["con_trung"] > had
 }
 

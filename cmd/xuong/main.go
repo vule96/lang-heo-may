@@ -198,6 +198,10 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	for range num(m, "ong", 0) {
 		s.Hives = append(s.Hives, sim.Hive{Ready: len(s.Hives) % 3, Kind: "mat_ong"})
 	}
+	for i := range num(m, "tam", 0) {
+		s.Trays = append(s.Trays, sim.Tray{On: i > 0, Age: i * 5})
+		s.Rooms = append(s.Rooms, sim.Placed{ID: "nong_tam", X: 60 + i*34, Y: 150})
+	}
 	for i := range num(m, "trung", 0) {
 		s.Eggs = append(s.Eggs, sim.Egg{House: "chuong_ga", X: 40 + i*53%150, Y: 128 + i*29%36, ID: []string{"trung", "trung_vit"}[i%3/2], Q: i % 4})
 	}

@@ -21,6 +21,7 @@ type Beast struct {
 	Ate     bool           `json:",omitempty"` // grass, today
 	Petted  bool           `json:",omitempty"` // today
 	Brushed bool           `json:",omitempty"`
+	Talked  bool           `json:",omitempty"`
 	Lessons int            `json:",omitempty"` // today
 	Wait    int            `json:",omitempty"` // days until the next egg, milking or shearing
 	Hungry  int            `json:",omitempty"` // days without food
@@ -236,6 +237,7 @@ func (s *State) FillTrough(house string) int {
 	n := max(0, min(*st, s.Holds(house)-s.Trough[house]))
 	*st -= n
 	s.Trough[house] += n
+	s.Count["do:"+house] += n
 	return n
 }
 
@@ -274,6 +276,16 @@ func (s *State) Stroke(b *Beast) bool {
 	b.Petted = true
 	b.Warm(10)
 	s.Count["vuot"]++
+	return true
+}
+
+// Confide tells an animal how the day went; it listens once a day.
+func (s *State) Confide(b *Beast) bool {
+	if b.Talked {
+		return false
+	}
+	b.Talked = true
+	b.Warm(5)
 	return true
 }
 
@@ -350,14 +362,18 @@ func (s *State) Hatch(nest, slot int) string {
 }
 
 // PickEgg takes an egg out of the straw.
-func (s *State) PickEgg(i int) (Stack, bool) {
-	e := s.Eggs[i]
+func (s *State) PickEgg(e *Egg) (Stack, bool) {
 	st := Stack{ID: e.ID, N: 1, Q: e.Q}
-	if s.Add(e.ID, 1, e.Q) > 0 {
+	if s.Add(st.ID, 1, st.Q) > 0 {
 		return st, false
 	}
-	s.Eggs = slices.Delete(s.Eggs, i, i+1)
-	s.Count["lay:"+e.ID]++
+	for i := range s.Eggs {
+		if &s.Eggs[i] == e {
+			s.Eggs = slices.Delete(s.Eggs, i, i+1)
+			break
+		}
+	}
+	s.Count["lay:"+st.ID]++
 	return st, true
 }
 
@@ -467,7 +483,7 @@ func (s *State) tend() {
 				continue
 			}
 		}
-		b.Petted, b.Brushed, b.Ate, b.Since, b.Lessons = false, false, false, 0, 0
+		b.Petted, b.Brushed, b.Talked, b.Ate, b.Since, b.Lessons = false, false, false, false, 0, 0
 		if b.Kind == "ngua" { // finds its way home by itself
 			b.Out = false
 		}

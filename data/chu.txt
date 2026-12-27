@@ -224,3 +224,14 @@ xu: "Tiền thua cờ, trả lại cho biển." Đếm ra cũng được kha kh�
 0: {Ban} ăn uống thế nào mà gầy vậy? Học {toi} món %s, nấu cho tử tế mà ăn.
 0: Coi {ban} như người nhà nên {toi} mới chỉ. Món %s, lửa phải nhỏ, tay phải đều.
 0: Hôm trước {ban} hỏi món %s phải không? {Toi} chép ra giấy rồi đây.
+
+# Kể chuyện với con vật (%s là tên nó).
+@*tam_su
+0: Bạn kể cho %s nghe hôm nay cuốc được mấy luống. %s chớp mắt, hình như thấy cũng thường.
+0: Bạn hỏi %s mai mưa hay nắng. %s hắt hơi một cái. Chắc là mưa.
+0: Bạn kể chuyện ông nội ngày xưa. %s đứng yên nghe tới hết, rồi dụi đầu vào tay bạn.
+0: Bạn than mỏi lưng. %s nằm xuống trước, làm mẫu cho bạn xem.
+0: Bạn hát một câu. %s bỏ đi hai bước, nghĩ sao lại quay lại.
+0: Bạn khen %s dạo này đẹp ra. %s biết từ lâu rồi.
+0: Bạn hứa mai sẽ dậy sớm. %s nhìn bạn. Nó nhớ bữa trước bạn cũng hứa vậy.
+0: Bạn im lặng ngồi cạnh %s một lúc. Có những chuyện không cần kể cũng xong.

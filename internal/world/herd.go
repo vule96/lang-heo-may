@@ -185,6 +185,11 @@ func (w *World) Ring(house string) string {
 	if len(herd) == 0 {
 		return "Chuồng còn trống, chưa có con nào."
 	}
+	for _, a := range w.Herd {
+		if a.B != nil && a.sent && a.K.House == house && w.Me.Map == yard {
+			return "Cả đàn còn đang đi, đợi chúng tới nơi đã."
+		}
+	}
 	in := func(b *sim.Beast) bool { return !b.Out }
 	out := slices.ContainsFunc(herd, in)
 	if why := s.Grazing(); out && why != "" {
@@ -325,8 +330,8 @@ func (w *World) errand(a *Animal) {
 	if len(a.way) == 0 {
 		if a.sent = false; a.inside {
 			w.settle(a)
-		} else if a.K.ID == "vit" && a.box[2] > 100 {
-			a.Swim = true
+		} else {
+			a.Swim = a.K.ID == "vit"
 		}
 	}
 }

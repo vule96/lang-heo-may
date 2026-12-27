@@ -37,7 +37,9 @@ func (b *Bot) Near(a *world.Animal) bool {
 }
 
 // hashed prefers another side at every try.
-func hashed(try int, o [2]float64) float64 { return math.Mod(math.Abs(o[0]*7+o[1]*3)+float64(try*29), 40) }
+func hashed(try int, o [2]float64) float64 {
+	return math.Mod(math.Abs(o[0]*7+o[1]*3)+float64(try*29), 40)
+}
 
 // wants tells whether an animal still waits for a hand today.
 func (b *Bot) wants(a *world.Animal) bool {
@@ -171,10 +173,10 @@ func (f *Farmer) bell(out bool) {
 	s := f.G.S
 	for i, house := range []string{"chuong_ga", "chuong_bo"} {
 		if slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }) && f.Travel("nong_trai", []string{"chuong1", "chuong2"}[i]) {
-			for try := 0; try < 4 && slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }); try++ { // a hen in the way is stroked first
+			for try := 0; try < 24 && slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }); try++ { // a hen in the way is stroked first, a herd on its way must arrive
 				f.Press(scene.BOk)
 				f.Quiet()
-				f.Wait(5)
+				f.Wait(5 + try/3*20)
 			}
 			if slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }) && (!out || s.Grazing() == "") {
 				f.fail("the bell of %s is not heard", house)

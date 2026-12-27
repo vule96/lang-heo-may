@@ -96,7 +96,10 @@ func (f *Farmer) water() {
 			if !f.Hold("binh_tuoi") || !f.Travel("nong_trai", "gieng") {
 				return
 			}
-			f.Press(scene.BOk)
+			for try := 0; try < 4 && g.S.Water == 0; try++ { // the cat may sit in the way and want a hand first
+				f.Press(scene.BOk)
+				f.Quiet()
+			}
 			if g.S.Water == 0 {
 				f.fail("the well gives no water")
 				return

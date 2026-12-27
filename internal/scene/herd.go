@@ -383,33 +383,32 @@ func (g *Game) work(p *play, m *data.Machine) {
 	}
 }
 
-// egg is what lies in the straw before the player's feet.
-func (p *play) egg(g *Game, x, y float64) hint {
-	best, near := -1, 17.
-	for i, e := range g.S.Eggs {
+// egg finds what lies in the straw at a point.
+func (g *Game) egg(x, y float64) (best *sim.Egg) {
+	near := 17.
+	for i := range g.S.Eggs {
+		e := &g.S.Eggs[i]
 		if e.House != strings.TrimRight(g.W.Me.Map, "2") {
 			continue
 		}
 		if d := math.Hypot(float64(e.X)-x, float64(e.Y)-3-y); d < near {
-			best, near = i, d
+			best, near = e, d
 		}
 	}
-	if best < 0 {
-		return hint{}
+	return best
+}
+
+func (p *play) gather(g *Game, e *sim.Egg) {
+	st, ok := g.S.PickEgg(e)
+	i := g.itemOf(st)
+	if !ok {
+		g.Snd.Play("sai")
+		g.Note("Túi đồ đầy rồi.", g.A.Item(i))
+		return
 	}
-	e := g.S.Eggs[best]
-	return hint{key: BOk, text: "Nhặt trứng", x: float64(e.X), y: float64(e.Y - 28), do: func() {
-		st, ok := g.S.PickEgg(best)
-		i := g.itemOf(st)
-		if !ok {
-			g.Snd.Play("sai")
-			g.Note("Túi đồ đầy rồi.", g.A.Item(i))
-			return
-		}
-		g.Snd.Play("hai")
-		p.lift, p.liftT = g.A.Item(i), 24
-		g.Note("+1 "+graded(i, st.Q), g.A.Item(i))
-	}}
+	g.Snd.Play("hai")
+	p.lift, p.liftT = g.A.Item(i), 24
+	g.Note("+1 "+graded(i, st.Q), g.A.Item(i))
 }
 
 // ring is the bell that opens the pasture and calls everybody home.

@@ -488,13 +488,18 @@ func (w *World) Where(p *data.Person) (st data.Stop, ok bool) {
 // leaving marks the last stop of a day: into the back room, or for guests the road out of the village.
 func leaving(spot string) bool { return spot == "trong" || strings.HasPrefix(spot, "tu_") }
 
-// Morning puts everybody where the hour wants them, without walking.
+// Morning sets the scene for a new day.
 func (w *World) Morning() {
 	w.Maps["nui"].Freeze(w.S.Season() == 3)
 	w.stalls()
 	w.raise()
 	w.Fit()
 	w.muster()
+	w.Shift()
+}
+
+// Shift puts all the people where the hour wants them, without walking.
+func (w *World) Shift() {
 	for _, a := range w.Folk {
 		w.days[a.P.Index] = w.today(a.P)
 	}

@@ -169,6 +169,14 @@ func (g *Game) Look() Glance {
 	return Glance{Screen: "menu"}
 }
 
+// Disc tells how many frames the bamboo disc still flies, 0 when it does not.
+func (g *Game) Disc() int {
+	if d := g.walker().disc; d != nil && d.stage == 0 {
+		return d.last - d.t
+	}
+	return 0
+}
+
 // Place takes a piece of furniture up to be set down.
 func (g *Game) Place(i int) { g.Push(newPlacing(g, i)) }
 

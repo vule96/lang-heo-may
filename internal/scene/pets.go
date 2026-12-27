@@ -21,6 +21,7 @@ type naming struct {
 	name  entry
 	then  func(string)
 	hits  hits
+	t     int
 }
 
 // christen opens the board; the first name offered is one nobody here bears yet.
@@ -68,7 +69,9 @@ func (n *naming) Update(g *Game) {
 		}
 		return
 	}
-	g.write(&n.name)
+	if n.t++; n.t > 12 { // the key that opened the board may still be sending letters
+		g.write(&n.name)
+	}
 	switch typed := len(g.In.Text) > 0; {
 	case !typed && g.hit(BLeft|BRight|BUp|BDown):
 		n.other()
@@ -318,6 +321,17 @@ func (q *stock) acts(g *Game, b *sim.Beast) (l []choice) {
 			}
 		}
 	}
+	l = append(l, choice{"Trò chuyện", func() {
+		if g.Pop(); !near || !g.S.Confide(b) {
+			g.Snd.Play("sai")
+			g.Note(b.Name+map[bool]string{true: " nghe đủ chuyện hôm nay rồi.", false: " ở xa quá, không nghe thấy."}[near], gfx.Sprite{})
+			return
+		}
+		a.Rest(world.Standing, 120)
+		a.Tell("nhac")
+		g.voice(a)
+		g.Tell(strings.ReplaceAll(g.pickText("*tam_su"), "%s", b.Name), nil)
+	}})
 	return append(l, choice{"Đổi tên", func() {
 		g.Pop()
 		g.christen(k, b.Coat, !g.S.Grown(b), "Gọi "+b.Name+" bằng tên mới.", func(s string) { b.Name = s })

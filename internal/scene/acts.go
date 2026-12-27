@@ -329,6 +329,24 @@ func (g *Game) task() string {
 			return t.text
 		}
 	}
+	return g.firstCare()
+}
+
+// firstCare leads through the first day with an animal in the same way.
+func (g *Game) firstCare() string {
+	s := g.S
+	for _, house := range []string{"chuong_ga", "chuong_bo"} {
+		if len(s.Herd(house)) == 0 {
+			continue
+		}
+		name := map[string]string{"chuong_ga": "chuồng gà", "chuong_bo": "chuồng bò"}[house]
+		switch {
+		case s.Count["do:"+house] == 0:
+			return "Vào " + name + ", đổ thức ăn vào máng"
+		case s.Count["vuot"] == 0:
+			return "Vuốt con vật một cái cho nó quen"
+		}
+	}
 	return ""
 }
 
@@ -386,7 +404,7 @@ func (g *Game) bathe() {
 				g.cart()
 			}
 			g.S.Heal(50, -20)
-			g.W.Morning()
+			g.W.Shift()
 			g.Note("Khỏe hẳn: thể lực +50, bớt mệt.", g.A.S("u/n_nong"))
 		})
 	})

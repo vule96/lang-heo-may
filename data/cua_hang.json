@@ -19,7 +19,7 @@
     {"ten": "Hạt giống", "do": ["@hat"]},
     {"ten": "Đồ nấu", "do": ["gao", "bot", "duong", "gia_vi", "dau_an", "dua_nao", "bun", "dau_phu", "thit_heo"]},
     {"ten": "Đồ ăn", "do": ["com_nam", "banh_ran", "tra_kho", "khoai_nuong"]},
-    {"ten": "Đồ dùng", "do": ["phan_u", "rao", "rao_tre", "rao_da", "vot", "gui_may", "gui_song", "bep_chao", "bep_lo", "bep_xay"]}
+    {"ten": "Đồ dùng", "do": ["phan_u", "rao", "rao_tre", "rao_da", "vot", "dia", "banh_thuong", "gui_may", "gui_song", "bep_chao", "bep_lo", "bep_xay"]}
   ]
  },
  {

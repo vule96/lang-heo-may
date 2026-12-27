@@ -373,7 +373,7 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		return hint{key: BOk, text: "Tháo cày", x: g.W.Me.X, y: g.W.Me.Y - 50, do: func() { g.Snd.Play("dat"); g.W.Release() }}
 	}
 	var best, card hint
-	near := 1.0 // the closest thing wins, measured by its own reach
+	near := 1.0                      // the closest thing wins, measured by its own reach
 	for _, a := range g.W.Beside() { // one that still waits for something comes before the others
 		h, more := p.care(g, a.Animal)
 		if h.who = a.Animal; more {
@@ -398,8 +398,8 @@ func (p *play) look(g *Game, m *world.Map) hint {
 	if best.do != nil {
 		return best
 	}
-	if h := p.egg(g, x, y); h.do != nil {
-		return h
+	if e := g.egg(x, y); e != nil {
+		return hint{key: BOk, text: "Nhặt trứng", x: float64(e.X), y: float64(e.Y - 28), do: func() { p.gather(g, e) }}
 	}
 	if h := g.hive(m, x, y); h.do != nil {
 		return h
@@ -770,6 +770,11 @@ func (p *play) click(g *Game, m *world.Map) {
 			p.after = f
 		}
 	}
+	if (g.W.Ride != nil || g.W.Team != nil && g.W.Plough) && math.Abs(x-b.X) < 18 && y < b.Y+4 && y > b.Y-62 { // on himself: down from the horse
+		p.way = nil
+		try()
+		return
+	}
 	for _, a := range g.W.Here(m.ID) {
 		if math.Abs(a.X-x) < 12 && y < a.Y+4 && y > a.Y-40 {
 			if math.Hypot(a.X-b.X, a.Y-b.Y) < 46 {
@@ -778,6 +783,25 @@ func (p *play) click(g *Game, m *world.Map) {
 			} else {
 				walk(a.X, a.Y+14, func() { face(a.X, a.Y); try() })
 			}
+			return
+		}
+	}
+	if a := g.W.At(x, y); a != nil && g.W.Ride == nil {
+		do := func() { face(a.X, a.Y-2); try() }
+		if math.Hypot(a.X-b.X, a.Y-b.Y) < float64(a.K.Size)+18 {
+			do()
+		} else {
+			walk(a.X, a.Y+13, do)
+		}
+		return
+	}
+	if e := g.egg(x, y); e != nil {
+		walk(float64(e.X), float64(e.Y+9), func() { face(float64(e.X), float64(e.Y-6)); try() })
+		return
+	}
+	for i := range g.S.Hives {
+		if hx, hy := world.HiveAt(m, i); m.ID == "nong_trai" && math.Abs(float64(hx)-x) < 10 && y < float64(hy) && y > float64(hy-18) {
+			walk(float64(hx), float64(hy+9), func() { face(float64(hx), float64(hy-6)); try() })
 			return
 		}
 	}
