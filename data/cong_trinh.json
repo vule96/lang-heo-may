@@ -12,5 +12,8 @@
   {"id": "nha_kinh", "ten": "Nhà kính", "go": 200, "da": 150, "gia": 30000, "ngay": 6, "can": "", "mo_ta": "Trồng được mọi mùa. Bão lớn có khi làm vỡ kính.", "xong": "Nhà kính dựng xong bên lối vào ruộng. Bên trong lúc nào cũng ấm như cuối xuân."},
   {"id": "thay_kinh", "ten": "Thay kính nhà kính", "go": 0, "da": 20, "gia": 1500, "ngay": 1, "can": "nha_kinh", "mo_ta": "Kính vỡ thì cây trái mùa đứng yên, không lớn. Thay xong lại ấm như cũ.", "xong": "Kính mới sáng choang. Nhà kính kín gió rồi."},
   {"id": "guong", "ten": "Mương và guồng nước", "go": 180, "da": 120, "gia": 15000, "ngay": 5, "can": "", "mo_ta": "Mỗi sáng nước ao tự chảy vào nửa ruộng phía ao.", "xong": "Guồng nước quay rồi! Sáng nào nước cũng tự chảy vào nửa ruộng phía ao."},
+  {"id": "chuong_ga_lon", "ten": "Chuồng gà lớn", "go": 180, "da": 0, "gia": 5000, "ngay": 4, "can": "", "mo_ta": "Nới chuồng gà cho đủ mười sáu con, thêm bốn máng ăn.", "xong": "Chuồng gà nới xong rồi, rộng gấp đôi. Đàn gà đi lạc ngay trong nhà mình."},
+  {"id": "chuong_bo_lon", "ten": "Chuồng gia súc lớn", "go": 300, "da": 0, "gia": 8000, "ngay": 5, "can": "", "mo_ta": "Nới chuồng gia súc cho đủ mười sáu con, thêm bốn máng ăn.", "xong": "Chuồng gia súc nới xong rồi, đủ chỗ cho mười sáu con. Mùi gỗ mới át cả mùi bò."},
+  {"id": "chuong_ngua", "ten": "Chuồng ngựa", "go": 120, "da": 0, "gia": 2500, "ngay": 3, "can": "", "mo_ta": "Đủ chỗ cho một con ngựa. Có chuồng rồi hãy tính chuyện xin ngựa.", "xong": "Chuồng ngựa dựng xong bên lối ra ruộng. Còn thiếu mỗi con ngựa."},
   {"id": "ao", "ten": "Ao cá đào rộng", "go": 0, "da": 100, "gia": 6000, "ngay": 4, "can": "", "mo_ta": "Thả được nhiều cá gấp ba, có cầu ao để đứng câu.", "xong": "Ao đào xong, rộng gấp ba, có cầu gỗ bắc ra giữa. Thả cá được rồi."}
 ]

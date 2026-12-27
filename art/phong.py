@@ -217,30 +217,53 @@ nha_rieng(
     W_(3.4, 8.6, 14.6, 20, 26.2) + DOI + BEP(18.4) + [("giuong_vang", 28.4, 5.8), ("giuong_hong", 25.8, 5.8)],
     dict(giuong=(4.4, 5.6, "trai"), vo=(17.4, 6), con=(26, 8.4), noi=(24, 6.6), **BEP_(18.4)),
 )
+# Barns. What is bought later (machines, eggs in the nests) and the troughs, empty or full, are put in by the game: internal/world/barn.go.
+for n_, w_, k_ in (("chuong_ga", 14, 4), ("chuong_ga2", 21, 8)):
+    phong(
+        n_,
+        "Chuồng gà",
+        w_,
+        11,
+        "rom",
+        "go",
+        W_(*((7,) if w_ < 20 else (6, 15))) + [("thung_xuat", 1.8, 4), ("bao_hat", 5.8, 3.8)] + [("o_ga", w_ - 5.4 + i * 1.7, 4) for i in range(3)],
+        dict(
+            thung=(1.8, 4.6, "len"),
+            may_xot=(3.8, 4.8, "len"),
+            kho=(5.8, 4.6, "len"),
+            **{f"o{i + 1}": (w_ - 5.4 + i * 1.7, 4.8, "len") for i in range(3)},
+            **{f"mang{i + 1}": (2.4 + i * ((w_ - 4.8) / (k_ - 1)), 6.4, "len") for i in range(k_)},
+        ),
+        "nong_trai",
+    )
+for n_, w_, k_ in (("chuong_bo", 18, 4), ("chuong_bo2", 26, 8)):
+    phong(
+        n_,
+        "Chuồng gia súc",
+        w_,
+        13,
+        "rom",
+        "gach",
+        W_(*((5, 12.4) if w_ < 20 else (5, 12, 19))) + [("thung_xuat", 1.8, 4), ("dong_rom", 4.4, 4.2)],
+        dict(
+            thung=(1.8, 4.6, "len"),
+            kho=(4.4, 4.8, "len"),
+            khung_cui=(w_ - 7.6, 4.8, "len"),
+            may_pho_mai=(w_ - 4.6, 4.8, "len"),
+            may_len=(w_ - 2.4, 4.8, "len"),
+            **{f"mang{i + 1}": (2.8 + i * ((w_ - 5.6) / (k_ - 1)), 7, "len") for i in range(k_)},
+        ),
+        "nong_trai",
+    )
 phong(
-    "chuong_ga",
-    "Chuồng gà",
-    14,
-    11,
+    "chuong_ngua",
+    "Chuồng ngựa",
+    12,
+    10,
     "rom",
     "go",
-    W_(7)
-    + [("thung_xuat", 1.8, 4), ("o_ga", 11.8, 4), ("may_xot", 4, 4.2), ("bao_hat", 5.6, 3.8)]
-    + [("mang_co", 3.2 + i * 2.6, 6.4) for i in range(4)],
-    dict(thung=(1.8, 4.6, "len"), o=(11.8, 4.8, "len"), may=(4, 4.8, "len"), kho=(5.6, 4.6, "len")),
-    "nong_trai",
-)
-phong(
-    "chuong_bo",
-    "Chuồng gia súc",
-    18,
-    13,
-    "rom",
-    "gach",
-    W_(5, 13)
-    + [("thung_xuat", 1.8, 4), ("may_pho_mai", 14.6, 4.2), ("may_len", 16.4, 4.2), ("dong_rom", 4.2, 4.2)]
-    + [("mang_co", 2.4 + i * 3.2, 7.2) for i in range(5)],
-    dict(thung=(1.8, 4.6, "len"), may=(14.6, 4.8, "len"), may2=(16.4, 4.8, "len"), kho=(4.2, 4.8, "len")),
+    W_(6) + [("dong_rom", 2.6, 4.2), ("ke_dung_cu", 9.6, 4.2), ("chum_nho", 1.8, 8.6)],
+    dict(kho=(2.6, 4.8, "len"), mang1=(6, 5.4, "len"), ngua=(6, 7.4, "trai")),
     "nong_trai",
 )
 

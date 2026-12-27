@@ -93,6 +93,15 @@ func (s *State) upgrade(id string) {
 		s.Rooms = append(s.Rooms, Placed{ID: "chum_to", Out: true})
 	case "bep_chao", "bep_lo", "bep_xay":
 		s.Count["bep:"+id[4:]] = 1
+	case "cam_ga":
+		s.Grain += 10
+	case "bo_co":
+		s.Fodder += 10
+	case "thung_ong":
+		s.Hives = append(s.Hives, Hive{})
+	case "nong_tre":
+		s.Trays = append(s.Trays, Tray{})
+		s.Rooms = append(s.Rooms, Placed{ID: "nong_tam", Out: true})
 	}
 }
 

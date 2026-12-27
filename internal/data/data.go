@@ -25,6 +25,9 @@ type Item struct {
 	Of    string `json:"cua"` // the crop of a seed bag, the tree of a sapling
 }
 
+// Gear is what one keeps and works with: it does not stack and nobody buys it.
+func (i *Item) Gear() bool { return i.Kind == "dung_cu" || i.Kind == "do_nghe" }
+
 // Eat reports whether the thing can be eaten.
 func (i *Item) Eat() bool { return i.Heal != 0 || i.Tire != 0 }
 
@@ -221,6 +224,11 @@ type DB struct {
 	FurnL      []*Furniture
 	Mines      map[string]*Mine
 	Coats      map[string][]Coat // tuong, san, mai
+
+	Kinds    map[string]*Kind
+	KindL    []*Kind
+	Machines []*Machine
+	Tricks   []Trick
 }
 
 func read(f fs.FS, name string, v any) error {
@@ -237,7 +245,7 @@ func read(f fs.FS, name string, v any) error {
 // Load reads and cross-checks everything; the error lists every broken reference at once.
 func Load(f fs.FS) (*DB, error) {
 	d := &DB{FS: f, Items: map[string]*Item{}, Crops: map[string]*Crop{}, Fruits: map[string]*Fruit{}, People: map[string]*Person{}, Shops: map[string]*Shop{}, Maps: map[string]*Map{}, Texts: map[string][]Line{},
-		Tools: map[string][]*Item{}, Fish: map[string]*Fish{}, Bugs: map[string]*Bug{}, Dish: map[string]*Dish{}, Furn: map[string]*Furniture{}}
+		Tools: map[string][]*Item{}, Fish: map[string]*Fish{}, Bugs: map[string]*Bug{}, Dish: map[string]*Dish{}, Furn: map[string]*Furniture{}, Kinds: map[string]*Kind{}}
 	var items []*Item
 	for name, v := range map[string]any{"do_vat": &items, "cay_trong": &d.CropL, "cay_an_qua": &d.FruitL, "dan_lang": &d.Folk, "cua_hang": &d.ShopL} {
 		if err := read(f, "data/"+name+".json", v); err != nil {
@@ -270,6 +278,9 @@ func Load(f fs.FS) (*DB, error) {
 		d.Items["cay_"+c.ID] = &Item{ID: "cay_" + c.ID, Name: "Cây " + Lower(c.Name), Kind: "cay_giong", Price: c.Cost / 10, Buy: c.Cost, Icon: "v/mam_cay", Of: c.ID, Desc: "Lớn trong 25 ngày, mùa " + s + " ngày nào cũng có quả."}
 	}
 	if err := d.work(); err != nil {
+		return nil, err
+	}
+	if err := d.herd(); err != nil {
 		return nil, err
 	}
 	for i, p := range d.Folk {
@@ -447,6 +458,7 @@ func (d *DB) check() error {
 		}
 	}
 	d.checkWork(add)
+	d.checkHerd(add)
 	for id, m := range d.Maps {
 		if len(m.Ground) != m.H || len(m.Block) != m.H*2 {
 			add("map %s: wrong size", id)

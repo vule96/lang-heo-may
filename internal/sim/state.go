@@ -4,7 +4,11 @@ package sim
 import (
 	"heomay/internal/data"
 	"math/rand/v2"
+	"slices"
+	"strconv"
 )
+
+func number(n int) string { return strconv.Itoa(n) }
 
 // Version of the save format. Raise it when a field changes meaning and add a step to migrate.
 const Version = 1
@@ -71,6 +75,14 @@ type State struct {
 	PondFed int            // days of food left in it
 	Rooms   []Placed       // furniture
 	Paint   [3]int         // colours of walls, floor and roof
+	Beasts  []*Beast
+	Eggs    []Egg          // in the straw
+	Nests   [Brood]Nest    // being hatched
+	Trough  map[string]int // portions in the troughs of a barn
+	Grain   int            // portions of poultry feed in store; Fodder is the hay
+	News    []News         // of the animals, for this morning
+	Hives   []Hive
+	Trays   []Tray // of silkworms
 	floors  map[string]*Floor
 
 	db *data.DB
@@ -108,6 +120,10 @@ func (s *State) Attach(db *data.DB) {
 	if s.Pond == nil {
 		s.Pond = map[string]int{}
 	}
+	if s.Trough == nil {
+		s.Trough = map[string]int{}
+	}
+	s.Beasts = slices.DeleteFunc(s.Beasts, func(b *Beast) bool { return db.Kinds[b.Kind] == nil })
 	for l, n := range map[*[]Stack]int{&s.Fridge: 24, &s.Rack: 16} { // both came with the second version of the game
 		if len(*l) == 0 {
 			*l = make([]Stack, n)
@@ -167,7 +183,7 @@ func (s *State) Warm(id string, pts int) {
 }
 
 func maxStack(i *data.Item) int {
-	if i.Kind == "dung_cu" {
+	if i.Gear() {
 		return 1
 	}
 	return 99
@@ -285,7 +301,7 @@ func (s *State) Tidy() {
 	for k := 8; k < len(s.Bag); k++ {
 		s.Bag[k] = Stack{}
 	}
-	for _, kinds := range [][]string{{"dung_cu"}, {"hat", "cay_giong"}, nil} {
+	for _, kinds := range [][]string{{"dung_cu"}, {"do_nghe"}, {"hat", "cay_giong"}, nil} {
 		for len(old) > 0 {
 			best := -1
 			for i, b := range old {
@@ -476,8 +492,12 @@ func (s *State) canBuy(id string) bool {
 		return len(s.Jars) < 6
 	case "bep_chao", "bep_lo", "bep_xay":
 		return s.Count["nha"] > 0 && s.Count["bep:"+id[4:]] == 0
-	case "vot":
-		return s.Has("vot") == 0
+	case "vot", "ban_chai", "binh_sua", "keo_xen", "coi", "dia":
+		return s.Has(id) == 0
+	case "nong_tre":
+		return len(s.Trays) < MaxTrays
+	case "thung_ong":
+		return len(s.Hives) < MaxHives
 	case "sao_mai": // there is only one to be had for money
 		return s.Count["mua:sao_mai"] == 0
 	}
@@ -588,6 +608,7 @@ func (s *State) Sleep(faint bool) {
 		s.Tired = max(0, s.Tired-max(5, 45-10*late))
 	}
 	s.grow()
+	s.tend()
 	s.Built = ""
 	s.Day++
 	s.night(s.Rand())

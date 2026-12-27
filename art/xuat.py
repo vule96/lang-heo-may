@@ -10,6 +10,7 @@ import mon
 import do_moi
 import ham
 import nha_minh
+import thu
 import ve_dat
 import nguoi
 import pixfont as pf
@@ -44,10 +45,13 @@ for n, a in do_moi.SIGN.items():
     A["u/" + n] = a
 for n, a in do_moi.THAM.items():
     A["p/" + n] = a
+for n, a in do_moi.CHUONG.items():
+    A["p/" + n] = a
 for n, a in do_moi.CONG.items():
     A["v/" + n] = a
 for n, a in ham.HAM.items():
     A["m/" + n] = a
+A.update(thu.xuat())
 for lv in range(4):  # the player's house by size and roof
     for i, roof in enumerate(nha_minh.ROOFS):
         a = nha_minh.doi_mai(nha_minh.nha_cap(lv), roof)
@@ -125,6 +129,11 @@ for n, r in dict(
     ngu="w####www|www#w###|ww#www#w|w####w##|wwwwwwww",
     cham="wwwwwwww|w##w##w#|w##w##w#|wwwwwwww|wwwwwwww",
     y="wwYYYwww|wYYYYYww|wYYYYYww|wwYYYwww|ww###www",
+    doi="wwwwwwww|#wwwwww#|#YyYyYy#|w#nnnn#w|ww####ww",
+    om="ww####ww|w#gggg#w|w#g#g##w|w#gggg#w|ww####ww",
+    sua="www##www|ww#ww#ww|w#wuuw#w|w#uuuu#w|ww####ww",
+    len="ww####ww|w#XwwX#w|#wwXXww#|w#XwwX#w|ww####ww",
+    trung="www##www|ww#WW#ww|ww#WW#ww|ww#Ww#ww|www##www",
 ).items():
     u_("b_" + n, BONG % "\n".join(".#ww" + x + "ww#." for x in r.split("|")), {"#": "#40283c", "u": "#6cc0f0"})
 u_(

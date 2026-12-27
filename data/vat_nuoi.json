@@ -1,0 +1,34 @@
+{
+ "loai": [
+  {"id": "ga", "ten": "Gà mái", "con": "Gà con", "nha": "chuong_ga", "gia": 1500, "lon": 7, "an": "cam", "cho": "trung", "ky": 1, "lay": "nhat", "ap": 3, "mau": {"ri": 5, "trang": 3, "hoa": 3, "ac": 1}, "toc_do": 0.55, "to": 7, "tieng": "cuc_tac",
+   "goi": ["Mơ", "Tép", "Bông", "Thóc", "Na", "Cườm", "Hoa", "Sẻ", "Mận", "Nhót"], "mo_ta": "Đẻ mỗi ngày một trứng nếu được ăn no."},
+  {"id": "vit", "ten": "Vịt", "con": "Vịt con", "nha": "chuong_ga", "gia": 1800, "lon": 8, "an": "cam", "cho": "trung_vit", "ky": 2, "lay": "nhat", "ap": 5, "mau": {"co": 3, "trang": 2}, "toc_do": 0.5, "to": 7, "tieng": "cap_cap",
+   "goi": ["Bầu", "Lạch", "Cạp", "Sen", "Súng", "Bèo", "Ốc", "Tròn"], "mo_ta": "Hai ngày một trứng. Trời nắng là đòi ra ao."},
+  {"id": "bo", "ten": "Bò", "con": "Bê", "nha": "chuong_bo", "gia": 6000, "lon": 14, "an": "co", "cho": "sua_bo", "ky": 1, "lay": "binh_sua", "thai": 20, "mau": {"vang": 4, "dom": 3, "nau": 3}, "toc_do": 0.45, "to": 13, "tieng": "bo",
+   "goi": ["Nâu", "Vá", "Mướp", "Khoai", "Bưởi", "Lúa", "Đốm", "Sữa", "Gạo", "Cọ"], "mo_ta": "Ngày nào cũng vắt được sữa. Càng thân sữa càng thơm."},
+  {"id": "de", "ten": "Dê", "con": "Dê con", "nha": "chuong_bo", "gia": 3800, "lon": 12, "an": "co", "cho": "sua_de", "ky": 2, "lay": "binh_sua", "thai": 15, "mau": {"trang": 3, "nau": 3, "khoang": 2}, "toc_do": 0.6, "to": 11, "tieng": "de",
+   "goi": ["Nhảy", "Sỏi", "Me", "Chanh", "Mít", "Vôi", "Tơ", "Gió"], "mo_ta": "Hai ngày vắt một lần. Nghịch nhất chuồng."},
+  {"id": "cuu", "ten": "Cừu", "con": "Cừu con", "nha": "chuong_bo", "gia": 4200, "lon": 14, "an": "co", "cho": "len_cuu", "ky": 10, "lay": "keo_xen", "thai": 20, "mau": {"trang": 6, "den": 1}, "toc_do": 0.42, "to": 12, "tieng": "cuu",
+   "goi": ["Bông", "Mây", "Xôi", "Cốm", "Nấm", "Kẹo", "Sương", "Bún"], "mo_ta": "Mười ngày xén lông một lần, xén xong trông gầy hẳn."},
+  {"id": "trau", "ten": "Trâu", "con": "Nghé", "nha": "chuong_bo", "gia": 5000, "lon": 16, "an": "co", "thai": 24, "mau": {"xam": 9, "trang": 1}, "toc_do": 0.4, "to": 14, "tieng": "trau",
+   "goi": ["Mực", "Đen", "Cồ", "Bùn", "Sáo", "Gốc", "Sấm", "Tê"], "mo_ta": "Không cho sữa, nhưng dắt ra ruộng thì cày một mạch ba luống."},
+  {"id": "ngua", "ten": "Ngựa", "con": "Ngựa con", "nha": "chuong_ngua", "gia": 0, "lon": 120, "an": "co", "mau": {"nau": 1, "trang": 1, "den": 1, "vang": 1}, "ten_mau": {"nau": "hồng nâu", "trang": "bạch", "den": "ô", "vang": "vàng bờm bạc"}, "toc_do": 0.7, "to": 16, "tieng": "ngua",
+   "goi": ["Gió", "Chớp", "Mây", "Bão", "Tía", "Sao", "Nắng", "Khói"], "mo_ta": "Nuôi từ nhỏ, đủ lớn thì cưỡi được."},
+  {"id": "cho", "ten": "Chó", "con": "Chó con", "nha": "", "gia": 3000, "lon": 30, "mau": {"vang": 1, "muc": 1, "dom": 1, "phu_quoc": 1, "corgi": 1, "xu": 1}, "ten_mau": {"vang": "cỏ lông vàng", "muc": "mực", "dom": "đốm", "phu_quoc": "Phú Quốc", "corgi": "corgi", "xu": "lông xù"}, "toc_do": 1.1, "to": 9, "tieng": "gau",
+   "goi": ["Vàng", "Mực", "Đốm", "Bim", "Lu", "Ki", "Bông", "Mít", "Xôi", "Nâu"], "mo_ta": "Canh nhà, lùa bò, nhặt đĩa."},
+  {"id": "meo", "ten": "Mèo", "con": "Mèo con", "nha": "", "gia": 3000, "lon": 30, "mau": {"muop": 1, "mun": 1, "tam_the": 1, "trang": 1, "xam": 1, "vang": 1}, "ten_mau": {"muop": "mướp", "mun": "mun", "tam_the": "tam thể", "trang": "trắng", "xam": "xám", "vang": "vàng"}, "toc_do": 0.9, "to": 8, "tieng": "meo",
+   "goi": ["Mướp", "Miu", "Tôm", "Mun", "Bơ", "Tẹt", "Sữa", "Cháo", "Nho", "Kem"], "mo_ta": "Bắt chuột giữ kho, còn lại là ngủ."}
+ ],
+ "may": [
+  {"id": "may_xot", "ten": "Máy đánh xốt", "nha": "chuong_ga", "gia": 9000, "quang": "quang_bac", "so": 3, "doi": {"trung": ["xot_trung", 1], "trung_vit": ["xot_vit", 1]}, "mo_ta": "Đặt trong chuồng gà. Đánh trứng thành xốt, giữ nguyên hạng."},
+  {"id": "may_pho_mai", "ten": "Máy làm phô mai", "nha": "chuong_bo", "gia": 15000, "quang": "quang_vang", "so": 3, "doi": {"sua_bo": ["pho_mai", 1], "sua_de": ["pho_mai_de", 1]}, "mo_ta": "Đặt trong chuồng gia súc. Sữa nào ra phô mai nấy."},
+  {"id": "may_len", "ten": "Máy cuộn len", "nha": "chuong_bo", "gia": 13000, "quang": "quang_bac", "so": 5, "doi": {"len_cuu": ["len_cuon", 1]}, "mo_ta": "Đặt trong chuồng gia súc. Chải lông cừu rồi cuộn lại."},
+  {"id": "khung_cui", "ten": "Khung cửi", "nha": "chuong_bo", "gia": 11000, "quang": "quang_dong", "so": 5, "doi": {"ken_tam": ["lua", 5]}, "mo_ta": "Đặt trong chuồng gia súc. Năm cái kén dệt được một tấm lụa."}
+ ],
+ "tro": [
+  {"id": "ngoi", "ten": "Ngồi", "tim": 1},
+  {"id": "nam", "ten": "Nằm", "tim": 2},
+  {"id": "sua", "ten": "Sủa đuổi trộm", "tim": 3},
+  {"id": "dan", "ten": "Lùa đàn", "tim": 5}
+ ]
+}

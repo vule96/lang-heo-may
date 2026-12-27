@@ -633,6 +633,37 @@ bang2(
 """,
 )
 bang2(
+    "mang_khong",
+    """
+.#.....................#.
+#a#####################b#
+#a#qqqqqqqqqqqqqqqqqqq#b#
+#a#####################b#
+#abbbbbbbbbbbbbbbbbbbbbc#
+#abbbbbbbbbbbbbbbbbbbbbc#
+#ccccccccccccccccccccccc#
+.#######################.
+..#bc#.............#bc#..
+..####.............####..
+""",
+)
+bang2(
+    "o_trung",
+    """
+......####......
+...Y.#wwWx#Y.Y..
+..#Y#wwwWWx#Yy#.
+.#yYyYjYyYjYyYj#
+#YyYjqqqqqqjYyYj
+#yYjqqqqqqqqjYyj
+#YyYjqqqqqqjYyYj
+.#yYyYjjjjYyYyj#
+.#aabbbbbbbbbcc#
+.#abbbbbbbbbccc#
+..#############.
+""",
+)
+bang2(
     "o_ga",
     """
 ...Y..YY..Y..Y..

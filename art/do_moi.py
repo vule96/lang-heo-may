@@ -445,6 +445,378 @@ v_(
 """,
     {"a": "#ffd8e0", "b": "#f890a8", "c": "#d0587c", "W": "#ffffff", "g": "#9cd860", "G": "#4c9a4c", "#": "#702c50"},
 )
+v_(
+    "sua_de",
+    """
+......####......
+......#uu#......
+.....######.....
+.....#wwx#......
+....#wwwwx#.....
+...#wwwwwwx#....
+...#wgwwgwx#....
+...#wggggwx#....
+...#wwggwwx#....
+...#wwgwwwx#....
+...#wwwwwwx#....
+...#wwwwwwx#....
+...#xxxxxxX#....
+....########....
+""",
+)
+for n_, (a_, b_, c_) in dict(xot_trung=("#fff6b8", "#ffe07a", "#e0b048"), xot_vit=("#ffe0a0", "#ffb850", "#d8863a")).items():
+    v_(
+        n_,
+        """
+................
+....########....
+...#rrrrrrrR#...
+...#RRRRRRRR#...
+....########....
+...#uwbbbbbu#...
+..#uwabbbbbcu#..
+..#uabbbbbbcu#..
+..#uaWWWWWbcu#..
+..#uaWyYYWbcu#..
+..#uaWWWWWbcu#..
+..#uabbbbbbcu#..
+..#ubbbbbbccu#..
+...#ucccccuu#...
+....########....
+""",
+        dict(a=a_, b=b_, c=c_),
+    )
+v_(
+    "pho_mai",
+    """
+................
+.........####...
+......###yyY#...
+....##yyyYYY#...
+..##yyyYYYYY#...
+.#yyyYYYYYYY#...
+#############...
+#aYYYYjYYYYYj#..
+#aYYjjjYYYYYj#..
+#aYYYjYYYjYYj#..
+#aYYYYYYjjjYj#..
+#aYjYYYYYjYYj#..
+#aYYYYYYYYYjj#..
+.############...
+""",
+    dict(a="#fff2a8"),
+)
+v_(
+    "pho_mai_de",
+    """
+................
+................
+....#######.....
+..##wwwwwww##...
+.#wwwwwwwwwwx#..
+#wwwwwwwwwwwwx#.
+#wwwwwwwwwwwxx#.
+#xwwwwwwwwwxxX#.
+#gxxwwwwwxxXXG#.
+#ggxxxxxxxXXGG#.
+#xgggxxxXGGGXX#.
+.#xxgggGGGXXX#..
+..##xxxXXXX##...
+....#######.....
+""",
+)
+v_(
+    "len_cuon",
+    """
+................
+.....######.....
+...##tttTTT##...
+..#ttTttTTQTT#..
+.#ttTttTTQTTQT#.
+.#tTttTTQTTQTT#.
+#tTttTTQTTQTTQT#
+#TttTTQTTQTTQTT#
+#ttTTQTTQTTQTTQ#
+#tTTQTTQTTQTTQQ#
+.#TQTTQTTQTTQQ#.
+.#QTTQTTQTTQQQ#.
+..#TQTTQTTQQQ#..
+...##TTQTQQ##.##
+.....######.#TT#
+...........#TT#.
+""",
+)
+v_(
+    "ken_tam",
+    """
+................
+.....####.......
+...##wwwy##.....
+..#wwwwwyyY#....
+.#wwywwyyYY#....
+.#wwwyyyYYj###..
+..#yyyYYYj#wwy#.
+...##YYj##wwyyY#
+.####.##.#wywyY#
+#wwwy##..#wwyyY#
+#wywyyY#.#yyYYj#
+#wwyyyYY#.#YYj#.
+.#yyYYYj#..###..
+..##YYj#........
+....###.........
+""",
+    dict(y="#fff6d0", Y="#ecdca4", j="#c4a878"),
+)
+v_(
+    "lua",
+    """
+................
+..###########...
+.#iirrrrrrrrR#..
+#iirYrrrYrrrrR#.
+#irYyYrYyYrrrR#.
+#irrYrrrYrrrRR#.
+.#############..
+.#iirrrrrrrrR#..
+#iirrYrrrYrrrR#.
+#irrYyYrYyYrrR#.
+#irrrYrrrYrrRR#.
+#RRRRRRRRRRRRR#.
+.#############..
+""",
+)
+for n_, c_ in dict(
+    mat_cuc=("#fff8c8", "#ffe880", "#dcb850"),
+    mat_hong=("#ffd0c0", "#f48870", "#c05060"),
+    mat_huong_duong=("#ffe078", "#f8b030", "#c07828"),
+    mat_van_tho=("#ffc888", "#f09038", "#b86030"),
+    mat_thuy_tien=("#fcfcec", "#e8ecb0", "#b0b878"),
+    mat_hoa_lam=("#d8e0ff", "#90a8f0", "#5868b8"),
+).items():
+    v_(
+        n_,
+        """
+................
+....########....
+...#aaaaaaab#...
+...#bbbbbbbc#...
+....########....
+...#hhhhhhhH#...
+..#hhHHHHHHHJ#..
+..#hHHHHHHHHJ#..
+..#hHWWWWWHHJ#..
+..#hHWqYqWHHJ#..
+..#hHWYqYWHHJ#..
+..#hHWWWWWHHJ#..
+..#HHHHHHHHJJ#..
+...#JJJJJJJJ#...
+....########....
+""",
+        dict(h=c_[0], H=c_[1], J=c_[2]),
+    )
+v_(
+    "cam_ga",
+    """
+......####......
+.....#abbc#.....
+......#bc#......
+....##abbc##....
+...#aabbbbbc#...
+..#aabbbbbbbc#..
+..#abWWWWWWbc#..
+.#aabWYWWYWbcc#.
+.#abbWWYYWWbbc#.
+.#abbWYWWYWbbc#.
+.#abbWWWWWWbbc#.
+.#abbbbbbbbbcc#.
+.#bbbbbbbbbbcc#.
+..#ccccccccccc#.
+...###########..
+""",
+    dict(a="#f6dca8", b="#e0b878", c="#b08850"),
+)
+v_(
+    "ban_chai",
+    """
+................
+...........###..
+..........#pPO#.
+.........#pPPO#.
+........#pPPO#..
+....###pPPPO#...
+...#pppPPPO#....
+..#pPPPPPO##....
+.#pPPPPPO#jj#...
+.#PPPPPO#jYj#...
+..#POOO#jYjY#...
+...####jYjYj#...
+....#jYjYjY#....
+.....#jYjY#.....
+......####......
+""",
+)
+v_(
+    "binh_sua",
+    """
+.....######.....
+....#mmnnno#....
+....########....
+.....#mnno#.....
+..##.#mnno#.##..
+.#oo##mnno##oo#.
+.#o#mmnnnnoo#o#.
+..##mnnnnnno##..
+...#mnnnnnno#...
+...#mwwwwnno#...
+...#mwuuwnno#...
+...#mwwwwnno#...
+...#mnnnnnoo#...
+...#oooooooo#...
+....########....
+""",
+)
+v_(
+    "keo_xen",
+    """
+..##........##..
+.#mn#......#no#.
+.#mnn#....#nno#.
+..#mnn#..#nno#..
+...#mnn##nno#...
+....#mnnnno#....
+.....#mnoo#.....
+......#Yj#......
+.....#o##o#.....
+....#rr##rR#....
+...#rR#..#rR#...
+..#r#rR##r#rR#..
+..#r#.#R#r.#R#..
+..#rR##R#rR#R#..
+...#RRR##RRR#...
+....###..###....
+""",
+)
+v_(
+    "coi",
+    """
+................
+.......##.......
+......#rr#......
+.....#r##r#.....
+.....#r##r#.....
+......####......
+...###aabb#####.
+..#aaaabbbbbbbc#
+.#aabbbbb####bc#
+.#abbb##b#qq#cc#
+.#abb#qq#b##ccc#
+.#abb#qq#bb####.
+.#abbb##bbc#....
+..#bbbbbbc#.....
+...##cccc#......
+.....####.......
+""",
+)
+v_(
+    "dia",
+    """
+................
+................
+....########....
+..##aaaaaaab##..
+.#aabbbbbbbbbc#.
+#aabbbrrrrbbbbc#
+#abbbrwwwwrbbbc#
+#abbbrwYYwrbbbc#
+#abbbrwwwwrbbcc#
+#bbbbbrrrrbbbcc#
+.#bbbbbbbbbbcc#.
+..##ccccccccc#..
+....########....
+""",
+    dict(a="#f8e0a0", b="#e4bc68", c="#b08840"),
+)
+v_(
+    "thuoc_thu_y",
+    """
+......####......
+......#qq#......
+.....######.....
+.....#GggG#.....
+....#GgggDD#....
+...#GggggggD#...
+...#GwwwwwwD#...
+...#GwqwqwwD#...
+...#GwqqqwqD#...
+...#GwwqqqwD#...
+...#GwqqqwwD#...
+...#GwwwwwwD#...
+...#GgggggDD#...
+...#DDDDDDDD#...
+....########....
+""",
+    dict(q="#6b3a2c"),
+)
+v_(
+    "thuoc_giong",
+    """
+......####......
+......#bc#......
+.....######.....
+.....#uttu#.....
+....#uttTTu#....
+...#uttTTTTu#...
+..#utTrrTrrTu#..
+..#uTrrrrrrRu#..
+..#uTrrrrrrRu#..
+..#uTTrrrrRQu#..
+..#uTTTrrRQQu#..
+...#uTTTRQQu#...
+....#uQQQQu#....
+.....######.....
+""",
+)
+v_(
+    "trung_tam",
+    """
+................
+..############..
+.#wwwwwwwwwwwx#.
+.#wqwwqwwqwwwx#.
+.#wwwqwwqwwqwx#.
+.#wqwwwqwwqwwx#.
+.#wwqwwwwqwwwx#.
+.#wqwwqwqwwqwx#.
+.#wwwqwwwwqwwx#.
+.#wwqwwqwqwwwx#.
+.#wqwwqwwwwqwx#.
+.#wwwwwwwwwwwx#.
+.#xxxxxxxxxxxX#.
+..############..
+""",
+    dict(q="#7a5a4a"),
+)
+v_(
+    "banh_thuong",
+    """
+................
+..##............
+.#ab##..........
+#aabbc#.........
+#abbbc#.........
+.#bbbbc#........
+..#cbbbc#.......
+...#cbbbc#......
+....#cbbbc#.....
+.....#cbbbc##...
+......#cbbbbb#..
+.......#cbbbbc#.
+........#bbbbc#.
+........#bbcc#..
+.........####...
+""",
+    dict(a="#ffe0a8", b="#eab870", c="#b8804c"),
+)
 VAT["go_vot"] = VAT["go"]
 v_(
     "vot",
@@ -822,4 +1194,217 @@ def cau_ca(w=32, h=66):
     return b.a
 
 
-CONG = {"cau_ca": cau_ca(), "dong_go": dong_go(), "ngua_go": ngua_go(), "gian_giao": gian_giao(), "nen_mong": nen_mong()}
+def chuong_treo():
+    """A bronze bell on a post, to call the animals."""
+    return spr(
+        """
+.##############.
+#abbbbbbbbbbbbc#
+.#############c#
+......#n#....#b#
+.....#YYj#...#b#
+....#yYYYj#..#b#
+....#yYYYj#..#b#
+....#yYYYj#..#b#
+...#yYYYYYj#.#b#
+...#########.#b#
+.....#rR#....#b#
+......#r#....#b#
+......#r#....#b#
+......#r#....#b#
+......#R#....#b#
+.......#.....#b#
+.............#b#
+.............#b#
+.............#b#
+............#bbc
+............####
+""",
+        PAL,
+    )
+
+
+def chuong_cho():
+    """The dog's house."""
+    b = Be(30, 26)
+    b.B(3, 10, 24, 15, "#cd8649", "#40283c")
+    for x in (8, 13, 18, 23):
+        b.R(x, 11, 1, 13, "#985532")
+    b.B(9, 13, 12, 12, "#3a2234", "#40283c")
+    for i in range(10):  # red roof
+        w = 8 + i * 2 + 2
+        b.R(15 - w // 2 - 1, 1 + i, w + 2, 1, "#40283c")
+        b.R(15 - w // 2, 1 + i, w, 1, "#f2543f" if i % 3 else "#ff9a80")
+    b.R(2, 11, 26, 1, "#40283c")
+    b.B(12, 6, 6, 4, "#f8ecd2", "#40283c")
+    return b.a
+
+
+def cay_trau():
+    """A wooden plough, handle to the right."""
+    return spr(
+        """
+.............##.
+............#bb#
+...........#bb#.
+..........#bb#..
+.........#bb#...
+########.#bb#...
+#aabbbbc##bb#...
+.######bbbbb#...
+......#cbbb#....
+.....#nn#bb#....
+....#mnn#.##....
+...#mnn#........
+...#nn#.........
+...###..........
+""",
+        PAL,
+    )
+
+
+def banh(r, dam):
+    """A cart wheel of radius r seen from the side; dam turns the spokes."""
+    n = 2 * r + 1
+    y, x = np.mgrid[0:n, 0:n] - r
+    d = np.hypot(x, y)
+    o = np.zeros((n, n, 4), np.uint8)
+    o[d <= r + 0.3] = (*C("#40283c"), 255)
+    o[d <= r - 0.7] = (*C("#cd8649"), 255)
+    o[(d <= r - 0.7) & (y + x < 0)] = (*C("#eeb478"), 255)
+    o[d <= r - 2.4] = (*C("#40283c"), 255)
+    o[d <= r - 3.2] = 0
+    for k in range(4):
+        t = (k + dam) * np.pi / 4
+        o[(abs(x * np.sin(t) - y * np.cos(t)) < 0.75) & (d < r - 2)] = (*C("#985532"), 255)
+    o[d <= 2.2] = (*C("#40283c"), 255)
+    o[d <= 1.1] = (*C("#eeb478"), 255)
+    return o
+
+
+def dan(b, q, x, y):
+    z = q[..., 3] > 0
+    b.a[y : y + q.shape[0], x : x + q.shape[1]][z] = q[z]
+
+
+def xe_trau(huong, k=0):
+    """The buffalo's cart: two wheels, high sides, shafts towards the animal. huong: trai (from the side), len (from behind), xuong (from ahead)."""
+    D, W, H, S_ = "#40283c", "#cd8649", "#eeb478", "#985532"
+    if huong == "trai":
+        b = Be(46, 27)
+        b.R(0, 13, 20, 1, D), b.R(0, 14, 20, 2, W), b.R(0, 14, 20, 1, H), b.R(0, 16, 20, 1, D)  # shaft
+        b.B(15, 6, 30, 11, W, D)
+        for y in (7, 10, 13):
+            b.R(16, y, 28, 1, H)
+            b.R(16, y + 2, 28, 1, S_)
+        for x in (17, 25, 33, 41):
+            b.R(x, 3, 3, 13, D)
+            b.R(x + 1, 4, 1, 12, H)
+        b.R(16, 3, 28, 1, D), b.R(16, 4, 28, 1, W)
+        dan(b, banh(9, k * 0.5), 21, 8)
+        return b.a
+    b = Be(34, 28)
+    for x in (2, 27):  # wheels edge on
+        b.B(x, 8, 5, 19, S_, D)
+        b.R(x + 1, 9, 1, 17, H)
+        for y in range(10 + k * 2, 26, 4):
+            b.R(x + 1, y, 3, 1, D)
+    b.B(6, 5, 22, 16, W, D)
+    for y in (6, 10, 14, 18):
+        b.R(7, y, 20, 1, H)
+        b.R(7, y + 2, 20, 1, S_)
+    for x in (6, 26):
+        b.B(x - 1, 2, 4, 20, W, D)
+        b.R(x, 3, 1, 18, H)
+    b.R(4, 21, 26, 1, D), b.R(4, 22, 26, 2, S_), b.R(4, 24, 26, 1, D)
+    if huong == "xuong":
+        for x in (10, 21):
+            b.B(x, 19, 3, 9, W, D)
+    return b.a
+
+
+def cay_doc(xuong):
+    """The plough along its furrow: seen from behind, or coming on."""
+    q = spr(
+        """
+...##...
+..#ab#..
+..#ab#..
+..#ab#..
+..#ab#..
+..#ab#..
+.#abbc#.
+.#abbc#.
+..#mn#..
+.#mnnn#.
+.#mnnn#.
+..#nn#..
+.##ab##.
+#ab##bc#
+#b#..#b#
+##....##
+""",
+        PAL,
+    )
+    return q[::-1].copy() if xuong else q
+
+
+def trung(a, b, c):
+    return spr(
+        """
+..##..
+.#aa#.
+#aabb#
+#abbb#
+#abbc#
+.#cc#.
+..##..
+""",
+        {"#": "#40283c", "a": a, "b": b, "c": c},
+    )
+
+
+NONG = """
+....############....
+..##yYyYyYyYyYyY##..
+.#yY____________Yy#.
+#yY______________Yj#
+#Yy______________yj#
+#yY______________Yj#
+.#yY____________Yj#.
+..##jjjjjjjjjjjj##..
+....############....
+"""
+
+
+def nong(ke):
+    """A round silkworm tray; ke = what lies in it, row by row."""
+    o, k = [], 0
+    for r in NONG.strip("\n").split("\n"):
+        q = ""
+        for x, c in enumerate(r):
+            q += ke(x, k) if c == "_" else c
+        o.append(q)
+        k += 1
+    return spr("\n".join(o), PAL)
+
+
+def vien_bi(ds):
+    """A disc of split bamboo in flight."""
+    return spr(ds, PAL)
+
+
+# What stands in the barns and at home and changes its look: goes to p/.
+CHUONG = {
+    "trung": trung("#fffdf2", "#fbe8cf", "#e2b890"),
+    "trung_vit": trung("#ffffff", "#dcf0f8", "#a8c8dc"),
+    "nong_tam": nong(lambda x, y: "Yyjy"[(x + y * 2) % 4]),
+    "nong_tam1": nong(lambda x, y: "q" if (x * 3 + y * 5) % 7 < 2 else "W"),
+    "nong_tam2": nong(lambda x, y: "w" if (x + y * 3) % 7 < 3 else "gG"[(x * y) % 2]),
+    "nong_tam3": nong(lambda x, y: ["Y", "w", "W", "y", "j"][(x + (y % 2) * 2) % 5]),
+    "dia_bay": vien_bi("..#####..\n.#yYYYy#.\n#YyrRryY#\n.#jjjjj#.\n..#####.."),
+}
+XE = {f"xe_trau.{h}{k}": xe_trau(h, k) for h in ("trai", "len", "xuong") for k in (0, 1)}
+CAY = {"cay_trau.trai": cay_trau(), "cay_trau.len": cay_doc(False), "cay_trau.xuong": cay_doc(True)}
+
+CONG = {**XE, **CAY, "chuong_treo": chuong_treo(), "chuong_cho": chuong_cho(), "cay_trau": cay_trau(), "cau_ca": cau_ca(), "dong_go": dong_go(), "ngua_go": ngua_go(), "gian_giao": gian_giao(), "nen_mong": nen_mong()}

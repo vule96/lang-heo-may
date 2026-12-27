@@ -605,10 +605,17 @@ def chuong(w=132, h=104, c="do"):
     b.B(w // 2 - 9, 22, 18, 16, "#f3e2b8", "#5c2433")
     b.R(w // 2 - 6, 25, 12, 10, "#40283c")
     b.R(w // 2 - 6, 31, 12, 4, "#ffd24d")
+    if w > 150:  # the bigger one has a loft window on either side and a vane
+        for x in (w // 2 - 46, w // 2 + 32):
+            so(b, "tron", x, 26, 14, 12, "#f3e2b8")
+        for y in range(46, 58, 1):
+            b.R(8, y, w - 16, 1, "#b0443c" if y % 4 else "#8a3a34")
+        b.R(8, 57, w - 16, 2, "#f3e2b8")
     return b.a, w // 2
 
 
 NHA["chuong_bo"] = (*chuong(), (5, 46))
+NHA["chuong_bo_lon"] = (*chuong(168, 112), (5, 46))
 NHA["chuong_ngua"] = (
     (*nha_lang(w=88, roof="nau", wall="go", door=("mo", 0.5), wins=())[:2], (4, 39))
 )

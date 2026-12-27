@@ -2,6 +2,9 @@
 
 import sys
 from ve_dat import *
+from do_moi import CONG
+
+VT["chuong_treo"] = CONG["chuong_treo"]
 
 CAY = ("cay_xanh0", "cay_xanh1", "cay_xanh2", "cay_non0", "cay_non1", "cay_dam0", "cay_dam1")
 RAM = ("cay_dam0", "cay_dam1", "cay_dam2", "cay_xanh1", "cay_thong0", "cay_thong1")
@@ -58,6 +61,9 @@ def nong_trai():
     d.dat("lau", 60.2, 29.6)
     d.dat("cay_dao0", 28.6, 12.4)
     d.dat("ghe_dai", 48.4, 19.6)
+    for i, (x, y) in enumerate(((43.2, 11.9), (58.6, 12.1), (57.6, 33.5))):  # bells that call the animals
+        d.dat("chuong_treo", x, y)
+        d.diem(**{f"chuong{i + 1}": (x, y + 0.6, "len")})
     d.rung(0, 16.5, 5.6, 34, 12, CAY)
     d.rung(42.8, 40, 4, 12, 4, CAY)
     d.rung(0, 50.8, 64, 4, 18, CAY, 2.6)
@@ -73,13 +79,15 @@ def nong_trai():
         homthu=(9, 13.2, "len"),
         gieng=(21.4, 13.2, "len"),
         nha_kinh=(9, 21.4),
-        chuong_ngua=(33.4, 11.8),
+        chuong_ngua=(35, 21.9),
         guong=(48.4, 24),
         cho_cho=(18.2, 12.6),
         ao=(55, 32, "len"),
         xe=(26, 15.4, "len"),
-        to_ong=(4, 18),
+        to_ong=(14.6, 19.8),
+        ra_co=(54.8, 36),
     )
+    d.vung["san_ga"] = [35, 12, 10, 2]
     return d
 
 
