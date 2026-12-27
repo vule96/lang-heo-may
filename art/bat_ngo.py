@@ -6,28 +6,29 @@ from hoi import *
 MUC = "#40283c"
 
 
-def lu(w=164, h=58):
-    """Brown water over the place where the bridge was (lies flat on the ground)."""
+def lu(w=164, h=64):
+    """The river where the bridge was: it covers the middle of the planks painted on the ground, the stumps stay (flat)."""
     b = Be(w, h)
     yy, xx = luoi(b)
     r = np.random.default_rng(4)
-    b.R(0, 0, w, h, "#a8845c")
-    song = np.sin(yy / 5.0 + np.sin(xx / 13.0) * 1.8 + xx / 31.0)
-    b.put(song > 0.55, "#bf9c70")
-    b.put(song < -0.72, "#8a6a48")
-    b.put((song > 0.93) & (r.random((h, w)) < 0.6), "#e8d8b8")
-    for x in (0, w - 14):  # both ends still stand on their posts
-        b.R(x, 3, 14, h - 6, TOI)
-        for y in range(4, h - 8, 6):
-            b.R(x + 1, y, 12, 5, "#c89060")
-            b.R(x + 1, y + 4, 12, 1, "#8a5a3a")
-    for x, y, l, d in ((34, 12, 26, 3), (78, 34, 30, -4), (116, 8, 22, 5), (52, 44, 18, 2)):  # planks adrift
+    trai = 33 + np.repeat(r.integers(-4, 5, h // 4 + 1), 4)[:h]
+    phai = 131 + np.repeat(r.integers(-4, 5, h // 4 + 1), 4)[:h]
+    m = (xx > trai[:, None]) & (xx < phai[:, None])
+    b.put(m, "#5ab5ef")
+    dong = np.sin(xx / 6.0 + np.sin(yy / 9.0) * 2.4) + 0.5 * np.sin(xx / 2.7 + yy / 17.0)  # it runs down
+    b.put(m & (dong > 0.9), "#8cd0f8")
+    b.put(m & (dong > 1.28), "#e8f8ff")
+    b.put(m & (dong < -1.1), "#4a9cd8")
+    b.put(m & ((xx == trai[:, None] + 1) | (xx == phai[:, None] - 1)), TOI)
+    b.put(m & ((xx == trai[:, None] + 2) | (xx == phai[:, None] - 2)) & (yy % 3 > 0), "#e8f8ff")
+    for x, y, l, d in ((46, 10, 24, 5), (84, 36, 28, -6), (106, 14, 18, 7), (58, 50, 20, 3)):  # planks adrift, foam behind them
         for i in range(l):
             q = y + i * d // l
-            b.R(x + i, q, 1, 6, TOI)
-            b.R(x + i, q + 1, 1, 3, "#c89060")
-            b.R(x + i, q + 4, 1, 1, "#8a5a3a")
-        b.R(x - 3, y + 1, 3, 4, "#f4ecd8")
+            b.R(x + i, q - 2, 1, 1, "#e8f8ff")
+            b.R(x + i, q, 1, 7, TOI)
+            b.R(x + i, q + 1, 1, 4, "#dca068")
+            b.R(x + i, q + 5, 1, 1, "#a86a40")
+        b.R(x - 3, y - 1, 3, 7, "#e8f8ff")
     return b.a
 
 

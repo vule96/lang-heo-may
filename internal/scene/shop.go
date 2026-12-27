@@ -31,7 +31,7 @@ func newShop(g *Game, sh *data.Shop, who *data.Person, then func()) *shop {
 func (s *shop) Covers() bool { return true }
 
 func (s *shop) load(g *Game) {
-	s.goods = g.S.Goods(s.sh.Groups[s.tab].Goods)
+	s.goods = g.S.Shelf(s.sh, s.tab)
 	s.cur, s.n = min(s.cur, max(0, len(s.goods)-1)), 1
 }
 

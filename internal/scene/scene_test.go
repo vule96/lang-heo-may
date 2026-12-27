@@ -33,6 +33,13 @@ func TestWords(t *testing.T) {
 	for _, k := range g.DB.KindL {
 		known["co_"+k.ID] = true
 	}
+	for _, cmds := range g.DB.Cuts { // what the diary can say the neighbours may repeat
+		for _, l := range cmds {
+			if n, ok := strings.CutPrefix(l, "so "); ok {
+				known[strings.Fields(n)[0]] = true
+			}
+		}
+	}
 	text := func(who, s string) {
 		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
@@ -70,6 +77,9 @@ func TestWords(t *testing.T) {
 	for k, ls := range g.DB.Texts {
 		for _, l := range ls {
 			text(k, l.Text)
+			if tag := l.Tags[0]; strings.Contains(tag, ".") && !known[tag] {
+				t.Errorf("%s: unknown tag %q", k, tag)
+			}
 		}
 	}
 	for _, i := range g.DB.Items {

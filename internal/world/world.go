@@ -417,7 +417,7 @@ func (w *World) today(p *data.Person) []data.Stop {
 		l, _ := w.indoors(p)
 		return l
 	}
-	if w.S.Count["cum"] > w.S.Day && p.Index%2 == w.S.Day%2 && p.Kind == "" && w.S.Feast() == nil && p.ID != "thien" && p.ID != "co_cuc" { // the flu: half the village stays in bed
+	if w.S.Count["cum"] > w.S.Day && p.Index%2 == w.S.Day%2 && p.Kind == "" && w.S.Feast() == nil && !w.DB.Keeps(p.ID) { // the flu: half the village stays in bed, shopkeepers drag themselves to the counter
 		if w.S.AtHome() && w.S.Wife.ID == p.ID {
 			l, _ := w.indoors(p)
 			return l

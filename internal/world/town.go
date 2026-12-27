@@ -57,7 +57,7 @@ func (w *World) raiseTown() {
 	}
 	m.Stalls = append(m.Stalls, Stall{Thing: Thing{name, bridge[0], bridge[1] - 6, true}})
 	if s.Flood() {
-		m.Stalls = append(m.Stalls, Stall{Thing{"lu", river[0], river[1], true}, river})
+		m.Stalls = append(m.Stalls, Stall{Thing{"lu", river[0] - 36, river[1], true}, river})
 	}
 	if id := w.worksite(); id != "" {
 		w.scaffold(siteOf(id))
@@ -286,4 +286,4 @@ func (w *World) flooded(a, b string) bool {
 }
 
 // river lies where the bridge between the two villages was.
-var river = Box{898, 276, 164, 58}
+var river = Box{934, 266, 92, 64}

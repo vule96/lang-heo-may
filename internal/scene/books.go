@@ -634,8 +634,11 @@ func (g *Game) wake() {
 	if s.Count["kinh_vo"] == s.Day {
 		g.Tell("Đêm qua gió hất vỡ mấy ô nhà kính. Cây trái mùa sẽ đứng yên tới khi xưởng mộc thay kính mới.", nil)
 	}
+	g.herald(s.Day, "Hôm nay")
 	for _, e := range g.events(s.Day) {
-		g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
+		if f := s.Feast(); f == nil || f.Name != e.Name {
+			g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
+		}
 	}
 	if w := s.Wife; w != nil && w.Help != "" {
 		g.Note(g.DB.People[w.ID].Name+map[string]string{"tuoi": " đã tưới giúp mấy luống gần nhà.", "cho_an": " đã cho vật nuôi ăn rồi."}[w.Help], g.A.S("u/tim"))

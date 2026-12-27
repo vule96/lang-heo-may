@@ -293,6 +293,7 @@ dat cau_mot 17 14.8 trai
 sang
 noi canh cuoi Bắt được rồi! Anh phục kích sau gốc đa hai đêm! Muỗi đốt anh hai mươi mốt nốt!
 noi cau_mot ngai Dạ… em tự ra mà. Tại em thấy ảnh ngồi đập muỗi tội quá.
+so trom_dem.bat Anh Canh phục kích hai đêm, kẻ trộm tự ra vì thương anh bị muỗi đốt.
 chen trom_dem.xu
 
 @trom_dem.rinh | | sang
@@ -304,6 +305,7 @@ sang
 ke Tắt đèn, ngồi sau cái tủ. Hai giờ sáng, cửa sổ khẽ kêu một tiếng.
 dat cau_mot ruong+0,1.4 len
 ke Kẻ trộm không lấy gì. Nó mở nắp rương, và đang thả vào lại từng đồng.
+so trom_dem.rinh Mình thức rình, bắt gặp kẻ trộm đang lén trả lại tiền.
 chen trom_dem.xu
 
 @trom_dem.xu | | sang
@@ -409,7 +411,7 @@ ke Từ hôm đó, sáng nào cũng có mấy con quay lại. Chúng chê hạt 
 so chim_sa.ban Đàn chim sà xuống ruộng. Mình rải thóc, từ đó chúng nhặt sâu giúp.
 ==
 
-@cay_khong_lo | Cây khổng lồ | sang | -dong cay:6 ngay:20 | 3 240 | hiem
+@cay_khong_lo | Cây khổng lồ | sang | -dong cay:6 ngay:20 | 1 240 | hiem
 toi
 canh nong_trai 24 26
 gio 610
@@ -479,7 +481,7 @@ cho_do phan_u 20
 tim ve_ 60
 so cay_khong_lo.hat Hạt của cây khổng lồ rải ra ruộng, cây nào cũng lớn vọt.
 
-@sinh_doi | Bò sinh đôi | sang | nuoi:bo chuong_trong:2 ngay:25 | 4 240 | hiem
+@sinh_doi | Bò sinh đôi | sang | nuoi:bo chuong_trong:2 ngay:25 | 1 240 | hiem
 toi
 canh nong_trai chuong_bo+0,1.6
 gio 430

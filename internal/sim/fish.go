@@ -18,6 +18,9 @@ type Catch struct {
 func (s *State) Bite(place string, far int) Catch {
 	r := s.Rand2(far)
 	tier := min(s.Tools["can_cau"], data.Best)
+	if place == "bien" && s.Count["bien_lanh"] > 0 { // the sea is grateful
+		far = min(3, far+1)
+	}
 	junk := 16 - 2*tier - far
 	if r.IntN(100) < junk {
 		l := []string{"rong_reu", "rong_reu", "giay_cu", "vo_so"}

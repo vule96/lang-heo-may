@@ -174,6 +174,9 @@ func (g *Game) tidings() []string {
 		for _, e := range g.events(s.Day + d) {
 			o = append(o, [4]string{"Hôm nay", "Ngày mai", "Ngày kia", "Ba hôm nữa"}[d]+": "+e.Name+".")
 		}
+		if f := s.FeastOn(s.Day + d); f != nil {
+			o = append(o, f.News)
+		}
 	}
 	if j := g.season(); j != nil {
 		o = append(o, j.Poster)

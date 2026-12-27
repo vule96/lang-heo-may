@@ -348,6 +348,14 @@ func (g *Game) cart() {
 		g.Snd.Play("tien")
 		g.Note(fmt.Sprintf("Bưởi lấy hàng rồi: +%s xu", Xu(n)), g.A.S("i/xu"))
 	}
+	g.herald(g.S.Day+1, "Mai")
+}
+
+// herald says that a feast is near, when it begins and where.
+func (g *Game) herald(day int, when string) {
+	if f := g.S.FeastOn(day); f != nil {
+		g.Note(fmt.Sprintf("%s: %s, từ %s ở %s", when, f.Name, hourText(f.From), data.Lower(g.W.Maps[f.Map].Name)), g.A.S(f.Icon))
+	}
 }
 
 func (g *Game) faint() {
@@ -542,8 +550,7 @@ func (g *Game) telly() {
 				again()
 			})
 		case 3:
-			l := g.DB.Texts["*tin"]
-			g.Tell("Tin trong làng: "+l[(s.Day*5+3)%len(l)].Text, again)
+			g.Tell("Tin trong làng: "+g.bulletin(), again)
 		case 4:
 			l := g.DB.Texts["*phim"]
 			if s.Count["xem_phim"] == s.Day+1 {
@@ -556,6 +563,29 @@ func (g *Game) telly() {
 			g.Tell("“Chuyến đò cuối mùa”, tập "+fmt.Sprint((s.TV-1)%len(l)+1)+". "+t, again)
 		}
 	})
+}
+
+// bulletin is the village news on the television: a feast that is near, what has happened lately, or nothing much.
+func (g *Game) bulletin() string {
+	s := g.S
+	for d := range 3 {
+		if f := s.FeastOn(s.Day + d); f != nil && (d > 0 || s.Clock() < f.To) {
+			return data.Lower(f.News)
+		}
+	}
+	now := g.tags()
+	var fresh, old []string
+	for _, l := range g.DB.Texts["*tin"] {
+		if t := l.Tags[0]; now[t] {
+			fresh = append(fresh, l.Text)
+		} else if t == "0" {
+			old = append(old, l.Text)
+		}
+	}
+	if len(fresh) > 0 {
+		return fresh[s.Day%len(fresh)]
+	}
+	return old[(s.Day*5+3)%len(old)]
 }
 
 // day is something written in the calendar.

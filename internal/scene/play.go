@@ -110,6 +110,7 @@ func (p *play) Update(g *Game) {
 	if m.Outdoor {
 		p.stepBugs(g, m)
 		g.dusk()
+		g.bell(m)
 	} else if g.inMine() && p.caveStep(g) {
 		return
 	}
@@ -620,6 +621,10 @@ func (p *play) motion(g *Game) {
 		if g.S.Spend(1) {
 			p.swat(g)
 		}
+		return
+	}
+	if p.tool == "cuoc" && g.S.Unearth(g.W.Me.Map, p.aim[0], p.aim[1]) {
+		g.Cut("kho_bau.dao", nil)
 		return
 	}
 	r := g.S.Swing(g.ground(), p.tool, p.level, p.aim[0], p.aim[1], int(world.DX[d]), int(world.DY[d]))

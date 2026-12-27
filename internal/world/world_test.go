@@ -154,3 +154,19 @@ func TestFindsCanBeReached(t *testing.T) {
 		}
 	}
 }
+
+// Grandfather's jar must lie where one can stand beside it and dig.
+func TestTreasuresCanBeDug(t *testing.T) {
+	db, err := data.Load(heomay.FS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := New(db, grown(db, "man"))
+	for _, c := range db.Caches {
+		m := w.Maps[c.Map]
+		x, y := float64(c.X*16+8), float64(c.Y*16+8)
+		if !m.Reached(c.X, c.Y) || !m.Free(x, y) || !m.Free(x, y+16) && !m.Free(x, y-10) {
+			t.Errorf("%s %d,%d cannot be dug", c.Map, c.X, c.Y)
+		}
+	}
+}

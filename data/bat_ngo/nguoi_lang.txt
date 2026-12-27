@@ -37,13 +37,13 @@ so tre_lac.tim Vại đi lạc trong rừng. Mình tìm thấy nó đang ngồi 
 =2
 toi
 phut 90
-canh rung hai1
+canh rung hai2
 gio 1810
 an het
-ta hai1+-2.6,0.4 phai
-dat thong hai1+-0.8,0 phai
-vat a/cho.phu_quoc.trai1 hai1+0.6,1.4
-dat vai_ hai1+2.2,0.4 trai
+ta hai2+-2.6,1 phai
+dat thong hai2+-0.8,0.6 phai
+vat a/cho.phu_quoc.trai1 hai2+0.6,1.8
+dat vai_ hai2+2.2,1 trai
 cho 20
 sang
 noi thong vui Nó đánh hơi được mùi đất sét. Cả khu rừng có mỗi thằng bé này mùi đất sét.
@@ -91,6 +91,7 @@ ke Con gà gốm méo xệch, một mắt to một mắt nhỏ, mà cái mặt t
 cho_do ga_gom 1
 noi vai_ ngai Anh để trên bàn nghen. Anh đi lạc thì nó gáy.
 tim vai_ 30
+so tre_lac.ga Vại nặn tặng mình một con gà gốm méo xệch.
 
 @mo_sap | Thợ mỏ kẹt dưới hầm | sang | ngay:18 quen:tung -dem:mo_on | 8 170
 lam mo_dong 4
@@ -245,6 +246,7 @@ noi thien buon Tôi không sao. Tôi chỉ… hắt xì.
 noi ba_gung vui Bác sĩ bệnh thì uống thuốc của bà. Há miệng ra. Hai mươi tám tuổi đầu còn sợ đắng.
 noi co_cuc cuoi Thấy chưa, cô nói rồi: ai cũng sẽ khóc.
 cho_do thuoc_bo 2
+so dich_cum.khoe Cả làng khỏi cúm. Người nằm cuối cùng là bác sĩ Thiện.
 tim thien 30
 tim ba_gung 30
 tim co_cuc 30
@@ -252,11 +254,11 @@ tim co_cuc 30
 @chay_bep | Cháy bếp quán Ba Nồi | lang_giua 1030-2000 | nang ngay:14 | 8 190
 tin Có khói đen bốc lên phía quán Ba Nồi!
 canh lang_giua quan_ba_noi+0,2
-ta quan_ba_noi+-4,2.6 phai
-dat co_vung quan_ba_noi+2.4,2 trai
-dat nep quan_ba_noi+3.8,2.6 trai
-dat te quan_ba_noi+-1.8,2.8 phai
-dat chu_tinh quan_ba_noi+-3,4 len
+ta quan_ba_noi+-0.6,3.2 len
+dat co_vung quan_ba_noi+2.6,2.2 trai
+dat nep quan_ba_noi+4,2.8 trai
+dat te quan_ba_noi+-1.8,2.2 phai
+dat chu_tinh quan_ba_noi+6.4,3.4 trai
 vat lua_trai 13.2 25.6
 vat lua_trai 16.4 25.2
 roi khoi
@@ -286,10 +288,10 @@ so chay_bep.keo Bếp quán Ba Nồi cháy. Mình xông vào kéo chú Nồi ra,
 =2
 phut 60
 dat chu_noi quan_ba_noi+1,2.4 trai
-dat buoi quan_ba_noi+-6,2.8 phai
-dat canh quan_ba_noi+-7.4,2.8 phai
-dat ong_dau quan_ba_noi+-8.8,2.8 phai
-dat thay_nghien quan_ba_noi+-10.2,2.8 phai
+dat buoi quan_ba_noi+5.4,2.4 trai
+dat canh quan_ba_noi+7.8,2.8 trai
+dat ong_dau quan_ba_noi+9.2,2.8 trai
+dat thay_nghien quan_ba_noi+10.6,2.8 trai
 cho 60
 vat_het
 noi thay_nghien vui Một chữ "đồng" viết ra thì dễ. Bữa nay thầy mới thấy nó dài từ giếng tới quán.
@@ -374,12 +376,18 @@ so thuyen_mat.cheo Thuyền chú Lưới mất tích trong mưa. Mình với L�
 =2
 toi
 phut 200
+canh ben_thuyen 32 27
+ta 29 26 phai
+vat lua_trai 31 26.2
+dat ong_chai 33 25.6 trai
+dat long 33.6 26.8 trai
+dat yen 28.6 27.4 phai
+dat cua 31.4 24.6 xuong
 cho 40
-vat lua_trai cau_tau+-6,-7
 sang
 ke Củi ướt, nhen năm lần mới bén. Rồi lửa bốc cao hơn mái nhà. Cả bến ra đứng quanh, mỗi người ném vào một khúc.
-dat chu_luoi cau_tau+0.4,1.6 len
-di chu_luoi cau_tau+-0.6,-0.4
+dat chu_luoi 37 31 len
+di chu_luoi 34.8 25.8
 noi chu_luoi vui Mưa mù không thấy bờ. Thấy một đốm đỏ. Chú cứ nhắm nó mà về.
 noi long buon Chú… Từ mai đi có hai người. Cháu không nói nữa đâu.
 noi chu_luoi vui Ừ.
@@ -421,7 +429,7 @@ cho_do ca_hong 1
 ke Dấu ủng đi vào, rồi đi ra. Chú Lưới tới từ trước khi trời sáng.
 so thuyen_mat.ca Chú Lưới treo trước cửa nhà mình một xâu cá, không để lại thư.
 
-@hai_nha | Hai nhà giận nhau | lang_giua 830-1700 | nang -dong ngay:10 | 9 170
+@hai_nha | Hai nhà giận nhau | lang_giua 830-1700 | nang -dong ngay:10 -t7 -cn | 9 170
 tin Ngoài sân đình có hai người đang cãi nhau to tiếng.
 canh lang_giua san2+0,0.6
 ta san2+0,3.4 len

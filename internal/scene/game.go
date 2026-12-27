@@ -115,6 +115,7 @@ type Game struct {
 	lastTalk int
 	banner   string // the name of a feast, in large letters
 	bannerT  int
+	rang     int // the minute at which the temple bell was last heard
 	rumoured int // the day, plus one, on which something going on has been told
 	asked    int // what a villager has already asked for in this talk: 1 a favour, 2 a hand at his work
 }

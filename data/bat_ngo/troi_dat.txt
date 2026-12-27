@@ -233,6 +233,7 @@ noi canh vui Anh đi tuần mười năm, đêm nay là đêm ấm nhất.
 noi ba_phan cuoi Hồi mới cưới, ông ấy cũng rủ tôi đi canh sương. Tôi tưởng ông ấy lãng mạn. Hóa ra ông ấy sợ ma.
 noi ong_mat ngai … Có cả hai.
 toi
+vat_het
 gio 620
 cho 30
 sang
@@ -313,7 +314,7 @@ cho_do che_dau_xanh 2
 so mua_da.che_da Mưa đá. Ruộng dập, nhưng cả làng được ăn chè đá trời cho.
 ==
 
-@sao_bang | Mưa sao băng | doi_che 1930-2500 | nang ngay:20 | 3 220 | hiem
+@sao_bang | Mưa sao băng | doi_che 1930-2500 | nang ngay:20 | 1 220 | hiem
 tin Có một vệt sáng dài rơi về phía Đồi Chè. Rồi một vệt nữa.
 nhac ky_la
 canh doi_che ngam

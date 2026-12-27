@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -152,6 +153,16 @@ type Shop struct {
 		Name  string   `json:"ten"`
 		Goods []string `json:"do"`
 	} `json:"nhom"`
+}
+
+// Keeps tells whether somebody stands behind a counter.
+func (d *DB) Keeps(id string) bool {
+	for _, s := range d.Shops {
+		if slices.Contains(s.Staff, id) {
+			return true
+		}
+	}
+	return false
 }
 
 // Map is the plan of one place, made by art/ban_do.py and art/phong.py.

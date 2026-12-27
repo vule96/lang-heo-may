@@ -57,7 +57,7 @@ cho_do san_ho 3
 tim song_ 60
 so chai_thu.len_bo Bố con Na lên bờ sống. Cô bé sẽ có một cái sân để trồng cây.
 
-@kho_bau | Bản đồ của ông nội | sang | ngay:15 -dem:dang_dao -dem:kho_xong | 3 300 | hiem
+@kho_bau | Bản đồ của ông nội | sang | ngay:15 -dem:dang_dao -dem:kho_xong | 1 300 | hiem
 toi
 canh nha giuong
 gio 620
@@ -262,7 +262,7 @@ tim chu_noi 40
 nhan xong
 so khach_la.tieng Người khách lạ hôm mưa là bếp trưởng về hưu của nhà vua.
 
-@ho_ly | Hồ ly trắng | rung 1930-2600 | nang ngay:20 | 3 260 | hiem
+@ho_ly | Hồ ly trắng | rung 1930-2600 | nang ngay:20 | 1 260 | hiem
 tin Trong rừng có tiếng gì kêu, nhỏ và dài, không giống con nào mình biết.
 nhac ky_la
 canh rung sau1
@@ -364,14 +364,14 @@ ke Ba hôm nay làm gì cũng vấp. Dép đứt quai, cuốc tuột cán, gieo 
 ke Dấu chân đi vòng quanh ruộng một vòng, dừng ở chỗ mình hay đứng, rồi đi thẳng về rừng. Vết cào trên tay biến mất.
 so ho_ly.xui Ba ngày xui xẻo vì đụng tới con cáo trắng. Giờ thì hết rồi.
 
-@thuyen_ma | Đoàn thuyền ma | ben_thuyen 2130-2600 | nang ngay:25 | 3 280 | hiem
+@thuyen_ma | Đoàn thuyền ma | ben_thuyen 2130-2600 | nang ngay:25 | 1 280 | hiem
 tin Ngoài bến đêm nay sáng lạ. Không phải trăng.
 nhac ky_la
 canh ben_thuyen mui_cau+4,1
 ta mui_cau+4,-1 xuong
-vat thuyen_ma 26 45.4 mo
-vat thuyen_ma 47 45.8 mo
-vat thuyen_ma 36.6 46.4 mo
+vat thuyen_ma 23 32.4 mo
+vat thuyen_ma 51.6 30.8 mo
+vat thuyen_ma 54.4 39.6 mo
 ke Biển phẳng như gương. Từ trong sương, ba con thuyền đi ra, không gió mà buồm căng, không tay chèo mà nước rẽ.
 dat ma_lai mui_cau+4,1.4 len
 noi ma_lai buon Người trên bờ có thấy đèn hải đăng không? Bọn ta đi bốn mươi năm rồi, chưa thấy đèn.
@@ -437,7 +437,7 @@ lam than 6
 nhan xong
 so thuyen_ma.ong_chai Ông Chài kể: bốn mươi năm trước, anh ruột ông lái con thuyền đi đầu.
 
-@thien_thach | Thiên thạch rơi giữa ruộng | sang | cay:4 ngay:20 -dem:da_troi | 3 400 | hiem
+@thien_thach | Thiên thạch rơi giữa ruộng | sang | cay:4 ngay:20 -dem:da_troi | 1 400 | hiem
 toi
 canh nong_trai 24 32
 gio 330
@@ -450,6 +450,7 @@ tieng phao
 rung 60
 ke ẦM!
 toi
+roi het
 gio 620
 lam ho 2
 vat ho_da 24 36 phang

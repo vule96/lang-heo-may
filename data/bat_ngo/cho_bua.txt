@@ -158,7 +158,7 @@ noi ong_chai vui Lão mắng một câu dài từ mũi cầu ra tới cửa bi�
 tim song_ -40
 so don_hang.tre Trễ đơn hàng của thuyền trưởng Sóng. Tàu đã nhổ neo.
 
-@hang_gia | Lái buôn bán hàng giả | lang_giua 830-1630 | nang ngay:12 | 9 170
+@hang_gia | Lái buôn bán hàng giả | lang_giua 830-1630 | nang ngay:12 -t7 -cn | 9 170
 tin Phía sân đình có tiếng rao lạ, vừa to vừa ngọt.
 canh lang_giua san2+0,1
 ta san2+-2.6,2.2 phai

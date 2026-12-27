@@ -61,6 +61,16 @@ type Box [4]int
 
 func (b Box) has(x, y int) bool { return x >= b[0] && y >= b[1] && x < b[0]+b[2] && y < b[1]+b[3] }
 
+// keepsakes are what unexpected things have left on the farm: the stone from the sky, the scarecrow, the dog at the gate.
+var keepsakes = []struct {
+	key string
+	Stall
+}{
+	{"da_troi", Stall{Thing{"da_troi", 674, 560, false}, Box{677, 582, 42, 16}}},
+	{"bu_nhin", Stall{Thing{"bu_nhin", 76, 440, false}, Box{84, 478, 14, 6}}},
+	{"cho_canh", Stall{Thing{"a/cho.muc.xuong4", 44, 232, false}, Box{46, 246, 18, 6}}},
+}
+
 // raise puts up what has been built on the farm, and the building site while the carpenters are at it.
 func (w *World) raise() {
 	m, s := w.Maps["nong_trai"], w.S
@@ -100,6 +110,11 @@ func (w *World) raise() {
 	for i := range s.Hives {
 		x, y := HiveAt(m, i)
 		m.Stalls = append(m.Stalls, Stall{Thing{"to_ong", x - 9, y - 16, false}, Box{x - 9, y - 7, 18, 7}})
+	}
+	for _, q := range keepsakes {
+		if s.Count[q.key] > 0 {
+			m.Stalls = append(m.Stalls, q.Stall)
+		}
 	}
 	for id, b := range map[string][3]int{"chuong_ga_lon": {624, 176, 52}, "chuong_bo_lon": {841, 188, 80}} { // wider than what stood here before
 		if built(id) {

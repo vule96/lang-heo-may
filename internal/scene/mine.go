@@ -7,6 +7,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"strings"
 )
 
 // inMine tells whether the player stands in a storey of a mine.
@@ -27,6 +28,10 @@ func (g *Game) goDown(mine string, n int, then func()) {
 
 // shaft is the door at the back of a mine's entrance: the first storey, or any stop of the lift reached before.
 func (g *Game) shaft(mine string) {
+	if mine == "mo_thac" && g.S.Count["mo_dong"] > g.S.Day {
+		g.Tell("Một sợi dây thừng chăng ngang cửa hầm, treo tấm bảng chữ chú Đá: “ĐANG CHỐNG LẠI CỘT. "+strings.ToUpper(daysLeft(g.S.Count["mo_dong"], g.S.Day))+".”", nil)
+		return
+	}
 	stops := g.S.Stops(mine)
 	if len(stops) == 0 {
 		g.Ask(nil, "", "Lối xuống tối om, hơi lạnh phả lên. Xuống tầng 1 chứ?", []string{"Xuống", "Thôi"}, func(i int) {

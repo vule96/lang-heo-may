@@ -293,6 +293,14 @@ func (g *Game) special(p *play, i *data.Item) bool {
 			g.Note("+"+Xu(l.Money)+" xu", g.A.S("i/xu"))
 		})
 		return true
+	case "ban_do_cu":
+		for _, c := range g.DB.Caches {
+			if d := g.S.Dig; d != nil && c.Map == d.Map && c.X == d.X && c.Y == d.Y {
+				g.Snd.Play("giay")
+				g.Tell("Tấm bản đồ gấp tư, chữ ông nội xấu không lẫn đi đâu được: “"+c.Hint+"”", nil)
+			}
+		}
+		return true
 	case "chai_thu":
 	default:
 		return false

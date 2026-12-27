@@ -49,14 +49,14 @@ func (g *Game) village(c cast) {
 	}
 	g.zoom(z)
 	v := g.View
-	look := func(p float64, size, full int) int {
+	look := func(p float64, size, full, more int) int {
 		if full <= size {
 			return (full - size) / 2
 		}
-		return min(full-size+c.Rise, max(0, int(math.Round(p))-size/2)) // what lies below the map is behind the speech board
+		return min(full-size+more, max(0, int(math.Round(p))-size/2))
 	}
-	cx, cy := look(c.X, v.W, m.W*16), look(c.Y-12+float64(c.Rise), v.H, m.H*16)
-	if m.H*16 <= v.H { // a room that fits is centred, wherever one looks
+	cx, cy := look(c.X, v.W, m.W*16, 0), look(c.Y-12+float64(c.Rise), v.H, m.H*16, c.Rise) // what lies below the map is behind the speech board
+	if m.H*16 <= v.H {                                                                     // a room that fits is centred, wherever one looks
 		cy += c.Rise
 	}
 	if c.Shake > 0 {
@@ -86,6 +86,9 @@ func (g *Game) village(c cast) {
 	}
 	if pl := g.S.Plot(m.ID); pl != nil {
 		g.field(pl, cx, cy, add)
+	}
+	if d := g.S.Dig; d != nil && d.Map == m.ID {
+		v.Draw(g.A.S("v/dau_x"), d.X*16-1-cx, d.Y*16+2-cy)
 	}
 	g.drawWild(m, cx, cy, add)
 	g.drawHerd(m, cx, cy, add)
@@ -203,9 +206,14 @@ func (g *Game) village(c cast) {
 			}
 			s, fl := g.A.Folk(g.A.Row(p.P), p.Dir, stand(&p.Body))
 			small := p.P.Tiny() || p.P.Kind == "con"
-			shadow(int(p.X), int(p.Y), map[bool]int{true: 6, false: 8}[small], 2)
+			body := uint32(255)
+			if a := ghosts[p.P.ID]; a > 0 {
+				body = a
+			} else {
+				shadow(int(p.X), int(p.Y), map[bool]int{true: 6, false: 8}[small], 2)
+			}
 			hop := int(6 * math.Abs(math.Sin(float64(p.Hop)*math.Pi/18)))
-			v.DrawEx(s, int(p.X)-15-cx, int(p.Y)-40-hop-cy, fl, 255)
+			v.DrawEx(s, int(p.X)-15-cx, int(p.Y)-40-hop-cy, fl, body)
 			if m.Outdoor && g.S.Wet() && !small {
 				v.DrawEx(g.A.S("u/o"+string(rune('0'+p.P.Index*7%5))), int(p.X)-15-cx, int(p.Y)-46-(stand(&p.Body)&1)-cy, p.Dir == world.Left, 255)
 			}
@@ -270,6 +278,16 @@ func (g *Game) village(c cast) {
 					l.add(v, t.X+pic[2]/2-cx, t.Y+q[1]-cy, q[0]+int(1.5*math.Sin(float64(g.T)/9+float64(t.X))), pw)
 				}
 			}
+			for _, q := range c.Props {
+				if w := glow[q.name]; w[0] > 0 {
+					l.add(v, int(q.x)-cx, int(q.y)-q.s.H+w[1]-cy, w[0]+int(1.5*math.Sin(float64(g.T)/9)), pw)
+				}
+			}
+			for _, p := range c.Folk {
+				if ghosts[p.P.ID] > 0 {
+					l.add(v, int(p.X)-cx, int(p.Y)-20-cy, 36, pw*.8)
+				}
+			}
 			if c.Me != nil {
 				l.add(v, int(c.Me.X)-cx, int(c.Me.Y)-16-cy, 34, pw*.45)
 			}
@@ -297,7 +315,11 @@ func (g *Game) village(c cast) {
 var moving = map[string]int{"co_hoi": 2, "noi_banh": 2, "noi_to": 2, "lua_trai": 3}
 
 // glow is the light that things of a feast give in the evening: how far, and how high in the picture it sits.
-var glow = map[string][2]int{"day_den": {74, 20}, "den_sao": {42, 16}, "mam_co": {40, 14}, "lua_trai": {128, 44}, "noi_banh": {58, 44}, "noi_to": {70, 60}, "ban_phieu": {40, 24}}
+var glow = map[string][2]int{"day_den": {74, 20}, "den_sao": {42, 16}, "mam_co": {40, 14}, "lua_trai": {128, 44}, "noi_banh": {58, 44}, "noi_to": {70, 60}, "ban_phieu": {40, 24},
+	"thuyen_ma": {96, 60}, "cao_trang": {30, 14}, "cao_bay": {30, 10}, "da_troi": {40, 22}}
+
+// ghosts cast no shadow, shine a little, and one can see through some of them.
+var ghosts = map[string]uint32{"co_trang": 255, "ma_lai": 170}
 
 // gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.
 func gone(n string) bool {

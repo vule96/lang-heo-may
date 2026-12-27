@@ -35,7 +35,7 @@ import (
 // and for what happens out of the blue (data/bat_ngo, omen.go):
 //
 //	vat name place [phang] [mo]   puts a picture there, flat on the ground, half transparent; "a/..." an animal; $lac the lost one
-//	vat_het                       takes them all away                roi mua_da|suong|chim|buom|khoi|sao_bang|cau_vong
+//	vat_het                       takes them all away                roi mua_da|suong|chim|buom|khoi|sao_bang|cau_vong|het
 //	lam deed ...          something happens to the farm (sim.Do)     so key words    a line for the diary, key = event.how
 //	suc -30               strength      phut 60  time passes         sau 3 id        that event comes in three days
 //	neu_hop words > lab   jump when all the words hold (sim.Fits)
@@ -326,7 +326,7 @@ func (c *cut) run(g *Game, l string) {
 	}
 	switch cmd {
 	case "canh":
-		c.mapID, c.folk, c.walks, c.props = g.where(a[0]), nil, nil, nil
+		c.mapID, c.folk, c.walks, c.props, c.bitsT = g.where(a[0]), nil, nil, nil, 0
 		if s, n := g.place(c.mapID, a[1:]); n > 0 {
 			c.cam = [2]float64{s.X, s.Y}
 			c.want = c.cam
@@ -424,6 +424,9 @@ func (c *cut) run(g *Game, l string) {
 		}
 	case "roi":
 		c.bits, c.bitsT = a[0], 260
+		if a[0] == "het" {
+			c.bitsT = 0
+		}
 	case "phao":
 		c.rocks = num(0)
 	case "cho":
@@ -702,7 +705,7 @@ func (g *Game) CheckCuts() []string {
 					e = "no sign"
 				}
 			case "roi":
-				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom", "mua_da", "suong", "chim", "buom", "khoi", "sao_bang", "cau_vong"}, a[0]) {
+				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom", "mua_da", "suong", "chim", "buom", "khoi", "sao_bang", "cau_vong", "het"}, a[0]) {
 					e = "nothing like that falls"
 				}
 			case "chen":

@@ -296,10 +296,15 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 	}
 }
 
-// stage plays a scene and photographs it at its first, middle and last words.
+// stage plays a scene and photographs it at its first, middle and last words; bao_quat#3 = with the third answer, and six
+// pictures of it.
 func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
 	id, re := "man", "phi"
-	day, at := 40, 1000
+	day, at, answer, count := 40, 1000, 0, 3
+	if n, k, ok := strings.Cut(name, "#"); ok {
+		answer, _ = strconv.Atoi(k)
+		name, count = n, 6
+	}
 	if n, when, ok := strings.Cut(name, "@"); ok { // cap_lua_trai@113:1930 = on that day, at that hour
 		name = n
 		d, h, _ := strings.Cut(when, ":")
@@ -326,13 +331,29 @@ func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
 	for _, p := range db.Folk {
 		s.Rel(p.ID).Met = true
 	}
+	if db.Omen[strings.SplitN(name, "@", 2)[0]] != nil {
+		demoField(db, s)
+		s.Money, s.Stam, s.Fodder = 90000, s.StamMax, 60
+		s.Do("gia", "?", "200", "5")
+		s.Do("dat_hang", "12")
+		for i, k := range []string{"ga", "ga", "bo", "cuu", "de"} {
+			q := db.Kinds[k]
+			s.Join(k, q.CoatL[i%len(q.CoatL)], q.Names[i], q.Grow+5)
+		}
+		for _, k := range []string{"go", "thit_heo", "gung", "quang_dong", "ruou_nep", "com_nam", "trong_dong"} {
+			s.Add(k, 40, 0)
+		}
+		s.Do("lac")
+	}
 	g.Farm(s)
 	g.W.Place(s.House(), "tivi")
 	g.Peek("cut:" + name + ":" + id + ":" + re)
 	var all []*gfx.Image
 	for n := 0; n < 20000 && g.Look().Screen != "play"; n++ {
 		in := scene.Input{}
-		if q := g.Look(); q.Screen == "talk" && q.Ready && n%2 == 0 {
+		if q := g.Look(); q.Screen == "talk" && q.Ready && n%2 == 0 && len(q.Picks) > 0 && q.Cur < min(answer, len(q.Picks))-1 {
+			in.Held = scene.BDown
+		} else if q.Screen == "talk" && q.Ready && n%2 == 0 {
 			g.Draw()
 			all = append(all, g.Shot(1))
 			in.Held = scene.BOk
@@ -345,7 +366,8 @@ func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
 		log.Fatal(name, ": nothing is said")
 	}
 	var o []*gfx.Image
-	for _, k := range [3]int{0, len(all) / 2, len(all) - 1} {
+	for i := range count {
+		k := i * (len(all) - 1) / (count - 1)
 		h := gfx.New(320, 180)
 		for y := range 180 {
 			for x := range 320 {

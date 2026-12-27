@@ -1,6 +1,6 @@
 # Chỗ chôn hũ của ông nội: bản đồ | ô x y | lời ghi trên tấm bản đồ cũ
-rung | 26 40 | Rừng.
-nui | 33 28 | Núi.
-doi_che | 52 34 | Đồi.
-ben_thuyen | 9 25 | Bến.
-xom_tren | 60 24 | Xóm.
+rung | 19 46 | Trong rừng có một cây to hơn cả đình. Đứng dưới gốc, quay về phía mặt trời mọc, bước ba bước. Đừng đếm nhầm như hồi ông đếm.
+nui | 40 27 | Lên núi. Giữa suối nước nóng với hồ Gương có tảng đá ngồi một mình. Ông ngồi với nó hoài. Đào ngay trước mặt nó, về phía làng.
+doi_che | 32 37 | Đồi chè, con đường đất đi xuống. Bên trái là chè. Đếm tới hàng thứ tư thì dừng lại, đừng hái chè của người ta.
+ben_thuyen | 7 26 | Bãi cát phía tây, có hai hòn đá ngồi cạnh nhau như hai ông già. Đào bên phải chúng nó, trước khi nước lên.
+xom_tren | 38 29 | Cái giếng cũ ở Xóm Trên. Ngày trước ông với lão Hào hay ngồi đó cãi nhau. Đào chỗ ông ngồi, xích về phía tay phải.

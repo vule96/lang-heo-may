@@ -360,6 +360,11 @@ func (g *Game) tags() map[string]bool {
 		m["co_"+b.Kind] = true
 	}
 	g.news(m)
+	for k, d := range s.Count { // what has happened lately
+		if e, ok := strings.CutPrefix(k, "su:"); ok && s.Day-d < 12 {
+			m[e] = true
+		}
+	}
 	for i := 2; i <= Chapter; i++ {
 		m[fmt.Sprint("c", i)] = true
 	}

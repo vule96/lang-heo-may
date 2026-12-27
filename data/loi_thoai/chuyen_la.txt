@@ -1,0 +1,312 @@
+# Dân làng nhắc lại những chuyện bất ngờ trong mười hai ngày sau đó. Thẻ là mã.cách của dòng "so" trong data/bat_ngo,
+# thêm thẻ khác (toi, mua, 4…) thì phải đúng hết.
+
+@ong_thuan
+bao_quat.nhuong ~cuoi: Bà Vối kể cho ông nghe rồi. Ông ghi cái đó vào lòng, còn bà nhà ông ghi vào sổ.
+han_han.ganh ~cuoi: Mười tám gánh nước. Ông đếm từng gánh, vì ông ngồi ngay dưới gốc đa mà không giúp được gì.
+lu_cuon_cau.gop ~cuoi: Cầu xong sớm hai ngày. Sáng nào ông cũng ra đi qua đi lại, coi như kiểm tra.
+trom_dem.trinh ~cuoi: Thằng Mót quét sân sạch tới mức thầy Nghiên không dám giẫm lên. Phạt thế này khéo ông phạt luôn cả năm.
+dich_cum.chao ~cuoi: Ông húp bát cháo của cháu xong thì ra mồ hôi. Bà Hòa thì ra nước mắt. Bà ấy bảo tại gừng.
+hang_gia.vach ~cuoi: Lần sau có ai rao đồ thần, ông gọi cháu ra trước, rồi mới gọi cả làng.
+kho_bau.tang ~cuoi: Cái trống đặt giữa đình. Ông Lành mà thấy chắc cười ha hả, hỏi sao không gõ thử.
+
+mat_chuong.giay ~cuoi: "Không hỏi gì hết." Ông làm trưởng làng ba chục năm mà chưa nghĩ ra được câu nào hay như câu dán ở cửa đền.
+lu_cuon_cau.tien: Tiền cháu góp, ông ghi vào quỹ cầu đường. Quỹ trước đó có mười hai xu với một cái cúc áo.
+
+@ba_hoa
+trom_dem.di: Bà ghi: "Đêm nọ mất trộm, sáng ra có lại." Không ghi tên. Có những chuyện sổ làng cũng nên quên.
+han_han.ke: Mùa hạn năm nay bà ghi đủ tên những người gánh nước. Trang ấy còn chừa một dòng trống.
+bao_quat.tho: Năm nay bà ghi: "Bão, đổ hai mươi mốt cây, không mất người." Dòng nào có bốn chữ cuối là bà ghi to.
+cau_vong.hu ~cuoi: Bốn đứa nhỏ tới xin bà ghi vào sổ là chúng tìm được kho báu. Bà ghi rồi. Có ký tên, có cả vết bùn.
+thien_thach.giu: Trang của hôm sao rơi, bà để trống nửa trang. Bà chờ xem nó đem gì tới.
+tre_lac.trong ~cuoi: Thằng Bình đánh trống từ bốn giờ chiều tới bảy giờ tối. Bà ghi: "Hội trống, một người."
+
+@ba_dong
+gia_tang.chua ~cuoi: Cả tỉnh hết hàng mà tiệm bà còn. Bà kể chuyện đó cho khách nghe bốn chục lần rồi, để bà kể con nghe lần nữa.
+gia_tang.het ~gian: Bán hết lên tỉnh! Bà già này không giận đâu. Bà chỉ nói to vậy thôi.
+chuot_kho.meo_muon ~cuoi: Con Mập về nhà kể công với bà ba ngày nay. Nó đòi ăn hai bữa sáng.
+cay_khong_lo.an ~cuoi: Bà ăn hai bát rồi giấu một bát. Đừng nói con Mận, nó tính cả đấy.
+
+cho_hoang.rao: Rào chuồng rồi thì tối ngủ cho ngon. Hồi xưa ông con cũng thức đóng rào vậy đó, đóng xong thì quên chừa cửa.
+
+@man
+kho_bau.ban ~ngac: Anh bán bản đồ kho báu của ông nội cho ông Hào?! … Mà sao em lại thấy tội ông Hào?
+gia_tang.chua ~cuoi: Bà em khen anh từ sáng tới tối. Em nghe riết em ghen luôn đó.
+mua_da.che_da ~cuoi: Nếp cho em ăn ké chè đá trời! Lạnh buốt óc! Bao giờ trời đổ đá nữa anh nhớ gọi em!
+
+@suong
+sao_bang.khoe ~ngai: Hôm trước em ước ké, nên em phải coi chừng anh. Tối qua anh ngủ mấy giờ?
+sao_bang.lang: Sáng nay búp chè lên đều như có người chải. Em biết ai ước, em không nói đâu.
+sao_bang.nhat: Gụ kể cho mỗi mình em nghe thôi. Rồi nó kể cho mỗi mình anh Kiên. Rồi mỗi mình chú Xoan…
+
+@nhien
+mat_chuong.duc ~cuoi: Nghe chuông đền chưa! Em đúc đó! Em gõ thử tám cái, cha em cản không kịp!
+thien_thach.dap ~ngac: Anh đập hòn đá trời ra rồi hả?! Cho em nung thử một miếng thôi! Một miếng!
+
+@thu_
+ban_thao.doc ~ngai: Em viết lại trang bốn mươi bốn rồi. Bà cụ vẫn để đèn. Ông khách… có quay lại.
+ban_thao.tiep ~cuoi: Tối qua có người gõ cửa sổ, hỏi em viết tới đâu. Là chú Đe. Chú ấy cầm cây búa, làm em hết hồn.
+ban_thao.rao ~gian: Em không giận đâu. …Em còn giận một chút.
+
+ban_thao.tra: Hôm anh trả bản thảo, em kiểm lại đủ mười tám trang. Còn dư một vết bùn. Em để nguyên vết ấy.
+
+@thay_nghien
+kho_bau.dao: Đào được rồi hả con? Vậy là ông Lành thắng thầy ván đố cuối cùng. Thầy chịu.
+kho_bau.thay: Con đi đào chưa? Thầy hai chục năm nay không ngủ được vì câu đố đó đấy.
+chay_bep.nuoc ~cuoi: Đứng chuyền nước, thầy với ông Đấu đứng cạnh nhau. Hai mươi phút không ai nhắc tới cờ. Kỷ lục.
+thien_thach.giu ~cuoi: Trò Gụ ngày nào cũng xin nghỉ nửa tiết để đi "thăm sao". Thầy duyệt. Hôm qua thầy đi cùng.
+
+@co_vung
+chay_bep.noi ~cuoi: Cô kể cho cả vùng nghe rồi: cháy nhà, thiên hạ cứu người, cứu của, còn thằng nông dân nhà mình cứu nồi cá!
+chay_bep.keo: Cháu có biết lúc cháu lôi ông Nồi ra, ông ấy nói gì không? "Khoan, để anh tắt bếp." Bếp đang cháy đấy.
+hai_nha.ruou ~cuoi: Ba chén là hòa! Cô mà biết vậy, hồi mới cưới cô với ông Nồi đã đỡ được mấy cái bát.
+hang_gia.mua ~cuoi: Tám trăm xu một gói hột ớt rang! Cô không cười đâu. Cô chỉ kể lại thôi.
+trom_dem.bat: Cháu biết vụ trộm chưa? À, nhà cháu bị mà. Vậy cháu kể cô nghe đi, cô mới nghe có sáu phiên bản.
+ho_ly.mua ~ngac: Khuya qua có người thấy cháu đứng ngoài ruộng nói chuyện với… không có ai hết! Cháu ngủ đủ giấc không đấy?
+
+ho_ly.tien ~ngac: Có đứa kể thấy cháu ngồi trước cái rương đầy lá khô, cười một mình. Cô không tin đâu… mà lá gì vàng đẹp vậy?
+
+@chu_noi
+khach_la.giuong ~ngac: Cháu nhường giường cho bếp trưởng nhà vua?! Trời đất! Cái giường đó… cho chú tới ngó một cái được không?
+chay_bep.noi ~cuoi: Mười bốn khứa cá, một khứa cũng không vỡ! Cháu bưng nồi như chú bưng con!
+chay_bep.keo ~ngai: Cuốn công thức của má chú, chú chép thêm một bản rồi. Bản đó để nhà cháu. Nhà cháu chưa cháy bao giờ.
+khach_la.tieng ~cuoi: Bếp trưởng nhà vua gật đầu với cá kho của chú! Gật vầy nè! Không, sâu hơn! Vầy nè!
+mua_da.che_da ~cuoi: Chè đá trời hôm đó, chú tính tiền không ai chịu trả. Họ nói đá của ông trời, chú có mua đâu mà bán.
+cay_khong_lo.an ~cuoi: Nồi canh hôm đó giờ còn khách hỏi. Chú nói mùa này hết rồi. Mà mùa nào mới có, chú cũng không biết!
+
+@te
+chim_sa.bu_nhin ~cuoi: Con bù nhìn nhà anh, hôm qua chú Nồi đi ngang, đứng nhìn nó một hồi, rồi hỏi em: "Ai đấy? Quen quá."
+gia_rot.quan: Món thứ chín là em nghĩ ra. Khách ăn xong khóc. Chú Nồi hỏi khóc vì ngon hay vì cay, họ nói không được.
+
+@nep
+chay_bep.nuoc ~ngai: Hôm chữa cháy em chuyền nước, em không làm đổ xô nào hết! … Em làm đổ có hai xô.
+
+chim_sa.bu_nhin ~cuoi: Anh ơi, bù nhìn mặc tạp dề của em có lạnh không? Để em đan cho nó cái khăn. Em đan… chắc nó không chê đâu.
+
+@kien
+lu_cuon_cau.gop: Hôm nọ tôi quên nói. Cậu giữ đầu dầm chắc lắm. Chắc hơn mấy cái đinh.
+bao_quat.minh: Ruộng cậu dựng lại, tôi đi ngang coi rồi. Cọc hơi nghiêng. Mà đứng. Đứng là được.
+mo_sap.chong: Bốn mươi mốt cây cột hôm đó, tôi đếm lại rồi. Tay cậu đóng mười ba cây. Không cây nào lệch.
+
+@buoi
+bao_quat.tho ~cuoi: Anh ơi mấy cây em trồng ngược… giờ nó mọc xuôi lại rồi đó! Giỏi ghê!
+cay_khong_lo.ban ~cuoi: Lên tỉnh người ta hỏi em ăn gì mà khỏe vậy. Em nói em ăn cái quả đó. Họ tin liền.
+
+trom_dem.lam ~cuoi: Thằng Mót ăn khỏe lắm anh! Hôm qua nó ăn hết năm bát! Em ăn có sáu thôi!
+
+@canh
+trom_dem.tha ~ngac: Nhà em bị trộm mà không báo anh?! … Ờ thì, báo anh anh cũng sợ. Nhưng mà cũng phải báo!
+trom_dem.rinh ~buon: Em tự bắt trộm rồi hả. … Ừ. Giỏi lắm. Anh cũng đang định bắt mà.
+hang_gia.lo ~ngai: Gói thứ hai anh gieo trong chậu ngoài bưu trạm. Gói thứ ba… anh ăn rồi. Ớt rang, cay cay, cũng được.
+cho_hoang.tro ~cuoi: Đêm qua anh đi tuần ngang nhà em. Con Tro nhìn anh một cái. Anh đi vòng đường khác.
+suong_muoi.lua ~cuoi: Đêm canh sương ngoài ruộng em vui ghê. Hôm nào có sương nữa em nhớ kêu anh. Hoặc không có sương cũng được.
+thuyen_ma.duoc ~ngac: Đêm đó anh trực ngoài bến… anh thấy ba cái thuyền! Anh ngồi trong bụi tới sáng! Em cầm đuốc đứng đó thiệt hả?!
+
+thuyen_ma.chay ~cuoi: Đêm nọ em chạy từ bến về một mạch hả? Có gì đâu mà ngại. Anh chạy trước em mười phút đó.
+
+@mo_
+hang_gia.com: Ông Mồm đi rồi, nhà ai mua hạt cũng nhận lại được tiền. Chị rao tin đó mà chị còn không tin chị.
+ban_thao.rao ~cuoi: TIN NÓNG: TRUYỆN CỦA CÔ THƯ HAY QUÁ! … Chị nói nhỏ rồi đó.
+lu_cuon_cau.doi: Tin hôm nay: cầu vẫn chưa có. Tin hôm qua: cầu vẫn chưa có. Chị rao riết chị chán chị luôn.
+vat_lac.ve ~cuoi: Chị rao có một buổi mà cả làng đi tìm. Tìm ra ba con lạc, trong đó hai con không phải của ai hết.
+chim_sa.khua ~cuoi: Bữa em khua nồi ngoài ruộng, chị tưởng có ai giành việc của chị!
+
+@phi
+thung_roi.mo ~buon: Tôi đi thử rồi. Hai chiếc trái. Cứ đi thẳng là nó vòng về bên phải. Hôm qua tôi đưa thư một vòng, về lại đúng chỗ cũ.
+thung_roi.dep ~cuoi: Cậu mang dép chưa? Êm không? Tôi nói mà! Bốn mươi đôi, tôi đặt tên hết rồi!
+gia_rot.moi ~cuoi: Bữa cậu mời cả làng ăn, tôi mang về cho chú Trạm một phần. Chú viết biên nhận.
+chai_thu.la: Chú Trạm hỏi tôi: gửi thư bằng chai thì tính cước sao. Chú đang soạn mẫu đơn.
+
+@chu_tram
+thung_roi.nop: Đơn nhặt được của rơi của cháu, chú đóng khung rồi. Bốn bản khớp nhau từng dấu phẩy.
+trom_dem.nghe: Thằng Mót chạy chuyến đêm, chưa trễ lá nào. Nó còn điền đơn đẹp hơn thằng Phi.
+
+@tung
+mo_sap.xuong ~cuoi: Tay tôi lành rồi. Hôm nọ dưới đó tối quá, tôi ngồi hát. Cậu nghe tiếng tôi hát chưa? May là chưa.
+mo_sap.chong ~cuoi: Bốn mươi mốt cột. Tôi đặt tên cây cột thứ bốn mươi mốt theo tên cậu. Nó hơi lùn.
+han_han.gieng: Cái giếng của cậu, tôi xuống tới đáy nhìn lên, thấy trời bằng đồng xu. Đẹp lắm. Mà đừng bắt tôi xuống nữa.
+
+@chu_da
+mo_sap.xuong: … Hôm đó chú chưa cảm ơn cháu. Chú không quen nói. Vào sáu ra sáu, vậy thôi.
+mo_sap.bac_si: Cái chân cháu chạy hôm đó đáng giá hơn cái cuốc của chú.
+thien_thach.dap: Đục đá bao nhiêu năm, lần đầu chú đục một hòn chưa từng nằm trong đất. Tay chú còn tê.
+
+@thien
+dich_cum.thuoc: Thuốc cậu gửi về, tôi tính vừa đủ cả làng, không thừa viên nào. … Tôi hay quên tính tôi vào.
+dich_cum.chao ~cuoi: Tôi có theo dõi: nhà nào ăn cháo của cậu đều đỡ sớm một ngày. Tôi đang viết báo cáo. Bà Gừng đòi đứng tên chung.
+dich_cum.tranh: Hết dịch rồi, cậu ra ngoài được rồi. Không, tôi không trách. Bệnh nhân ít đi một người là tôi mừng.
+mua_da.che: Ba cục u xẹp chưa? Tôi có vẽ sơ đồ. Thẳng hàng thật.
+
+chuot_kho.tra ~cuoi: Chuột trả ơn bằng hồng ngọc? Cậu ngủ mấy tiếng? … Đưa tôi xem. Ừ, hồng ngọc thật.
+
+@co_cuc
+dich_cum.khoe ~cuoi: Bác sĩ khỏi rồi. Ba ngày ăn cháo, ngủ, không đọc hồ sơ. Cô trói chăn đấy.
+
+@ba_gung
+dich_cum.chao: Cháo gừng là phải đập dập, đừng thái. Bát của bà cháu thái. Mà thôi, bà vẫn khỏi.
+
+@ong_chai
+thuyen_mat.cheo: Đêm sau hôm đó ông mới run. Lúc tụi bây chèo ra thì ông đứng im như cái cọc.
+thuyen_mat.lua ~cuoi: Hồi xưa bến này cũng có người đốt lửa chờ. Lâu quá rồi, ông tưởng người ta quên cách rồi.
+chai_thu.len_bo ~cuoi: Con bé Na đứng mũi tàu vẫy cái nón. Ông vẫy lại. Ông đâu có biết nó là ai, mà ông vẫy muốn rớt tay.
+don_hang.xong: Lão Sóng khen cháu suốt từ bến ra cửa biển. Đi xa tít rồi còn nghe tiếng.
+don_hang.tre: Trễ một chuyến thì còn chuyến sau. Lão Sóng quên nhanh lắm. Quên cả đường về nhà lão nữa mà.
+
+@yen
+thuyen_mat.cheo ~cuoi: Anh chèo hôm đó, mái chèo múc nước đổ hết vô người em! Mà tới nơi. Tới nơi là được!
+sao_bang.lang: Đêm sao rơi em ngồi trên thuyền. Sao rơi hai lần, một lần trên trời, một lần dưới nước.
+
+@chu_luoi
+thuyen_mat.lua: Đốm lửa đó… Chú vá lưới bốn mươi năm. Chưa thấy cái gì buộc người chắc như vậy.
+thuyen_mat.ca: Cá ăn chưa? Ừ.
+
+@long
+thuyen_mat.doi: Hôm đó cậu mà không giữ tôi lại… Thôi. Tôi nói một lần rồi, đừng bắt tôi nói nữa.
+thuyen_mat.cheo ~cuoi: Kể cho đúng nhé: tôi chèo trước, Yến chèo giữa, cậu chèo… sau. Sau cũng quan trọng.
+
+@ong_mat
+hai_nha.ruou ~cuoi: Tổ ong dời qua góc vườn lão Nho rồi. Ong nó thích lắm. Lão ấy sáng nào cũng ra chào từng con.
+hai_nha.hoa ~cuoi: Già rồi còn giận nhau như con nít. Cháu đừng kể cho con nít nghe.
+suong_muoi.rom: Ruộng cháu đắp rơm, ong nhà ông bay ngang ngó hoài, tưởng tổ của ai to thế.
+
+hai_nha.nho ~buon: Tổ ong ông khiêng ra tận bìa rừng rồi. Ong đi xa về mệt, nằm la liệt trước cửa. Ông không nói gì đâu.
+
+@bac_nho
+hai_nha.hoa ~cuoi: Vải đậu quả rồi! Ông Mật đếm, bác cũng đếm. Hai bên lệch nhau ba quả, đang tính cãi nhau tiếp.
+gia_rot.doi: Để dành chờ giá là phải. Bác để dành rượu chờ khách. Lần nào khách cũng là bác.
+
+@ba_voi
+hang_gia.vach ~cuoi: May mà cháu cản. Hai gói đó đủ tiền bà mua một năm chè xanh.
+han_han.ganh ~cuoi: Chum nước cháu gánh hôm hạn, bà để dành lại một gáo. Bao giờ tủi thân bà ra ngó.
+
+@chu_tinh
+mat_chuong.hoi ~cuoi: Sáng nay chú thỉnh chuông. Sáng qua chú cũng thỉnh chuông. Cháu đếm giùm chú nghe, chú sợ chú đếm nhầm.
+mat_chuong.tra ~cuoi: Hôm nay là ngày thứ… cháu đếm giùm chú đi. Mà chú tỉnh thiệt đó, chú thấy có một mặt trăng thôi.
+chuot_kho.bay ~ngai: Cái bẫy chuột nhà cháu… chắc lắm. Khen thiệt đó. Dép chú còn trong đó không?
+thuyen_ma.len ~ngac: Chú thấy cháu bước lên cái thuyền không có đáy! Chú tưởng chú say! Hóa ra hôm đó chú tỉnh, mới ghê!
+
+mat_chuong.hai ~cuoi: Sáng ông Từ gõ một cái, chú gõ lại một cái. Hôm qua chú gõ hai cái. Ông ấy chạy sang, tưởng chú bệnh.
+
+@ong_tu
+mat_chuong.duc: Chuông mới tiếng trong hơn, vang xa hơn. Ông nghe mà thấy cái lưng cũng thẳng ra một chút.
+mat_chuong.tra: Nghe chuông không? Chú Tỉnh đấy. Hôm nào tiếng chuông lệch là ông biết tối qua có chuyện.
+
+@co_que
+ho_ly.chuong ~ngac: Trong túi cháu có cái gì mà quẻ của cô cứ quay mòng mòng… Thôi, đừng lấy ra. Cô không hỏi.
+khach_la.chi_duong: Hôm mưa cô bói thấy có quý nhân gõ cửa làng. Chẳng nhà nào kể là có khách. Lạ thật.
+thien_thach.ban: Sao của mình mà bán cho nhà người ta. Cô không nói gì đâu. Quẻ nó nói.
+
+ho_ly.xui ~ngac: Cháu đi đâu mà xui dính đầy vai vậy? Để cô phủi cho. … Rồi, đỡ rồi. Nó còn bám gót chân thôi.
+cau_vong.ngam: Cầu vồng đôi mà ngồi ngắm tới lúc tan thì ba tháng sau vẫn còn thấy nhẹ người. Quẻ này cô không lấy tiền.
+
+@ong_hao
+kho_bau.hao ~ngai: Hôm qua ông mang rượu ra mộ lão Lành. Lão không nói gì. Lão lúc nào cũng thế, ăn gian.
+thien_thach.ban ~cuoi: Đá trời giữa sân nhà ông! Khách tới, ông bắt đi quanh ba vòng rồi mới cho ngồi.
+hang_gia.vach: Tám trăm lẻ một xu của ông, cậu cứu về được. Một xu lẻ ấy ông không tính công.
+
+@kim
+kho_bau.hao ~cuoi: Bố tôi từ hôm đào đất về tay phồng rộp, tối nào cũng khoe mẹ. Tôi chưa thấy bố vui vậy bao giờ.
+
+@thong
+cho_hoang.thong ~ngai: Nó ngủ cạnh bếp rồi. Nửa đêm nó dậy, đi một vòng, xem ai còn thức. Còn mỗi tôi.
+cho_hoang.tro: Tro nó gầy vì nó nhường. Cho nó ăn riêng một bát, đừng để con nào nhìn.
+tre_lac.cho ~cuoi: Con chó tìm ra thằng Vại, giờ ngày nào thằng Vại cũng tới cho nó ngửi. Nó hết mùi đất sét rồi, toàn mùi kẹo.
+
+@bac_rung
+ho_ly.go: … Rừng kể cho bác nghe rồi. Cháu làm đúng.
+ho_ly.goi: Nó đi rồi. Bác giữ cái bẫy, đập bẹp, chôn sâu ba thước.
+ho_ly.bat ~gian: Rừng không cho thì đừng lấy. Nó nhắc cháu nhẹ đấy.
+
+@de_nho
+kho_bau.giu ~cuoi: Em nghe nói anh có bản đồ kho báu! Cho em coi đi! Em leo cây coi giùm cho rõ!
+
+@binh
+tre_lac.trong ~ngai: Em tập trống lại từ đầu. Thầy Trống nói tay em nặng. Em nói tay em đánh cho người trong rừng nghe mà.
+tre_lac.tim ~buon: Em không nói chơi với nó kiểu đó nữa. … Mà con nhím biết kể chuyện thiệt hả anh?
+
+@vai_
+tre_lac.tim ~cuoi: Con nhím nó hỏi thăm anh đó! Em nói anh khỏe!
+tre_lac.ga ~cuoi: Con gà của anh có gáy chưa? Chưa hả? Chắc nó còn mắc cỡ.
+cay_khong_lo.an ~cuoi: Em chui trong ruột quả bí nè! Trong đó tối mà thơm!
+
+@co_men
+tre_lac.tim ~cuoi: Đêm đó cô ngủ nắm tay nó suốt. Nó kêu nóng. Cô mặc kệ.
+
+@gu
+sao_bang.nhat ~ngai: Suỵt! Em có kể cho ai đâu! Em kể có ba người thôi!
+thien_thach.giu ~cuoi: Hòn đá trời hôm nay ấm hơn hôm qua! Em đo bằng má em!
+
+@nhep
+cau_vong.hu ~cuoi: Đồng tiền có lỗ em xỏ dây đeo cổ rồi! Bùa đó anh! Hôm qua thầy không gọi em lên bảng!
+mat_chuong.hoi ~cuoi: Em nói có ông ba bị mà! Mà ông ba bị là chú Tỉnh thì em hết sợ rồi.
+
+@ri
+cau_vong.bo: Bữa đó đi hàng một vui ghê anh. Chị Nhép đi đầu, chỉ nghe lời được đúng một vòng.
+
+@cua
+mua_da.che_da ~cuoi: Bao giờ trời rớt đá nữa anh? Em để sẵn cái tô ngoài sân rồi!
+
+@be_
+sinh_doi.be ~cuoi: Đôi nó ngủ gác đầu lên chân em! Em tê chân mà em không dám nhúc nhích!
+sinh_doi.thuc: Anh thức với nó cả đêm thiệt hả? Hôm sau anh có ngáp không? Em ngáp mười chín cái.
+vat_lac.tim: Vòng hoa trên cổ nó hôm đó ai thắt vậy anh? Trong làng đâu có ai thắt khéo vậy.
+
+@ong_nghe
+sinh_doi.gui: Con bé con… bú khỏe rồi. Bà nhà ông ngủ ngoài bếp với nó. Ông ngủ một mình. … Rộng.
+sinh_doi.be ~cuoi: Thằng Bê… mấy hôm nay dậy trước cả ông.
+
+@co_sim
+sau_la.ot ~cuoi: Nước ớt tỏi hôm đó, cả xóm hắt hơi tới trưa mà năm nay không ai bị cảm! Cô tính bán luôn.
+sau_la.bat: Ba trăm con hả? Cô bắt được mười một con, la mười một tiếng.
+sau_la.ke ~gian: Cải nhà cô có ba lỗ mới. Cô đếm rồi. Cô không nói gì đâu.
+don_hang.chia ~cuoi: Đơn của ông Sóng, cô với bác Nho góp đủ phần rồi! Có làm có chia mới vui!
+
+@nu_
+sau_la.buom ~cuoi: Hôm nay bướm có ra không anh? Em mang theo cái nón, em không bắt đâu, em cho nó đậu.
+
+@ve_
+chim_sa.ban ~cuoi: Em ra ruộng anh đếm chim. Bốn mươi hai con, ngày nào cũng tới! Tụi nó ăn hết sâu, em hết côn trùng để bắt luôn. … Mà thôi, chim cũng được.
+cay_khong_lo.giong ~cuoi: Trong hốc nó có bốn con cánh cam, một con bọ hung, hai con em chưa biết tên! Em ở luôn ngoài đó được không?
+
+@lai_xa
+thung_roi.trong: Cả đời tôi đếm hàng người ta, bữa đó là lần đầu có người đếm giùm tôi. Đủ. Không thiếu món nào.
+
+@co_ngoan
+kho_bau.muon ~cuoi: Hoa văn mặt trống có mười bốn cánh sao! Mười bốn! Chị ngủ không được em ơi!
+kho_bau.tang ~cuoi: Ngày nào chị cũng ghé đình lau cái trống. Ông Thuận nói lau nữa là nó mòn.
+
+@song_
+don_hang.xong ~cuoi: Thủy thủ của ta ăn đồ nhà cậu suốt chuyến, không đứa nào đòi về! Suýt nữa ta cũng quên về!
+
+@co_mo
+chuot_kho.meo_nha ~cuoi: Mèo nhà cháu xếp chuột thành hàng hả? Con Bông xếp trứng theo cỡ. Hai đứa mà gặp nhau chắc hợp.
+vat_lac.tu_ve: Nó giận thì vuốt ngược lông trước, xuôi lông sau. Gà cũng vậy, người cũng vậy. Mà người thì cô chưa thử.
+sau_la.ga ~cuoi: Gà nhà cháu ăn sâu mập ú kìa! Con Bông thấy vậy cũng đòi ra ruộng ăn cỗ!
+
+@ba_phan
+suong_muoi.lua ~cuoi: Đêm đó về ông ấy còn nắm tay tôi. Tôi hỏi nắm làm gì, ông bảo cho đỡ sợ ma.
+hai_nha.mat: Cảm ơn cháu bênh ông nhà bà. Mà thôi, hai ông già ấy, ai thắng thì bà cũng phải nghe kể lại.
+
+@ong_lac
+sao_bang.lang: Ta đi bảy mươi năm, kể chuyện ước giàu, ước khỏe thì nhiều. Chuyện ước cho làng thì giờ mới có một chuyện để kể.
+ho_ly.chuong ~cuoi: Con cáo trắng năm xưa hỏi đường ta… Cháu có biết nó hỏi đường đi đâu không? "Đường tới nhà ông Lành." Thế đấy.
+
+@ong_dang
+thuyen_ma.duoc ~buon: Bốn mươi năm trước, đêm ấy dầu hết giữa chừng. Lửa tắt đúng một khắc. Ông gác cây đèn này từ hôm sau, chưa đêm nào ngủ.
+
+@*tin
+bao_quat.minh: sau bão, nông trại ông Lành một mình dựng lại xong ruộng trước giờ cơm trưa. Cả làng không ai kịp giúp.
+lu_cuon_cau.gop: cầu Xóm Nghề đi lại được rồi. Ai lỡ chào tạm biệt người bên kia sông xin sang chào lại.
+mua_da.che_da: quán Ba Nồi thông báo hết chè đá trời. Hẹn quý khách trận mưa đá sau.
+trom_dem.bat: anh Canh bắt được trộm. Kẻ trộm khai tự ra hàng vì thương anh Canh bị muỗi đốt.
+chay_bep.noi: cháy bếp quán Ba Nồi. Thiệt hại: một cái bếp. Cứu được: một ông chủ, một cuốn sổ, mười bốn khứa cá.
+chay_bep.nuoc: cả làng xếp hàng chuyền nước chữa cháy. Có người đo được hàng dài một trăm hai mươi mốt bước.
+mat_chuong.hoi: chuông đền đã về. Bà con khỏi phải nhìn mặt trời đoán giờ nữa.
+thien_thach.giu: có đá trời rơi xuống ruộng nhà ông Lành. Trẻ em muốn sờ xin xếp hàng, mỗi em một phút.
+thien_thach.ban: ông Hào mời bà con tới xem đá trời. Vé vào cửa ông chưa nghĩ ra giá.
+hang_gia.vach: người bán hạt giống thần đã rời làng nhanh hơn hạt giống của mình.
+tre_lac.tim: em Vại đi lạc đã về nhà. Em cho biết không hề đi lạc, chỉ là mọi người không biết em ở đâu.
+cay_khong_lo.an: một nồi canh nấu bằng một quả bí, cả làng ăn ba bữa chưa hết.
+dich_cum.chao: dịch cúm đã lui. Phòng khám cảm ơn hai mươi sáu bát cháo gừng.
+don_hang.xong: thuyền trưởng Sóng khen nông sản làng Heo May. Tiếng khen nghe rõ từ bến vào tới đình.
+kho_bau.tang: cô Ngoạn vừa treo bảng tên cho cái trống đồng ở đình làng: "Ông Lành cất, cháu ông đào."

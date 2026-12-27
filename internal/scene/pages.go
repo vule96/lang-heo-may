@@ -346,6 +346,12 @@ func (q *promises) Draw(g *Game) {
 		}
 		y += 8
 	}
+	if b := s.Bulk; b != nil && s.Count["dang_dat"] > 0 {
+		row("Thuyền trưởng Sóng", fmt.Sprintf("Còn %d %s, bỏ vào thùng gửi bán trước ngày %s.", b.Left, data.Lower(g.DB.Items[b.Item].Name), dateOf(b.Till)))
+	}
+	if s.Dig != nil {
+		row("Bản đồ của ông nội", "Cầm bản đồ trên tay rồi bấm "+g.keyName(BAlt)+" để đọc. Tới nơi thì dùng cuốc.")
+	}
 	if o := s.Order; o != nil {
 		row("Lò rèn", s.Item(o.Tool).Name+map[bool]string{true: " rèn xong rồi, tới lấy.", false: ", " + daysLeft(o.Day, s.Day) + " là xong."}[o.Day <= s.Day])
 	}

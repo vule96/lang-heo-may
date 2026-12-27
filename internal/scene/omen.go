@@ -5,6 +5,7 @@ import (
 	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
+	"heomay/internal/world"
 	"math"
 	"slices"
 	"strconv"
@@ -267,6 +268,16 @@ func (g *Game) rumour() bool {
 	return true
 }
 
+// bell is the temple's, which hangs there again: at seven and at six in the evening it is heard in the whole valley.
+func (g *Game) bell(m *world.Map) {
+	t := g.S.Clock()
+	if t != 7*60 && t != 18*60 || g.rang == t || g.S.Count["chuong_den"] == 0 {
+		return
+	}
+	g.rang = t
+	g.Snd.Play("chuong_dinh" + map[bool]string{false: "_xa"}[m.ID == "lang_giua"])
+}
+
 // sky draws the i-th bit of something larger than petals. t = frames since it began; a, b, k = its own luck.
 func (c *cut) sky(g *Game, i, t int, a, b, k float64, fade uint32) {
 	v := g.View
@@ -285,6 +296,9 @@ func (c *cut) sky(g *Game, i, t int, a, b, k float64, fade uint32) {
 		v.Shade(x, y, 3, 3, gfx.RGB(0xffffff), fade)
 		v.Shade(x+1, y+2, 2, 1, gfx.RGB(0xa8c8e8), fade)
 	case "suong":
+		if i == 0 { // everything is white, and thaws
+			v.Shade(0, 0, v.W, v.H, gfx.RGB(0xf4fbff), uint32(max(0, 130-ft*.5)))
+		}
 		if s := math.Sin(ft/14 + float64(i)*1.7); s > .3 {
 			x, y := int(a*float64(v.W)), int(b*float64(v.H))
 			v.Shade(x-1, y, 3, 1, gfx.RGB(0xffffff), uint32(s*200)*fade/255)
@@ -334,24 +348,21 @@ func (c *cut) sky(g *Game, i, t int, a, b, k float64, fade uint32) {
 	}
 }
 
-// rainbow spans two bows over the picture, the outer one with its colours the other way round.
+// rainbow spans two bows over the picture, the outer one fainter and with its colours the other way round.
 func (c *cut) rainbow(g *Game, fade uint32) {
 	v := g.View
-	cols := [6]uint32{0xf06a6a, 0xf8b060, 0xfff080, 0x88d878, 0x6ab0f0, 0xb088e0}
-	cx, cy := v.W/2, v.H+v.H/6
-	for bow := range 2 {
-		r0 := v.H * (92 + bow*20) / 100
+	cols := [6]uint32{0xb088e0, 0x6ab0f0, 0x88d878, 0xfff080, 0xf8b060, 0xf06a6a}
+	wide := max(2, float64(v.H)/90)
+	for y := range v.H {
 		for x := range v.W {
-			for j := range 6 {
-				r := r0 - j*3
-				dx := (x - cx) * 82 / 100
-				if d := r*r - dx*dx; d > 0 {
-					y := cy - int(math.Sqrt(float64(d)))
-					n := cols[j]
+			dx, dy := float64(x-v.W/2)*.8, float64(v.H+v.H/6-y)
+			r := math.Hypot(dx, dy) - float64(v.H)*.84
+			for bow := range 2 {
+				if k := int(math.Floor((r - float64(bow*v.H)*.2) / wide)); k >= 0 && k < 6 {
 					if bow == 1 {
-						n = cols[5-j]
+						k = 5 - k
 					}
-					v.Shade(x, y, 1, 3, gfx.RGB(n), uint32(120-bow*62)*fade/255)
+					v.Shade(x, y, 1, 1, gfx.RGB(cols[k]), uint32(150-bow*78)*fade/255)
 				}
 			}
 		}

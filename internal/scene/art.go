@@ -8,6 +8,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/world"
 	"io/fs"
+	"strings"
 )
 
 // Art hands out pictures by name. Portraits and grounds are decoded when first needed.
@@ -87,9 +88,10 @@ func (a *Art) Has(n string) bool { return a.sp[n].Ok() }
 
 // In finds the picture for a season: name.2 before plain name.
 func (a *Art) In(n string, season int) gfx.Sprite {
-	if n[0] == '@' {
+	switch {
+	case n[0] == '@':
 		n = "n/" + n[1:]
-	} else {
+	case !strings.Contains(n, "/"): // a full name stays as it is
 		n = "v/" + n
 	}
 	if s, ok := a.sp[fmt.Sprintf("%s.%d", n, season)]; ok {

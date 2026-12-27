@@ -282,7 +282,7 @@ var deeds = map[string]func(s *State, r *rand.Rand, a args) string{
 	"ho": func(s *State, r *rand.Rand, a args) string { // the pit in the middle, so many tiles wide on each side
 		for dy := -a.n(0); dy <= a.n(0); dy++ {
 			for dx := -a.n(0) - 1; dx <= a.n(0); dx++ {
-				if t := s.At(24+dx, 36+dy); t != nil {
+				if t := s.At(24+dx, 34+dy); t != nil {
 					*t = Tile{}
 				}
 			}

@@ -552,6 +552,15 @@ func (s *State) canBuy(id string) bool {
 	return true
 }
 
+// Shelf lists the goods of a shop; some keepers take less from whoever has stood by them.
+func (s *State) Shelf(sh *data.Shop, tab int) []Good {
+	l := s.Goods(sh.Groups[tab].Goods)
+	for i := range l {
+		l[i].Cost -= l[i].Cost * s.Count["giam:"+sh.ID] / 100
+	}
+	return l
+}
+
 // Buy pays for n things. Upgrades act at once instead of going into the bag.
 func (s *State) Buy(g Good, n int) string {
 	if s.Money < g.Cost*n {
