@@ -236,24 +236,30 @@ func (b *Bot) Reach(tx, ty int) bool {
 	m := w.Maps["nong_trai"]
 	cx, cy := float64(tx*16+8), float64(ty*16+10)
 	best, bd, dir := world.Pt{}, 1e9, world.Down
+	if w.Me.Map != m.ID {
+		return false
+	}
 	for i, o := range [4][2]float64{{0, -13}, {0, 14}, {14, 0}, {-14, 0}} {
 		if q := (world.Pt{X: cx + o[0], Y: cy + o[1]}); m.Free(q.X, q.Y) {
-			if d := math.Abs(q.X-w.Me.X) + math.Abs(q.Y-w.Me.Y); d < bd {
+			if d := math.Abs(q.X-w.Me.X) + math.Abs(q.Y-w.Me.Y); d < bd && w.Way(q.X, q.Y) != nil {
 				best, bd, dir = q, d, world.Dir(i)
 			}
 		}
 	}
 	if bd > 1e8 || !b.Go(best.X, best.Y) {
-		return false
+		return false // walled in by rocks and stumps, perhaps: the caller knows whether that is bad
 	}
 	b.Face(dir)
 	fx, fy := int(w.Me.X+world.DX[dir]*13)>>4, int(w.Me.Y-4+world.DY[dir]*13)>>4
 	return fx == tx && fy == ty
 }
 
-// Work uses the thing in the hand on a tile.
+// Work uses the thing in the hand on a tile. Not getting there is a fault only when something grows in it.
 func (b *Bot) Work(tx, ty int, id string) bool {
 	if !b.Hold(id) || !b.Reach(tx, ty) {
+		if b.G.S.At(tx, ty).Crop != "" && b.G.W.Me.Map == "nong_trai" {
+			b.fail("cannot get to the crop at %d, %d", tx, ty)
+		}
 		return false
 	}
 	b.Press(scene.BOk)
