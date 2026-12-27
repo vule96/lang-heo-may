@@ -4,10 +4,12 @@ import (
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"log"
+	"slices"
 )
 
 // films are the scripts, by name.
-var films = map[string]func(*film){"mo_dau": opening, "chang1": stage1, "cau": angling}
+var films = map[string]func(*film){"mo_dau": opening, "chang1": stage1, "chang2": stage2, "cau": angling}
 
 // angling is a morning with the rod: to look at it.
 func angling(f *film) {
@@ -55,6 +57,18 @@ func (f *film) at(day, clock int, weather, m, spot string) {
 	f.Cut()
 	f.Wait(2)
 	f.Roll()
+}
+
+// only keeps the first n pictures of what happens.
+func (f *film) only(n int, do func()) {
+	end, frame := f.n+n, f.Frame
+	f.Frame = func() {
+		if f.n < end {
+			frame()
+		}
+	}
+	do()
+	f.Frame = frame
 }
 
 func stage1(f *film) {
@@ -186,15 +200,7 @@ func stage1(f *film) {
 	} {
 		f.at(q.day, q.at, q.w, q.m, q.a)
 		f.Label(q.label)
-		end := f.n + q.n
-		frame := f.Frame
-		f.Frame = func() {
-			if f.n < end {
-				frame()
-			}
-		}
-		f.Travel(q.m, q.b)
-		f.Frame = frame
+		f.only(q.n, func() { f.Travel(q.m, q.b) })
 	}
 
 	// harvest and wages
@@ -261,6 +267,240 @@ func stage1(f *film) {
 		f.Wait(1)
 	}
 	f.Wait(50)
+}
+
+// stage2 shows tools, the mines, the rod, the woods, the stove and the carpenters.
+func stage2(f *film) {
+	g := f.G
+	g.Set.Words = 1
+	f.Wait(150) // the title
+	g.Begin("Vũ", "Heo May", 0, 7)
+	s := g.S
+	s.Money = 86000
+	s.Count["day_mo"] = 1
+	for len(s.Bag) < 24 {
+		s.Bag = append(s.Bag, sim.Stack{})
+	}
+	empty := func() { // only the tools stay in the bag
+		for i, b := range s.Bag {
+			if b.N > 0 && g.DB.Items[b.ID].Kind != "dung_cu" {
+				s.Bag[i] = sim.Stack{}
+			}
+		}
+	}
+	raise := func(ids ...string) {
+		for _, p := range g.DB.Projects {
+			if slices.Contains(ids, p.ID) {
+				s.Raise(p)
+			}
+		}
+	}
+
+	// the smith makes a silver hoe golden
+	for k, n := range map[string]int{"cuoc": 2, "riu": 2, "bua": 3, "binh_tuoi": 3, "can_cau": 3} {
+		s.Tools[k] = n
+	}
+	s.Add("can_cau", 1, 0)
+	s.Add("quang_vang", 16, 0)
+	f.at(9, 1000, "nang", "lo_ren", "khach")
+	f.Label("Nâng dụng cụ ở lò rèn")
+	f.Wait(120)
+	f.Press(scene.BOk)
+	f.Hush(func([]string) int { return 0 })
+	f.Wait(100)
+	f.Press(scene.BOk)
+	f.Wait(100)
+	f.Press(scene.BBack)
+	f.Hush(nil)
+
+	// wide strokes on the field
+	s.Order = nil
+	s.Tools["cuoc"] = 3
+	if s.Has("cuoc") == 0 {
+		s.Add("cuoc", 1, 0)
+	}
+	for y := 0; y < 12; y++ {
+		for x := 6; x < 30; x++ {
+			s.At(sim.FieldX+x, sim.FieldY+y).K = sim.Bare
+		}
+	}
+	s.Water = 99
+	x0, y0 := sim.FieldX+12, sim.FieldY+3
+	s.At(x0+7, y0+1).K, s.At(x0+8, y0-1).K, s.At(x0+8, y0+3).K, s.At(x0+11, y0+1).K = sim.BigStump, sim.Rock, sim.Stump, sim.Boulder
+	f.at(11, 730, "nang", "nong_trai", "nha_minh")
+	g.Set.Zoom = 1
+	f.Label("Giữ nút lâu, làm cả vùng")
+	g.W.Me.X, g.W.Me.Y, g.W.Me.Dir = float64(x0*16-8), float64(y0*16+12), world.Right
+	for _, tool := range []string{"cuoc", "hat_cu_cai", "binh_tuoi"} {
+		if tool != "cuoc" {
+			f.Cut()
+			f.Reach(x0+1, y0)
+			g.W.Me.Dir = world.Right
+			f.Roll()
+		}
+		if !f.Hold(tool) {
+			log.Fatal("no ", tool)
+		}
+		f.Wait(14)
+		if tool == "hat_cu_cai" {
+			f.Press(scene.BOk)
+			f.Quiet()
+		} else {
+			f.Swing(3)
+		}
+		f.Wait(26)
+	}
+	for _, q := range [][3]int{{x0 + 7, y0 + 1, 0}, {x0 + 11, y0 + 1, 1}} {
+		f.Reach(q[0], q[1])
+		f.Hold([2]string{"riu", "bua"}[q[2]])
+		for i := 0; i < 9 && s.At(q[0], q[1]).K != sim.Bare; i++ {
+			f.Swing(1)
+		}
+	}
+	f.Wait(30)
+
+	// down the old mine
+	f.at(12, 1000, "nang", "mo_thac", "xuong")
+	f.Label("Hai hầm mỏ, mỗi ngày mỗi khác")
+	f.Wait(20)
+	f.only(660, func() {
+		f.Mine("mo_thac", 40, func(id string) bool { return id != "da" && id != "" })
+	})
+	for _, q := range []struct {
+		mine string
+		n    int
+	}{{"mo_thac", 45}, {"mo_ho", 32}, {"mo_ho", 170}} {
+		empty()
+		f.at(98, 1100, "nang", q.mine, "xuong")
+		s.Stam = s.StamMax
+		f.Cut()
+		g.W.Enter(s.Descend(q.mine, q.n))
+		f.Wait(2)
+		f.Roll()
+		f.only(260, func() { f.Break(func(id string) bool { return id != "da" && id != "" }, 20) })
+	}
+	s.Count["sau:mo_ho"] = 170
+	f.at(98, 1100, "nang", "mo_ho", "xuong")
+	f.Label("Mỏ Hồ sâu 255 tầng")
+	f.Wait(20)
+	f.Press(scene.BOk)
+	f.Quiet()
+	f.Wait(110)
+
+	// the rod
+	g.Set.Zoom = 1
+	for i, q := range []struct {
+		day, at    int
+		w, m, spot string
+		hold       int
+	}{{14, 1720, "nang", "ben_thuyen", "mui_cau2", 80}, {34, 900, "mua", "nui", "thac", 40}} {
+		empty()
+		s.Stam = s.StamMax
+		f.at(q.day, q.at, q.w, q.m, q.spot)
+		if i == 0 {
+			f.Label("Câu cá: quăng, rồi giằng co")
+		}
+		f.Cast(q.hold)
+		f.Wait(40)
+	}
+
+	// the woods
+	empty()
+	s.Add("vot", 1, 0)
+	f.at(38, 900, "nang", "rung", "suoi")
+	f.Label("Hái lượm trong rừng")
+	f.only(420, func() { f.Forage() })
+	for i := range s.Bag {
+		if s.Bag[i].ID == "vot" && i > 7 {
+			s.Bag[i], s.Bag[7] = s.Bag[7], s.Bag[i]
+		}
+	}
+	f.at(38, 930, "nang", "doi_che", "ngam")
+	f.Label("Rón rén bắt côn trùng")
+	f.only(520, func() {
+		for range 3 {
+			f.Net()
+		}
+	})
+	g.Set.Zoom = 0
+	f.at(40, 1955, "nang", "rung", "nha_rung")
+	f.only(230, func() { f.Travel("rung", "ghe") })
+
+	// the stove
+	raise("nha2")
+	for _, d := range []string{"pho_nam", "canh_chua", "banh_xeo", "ca_kho", "goi_cuon"} {
+		if g.DB.Dish[d] != nil {
+			s.Learn(d)
+		}
+	}
+	empty()
+	for _, q := range []string{"gia_vi", "duong", "ot", "dua_thom", "ca_chua", "bun", "nam_rom", "bot", "gao", "ca_chep", "rau_muong", "trung"} {
+		s.Store(s.Fridge, q, 3, 1)
+	}
+	f.at(45, 1810, "mua", s.House(), "giuong")
+	f.Label("Vào bếp: 74 món")
+	f.Travel(s.House(), "bep")
+	f.Wait(90)
+	f.Press(scene.BOk)
+	f.Quiet()
+	f.Wait(60)
+	for _, k := range []scene.Btn{scene.BRight, scene.BDown} {
+		f.Press(k)
+		f.Wait(24)
+	}
+	f.Wait(30)
+	f.Press(scene.BOk)
+	f.Wait(230)
+	f.Press(scene.BOk)
+	f.Wait(30)
+	f.Press(scene.BBack)
+	f.Hush(nil)
+
+	// the carpenters
+	s.Job = &sim.Job{ID: "nha3", End: 60}
+	f.at(50, 1420, "nang", "nong_trai", "nha_minh")
+	f.Label("Thợ mộc xuống làm nhà")
+	f.only(200, func() { f.Travel("nong_trai", "xay2") })
+	s.Job = nil
+	raise("nha3", "nha4", "phong_tam", "nha_kinh", "guong", "ao")
+	s.Pond["ca_chep"], s.Pond["ca_me"] = 12, 9
+	for k, c := range []string{"dua_hau", "ot", "ca_chua", "bap", "dua_thom"} {
+		for j := -1; j <= 1; j++ {
+			for i := -1; i <= 1; i++ {
+				*s.At(sim.FieldX+12+k*4+i, sim.FieldY+3+j) = sim.Tile{K: sim.Tilled, Crop: c, Age: g.DB.Crops[c].Days, Ripe: true, Fert: 3, Care: 40, Wet: true}
+			}
+		}
+	}
+	f.at(55, 900, "nang", "nong_trai", "nha_kinh")
+	f.Label("Nhà lớn, nhà kính, mương nước, ao cá")
+	f.only(300, func() { f.Travel("nong_trai", "guong") })
+	f.at(55, 930, "nang", "nong_trai", "tu_xom_nghe")
+	f.only(320, func() { f.Travel("nong_trai", "ao") })
+	f.Wait(30)
+
+	// a table of one's own
+	f.at(55, 1900, "nang", s.House(), "cua")
+	f.Label("Tự bày biện trong nhà")
+	g.W.Me.X, g.W.Me.Y = 372, 196
+	f.Wait(40)
+	for i, id := range []string{"ban_tra", "ghe_dua", "cay_canh"} {
+		s.Rooms = append(s.Rooms, sim.Placed{ID: id, Out: true})
+		g.Place(len(s.Rooms) - 1)
+		for range [3]int{13, 11, 15}[i] {
+			f.Press(scene.BUp)
+			f.Wait(1)
+		}
+		for range [3]int{9, 21, 3}[i] {
+			f.Press(scene.BRight)
+			f.Wait(1)
+		}
+		f.Wait(16)
+		f.Press(scene.BOk)
+		f.Wait(24)
+	}
+	f.Wait(30)
+	f.at(56, 1835, "nang", "nong_trai", "nha_minh")
+	f.Wait(170)
 }
 
 // talkTo steps up to someone and lets him say a chosen line.

@@ -138,6 +138,9 @@ func (g *Game) Look() Glance {
 	return Glance{Screen: "menu"}
 }
 
+// Place takes a piece of furniture up to be set down.
+func (g *Game) Place(i int) { g.Push(newPlacing(g, i)) }
+
 // Farm puts another farm into the running game.
 func (g *Game) Farm(s *sim.State) {
 	g.S = s

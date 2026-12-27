@@ -6,8 +6,9 @@ Game nông trại cho Windows. Go + Ebitengine, đóng thành một file .exe, c
 
 | Việc | Bàn phím | Chuột | Tay cầm |
 | --- | --- | --- | --- |
-| Đi, chạy | WASD hoặc mũi tên, giữ Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái, LT/RT |
+| Đi; giữ để đi nhẹ | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái, LT/RT |
 | Làm, nói chuyện, chọn | E, Enter, Cách | chuột trái | A |
+| Dồn sức cho dụng cụ, quăng cần | giữ E rồi thả | giữ chuột trái rồi thả | giữ A rồi thả |
 | Tặng, ăn thứ đang cầm | F | chuột phải | X |
 | Quay lại, tạm dừng | Esc | | B, Start |
 | Đổi đồ đang cầm | 1–8, Q, R | con lăn, hoặc bấm vào ô | LB, RB |
@@ -44,7 +45,9 @@ go build -trimpath -ldflags "-s -w -H windowsgui" ./cmd/heomay         ra heomay
 | `cmd/xuong` | xưởng: chụp ảnh, quay phim, cho máy tự chơi, không cần cửa sổ |
 | `art/` | mã Python vẽ ra `assets/` |
 
-Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, khoảng 1 mili giây.
+Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, từ 1 tới 2 mili giây.
+
+File lưu của mọi bản đã phát hành nằm trong `internal/bot/testdata`; `go test` mở từng file rồi chơi tiếp 60 ngày. Phát hành bản mới thì bỏ thêm một file vào đó.
 
 ## Thêm nội dung
 
@@ -52,6 +55,9 @@ Sửa file trong `data/` rồi `go test ./...`; mã gõ sai sẽ được báo.
 
 - **Cây trồng**: một dòng trong `cay_trong.json` (mùa 0–3, số ngày, số ngày ra lại, giá hạt, giá bán, thể lực). Hình cây ở `art/cay.py`, hình quả ở `art/vat.py`.
 - **Đồ vật**: `do_vat.json`. **Cửa hàng**: `cua_hang.json`.
+- **Cá**: `ca.json` (chỗ, mùa, giờ, trời, bậc cần, cỡ, sức kéo). **Côn trùng**: `con_trung.json`. **Đồ hái lượm**: `hai_luom.json`. **Món ăn**: `mon_an.json` (`can` là nguyên liệu, `hoc` là chỗ học).
+- **Hầm mỏ**: `ham_mo.json`. **Bậc dụng cụ**: `bac_dung_cu.json`. **Trang sức**: `trang_suc.json`. **Đồ ủ trong chum**: `do_u.json`.
+- **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
 
@@ -62,6 +68,7 @@ Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` ch�
 ```
 go run ./cmd/xuong anh a.png map=lang_giua spot=san5 day=36 at=1930       một khung hình
 go run ./cmd/xuong luoi b.png map=rung spot=ghe day=0,30,60,90            bảng ảnh bốn mùa
-go run ./cmd/xuong choi ngay=360 luong=6 seed=1                           máy tự chơi ba năm
-go run ./cmd/xuong phim c.mp4 chang1                                      quay phim (cần ffmpeg)
+go run ./cmd/xuong choi ngay=360 luong=6 seed=1 tho=1                     máy tự chơi ba năm; tho=1 thì cả đào mỏ, câu cá, nấu ăn, xây nhà
+go run ./cmd/xuong choi ngay=90 seed=1 tho=1 luu=thu_muc o=2              như trên rồi cất nông trại thành ô lưu số 2
+go run ./cmd/xuong phim c.mp4 chang2                                      quay phim (cần ffmpeg)
 ```

@@ -113,8 +113,8 @@ func (b *Bot) Mine(mine string, least int, want func(item string) bool) int {
 		if f.Bottom {
 			break
 		}
-		b.break_(want, least)
-		if g.S.Stam < least || g.W.Me.Map != world.Cave || !b.down() {
+		b.Break(want, least)
+		if g.S.Stam < least || g.W.Me.Map != world.Cave || !b.Down() {
 			break
 		}
 	}
@@ -134,8 +134,8 @@ func (b *Bot) Mine(mine string, least int, want func(item string) bool) int {
 	return deep
 }
 
-// break_ works the rocks that hold what is wanted.
-func (b *Bot) break_(want func(string) bool, least int) {
+// Break works the rocks that hold what is wanted.
+func (b *Bot) Break(want func(string) bool, least int) {
 	g := b.G
 	f := g.W.Floor
 	for y := range f.H {
@@ -163,8 +163,8 @@ func (b *Bot) break_(want func(string) bool, least int) {
 	}
 }
 
-// down finds the hidden ladder: the bot digs where the breath of air rises, as a careful player would.
-func (b *Bot) down() bool {
+// Down finds the hidden ladder: the bot digs where the breath of air rises, as a careful player would.
+func (b *Bot) Down() bool {
 	g := b.G
 	f := g.W.Floor
 	for i := range f.Cells {
