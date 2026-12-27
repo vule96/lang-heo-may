@@ -26,6 +26,7 @@ DAU = dict(
 )
 # build: body outline, width, height of the shoulders, neck width, head shift, hump
 DANG = dict(
+    be_ti=("tre", 0.94, 0.86, 1, 0, 12),  # a child of two
     thuong=(None, 1, 1, 1, 0, 0),
     map=("to", 1.10, 1.06, 1.45, 0, 1),
     beo=("to", 1.24, 1.16, 1.7, 0, 0),

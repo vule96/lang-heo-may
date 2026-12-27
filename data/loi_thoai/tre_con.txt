@@ -1,0 +1,30 @@
+# Con của mình. be = hai ba tuổi, lon = lớn rồi. Thẻ mùa, giờ, trời dùng như mọi người. {bo} = cách gọi mình.
+
+@*con_be
+0 ~cuoi: Bố! Bố! Bố! … (Quên mất định nói gì rồi.)
+0 ~cuoi: Củ cải! (chỉ vào quả bí) Củ cải! (chỉ vào con bò) Củ cải!
+0 ~ngac: Mặt trời đi đâu rồi bố?
+0 ~cuoi: Con đi được! Con đi được! … Ối.
+0 ~buon: Con gà không chịu chơi với con…
+0 ~cuoi: Bế! Bế! Cao nữa!
+0 mua ~cuoi: Trời khóc nhè!
+0 toi: Con không buồn ngủ. Con không… buồn… khò.
+0 ~gian: Không ăn hành!
+0 ~cuoi: Con cho bố nè. (Một hòn sỏi. Ấm ấm.)
+
+@*con_lon
+0 ~cuoi: Bố ơi, con đếm được tới một trăm rồi! Một, hai, ba… chín mươi chín, một trăm! Thấy chưa!
+0: Con hỏi mẹ hồi xưa bố cưới mẹ kiểu gì, mẹ cười hoài không nói.
+0 sang ~cuoi: Con cho gà ăn rồi! Con gà cho con một cái lông!
+0 trua: Trưa nay con không ngủ đâu nha. Con canh cho bố ngủ.
+0 chieu ~cuoi: Con chơi trốn tìm với anh Vại. Con trốn trong thùng gửi bán. Anh Bưởi suýt chở con đi luôn!
+0 mua: Mưa thì ruộng uống nước. Vậy ruộng có đi tè không bố?
+0 ha ~cuoi: Bố dạy con bơi đi! Mẹ nói bố bơi như cục đá!
+0 thu ~cuoi: Con nhảy vô đống lá! Rồi con dọn! … Con nhảy thêm cái nữa thôi rồi con dọn!
+0 dong ~cuoi: Người tuyết này là bố đó! Cái nón to nè!
+0 toi ~ngai: Bố kể chuyện ông cố Lành đi. Cái đoạn cuốc trúng chân á.
+0: Lớn lên con làm ruộng. Hoặc con làm con chó. Con chưa quyết.
+0 ~cuoi: Cô Thư dạy con viết chữ "nhà". Con viết xong con vẽ thêm cái mái cho nó khỏi ướt.
+quy ~cuoi: Con thương bố nhứt nhà! Bằng mẹ! Bằng con chó nữa!
+quy ~ngai: Hôm qua con nằm mơ thấy bố không về. Con đi tìm. Tìm thấy bố ngoài ruộng củ cải.
+xa ~buon: Bố ơi, bố có nhớ hôm nay con kể gì không? … Chắc bố bận.

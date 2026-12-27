@@ -1,0 +1,249 @@
+# Sương: đồi chè của ông nội.
+
+@suong_2 | suong 2 | nha_che | 800-1600 |
+canh nha_che 6 6
+ta khach+0,0 len
+dat suong quay xuong
+cho 40
+noi suong vui Anh vào đúng lúc nước vừa reo. Anh pha thử không? Em chỉ.
+ke Ấm đất nhỏ bằng nắm tay. Búp chè khô nằm cong như lưỡi câu.
+noi suong vui Tráng ấm trước, rồi mới cho chè. Rót nước vào rồi, anh đợi bao lâu thì rót ra?
+chon Đếm tới mười là rót. | Đợi nó thôi thở khói. | Hỏi em, em đếm cho.
+=1
+noi suong vui Nhanh thế thì chè chưa kịp dậy đâu anh. Nhưng chén đầu nhạt cũng có cái hay, để dành chỗ cho chén sau.
+tim suong 20
+=2
+noi suong ngac Sao anh biết? Ông nội em cũng nói đúng như thế. "Đợi nó thôi thở khói."
+tim suong 60
+=3
+bong suong y
+noi suong cuoi Vậy em đếm nhé. Một… hai… Anh nhìn ấm chè ấy, đừng nhìn em.
+tim suong 50
+==
+cho 40
+ke Chén thứ nhất thơm. Chén thứ hai chát. Chén thứ ba, vị ngọt mới từ từ hiện ra ở cổ.
+noi suong vui Người vội chỉ uống chén đầu rồi khen hay chê. Ít ai ngồi được tới chén thứ ba.
+noi suong ngai Anh ngồi được.
+cho_do tra_kho 2
+
+@suong_4 | suong 4 | doi_che | 1600-1930 | -mua -vo
+canh doi_che san_che+0,1
+ta san_che+-6,2.6 phai
+dat suong san_che+0,0.6 trai
+dat ong_hao san_che+-2,0.8 phai
+cho 30
+noi ong_hao vui Bốn vạn. Cả đời hái chè cô không thấy nổi từng ấy tiền. Tôi còn cho bà cụ ở lại căn nhà, tới… hết mùa.
+noi suong vui Cháu cảm ơn ông. Ông uống thêm chén nữa rồi về kẻo tối.
+noi ong_hao gian Tôi không tới uống chè! Con gái một thân một mình, giữ cái đồi này được mấy năm? Năm? Ba?
+ke Giọng Sương vẫn êm. Nhưng nắp ấm trong tay cô kêu lách cách.
+chon Bước tới đứng cạnh Sương, không nói gì. | "Ông Hào, cô ấy nói không rồi." | "Bốn vạn thì cháu mua trước ông."
+=1
+di ta san_che+1.4,0.8
+quay ta trai
+noi ong_hao gian Cậu này nữa. Hai người rồi thì là hai cái cứng đầu.
+noi suong ngai Vâng. Hai người, thưa ông.
+tim suong 70
+=2
+di ta san_che+-3.4,1.6
+noi ong_hao gian Nhà cậu còn chưa xong ba năm đâu mà lo chuyện nhà người ta!
+noi suong vui Dạ, anh ấy nói giúp cháu thôi. Cháu nói lại lần nữa: cháu không bán.
+tim suong 50
+=3
+noi ong_hao ngac Cậu? Trong túi cậu có được bốn trăm không?
+noi suong buon Anh… đồi này không phải để bán, cho ai cũng vậy.
+tim suong 20
+==
+di& ong_hao cuoi
+cho 60
+an ong_hao
+noi suong buon Ông ấy nói đúng một chỗ. Có đêm em tính sổ, thấy năm nay hụt, rồi năm sau hụt nữa.
+noi suong vui Nhưng sáng ra, thấy búp non lên đều tăm tắp, em lại quên mất đêm qua mình tính gì.
+noi suong ngai Anh về cẩn thận. Hôm nay… em đỡ run.
+
+@suong_6 | suong 6 | doi_che | 1800-2230 | -mua -vo
+canh doi_che hai_che2+-2,0
+gio 2140
+nhac dem
+ta hai_che2+3,0.6 trai
+dat suong hai_che2+0,0 phai
+dat ba_bup hai_che2+-1.6,1 phai
+cho 30
+noi suong ngac Anh! May quá. Trời quang thế này mà lạnh từ dưới đất lên, đêm nay có sương muối. Mấy luống non mà dính là cháy hết búp.
+noi suong vui Em cần người trải rơm. Cả hai bên. Kịp thì trước nửa đêm.
+di ta hai_che2+1.6,0
+tieng gieo
+cho 30
+tieng gieo
+cho 30
+tieng gieo
+ke Hai người, hai đầu luống, một ngọn đèn ở giữa. Rơm rải tới đâu ấm lên tới đó.
+noi ba_bup cuoi Anh Lành đấy à? Anh sang giúp nhà em hả? Nhà em ông ấy… ra ngoài kia lấy thêm rơm, sắp về rồi.
+ke Bà Búp nhìn mình, mắt sáng như người hai mươi tuổi.
+chon Vâng, tôi sang phụ anh chị một tay. | Bà ơi, cháu là cháu nội ông Lành. | Nắm tay bà, cười.
+=1
+noi ba_bup cuoi Biết ngay. Nhà ai có việc là anh Lành có mặt. Để em nấu nồi khoai, lát hai anh em cùng ăn.
+bong suong le
+noi suong buon Cảm ơn anh. Lâu lắm rồi bà mới nói chuyện với… ông.
+tim suong 70
+tim ba_bup 60
+=2
+noi ba_bup buon Cháu nội? Anh Lành có cháu nội rồi cơ à… Thế ông nhà tôi đâu? Sao đi lâu thế?
+noi suong buon Bà ơi, vào nhà đi bà. Con pha nước gừng.
+tim suong 20
+=3
+noi ba_bup vui Tay lạnh ngắt. Làm chè mà để tay lạnh là không được. Đây, bà ủ cho.
+tim suong 60
+tim ba_bup 40
+==
+di& ba_bup 40 25
+cho 40
+ke Gần sáng, sương xuống trắng xóa hai bên đường. Chỉ có đồi chè là còn xanh dưới lớp rơm.
+noi suong ngai Hồi ông em mất, em tưởng đêm sương muối nào mình cũng phải làm một mình.
+noi suong ngai Đêm nay em mới biết hai người thì đêm ngắn lại.
+tim suong 20
+
+@suong_8 | suong 8 | nha_che | 800-1600 | -vo
+canh nha_che 9 6
+ta khach+2.4,1 phai
+dat suong sao+-1.6,0.6 trai
+dat ba_bup ghe1+0,0 phai
+cho 30
+noi suong ngac Anh xem này. Em gỡ vách chỗ chảo sao chè để trét lại, thấy ống tre này nhét bên trong.
+tieng giay
+ke Tờ giấy dó ố vàng, ba dấu tay điểm chỉ. "Đồi chè với ruộng dưới kia là một mảnh cắt đôi. Nhà nào giữ phần nấy, không bán cho người ngoài. Lành. Bách. Người làm chứng: Hưởng."
+noi suong vui Bách là ông nội em. Lành là ông nội anh. Còn ông Hưởng…
+dat ong_hao cua+0,-0.4 len
+tieng cua
+noi ong_hao gian Lần cuối! Năm vạn! Tôi đem cả tiền theo đ…
+noi ong_hao ngac Hưởng? Cô vừa nói Hưởng?
+di ong_hao khach+0,0.6
+quay ong_hao phai
+noi suong vui Ông cầm lấy ạ. Ông đọc đi.
+cho 60
+ke Ông Hào đọc rất lâu. Bốn cái đồng hồ trên tay ông kêu tích tắc, chẳng cái nào khớp cái nào.
+noi ong_hao buon Chữ của ông cụ nhà tôi. Cái nét chữ H gãy đôi… Ông cụ bảo hồi trẻ ba ông chung nhau một cái cày.
+noi ong_hao buon Tôi cứ tưởng ông cụ nói lẫn.
+chon Ông ngồi uống chén chè đã. | Vậy ông còn mua nữa không? | Không nói gì, kéo ghế cho ông.
+=1
+noi suong vui Vâng, để cháu pha. Hôm nay có chè của gốc đầu tiên.
+=2
+noi ong_hao gian Mua! Mua cái… Thôi. Đất có người làm chứng rồi thì mua làm sao được.
+=3
+ke Ông Hào ngồi xuống. Lần đầu tiên từ trước tới giờ, ông không hỏi cái ghế giá bao nhiêu.
+tim ong_hao 60
+==
+noi ong_hao vui …Chè này chát. Để chén nữa xem sao.
+di ong_hao khach+0,1.4
+noi suong ngai Ông em cắt đôi mảnh đất với ông anh. Năm mươi năm sau, anh lại về làm đúng nửa bên kia.
+noi suong ngai Em không tin chuyện sắp đặt đâu. Nhưng em thích chuyện này.
+co giay_doi 1
+tim suong 40
+
+@suong_10 | suong 10 | doi_che | 1600-2000 | -mua -vo
+canh doi_che ngam+0,0.6
+gio 1750
+ta ngam+-4,1.4 phai
+dat suong ngam+0,1 xuong
+cho 40
+ke Cạnh gốc chè đầu tiên của ông Bách có một hố đất mới đào.
+noi suong vui Em giâm cành của gốc này từ mùa trước. Mười hai cành, sống được một.
+di ta ngam+-1.4,1.2
+quay ta phai
+noi suong vui Anh cầm bên này. Từ từ thôi, rễ nó còn non.
+tieng cuoc
+cho 30
+tieng gieo
+ke Cây chè con đứng được, hai chiếc lá run run trong gió.
+noi suong ngai Chè ba năm mới cho lứa đầu. Cây này mà hái được thì chắc em cũng gần ba mươi.
+noi suong ngai Em nghĩ hoài một câu mà chưa biết nói sao. Em chỉ biết pha chè thôi, em không giỏi nói.
+chon Vậy em cứ pha chè, anh nghe. | Ba năm nữa anh vẫn ở đây hái với em. | Anh chờ được. Chén thứ ba mà.
+=1
+bong suong tim
+noi suong cuoi Vâng. Vậy anh nghe nhé. Ngày nào cũng nghe.
+=2
+bong suong tim
+noi suong ngai Ba năm nữa… Rồi ba năm nữa nữa. Em tham lắm đấy.
+=3
+bong suong tim
+noi suong ngac Anh nhớ chén thứ ba… Anh nhớ thật.
+==
+noi suong ngai Em thương anh. Từ hôm anh ngồi hết chén thứ ba, mà em cứ tưởng tại chè hôm ấy ngon.
+roi hoa
+ke Khói bếp Làng Giữa lên thẳng. Đồi chè rì rào một lượt, từ đầu này sang đầu kia.
+tim suong 20
+
+# ---- Kiên
+@kien_suong_1 | kien>suong 200 | doi_che | 1720-1930 | -mua -vo
+canh doi_che cuoi+-2,-0.6
+ta cuoi+-9,0.4 phai
+dat kien cuoi+0,-0.4 trai
+cho 20
+tieng go
+cho 30
+tieng go
+noi kien ngai …Tôi đi ngang, thấy hàng rào lỏng.
+ke Hàng rào ấy hôm qua còn chắc. Cả làng biết chiều nào anh Kiên cũng "đi ngang" đây, tay xách búa.
+dat suong san_che+0,1 phai
+di suong cuoi+-2.4,0
+noi suong vui Anh Kiên lại sửa rào ạ? Rào nhà em chắc nhất xóm rồi đấy.
+bong kien mo_hoi
+noi kien ngai Gió… to.
+ke Không có gió.
+
+@kien_suong_2 | kien>suong 450 | xuong_moc | 1300-1700 | -vo
+canh xuong_moc dong+0,0
+ta khach+1,1 phai
+dat kien dong xuong
+cho 30
+ke Trên bàn mộc là cái hộp gỗ sưa, chia đúng ba mươi ngăn, ngăn nào cũng nhẵn như da tay.
+noi kien ngai Hộp đựng chè. Mỗi ngăn một ngày hái. Sương hay quên chè nào hái ngày nào.
+noi kien buon Tôi làm bốn tháng rồi. Lần nào sắp đưa cũng thấy còn một cạnh chưa phẳng.
+chon Nó phẳng lắm rồi, đưa đi anh. | Để tôi xem… ừ, còn cạnh này. | Im lặng, vỗ vai anh.
+=1
+noi kien ngac Cậu thấy thế à? …Ừ. Mai. Mai tôi đưa.
+duyen suong 60
+tim kien 40
+=2
+noi kien buon Tôi biết ngay mà. Để tôi bào lại.
+duyen suong -40
+=3
+noi kien vui …Cảm ơn cậu.
+tim kien 30
+==
+
+@kien_suong_3 | kien>suong 700 | doi_che | 1800-2050 | -mua -vo
+canh doi_che ngam+0,0.4
+gio 1830
+ta ngam+-8,1.6 phai
+dat suong ngam+0,0.6 xuong
+dat kien ngam+1.6,0.8 trai
+cho 30
+noi suong ngac Ba mươi ngăn… Anh nhớ cả ngày em hái chè à?
+noi kien ngai Tôi nhớ… mấy thứ dễ nhớ thôi.
+noi suong ngai Hôm rằm em không hái. Ngăn này để không.
+noi kien ngai Ngăn đó tôi khắc chữ. Dưới đáy.
+ke Sương đưa cái hộp lên sát mặt, đọc. Rồi cô đứng yên thật lâu. Mình rón rén xuống đồi.
+
+@kien_suong_rut | suong 8 | xom_tren | 700-900 | canh:suong_8 -vo
+canh xom_tren sau_xuong+0,0
+ta sau_xuong+-3,1 phai
+dat kien sau_xuong trai
+cho 20
+noi kien vui Cậu cầm lấy cái này.
+ke Cái hộp gỗ sưa ba mươi ngăn.
+noi kien buon Tôi đóng cho Sương. Mà hôm nọ thấy cô ấy cười với cậu, tôi mới biết cái hộp thiếu gì. Thiếu chè.
+chon Anh nên tự tay đưa cho cô ấy. | Tôi sẽ giữ nó cẩn thận. | Tôi xin lỗi.
+=1
+noi kien vui Đưa rồi thì cô ấy lại phải tìm cách cảm ơn cho khéo. Thôi, cậu đưa. Cứ bảo xưởng mộc tặng.
+=2
+noi kien vui Ngăn thứ mười lăm hơi rít. Kéo nhẹ tay.
+=3
+noi kien vui Gỗ này không nứt vì chuyện đó đâu. Người cũng thế.
+==
+cho_do hop_go_sua 1
+tim kien 80
+co rut:suong 1
+
+@cuoi_kien_suong | | | |
+noi suong cuoi Anh ấy khắc dưới đáy hộp: "Rằm này em rảnh không?" Em đọc xong là em biết mình rảnh cả đời.
+noi kien cuoi …Vâng.

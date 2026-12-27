@@ -1,0 +1,108 @@
+# Chín tí hon trong gốc cây. tớ, bạn.
+
+@thoc
+gap: Người khổng lồ vào nhà! Bình tĩnh! Cả nhà bình tĩnh! … Tớ là Thóc, anh cả. Bạn cúi đầu xuống, trần nhà bọn tớ thấp lắm.
+0: Tớ ba trăm tuổi. Trông tớ nghiêm vì tám đứa kia không đứa nào nghiêm.
+0: Lúa nhà bạn đứng thẳng hàng. Tớ đo bằng dây rồi. Lệch có một hạt gạo.
+0 dong: Mùa đông bọn tớ đốt một hạt dẻ là ấm cả nhà. Bạn chắc phải đốt cả bao.
+3: Ông Lành ngày xưa hay để phần bọn tớ cái góc ruộng. Bảo là "quên gặt". Năm nào cũng quên đúng một góc.
+6: Làm thuê thì trả công. Mà bạn thì… tớ dặn chúng nó làm thêm giờ, không tính.
+thich ~cuoi: Ồ! Đúng lễ nghĩa! Tớ thay mặt cả nhà nhận!
+ghet ~gian: Bạn có biết ba trăm tuổi thì tự ái lớn cỡ nào không?
+
+@ke
+gap: Khò… Hả? Ai? … Tớ là Kê. Chào. Khò…
+0: Ngủ là việc quan trọng nhất trong ngày. Tớ làm việc đó chăm lắm.
+0 sang: Sáng rồi à? Vậy tớ ngủ ca sáng.
+0: Tớ mơ thấy tớ đang ngủ. Trong mơ còn sướng hơn.
+3: Tớ kể bạn nghe một bí mật: tớ làm nhanh nhất nhà. Để còn về ngủ.
+6 ~cuoi: Bạn ngồi đây một chút đi. Ngồi cạnh bạn dễ ngủ lắm.
+thich ~cuoi: Tớ tỉnh rồi! Tỉnh hẳn rồi! … Ăn xong ngủ tiếp.
+ghet: Khò… (Cậu ta giả vờ ngủ.)
+
+@me
+gap ~cuoi: A! Người to! Người to! Chân to! Mũi to! Tớ là Mè! Nhỏ mà nhanh! Đố bắt được!
+0: Hôm qua tớ cưỡi con cóc của Gụ. Nó nhảy cái, tớ bay qua ba bụi cỏ!
+0: Tớ giấu một chiếc dép của ông Hào rồi. Đừng hỏi giấu đâu. Trên nóc đình.
+0 mua: Trời mưa là hội đua thuyền lá! Thuyền tớ là lá mít! Vô địch!
+3 ~cuoi: Bạn làm rơi hạt giống hôm nọ, tớ gieo giùm rồi. Gieo ở đâu thì tớ quên.
+6: Tớ nghịch thế thôi chứ tớ canh chừng nhà bạn mỗi đêm đấy. Có con cáo tớ búng tai nó.
+thich ~cuoi: Của tớ! Của tớ hết! Không chia đứa nào!
+ghet ~gian: Bạn trả thù tớ vụ đôi tất hả?
+
+@do_
+gap ~cuoi: Chào bạn! Bạn có mang gì ăn không? Không à? … Chào bạn lần nữa, tớ là Đỗ.
+0: Một hạt đỗ là một bữa của bọn tớ. Tớ thì ba hạt. Hai hạt rưỡi. Bốn hạt.
+0 trua: Tới giờ cơm rồi. Sao bạn biết? Bụng tớ kêu mà.
+0: Bánh của cô Mận cháy, tớ nhặt vụn về. Vụn cháy là ngon nhất, giòn!
+3: Tớ xin làm ở bếp nhà bạn được không? Tớ nếm. Tớ nếm giỏi lắm.
+6 ~cuoi: Hôm nay tớ để dành cho bạn nửa hạt đỗ. Nửa! Bạn hiểu nó lớn cỡ nào với tớ không!
+thich ~cuoi: Ôi ôi ôi ôi! Tớ khóc mất!
+ghet ~buon: Cái này… không phải đồ ăn, đúng không?
+
+@com_
+gap: Bạn là người thứ mười chín từng vào đây. Tớ ghi sổ rồi. Tớ là Cốm, giữ sổ.
+0: Hôm qua nhà bạn dùng hai trăm bốn mươi gáo nước. Hơi hoang đấy.
+0: Trong chín đứa, sáu đứa nợ tớ hạt vừng. Tớ chưa đòi. Tớ chỉ nhắc mỗi sáng.
+0 thu: Mùa thu phải cất đủ một trăm hạt dẻ. Đang có chín mươi chín. Đỗ bảo không biết gì.
+3 ~cuoi: Tiền công bạn trả, bọn tớ lợp mái. Đồng xu mà úp lên thì mưa đổ nghe như nhạc.
+6 ~ngai: Trong sổ có một trang riêng cho bạn. Không ghi nợ. Chỉ ghi "tốt".
+thich ~cuoi: Một món quà, đã nhận, đúng loại, đúng ngày. Tuyệt.
+ghet: Tớ sẽ ghi là "nhầm lẫn".
+
+@tam_
+gap ~cuoi: A, bạn vào đi! Tớ là Tấm. Cẩn thận cái giường của Mầm, nó vừa ngủ.
+0 sang: Tớ dậy sớm nhất nhà. Hạt sương nặng lắm, phải lăn hai người.
+0: Tớ giặt áo cho cả chín đứa trong một cái vỏ sò. Áo của Đỗ thì phải hai vỏ sò.
+0: Bà Phấn hay để quên một mẩu nến ngoài cửa sổ. Bà không quên đâu. Bà biết bọn tớ.
+3 ~cuoi: Tưới cây cho bạn là việc tớ thích nhất. Cây uống nước nó thở ra, nghe đã lắm.
+6 ~ngai: Bạn mệt thì về nghỉ. Ngoài ruộng còn có bọn tớ mà.
+thich ~cuoi: Đẹp quá! Tớ trải lên bàn cho cả nhà cùng ngắm!
+ghet ~buon: Cảm ơn bạn. Tớ… để ngoài hiên cho kiến vậy.
+
+@mam_
+gap ~buon: Hu… Người to quá… Oa! … Bạn không ăn thịt tớ hả? … Tớ là Mầm.
+0 ~buon: Anh Mè bảo tớ không phải tí hon, bảo tớ là cây nấm mọc nhầm. Hu…
+0 ~cuoi: Tớ tưới được một cây rồi! Một cây! Hôm nay! Tự tớ!
+0 mua ~cuoi: Tớ đội lá sen đi dưới mưa! Tớ là cây nấm thật nè!
+3 ~cuoi: Lớn lên tớ sẽ to bằng bạn! Tớ mới có chín mươi tuổi thôi!
+6 ~cuoi: Hôm qua tớ ngã mà tớ không khóc! Tại lúc đó không ai nhìn!
+thich ~cuoi: Oa! Cho tớ! Tớ ôm ngủ luôn!
+ghet ~buon: Hu… hu hu… OAAAA!
+
+@trau_
+gap ~gian: Gì? Nhìn gì? Chưa thấy tí hon có râu bao giờ à? Trấu. Tên tớ. Trấu.
+0: Hàng rào nhà bạn dở ẹc. Tớ đẩy một cái là… thôi được, nó không đổ. Nhưng tớ đẩy nhẹ!
+0: Đứa nào ăn vụng khoai môn của tớ? Đỗ! … Không phải Đỗ thì ai!
+0 dong: Lạnh thì mặc thêm áo. Kêu ca cái gì. Đây, mượn áo tớ. Trả đấy.
+3: Con bò nhà bạn hôm qua ngoạm mũ tớ. Tớ mắng nó một trận. Nó liếm tớ. Dơ!
+6 ~ngai: …Bạn không tệ. Đừng bắt tớ nói lại.
+thich: Hừ. Tạm được. … Đưa đây! Ai cho lấy lại!
+ghet ~gian: Muốn đánh nhau hả! Cúi xuống đây!
+
+@rom_
+gap: Ôi, một vần thơ biết đi! Tớ là Rơm, nghệ sĩ. Bạn có tâm hồn không? Có thì ngồi.
+0: "Hạt mưa rơi trên mũ nấm / Mũ nấm ướt." Hết bài. Bạn thấy sao?
+0: Tớ đàn bằng sợi mạng nhện. Đêm nào bạn nghe tiếng dế, là tớ đấy. Dế bè cho tớ thôi.
+0 thu ~cuoi: Lá vàng rơi! Lá đỏ rơi! Tớ cũng rơi! Tại tớ ngồi trên cành.
+3: Tớ viết bài về bạn rồi. "Người to, chân to, ruộng to / Củ cải cũng to." Hay không?
+6 ~ngai: Nghệ sĩ mà có một người nghe thật lòng thì khỏi cần cả rạp. Bạn nghe thật lòng.
+thich ~cuoi: Cảm hứng! Cảm hứng tới rồi! Tránh ra cho tớ khóc!
+ghet: Thứ này giết chết ba khổ thơ của tớ.
+
+@nang_nguon
+0 ~cuoi: Nhẹ tay. Tốt. Hôm qua có người ném cả cái nồi xuống. Trúng con cá già.
+0: Người biết không, củ cải nổi, cà rốt chìm. Bảy trăm năm quan sát của ta đấy.
+0 mua ~cuoi: Mưa là lúc ta với trời nói chuyện với nhau. Người đứng đây là nghe trộm đấy.
+0 xuan: Tuyết trên núi tan rồi. Nước hôm nay có vị của mây.
+0 ha: Trẻ con hay tới đây tắm. Ta giữ dưới chân chúng, không cho đứa nào trượt. Đừng nói với mẹ chúng nó.
+0 thu: Lá rơi xuống, ta đọc từng lá. Năm nay cây phong viết hơi dài dòng.
+0 dong: Ta đóng băng có một nửa thôi. Nửa kia còn phải nghe người kể chuyện.
+2 ~cuoi: Chín đứa tí hon khen người. Riêng Trấu chỉ hừ. Hừ của nó là khen đấy.
+4 ~ngai: Hôm qua người không tới. Ta không đợi. Ta chỉ… chảy chậm lại một chút.
+6 ~ngai: Con cá già hỏi ta sao dạo này hay hát. Ta bảo nó lắm chuyện.
+8 ~ngai: Nói thêm đi. Chuyện gì cũng được. Chuyện ông Hào cũng được.
+thich ~cuoi: Ồ… Thứ này. Ta giữ lại bên mình, không cho trôi đi đâu.
+ghet ~gian: Người coi suối của ta là cái gì? Nhặt lên!
+qua: Ta nhận. Dưới này sáng hẳn lên một góc.
+sinh_nhat ~ngac: Hôm nay là ngày suối này vỡ mạch đầu tiên… Người biết? Ai kể cho người? Con cá già?

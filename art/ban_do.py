@@ -3,6 +3,7 @@
 import sys
 from ve_dat import *
 from do_moi import CONG
+import lang_moi
 
 VT["chuong_treo"] = CONG["chuong_treo"]
 
@@ -106,6 +107,8 @@ def xom_nghe():
             (48.6, 32, 2, 5),
             (9.4, 32, 2, 5),
             (65.4, 17.4, 4, 2.4),
+            (50, 35.6, 8, 2),
+            (64.4, 35.6, 5, 2),
         ]
     )
     d.van(56.4, 16.8, 9.8, 3.6)
@@ -173,6 +176,10 @@ def xom_nghe():
         cho_choi2=(36.6, 26),
     )
     d.vung["song"] = [57, 0, 8, 54]
+    d.don(50, 34, 8, 4.6)
+    d.don(64, 34, 4, 4.6)
+    d.loi(67.4, 34.6, 0.6, 4, "bai_dau", "tu_xom_nghe")
+    d.diem(tu_bai_dau=(66.4, 36.8, "trai"), cau_gay=(56.4, 36.9, "phai"), cau_moi=(56.6, 34.4))
     return d
 
 
@@ -405,6 +412,8 @@ def lang_giua():
         dien3=(77.2, 57, "xuong"),
     )
     d.vung["san_dinh"] = [37, 17, 24, 13]
+    d.don(29.6, 6, 8, 8.6)
+    d.diem(nha_khach=(33.6, 13.4), sap_minh=(47.6, 24.4, "xuong"), khach_cho=(47.6, 26.6, "len"))
     return d
 
 
@@ -446,8 +455,9 @@ def doi_che():
         ngam=(40, 9.4, "xuong"),
         san_che=(48.8, 22.2),
         cuoi=(55.6, 25.2, "trai"),
-        nha_nghi=(52, 9.6),
     )
+    d.don(47.4, 4.6, 9, 7.6)
+    d.diem(nghi_che=(52, 10.8))
     return d
 
 
@@ -583,6 +593,8 @@ def nui():
 
     d.them_mua = bang_
     d.vung["bang"] = [41, 23, 21, 19]
+    d.don(42, 14, 7.6, 9)
+    d.diem(nghi_nui=(45.4, 21.4))
     return d
 
 
@@ -644,6 +656,105 @@ def ben_thuyen():
         do=(30.8, 39.8, "trai"),
     )
     d.vung["bien"] = [0, 28, 74, 18]
+    d.don(9, 15, 8, 7.4)
+    d.diem(nghi_bien=(12.8, 21.8), ra_dao=(43, 40.2, "phai"))
+    return d
+
+
+@ban
+def bai_dau():
+    """Bãi Dâu, the alluvial flat across the river: mulberries, flowers, a dyke."""
+    d = Dat("bai_dau", "Bãi Dâu", 60, 46, 53)
+    d.nuoc([(-3, -2, 6.4, 50), (-3, 37.4, 66, 12)], r=26)
+    d.duong([(2, 20.6, 50, 2.2), (18.6, 13, 2.2, 9), (41.6, 13, 2.2, 9), (30, 20.6, 2.2, 14), (10, 32.6, 40, 2)])
+    d.van(-0.4, 19.8, 4.2, 3.8)
+    d.nha("nha_dau", 19.7, 14, "nha_dau")
+    d.nha("nha_phu", 42.7, 14, "nha_phu")
+    for y in (24.8, 27.6, 30.4):
+        for x in range(7, 28, 3):
+            d.dat("cay_dau", x + 0.4, y, (20, 8))
+    d.vuon(35, 23.6, 6.4, 3.6, ("huong_duong", "van_tho", "hong_do"))
+    d.vuon(43, 23.6, 6.4, 3.6, ("cuc_hoa_mi", "hong_do", "huong_duong"))
+    d.vuon(35, 28.4, 6.4, 3, ("van_tho", "thuy_tien"))
+    d.vuon(43, 28.4, 6.4, 3, ("hoa_lam", "cuc_hoa_mi"))
+    d.dat("bu_nhin", 42, 28)
+    d.dat("ghe_dai", 33.6, 20)
+    d.dat("ghe_dai", 15, 35.8)
+    d.dat("cot_den", 28.8, 20.2)
+    d.dat("cot_den", 47, 20.2)
+    d.dat("bien_duong", 6.4, 19.8)
+    d.dat("thuyen_luc", 40, 41.4, (0, 0))
+    d.dat("chai_luoi", 24.6, 36.2)
+    d.dat("lau", 9, 38.6)
+    d.dat("lau", 33.4, 38.4)
+    d.dat("lau", 50.6, 38.8)
+    d.dat("lasen", 15.6, 40.6)
+    d.dat("sen", 18.8, 41.4)
+    d.dat("da_to0", 54.6, 35)
+    d.dat("cay_dao0", 24.6, 13.2)
+    d.dat("cay_dao1", 37.4, 13.4)
+    d.rung(4, 0, 56, 7, 26, CAY, 2.8)
+    d.rung(5, 8, 9, 9, 5, CAY, 2.8)
+    d.rung(52, 7, 8, 26, 12, CAY, 2.8)
+    d.rung(28, 8, 8, 9, 4, CAY, 2.8)
+    d.rai(120, HOA)
+    d.loi(0, 19.6, 0.6, 4.2, "xom_nghe", "tu_bai_dau")
+    d.diem(
+        tu_xom_nghe=(1.8, 21.8, "phai"),
+        hai_dau1=(17.6, 26.2, "len"),
+        hai_dau2=(11.6, 31.4, "len"),
+        ghe=(33.6, 20.8, "xuong"),
+        ghe2=(15, 36.6, "xuong"),
+        luong1=(42, 25.8, "trai"),
+        luong2=(42, 30.8, "phai"),
+        de=(46, 35.6, "xuong"),
+        bo_song=(36, 36.4, "xuong"),
+        choi=(24, 18.4),
+        gieng=(27, 18.6),
+        truoc=(19.8, 17),
+    )
+    return d
+
+
+@ban
+def dao_dua():
+    """Đảo Dừa: palms, a lighthouse on its rock, salt pans."""
+    d = Dat("dao_dua", "Đảo Dừa", 58, 46, 61)
+    yy, xx = np.mgrid[0 : d.p.h, 0 : d.p.w]
+    X, Y = xx / T, yy / T
+    q = ((X - 29) / 23.5) ** 2 + ((Y - 21.5) / 16.4) ** 2 + 0.05 * np.sin(X * 0.7) + 0.05 * np.sin(Y * 0.9 + 1)
+    d.cat(q > 0.62)
+    d.bien(q > 1.0)
+    d.duong([(27.6, 14, 2.2, 22), (14, 21, 30, 2), (42.2, 12, 2, 10)])
+    d.van(27, 34.6, 3.4, 9, True)
+    d.nha("hai_dang", 43.2, 13, "hai_dang")
+    d.nha("nha_muoi", 16.4, 20.6, "nha_muoi")
+    for x, y in ((13, 27), (17.4, 27), (13, 30), (17.4, 30)):
+        d.dat("o_muoi", x, y, (52, 26))
+    d.dat("thuyen_do", 33.4, 42, (0, 0))
+    d.dat("ghe_dai", 33.4, 20.4)
+    d.dat("cot_den", 26.4, 20.4)
+    d.dat("cot_den", 31, 33.6)
+    d.dat("thung_chai", 22.6, 33.4)
+    d.dat("chai_luoi", 35.6, 33)
+    for x, y in ((49.4, 16), (47.6, 10.4), (38, 10), (9, 22)):
+        d.dat("da_to0" if int(x) % 2 else "da_to1", x, y)
+    for x, y in ((11, 16), (14.6, 12.4), (21, 9.6), (27, 8.4), (33.4, 9.4), (49, 24), (47, 29), (41.6, 32.4), (36.8, 29.4), (22.8, 30.4), (8.6, 26.4), (34, 14.6), (22.6, 14.4), (38.4, 25.6)):
+        d.dat("cay_dua", x, y)
+    d.rung(18, 11, 20, 8, 6, BUI, 3)
+    d.rung(30, 24, 12, 6, 4, BUI, 3)
+    d.rai(60, HOA, 14, 10, 30, 20)
+    d.diem(
+        ben=(28.7, 41, "len"),
+        ghe=(33.4, 21.2, "xuong"),
+        bai1=(22, 34),
+        bai2=(38, 34.4),
+        bai3=(48.6, 20.4, "phai"),
+        ruong_muoi=(15.2, 25.6, "xuong"),
+        mom=(45.6, 15.6, "phai"),
+        rung_dua=(28.7, 14.8),
+    )
+    d.vung["bien"] = [0, 0, 58, 46]
     return d
 
 

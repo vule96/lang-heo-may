@@ -1,0 +1,134 @@
+# Nàng Nguồn: thả quà xuống suối thì nàng hiện ra. Số tim đếm riêng như mọi người.
+
+@nguon_1 | nang_nguon 1 | rung! | |
+canh rung suoi+0,0
+nhac mo_dau
+ta suoi+0,1 len
+cho 30
+tieng vung_nuoc
+ke Món quà chìm xuống. Mặt nước khép lại. Rồi… mở ra.
+rung 6
+dat nang_nguon suoi+0,-1.6 xuong
+roi nuoc
+bong nang_nguon nhac
+noi nang_nguon vui Một người biết thả xuống nhẹ tay. Hiếm đấy. Người ta toàn ném.
+noi nang_nguon vui Ta giữ con suối này. Từ hồi chưa có làng, chưa có đường, chưa có ông trưởng làng nào tên Thuận.
+noi nang_nguon ngac Khoan. Cái trán ấy. Người là cháu của Lành?
+noi nang_nguon buon Rằm nào ông ấy cũng thả cho ta một nắm xôi gói lá, ngồi kể chuyện ruộng. Ta nghe, mà ta không trả lời. Tới lúc ta định trả lời thì ông ấy không ra nữa.
+chon Vậy từ giờ cháu kể tiếp. | Sao người không trả lời ông? | Xôi ông gói có ngon không?
+=1
+noi nang_nguon cuoi Được. Nhưng đừng xưng cháu. Ta ghét bị nhắc tuổi.
+tim nang_nguon 60
+=2
+noi nang_nguon buon Thần tiên hay nghĩ mình còn nhiều thời giờ. Đó là cái dở của chúng ta.
+tim nang_nguon 50
+=3
+noi nang_nguon cuoi Mặn. Bốn mươi năm không hôm nào vừa. Ta ăn hết.
+tim nang_nguon 60
+==
+noi nang_nguon vui Mỗi ngày một món thôi, đừng làm suối ta nghẽn. Ta thích hoa, thích quả ngọt. Đồ rỉ sét thì khỏi, dưới này ta có bốn mươi chiếc dép lẻ rồi.
+roi nuoc
+an nang_nguon
+tieng vung_nuoc
+ke Mặt nước phẳng như chưa từng có ai.
+
+@nguon_4 | nang_nguon 4 | rung! | |
+canh rung suoi+0,0
+ta suoi+0,1 len
+cho 20
+tieng vung_nuoc
+dat nang_nguon suoi+0,-1.6 xuong
+roi nuoc
+noi nang_nguon vui Ta có trò này. Người đánh rơi cái rìu này phải không?
+ke Nàng giơ lên một cái rìu vàng chóe.
+chon Không phải của tôi. | Đúng rồi, của tôi đấy! | Tôi có đánh rơi gì đâu.
+=1
+noi nang_nguon cuoi Ai cũng học thuộc câu đó rồi. Chán thật. Từ hồi có người in truyện ra là ta hết trò.
+tim nang_nguon 40
+=2
+noi nang_nguon ngac Ơ. Người đầu tiên trong hai trăm năm dám nói dối thẳng mặt ta.
+noi nang_nguon cuoi Rìu này bằng gỗ sơn. Cho người đấy. Đáng đời.
+tim nang_nguon 60
+=3
+noi nang_nguon vui …Ừ nhỉ. Ta quên thả cái rìu của người xuống trước.
+tim nang_nguon 50
+==
+noi nang_nguon vui Mấy hôm nay suối trong hơn. Cây hai bên bờ cũng biết người rồi. Lúc người tới, chúng im đi một chút để nghe.
+cho_do hat_hoa_lam 1
+noi nang_nguon ngai Hạt này không ai bán đâu. Gieo đi. Đừng nói với ai là ta cho. Ta có tiếng là khó tính.
+roi nuoc
+an nang_nguon
+
+@nguon_7 | nang_nguon 7 | rung! | |
+canh rung suoi+0,0
+gio 1850
+nhac dem
+ta suoi+0,1 len
+cho 20
+dat nang_nguon suoi+0,-1.6 xuong
+roi nuoc
+noi nang_nguon buon Hôm nay không có trò gì cả. Ngồi xuống đi.
+noi nang_nguon buon Người biết không, mỗi lần có người rời làng, ta quên mất một chữ. Hồi trước ta biết hết tên từng nhà. Giờ chỉ còn nhớ tiếng bước chân.
+noi nang_nguon vui Dạo này ta nhớ lại được vài chữ. "Dâu tây." "Khói bếp." "Con nghé." Chữ của người mang tới.
+chon Vậy tôi sẽ mang thêm chữ mỗi ngày. | Người nhớ tên tôi không? | Người có bao giờ muốn rời suối không?
+=1
+noi nang_nguon ngai Mỗi ngày một chữ. Đừng mang chữ "tạm biệt" nhé. Ta có sẵn rồi, có nhiều lắm.
+tim nang_nguon 60
+=2
+noi nang_nguon ngai {ten}. Hai mươi hai năm trước, có đứa bé ngã xuống suối này, khóc om sòm. Ông nội nó gọi mãi cái tên ấy. Ta đẩy nó vào bờ đấy.
+bong nang_nguon tim
+tim nang_nguon 70
+=3
+noi nang_nguon buon Suối thì đi đâu được? …Mà nước thì đi. Nước đi hết, tới tận biển. Chỉ có ta ở lại.
+noi nang_nguon ngai Chưa ai hỏi ta câu đó.
+tim nang_nguon 60
+==
+roi nuoc
+ke Nàng tan vào nước, chậm hơn mọi lần.
+
+@nguon_9 | nang_nguon 9 | rung! | |
+canh rung suoi+0,0
+ta suoi+0,1 len
+cho 20
+dat nang_nguon suoi+0,-1.6 xuong
+roi nuoc
+noi nang_nguon ngai Ta hỏi rừng, hỏi đá, hỏi con cá già nhất. Chúng nó cười ta. Con cá già bảo: "Thì lên bờ đi."
+noi nang_nguon vui Nhưng ta không thể cứ thế mà lên. Có lệ. Người trần muốn đón ta thì phải làm xong bảy việc. Lệ ấy ta đặt ra từ bảy trăm năm trước, lúc đang giận một người.
+noi nang_nguon ngai Giờ ta thấy hơi hối hận.
+chon Bảy việc gì, người nói đi. | Đặt ra được thì bỏ được mà. | Bảy trăm năm trước người giận ai?
+=1
+noi nang_nguon cuoi Nói rồi nhé. Ta ghi vào sổ cho người, trang cuối. Đừng có than.
+=2
+noi nang_nguon ngac Bỏ? Lệ của thần… Người đừng dụ ta. Ta suýt nghe theo rồi.
+=3
+noi nang_nguon gian Một ông vua. Ông ta định đắp đập ngăn suối để nuôi cá vàng. Cá vàng!
+==
+co viec_nguon 1
+noi nang_nguon ngai Xong việc thì mang tới đây một cơi trầu đỏ. Ta… chưa ăn trầu bao giờ. Nhưng ta biết nó nghĩa là gì.
+tim nang_nguon 30
+roi nuoc
+an nang_nguon
+ke Trong sổ người làng, trang của Nàng Nguồn, có thêm bảy dòng chữ ướt.
+
+@cau_hon_nang_nguon
+canh rung suoi+0,0
+gio 1800
+nhac mo_dau
+ta suoi+0,1 len
+cho 20
+dat nang_nguon suoi+0,-1.6 xuong
+roi nuoc
+ke Mình đặt cơi trầu đỏ lên tảng đá, giữa hai bên.
+noi nang_nguon ngac Bảy việc… Người làm hết rồi. Hết thật rồi. Bảy trăm năm, chưa ai làm quá việc thứ ba.
+noi nang_nguon ngai Ta lên bờ thì ta sẽ già đi, từng ngày một, như người. Suối thì chín đứa tí hon trông giúp được. Ta đã hỏi chúng nó. Chúng nó đòi bánh.
+cho 30
+noi nang_nguon cuoi Trước giờ ta ghét bị nhắc tuổi. Vậy mà tự nhiên ta lại muốn được già.
+di nang_nguon suoi+0.8,0.7
+ke Bàn chân nàng chạm đất. Cỏ dưới chân nở ra một vòng hoa nhỏ.
+bong nang_nguon tim
+noi nang_nguon ngai …Đất ấm nhỉ.
+roi hoa
+
+@the_nang_nguon
+noi nang_nguon ngai Ta giữ một con suối bảy trăm năm. Từ hôm nay ta giữ thêm một cái bếp. Bếp khó hơn, ta nghe nói thế.
+noi nang_nguon cuoi Nếu ta buồn, trời sẽ mưa. Người trồng ruộng thì cũng được lợi. Nhưng đừng cố ý.

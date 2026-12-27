@@ -1,0 +1,239 @@
+# Thư: trang số bảy, và người viết giấu tên.
+
+@thu_2 | thu_ 2 | thu_vien | 1130-1700 |
+canh thu_vien 8 8
+ta doc1+-1.6,1 phai
+dat thu_ quay+0,0 xuong
+cho 30
+tieng giay
+ke Một tờ giấy rơi ra từ quyển "Trị sâu bắp cải". Chữ viết tay, nhỏ và nghiêng, góc dưới đánh số bảy.
+ke "…Cô thủ thư ấy đếm bước chân của từng người. Người vội thì bảy bước, người buồn thì mười hai. Chỉ có một người bước chín bước rưỡi, vì tới bước cuối anh ta luôn quay lại."
+dat thu_ quay+2.6,1.4 phai
+bong thu_ mo_hoi
+noi thu_ ngac A! Cái đó… cái đó là… người ta kẹp quên!
+chon Trả lại, không hỏi gì. | Hay quá. Ai viết vậy em? | Cô thủ thư này giống em nhỉ.
+=1
+noi thu_ ngai Cảm ơn anh… Anh… đọc rồi ạ? Đọc tới đâu rồi ạ?
+tim thu_ 40
+=2
+noi thu_ ngai Dạ… một người. Ký tên là Kẻ Đọc Trộm. Em không biết là ai đâu. Hoàn toàn không biết ạ.
+bong thu_ mo_hoi
+tim thu_ 60
+=3
+noi thu_ ngac Không giống! Không giống chút nào ạ! Em đâu có đếm! …Anh vào chín bước rưỡi.
+tim thu_ 50
+==
+cho 20
+ke Thư ôm tờ giấy vào ngực, lùi lại, va vào kệ sách. Ba quyển rơi xuống. Cô cúi nhặt và làm rơi thêm hai quyển.
+noi thu_ ngai Nếu… nếu anh nhặt được trang số tám thì anh cũng… cứ đọc ạ.
+
+@thu_4 | thu_ 4 | lang_giua | 1700-1930 | -mua -vo
+canh lang_giua ho_sen+0,1
+ta ho_sen+-6,2 phai
+dat thu_ ho_sen+-0.6,-1.4 phai
+dat nhep ho_sen+-2.4,3.4 phai
+dat ri ho_sen+-1,3.8 trai
+dat to_ ho_sen+-3.4,4.2 phai
+cho 20
+ke Thư nấp sau bụi cây, ra hiệu cho mình cúi xuống.
+di ta ho_sen+-2.4,-1
+noi nhep vui "Ta là cô thủ thư! Ai trả sách trễ, ta biến thành… bắp cải!"
+noi ri cuoi "Aaaa! Bắp cải!"
+noi to_ vui Khoan, kết truyện sai rồi. Trong truyện, cô thủ thư đứng nhìn người ta đi mất. Hết.
+noi nhep gian Kết gì dở ẹc! Sao cổ không chạy theo?
+bong thu_ buon
+noi thu_ ngai (…Dở ẹc.)
+chon Trẻ con mà em, đừng để ý. | Anh cũng muốn biết: sao cô ấy không chạy theo? | Bật cười.
+=1
+noi thu_ vui (Không ạ. Trẻ con là độc giả khó tính nhất. Con bé nói đúng.)
+tim thu_ 30
+=2
+noi thu_ ngai (Vì… vì cô ấy đi giày vải, chạy sẽ ồn. Vì cô ấy sợ người ta quay lại thật thì không biết nói gì.)
+noi thu_ ngai (Em nghe kể vậy.)
+tim thu_ 70
+=3
+bong thu_ y
+noi thu_ cuoi (Anh cười em à? …Mà buồn cười thật. "Biến thành bắp cải". Em viết ba tháng không nghĩ ra được câu đó.)
+noi thu_ ngac (Ý em là… người ta viết!)
+tim thu_ 60
+==
+noi thu_ vui (Em sẽ về nói lại với người ta. Kết truyện… để người ta nghĩ thêm.)
+
+@thu_6 | thu_ 6 | thu_vien | 1130-1700 | -vo
+canh thu_vien 8 9
+ta cua+0,-1 len
+dat thu_ viet+0,0.6 phai
+dat phi quay+1.6,2 phai
+cho 20
+noi phi vui Thư của nhà in nhé cô giáo. Phong bì to. Chắc tin… À. Thôi, tôi đi đây.
+di& phi cua
+cho 60
+tieng giay
+ke Thư đọc xong, gấp lại, rồi xé. Xé rất ngay ngắn, làm bốn, làm tám.
+di ta viet+2.4,0.6
+quay ta trai
+noi thu_ buon "Truyện nhỏ quá, làng nhỏ quá, không ai cần đọc về một cô thủ thư." Người ta viết lịch sự lắm ạ. Có cả chữ trân trọng.
+noi thu_ buon Anh biết từ lâu rồi mà, đúng không? Kẻ Đọc Trộm là em.
+chon Nhặt từng mảnh giấy lên, xếp lại. | Nhà in ấy mù chữ rồi. | Vậy anh là người cần đọc đây.
+=1
+ke Mình ngồi xuống sàn, ghép từng mảnh. Một lúc sau có thêm hai bàn tay nữa cùng ghép.
+noi thu_ ngai …Anh ghép ngược chữ "trân trọng" rồi. Mà để vậy đi ạ. Trông hay hơn.
+tim thu_ 70
+=2
+noi thu_ cuoi Phì… Anh đừng nói thế. Người ta có gửi kèm cả con tem dán ngược mà.
+tim thu_ 50
+=3
+noi thu_ ngai Anh… Em viết trang nào anh cũng đọc à? Kể cả trang bị cà phê đổ?
+noi thu_ ngai Vậy… có một người. Một người là hơn không người nào nhiều lắm ạ.
+tim thu_ 70
+==
+noi thu_ vui Em sẽ viết lại. Lần này cô thủ thư chạy theo. Đi giày vải cũng chạy.
+
+@thu_8 | thu_ 8 | dinh_lang | 700-2000 | -vo
+canh dinh_lang 13 8
+ta khach+-6,3.4 len
+dat thu_ quay+0,0.4 xuong
+dat thay_nghien quay+2.4,0.4 trai
+dat ong_thuan goi1 phai
+dat ba_dong goi1+0,1.4 phai
+dat nhep goi3+0,1 len
+dat ri goi3+1.2,1 len
+dat man goi4+0,1.2 len
+dat ong_hao goi2 trai
+dat thien goi2+0,1.6 trai
+cho 30
+noi thay_nghien vui Nhà in tỉnh nhận truyện của làng ta! Nhưng có điều kiện: người viết phải ký tên thật. Nên hôm nay, tác giả đọc cho làng nghe trước.
+ke Cả đình quay lại nhìn nhau. Tác giả nào?
+bong thu_ mo_hoi
+noi thu_ ngai C… cô… cô thủ thư…
+noi ba_dong ngac Đọc lớn lên con!
+bong thu_ so
+ke Tờ giấy trong tay Thư run bần bật. Mắt cô chạy khắp gian đình, rồi dừng lại ở góc cuối, chỗ mình đứng.
+chon Gật đầu một cái. | Giơ lên trang số bảy. | Bước chín bước rưỡi lên phía trước.
+=1
+noi thu_ ngai …
+tim thu_ 40
+=2
+ke Trang giấy mình giữ từ hồi xuân. Góc dưới, số bảy, có vết cà phê.
+bong thu_ y
+tim thu_ 70
+=3
+di ta khach+-2,1.6
+quay ta len
+bong thu_ y
+tim thu_ 60
+==
+cho 30
+noi thu_ vui "Cô thủ thư ấy đếm bước chân của từng người…"
+toi
+cho 50
+sang
+noi thu_ vui "…và cô chạy theo. Giày vải chạy trên đường đất không ồn như cô tưởng. Hết."
+cho 40
+nhay nhep
+noi nhep cuoi Hay! Hay hơn bản cũ một trăm lần! Cô giáo viết hả? Cô giáo là Kẻ Đọc Trộm hả!
+noi ong_hao vui Hừm. Sách bán bao nhiêu một quyển? Có bớt không?
+noi thu_ cuoi Dạ… cháu ký tên cho ông, không tính thêm tiền ạ.
+co sach_in 1
+tim thu_ 30
+
+@thu_10 | thu_ 10 | lang_giua | 1800-2200 | -mua -vo
+canh lang_giua ho_sen+0,1
+gio 1930
+nhac dem
+ta ho_sen+-7,1.4 phai
+dat thu_ ho_sen+0,0.6 trai
+cho 40
+noi thu_ ngai Chín bước rưỡi… Em đếm rồi. Hôm nay anh không quay lại nữa.
+di ta ho_sen+-1.6,0.8
+ke Thư đưa cho mình quyển sách còn thơm mùi mực. Trang đầu có một dòng in riêng.
+ke "Gửi người nhặt được trang số bảy."
+noi thu_ ngai Em in hai trăm quyển. Một trăm chín mươi chín quyển là để bán.
+chon Vậy quyển này giá bao nhiêu? | Còn trang số tám? | Ôm quyển sách, không nói được gì.
+=1
+noi thu_ cuoi Quyển này… không bán. Nó có chủ từ trước khi viết xong rồi ạ.
+=2
+noi thu_ ngai Trang số tám em để trống. Em chưa biết viết tiếp thế nào. Em định… hỏi anh.
+=3
+noi thu_ cuoi Anh ôm nó như ôm bắp cải ấy.
+==
+cho 20
+noi thu_ ngai Em viết được hai trăm trang, mà câu này thì xóa đi viết lại từ đầu xuân. Để em đọc cho anh nghe. Em viết ra giấy rồi.
+tieng giay
+noi thu_ ngai "Em thương anh." …Hết. Có ba chữ thôi mà em dùng hết một lọ mực.
+chon Anh đọc lại cho em nghe nhé: "Anh thương em." | Câu ấy hay nhất cả quyển. | Nắm lấy bàn tay lem mực.
+=1
+bong thu_ tim
+noi thu_ ngac A… Anh đọc… đọc chậm thôi ạ. Em muốn đếm.
+=2
+bong thu_ tim
+noi thu_ ngai Độc giả của em… chỉ có một, mà khen đúng chỗ.
+=3
+bong thu_ tim
+noi thu_ ngai Mực này không rửa được đâu ạ. Anh dính rồi. Dính luôn.
+==
+roi hoa
+ke Đêm ấy hồ sen không có tiếng ếch. Chắc chúng cũng đang nghe đọc sách.
+cho_do sach_thu 1
+tim thu_ 20
+
+# ---- Thiện
+@thien_thu_1 | thien>thu_ 200 | thu_vien | 1500-1700 | -vo
+canh thu_vien 13 9
+ta cua+0,-0.8 len
+dat thien doc2 trai
+dat thu_ quay+2,1.6 phai
+cho 30
+ke Bác sĩ Thiện ngủ gục trên quyển "Cây thuốc phương Nam". Kính lệch hẳn một bên.
+di thu_ doc2+-1.4,1
+noi thu_ vui (Đêm qua có ba ca cảm. Sách này anh ấy mượn chín lần rồi, chưa qua nổi trang hai.)
+ke Thư đắp cái khăn len lên vai anh, rồi lật giúp anh sang trang ba.
+
+@thien_thu_2 | thien>thu_ 450 | phong_kham | 900-1600 | -vo
+canh phong_kham 7 7
+ta cua+0,-1 len
+dat thien quay xuong
+dat thu_ khach len
+cho 30
+noi thu_ ngai Em bị… hay hồi hộp ạ. Lúc nói chuyện với người lạ. Có thuốc không anh?
+noi thien vui Có. Ngày một câu chào, sau bữa ăn. Tăng liều dần.
+noi thu_ cuoi Thuốc gì mà lạ…
+noi thien ngai Tôi cũng đang uống. Uống từ ngày cô về làng. Chưa đỡ.
+bong thu_ than
+
+@thien_thu_3 | thien>thu_ 700 | lang_giua | 1900-2130 | -mua -vo
+canh lang_giua ho_sen+2,3
+gio 1945
+ta ho_sen+-5,2 phai
+dat thien ho_sen2+0,0 len
+dat thu_ ho_sen2+1.4,0.2 trai
+cho 30
+noi thu_ vui "…và đêm ấy, người thầy thuốc ngủ một giấc không ai gọi dậy." Hết ạ.
+noi thien vui …
+noi thu_ ngai Anh Thiện? Anh ngủ rồi ạ?
+noi thien ngai Chưa. Lần đầu tiên nghe hết một truyện. Tôi thức… để nghe.
+ke Thư gấp cuốn sổ, ngồi lại thêm một lúc. Trên mặt hồ có hai cái bóng đeo kính.
+
+@thien_thu_rut | thu_ 8 | phong_kham | 900-1600 | canh:thu_8 -vo
+canh phong_kham 6 6
+ta khach len
+dat thien quay xuong
+cho 20
+noi thien vui Cậu khám gì? …Không khám à. Vậy ngồi đi.
+noi thien buon Hôm Thư đọc ở đình, tôi đếm mạch cho cô ấy bằng mắt. Một trăm bốn mươi. Nhìn thấy cậu thì xuống còn tám mươi.
+noi thien vui Thầy thuốc mà, nhìn là biết. Tôi kê đơn hai năm không xuống được nhịp nào.
+chon Anh nên ngủ một giấc. | Cảm ơn anh đã chăm cô ấy. | Anh có buồn không?
+=1
+noi thien cuoi Câu này tôi dặn cả làng, giờ mới có người dặn lại. Ừ. Tối nay ngủ sớm.
+=2
+noi thien vui Từ giờ tới lượt cậu. Cô ấy hay quên ăn trưa. Ghi vào đi, tôi không kê lần hai.
+=3
+noi thien vui Có. Nhưng không phải bệnh. Khỏi cần thuốc.
+==
+cho_do thuoc_bo 3
+tim thien 80
+co rut:thu_ 1
+
+@cuoi_thien_thu_ | | | |
+noi thu_ cuoi Hôm nay anh ấy ngủ đủ tám tiếng ạ. Em viết vào nhật ký rồi. Gạch chân hai lần.
+noi thien cuoi Bệnh hồi hộp thì… hai chúng tôi quyết định không chữa nữa.

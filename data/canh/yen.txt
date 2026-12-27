@@ -1,0 +1,224 @@
+# Yến: chiếc Én Biển và người mẹ chưa về.
+
+@yen_2 | yen 2 | ben_thuyen | 1330-1800 | -mua
+canh ben_thuyen bai1+0,1
+ta bai1+-6,1 phai
+dat yen bai1+0,0.4 trai
+dat cua bai1+1.6,1 trai
+cho 20
+noi yen vui Ê anh nông trại! Dám thi hông? Từ đây ra cái phao kia rồi vô. Ai thua thì bao dưa hấu!
+noi cua cuoi Chị em chưa thua ai hết á! Trừ con cá heo!
+chon Thi thì thi! | Anh bơi như cục đá. | Thi nín thở đi, trên bờ.
+=1
+di ta bai1+-3,2.6
+tieng vung_nuoc
+toi
+cho 50
+sang
+ke Mình tới phao thì Yến đã lên bờ, vắt khô tóc, ăn hết nửa quả dưa.
+noi yen cuoi Mà anh hổng có quay đầu nửa chừng! Được! Dân bến mình ghét nhứt người quay đầu.
+tim yen 60
+=2
+noi yen cuoi Cục đá mà biết mình là cục đá là khôn rồi! Để em dạy cho. Bữa sau. Nổi được đã rồi tính.
+tim yen 40
+=3
+ke Một phút. Hai phút. Cua đếm to tới mức chim bay hết.
+noi yen ngac Phù…! Trời, anh mặt tím ngắt luôn mà còn ráng! Khùng hết sức!
+noi yen cuoi Hai phút mười! Thua em có bốn giây! Khá!
+tim yen 60
+==
+noi cua vui Anh ơi, dưa em ăn được hông? Em làm trọng tài mà.
+cho_do vo_so 3
+
+@yen_4 | yen 4 | ben_thuyen | 1600-1930 | nang -vo
+canh ben_thuyen bai1+0,0.4
+gio 1740
+ta bai1+5,1.4 trai
+dat yen bai1+0,0.6 xuong
+cho 30
+ke Yến ngồi xổm trên cát, giơ một cái la bàn đồng về phía mặt trời.
+noi yen vui Nó hư rồi. Kim lúc nào cũng chỉ hướng đông nam. Em đem hỏi chú Đe, chú nói sửa được. Em hổng cho sửa.
+di ta bai1+1.6,0.8
+quay ta trai
+noi yen buon Của má em. Má lái chiếc Én Biển. Mười hai năm trước má ra khơi hướng đông nam, trời trong veo à. Rồi thôi.
+noi yen buon Người ta nói má chết rồi. Ba em thì hổng nói gì. Ổng chỉ ngày nào cũng ra mũi cầu ngồi.
+chon Ngồi xuống cạnh em, nhìn về phía đông nam. | Kể anh nghe về má đi. | Chắc má em lái giỏi lắm.
+=1
+ke Hai người nhìn biển rất lâu. Chẳng có gì ngoài đó, mà cũng không ai thấy phí thời giờ.
+noi yen ngai Người ta hay nói "đừng buồn nữa". Anh hổng nói. Cảm ơn nha.
+tim yen 70
+=2
+noi yen cuoi Má cười lớn lắm! Ngồi trong nhà cũng nghe má cười ngoài mũi cầu. Má nấu ăn dở ẹc, toàn cho muối hai lần!
+noi yen ngai Lâu rồi hổng ai hỏi má sống sao. Ai cũng hỏi má mất sao.
+tim yen 70
+=3
+noi yen cuoi Giỏi nhứt xứ! Bão cấp mấy cũng về. …Cho nên em mới hổng hiểu.
+tim yen 50
+==
+noi yen vui Em tập lặn sâu là vì vậy đó. Mò ngọc trai chỉ là tiện tay thôi.
+cho_do ngoc_trai 1
+
+@yen_6 | yen 6 | ben_thuyen | 600-1100 | -vo -mua
+canh ben_thuyen mui_cau2+0,-0.4
+ta mui_cau2+-6,0 phai
+dat yen mui_cau2+0,0 phai
+cho 20
+noi yen ngac Anh! Anh coi nè! Sáng nay nó mắc vô lưới của Lộng!
+ke Một miếng ván đen sì, đầy hà bám. Cạo lớp hà ra thì thấy hình khắc: một con én xòe cánh.
+noi yen gian Ván mũi thuyền! Của Én Biển! Lộng nói vớt được ở bãi đá ngầm. Em ra đó. Ra liền bây giờ!
+ke Ngoài kia mây đen đã kéo tới nửa trời. Sóng bắt đầu bạc đầu.
+chon Không được, sóng lớn lắm! Đợi hết gió đã. | Anh đi với em. | Đưa anh sợi dây. Anh buộc em vào cột.
+=1
+noi yen gian Mười hai năm em đợi rồi! Anh biết mười hai năm là bao nhiêu ngày hông!
+noi yen buon …Bốn ngàn ba trăm mấy chục ngày. Thêm một ngày nữa thôi. Ừ. Một ngày. Đợi hết gió.
+tim yen 60
+=2
+noi yen ngac Anh bơi như… Anh ra đó là chết đó, biết hông!
+cho 30
+noi yen buon …Biết mà vẫn nói đi. Vậy thì em hổng ra nữa. Em hổng muốn ai ngồi mũi cầu đợi em hết.
+tim yen 70
+=3
+noi yen ngac Buộc… cái gì? Anh dám?
+noi yen cuoi Phì. Trời đất ơi, nhìn cái mặt anh nghiêm dữ thần! Rồi, rồi. Em ở lại. Cất sợi dây đi.
+tim yen 60
+==
+rung 10
+tieng sam
+noi yen vui Mà lạ ha. Mười hai năm em chỉ thấy biển lấy đi. Bữa nay nó trả lại một miếng.
+
+@yen_8 | yen 8 | nha_chai | 700-1500 | -vo
+canh nha_chai 8 6
+ta cua+0,-1 len
+dat yen ghe1+-0.6,0 phai
+dat ong_chai quay+0,0 xuong
+dat chu_luoi khach+0.6,0.6 len
+dat long khach+2,1.2 len
+cho 20
+ke Trên bàn là một quả chuông tàu nhỏ, xanh rêu. Yến lặn lên sáng nay, từ bãi đá ngầm.
+noi yen buon Ba. Chuông Én Biển nằm trong khe đá, dây buộc rất kỹ. Hổng phải tàu tự chìm. Có người cột nó lại. Ba biết gì mà ba giấu con?
+cho 40
+noi ong_chai buon …Mẹ con dặn. Đợi con đủ lớn để không đi theo bà ấy.
+noi chu_luoi buon Để tôi nói, anh Chài. Đêm đó không có trời trong. Bốn chiếc thuyền kẹt ở bãi đá, trong đó có tôi, có cha thằng Lộng.
+noi chu_luoi buon Bà ấy ra một mình. Kéo từng chiếc một. Chiếc thứ tư ra tới nơi thì Én Biển hết sức. Bà ấy cột chuông lại cho nó kêu, để tụi tôi nghe tiếng mà tránh đá.
+bong yen le
+noi long buon Cha tôi về được là nhờ tiếng chuông đó. Mười hai năm nay nhà tôi không dám nhìn mặt Yến.
+chon Nắm vai Yến. | Mẹ em về bờ rồi. Bốn lần. | Rung quả chuông một tiếng.
+=1
+noi yen buon Buông ra, em… Khoan. Đừng buông.
+tim yen 60
+=2
+noi yen buon Bốn lần… Ừ. Má về bốn lần mà em có một mình ngồi đếm thiếu.
+tim yen 80
+=3
+tieng chuong
+ke Tiếng chuông nhỏ mà trong. Ông Chài nhắm mắt lại. Mười hai năm, đây là lần đầu ông nghe lại nó.
+tim yen 70
+==
+di chu_luoi khach+-1.4,0.4
+noi chu_luoi buon Yến. Chú cảm ơn mẹ con. Chú xin lỗi con.
+noi yen buon …
+noi yen cuoi Má cho muối hai lần, mà cứu người cũng cứu tới bốn lần. Đúng là má em, cái gì cũng quá tay.
+co chuong_en 1
+tim yen 30
+
+@yen_10 | yen 10 | ben_thuyen | 1700-2200 | nang -vo
+canh ben_thuyen cau_tau+0,1
+gio 1810
+ta cau_tau+0,-5 xuong
+dat yen cau_tau+2,2.6 trai
+cho 20
+ke Bên cầu tàu có chiếc thuyền mới sơn đỏ. Mũi thuyền khắc con én nhỏ, bên cạnh treo quả chuông đã đánh sáng.
+noi yen cuoi Én Nhỏ! Cả bến đóng cho em. Chú Lưới vá buồm, Lộng đẽo mái chèo, ba em… ổng sơn. Sơn lem hết tay áo.
+di ta cau_tau+0.4,2.6
+quay ta phai
+noi yen vui Thuyền mới ra khơi lần đầu phải có hai người. Một người lái, một người kéo buồm. Lệ của má.
+noi yen ngai Kéo buồm thì ai kéo hổng được. Mà em… em hỏi anh trước.
+chon Kéo hướng nào, thuyền trưởng? | Anh vẫn bơi như cục đá đấy. | Nhảy luôn xuống thuyền.
+=1
+bong yen tim
+noi yen cuoi Hướng nào cũng được, miễn chiều về! Từ giờ em đi là em về. Có người đợi thì phải về chớ.
+=2
+bong yen tim
+noi yen cuoi Biết rồi! Cho nên em mới phải lái cho vững! Anh mà té là em nhảy theo liền!
+=3
+rung 8
+bong yen tim
+noi yen ngac Á! Nghiêng! Nghiêng! Trời đất, chưa hô mà nhảy!
+==
+noi yen ngai Em hổng biết nói văn hoa. Biển rộng vậy mà đi đâu em cũng ngó vô bờ coi có thấy cái nón của anh hông.
+noi yen ngai Thương thì nói thương. Em thương anh. Dám đi với em tới già hông?
+chon Dám. | Dám, nhưng em nấu ăn thì anh nêm muối. | Rung chuông trả lời.
+=1
+noi yen cuoi Nói lẹ dữ! Hổng cho rút lại à nha!
+=2
+noi yen cuoi Trời! Má mà nghe chắc má cười rung cả bến!
+=3
+tieng chuong
+noi yen cuoi Một tiếng là dám, hai tiếng là hổng dám. Một tiếng! Em nghe rõ một tiếng!
+==
+roi hoa
+ke Mũi cầu chiều nay trống. Lần đầu tiên ông Chài không ra ngồi đợi ai.
+tim yen 20
+
+# ---- Lộng
+@long_yen_1 | long>yen 200 | ben_thuyen | 830-1200 | -mua -vo
+canh ben_thuyen bai2+0,0.4
+ta bai2+-7,1 phai
+dat long bai2+0,0.4 trai
+dat yen bai2+-2.2,0.8 phai
+cho 20
+noi long vui Tôi bắt được mười hai con mực. Cô mấy con?
+noi yen cuoi Mười ba!
+noi long gian Hôm qua cô nói mười hai thì tôi mười một! Cô canh số của tôi hả?
+noi yen vui Ông hét to quá mà, cả bến nghe!
+ke Lộng quay đi, nén cười. Trong giỏ anh còn một con mực thứ mười ba, giấu dưới đám rong.
+
+@long_yen_2 | long>yen 450 | ben_thuyen | 1330-1730 | nang -vo
+canh ben_thuyen bai1+0,0.4
+ta bai1+-7,1.4 phai
+dat long bai1+0,0.6 phai
+dat cua bai1+1.6,1 trai
+cho 20
+noi cua vui Anh Lộng thương chị em hả?
+bong long mo_hoi
+noi long gian Ai nói! …Nhỏ xíu mà hỏi bậy!
+noi cua vui Anh cho em mười con ốc thì em hổng nói.
+noi long ngai …Hai mươi con. Mà nín luôn tới tết.
+ke Cua giơ hai tay đầy ốc, chạy mất. Chưa tới nửa bến đã nghe nó la: "Chị Yến ơiiii!"
+
+@long_yen_3 | long>yen 700 | ben_thuyen | 1800-2110 | -mua -vo
+canh ben_thuyen mui_cau+0,-0.4
+gio 1900
+ta cau_tau+0,-6 xuong
+dat yen mui_cau xuong
+dat long mui_cau+2,0 trai
+cho 20
+noi long buon Cha tôi sống được là nhờ mẹ cô. Tôi không dám nói thương cô. Nghe như trả nợ.
+noi yen vui Ông mà trả nợ bằng cách cãi lộn mỗi ngày thì ông trả lâu dữ à.
+noi long ngai …Vậy tính lãi luôn được không?
+ke Yến đá nước vào người anh. Anh không né.
+
+@long_yen_rut | yen 8 | ben_thuyen | 800-1600 | canh:yen_8 -vo
+canh ben_thuyen cau_nho+0,-1
+ta cau_nho+0,-6 xuong
+dat long cau_nho len
+cho 20
+noi long vui Này. Bơi thi không?
+chon Bơi. | Tôi chìm mất. | Có gì nói luôn đi.
+=1
+tieng vung_nuoc
+noi long cuoi Cậu bơi tệ kinh khủng. Mà cậu không quay đầu. Tôi hiểu sao cô ấy chọn rồi.
+=2
+noi long cuoi Ha! Thật thà. Nói vậy với Yến chưa? Nói rồi à. Thảo nào.
+=3
+noi long vui Ừ. Cậu cũng không vòng vo nhỉ. Hai người hợp nhau thật.
+==
+noi long buon Tôi nợ nhà cô ấy một mạng người. Cứ tưởng phải thương cô ấy cả đời mới trả xong. Hóa ra cô ấy chỉ cần nghe sự thật.
+noi long vui Cậu cầm lấy. Tôi mò cả mùa đấy. Làm cho cô ấy cái vòng.
+cho_do ngoc_trai 3
+tim long 80
+co rut:yen 1
+
+@cuoi_long_yen | | | |
+noi yen cuoi Ảnh thua em mười ba trận bơi, thắng đúng một câu. Mà câu đó ăn hết!
+noi long cuoi Nợ cũ xí xóa. Nợ mới trả cả đời.

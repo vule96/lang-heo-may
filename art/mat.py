@@ -122,6 +122,7 @@ SKIN = dict(
     ngam=("#eeb484", "#d08c5e", "#a8643f"),
     rang=("#dc9a66", "#b87446", "#8c5030"),
     nhot=("#fff0dc", "#f4cdb4", "#d89c86"),
+    suoi=("#f4fff6", "#c8ecdc", "#8cc4bc"),
 )
 HAIR = dict(
     den=("#7a5a72", "#46304a", "#2c1c34"),
@@ -131,6 +132,7 @@ HAIR = dict(
     muoi=("#c8c0cc", "#8a8296", "#5c5468"),
     hung=("#f0a060", "#c8683a", "#8c3e2a"),
     cham=("#8a90c8", "#4c4a80", "#2e2a56"),
+    suoi=("#c8f6f0", "#66c4d4", "#347c9c"),
 )
 FACE = dict(
     xoan="M31,40 L30.5,57 Q31,67 40,74.5 Q48,80 53,80 Q59,79.5 65,72 Q71,65 71.5,56 L71,40 Q70,22 51,21 Q32,22 31,40 Z",
@@ -154,6 +156,7 @@ IRIS = dict(
     tim=("#6a4a9c", "#b894e8"),
     hophach=("#b8702c", "#ffc858"),
     xam=("#5c6478", "#a8b4c8"),
+    suoi=("#1f7c8c", "#8cf4dc"),
 )
 
 

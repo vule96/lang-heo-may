@@ -1,0 +1,222 @@
+# Chàm: màu xanh mẹ để lại.
+
+@cham_2 | cham 2 | rung | 1700-2130 | -mua
+canh rung suoi+0,1
+ta suoi+6,1.4 trai
+dat cham suoi+0,0.2 len
+cho 30
+ke Một tấm vải dài trôi dọc bờ suối, kéo theo một vệt mực xanh.
+noi cham vui Đứng yên đó. Anh giẫm lên bóng của tấm vải rồi.
+chon Đứng yên như tượng. | Nhặt giúp đầu tấm vải đang trôi. | "Bóng mà cũng giẫm được à?"
+=1
+ke Một lúc. Rồi một lúc nữa. Chân bắt đầu tê.
+noi cham cuoi Em nói đùa thôi. Không ngờ anh đứng thật. Bốn phút rồi đấy.
+tim cham 60
+=2
+di ta suoi+1.8,0.6
+tieng vung_nuoc
+ke Nước lạnh ngắt. Khi giơ tay lên, cả hai bàn tay mình xanh lè tới cổ tay.
+noi cham vui Chàm tươi. Ba ngày mới phai. Chào mừng anh vào nghề.
+tim cham 60
+=3
+noi cham vui Giẫm được chứ. Anh giẫm nãy giờ, nó có kêu đâu mà anh biết.
+tim cham 50
+==
+cho 20
+noi cham vui Người ta hay hỏi nhuộm có khó không. Nhuộm không khó. Khó là biết lúc nào thì dừng.
+noi cham ngai Anh đi nhẹ chân đấy. Chỗ này ít người đi nhẹ.
+
+@cham_4 | cham 4 | nha_det | 1200-1700 | -vo
+canh nha_det 8 7
+ta khach+0,0.4 len
+dat cham det1+0,0.4 xuong
+dat ba_to to+0,0.4 xuong
+cho 30
+ke Trên tường treo bốn mươi mốt miếng vải nhỏ. Đều là màu xanh. Không miếng nào giống miếng nào.
+noi cham vui Bốn mươi mốt lần sai. Em treo lên cho khỏi sai lại.
+noi cham buon Mẹ em có một màu chàm. Nhìn gần thì đen, giơ ra nắng thì xanh như trong chính nó có đèn. Mẹ mất, không kịp dặn cách pha.
+noi cham vui Anh nhìn thử xem. Miếng nào anh thấy gần nhất?
+chon Miếng thứ chín. Nhìn nó lâu thấy buồn. | Miếng thứ bốn mươi mốt. Vì nó là miếng mới nhất. | Anh mù màu xanh, miếng nào cũng đẹp.
+=1
+noi cham ngac …
+noi cham buon Miếng ấy em làm hôm giỗ đầu của mẹ. Em có nói với ai đâu.
+tim cham 70
+=2
+noi cham vui Hừm. Người ta hay chọn cái đẹp. Anh chọn cái đang đi tới. Lạ nhỉ.
+tim cham 60
+=3
+noi cham cuoi Ít ra anh thật. Anh Họa đứng đây nửa tiếng, nói mười hai chữ khó, chẳng chữ nào là màu.
+tim cham 50
+==
+noi ba_to vui Nó nhuộm từ năm mười bốn. Tôi già rồi, chỉ kéo tơ được thôi, mắt không phân nổi đen với xanh nữa.
+noi cham ngai Miếng bốn mươi hai… hôm nào em pha, anh tới xem nhé. Đừng nói gì cả. Chỉ xem thôi.
+
+@cham_6 | cham 6 | rung | 1800-2300 | -mua -vo
+canh rung suoi+0,1
+gio 2010
+nhac dem
+ta suoi+6,2 trai
+dat cham suoi+0,0.6 len
+cho 40
+ke Rừng tối om. Chỉ có tiếng nước, và Chàm ngồi bên suối với một cái chậu không.
+noi cham vui Suỵt. Anh ngồi xuống. Đợi.
+di ta suoi+1.8,0.8
+cho 40
+roi dom
+ke Một đốm sáng. Ba đốm. Rồi cả bờ suối thở ra ánh đèn.
+noi cham ngai Mẹ hay kể: "Màu này phải nhuộm bằng nước có trăng." Em múc đủ mười hai đêm rằm rồi. Vẫn ra xanh thường.
+noi cham buon Có khi mẹ nói cho đẹp thôi. Người lớn hay vậy. Còn em thì cứ đi múc trăng.
+chon Vậy anh múc cùng em. | Múc trăng thì phải múc lúc nó tròn trong chậu. | Mẹ em có nói dối bao giờ không?
+=1
+tieng muc_nuoc
+ke Hai người, một cái chậu. Mặt nước rung lên rồi lặng, trong đó có nửa vầng trăng và hai cái bóng.
+noi cham ngai Mười hai đêm trước em múc một mình. Đêm nay trong chậu… đông hơn.
+tim cham 80
+=2
+noi cham cuoi Anh nói nghe như thầy cúng. Mà… để em nhích cái chậu qua bên này. Ừ. Tròn rồi.
+tim cham 60
+=3
+noi cham vui Có. Mẹ bảo cá chép kho ngon. Mẹ kho dở lắm.
+noi cham ngai Nhưng chuyện màu thì mẹ chưa sai lần nào.
+tim cham 60
+==
+noi cham ngai Đêm nay em không vội về nữa.
+
+@cham_8 | cham 8 | nha_det | 1000-1700 | -vo
+canh nha_det 9 7
+ta khach+1,0.4 len
+dat ba_to to+0,0.6 trai
+dat cham det1+0.6,0.6 phai
+dat co_lua may trai
+cho 20
+noi co_lua ngac Chàm ơi, cô tháo cái áo cũ của mẹ con ra sửa, thấy trong gấu áo có thêu cái gì này!
+di co_lua det1+2.6,1.2
+ke Mặt trong gấu áo thêu một hàng hoa nhỏ xíu, năm cánh, chỉ màu xanh. Dưới mỗi bông là một dấu lửa. Ba bông, ba dấu lửa, một vầng trăng.
+noi cham ngac Hoa lam… Hoa lam ngâm ba nước, đun ba lần, để nguội dưới trăng. Mẹ thêu. Mẹ không viết được chữ nên mẹ thêu!
+noi ba_to buon Con bé ấy… Nó ngồi thêu suốt tháng cuối. Mẹ hỏi thêu gì, nó cười bảo: "Con thêu lời nhắn."
+bong cham le
+noi cham buon Con mặc cái áo này bốn mùa đông. Con mặc lời nhắn của mẹ bốn mùa đông mà không biết.
+chon Vậy mẹ em ôm em suốt bốn mùa đông. | Để anh đi tìm hoa lam. | Đứng yên, không nói gì cả.
+=1
+noi cham buon …Anh đừng nói thế. Em đang cố không khóc.
+noi cham cuoi Hỏng rồi. Nước mắt mà rơi vào thuốc nhuộm là lệch màu đấy.
+tim cham 80
+=2
+noi cham vui Hoa lam mọc chỗ có nàng tiên suối ở, người ta nói thế. Em có ba bông ép khô, để dành từ năm nảo năm nao.
+noi cham ngai Đủ. Vừa đúng ba bông.
+tim cham 60
+=3
+ke Chàm nhìn sang. Mình đứng yên, đúng như đã hứa hôm nào.
+noi cham ngai Anh nhớ lời em dặn.
+tim cham 70
+==
+toi
+cho 60
+sang
+ke Miếng vải thứ bốn mươi hai. Nhìn gần thì đen. Chàm bước ra cửa, giơ lên nắng.
+tieng tim_ra
+roi sao
+ke Xanh. Xanh như trong chính nó có đèn.
+noi cham cuoi Mẹ ơi. Con ra màu rồi.
+co mau_me 1
+tim cham 30
+
+@cham_10 | cham 10 | nui | 1600-2100 | -mua -vo
+canh nui dinh_nui+-1,0
+gio 1750
+ta dinh_nui+-6,1 phai
+dat cham dinh_nui+0,0.4 xuong
+cho 40
+noi cham vui Từ đây nhìn xuống, làng mình có đủ màu. Mái ngói đỏ, đồi chè xanh, biển kia thì chiều nào cũng khác.
+di ta dinh_nui+-1.8,0.6
+quay ta phai
+ke Chàm tháo cái khăn trên cổ, quàng sang cho mình. Vải mát như nước.
+noi cham ngai Nhuộm bằng nồi cuối cùng còn sót lại của hoa lam ấy. Đủ đúng một cái khăn.
+noi cham vui Người ta trả em cả lạng bạc. Em bảo hết rồi. Hết thật.
+chon Đẹp quá. Sao em không giữ lại? | Vậy anh phải trả em cái gì? | Quàng lại nửa cái khăn cho em.
+=1
+noi cham ngai Em giữ chứ. Em giữ người quàng nó.
+=2
+noi cham cuoi Trả bằng cách đừng giặt với áo trắng.
+noi cham ngai …Và đừng quàng nó đi xa quá.
+=3
+bong cham tim
+noi cham ngai Khăn này không đủ dài cho hai người. Phải đứng gần thôi. Gần nữa.
+==
+bong cham tim
+noi cham ngai Em nói ít, nên em nói một lần. Màu khác thì nhiều nắng sẽ phai. Màu này càng nắng càng xanh. Em thương anh kiểu đó.
+chon Anh cũng thương em. | Anh biết lúc nào thì dừng rồi. Là ở đây. | Vậy mình phơi nắng tới già nhé.
+=1
+noi cham cuoi Em biết. Tai anh đỏ từ lúc leo dốc.
+=2
+noi cham ngac …Anh lấy câu của em.
+noi cham cuoi Thôi được. Cho anh luôn.
+=3
+noi cham cuoi Vâng. Già thì phơi ở hiên, đỡ phải leo núi.
+==
+roi hoa
+ke Nắng cuối ngày rọi qua cái khăn. Xanh như trong chính nó có đèn.
+cho_do khan_cham 1
+tim cham 20
+
+# ---- Họa
+@hoa_si_cham_1 | hoa_si>cham 200 | lang_giua | 930-1300 | -mua -vo
+canh lang_giua ho_sen2+0,0
+ta ho_sen2+-7,0.6 phai
+dat hoa_si ho_sen2+0,0 len
+dat cham ho_sen2+2.2,0.2 trai
+cho 20
+noi hoa_si vui Mặt hồ là một nỗi cô đơn có gợn sóng. Tôi vẽ nỗi cô đơn ấy.
+noi cham vui Anh vẽ con vịt.
+noi hoa_si ngac Đây là hoàng hôn!
+noi cham vui Hoàng hôn có mỏ.
+ke Họa nhìn lại bức tranh rất lâu. Rồi anh vẽ thêm cho hoàng hôn hai cái chân.
+
+@hoa_si_cham_2 | hoa_si>cham 450 | nha_det | 1000-1700 | -vo
+canh nha_det 7 8
+ta cua+0,-0.8 len
+dat hoa_si khach+0,0 len
+dat cham quay+0,0 xuong
+cho 20
+noi hoa_si ngai Tôi muốn mua màu xanh này. Cho bầu trời.
+noi cham vui Đây là nước rửa chậu.
+noi hoa_si vui Chính nó. Cả tháng nay tôi pha không ra màu trời lúc sáu giờ sáng. Hóa ra nó ở trong chậu rửa của cô.
+bong cham y
+noi cham vui …Anh lấy đi. Khỏi trả tiền. Lần đầu có người nhìn thấy nó.
+
+@hoa_si_cham_3 | hoa_si>cham 700 | quan_ba_noi | 1700-2030 | -vo
+canh quan_ba_noi 15 8
+gio 1830
+ta ban5+0,0 phai
+dat hoa_si ve+0,0 xuong
+dat cham ve+-2,1 phai
+cho 20
+noi hoa_si vui Triển lãm trên tỉnh nhận tranh tôi rồi. Một bức. Bức này.
+ke Trong tranh có một người quay lưng, đứng bên suối, giữa rất nhiều màu xanh. Không có mỏ.
+noi cham ngai Anh vẽ lưng em.
+noi hoa_si ngai Tôi vẽ bốn mươi mốt lần mới dám. Mặt thì… tôi đợi cô quay lại.
+ke Chàm đứng trước bức tranh thật lâu. Rồi cô quay lại.
+
+@hoa_si_cham_rut | cham 8 | quan_ba_noi | 1000-2030 | canh:cham_8 -vo
+canh quan_ba_noi 14 9
+ta cua+1,-2 phai
+dat hoa_si ban6 phai
+cho 20
+noi hoa_si vui Ngồi đi. Tôi mời. Hôm nay tôi bán được một bức: "Hoàng hôn số bảy". Chú Ba Nồi mua, treo trong bếp, bảo giống con cá kho.
+noi hoa_si buon Cậu thấy màu xanh ấy rồi chứ? Màu của mẹ Chàm. Cả đời tôi đi tìm một màu như thế. Vậy mà hôm cô ấy giơ nó lên nắng, tôi lại nhìn xem cô ấy đang nhìn ai.
+chon Anh vẽ lại cảnh ấy đi. | Xin lỗi anh. | Anh nhìn thấy gì?
+=1
+noi hoa_si cuoi Vẽ rồi. Có cả cậu, đứng ở góc, trông như cái cột.
+=2
+noi hoa_si vui Đừng. Họa sĩ mà không thất tình thì chỉ là người mua nhiều sơn.
+=3
+noi hoa_si vui Nhìn thấy cậu đứng yên. Tôi thì lúc nào cũng nói. Tôi hiểu ngay.
+==
+ke Họa cuộn một bức tranh nhỏ, đưa cho mình. Người trong tranh lần này quay mặt lại, và đang cười.
+cho_do tranh_hoa 1
+tim hoa_si 80
+co rut:cham 1
+
+@cuoi_hoa_si_cham | | | |
+noi cham cuoi Anh ấy tự vẽ thiệp mời. Bà con hỏi sao trên thiệp có hai con vịt.
+noi hoa_si cuoi Là đôi uyên ương!

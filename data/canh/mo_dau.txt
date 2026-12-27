@@ -1,4 +1,5 @@
-# Mở đầu. Lệnh từng dòng, giải thích ở internal/scene/cut.go
+# Mỗi cảnh bắt đầu bằng một dòng @mã. Lệnh từng dòng, giải thích ở internal/scene/cut.go
+@mo_dau
 toi
 nhac mo_dau
 canh nong_trai 26 15

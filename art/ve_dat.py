@@ -354,6 +354,13 @@ class Dat:
             ):
                 s.dat(kinds[int(s.r.integers(len(kinds)))], a, b, (0, 0) if not chan else None)
 
+    def don(s, x, y, w, h):
+        """Take the trees out of a rectangle where something will be built later."""
+        X, Y, X1, Y1 = x * T, y * T, (x + w) * T, (y + h) * T
+        for q in [q for q in s.vat if q[0].startswith(("cay_", "bui", "da", "co")) and q[1] < X1 and q[1] + q[3] > X and q[2] + q[4] > Y and q[2] < Y1]:
+            s.vat.remove(q)
+            s.mo(q[1] + q[3] / 2 - 6, q[2] + q[4] - 8, 12, 8)
+
     def che(s, q):
         return any(
             q[1] + 2 < x < q[1] + q[3] - 2 and q[2] < y - 6 and y < q[2] + q[4] - 2 for x, y, _ in s.cho.values()

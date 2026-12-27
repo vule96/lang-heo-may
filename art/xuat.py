@@ -10,11 +10,13 @@ import mon
 import do_moi
 import ham
 import nha_minh
+import lang_moi
 import thu
 import ve_dat
 import nguoi
 import pixfont as pf
 from ca_lang import spec
+from bien_dang import bien_dang
 from chan_dung import bust
 from ve_dat import luu_png
 
@@ -49,6 +51,8 @@ for n, a in do_moi.CHUONG.items():
     A["p/" + n] = a
 for n, a in do_moi.CONG.items():
     A["v/" + n] = a
+for n, a in lang_moi.BE.items():
+    A["a/" + n] = a
 for n, a in ham.HAM.items():
     A["m/" + n] = a
 A.update(thu.xuat())
@@ -252,9 +256,9 @@ def dan():
     fw, fh = nguoi.FW, nguoi.FH
     n = 9
     cols = 4
-    im = np.zeros((((len(L) + cols - 1) // cols) * fh, cols * n * fw, 4), np.uint8)
-    for i, p in enumerate(L):
-        s = spec(p)
+    ai = [(p["id"], spec(p)) for p in L] + bien_dang(L, spec)
+    im = np.zeros((((len(ai) + cols - 1) // cols) * fh, cols * n * fw, 4), np.uint8)
+    for i, (_, s) in enumerate(ai):
         for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(3)]):
             im[(i // cols) * fh : (i // cols + 1) * fh, ((i % cols) * n + j) * fw : ((i % cols) * n + j + 1) * fw] = (
                 nguoi.frame(s, d, f)
@@ -264,20 +268,22 @@ def dan():
     P0 = dict(
         sex="nam", hat="rom", khanco="#e0463c", ao="co_tron", c="#6f97e8", c2="#a8c4f8", quan="#e0c088", toc="ngan_nam"
     )
-    im = np.zeros((fh * 2, 15 * fw, 4), np.uint8)
-    for r_, q in enumerate((P0, {k: v for k, v in P0.items() if k != "hat"})):
+    P1 = {k: v for k, v in P0.items() if k != "hat"}
+    P2 = dict(P1, ao="the", c="#2f4a9a", c2="#ffd870", quan="#fff4e8", hat="dong", hat_args=("#2f4a9a",))  # the bridegroom
+    P2.pop("khanco")
+    im = np.zeros((fh * 3, 15 * fw, 4), np.uint8)
+    for r_, q in enumerate((P0, P1, P2)):
         for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(5)]):
             im[r_ * fh : (r_ + 1) * fh, j * fw : (j + 1) * fw] = nguoi.frame(q, d, f)
     ghi_png(lam_tron(im), f"{OUT}/nguoi_choi.png")
-    json.dump(dict(w=fw, h=fh, cot=cols, ds=[p["id"] for p in L]), open(f"{OUT}/nguoi.json", "w"))
+    json.dump(dict(w=fw, h=fh, cot=cols, ds=[i for i, _ in ai]), open(f"{OUT}/nguoi.json", "w"))
     os.makedirs(f"{OUT}/chan_dung", exist_ok=True)
     T_ = 0
-    for p in L:
-        if len(sys.argv) > 2 and p["id"] not in sys.argv[2:]:
+    for ten, s in ai:
+        if len(sys.argv) > 2 and ten not in sys.argv[2:]:
             continue
-        s = spec(p)
         im = np.concatenate([bust(s, m) for m in (None, "cuoi", "buon", "gian", "ngac", "ngai")], 1)
-        f = f"{OUT}/chan_dung/{p['id']}.png"
+        f = f"{OUT}/chan_dung/{ten}.png"
         ghi_png(lam_tron(im), f)
         T_ += os.path.getsize(f)
     print("chan dung", T_ // 1024, "KB")

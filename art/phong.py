@@ -1101,6 +1101,146 @@ for id_, ten_ in (("mo_thac", "Mỏ Thác"), ("mo_ho", "Mỏ Hồ")):
         dict(xuong=(7.5, 3.9, "len"), quay=(4, 5.4), khach=(4, 8, "len")),
         "nui",
     )
+# ------------------------------------------------------------------ the fourth stage: newcomers and lodges
+tiem(
+    "nha_khach",
+    "Nhà khách đình",
+    18,
+    12,
+    "gach",
+    "voi",
+    W_(4, 14)
+    + [
+        ("ban_tra", 5, 7.4),
+        ("ghe", 3.2, 7.2),
+        ("ghe", 6.8, 7.2),
+        ("giuong_do", 16.4, 5.6),
+        ("giuong_xanh", 14.4, 5.6),
+        ("giuong_luc", 12.4, 5.6),
+        ("tranh", 9, 2),
+        ("den_treo", 6.4, 1.7),
+        ("den_treo", 11.4, 1.7),
+        ("ke_sach2", 9, 4),
+        ("ghe_dai", 13.4, 9.6),
+        ("chum_to", 1.6, 4.4),
+        ("cay_canh", 1.3, 10.4),
+        ("cay_canh", 16.7, 10.4),
+    ],
+    dict(quay=(5, 5.6), khach=(5, 8.6, "len"), ghe1=(3.2, 7, "phai"), ghe2=(6.8, 7, "trai"), dan=(13.4, 8.4), mua=(10, 8), choi=(15.4, 8)),
+    "lang_giua",
+    tham=[(7.6, 6.4, 4.6, 3.4, "#c8463c")],
+)
+tiem(
+    "nha_dau",
+    "Nhà bà Dâu",
+    14,
+    11,
+    "go",
+    "hong",
+    W_(4, 10)
+    + [
+        ("bep", 2.4, 4.2),
+        ("ban_nau", 4.8, 4.4),
+        ("chum_to", 6.6, 4.2),
+        ("chum_nho", 7.8, 4.2),
+        ("nong_tam", 11.4, 4.6),
+        ("ban_an", 5, 8.2),
+        ("ghe", 3.2, 8),
+        ("ghe", 6.8, 8),
+        ("giuong_hong", 12.4, 8.4),
+        ("cay_canh", 1.3, 9.8),
+    ],
+    dict(bep=(2.4, 4.8, "len"), quay=(5, 6.4), khach=(5, 9.4, "len"), ghe1=(3.2, 7.8, "phai"), ghe2=(6.8, 7.8, "trai"), tam=(9.4, 5.2, "phai")),
+    "bai_dau",
+    tham=[(8.4, 6.6, 2.8, 2.6, "#e8a0b8")],
+)
+tiem(
+    "nha_phu",
+    "Nhà anh Phù",
+    15,
+    11,
+    "dat",
+    "tre",
+    W_(4, 11)
+    + [
+        ("giuong2_vang", 13, 5.8),
+        ("giuong_hong", 10.4, 5.6),
+        ("bep", 2.4, 4.2),
+        ("ban_nau", 4.8, 4.4),
+        ("ke_hat", 7.2, 4),
+        ("ban_an", 5, 8.2),
+        ("ghe", 3.2, 8),
+        ("ghe", 6.8, 8),
+        ("chau", 1.4, 6.4),
+        ("cay_canh", 13.7, 9.8),
+        ("cay_canh", 1.3, 9.8),
+    ],
+    dict(bep=(2.4, 4.8, "len"), quay=(5, 6.4), khach=(5, 9.4, "len"), ghe1=(3.2, 7.8, "phai"), ghe2=(6.8, 7.8, "trai"), hat=(7.2, 4.8, "len"), choi=(10.6, 8.6)),
+    "bai_dau",
+    tham=[(9, 7, 3.4, 2.6, "#f0c060")],
+)
+tiem(
+    "hai_dang",
+    "Hải đăng",
+    12,
+    11,
+    "da",
+    "trang",
+    W_(3, 9)
+    + [
+        ("cau_thang", 10, 5),
+        ("ban_viet", 3.4, 6),
+        ("giuong_xanh", 1.9, 9.6),
+        ("ke_sach2", 6.4, 4),
+        ("ban_dam", 6.6, 8.4),
+        ("ghe", 4.9, 8.2),
+        ("ghe", 8.3, 8.2),
+        ("den_dung", 10.7, 9.6),
+        ("dong_ho", 6.4, 2),
+    ],
+    dict(quay=(6.6, 6.8), khach=(6.6, 9.4, "len"), viet=(3.4, 4.8), ghe1=(4.9, 8, "phai"), ghe2=(8.3, 8, "trai"), len_dinh=(9.2, 5.6, "len")),
+    "dao_dua",
+)
+tiem(
+    "nha_muoi",
+    "Nhà chị San",
+    12,
+    10,
+    "go",
+    "xanh",
+    W_(4, 9)
+    + [
+        ("bep", 2.4, 4.2),
+        ("chum_to", 4.6, 4.2),
+        ("chum_to", 6, 4.2),
+        ("luoi_treo", 8, 4.2),
+        ("giuong_luc", 10.4, 5.6),
+        ("ban_tre", 5, 7.4),
+        ("ghe", 3.2, 7.2),
+        ("ghe", 6.8, 7.2),
+        ("cay_canh", 1.3, 8.8),
+    ],
+    dict(bep=(2.4, 4.8, "len"), quay=(5, 5.6), khach=(5, 8.6, "len"), ghe1=(3.2, 7, "phai"), ghe2=(6.8, 7, "trai")),
+    "dao_dua",
+)
+NGHI = dict(giuong=(4.4, 5.6, "trai"), ruong=(8.4, 4.8, "len"), bep=(11.4, 4.8, "len"), vo=(7, 8), con=(10.4, 8.4))
+for id_, ten_, san_, tuong_, map_, mau_, do_ in (
+    ("nghi_nui", "Nhà nghỉ trên núi", "go_dam", "go", "nui", "#c8463c", [("giuong2_do", 2.5, 5.8), ("cui", 13.4, 4.2), ("tranh2", 6.4, 2), ("den_dung", 5.4, 4.4)]),
+    ("nghi_bien", "Nhà nghỉ ngoài biển", "go", "xanh", "ben_thuyen", "#4f9ed8", [("giuong2_xanh", 2.5, 5.8), ("luoi_treo", 13.2, 4.2), ("tranh", 6.4, 2), ("cay_canh", 5.4, 4.4)]),
+    ("nghi_che", "Nhà nghỉ đồi chè", "chieu", "luc", "doi_che", "#7cb870", [("giuong2_luc", 2.5, 5.8), ("ban_tra", 13, 4.8), ("tranh2", 6.4, 2), ("cay_canh", 5.4, 4.4)]),
+):
+    tiem(
+        id_,
+        ten_,
+        15,
+        11,
+        san_,
+        tuong_,
+        W_(3.4, 11.6) + do_ + [("ruong", 8.4, 4.2), ("bep", 11.4, 4.2), ("ban_an", 7, 7.2), ("ghe", 5.2, 7), ("ghe", 8.8, 7), ("cay_canh", 13.7, 9.8), ("chum_nho", 1.3, 9.8)],
+        NGHI,
+        map_,
+        tham=[(4.4, 5.8, 5.2, 2.6, mau_)],
+    )
 if __name__ == "__main__":
     d = "../assets/ban_do"
     os.makedirs(d, exist_ok=True)
@@ -1108,7 +1248,7 @@ if __name__ == "__main__":
         p, j = RM[n]
         luu_png(p.a, f"{d}/{n}.png")
         j and json.dump(j, open(f"{d}/{n}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    X = Pix("#000000", w=1290, h=1330)
+    X = Pix("#000000", w=1290, h=2400)
     x = y = 0
     hh = 0
     for n, (p, j) in RM.items():

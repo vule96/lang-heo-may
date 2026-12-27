@@ -1,0 +1,271 @@
+# Mận: tiệm bánh, và bà. @mã | người số_tim | bản đồ | giờ | điều kiện
+# Chỗ đứng: tên chỗ trong bản đồ, thêm +x,y để xê dịch theo ô, hoặc ghi thẳng x y.
+
+@man_2 | man 2 | tap_hoa | 800-1200 |
+canh tap_hoa 7 6
+ta khach+0,2 len
+dat man quay2+-1.6,0.4 phai
+cho 40
+tieng xao
+bong man mo_hoi
+noi man ngac Chết em rồi, chết em rồi, chết em rồi…
+ke Mùi khét bay ra từ bếp sau. Mận ôm cái khay đen thui, mặt lem bột tới tận trán.
+quay man trai
+noi man ngai Suỵt! Anh đừng la. Em mượn cái bếp của bà có… ba tiếng.
+dat ba_dong trong xuong
+di& ba_dong trong+1.6,1.2
+noi ba_dong ngac Mận! Mùi gì khét vậy con?
+di man quay2+-0.4,0.2
+quay man xuong
+noi man ngai (Anh ơi cứu em!)
+chon Dạ cháu làm đổ ấm trà lên bếp than. | Mận nướng bánh cháy đó bà. | Cầm một miếng bánh cháy lên ăn thử.
+=1
+noi ba_dong vui Trà mà khét như bánh. Trà nhà con lạ thiệt.
+noi man cuoi Anh nói dối dở ẹc! Mà cảm ơn anh. Chỗ này em trả bằng bánh nha. Bánh lành.
+tim man 40
+=2
+noi man gian Trời ơi anh này!
+noi ba_dong cuoi Biết ngay. Hụt nguyên bao bột mà bà không biết chắc?
+noi man buon Thật thà quá cũng mệt… Thôi, ít ra em khỏi phải đổ cho con mèo nữa.
+tim man 10
+=3
+ke Vỏ cháy, ruột còn sống, ở giữa có vị ngọt của mận khô.
+noi man ngac Anh ăn thiệt hả? Nhả ra! Nhả ra liền!
+bong man tim
+noi man ngai Anh ăn bánh cháy mà không nhăn mặt… Người ta nhà quê chi mà lạ.
+tim man 60
+==
+noi ba_dong cuoi Hai đứa bây làm gì thì làm, đừng đốt cái tiệm của bà là được.
+di& ba_dong trong
+noi man cuoi Em chép cho anh cách làm bánh quy nè. Anh nướng đi, coi có cháy không. Cháy thì em mới đỡ tủi.
+hoc banh_quy
+
+@man_4 | man 4 | ben_thuyen | 1700-1930 | nang -vo
+canh ben_thuyen ghe1+0,1
+gio 1745
+ta ghe1+3,1.4 trai
+dat man ghe1+0,0.2 xuong
+cho 50
+ke Mận ngồi một mình, xếp từng đồng xu thành chồng trên mặt ghế.
+noi man vui Hai trăm mười hai, hai trăm mười ba… Ủa anh. Đừng có làm em quên số nghe.
+di ta ghe1+1.4,0.8
+quay ta trai
+noi man cuoi Tiền mua cái lò nướng đó. Lò gạch, cửa sắt, cao tới đây nè. Em để dành ba năm được hai trăm mười ba xu.
+noi man buon Tính ra chừng bốn mươi hai tuổi là em mua được. Lúc đó răng rụng, khỏi ăn bánh.
+cho 30
+noi man vui Mà em có sẵn tên tiệm rồi. Ba cái lận, chưa biết chọn cái nào. Anh chọn giùm em đi.
+chon "Bánh Mận" | "Tiệm Bà Cháu" | "Cháy Ba Mẻ"
+=1
+noi man cuoi Đơn giản, dễ nhớ! Người ta lại tưởng bánh nhân mận thì em bán luôn bánh nhân mận. Vừa cả hai đường!
+co ten_tiem 1
+tim man 40
+=2
+noi man ngai Tiệm Bà Cháu… Bà nghe chắc bà la: "Tên gì sến rệu." Rồi quay vô trong chùi mắt.
+co ten_tiem 2
+tim man 60
+=3
+noi man cuoi Ha ha! Người ta nghe tên là tò mò ghé vô liền! Bán bánh ngon mà tên Cháy, vậy mới là em!
+co ten_tiem 3
+tim man 60
+==
+noi man ngai Em kể chuyện này cho cả đống người rồi, ai cũng cười. Anh cũng cười, mà anh cười kiểu khác.
+noi man vui Gió lên rồi kìa. Bữa nay em hào phóng, chia anh nửa cái bánh ú. Nửa có thịt đó.
+cho_do banh_chung 1
+
+@man_6 | man 6 | tap_hoa | 900-1600 | -vo
+canh tap_hoa 6 6
+ta khach+0,1 len
+dat man quay+0,0 xuong
+dat nhep khach+2,0.6 len
+dat ong_hao khach+4,0.4 trai
+cho 30
+noi man buon Anh tới đúng lúc quá! Bà em trượt chân ngoài giếng, cô Cúc đang băng cho. Anh đứng quầy giùm em một chút, một chút xíu thôi!
+di& man trong
+di ta khach+-2.2,-0.4
+di ta quay+0,0
+quay ta xuong
+an man
+noi nhep vui Anh ơi, một kẹo dừa. Em có nửa xu.
+noi ong_hao gian Tôi tới trước! Cân cho tôi ký đường. Mà đường này cục nhỏ quá, phải bớt tiền. Bớt… bảy phần.
+chon Bán cho Nhép trước, rồi cân đường đúng giá. | Bớt cho ông Hào một chút cho êm chuyện. | "Dạ, cục nhỏ thì ông phải ngồi đếm từng cục, cháu mới tính được."
+=1
+noi nhep cuoi Em cảm ơn anh! Em kể cho cả hội nghe!
+noi ong_hao gian Hừ. Trả đủ thì trả đủ.
+tim nhep 20
+tim man 20
+=2
+noi ong_hao vui Thế mới là người biết điều.
+noi nhep buon Còn kẹo của em…
+tim ong_hao 20
+=3
+noi ong_hao ngac Đếm từng… Này, tôi có bảy cái đồng hồ, cậu biết thời giờ của tôi đáng bao nhiêu không? Đây, trả đủ!
+noi nhep cuoi Em đếm giùm ông nha ông Hào! Một, hai, ba…
+tim nhep 20
+tim man 30
+==
+di& ong_hao cua
+di& nhep cua
+dat man trong xuong
+di man quay2+-0.6,0
+noi man vui Bà không sao, trầy đầu gối thôi. Bà còn la em sao bỏ quầy cho khách đứng.
+noi man buon …Có trường dạy làm bánh trên tỉnh. Nửa năm. Thư gọi em để dưới gối tháng nay rồi. Hồi nãy thấy bà nằm dưới đất, em nghĩ thôi, đi đâu mà đi.
+chon Em đi đi. Anh với cả làng trông bà cho. | Ở lại đây cũng làm bánh được mà. | Em hỏi bà thử chưa?
+=1
+noi man buon Anh nói nghe dễ ghê… Mà cảm ơn anh. Có người nói dễ vậy em cũng nhẹ bụng.
+tim man 40
+=2
+noi man vui Ừ ha. Bếp bà cũng là bếp. Tại em cứ nghĩ phải đi xa mới là học.
+tim man 40
+=3
+noi man ngac Hỏi… bà hả? Chưa. Em sợ bà nói "ừ, đi đi con" rồi tối bà ngồi một mình.
+noi man ngai Mà anh nói đúng. Em toàn đoán giùm bà. Để tối nay em hỏi thiệt.
+tim man 70
+==
+noi man cuoi Tiền công đứng quầy nè. Không được chê ít!
+tien 300
+
+@man_8 | man 8 | tap_hoa | 1710-2000 | -vo
+canh tap_hoa 9 7
+ta cua+0,-1 len
+dat man xem+0,1.4 xuong
+dat ba_dong quay+0.6,1 phai
+dat phi khach+0,1 phai
+cho 30
+noi phi vui Thư của trường bánh, lần thứ ba rồi nghe Mận. Họ hỏi có đi hay không để người ta còn xếp chỗ.
+noi man buon Bà… con có chuyện này. Con giấu bà lâu rồi.
+noi ba_dong vui Chuyện nướng bánh nửa đêm hả? Hay chuyện hụt bốn bao bột?
+noi man ngac Bà biết?!
+noi ba_dong cuoi Con nhỏ này. Bánh cháy con giấu trong hũ gạo, sáng nào bà cũng lấy ra ăn. Có bữa cháy quá bà phải chấm nước mắm.
+bong man mo_hoi
+noi man buon Bà ăn hết luôn hả… Sao bà không nói?
+cho 30
+noi ba_dong vui Ông ngoại con hồi trẻ gánh bánh bán khắp mấy làng. Cái lò gạch sau nhà là của ổng đó. Bà lấy bạt trùm lại, sợ nhìn thấy nhớ.
+noi ba_dong cuoi Con nướng cháy y như ổng. Chừng nào con hết cháy là bà biết con hơn ổng rồi.
+nhay man
+noi man buon Bà ơi…
+di man quay+1.6,1
+bong man tim
+ke Mận ôm bà. Phi quay mặt ra cửa, tự nhiên bận rộn với cái túi thư.
+noi ba_dong vui Mai kêu chú Nung qua trét lại lò. Trường trên tỉnh thì viết thư hỏi, học theo thư được không. Già rồi chớ đâu có dốt.
+noi man cuoi Anh nghe không? Anh nghe bà nói không? Có cái lò! Có sẵn từ hồi nào tới giờ!
+chon Bán cho anh cái bánh đầu tiên nhé. | Anh trét lò phụ chú Nung. | Vậy là khỏi chờ tới bốn mươi hai tuổi.
+=1
+noi man ngai Không bán. Cái đầu tiên là… cho anh.
+=2
+noi man cuoi Anh mà trét chắc lò nghiêng! Mà nghiêng em cũng chịu.
+=3
+noi man cuoi Răng còn đủ luôn! Hai mươi hai tuổi có lò, giỏi hông?
+==
+noi phi buon …Vậy tôi về trước. Thư mai còn nhiều.
+co tiem_banh 1
+hoc banh_kem_dau
+tim man 40
+
+@man_10 | man 10 | ben_thuyen | 1800-2230 | nang -vo
+canh ben_thuyen ghe1+0,1
+gio 1930
+nhac dem
+ta ghe1+4,1.6 trai
+dat man ghe1+0,1 phai
+cho 40
+noi man ngai Anh tới rồi hả. Em tưởng anh không đọc được chữ em viết trên bao bột.
+di ta ghe1+1.6,1.2
+quay ta trai
+ke Trên ghế có cái bánh nhỏ, vỏ vàng đều, không một chấm đen.
+noi man vui Mẻ thứ hai mươi bảy. Hai mươi sáu mẻ kia em với bà ăn không nổi nữa, Bưởi ăn giùm.
+chon Ăn một miếng. | Bẻ đôi, đưa em nửa cái có nhiều nhân hơn. | Không cháy à? Hơi thất vọng đấy.
+=1
+ke Vỏ giòn, ruột mềm, mận khô ngọt lịm ở đúng chỗ giữa.
+noi man cuoi Ngon hả? Ngon thiệt hả? Anh nói thiệt đi, em chịu được mà… Ngon thiệt hả!
+=2
+noi man ngai Nửa kia có nhân kìa. Nửa của anh toàn vỏ. Anh khờ ghê.
+bong man tim
+=3
+noi man cuoi Đồ quỷ! Vậy để em nướng cháy lại cho anh nha!
+==
+cho 30
+noi man buon Hồi nhỏ em nghĩ, có tiệm bánh rồi là đủ. Bữa nay có rồi, đứng trong tiệm, em lại cứ nhìn ra cửa.
+noi man ngai Em ngóng coi anh có đi ngang không. Khách vô hỏi mua bánh em còn quên thối tiền.
+noi man ngai Em thương anh đó. Nè, nói rồi nha. Nói lớn vậy sóng nghe hết trơn rồi, rút lại hổng được.
+chon Anh cũng thương em. | Cầm tay Mận, tay còn dính bột. | Anh muốn ăn bánh em làm cả đời.
+=1
+bong man tim
+noi man cuoi Nói lại đi! Sóng to quá em nghe không rõ! …Thôi khỏi, em nghe rồi, em giả bộ đó.
+=2
+bong man tim
+noi man ngai Tay em toàn bột… Kệ. Dính luôn đi.
+=3
+bong man tim
+noi man ngai Cả đời là nhiều bánh lắm đó. Mập ráng chịu nha.
+==
+roi hoa
+ke Đèn thuyền ngoài xa chớp hai cái. Gió đưa mùi bánh đi hết bến.
+tim man 20
+
+# ---- Phi
+@phi_man_1 | phi>man 200 | tap_hoa | 1300-1500 | -vo
+canh tap_hoa 6 6
+ta cua+0,-0.6 len
+dat man quay2 xuong
+dat phi khach+0,0 len
+cho 30
+noi phi ngai Bán tôi… hai trái dưa leo.
+noi man cuoi Phi ơi, hôm qua ông mua ba trái. Bữa kia bốn trái. Sau trạm ông trồng nguyên giàn dưa leo, tôi thấy mà.
+bong phi mo_hoi
+noi phi ngai Dưa ở đây nó… thẳng hơn.
+noi man vui Thẳng! Trời ơi, để tôi lựa cho ông trái cong nhất tiệm.
+ke Phi ôm hai trái dưa ra cửa, đi ngang mình mà không thấy mình.
+
+@phi_man_2 | phi>man 450 | ben_thuyen | 1430-1700 | nang -vo
+canh ben_thuyen ghe2+0,0
+ta ghe2+-5,1 phai
+dat phi ghe2+0,0.2 xuong
+dat man ghe2+1.6,0.6 trai
+cho 30
+noi phi ngai Cô nghe thử giùm, tôi viết thuê cho người ta. "Gửi người hay cười. Ngày nào tôi cũng đi ngang chỗ em, mà chưa ngày nào tới nơi."
+noi man ngac Hay dữ! Ai nhờ vậy? Ông Đấu hả? Ổng viết cho ai?
+bong phi mo_hoi
+noi phi buon …Không nói được. Bí mật bưu điện.
+noi man vui Người ta nhận được thư này chắc vui lắm đó. Nói ổng gửi đi, đừng có ngâm.
+ke Phi gấp lá thư làm tư, bỏ lại vô túi áo. Túi áo đó phồng lắm rồi.
+
+@phi_man_3 | phi>man 700 | lang_giua | 1700-2100 | -vo -mua
+canh lang_giua ghe_san2+0,-0.6
+gio 1840
+ta ghe_san2+-6,-1 phai
+dat man ghe_san2+0,0 xuong
+dat phi ghe_san2+4,0.4 trai
+cho 20
+di phi ghe_san2+1.6,0.4
+ke Phi mồ hôi nhễ nhại, trên vai là bao bột in chữ của chợ tỉnh.
+noi phi vui Bột bánh mì loại một. Dưới tỉnh mới có. Tôi đi ngang tiện thể.
+noi man ngac Tỉnh mà ngang? Đi về sáu chục cây số đó Phi!
+noi phi ngai Tôi đưa thư quen rồi. Có điều… cái này không có tem.
+cho 40
+bong man y
+noi man ngai Lá thư "người hay cười" hôm bữa… không phải của ông Đấu, đúng không?
+ke Hai người im lặng ngồi cạnh nhau. Mình lùi lại mấy bước, đi vòng đường khác.
+
+@phi_man_rut | man 8 | tap_hoa | 1300-1500 | canh:man_8 -vo
+canh tap_hoa 7 7
+ta khach+1,1 len
+dat phi khach+0,0.6 phai
+cho 20
+noi phi vui Cậu đây rồi. Có thư cho cậu. Không tem, không người gửi.
+ke Bên ngoài phong bì đề: "Gửi người đi tới nơi."
+noi phi buon Tôi đưa thư cho cả làng mà thư của mình thì năm năm chưa gửi nổi. Lúc thấy Mận kể chuyện cái lò cho cậu nghe, tôi biết là thôi, khỏi gửi.
+chon Xin lỗi anh. | Cảm ơn anh đã nói. | Anh vẫn là người đầu tiên biết cô ấy thích bột loại một.
+=1
+noi phi vui Lỗi gì. Thư đi lạc là chuyện thường. Quan trọng là có người nhận.
+=2
+noi phi cuoi Cậu mà làm Mận khóc, tôi giao nhầm hết thư nhà cậu cả năm. Nói trước.
+=3
+noi phi cuoi Ha. Ừ. Cái đó thì tôi giữ. Sáu chục cây số đó cậu.
+tim phi 40
+==
+tim phi 40
+co rut:man 1
+
+@cuoi_phi_man | | | |
+noi man cuoi Bữa nay em không nướng bánh. Bữa nay người ta nướng cho em ăn. Cháy ba mẻ, giống y em!
+noi phi cuoi Thư cuối cùng tôi viết thuê đó. Lần này người nhận ký tên rồi.

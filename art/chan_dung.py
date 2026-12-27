@@ -306,6 +306,14 @@ def cai_dau(v, k):
     if k == "bong_dau":
         v.F("M58,10 Q72,2 80,14 Q72,20 62,17 Z", "#ffe0ea", "#c86a8a", 1)
         [v.F(ell(66 + i * 4, 11 + i * 1.6, 2.6, 2.6), "#f48eb0", "#a84a6c", 1) for i in range(3)]
+    if k == "sen":  # a wreath of water lilies
+        for x, y, r in ((30, 27, 6.4), (42, 20, 7.6), (55, 17, 8.6), (68, 20, 7.6), (77, 28, 6.2)):
+            for a in np.arange(5) * 0.6 - 1.2:
+                X, Y = x + r * 0.62 * math.sin(a), y - r * 0.5 * math.cos(a)
+                q = f"M{x + 1.6},{y + 2} Q{X + r * 0.5},{Y} {x + r * math.sin(a)},{y - r * math.cos(a)} Q{X - r * 0.5},{Y} {x - 1.6},{y + 2} Z"
+                v.F(q, "#ffd8e6" if abs(a) > 1 else "#fff4f8", "#c8708c", 1)
+            v.F(ell(x, y + 0.6, r * 0.24, r * 0.2), "#ffd24d", None)
+        v.L("M24,33 Q52,13 82,34", "#4aa86c", 2.2)
     if k == "but":
         v.L("M22,50 L40,44", "#5a3a2c", 4.0)
         v.L("M22,50 L40,44", "#ffc83c", 2.0)

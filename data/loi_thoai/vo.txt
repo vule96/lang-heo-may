@@ -1,0 +1,268 @@
+# Vợ mình nói gì. Dòng có thẻ vo chỉ dùng khi đã cưới. Thêm thẻ: vui (đang vui), gian (đang giận), bau (có bầu), con (có con nhỏ), và mùa, giờ, trời như mọi người.
+# Nhóm @*vo_<mã>: những câu điền vào các cảnh ở data/canh/gia_dinh.txt.
+
+@man
+vo sang ~cuoi: Dậy rồi hả ông chủ nông trại! Bánh trên bàn, trà trong ấm. Đừng có ăn vụng cái của em!
+vo sang: Mặt anh in nguyên cái chiếu kìa. Khoan rửa! Để em cười thêm chút nữa.
+vo trua: Trưa nắng vầy ra ruộng làm chi, vô đây nằm dưới quạt với em. Mười phút thôi. Rồi mười phút nữa.
+vo chieu: Bữa nay bà ghé, bà nếm nồi canh rồi nói "được". Anh biết từ "được" của bà nó hiếm cỡ nào hông!
+vo toi ~ngai: Nằm nghe mưa trên mái ngói thích ghê. Hồi ở tiệm, em toàn nghe tiếng chuột trong kho gạo.
+vo mua ~cuoi: Mưa rồi! Khỏi tưới ruộng! Nướng bánh, đắp mền, đố ai kêu anh em mình ra ngoài được!
+vo vui ~cuoi: Hồi xưa em ngồi trên bao gạo đoán coi ai vô tiệm. Giờ em ngồi trước hiên đoán coi anh về hướng nào. Trúng hoài!
+vo vui ~ngai: Em lén viết tên hai đứa mình dưới đáy khay bánh. Đừng có lật lên coi nha.
+vo ~cuoi: Bột em để kệ dưới, muối kệ trên. Anh mà nhầm nữa là em bắt ăn hết nồi đó nghen.
+vo thu: Lá rụng ngoài sân em quét rồi. Lần này nó hổng ghẹo em nữa, chắc nó nể người có chồng.
+vo dong ~ngai: Lạnh! Cho em mượn cái lưng. Lưng anh như cái lò nướng á.
+vo gian ~gian: Hỏi "sao vậy em" là em giận thêm đó. Tự nghĩ đi!
+vo gian ~gian: Cơm trong nồi. Nguội rồi. Giống ai kia.
+vo bau ~ngai: Em thèm xoài. Mà phải là xoài chua. Mà phải là anh hái. Mà phải là bây giờ.
+vo bau ~cuoi: Nó đạp! Nó vừa đạp! Chắc nó ngửi thấy mùi bánh!
+vo con ~cuoi: {con} bốc bột bôi đầy mặt rồi cười. Em hết nói nổi. Giống em y chang.
+vo con: Con ngủ rồi. Suỵt. Anh bước nhẹ thôi, cái ván thứ ba nó kêu.
+thich vo ~cuoi: Trời ơi, lấy nhau rồi mà còn nhớ em mê cái này! Lại đây em hun cái!
+qua vo ~cuoi: Cho em nữa hả? Vợ chồng rồi mà cứ như đang cua em vậy.
+ghet vo ~gian: …Anh lấy em bao lâu rồi mà còn đưa em cái này?
+
+@*vo_man
+vao_nha: Từ nay cái ván kêu cót két này cũng là của em nha. Em thấy nó ghẹo em rồi đó!
+tin_vui: Anh ơi… sáng nay em ngửi mùi bánh mà em ói. Em! Ngửi bánh mà ói! Cô Cúc nói… là mình sắp có em bé.
+be_bong: Á á á! Bánh trên bếp! Con! Bánh! Con! Thả xuống!
+chet_tran: Thở đi anh. Thở. Em mới là người có bầu mà.
+ngoi_xuong: Em đang ngồi mà! Anh mới là người đang đứng run đó!
+gap_con: Nhỏ xíu à… Mà thơm mùi sữa, y như cái bánh bao mới hấp. Đừng có cắn nha anh!
+bo_roi: Trời ơi nó bò nhanh hơn em chạy! Cất hũ bột lên cao! Lên cao!
+di_roi: Ba bước! Em đếm được ba bước! Bữa nay nướng bánh ba tầng ăn mừng!
+noi_roi: "Củ cải"?! Mười tháng em dạy nói "bánh", nó nói "củ cải"! Đúng con ông mà!
+thu_gian: "Em về ngoại ít bữa. Hổng phải tại một chuyện đâu, tại nhiều chuyện nhỏ. Bánh trong hũ gạo. Mận."
+con_gian: Tới làm chi? Người ta đang bận. Bận ngồi trên bao gạo.
+nguoi_ngoai: …Bữa đó em nấu canh chua. Em hâm ba lần. Thôi, về. Về em nấu lại.
+buon_cuoi: Tay không mà cũng đưa! Anh khờ hết thuốc chữa. Thôi về, ở đây lâu bà bắt em cân gạo hoài.
+con_bo: Con bò nhớ em hả? Còn ai kia thì sao? …Rồi, nhìn cái mặt là biết. Về!
+
+@suong
+vo sang ~cuoi: Anh dậy đấy à. Nước vừa reo. Anh ngồi đây, uống hết chén này rồi hẵng ra ruộng.
+vo sang: Em ra đồi từ lúc còn sương, giờ về rồi đây. Từ nhà mình lên đồi vừa đúng một bài hát.
+vo trua: Em để cơm trong lồng bàn. Anh ăn chậm thôi. Lúa có chạy đi đâu mà.
+vo chieu: Nghé ngọ ngoài kia, khói bếp trong này. Chiều nào em cũng nghĩ: đủ rồi.
+vo toi ~ngai: Bà hỏi sao dạo này em hay hát. Em có hát à anh?
+vo mua: Mưa thì em sao chè. Anh ngồi cạnh bếp đi, em sao, anh kể chuyện.
+vo vui ~ngai: Ngày trước em pha hai chén, một chén đổ đi. Giờ không phải đổ nữa.
+vo vui ~cuoi: Em trồng một gốc chè cạnh giếng nhà mình. Đừng nhổ nhầm nhé anh, nó giống cỏ lắm.
+vo: Ông Hào hôm qua sang xin chè. Ông trả tiền đàng hoàng. Đúng giá. Em suýt làm rơi ấm.
+vo ha: Trời nóng, em hãm chè để nguội cho anh. Uống từ từ thôi kẻo sặc.
+vo dong ~ngai: Tay anh lạnh thế. Đưa đây em ủ. Bà bảo làm chè không được để tay lạnh, làm chồng cũng vậy.
+vo gian ~buon: Em không giận. Em chỉ hơi mệt. …Anh uống nước đi, nước nguội rồi.
+vo gian ~buon: Hôm qua em ngồi tới chén thứ ba. Cả ba chén đều uống một mình.
+vo bau ~ngai: Bà sờ bụng em rồi gọi nó là "thằng Bách con". Em không dám nói nhỡ là con gái thì sao.
+vo bau: Em đi chậm lại rồi. Mà lạ, đi chậm lại nghe được nhiều tiếng chim hơn.
+vo con ~cuoi: {con} nằm trong gùi chè ngủ ngon lành. Em hái, nó ngủ, chẳng ai phiền ai.
+vo con ~ngai: Con giống anh lúc ngủ. Cũng nhăn trán y như đang tính tiền hạt giống.
+thich vo ~cuoi: Anh vẫn nhớ… Em cất vào hộp ba mươi ngăn nhé. Ngăn hôm nay.
+qua vo ~cuoi: Cảm ơn anh. Mà anh về nhà là đủ rồi, không cần quà đâu.
+ghet vo ~buon: …Thôi để em phơi ngoài hiên vậy. Xa bếp chè một chút.
+
+@*vo_suong
+vao_nha: Anh vào trước hay em vào trước? …Vậy mình cùng vào. Cửa này vừa hai người mà.
+tin_vui: Anh ngồi xuống đã. Uống ngụm nước đã. …Bác sĩ Thiện bảo từ giờ em phải pha chè nhạt đi. Vì em uống cho hai người.
+be_bong: Anh… anh cẩn thận, em chóng mặt… mà đừng thả vội.
+chet_tran: Anh ơi? Anh uống nhầm chén nóng rồi kìa.
+ngoi_xuong: Em đang ngồi mà. Đây, tay em đây. Không sao đâu.
+gap_con: Búp non nhất đời em hái được. Anh bế bằng hai tay nhé. Thứ gì quý thì phải nhận bằng hai tay.
+bo_roi: Nó bò theo mùi chè đấy anh ạ. Giống ông ngoại, chưa biết đi đã biết tìm chè.
+di_roi: Từ từ thôi con… Từ từ… Ôi, nó không nghe. Nó chạy thẳng tới anh.
+noi_roi: Con gọi củ cải trước cả gọi mẹ… Thôi thì nhà mình trồng củ cải mà. Mẹ không giận đâu.
+thu_gian: "Em lên đồi với bà mấy hôm. Chè trong hộp, ngăn thứ ba là loại anh thích. Em không giận đâu, em chỉ thấy lặng quá. Sương."
+con_gian: Anh lên đây làm gì, dốc cao thế… Anh ngồi đi. Em rót nước. Em vẫn đang giận đấy.
+nguoi_ngoai: Em cũng sai. Em giận mà em không nói, bắt anh đoán. Mình về thôi, kẻo ấm nguội.
+buon_cuoi: Tay anh không có gì cả… Anh thật là. Em cười rồi thì tính là hết giận phải không?
+con_bo: Con bò thì nhớ gì em. Nó nhớ nắm cỏ. …Còn anh thì nhớ gì?
+
+@nhien
+vo sang ~cuoi: Dậy! Dậy! Mặt trời lên bằng cái búa rồi! Khoai nướng trong tro, em cời ra cho anh rồi đó.
+vo sang: Cái bản lề cửa nó kêu, em sửa rồi. Cái cuốc nó mẻ, em mài rồi. Còn anh thì sao, có chỗ nào kêu hông?
+vo trua: Trời nóng vầy đứng lò mới gọi là nóng. Anh ở ngoài ruộng sướng chán!
+vo chieu: Cha em ghé. Ổng đi quanh nhà gõ gõ mấy cây cột rồi nói "tạm". Vậy là ổng ưng lắm đó!
+vo toi ~ngai: Tay em chai vầy, anh nắm có đau hông? …Hỏi vậy thôi chớ đừng có buông.
+vo mua ~gian: Mưa hoài! Than ẩm hết trơn! Mà… mưa thì được ở nhà với anh. Ờ. Mưa cũng được.
+vo vui ~cuoi: Bữa nay có khách hỏi "thợ đâu". Cha em chỉ em. Em chỉ lại nhà mình, nói: "Thợ ở nhà kia, có chồng rồi!"
+vo vui ~cuoi: Em rèn cho anh cái cào. Có khắc tên. Tên em! Để anh cào đất cũng nhớ!
+vo: Anh để dụng cụ ngoài sương là em la nghe chưa. Thép nó cũng biết lạnh.
+vo ha: Tối nay ra cầu hóng gió đi. Em đãi. Đãi gió đó, khỏi tốn tiền.
+vo dong ~cuoi: Mùa đông em là cái lò của nhà này! Lại đây, xếp hàng, từng người một!
+vo gian ~gian: Đừng có tới gần. Em đang cầm búa.
+vo gian ~gian: Anh có thấy em hôm qua hông? Có nói với em câu nào hông? Cái đe nó còn trả lời em nhiều hơn anh!
+vo bau ~gian: Ai cũng cấm em nhấc búa! Em có bầu chớ em đâu có gãy tay!
+vo bau ~ngai: Em nói chuyện với nó mỗi ngày đó. Em dạy nó nhìn màu lửa. Sớm một chút cho chắc.
+vo con ~cuoi: {con} cầm cái muỗng gõ bàn. Đúng nhịp! Đúng nhịp luôn! Thợ nòi đó!
+vo con: Con khóc thì đưa em. Con cười thì đưa em luôn. Anh đi rửa chén đi.
+thich vo ~cuoi: Ui! Biết ngay là lấy đúng người!
+qua vo ~cuoi: Cho em hả? Để em cất chung với cái búa. Chỗ đó là chỗ quý nhứt.
+ghet vo ~gian: Trời đất, sống chung nhà mà đưa em cái này? Đập ra bây giờ!
+
+@*vo_nhien
+vao_nha: Bếp đâu? Lửa đâu? Để em nhóm. Nhà mà có lửa là thành nhà mình rồi đó!
+tin_vui: Em nói thẳng nha. Em có bầu. …Rồi đó. Nói xong rồi. Sao anh hổng nói gì hết vậy!
+be_bong: Ê ê ê! Để em xuống! Hổng ấy để em bế anh! Em bế nổi đó!
+chet_tran: Anh! Anh! Thở! Trời đất, hồi đúc chuông mặt anh còn đỡ hơn bây giờ!
+ngoi_xuong: Ngồi gì mà ngồi! Em đứng! Em đứng tới ngày đẻ cho anh coi!
+gap_con: Tay nó… nhỏ xíu à. Mà nắm chắc dữ. Nắm chắc y như nắm búa!
+bo_roi: Nó bò vô lò! Chặn lại! …Giỏi! Biết chỗ nào ấm là bò tới! Con mẹ!
+di_roi: Té thì đứng dậy! Đúng! Đứng dậy nữa! Đó đó đó! Thấy chưa! Con em đó!
+noi_roi: Củ cải?! Rồi, mai em rèn cho nó cái cuốc nhỏ. Bằng cái muỗng thôi!
+thu_gian: "Em về lò. Đừng có hỏi tại sao, anh đứng đó nghĩ đi. Nghĩ ra thì qua. Nghĩ không ra cũng qua. Nhiên."
+con_gian: Tới rồi hả. Em đập nãy giờ ba chục cái đinh rồi. Toàn đinh cong.
+nguoi_ngoai: Ừ. Nói vậy từ đầu có phải đỡ tốn đinh hông! …Về. Em cũng nhớ nhà.
+buon_cuoi: Cái gì vậy? Có cái gì đâu? Ha! Trời ơi, đồ khùng! Về, về, em chịu thua!
+con_bo: Vậy anh về với con bò đi! …Giỡn đó. Khoan, chờ em lấy cái áo.
+
+@thu_
+vo sang ~cuoi: Anh dậy rồi ạ. Em pha trà rồi. Em… em đứng nhìn anh ngủ hết nửa trang giấy. Ý em là em viết hết nửa trang.
+vo sang: Mười hai bước từ giường ra bàn ăn. Hôm nay anh buồn ngủ, nên thành mười lăm.
+vo trua: Bọn trẻ hỏi em, lấy chồng rồi có còn làm cô giáo không. Em bảo còn. Chúng nó thở dài.
+vo chieu: Em đọc báo thấy người ta khen truyện của em. Em cắt ra, kẹp vào quyển "Trị sâu bắp cải".
+vo toi ~ngai: Anh ngủ trước đi ạ. Em viết nốt dòng này. …Dòng này về anh, nên hơi lâu.
+vo mua: Mưa thế này mà có một quyển sách, một ấm trà và một người ngồi cạnh thì… em không biết tả sao nữa. Mà em là người viết đấy ạ.
+vo vui ~cuoi: Hôm nay em nói chuyện với ba người lạ! Ba người! Thuốc của anh Thiện hiệu nghiệm muộn thật.
+vo vui ~ngai: Trang số tám em viết xong rồi. Không cho anh đọc đâu. …Để dưới gối ấy ạ.
+vo: Kệ sách mới đóng vừa khít bức tường. Còn đúng một ngăn trống. Em để dành.
+vo thu ~cuoi: Lá bàng rơi vào giữa trang sách, đúng chỗ em đang đọc. Mùa thu lịch sự thật.
+vo dong: Ngồi sát vào đây anh. Hai người một cái chăn thì đọc chung được một quyển.
+vo gian ~buon: …Em không sao ạ. (Cô ấy lật sách. Quyển sách đang cầm ngược.)
+vo gian ~buon: Hôm qua em viết một truyện rất ngắn. "Có người hẹn về ăn tối. Hết."
+vo bau ~ngai: Em đọc sách cho con nghe từ bây giờ. Nó thích truyện có rồng, không thích thơ.
+vo bau ~ngac: Em tra hết sách rồi ạ. Bốn quyển nói bốn kiểu. Em quyết định tin bà Gừng.
+vo con ~cuoi: {con} gặm quyển từ điển. Đang gặm tới vần B. Em nghĩ đó là tín hiệu tốt.
+vo con: Con vừa ngủ. Em đếm nhịp thở của con. Đều lắm ạ. Anh nghe thử không?
+thich vo ~cuoi: Anh nhớ ạ… Em ghi ngày hôm nay lại. Gạch chân.
+qua vo ~cuoi: Cho em ạ? Em cảm ơn. Em để lên ngăn trống nhé.
+ghet vo ~buon: Dạ… em cảm ơn. Em để… xa xa một chút được không ạ?
+
+@*vo_thu_
+vao_nha: Từ cổng vào tới cửa là hai mươi mốt bước. Em sẽ nhớ con số này lâu lắm.
+tin_vui: Em viết ra giấy rồi mà… run quá, anh đọc giúp em với. "Nhà mình sắp có người thứ ba." Em viết đúng chính tả không ạ?
+be_bong: A! Kính! Kính em rơi rồi! Anh… anh xoay thêm một vòng nữa cũng được ạ.
+chet_tran: Anh đứng yên bốn mươi giây rồi đấy ạ. Em đếm. Em cũng đứng yên như thế lúc nghe tin.
+ngoi_xuong: Dạ, em ngồi. Anh cũng ngồi đi ạ. Mặt anh trắng hơn trang giấy.
+gap_con: Em đọc bao nhiêu sách về giây phút này. Không quyển nào viết đúng cả. Không quyển nào.
+bo_roi: Bảy cái bò! Em đếm! Người vội đấy ạ!
+di_roi: Ba bước… Ba bước đầu tiên của con. Anh đừng nói gì, em đang ghi nhớ.
+noi_roi: "Củ cải"… Danh từ. Hai âm tiết. Dấu hỏi rõ ràng. Con mình giỏi văn, anh ạ.
+thu_gian: "Em sang thư viện ở ít hôm. Em có viết lý do, dài bảy trang, rồi em xé đi. Tóm lại là em buồn. Thư."
+con_gian: Thư viện đóng cửa rồi ạ. …Anh vào chín bước rưỡi. Sao lại còn quay lại nhìn cửa?
+nguoi_ngoai: Anh nói đúng trang ba, dòng thứ tư trong bảy trang em xé. …Mình về đi anh.
+buon_cuoi: Anh đưa… không khí ạ? Phì. Em định giận hết tuần cơ. Hỏng cả kế hoạch.
+con_bo: Con bò nhớ em ạ? Nó có nói thế thật không? …Vậy em về vì nó đấy nhé.
+
+@yen
+vo sang ~cuoi: Dậy đi ông chồng cục đá! Em ra khơi về tới nhà rồi mà anh còn ngáy!
+vo sang: Cá em để trong chậu, còn nhảy đó. Trưa nay kho hay nướng? Kho thì anh nêm muối nha, em nhường.
+vo trua: Đứng trên bờ lâu quá chân em nó cứ lắc lắc. Đất gì mà im re, hổng nhúc nhích chút nào!
+vo chieu: Cua sang chơi, nó rủ con gà nhà mình bơi thi. Con gà hổng chịu. Khôn!
+vo toi ~ngai: Nằm đây nghe được tiếng biển đó anh. Nhỏ xíu à. Phải nín thở mới nghe.
+vo mua: Mưa này ngoài khơi cá nổi dữ lắm! Mà thôi. Em hứa rồi. Em ở nhà vá lưới.
+vo vui ~cuoi: Bữa nay thi với Lộng, em thắng hai con mực! Ổng hỏi bí quyết, em nói: có chồng đợi cơm thì chèo lẹ!
+vo vui ~ngai: Hồi đó em ngó vô bờ kiếm cái nón của anh. Giờ hổng cần kiếm nữa. Nó treo ngay đầu giường.
+vo: Em treo quả chuông Én Biển trước hiên. Anh về khuya thì rung một tiếng cho em biết.
+vo ha ~cuoi: Trời này mà hổng xuống nước là phí! Đi! Em dạy anh nổi! Nổi thôi, chưa tới bơi!
+vo dong: Mùa đông biển đuổi em về bờ. Vậy cũng hay, khỏi ai giành em với anh.
+vo gian ~gian: Biển có động thì cũng báo trước bằng mây. Anh thì hổng báo gì hết!
+vo gian ~gian: Đêm qua em rung chuông ba lần. Có ai nghe đâu.
+vo bau ~gian: Ba cấm em lặn. Anh cấm em chèo. Cả bến canh em như canh kho báu vậy đó!
+vo bau ~cuoi: Con quẫy! Quẫy mạnh lắm! Thằng này hoặc con này, đẻ ra là biết bơi liền!
+vo con ~cuoi: Thả {con} vô thau nước, nó đạp tung nhà! Em ướt nhẹp, nó cười! Con má Én đó!
+vo con: Con ngủ thì phải có tiếng sóng. Em hổng có sóng, em xuỵt xuỵt nãy giờ khô cả cổ.
+thich vo ~cuoi: Á! Đúng món! Anh lặn đâu ra vậy!
+qua vo ~cuoi: Cho em hả! Mai em bắt lại cho anh con cá bự gấp ba!
+ghet vo ~gian: Eo! Anh tính cho em say sóng trên bờ hả!
+
+@*vo_yen
+vao_nha: Nhà gì mà đứng im ru. Để em treo quả chuông lên, cho nó có tiếng sóng.
+tin_vui: Anh! Hổng phải em say sóng đâu! Em có bao giờ say sóng đâu mà! Cô Cúc nói… trên thuyền mình sắp có thêm thủy thủ!
+be_bong: Úi! Sóng cấp mấy vậy trời! Nữa đi! Khoan, thôi, em ói bây giờ!
+chet_tran: Trời đất, lại cục đá nữa rồi! Ê! Cục đá! Nổi lên!
+ngoi_xuong: Ngồi thì ngồi! Mà ngồi chút thôi nha! Ngồi lâu em mốc!
+gap_con: Chào thủy thủ. Tên má là Yến. Bà ngoại con lái thuyền giỏi nhứt xứ. Để má kể cho nghe.
+bo_roi: Bò như con cáy vậy đó! Bò ngang luôn! Ha ha ha!
+di_roi: Vững! Vững như đứng trên boong! Thêm bước nữa! Tới với ba con!
+noi_roi: Củ cải?! Trời ơi con ơi, dưới nước có trăm thứ cá, con nói củ cải!
+thu_gian: "Em ra nhà ba. Hổng phải bỏ đi luôn đâu, em hứa đi là về mà. Nhưng mà về lúc nào thì tùy anh. Yến."
+con_gian: Ủa, ai đây? Người ta quen hông ta? Hổng quen.
+nguoi_ngoai: Má em đợi hổng được thì đi. Còn em, em sợ nhứt là phải ngồi đợi. Anh nhớ câu này nha. …Thôi, về.
+buon_cuoi: Cái gì vô hình vậy cha! Ha ha! Trời ơi, giận anh khó thiệt chớ!
+con_bo: Con bò mà biết nhớ thì nó khôn hơn anh! …Về! Em cũng nhớ… con bò!
+
+@cham
+vo sang: Dậy muộn bốn phút. Em có nói gì đâu. Em chỉ nhìn đồng hồ thôi.
+vo sang ~cuoi: Áo anh hôm nay màu xanh đấy. Hôm qua là trắng. Em lỡ tay. Lỡ tay có chủ ý.
+vo trua: Vải phơi kín sân rồi. Anh đi thì khom xuống. Đừng giẫm lên bóng.
+vo chieu: Lúc này nắng đẹp nhất. Đứng yên để em xem màu cái áo một chút. …Xong rồi. Em xem anh đấy.
+vo toi ~ngai: Đêm ở đây yên hơn nhà dệt. Không có tiếng khung cửi, em nghe được tiếng anh thở.
+vo mua: Mưa thì không nhuộm được. Vậy hôm nay em thất nghiệp. Anh nuôi em một ngày nhé.
+vo vui ~cuoi: Anh Họa bảo nhà mình có "một nỗi hạnh phúc hình chữ nhật". Em nghĩ anh ấy đang nói cái cửa sổ.
+vo vui ~ngai: Em đang làm miếng vải thứ bốn mươi ba. Không phải để sửa sai nữa. Chỉ vì vui thôi.
+vo: Em nói ít, anh biết rồi. Hôm nào em nói nhiều thì anh nên lo.
+vo thu ~ngai: Mùa thu làng này có mười một màu vàng. Em đếm rồi. Mái rơm nhà mình là màu thứ mười hai.
+vo dong: Tay em lạnh từ bé. Anh cầm đi. Cầm lâu lâu một chút, vải tốt cũng cần thời gian mới ăn màu.
+vo gian ~buon: Hôm nay em nhuộm được một mẻ xám. Hợp cảnh nhà.
+vo gian ~gian: Em không giận. (Cô ấy vắt cái khăn kêu răng rắc.)
+vo bau ~ngai: Em nhuộm sẵn sáu cái tã. Sáu màu xanh khác nhau. Con sẽ hiểu.
+vo bau: Người ta khuyên bầu bì nên nghe nhạc. Em cho con nghe tiếng nước chảy.
+vo con ~cuoi: {con} nhúng tay vào chậu chàm rồi in lên tường. Năm ngón. Em không lau đâu. Đẹp nhất nhà.
+vo con: Con ngủ rồi. Anh nhìn xem, mí mắt nó có màu hồng mà em pha mãi chưa ra.
+thich vo ~cuoi: Anh thuộc em rồi đấy. Nguy hiểm thật.
+qua vo ~cuoi: Cho em à. Vô cớ thế này thì phải ngờ. …Đùa thôi. Em thích.
+ghet vo: Ừm. Em sẽ tìm cho nó một chỗ. Một chỗ thật xa.
+
+@*vo_cham
+vao_nha: Tường nhà màu này… Được. Em chịu được. Mai em sơn lại.
+tin_vui: Em nhuộm một cái áo rất nhỏ. Anh đoán xem cho ai. …Không, không phải cho con mèo.
+be_bong: Được rồi, được rồi. Bốn phút là đủ. Anh mà ngã thì cả ba ngã đấy.
+chet_tran: Anh đứng yên giỏi thật. Hồi xưa anh cũng đứng thế này, lúc giẫm lên bóng tấm vải.
+ngoi_xuong: Em đang ngồi. Anh nhìn lại xem. Em ngồi từ nãy.
+gap_con: Chào con. Mẹ có một màu xanh muốn cho con xem. Không vội đâu, cứ ngủ đi.
+bo_roi: Nó bò về phía chậu chàm. Đừng cản. Cứ để nó chọn màu.
+di_roi: Ba bước. Rồi dừng. Biết lúc nào thì dừng. Con em đấy.
+noi_roi: "Củ cải". Một chữ đầu đời rất thật. Em tôn trọng.
+thu_gian: "Em về nhà dệt. Trong này có một mẻ vải xám, đừng mặc. Khi nào anh hiểu vì sao nó xám thì sang. Chàm."
+con_gian: Đứng yên đó. Anh giẫm lên bóng em rồi.
+nguoi_ngoai: …Mẹ em chỉ kịp nhắn bằng chỉ thêu. Còn anh thì nói được. Vậy nên lần sau anh nói sớm hơn nhé. Về thôi.
+buon_cuoi: Quà vô hình. Màu gì? …Màu áy náy. Ừ, em thấy rồi. Đẹp. Về.
+con_bo: Con bò là một nhân chứng đáng tin. Thôi được.
+
+@nang_nguon
+vo sang ~cuoi: Ta… à, em nấu cháo. Lần thứ tư. Lần này nó không còn tự bơi trong nồi nữa.
+vo sang: Con gà nhà mình gọi mặt trời dậy mỗi sáng. Bảy trăm năm em cứ tưởng đó là việc của em.
+vo trua: Hóa ra buổi trưa người ta buồn ngủ. Thú vị thật. Cả người mềm ra như bùn.
+vo chieu: Cái giếng nhà mình là cháu họ xa của suối. Nó vừa kể xấu anh đấy.
+vo toi ~ngai: Sao trên trời em biết hết tên. Mà giờ em thích ngồi trong nhà, nhìn cái đèn dầu này hơn.
+vo mua ~ngai: Mưa hôm nay không phải tại em buồn đâu nhé. Là mưa thật đấy.
+vo vui ~cuoi: Em có sợi tóc bạc đầu tiên rồi! Anh xem này! Bảy trăm năm mới được một sợi!
+vo vui ~cuoi: Chín đứa tí hon hỏi em sống trên bờ thế nào. Em bảo: ồn, nóng, mỏi lưng. Em không về đâu.
+vo: Bà Đong dạy em trả giá. Em trả giá hòn đá, rồi mới biết đá không bán.
+vo ha ~cuoi: Ruộng khát thì cứ bảo em. Em với nước là chỗ quen biết.
+vo dong ~ngai: Lạnh. Ngày trước đông tới thì em đóng băng cho khỏi rét. Giờ thì phải mượn anh.
+vo gian ~gian: Anh có thấy mây không? Mây ấy của ai anh biết không?
+vo gian ~buon: Suối thì không ai hẹn rồi quên. Vì chẳng ai hẹn với suối cả.
+vo bau ~ngac: Có người ở trong em! Người thật! Bé tí! Chuyện này… chuyện này các thần không làm được đâu!
+vo bau ~ngai: Đêm nào con cũng nghe em kể chuyện từ thuở chưa có làng. Nó đạp đúng những đoạn hay.
+vo con ~cuoi: {con} cười một cái là hoa sen ngoài ao nở. Giữa mùa đông. Anh đừng kể với ai.
+vo con ~ngai: Con sẽ già đi, em cũng già đi, anh cũng vậy. Cả nhà cùng già. Em chưa thấy chuyện gì đẹp thế.
+thich vo ~cuoi: Anh vẫn thả nhẹ tay như ngày đầu.
+qua vo ~cuoi: Giờ không cần thả xuống suối nữa. Đưa thẳng tay em là được.
+ghet vo ~ngac: Cái này… dưới suối em còn bốn mươi cái, anh có biết không?
+
+@*vo_nang_nguon
+vao_nha: Đây là cửa à? Phải đẩy hay kéo? …Kéo. Được rồi. Bảy trăm năm mới mở một cái cửa.
+tin_vui: Anh à. Nước trong em đang hát bằng một giọng lạ. Bà Gừng bắt mạch xong cười móm mém. Bà bảo… là con.
+be_bong: Ôi! Đây là bay à? Hồi làm thần em cũng chưa được bay!
+chet_tran: Anh hóa đá rồi à? Em không làm gì đâu nhé. Lần này không phải em.
+ngoi_xuong: Ngồi. Vâng. Em ngồi. Anh lo cái gì vậy, em già hơn quả núi kia mà.
+gap_con: Bảy trăm năm em nghe tiếng nước. Chưa có tiếng nào bằng tiếng này.
+bo_roi: Bò! Giống hệt con rùa đầu tiên của suối! Nó cũng bò thẳng về phía có ăn!
+di_roi: Con đi được rồi. Em cũng từng tập đi, năm ngoái. Đau chân lắm con ạ.
+noi_roi: "Củ cải." Ta… em chứng giám câu ấy. Từ nay ruộng củ cải nhà mình không bao giờ thất mùa.
+thu_gian: "Suối gọi em. Em về ngâm chân vài hôm cho nguôi. Mấy hôm nay trời có mưa thì đừng ngạc nhiên. Nguồn."
+con_gian: Người tới làm gì? …Phải, em gọi là "người" đấy. Em đang giận.
+nguoi_ngoai: Suối không biết tha, suối chỉ trôi qua thôi. Còn em thì học được rồi. Về nhà nào, anh.
+buon_cuoi: Người ta thả hoa, thả xôi, có anh thả… không khí. Bảy trăm năm mới gặp một người.
+con_bo: Con bò có tới đây uống nước, nó kể hết rồi. Nó bảo anh ngồi ngoài hiên ba đêm. …Về thôi.

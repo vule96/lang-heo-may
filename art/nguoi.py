@@ -593,6 +593,7 @@ def key(p):
         "noi": ramp3("#b0405a"),
         "luoitrai": ramp3("#4f86d8"),
         "taibeo": ramp3("#8a9a54"),
+        "nam": ramp3("#e8b83c"),
         "bang": ramp3("#e0463c"),
         "tho": ramp3("#f0b43c"),
         "moqua": ramp3("#3a3048"),
@@ -666,6 +667,7 @@ THAN = dict(
     be_bu=(2, 2, 0, 0),
     be_gay=(0, 0, 0, 0),
     be_lon=(0, 0, 1, 1),
+    be_ti=(0, 0, -1, -1),  # a child of two
 )
 RONG = dict(map=2, bu=2, be_bu=2, le=2, tron=0)  # heads that are drawn wider
 CAO_DAU = ("dai", "hop", "mom", "tran")  # heads that are drawn one row longer
@@ -709,7 +711,108 @@ def them_hang(q, at, n):
     return o
 
 
+NHO = dict(  # the little folk, 14 x 18: from the front, from behind, from the side
+    xuong="""
+....######....
+..##aaabbb##..
+.#aawwabbbbc#.
+#aaawwabbwwbc#
+#aabbbbbbwwbc#
+#abwwbbbbbbcc#
+.############.
+...#ssssss#...
+...#sesses#...
+...#sesses#...
+...#tsssst#...
+....#smms#....
+...#112223#...
+..#s122223s#..
+...#122223#...
+...#66##77#...
+...#88##89#...
+....##..##....""",
+    len="""
+....######....
+..##aaabbb##..
+.#aabbbwwbbc#.
+#aabwwbwwbbbc#
+#aabwwbbbbwwc#
+#abbbbbbbbwwc#
+.############.
+...#HHHHHH#...
+...#HHHHHk#...
+...#HHHHHk#...
+...#sHHHks#...
+....#ssss#....
+...#112223#...
+..#s122223s#..
+...#122223#...
+...#66##77#...
+...#88##89#...
+....##..##....""",
+    trai="""
+....######....
+..##aaabbb##..
+.#aawwabbbbc#.
+#aaawwabbwwbc#
+#aabbbbbbwwbc#
+#abwwbbbbbbcc#
+.############.
+...#sssHHH#...
+...#esesHH#...
+...#esesHk#...
+..#stssssk#...
+...#mssss#....
+....#12223#...
+....#1ss23#...
+....#12223#...
+....#6677#....
+....#8889#....
+.....####.....""",
+)
+
+
+def nho(p, d, f):
+    """One of the little folk, on the same canvas as the big ones."""
+    r = [list(l) for l in NHO[d].strip("\n").split("\n")]
+    if p.get("rau") and d != "len":
+        for y, x0, x1 in ((10, 4, 9), (11, 4, 9)) if d == "xuong" else ((10, 3, 7), (11, 4, 7)):
+            for x in range(x0, x1 + 1):
+                if r[y][x] in "st" or y == 11 and r[y][x] in "s":
+                    r[y][x] = "H"
+        if p["rau"] in ("dai", "quai") and d == "xuong":
+            r[12][5:9] = "HHHH"
+            r[13][6:8] = "HH" if p["rau"] == "dai" else r[13][6:8]
+    if p.get("kinh") and d == "xuong":
+        for x in (4, 6, 7, 9):
+            r[8][x] = "q"
+    if p.get("net") in ("ngu", "diu", "cuoi_lon") and d != "len":  # eyes shut: asleep, or laughing
+        for x in range(14):
+            if r[8][x] == "e":
+                r[8][x] = "s"
+    if p.get("sex") == "nu" and d == "xuong":  # hair on both sides of the face
+        for y in (7, 8, 9):
+            r[y][4], r[y][9] = ("H", "k") if r[y][4] != "e" else (r[y][4], r[y][9])
+    im = np.zeros((FH, FW, 4), np.uint8)
+    k = dict(key(p), w=p["hat_args"][1])
+    up = 1 if f else 0
+    for y, l in enumerate(r):
+        for x, c in enumerate(l):
+            Y = y + FH - 19 - (up if y < 15 else 0)
+            if f and y >= 15 and d != "trai":  # one foot off the ground
+                left = x < 7
+                if left == (f == 1):
+                    Y -= 1
+            X = x + 8 + (1 if f and d == "trai" and y >= 16 and (x > 6) == (f == 1) else 0)
+            if c in k:
+                im[Y, X, :3] = C(k[c])
+                im[Y, X, 3] = 255
+    return im
+
+
 def frame(p, d, f):
+    if p.get("hat") == "nam":
+        return nho(p, d, f)
     kid = p.get("age") == "tre"
     robe = p.get("ao") in ("ao_dai", "the", "yem") or p.get("vay")
     gr = Grid()
@@ -899,6 +1002,10 @@ def frame(p, d, f):
         hat(X, p["hat"], d)
     if p.get("hoa") and d != "len":
         art(X, ".w.\nwyw\n.w.", 10, 15 if d == "xuong" else 12)
+    if p.get("cai") == "sen":  # a wreath of water lilies
+        for x in range(4, 18, 3):
+            y = 9 if 6 < x < 15 else 10
+            art(X, "wtw\nwyw", y, x - 1)
     if hw:  # a wide head opens in the middle, hat and buns with it
         for G_ in (M, X, H_):
             G_.p = them_cot(G_.p, 10 if d != "trai" else 13, hw)

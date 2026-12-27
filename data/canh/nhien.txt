@@ -1,0 +1,246 @@
+# Nhiên: chú Đe, cái búa, và hai chữ "thợ cả".
+
+@nhien_2 | nhien 2 | lo_ren | 700-1150 |
+canh lo_ren 9 6
+ta khach+-2,-1 trai
+dat nhien de trai
+dat chu_de be len
+tieng bua
+cho 40
+tieng bua
+cho 40
+noi nhien vui Đứng ngó hoài mỏi chân không? Cầm thử đi. Búa số ba của em đó.
+di ta de+2.4,0.6
+quay ta trai
+ke Cái búa nặng hơn mọi thứ mình từng nhấc trong đời, kể cả bao gạo của bà Đong.
+chon Dồn hết sức, đập một nhát. | Nhấc nhè nhẹ, đập nhè nhẹ. | "Hay là… em làm mẫu trước đi."
+=1
+rung 14
+tieng bua
+noi nhien cuoi Ha ha ha! Trúng cái đe rồi! Miếng sắt nằm kế bên kìa, nó thoát nạn!
+tim nhien 50
+=2
+tieng go
+noi nhien ngac Ủa, khá ha! Búa là để nó tự rơi, tay mình chỉ dắt thôi. Ai dạy anh vậy?
+tim nhien 60
+=3
+tieng bua
+noi nhien vui Nè. Vai thả lỏng, mắt nhìn miếng sắt chứ đừng nhìn búa. Thấy chưa? Anh khôn đó, biết nhường.
+tim nhien 40
+==
+noi chu_de gian Nhiên! Lửa xuống rồi kìa! Vừa làm vừa giỡn, bao giờ mới nên thợ!
+noi nhien gian Dạ!
+noi nhien vui (Mười lăm năm ổng nói đúng một câu đó. Sắp thuộc lòng luôn rồi.)
+cho_do quang_dong 2
+
+@nhien_4 | nhien 4 | xom_nghe | 1600-1930 | -mua -vo
+canh xom_nghe cau+-3,0
+ta cau+-7,0 phai
+dat nhien cau+-2,0 phai
+cho 30
+tieng vo_bua
+ke Nhiên đá một hòn sỏi xuống sông. Rồi một hòn nữa. Hòn thứ ba không tìm thấy, cô đá vào cột cầu.
+noi nhien gian Ui da!
+di ta cau+-3.6,0
+noi nhien gian Có ông khách dưới xuôi lên đặt dao. Ổng ngó em một hồi rồi hỏi: "Thợ đâu? Gọi thợ ra đây." Em đang cầm cái búa nha! Cầm cái búa!
+noi nhien buon Cha em không nói gì. Cha em… ra tiếp ổng.
+chon Để anh đi tìm ông ấy nói chuyện. | Con dao của ông ấy, em cứ rèn. Rèn cho thật bén. | Đưa cho Nhiên một hòn sỏi nữa.
+=1
+noi nhien vui Anh đánh lộn dở lắm, em nhìn là biết. Nhưng mà… cảm ơn.
+tim nhien 30
+=2
+noi nhien ngac …Ừ. Ừ ha! Rèn xong em khắc tên em lên cán! Ổng xài mỗi ngày, mỗi ngày ngó tên em!
+nhay nhien
+tim nhien 70
+=3
+ke Nhiên nhìn hòn sỏi, nhìn mình, rồi phá ra cười.
+noi nhien cuoi Trời ơi, người ta an ủi thì nói câu nào cho đàng hoàng đi chớ! Đưa cục đá!
+tim nhien 60
+==
+cho 30
+noi nhien ngai Em đâu cần ai khen giỏi. Em chỉ muốn có người hỏi "thợ đâu", cha em chỉ vô em.
+noi nhien vui Thôi, về rèn dao đây. Anh ăn gì chưa? Em có củ khoai trong túi, hơi dính than.
+cho_do khoai_nuong 1
+
+@nhien_6 | nhien 6 | lo_ren | 700-1600 | -vo
+canh lo_ren 9 6
+ta khach+-1.4,-0.6 trai
+dat nhien de+1,0.8 trai
+dat chu_de nghi xuong
+dat co_hong nghi+2,0.4 trai
+cho 30
+ke Chú Đe ngồi trên ghế, tay phải quấn băng trắng tới khuỷu.
+noi co_hong buon Đã nói để con nó phụ mà không nghe. Bỏng thế này mười hôm chưa cầm nổi đũa.
+noi chu_de gian Cái quả chuông đền! Ông Từ hẹn ngày mai! Cả làng góp đồng mới đủ!
+cho 30
+noi nhien vui Con đúc.
+noi chu_de gian Con chưa đúc chuông bao giờ!
+noi nhien gian Thì cha cũng có lần đầu chớ bộ! Anh! Kéo bễ giùm em!
+di& ta be+0,0.2
+di nhien de+0,0
+tieng nau
+cho 40
+ke Lửa từ đỏ sang cam, từ cam sang trắng. Mặt Nhiên sáng rực, mồ hôi rơi xuống đất kêu xèo.
+noi nhien vui Đều tay! Đều! Nghe em đếm!
+chon Kéo thật mạnh cho lửa lên cao. | Kéo đều theo nhịp em đếm. | Vừa kéo vừa hát hò dô.
+=1
+rung 10
+noi nhien ngac Mạnh quá mạnh quá! Đồng sôi trào bây giờ! …Được rồi, giữ vậy, giữ vậy!
+tim nhien 30
+=2
+noi nhien vui Đúng rồi. Vậy đó. Hai người thở chung một nhịp thì lửa nó cũng thở theo.
+tim nhien 70
+=3
+noi nhien cuoi Trời ơi hát dở quá! Mà đừng nín! Có nhịp!
+noi co_hong cuoi Hò dô ta nào!
+tim nhien 60
+==
+toi
+cho 40
+sang
+tieng chuong
+cho 60
+ke Tiếng chuông đầu tiên ngân dài qua sông, sang tới bên kia làng rồi mới chịu tắt.
+noi chu_de vui …
+noi chu_de ngai Tiếng… hơi trầm.
+noi co_hong cuoi Ông ấy khen đó con. Lấy nhau hai mươi lăm năm, câu đó là câu ngọt nhất của ổng.
+bong nhien tim
+noi nhien ngai Anh… cảm ơn nha. Tay anh phồng hết rồi kìa. Đưa đây em coi.
+tim nhien 20
+
+@nhien_8 | nhien 8 | lo_ren | 700-1600 | -vo
+canh lo_ren 9 6
+ta khach+0,0 len
+dat chu_de quay+0,0 xuong
+dat nhien de trai
+dat tung khach+2.4,0.4 trai
+cho 20
+noi tung vui Chú Đe, bên mỏ đặt hai mươi cái cuốc chim. Chú làm hay ai làm?
+cho 40
+noi chu_de vui Hỏi thợ cả ấy.
+quay nhien phai
+noi nhien ngac Dạ?
+noi chu_de ngai Tai điếc hả? Tôi nói, hỏi thợ cả. Đứng ở cái đe đó.
+cho 50
+ke Lửa trong lò nổ lách tách. Không ai nhúc nhích.
+di chu_de de+2.2,0.6
+ke Chú Đe đặt lên đe một cái búa cán đen bóng, mòn đúng hình một bàn tay.
+noi chu_de vui Búa ông nội con. Tôi cầm ba chục năm. Mười lăm năm nay tôi la con, vì tôi sợ con không biết sợ lửa.
+noi chu_de vui Hôm đúc chuông tôi thấy con biết. Biết sợ mà vẫn làm. Thợ cả là vậy đó.
+bong nhien le
+noi nhien buon Cha nói… nhiêu đó từ lúc nào vậy…
+noi chu_de ngai Từ hồi sáng. Tập trước gương. Mẹ con chỉ.
+nhay nhien
+di nhien de+1.4,0.8
+noi nhien cuoi Anh nghe chưa! Anh Tùng nghe chưa! Hai mươi cái cuốc! Thợ cả nhận hết! Mai lấy!
+chon Vỗ tay thật to. | Chào thợ cả. | Vậy sau này nâng đồ, anh được bớt không?
+=1
+noi nhien cuoi Vỗ nữa đi! Vỗ nữa! Người ta chờ cái này cả đời!
+=2
+noi nhien ngai Gọi lại lần nữa coi… Trời ơi nghe sướng lỗ tai quá!
+=3
+noi nhien cuoi Bớt! Bớt hai phần! Bữa nay thợ cả vui!
+==
+co tho_ca 1
+tim nhien 40
+
+@nhien_10 | nhien 10 | nui | 1600-1900 | nang -vo
+canh nui ho+-1,0
+gio 1750
+ta ho+-7,0 phai
+dat nhien ho phai
+cho 30
+noi nhien gian Tới trễ! …Mà thôi, em tới sớm. Sớm hai tiếng.
+di ta ho+-1.6,0.4
+quay ta phai
+ke Nhiên dúi vào tay mình một con dao nhỏ. Lưỡi có vân sáng tối quấn lấy nhau như nước chảy.
+noi nhien ngai Hai thứ thép. Một cứng, một dẻo. Rèn riêng thì cứng nó gãy, dẻo nó cong. Gấp lại đập chung, đập hoài đập hoài, thì… thì được vầy nè.
+noi nhien gian Em nói hết rồi đó! Anh hiểu chưa!
+chon Anh là thép dẻo hay thép cứng? | Hiểu rồi. Em thương anh. | "Dao đẹp quá, cảm ơn em."
+=1
+noi nhien cuoi Anh dẻo! Dẻo nhẹo! Còn em cứng, ai cũng biết!
+noi nhien ngai Cho nên… gấp chung được. Đó. Em nói vậy đó.
+=2
+bong nhien tim
+noi nhien ngai Ừ! Thương! Có gì đâu mà giấu! Mặt em đỏ là tại nắng!
+ke Nắng tắt lâu rồi.
+=3
+noi nhien gian Dao đẹp… Trời đất ơi! Em rèn mười một đêm để nghe chữ "đẹp"?!
+bong nhien mo_hoi
+noi nhien ngai Em thương anh, đồ khúc gỗ! Rồi đó! Nói thẳng cho lẹ!
+==
+bong nhien tim
+noi nhien ngai Em nóng tính, tay chai, áo lúc nào cũng có mùi khói. Anh nghĩ kỹ đi. Nghĩ lẹ lẹ thôi nha.
+roi hoa
+ke Hai cái bóng trên mặt hồ gấp lại làm một.
+cho_do dao_hai_thep 1
+tim nhien 20
+
+# ---- Tùng
+@tung_nhien_1 | tung>nhien 200 | xom_nghe | 1700-1830 | -mua -vo
+canh xom_nghe de+0,0
+ta de+-6,1.4 phai
+dat tung de+0,0.6 phai
+dat nhien de+2.2,0.6 trai
+cho 20
+noi tung cuoi Bữa nay tôi nhường tay trái nhé.
+noi nhien gian Khỏi! Tay phải! Ba keo!
+rung 8
+cho 20
+rung 8
+noi tung ngac Ối ối ối! Gãy! Gãy!
+noi nhien cuoi Hai trăm lẻ bốn trận thắng! Ai kêu ngày nào cũng tới xin thua!
+ke Tùng xoa cổ tay, cười. Anh thợ mỏ khỏe nhất làng, vác đá như vác gối, mà chiều nào cũng thua.
+
+@tung_nhien_2 | tung>nhien 450 | lo_ren | 1300-1600 | -vo
+canh lo_ren 10 7
+ta cua+0,-0.6 len
+dat nhien quay+0,0 xuong
+dat tung khach+0,0 len
+cho 20
+noi tung ngai Này. Cho cô. Đào trúng thôi, không phải tìm gì đâu.
+ke Trên quầy là một cục quặng ánh xanh, to bằng nắm tay.
+noi nhien ngac Huyền thiết! Cái này phải xuống tới tầng một trăm mấy mới có!
+bong tung mo_hoi
+noi tung ngai Ờ… hôm qua rảnh.
+noi nhien gian Rảnh mà xuống một trăm tầng? Lỡ sập thì sao! Đồ khùng! Lần sau xuống phải nói tôi biết!
+noi tung cuoi Nói thì cô có lo không?
+bong nhien gian
+
+@tung_nhien_3 | tung>nhien 700 | xom_nghe | 1700-1930 | -mua -vo
+canh xom_nghe cau+-2,0
+gio 1830
+ta cau+-9,0 phai
+dat nhien cau+-1,0 trai
+dat tung cau+-3,0 phai
+cho 20
+noi nhien ngai Hai trăm lẻ bốn trận đó… ông nhường tôi hết phải không?
+noi tung ngai Hai trăm lẻ ba. Có một trận cô thắng thật.
+noi nhien gian Trận nào!
+noi tung vui Trận đầu. Tôi mải nhìn cô.
+ke Nhiên giơ tay lên định đấm. Rồi bàn tay ấy dừng lại, nằm yên trên vai Tùng.
+
+@tung_nhien_rut | nhien 8 | nui | 800-1700 | canh:nhien_8 -vo
+canh nui mo+0,0
+ta mo+4,1 trai
+dat tung mo+0,0.4 phai
+cho 20
+noi tung vui Cậu. Vật tay không?
+chon Vật thì vật. | Tôi thua sẵn cho nhanh. | Có chuyện gì à?
+=1
+rung 10
+noi tung cuoi Cậu yếu thật. Mà cô ấy đâu có cần người khỏe. Cô ấy khỏe đủ cho hai người rồi.
+=2
+noi tung cuoi Ha! Khôn. Thua trước mặt Nhiên mới là thua có lời, cậu cũng biết nhỉ.
+=3
+noi tung buon Cũng chẳng có gì. Tôi thua hai trăm lẻ ba trận để được nói chuyện mười phút mỗi ngày.
+==
+noi tung buon Hôm cô ấy thành thợ cả, người đầu tiên cô ấy quay lại nhìn là cậu. Tôi đứng gần hơn đấy.
+noi tung vui Thôi. Cầm lấy. Quặng tốt, để cô ấy rèn cho cậu cái gì ra hồn.
+cho_do quang_bac 5
+tim tung 80
+co rut:nhien 1
+
+@cuoi_tung_nhien | | | |
+noi nhien cuoi Lúc nãy vật tay ngoài sân, thua là phải làm chú rể! Ảnh thua liền luôn!
+noi tung cuoi Trận hai trăm lẻ năm. Trận này tôi thua thật.

@@ -387,7 +387,21 @@ def mulen(v, c="#e05a4c", c2="#fff4e0"):
     v.F(ell(54, 5.6, 5.6, 5), c2, tone(c2, -0.5), 2)
 
 
+def munam(v, c="#e8b83c", c2="#fff4c8"):
+    """The cap of a mushroom: what the little folk wear."""
+    hi, ba, sh, dk = ramp(c)
+    v.F("M10,41 Q30,31 53,31 Q78,31 97,40 Q78,50 53,47.4 Q28,50 10,41 Z", "#fff2d8", "#8a6a54", 2)
+    [v.L(f"M{x},{47 - abs(x - 53) * 0.12} L{53 + (x - 53) * 0.86},37", "#d8bc9c", 1.1) for x in range(22, 88, 7)]
+    m = v.F("M4,42 Q0,10 32,1 Q53,-6 75,1 Q106,11 102,41 Q79,31 53,31 Q28,31 4,42 Z", ba, dk, 2)
+    v.f("M80,2 Q108,12 102,41 L90,37 Q97,16 80,2 Z", sh, m)
+    v.f("M10,32 Q9,12 34,5 Q18,14 17,31 Z", hi, m)
+    for x, y, a, b in ((30, 13, 7, 5.4), (56, 7, 6, 4.2), (79, 17, 7.4, 6), (52, 22, 8.4, 5.6), (17, 30, 4.6, 5), (92, 31, 4, 4.6)):
+        v.f(ell(x, y, a, b), tone(c2, -0.16), m)
+        v.f(ell(x - 0.6, y - 0.8, a - 1.2, b - 1.2), c2, m)
+
+
 HAT = dict(
+    nam=munam,
     non=nonla,
     rom=murom,
     luoitrai=luoitrai,
