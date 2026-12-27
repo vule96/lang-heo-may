@@ -28,6 +28,7 @@ type Beast struct {
 	Sick    int            `json:",omitempty"` // days
 	Due     int            `json:",omitempty"` // days until it gives birth
 	Tricks  map[string]int `json:",omitempty"` // practice so far; 100 = it knows
+	Medal   bool           `json:",omitempty"` // has won a show
 }
 
 // Hearts goes from none to ten.
@@ -35,6 +36,13 @@ func (b *Beast) Hearts() int { return b.Pts / 100 }
 
 // Grade is the quality of what it gives.
 func (b *Beast) Grade() int {
+	if b.Medal { // proud of itself
+		return min(3, b.grade()+1)
+	}
+	return b.grade()
+}
+
+func (b *Beast) grade() int {
 	switch h := b.Hearts(); {
 	case h >= 9:
 		return 3

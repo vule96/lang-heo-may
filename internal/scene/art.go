@@ -222,6 +222,11 @@ func (a *Art) Folk(index int, d world.Dir, f int) (s gfx.Sprite, flip bool) {
 // Head is the head and shoulders of a villager's sprite, whatever his height: 26 wide, h tall.
 func (a *Art) Head(index, h int) gfx.Sprite {
 	s, _ := a.Folk(index, world.Down, 0)
+	return crown(s, h)
+}
+
+// crown cuts the uppermost h rows off a figure, from the top of its head down.
+func crown(s gfx.Sprite, h int) gfx.Sprite {
 	top := 0
 scan:
 	for ; top < s.H-h; top++ {

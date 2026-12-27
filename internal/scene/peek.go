@@ -13,7 +13,7 @@ import (
 //
 //	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
-//	notices  giving:cau  family  promises  market  catch:2
+//	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -68,6 +68,12 @@ func (g *Game) Peek(what string) {
 		q := g.W.Maps["lang_giua"].Places["sap_minh"]
 		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", q.X, q.Y
 		g.Push(newStall(g))
+	case "contest": // contest:hoi_boi
+		for _, f := range g.DB.Feasts {
+			if f.ID == arg {
+				contests[f.Game](g, f, func(int) {})
+			}
+		}
 	case "catch":
 		n, _ := strconv.Atoi(arg)
 		c := newCatch(&gigs[n], g.DB.People[gigs[n].Boss], 7)

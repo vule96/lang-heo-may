@@ -234,6 +234,12 @@ func (p *play) land(g *Game) {
 	}
 	g.Snd.Play("bat_ca")
 	s := fmt.Sprintf("%s, %d cm", i.Name, c.Cm)
+	if f := g.S.Feasting(); f != nil && f.Game == "cau" && g.W.Me.Map == f.Map { // it counts for the contest
+		if g.S.Count["thi_cau_ngay"] != g.S.Day+1 || c.Cm > g.S.Count["thi_cau"] {
+			g.S.Count["thi_cau_ngay"], g.S.Count["thi_cau"] = g.S.Day+1, c.Cm
+			g.Note(fmt.Sprintf("Dài nhất hôm nay: %d cm", c.Cm), g.A.S("u/sao"))
+		}
+	}
 	switch {
 	case c.Fish.King:
 		g.Snd.Play("vang")

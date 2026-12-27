@@ -125,6 +125,8 @@ func (g *Game) meet(a *world.Actor) {
 		return
 	case g.settle(a, end):
 		return
+	case g.feasting(a, end):
+		return
 	case w != nil && w.ID == p.ID && !strings.HasPrefix(a.Goal.Spot, "quay"):
 		g.homely(p, end)
 		return
@@ -146,7 +148,7 @@ func (g *Game) meet(a *world.Actor) {
 		} else if g.S.Birthday(p) && !g.S.Rel(p.ID).Gifted {
 			l = data.Line{Text: "Hôm nay sinh nhật {toi} đó! {Ban} có nhớ không?", Mood: "cuoi"}
 		}
-		g.Say(p, l.Mood, l.Text, end)
+		g.Say(p, l.Mood, l.Text, func() { g.invite(p, end) })
 	}
 	sh := g.DB.Shops[a.Map]
 	counter := strings.HasPrefix(a.Goal.Spot, "quay") || a.Goal.Spot == "bep" || a.Goal.Spot == "chay_ban"
@@ -566,10 +568,8 @@ type day struct {
 func (g *Game) events(d int) []day {
 	se, n := d/sim.DaysInSeason%4, d%sim.DaysInSeason+1
 	var o []day
-	for _, f := range g.DB.Texts["*le_hoi"] { // tags: season day icon
-		if heartTag(f.Tags[0]) == se && heartTag(f.Tags[1]) == n {
-			o = append(o, day{f.Text, f.Tags[2], nil})
-		}
+	if f := g.S.FeastOn(d); f != nil {
+		o = append(o, day{f.Name, f.Icon, nil})
 	}
 	for _, p := range g.DB.Folk {
 		if p.Birth[0] == se && p.Birth[1] == n && g.S.Rel(p.ID).Met {

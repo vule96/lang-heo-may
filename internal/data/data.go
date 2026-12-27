@@ -255,6 +255,8 @@ type DB struct {
 	Favour  map[string]*Favour
 	Publics []*Public
 	Chores  []*Chore
+	Feasts  []*Feast
+	Riddles []Riddle
 }
 
 func read(f fs.FS, name string, v any) error {
@@ -493,6 +495,7 @@ func (d *DB) check() error {
 	d.checkWork(add)
 	d.checkHerd(add)
 	d.checkStory(add)
+	d.checkFeasts(add)
 	for id, m := range d.Maps {
 		if len(m.Ground) != m.H || len(m.Block) != m.H*2 {
 			add("map %s: wrong size", id)

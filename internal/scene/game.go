@@ -113,6 +113,8 @@ type Game struct {
 	said     []string // lines heard lately
 	lastWho  *data.Person
 	lastTalk int
+	banner   string // the name of a feast, in large letters
+	bannerT  int
 	asked    int // what a villager has already asked for in this talk: 1 a favour, 2 a hand at his work
 }
 
@@ -226,6 +228,9 @@ func (g *Game) Update(in Input) {
 			return
 		}
 	}
+	if g.bannerT > 0 {
+		g.bannerT--
+	}
 	for i := 0; i < len(g.msg); i++ {
 		if g.msg[i].t++; g.msg[i].t > 170 {
 			g.msg = append(g.msg[:i], g.msg[i+1:]...)
@@ -249,6 +254,9 @@ func (g *Game) Draw() {
 	}
 	for _, s := range g.stack[from:] {
 		s.Draw(g)
+	}
+	if g.bannerT > 0 {
+		g.P.BigLeaf(320, 34-max(0, max(g.bannerT-188, 12-g.bannerT))*7, g.banner)
 	}
 	y := 66
 	for _, m := range g.msg {

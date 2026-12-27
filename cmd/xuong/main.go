@@ -248,7 +248,8 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	})
 	n := num(m, "frames", 30)
 	for i := 0; i < n; i++ {
-		g.Update(scene.Input{})
+		k, _ := g.Help() // a game of a feast is played on by itself
+		g.Update(scene.Input{Held: k})
 		g.Draw()
 	}
 	return g.Shot(num(m, "k", 2))

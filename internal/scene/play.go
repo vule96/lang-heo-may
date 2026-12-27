@@ -90,6 +90,10 @@ func (p *play) Update(g *Game) {
 			return
 		}
 	}
+	if g.festive() {
+		return
+	}
+	g.merry()
 	g.tune(m)
 	if m.Outdoor {
 		collect, faint := s.Tick([3]float64{1. / 58, 1. / 42, 1. / 30}[g.Set.Pace])
@@ -326,6 +330,9 @@ func (g *Game) locked(to string) string {
 			return "Bão to, nhà nào cũng then cửa."
 		}
 		f := func(v int) string { return fmt.Sprintf("%d:%02d", v/100, v%100) }
+		if q := s.Feast(); q != nil && s.Clock() >= q.From-30 && s.Clock() < q.To {
+			return fmt.Sprintf("%s đóng cửa. Cả nhà đi %s ở %s rồi.", sh.Name, data.Lower(q.Name), g.W.Maps[q.Map].Name)
+		}
 		t := fmt.Sprintf("%s đóng cửa. Mở %s–%s", sh.Name, f(sh.Open[0]), f(sh.Open[1]))
 		if len(sh.Rest) > 0 {
 			t += ", nghỉ " + data.Weekdays[sh.Rest[0]]
@@ -1163,6 +1170,8 @@ func (g *Game) tune(m *world.Map) {
 		if f := g.W.Floor; f.N > 60 || f.Mine == "mo_ho" {
 			n = "ham_sau"
 		}
+	case s.Feasting() != nil && s.Feasting().Map == m.ID:
+		n = s.Feasting().Tune()
 	case m.Outdoor && s.Clock() >= 1140:
 		n = "dem"
 	case m.ID == "quan_ba_noi":

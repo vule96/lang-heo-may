@@ -1,0 +1,729 @@
+# Lễ hội trong năm. Mỗi hội một đoạn:
+# @mã | mùa ngày | tên | hình ở lịch | bản đồ | giữa hội (điểm ảnh) | từ-tới | người chủ trì | trò (trống = không thi) | doi = rủ người đi cùng được
+# dung vong a b: đứng quanh giữa hội, cách từ a tới b ô.  dung bo y n: n hàng dọc bờ, nhìn ra nước.  dung hang n: n hàng nhìn lên sân khấu.
+# cho ai x,y hướng: chỗ riêng, tính bằng ô từ giữa hội.   bay hình x,y [phang]: đồ trang trí; phang = nằm sát đất.
+# giai 1|2|3 tien:n đồ:n ...: thưởng nhất, nhì ba, và có mặt.   gio n: cuộc thi mất mấy phút.
+# tin mo moi luat nhat nhi thua roi: lời báo trước, mở hội, mời vào thi, luật chơi, khi thắng, khi nhì ba, khi thua, khi hỏi lại. ~nét mặt đứng đầu câu.
+# loi ai|tre|lon|gia: lời người đi hội.
+
+@nam_moi | xuan 1 | Năm mới | u/i_banhchung | lang_giua | 780 384 | 800-1700 | ba_hoa | banh |
+dung vong 4 9
+cho ba_hoa 0,-1.6 xuong
+cho ong_thuan -2,-1.8 xuong
+bay cay_neu -9,-4
+bay cay_neu 9,-4
+bay chau_dao -4.6,-5.2
+bay chau_dao 4.6,-5.2
+bay chau_quat -6,-5
+bay chau_quat 6,-5
+bay noi_banh 3.2,-2.2
+bay la_dong -1.2,-.4 phang
+bay day_den 0,-6.4
+giai 1 tien:1500 banh_chung:3
+giai 2 tien:600 banh_chung:1
+giai 3 banh_chung:1
+gio 60
+tin: Mùng một Tết cả làng ra sân đình, từ tám giờ sáng. Người già phát lì xì, bà Hòa mở cuộc thi gói bánh chưng.
+mo: ~cuoi Năm mới rồi! Chúc cả làng mạnh khỏe, lúa đầy bồ, gà đầy sân, và đừng ai mượn sổ làng của bà mà quên trả!
+mo: Người già thì ngồi phát lì xì. Người trẻ thì lại đây, bà có nồi bánh đang đợi tay người gói.
+moi: Gói bánh thi với bà không cháu? Một phút, ai gói được nhiều hơn thì thắng. Bà nhường nửa tay.
+luat: Làm đúng thứ tự hiện trên lá. Bấm sai thì gói lại lớp đó.
+nhat: ~ngac Thua rồi! Bà gói bánh từ hồi ông cháu còn đi chăn trâu. Cháu ghi tên vào sổ đi, bà đọc cho mà ghi.
+nhi: ~vui Vuông vức đấy! Có cái hơi méo, mà bánh méo ăn cũng ngon như bánh vuông.
+thua: Lá để ngược hết cả rồi cháu ơi. Thôi, mang mấy cái bà gói về mà ăn Tết.
+roi: Bánh vớt rồi đang ép. Cháu đi một vòng chúc Tết đi, chỗ mấy ông bà có phong bao đỏ đấy.
+loi ong_thuan: ~cuoi Năm mới, ông chúc cháu một câu thôi: năm nay bằng năm ngoái cộng thêm một chút. Tham nhiều quá thì mệt.
+loi ong_hao: Phong bao của ông mỏng, nhưng giấy đỏ loại tốt. Giấy ấy hai xu một tờ đấy.
+loi ba_ngan: Vòng này cô mới mua để đeo Tết. Vòng kia cô đeo cho vòng này đỡ buồn.
+loi kim: Năm nào tôi cũng được lì xì nhiều nhất làng. Năm nay tôi đem chia cho tụi nhỏ rồi. Đừng nói cha tôi.
+loi chu_tinh: ~cuoi Mùng một phải tỉnh. Chú tỉnh từ sáng tới giờ rồi đấy. Được bốn tiếng.
+loi nhep: ~cuoi Chúc anh sống lâu trăm tuổi! Xong. Phong bao đâu ạ?
+loi ri: Chị Nhép giữ hộ em hết phong bao rồi. Chị nói tới năm em hai mươi tuổi chị trả.
+loi vai_: Em đếm được bảy phong bao! Em chỉ biết đếm tới bảy.
+loi chu_noi: Nồi bánh này nấu mười hai tiếng. Chú canh lửa cả đêm, khóc vì khói ba lần.
+loi co_que: Quẻ đầu năm của cháu: "Có công thì có của." Năm nào cô cũng bốc trúng quẻ này. Cả làng đều trúng.
+loi man: ~cuoi Áo mới của em đó! Anh khen đi rồi em mới đi chỗ khác.
+loi nhien: Mẹ bắt em mặc áo dài. Em mặc. Nhưng em giấu cái búa trong tay áo.
+loi thien: Mùng một mà ăn sáu cái bánh chưng thì mùng hai gặp tôi.
+loi tre: ~cuoi Chúc mừng năm mới! Anh có phong bao đỏ không ạ? Hỏi cho biết thôi ạ.
+loi tre: Tết là được thức khuya, được ăn mứt trước bữa cơm, và không ai được mắng ai!
+loi lon: ~vui Năm mới phát tài nhé! Năm cũ có gì không phải thì bỏ qua cho nhau.
+loi lon: Mới sáng mà ăn hai cái bánh chưng rồi. Bánh ngoài đình lúc nào cũng ngon hơn ở nhà.
+loi lon: Hôm nay kiêng quét nhà. Tôi kiêng luôn cả tuần cho chắc.
+loi gia: ~cuoi Lại đây, tay nào cầm liềm thì chìa tay ấy ra. Mừng tuổi cháu này.
+loi gia: Già thêm một tuổi là lời thêm một tuổi. Tính thế mới vui.
+
+@xuong_dong | xuan 8 | Hội xuống đồng | c/lua_nep.4 | xom_tren | 500 340 | 800-1500 | ong_nghe | cay |
+dung vong 3 10
+cho ong_nghe -1.4,-1.4 xuong
+cho ong_thuan 1.4,-1.6 xuong
+bay co_hoi -3.4,-2.6
+bay co_hoi 3.8,-2.6
+bay trong_cai 0,-2.4
+bay ma_xanh -3,1 phang
+giai 1 tien:2000 hat_lua_nep:4 phan_u:20
+giai 2 tien:800 hat_lua_nep:2
+giai 3 com_nam:2
+gio 60
+tin: Mùng tám cả làng xuống đồng ở Xóm Trên, từ tám giờ. Năm nay lại thi cấy.
+mo: Từ từ… Ừ, đủ mặt rồi. Con trâu nhà ông đã đi đường cày đầu. Giờ tới lượt người.
+mo: ~vui Ai cấy nhanh mà thẳng hàng thì được giống nếp của ông. Cấy nhanh mà cong thì được… đi cấy lại.
+moi: Xuống ruộng với bà con không cháu? Bốn người một thửa. Ông đánh trống là bắt đầu.
+luat: Bấm đúng mũi tên hiện trên bó mạ. Đúng liền tay thì đi nhanh hơn.
+nhat: ~ngac Ông nhìn kỹ rồi. Thẳng. Lão Lành cấy cũng thẳng thế này. Mà lão chậm hơn cháu nhiều.
+nhi: Khá! Khá đấy. Lưng có mỏi thì đấm mười cái rồi hẵng ngồi.
+thua: Không sao. Cây lúa nó không biết ai cấy nó hạng mấy. Tới mùa nó vẫn trổ.
+roi: Xong phần cấy rồi. Cháu ăn nắm cơm đi, ăn ngoài đồng ngon gấp đôi.
+loi ong_thuan: Hồi ông với ông nội cháu thi cấy, ông ấy vừa cấy vừa kể chuyện cười. Cả thửa cong queo vì cười.
+loi truc: Em thổi sáo cho mạ nghe. Mạ nghe nhạc thì bén rễ nhanh hơn. Em nghĩ vậy.
+loi be_: Em được dắt trâu! Con trâu dắt em thì đúng hơn.
+loi chu_noi: Chú gói một trăm nắm cơm. Tẻ nó bỏ ớt vào một nắm, chú không biết nắm nào.
+loi te: Nắm cơm cay ấy hả? Có một nắm thôi. Chúc anh may mắn.
+loi thien: Cúi lưng cấy hai tiếng thì phải đứng thẳng nửa tiếng. Không ai nghe tôi cả.
+loi buoi: ~cuoi Em cấy một mình một thửa! Mà em nhổ nhầm luôn mạ người ta mới cấy.
+loi suong: Em quen hái chè, tay chỉ biết đi lên. Cấy lúa thì tay phải đi xuống. Em cứ lẫn hoài.
+loi kien: Hàng này lệch… hai phân. …Xin lỗi. Quen tay thợ.
+loi ong_hao: Ông đứng trên bờ xem. Người có của thì đứng trên bờ. Giày ông mới đánh xi.
+loi tre: Bùn mát lắm anh ơi! Anh bỏ dép ra đi! Ai lên bờ trước là thua!
+loi tre: ~ngac Em thấy con đỉa! À không, là cọng rơm.
+loi lon: Năm nào xuống đồng xong cũng ê lưng ba hôm. Thế mà năm nào cũng mong tới ngày.
+loi lon: Ông cháu ngày trước ngồi ngay gốc cây kia, ăn cơm nắm rồi ngủ một giấc.
+loi gia: Nhìn mạ xanh là bụng no một nửa rồi.
+loi gia: Xưa cả làng cấy ba ngày mới xong. Giờ một buổi. Mà vui thì vẫn y vậy.
+
+@nau_an | xuan 14 | Thi nấu ăn | u/i_noi | lang_giua | 780 384 | 900-1600 | chu_noi | nau |
+dung vong 4 9
+cho chu_noi -1.2,-1.8 xuong
+cho co_vung 1,-1.8 xuong
+cho thay_nghien 2.4,-1.8 xuong
+bay ban_dai 0,-.4
+bay noi_banh 4,-2.6
+bay co_hoi -6,-4
+bay co_hoi 6,-4
+bay day_den 0,-6.4
+giai 1 tien:3000 gia_vi:10 dau_an:5
+giai 2 tien:1000 gia_vi:5
+giai 3 com_nam:2
+gio 90
+tin: Ngày mười bốn mùa xuân thi nấu ăn ở sân đình, từ chín giờ. Mang theo một món tự tay nấu.
+mo: ~cuoi Bụng ai cũng đói rồi phải không? Tốt! Người đói mới nếm công bằng!
+mo: Ba giám khảo: chú, chị Vung nhà chú, và thầy Nghiên. Thầy chê văn hoa lắm, ai yếu tim thì bịt tai.
+moi: Cháu có mang món gì trong túi không? Chọn món ngon nhất đặt lên bàn đi.
+luat: Món càng cầu kỳ thì điểm càng cao. Món hợp mùa và nấu bằng đồ hảo hạng được cộng thêm.
+nhat: ~buon Chú… chú khóc đây. Không có khói nào hết. Ngon quá! Giải nhất!
+nhi: ~vui Được lắm! Thiếu một chút xíu nữa. Chút gì thì về nghĩ, nghĩ ra là nấu ngon.
+thua: Ăn được. Chú ăn hết đấy. Nhưng thi thì người ta nấu kỹ hơn cháu ạ.
+roi: Chấm xong cả rồi. Giờ là phần hay nhất: ăn nốt!
+loi te: ~gian Món của em bị trừ điểm vì thầy Nghiên uống hết bình nước. Vậy phải cộng điểm chứ!
+loi nep: Chị Tẻ dặn em bưng món của chị ra cuối. Em bưng ra đầu. Em quên. Chị ấy đang nhìn em kìa.
+loi thay_nghien: Ăn cũng là học. Thầy học được rằng lưỡi thầy già rồi, và ớt thì không già.
+loi chu_de: Nhà chú ăn cơm cô Hồng nấu ba chục năm. Khỏi thi. Cô ấy nhất rồi.
+loi co_hong: Ổng nói vậy mà quên bữa cơm hoài đó cháu.
+loi bac_nho: Bác mang rượu. Không phải món ăn thì để giám khảo tráng miệng.
+loi thien: Tôi nấu mì. Người ta bảo mì không tính. Tôi thấy bất công.
+loi man: Em nướng ba mẻ, cháy hai. Mẻ thứ ba em không dám coi. Anh coi giùm đi!
+loi chu_tinh: Chú nếm hộ thôi nhé. Nếm lần thứ chín cho chắc.
+loi do_: Tớ… tớ không có ở đây đâu.
+loi tre: ~cuoi Em xếp hàng ba lần rồi! Lần sau em đội mũ của Ri cho khỏi ai nhận ra.
+loi tre: Bao giờ em lớn em làm giám khảo. Làm nghề đó no lắm.
+loi lon: Mùi này… tôi bỏ cả việc mà đi đấy.
+loi lon: Năm ngoái có người nấu canh bằng nấm đỏ. Cả ban giám khảo nằm ba ngày.
+loi gia: Răng tôi còn sáu cái, món nào mềm thì tôi cho điểm cao.
+loi gia: Ngày xưa đói, cái gì cũng ngon. Giờ no mà vẫn thấy ngon thì mới là ngon thật.
+
+@dua_ngua | xuan 21 | Đua ngựa đầu xuân | u/i_ngua | xom_nghe | 512 668 | 900-1600 | thong | dua |
+dung vong 5 12
+cho thong 0,-1.4 xuong
+cho co_vung 3,-1 xuong
+cho ong_dau 4.4,-1 xuong
+bay ban_phieu 3,.2
+bay co_hoi -5,-3
+bay co_hoi 6,-3
+bay vach_dua 0,-2.6
+gio 30
+tin: Ngày hai mốt mùa xuân đua ngựa ở bãi trâu Xóm Nghề, từ chín giờ. Mua phiếu đoán ngựa ở bàn cô Vung.
+mo: ~cuoi Chào mọi người. Ngựa ăn rồi, uống rồi, chải lông rồi. Nó sẵn sàng hơn tôi.
+mo: Ba vòng đua. Vòng nào cũng đoán được. Ai có ngựa đủ một năm tuổi thì vòng cuối vào chạy cùng.
+roi: Hết ba vòng rồi. Giờ tôi phải đi khen từng con một, không thì chúng nó dỗi.
+loi co_vung: Mua phiếu thì xếp hàng. Trúng thì đổi phiếu lấy quà. Đừng đổi lấy cảm thông.
+loi ong_dau: Ông tính rồi: con số ba. Ông tính năm nước. Ngựa nó không biết ông tính.
+loi ong_hao: Ông đặt một phiếu. Một thôi. Cho nó có không khí.
+loi buoi: Em chạy đua với ngựa một lần rồi. Hai mươi bước đầu em thắng!
+loi de_nho: Anh Thông nói chuyện với ngựa nhiều hơn nói chuyện với người. Mà ngựa trả lời thiệt, em thấy rồi.
+loi phi: Tôi đo rồi, ngựa đưa thư nhanh hơn tôi. Nhưng ngựa không biết đọc địa chỉ.
+loi chu_tram: Đề nghị ngựa số hai điền đơn trước khi vượt rào.
+loi kim: Cha tôi bảo mua con thắng cuộc. Tôi hỏi con nào thắng. Cha tôi bảo mua xong nó sẽ thắng.
+loi thien: Tôi mang theo bông băng. Cho người xem, không phải cho kỵ sĩ. Người xem hay ngã hơn.
+loi tre: Con đốm cố lên! Con đốm cố lên! …Con đốm quay lại ăn cỏ rồi.
+loi tre: ~cuoi Lớn lên em cưỡi ngựa! Giờ em cưỡi chổi tạm.
+loi lon: Tôi chọn con có cái mặt hiền nhất. Năm nào cũng về bét, mà năm nào tôi cũng chọn nó.
+loi lon: Trúng ba phiếu, đổi được gói trà. Vui cả tuần.
+loi gia: Ông Lành có con ngựa nâu tên Lụi. Về nhì suốt chín năm. Cả làng thương nó nhất.
+loi gia: Nghe vó ngựa là thấy mình trẻ lại hai chục tuổi. Đứng dậy thì già lại ngay.
+
+@thi_ga | xuan 28 | Thi gà | u/i_ga | xom_nghe | 176 640 | 900-1500 | co_mo | ga |
+dung vong 3.4 11
+cho co_mo -1,-1.2 xuong
+cho chu_co 1.2,-1.2 xuong
+bay san_dau 0,1.4 phang
+bay long_ga -3,-1
+bay long_ga 3.4,-1
+bay co_hoi -4.6,-2.4
+bay co_hoi 5,-2.4
+giai 1 tien:2500 cam_ga:1 trung:10
+giai 2 tien:900 trung:6
+giai 3 trung:2
+gio 60
+tin: Ngày hai tám mùa xuân thi gà ở sân trại cô Mơ. Buổi sáng chấm gà đẹp, rồi gà vật nhau, không đeo cựa.
+mo: ~cuoi Vô đây, vô đây! Coi chừng giẫm gà con! Gà của ai người nấy giữ, đừng đổi lén nghe!
+mo: Chú Cồ nhà cô coi trận đấu. Gà không cựa, đẩy nhau ra khỏi vòng là thắng. Con nào chạy thì cho nó chạy, đừng rượt.
+moi: Cháu có con gà nào đem thi không? Gà thân với chủ thì nó mới chịu lên sàn.
+luat: Giữ E cho gà xù lông lấy sức, thả ra là húc. Gà kia sắp húc thì bấm mũi tên ra sau mà né.
+nhat: ~cuoi Trời ơi con gà! Coi cái mặt nó kìa, nó biết nó thắng đó! Dán giấy khen lên chuồng nghe cháu!
+nhi: Gà ngoan, có miếng! Về cho ăn thêm thóc, năm sau trở lại.
+thua: Nó nhát chút thôi mà. Gà nhát đẻ trứng ngon lắm, cô nói thiệt.
+roi: Xong rồi cháu. Giờ con nào về chuồng con nấy, mà cô đếm hoài vẫn dư một con.
+loi chu_co: ~gian Con Đại Tướng nhà chú bốn năm vô địch! Năm nay nó hơi… nó đang ngủ. Ai cho nó ăn no thế này?
+loi nhep: Con gà của em tên Lớp Phó. Nó mổ Ri hai lần. Nó giỏi.
+loi ri: Con gà của chị Nhép mổ em ba lần. Chị đếm thiếu.
+loi ba_dong: Bà coi trứng thôi. Con nào đẻ đều thì bà cho giải nhứt trong lòng bà.
+loi ong_nghe: Gà nhanh quá. Ông nhìn theo không kịp. Trâu thì ông nhìn kịp.
+loi chu_noi: Đừng nhìn chú kiểu đó. Chú tới xem thôi! Hôm nay quán không có món gà!
+loi thong: Con gà mái kia nói là nó không muốn đấu. Nó muốn về ăn kê. Tôi dịch đúng đấy.
+loi co_que: Cô đoán con trống thắng. …Có hai con trống à? Thì một trong hai con.
+loi tre: Cục tác, cục tác! Em nói tiếng gà đó. Em vừa hỏi nó thích ăn gì.
+loi tre: ~ngac Nó nhìn em! Nó nhìn em kìa! Anh đứng trước em đi!
+loi lon: Trưa nay đừng ai kêu cơm gà nhé. Kỳ lắm.
+loi lon: Gà nhà tôi đẹp nhất xóm, mà mang tới đây nó xù lông lên như cái chổi.
+loi gia: Ngày trước gà gáy là dậy. Giờ dậy rồi ngồi chờ gà gáy.
+loi gia: Con gà của lão Lành năm đó nhảy lên mái đình, ở trên ấy ba ngày. Giải đặc biệt.
+
+@hoi_boi | ha 1 | Hội bơi | u/i_boi | ben_thuyen | 592 420 | 900-1500 | chu_luoi | boi |
+dung bo 404 3
+cho chu_luoi 0,.6 xuong
+cho long 1.8,1 xuong
+cho yen -1.8,1 xuong
+bay co_hoi -5,-1.6
+bay co_hoi 5,-1.6
+bay day_den 0,-3
+giai 1 tien:2500 ngoc_trai:1
+giai 2 tien:900 vo_so:5
+giai 3 nuoc_ep_dua:1
+gio 45
+tin: Mùng một mùa hạ là hội bơi ngoài bến, từ chín giờ. Ai thắng Yến thì chú Lưới mời cá nướng.
+mo: Ừ. Nước ấm. Bơi được rồi.
+mo: Từ cầu tàu ra phao, vòng về. Bốn người một lượt. …Chú nói hết rồi đấy, hôm nay chú nói nhiều.
+moi: Xuống nước không cháu? Bơi đều tay thì nhanh. Quẫy thì chìm.
+luat: Bấm trái, phải theo đúng nhịp sóng. Đều nhịp thì trườn xa, loạn nhịp thì sặc nước.
+nhat: ~ngac … Được. Giỏi. Yến nó thua là chú mới thấy lần đầu.
+nhi: Tay đều. Chân hơi loạn. Mùa sau khá.
+thua: Uống mấy ngụm rồi? Biển mặn, uống ít thôi.
+roi: Phơi khô người đi rồi hẵng về. Gió chiều dễ cảm.
+loi yen: ~cuoi Năm ngoái em vừa bơi vừa ăn bắp mà vẫn nhất! Năm nay em hứa không ăn bắp!
+loi long: Tôi về nhì ba năm liền. Mà là nhì sát nút. Sát lắm. Cậu hỏi ai cũng được.
+loi cua: Chị Yến dặn em không được bơi ra xa. Em bơi ra gần xa thôi.
+loi thien: Trước khi xuống nước phải khởi động. Tôi khởi động nãy giờ, mà tôi không biết bơi.
+loi ong_chai: Hội này nước lặng là ông mừng. Bơi vui thì vui, ai ra quá phao là ông gõ mái chèo.
+loi chu_noi: Chú bơi được chứ! Chú nổi rất giỏi!
+loi song_: Hô! Dân cạn mà bơi cũng khá! Trên tàu ta chẳng ai biết bơi. Biết bơi thì ai chịu ở lại tàu.
+loi cham: Em ngồi nhìn thôi. Màu nước hôm nay… em nhuộm mười năm chưa ra được màu này.
+loi kim: Ở nhà tôi có bể tắm. Tắm một mình chán lắm. Ở đây nước mặn mà vui.
+loi tre: ~cuoi Em lặn được mười giây! Đếm nhanh thì được hai mươi!
+loi tre: Nước vô mũi em rồi! Em bơi tiếp đây!
+loi lon: Nắng thế này mà không xuống nước thì phí cả mùa hè.
+loi lon: Tôi giữ dép cho cả làng. Hai mươi tám chiếc. Lẻ một chiếc.
+loi gia: Bà nhúng chân thôi. Nhúng chân cũng tính là đi hội bơi.
+loi gia: Hồi trẻ tôi bơi từ bến ra tới tận kia. Ừ thì… tới cái phao thứ hai.
+
+@dua_thuyen | ha 7 | Đua thuyền | u/n_thuyen | ben_thuyen | 592 420 | 900-1500 | ong_chai | thuyen |
+dung bo 404 3
+cho ong_chai 0,.6 xuong
+cho yen -2,1 xuong
+cho long 2,1 xuong
+bay trong_cai -.2,-.6
+bay co_hoi -5,-1.6
+bay co_hoi 5,-1.6
+bay day_den 0,-3
+giai 1 tien:3000 tom_hum:2
+giai 2 tien:1000 ghe_xanh:2
+giai 3 ca_nuong:2
+gio 60
+tin: Mùng bảy mùa hạ đua thuyền ngoài bến, từ chín giờ. Bốn thuyền, bốn xóm. Nông trại nhà mình được mượn thuyền ông Chài.
+mo: Trống cũ, thuyền cũ, người thì mới. Năm nào cũng thế mà năm nào ông cũng run tay.
+mo: ~vui Nghe trống mà chèo. Một người chèo sai nhịp thì cả thuyền xoay như cái chong chóng.
+moi: Thuyền xóm Nông Trại còn thiếu người cầm nhịp. Cháu ngồi mũi được không?
+luat: Vòng sáng chạm vạch thì bấm E cho đúng tiếng trống. Đúng nhịp liền nhau thì thuyền càng lướt.
+nhat: ~cuoi Về nhất! Ba chục năm nay thuyền này mới về nhất! Để ông… để ông ngồi xuống cái đã.
+nhi: ~vui Sát nút! Thêm hai nhịp nữa là ăn. Lưng ai cũng ướt hết, thế mới là đua.
+thua: Xoay một vòng rưỡi. Đẹp mắt đấy. Người xem vỗ tay to nhất là vỗ cho thuyền mình.
+roi: Kéo thuyền lên bãi hết rồi. Tay còn run thì cầm chén trà cho đỡ run.
+loi yen: Em cầm lái thuyền Bến! Anh ngồi thuyền khác thì hôm nay mình là đối thủ nha!
+loi long: Thuyền xóm tôi sơn lại rồi. Sơn trơn thì nước trượt nhanh hơn. Chú Lưới bảo vớ vẩn, nhưng chú vẫn sơn giúp.
+loi ong_thuan: Ông ngồi ghế trọng tài. Trọng tài là người đứng xa nhất mà nói to nhất.
+loi chu_de: Tay chú quen búa, cầm mái chèo thấy nhẹ hều. Bẻ gãy hai cái rồi.
+loi buoi: Bên xóm Nghề có em. Bên khác bảo vậy là ăn gian. Em có một mình mà!
+loi trong_: Đánh trống thuyền thì khác đánh trống hát. Trống hát dỗ người ta. Trống thuyền đuổi người ta.
+loi co_que: Cô xem hướng gió rồi. Gió thổi. Chắc chắn luôn.
+loi ba_to: Hồi con gái bà đứng chỗ này vẫy khăn. Người ta ngoái lại nhìn, đâm luôn vào cột cầu.
+loi hoa_si: Tôi vẽ nhanh lắm mới kịp. Bốn vệt màu trên nền xanh. Ai cũng bảo giống bốn quả ớt.
+loi tre: ~cuoi Dô ta! Dô ta! Em khản cả tiếng rồi mà chưa ai chèo hết!
+loi tre: Mai mốt tụi em đua bằng thau giặt. Mẹ chưa biết đâu.
+loi lon: Thuyền nào về nhất cũng được. Miễn là đừng thuyền xóm bên.
+loi lon: Ướt hết cả áo mà chưa xuống nước. Chèo bắn lên đấy.
+loi gia: Tiếng trống này… Tim tôi vẫn đập theo như hồi hai mươi.
+loi gia: Ngày trước thắng thì được đầu heo. Giờ được tôm hùm. Đời lên rồi.
+
+@mua_roi | ha 13 | Múa rối nước | u/i_roi | xom_tren | 867 690 | 1600-2100 | ong_roi | roi |
+dung vong 7.4 13
+cho ong_roi -2.2,6 len
+cho to_ -7.6,3.4 phai
+cho he_ -8.4,4.2 phai
+bay day_den 0,9.4
+bay trong_cai -9.6,1.4
+giai 1 tien:2000 con_teu:1
+giai 2 tien:800
+giai 3 banh_troi:1
+gio 45
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Ông Rối cho người xem thử giật dây.
+mo: ~cuoi Tùng tùng tùng! Bà con ngồi gần thì ướt, ngồi xa thì không nghe thấy tôi hát. Tùy bà con chọn!
+mo: Chú Tễu nhà tôi năm nay một trăm mười hai tuổi, vẫn chưa có vợ. Cô nào thương thì ra cầu ao nói chuyện.
+moi: Vào sau mành với ông không? Ông làm trước một lượt, cháu làm theo y vậy. Sai thì con rối nó úp mặt xuống nước.
+luat: Nhìn con rối múa mẫu, rồi bấm lại đúng thứ tự mũi tên. Mỗi lượt dài thêm một động tác.
+nhat: ~ngac Chú Tễu cúi chào cháu đấy! Ông có giật dây đâu! …Thôi được, ông có giật. Nhưng ông giật vì phục.
+nhi: ~vui Khéo tay! Còn hơn thằng He hồi mới học, nó làm chú Tễu cưỡi ngược con rồng.
+thua: Chú Tễu úp mặt xuống nước mà vẫn cười. Học chú ấy đi, làm trò là phải thế.
+roi: Hạ màn rồi. Con rối đang phơi. Người thì về ăn cơm.
+loi to_: Con rồng phun nước là em với He bơm đó! Em bơm nhiều hơn!
+loi he_: Tò nói dối! Tụi em bơm bằng nhau! Em bơm… nhiều hơn một chút.
+loi khue: Chị hát trên cạn, ông Rối hát dưới nước. Nước đỡ giọng cho ông ấy, chị ghen lắm.
+loi thay_nghien: Trò này có từ nghìn năm. Thầy xem bốn mươi năm, năm nào chú Tễu cũng chọc đúng vào thầy.
+loi ba_phan: Khói hương trộn mùi nước ao. Mùi này là mùi mùa hè của bà.
+loi hoa_si: Mặt con rối gỗ mà vui thế kia. Mặt người tôi vẽ thì ai cũng như mắc nợ.
+loi chu_tinh: Chú thấy hai con rồng. Có một con thôi à? Vậy là chú uống đủ rồi.
+loi yen: Người đứng dưới nước cả buổi mới là giỏi đó. Em đứng nửa tiếng là em bơi đi mất.
+loi ong_tu: Ông ngồi hàng đầu. Tai ông kém, phải nhìn miệng con rối mới nghe được.
+loi tre: Chú Tễu chỉ tay vô em kìa! Chú kêu em lên! …Chú kêu bạn sau lưng em.
+loi tre: ~cuoi Con vịt bị cáo đuổi! Chạy đi vịt ơi! Leo lên cây đi!
+loi lon: Người ta đứng sau mành, ngâm nửa người dưới nước. Vỗ tay to vào cho ông ấy ấm.
+loi lon: Tối nay khỏi nấu cơm. Bánh trôi ăn no rồi.
+loi gia: Xem từ lúc tóc còn để chỏm. Vẫn là con rồng ấy, chỉ có mình là bạc đi.
+loi gia: Tiếng trống con mà vẳng lại từ mặt nước thì hay hơn trống to.
+
+@thi_bo | ha 20 | Thi bò | a/bo.vang.xuong0 | xom_nghe | 512 668 | 900-1500 | ong_nghe | bo |
+dung vong 5 12
+cho ong_nghe -1,-1.4 xuong
+cho ba_sua 1.2,-1.4 xuong
+bay co_hoi -5,-3
+bay co_hoi 6,-3
+bay bang_diem 3.4,-1.6
+giai 1 tien:4000 pho_mai:2
+giai 2 tien:1200 co_kho:20
+giai 3 sua_bo:1
+gio 60
+tin: Hai mươi mùa hạ thi bò ở bãi trâu Xóm Nghề, từ chín giờ. Bò phải sạch, phải khỏe, và phải chịu đi theo chủ.
+mo: Từ từ… Đừng ai chạy. Bò nó thấy người chạy là nó tưởng có chuyện.
+mo: Ông nhìn mắt, nhìn móng, nhìn lông. Rồi ông nhìn xem nó có nhìn chủ nó không. Cái đó mới quan trọng.
+moi: Nhà cháu có con nào đem thi không? Dắt nó ra đây cho ông xem.
+luat: Bò càng thân với chủ, càng khỏe và vừa được chải lông thì điểm càng cao.
+nhat: ~cuoi Ông nuôi bò sáu chục năm. Con này… nó cười với cháu đấy. Giải nhất. Khỏi bàn.
+nhi: Bò tốt! Lông mượt. Chải thêm mỗi ngày mười cái nữa là sang năm ông khỏi phải nghĩ.
+thua: Nó còn lạ người. Không phải lỗi nó. Trò chuyện với nó nhiều vào.
+roi: Chấm xong rồi. Bò về ăn cỏ, người về ăn cơm. Thong thả thôi.
+loi ba_sua: Bà không cần nhìn. Bà nếm sữa là biết con nào được cưng.
+loi be_: Con Nhép nhà em về nhì! …Con bê tên Nhép. Đừng cho Nhép biết.
+loi nhep: Ai đặt tên con bò kia là Nhép?! Ai?!
+loi truc: Em thổi sáo cho bò bớt run. Con nào cũng đứng yên nghe. Chỉ có ông Hào là bịt tai.
+loi chu_co: Bò thì đẹp. Nhưng bò không biết gáy.
+loi ong_hao: Con kia đáng giá bao nhiêu? Ông hỏi cho biết. Biết thôi. Mà bao nhiêu?
+loi co_cuc: Có con liếm hết phấn trên má cô rồi. Thôi cũng mát.
+loi thong: Con bò thứ ba nói là cỏ bên này ngon hơn cỏ bên kia. Tôi nếm thử rồi, nó nói đúng.
+loi kien: Rào chỗ này… tôi mới đóng thêm. Bò tựa cũng không đổ. Ông Hào tựa cũng không đổ.
+loi tre: Lưỡi nó nhám quá trời! Nó liếm cái tóc em dựng đứng luôn!
+loi tre: Bò kêu "ụm bò". Bê kêu "ụm bê". Chắc vậy đó anh.
+loi lon: Đứng xem một lúc mà bò nhà nào mình cũng thuộc tên.
+loi lon: Năm ngoái có con đang chấm thì nằm ngủ. Vẫn được giải, giải hiền nhất.
+loi gia: Con trâu đi trước cái cày theo sau. Đi thi thì cái cày được nghỉ.
+loi gia: Bò béo là nhờ chủ dậy sớm. Nhìn bò là biết người.
+
+@phao_hoa | ha 24 | Pháo hoa | u/i_phao | ben_thuyen | 592 420 | 1800-2300 | song_ | | doi
+dung bo 400 3
+cho song_ 0,.6 xuong
+bay ong_phao -.6,9.4
+bay ong_phao .8,9.4
+bay day_den -6,-2.6
+bay day_den 6,-2.6
+bay sap_banh -10,-1.4
+tin: Tối hai bốn mùa hạ, thuyền trưởng Sóng bắn pháo hoa ngoài bến, tám giờ tối bắt đầu. Đi hai người thì vui hơn.
+mo: ~cuoi Hô! Ta chở pháo hoa qua bảy vùng biển, ướt mất một nửa. Nửa còn lại bắn cho làng này xem!
+mo: Tám giờ ta châm lửa. Ai muốn rủ ai thì rủ lẹ đi, pháo không đợi người nhát.
+roi: Đứng xa ống pháo ra! Râu ta cháy hai lần rồi, không có lần thứ ba đâu.
+loi chu_luoi: Pháo nổ thì cá chạy hết. Kệ. Đêm nay chú cũng ngẩng lên xem.
+loi ong_chai: Đi biển thấy pháo hoa trên bến là biết sắp về tới nhà. Ông thích nhất cái đó.
+loi cua: Em chưa ngủ được đâu! Em uống hai ly nước mía để thức!
+loi canh: Anh đi tuần trên bãi. Mắt anh nhìn người, tai anh nghe pháo. Tiếc lắm.
+loi mo_: Loa loa loa! Sắp bắn rồi bà con ơi! …Chị rao xong là chị cũng chạy ra xem đây.
+loi thien: Đứng xa hai mươi bước. Tôi có đo. Vạch cát kia kìa. Cua xóa mất nửa vạch rồi.
+loi ba_ngan: Đẹp như chuỗi ngọc đứt dây. Mà không ai phải bò đi nhặt.
+loi ong_hao: Mỗi phát là cả trăm xu bay lên trời. Ông nhìn mà… thôi được, đẹp. Đẹp mà đau lòng.
+loi hoa_si: Tôi thôi không vẽ. Có những thứ chỉ nên nhìn. Với lại tối quá, tôi vẽ nhầm lên áo rồi.
+loi khue: Người hát sợ nhất là pháo hoa. Không ai nhìn mình nữa. Mà tối nay chị cũng nhìn lên.
+loi tre: Phát kia giống quả dưa hấu! Phát này giống quả dưa hấu lớn hơn!
+loi tre: ~ngac Đùng! …Em không sợ. Em bịt tai cho nó đỡ sợ em thôi.
+loi lon: Gió ngoài này mát thật. Chưa bắn mà đã thấy đáng đi rồi.
+loi lon: Nhìn quanh xem, ai cũng đứng sát lại với một người nào đó.
+loi gia: Mắt mờ thì nhìn pháo hoa lại càng đẹp, nó nhòe ra cả trời.
+loi gia: Năm nào tôi cũng bảo đây là lần cuối đi xem. Mười hai năm rồi đấy.
+
+@hoi_hat | thu 3 | Hội hát | u/b_nhac | lang_giua | 1201 936 | 1600-2100 | khue | hat | doi
+dung vong 3 11
+cho khue 0,-1.6 xuong
+cho trong_ -2,-1.6 xuong
+cho cu_nhi 2,-1.6 xuong
+bay day_den -5,1
+bay day_den 5,1
+giai 1 tien:2500 ruou_nho:2
+giai 2 tien:900 tra_gung:2
+giai 3 tra_kho:1
+gio 45
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Ai lên sân khấu cũng được, kể cả người không biết hát.
+mo: Chào làng Heo May. Chị đi qua trăm làng, tháng này lại nhớ đường về đây.
+mo: ~cuoi Tối nay sân khấu không của riêng ai. Anh Trống giữ nhịp, cụ Nhị kéo đàn. Còn hát thì để bà con.
+moi: Em lên hát với chị một bài không? Không cần hay, cần đúng nhịp. Hay là chuyện của người nghe.
+luat: Nốt trôi tới vạch thì bấm đúng mũi tên của nốt. Bấm trúng thì tiếng hát cất lên.
+nhat: ~ngac Em… em có muốn đi theo gánh không? Chị hỏi thật. Thôi, ruộng nó giữ chân em rồi. Tiếc quá.
+nhi: ~cuoi Có chỗ chênh, mà chênh dễ thương. Người ta vỗ tay thật lòng đấy.
+thua: Không sao. Lần đầu lên sân khấu chị khóc nhè từ đầu tới cuối. Em không khóc là hơn chị rồi.
+roi: Màn sau là phần của anh Trống. Ngồi xuống nghe đi, tay anh ấy nói chuyện hay hơn miệng.
+loi trong_: Cầm nhịp là cầm cả làng. Lơi tay một cái là bà Vối vỗ tay trước.
+loi cu_nhi: Hai dây thôi mà kéo cả đời chưa hết chuyện. Cháu nghe đi, dây kia đang trách dây này.
+loi cu_xam: Ờ, bước chân này là {ten} hả? Đi nhẹ hơn mùa xuân rồi. Người vui là bước nhẹ.
+loi co_phach: Gõ phách khó nhất là chỗ không gõ. Cô dạy Sênh ba năm rồi mà nó vẫn gõ kín.
+loi senh: Em không trốn học đâu. Em đi… nghe thực tế.
+loi ba_dong: Bà thuộc hết tuồng này. Hát sai một chữ là bà nhắc liền à.
+loi truc: Em có mang sáo. Em chưa dám lên. Anh lên trước đi rồi em lên sau. Sau nhiều người nữa.
+loi kien: Tôi không hát. …Tôi đóng cái sân khấu này.
+loi co_lua: Áo cô Khuê mặc là cô may đó. Tay áo rộng để múa, mà cũng để giấu kẹo cho tụi nhỏ.
+loi tre: ~cuoi Em cũng hát được! La la la! …Hết rồi, bài em ngắn.
+loi tre: Con kia mang râu giả! Em thấy sợi dây rồi!
+loi lon: Nghe mà quên cả nồi cá trên bếp. Chết, nồi cá!
+loi lon: Câu cuối ấy, cả rạp im như không có ai. Nổi cả da gà.
+loi gia: Bài này hồi trẻ bà nghe ở bến sông. Người hát cho bà nghe giờ đang ngủ gật kia kìa.
+loi gia: Hát xưa chậm, người xưa cũng chậm, nên nghe xong còn kịp nhớ.
+
+@hoi_mua | thu 9 | Hội mùa | u/i_noi | lang_giua | 780 384 | 900-1500 | ong_thuan | canh |
+dung vong 4 9
+cho ong_thuan -2.4,-.6 xuong
+cho chu_noi 2.2,-.8 xuong
+bay noi_to 0,.4
+bay ban_dai -5.6,-2.6
+bay ban_dai 5.6,-2.6
+bay co_hoi -8,-4
+bay co_hoi 8,-4
+bay dong_lua -3.6,-4.4
+bay dong_lua 4,-4.4
+gio 60
+tin: Mùng chín mùa thu là hội mùa ở sân đình, từ chín giờ. Mỗi nhà góp một món vào nồi canh chung.
+mo: ~cuoi Được mùa rồi! Nồi này to bằng cái ao nhà ông. Mỗi nhà một món, nấu chung, ăn chung.
+mo: Đừng ai bỏ dép vào nữa nhé. Năm kia có người bỏ dép. Ông không nói ai. Mà người đó họ Tỉnh.
+moi: Cháu góp gì vào nồi nào? Rau cũng được, cá cũng được. Miễn là lòng thành và ăn được.
+luat: Chọn một món trong túi thả vào nồi. Cả làng cùng ăn, nên nhớ chọn cho kỹ.
+roi: Đáy nồi còn sót nửa tô. Ông để phần cho người đi muộn. Người đó hay là ông.
+loi chu_noi: Chú chỉ khuấy thôi. Khuấy là việc khó nhất. Lệch tay một cái là cả làng ăn mặn.
+loi chu_tinh: Dép ấy là dép mới. Chú tiếc tới giờ.
+loi ong_hao: Ông góp củ cải. Một củ. To đấy chứ. To hơn quả trứng.
+loi kim: Tôi lén góp thêm rổ thịt. Cha tôi khen canh năm nay ngọt nước.
+loi co_sim: Cô góp dưa muối. Ai chê mặn thì uống thêm nước, cô không sửa đâu.
+loi bac_rung: Nấm bác hái. Bác nếm trước ba hôm rồi, vẫn đứng đây đấy.
+loi ba_gung: Bà bỏ vào mấy lát gừng. Ăn đêm nay ấm tới sáng mai.
+loi thu_: Trong sách có nồi canh đá. Người ta bỏ hòn đá vào rồi ai cũng góp thêm. Làng mình khỏi cần hòn đá.
+loi buoi: ~cuoi Em ăn bảy tô! Tô thứ tám em để dành cho Hội năm sau.
+loi tre: Trong tô em có nửa củ khoai với nguyên con tôm! Em trúng số rồi!
+loi tre: Em ăn sạch tô rồi đây! Coi nè, thấy cả mặt em trong đó!
+loi lon: Mỗi năm một vị. Mà năm nào tôi cũng húp tới đáy tô.
+loi lon: Góp một quả bí, ăn lại được cả mâm. Lời quá còn gì.
+loi gia: Năm lụt, cả làng cũng nấu chung một nồi thế này. Toàn rau. Mà không ai bỏ ai.
+loi gia: Ăn miếng này là biết đất năm nay tốt.
+
+@trung_thu | thu 15 | Rằm trông trăng | v/den_sao | lang_giua | 780 384 | 1700-2230 | thay_nghien | do | doi
+dung vong 4 9
+cho thay_nghien 0,-1.8 xuong
+bay mam_co -3,-1.6
+bay mam_co 3,-1.6
+bay dau_lan 0,2.4
+bay den_sao -6,-3
+bay den_sao 6,-3
+bay den_sao -8,0
+bay den_sao 8,0
+bay day_den -4,-6.4
+bay day_den 4,-6.4
+giai 1 tien:1500 banh_trung_thu:3 sach_do:1
+giai 2 tien:600 banh_trung_thu:2
+giai 3 banh_trung_thu:1
+gio 40
+tin: Rằm mùa thu, sân đình phá cỗ, từ năm giờ chiều. Thầy Nghiên treo đèn, mỗi đèn một câu đố.
+mo: Trăng lên rồi. Người ta bảo trăng tròn nhất là đêm mười sáu. Thầy thì bảo trăng tròn nhất là khi đủ người ngồi xem.
+mo: ~vui Thầy viết năm câu đố, dán dưới năm cái đèn. Trò nào đáp được thì lấy bánh.
+moi: Con thử sức không? Năm câu. Nghĩ cho kỹ, thầy không giục. Bụng thầy giục thì có.
+luat: Đọc câu đố rồi chọn đáp án.
+nhat: ~cuoi Thông minh! Thông minh! Thầy dạy ai câu nào cũng quên mất, mà hôm nay thầy nhớ con.
+nhi: Khá lắm. Câu trượt là câu thầy ra khó quá, không phải tại con.
+thua: Học là để biết mình chưa biết. Tối nay con học được nhiều lắm đấy.
+roi: Đố xong rồi thì ngẩng lên. Câu đố lớn nhất treo trên kia kìa.
+loi ba_hoa: Rằm năm nào bà cũng đếm đầu người. Đủ thì bà ghi một chữ "đủ". Chữ ấy bà thích viết nhất.
+loi nhep: Em rước đèn ông sao! Đèn em sáng nhất vì em cầm!
+loi ri: Đèn em cháy mất một cánh. Giờ nó là đèn ông sao bốn cánh.
+loi gu: Anh Kiên làm đèn kéo quân cho em. Quay được thiệt nha! Tám con ngựa đuổi nhau hoài không tới.
+loi vai_: Trăng đi theo em. Em đi đâu trăng đi đó. Chắc trăng thích em.
+loi man: Bánh nướng là của bà Ngân dạy, nhân là của em nghĩ ra. Anh ăn thử, đừng hỏi nhân gì.
+loi suong: Trà em ướp với hoa sen cuối mùa. Uống với trăng thì nhạt một chút mới vừa.
+loi nhien: Em rèn cái giá treo đèn đó. Có ai để ý cái giá đâu. Anh để ý hả? …Ừ, coi được.
+loi thu_: Trên trăng có chị Hằng, có cây đa, có chú Cuội. Em nghĩ còn có cái thư viện, đóng cửa sớm.
+loi cham: Trăng đêm nay màu trắng ngà. Nhuộm vải thì phải bảy nước mới ra. Trời thì chỉ cần một đêm.
+loi yen: Rằm thì nước lên cao. Ngoài khơi giờ này sáng như ban ngày, em muốn chèo ra quá!
+loi co_que: Đêm nay ai nắm tay ai dưới trăng thì cô thấy hết. Bói gì, mắt cô tinh lắm.
+loi chu_tinh: Trên trời một mặt trăng, dưới chén một mặt trăng. Chú cạn cái dưới này trước.
+loi tre: ~cuoi Tùng dinh dinh! Đi rước đèn đi anh! Anh cầm đuôi con lân cho!
+loi tre: Em thấy con thỏ trên trăng rồi! Nó đang giã bánh! Hay là giã tỏi?
+loi lon: Trăng này mà ngồi uống trà, chẳng cần nói câu nào.
+loi lon: Nhìn tụi nhỏ rước đèn lại nhớ hồi mình bé. Hồi ấy đèn làm bằng vỏ bưởi.
+loi gia: Trăng hồi bà còn trẻ cũng tròn thế này. Trăng chẳng già đi tí nào, tức thật.
+loi gia: Để phần miếng bánh cho người chưa về kịp.
+
+@thi_cuu | thu 21 | Thi cừu | a/cuu.trang.xuong0 | xom_nghe | 512 668 | 900-1500 | co_lua | cuu |
+dung vong 5 12
+cho co_lua -1,-1.4 xuong
+cho ong_nghe 1.2,-1.4 xuong
+bay co_hoi -5,-3
+bay co_hoi 6,-3
+bay bang_diem 3.4,-1.6
+giai 1 tien:4000 len_cuu:3
+giai 2 tien:1200 len_cuu:1
+giai 3 co_kho:5
+gio 60
+tin: Hai mốt mùa thu thi cừu ở bãi trâu Xóm Nghề, từ chín giờ. Cô Lụa chấm lông, ông Nghé chấm nết.
+mo: ~cuoi Cô chấm bằng tay. Lông mượt hay rối, tay thợ may sờ là biết ngay.
+mo: Ông Nghé thì chấm nết. Con cừu nào cắn giấy khen là ông ấy trừ điểm.
+moi: Cháu có con cừu nào không? Dắt ra đây cô vuốt thử một cái. Cô rửa tay rồi.
+luat: Cừu càng thân, lông càng dày và sạch thì điểm càng cao. Đừng cắt lông ngay trước hôm thi.
+nhat: ~ngac Mềm như mây! Cô mà có cuộn len này cô may áo cho cả làng! Nhất, nhất, không cãi!
+nhi: Lông tốt lắm. Có chỗ dính cỏ may, cô gỡ giùm rồi đấy.
+thua: Lông còn ngắn, còn xơ. Để qua một mùa đông nữa xem nào.
+roi: Xong rồi cháu. Giờ cô ngồi gỡ lông cừu trên áo cô.
+loi ong_nghe: Cừu hiền. Hiền quá nên ông chấm con nào cũng mười điểm. Cô Lụa bắt ông chấm lại.
+loi ba_sua: Con cừu năm ngoái ăn mất cái nón của trọng tài. Vẫn hạng ba. Nón cũ.
+loi cham: Len trắng đẹp nhất là lúc chưa nhuộm. Em nói vậy là em tự chê nghề mình rồi.
+loi chi_tam: Tằm thì nhả tơ, cừu thì mọc lông. Chị thì… ngáp. Xin lỗi em, chị thức khuya quá.
+loi chu_keo: Người ta mời chú cắt lông cừu. Chú hỏi: kiểu tóc nào? Từ đó không ai mời nữa.
+loi be_: Em cưỡi được cừu rồi! Được ba bước. Bước thứ tư là em với đất.
+loi thien: Tôi đếm cừu. Tới con thứ tư thì… Hả? Tôi có ngủ đâu.
+loi binh: Con kia có đốm hình cái bát. Em vẽ lại rồi, để vẽ lên gốm.
+loi tre: Nó mềm quá! Em ôm một cái thôi! Một cái nữa thôi!
+loi tre: Be be be! Nó trả lời em kìa! Nó nói "be"!
+loi lon: Trời se lạnh, nhìn cừu mà muốn đan cái khăn.
+loi lon: Nhà tôi cũng nuôi một con. Nó tưởng nó là chó, tối nào cũng nằm canh cửa.
+loi gia: Áo len cô Lụa đan cho tôi mười năm rồi. Con cừu cho len giờ đã lên bà cố.
+loi gia: Nuôi con gì cũng vậy, thương nó thì nó đẹp.
+
+@dua_ngua_thu | thu 27 | Đua ngựa mùa thu | u/i_ngua | xom_nghe | 512 668 | 900-1600 | thong | dua |
+dung vong 5 12
+cho thong 0,-1.4 xuong
+cho co_vung 3,-1 xuong
+cho ong_dau 4.4,-1 xuong
+bay ban_phieu 3,.2
+bay co_hoi -5,-3
+bay co_hoi 6,-3
+bay vach_dua 0,-2.6
+gio 30
+tin: Hai bảy mùa thu đua ngựa ở bãi trâu Xóm Nghề, từ chín giờ. Lá rụng trơn đường, ngựa nào chắc chân thì ăn.
+mo: Mùa thu đường trơn hơn mùa xuân. Tôi dặn ngựa rồi. Người thì tôi dặn sau.
+mo: ~vui Vẫn ba vòng, vẫn bàn cô Vung bán phiếu. Ai có ngựa thì chờ vòng cuối.
+roi: Hết rồi. Con về bét được hai củ cà rốt, vì nó buồn.
+loi co_vung: Phiếu mùa xuân còn thừa vẫn dùng được. Cô ghi sổ cả. Sổ của cô không quên ai.
+loi ong_dau: Ông thôi không tính nữa. Ông bốc thăm. Từ khi bốc thăm ông trúng nhiều hơn.
+loi co_que: Ông Đấu bốc thăm bằng thẻ xăm của cô đấy. Cô chưa đòi tiền thuê.
+loi buoi: Bác Nho cho em một phiếu. Em chọn con giống em. Khỏe mà hay chạy nhầm đường.
+loi de_nho: Con số bốn hôm qua ăn vụng hạt dẻ của em. Nhanh lắm. Em đặt nó!
+loi nhien: Móng ngựa em đóng đó. Con nào trượt là tại đường, không phải tại móng.
+loi lai_xa: Ở xứ tôi người ta đua lạc đà. Chậm hơn, mà khinh người hơn.
+loi ong_hao: Lần trước ông đặt một phiếu, trúng. Lời được hai phiếu. Ông mất ngủ một tuần vì tiếc sao không đặt hai.
+loi tung: Dưới mỏ có con ngựa thồ già. Nó không đua. Nó chỉ đường. Tôi quý nó hơn cả bọn này.
+loi tre: Chạy đi! Chạy đi! Á, em la to quá con ngựa quay lại nhìn em rồi!
+loi tre: Em đặt cái kẹo! Cô Vung không nhận. Cô ăn luôn.
+loi lon: Gió lạnh, đất cứng, ngựa hăng. Đua mùa thu mới đã.
+loi lon: Thua ba vòng liền. Mà cười đau cả bụng, cũng đáng tiền phiếu.
+loi gia: Con Lụi của ông Lành năm cuối cùng về nhất. Ông ấy khóc, cả làng cũng khóc theo.
+loi gia: Ngồi đây vừa thấy ngựa vừa thấy nắng. Còn đòi gì nữa.
+
+@nem_tuyet | dong 5 | Ném tuyết | v/nguoi_tuyet | lang_giua | 780 384 | 900-1500 | canh | tuyet |
+dung vong 5.4 9.6
+cho canh 0,-2.4 xuong
+bay thanh_tuyet -3,-.6
+bay thanh_tuyet 3,-.6
+bay thanh_tuyet -3,2.2
+bay thanh_tuyet 3,2.2
+bay nguoi_tuyet -7,-3.6
+bay nguoi_tuyet 7.4,-3.6
+giai 1 tien:1500 khoai_nuong:4 sup_bap:1
+giai 2 tien:600 khoai_nuong:2
+giai 3 khoai_nuong:1
+gio 40
+tin: Mùng năm mùa đông ném tuyết ở sân đình, từ chín giờ. Phe người lớn, phe trẻ con. Trẻ con đang thắng bốn năm liền.
+mo: ~cuoi Nghiêm! …Anh đùa. Hôm nay anh không đi tuần, anh làm trọng tài.
+mo: Cấm nhét đá vào tuyết. Cấm ném người già. Cấm ném trọng tài. Điều ba quan trọng nhất đấy.
+moi: Phe người lớn thiếu tay ném. Em vào không? Bọn trẻ nhỏ mà ném ác lắm.
+luat: Trái, phải để chạy. Giữ E nặn tuyết rồi thả ra là ném. Trúng nhiều hơn phe kia thì thắng.
+nhat: ~ngac Phe người lớn thắng! Bốn năm rồi mới thắng! Anh ghi vào sổ tuần, gạch chân hai gạch!
+nhi: Hòa! Hòa thì phe nào cũng được khoai nướng.
+thua: ~cuoi Bọn trẻ thắng nữa rồi. Phủi tuyết trong cổ áo ra đi em, không thì ốm.
+roi: Ngừng ném rồi nhé! Ai ném trọng tài đấy? Anh thấy rồi! Cái mũ đỏ!
+loi nhep: ~cuoi Em làm tướng! Ri làm bia đỡ!
+loi ri: Bia đỡ là gì hả anh?
+loi vai_: Em nặn được một quả. Một quả thôi. Mà nó to bằng em.
+loi de_nho: Em chuyên trèo cây thả tuyết xuống. Không ai cấm trèo cây hết đó nha.
+loi thien: Tuyết vào cổ là viêm họng. Viêm họng là gặp tôi. Mà tôi vừa bị ném năm quả.
+loi chu_de: Chú vừa hơ lửa vừa xem. Tuyết gặp chú là chảy hết, bọn nhỏ chê không chơi với chú.
+loi kien: Phe tôi có cái thành. Tôi đắp. Thẳng góc. …Bọn trẻ vẫn trèo qua.
+loi ong_hao: ~gian Ai ném ông?! Ai?! …Áo này sáu trăm xu đấy!
+loi kim: Tôi ném. Quả đẹp nhất đời tôi.
+loi nep: Em xin lỗi anh Canh nha. Em nhắm chị Tẻ. Ở hướng ngược lại.
+loi co_vung: Người tuyết ngoài kia đội mũ của ông Nồi. Ông ấy tìm mũ từ sáng.
+loi tre: Phe tụi em có kế hoạch rồi! Kế hoạch là ném!
+loi tre: ~cuoi Tay em tê rồi! Em ném bằng tay kia!
+loi lon: Người lớn cả rồi mà cầm nắm tuyết là lại thành tám tuổi.
+loi lon: Tôi né giỏi lắm. Né quả trước thì dính quả sau thôi.
+loi gia: Tôi ngồi hiên đình xem. Cháu tôi ném trượt, tôi vỗ tay. Ném trúng, tôi cũng vỗ tay.
+loi gia: Tuyết đầu mùa là tuyết sạch. Xưa bà hứng nấu nước pha trà.
+
+@cau_ca | dong 12 | Thi câu cá | i/ca_thu | ben_thuyen | 592 420 | 700-1500 | ong_chai | cau |
+dung bo 404 2
+cho ong_chai 0,.6 xuong
+bay bang_ca 3,-.6
+bay co_hoi -5,-1.6
+bay co_hoi 5,-1.6
+bay noi_banh -3.4,-.8
+giai 1 tien:3500 cam_ca:20
+giai 2 tien:1200 cam_ca:10
+giai 3 canh_chua:1
+gio 10
+tin: Mười hai mùa đông thi câu cá ngoài bến, từ bảy giờ sáng tới ba giờ chiều. Con dài nhất thắng. Nhớ mang cần.
+mo: Biển mùa đông ít cá mà cá to. Kiên nhẫn thì gặp. Nôn nóng thì gặp… rong.
+mo: Câu ở bến này, từ giờ tới ba giờ chiều. Được con nào ưng thì đem lại ông đo. Ông đo bằng thước, không đo bằng miệng.
+moi: Cháu nộp cá chưa? Nộp rồi là ông chốt, không đổi con khác được đâu.
+luat: Chọn con dài nhất câu được hôm nay ở bến.
+nhat: ~ngac Khoan. Để ông đo lại. …Vẫn thế. Dài nhất. Ông treo cái vảy này lên tường nhà ông nhé.
+nhi: Con này đẹp! Thua có một gang tay. Gang tay ông, tay ông to.
+thua: Cá nhỏ thì tha về cho nó lớn. Sang năm có khi gặp lại chính nó.
+roi: Ông đo xong hết rồi. Cá nào còn sống ông thả lại. Bà con xúm lại ăn canh đi.
+loi yen: Em câu thì thua, em lặn xuống bắt bằng tay cơ! Mà ông không cho tính.
+loi long: Con của tôi to hơn mà nó sổng! Tôi thề! Nó to thế này này! …Thế này cơ!
+loi chu_luoi: Chú không quen cầm cần. Một dây một lưỡi, thấy thiếu thiếu.
+loi cua: Em câu được cái ủng! Dài hơn con cá của anh Lộng!
+loi ong_dau: Câu cá cũng là đánh cờ. Đối thủ ngồi dưới nước, không thấy mặt.
+loi chu_tinh: Chú câu từ năm giờ sáng. Giờ chú mới thấy là chú chưa móc mồi.
+loi thien: Ngồi yên sáu tiếng ngoài gió lạnh. Tôi định khuyên, mà nghĩ lại tôi cũng ngồi yên sáu tiếng mỗi đêm.
+loi ong_tu: Ông xuống đây xem cá, không câu. Ông với cá đều lớn tuổi, gặp nhau gật đầu là được.
+loi bac_rung: Bác câu suối quen rồi. Biển rộng quá, chẳng biết con cá nó đứng chỗ nào.
+loi tre: Suỵt! Nói nhỏ thôi! CÁ NÓ NGHE THẤY ĐÓ!
+loi tre: Em ngồi được năm phút rồi! Kỷ lục của em đó!
+loi lon: Tê cả tay mà không ai chịu về trước.
+loi lon: Canh chua nóng giữa trời lạnh. Tôi đi vì nồi canh này thôi.
+loi gia: Con cá to nhất đời tôi câu được là năm hai mươi. Năm nào kể lại nó cũng dài thêm một chút.
+loi gia: Ngồi nghe sóng là đủ. Cá cắn thì tốt, không cắn cũng tốt.
+
+@nem_dia | dong 20 | Chó ném đĩa | a/cho.vang.xuong0 | ben_thuyen | 592 420 | 900-1500 | thong | dia |
+dung vong 6 13
+cho thong 0,-1.6 xuong
+bay co_hoi -5,-2.6
+bay co_hoi 5,-2.6
+bay bang_diem 3,-1.8
+giai 1 tien:2500 banh_thuong:10
+giai 2 tien:900 banh_thuong:5
+giai 3 banh_thuong:2
+gio 45
+tin: Hai mươi mùa đông thi chó ném đĩa ngoài bãi cát, từ chín giờ. Chó nhà ai người ấy dắt.
+mo: Chào mọi người, chào các bạn chó. Các bạn chó chào lại rồi đấy, còn mọi người thì chưa.
+mo: ~vui Ném ba lần, lấy lần xa nhất mà chó đớp được. Rơi xuống cát thì không tính.
+moi: Chó nhà cậu sẵn sàng chưa? Tôi hỏi nó rồi, nó bảo hỏi cậu.
+luat: Giữ E lấy đà, thả ra là ném. Khi chó chạy tới gần đĩa thì bấm E cho nó nhảy lên đớp.
+nhat: ~cuoi Nó bay! Cậu thấy không, nó bay! Tôi dạy chó sáu năm chưa thấy cú nào như vậy!
+nhi: Đớp gọn lắm. Nó liếc cậu trước khi nhảy. Thân nhau mới liếc thế.
+thua: Nó nhặt cái đĩa về rồi giữ luôn. Nó nghĩ thế là thắng. Đừng nói cho nó biết.
+roi: Hết lượt rồi. Các bạn chó đang bắt tay nhau. Bắt bằng mũi.
+loi de_nho: Em với con Vện nhà em hạng ba năm ngoái! Có ba đội thôi, mà hạng ba vẫn là hạng ba!
+loi canh: Chó tuần của anh không chịu nhặt đĩa. Nó bắt giữ cái đĩa.
+loi co_mo: Cô xem thôi, mà cô đếm gà trước khi đi rồi đó nghe.
+loi chu_co: Gà nhà chú cũng biết nhặt đĩa. Nó nhặt rồi nó ấp.
+loi phi: Con chó cỏ đầu làng năm nào cũng đuổi tôi. Hôm nay nó đuổi cái đĩa. Đời tôi nhẹ hẳn.
+loi thu_: Con chó kia đọc được cả nét mặt chủ. Em dạy học năm năm mới đọc được chừng ấy.
+loi gu: Em làm cái đĩa gỗ này đó! Bay hơi nặng. Trúng đầu cũng hơi nặng.
+loi ong_nghe: Chó nhanh quá. Con cún kia chạy ba vòng rồi mà ông mới quay đầu được một lần.
+loi tre: ~cuoi Giỏi quá! Giỏi quá! Cho em sờ tai nó được không?
+loi tre: Em cũng đớp được đĩa nè! …Rụng cái răng sữa rồi. Hay quá!
+loi lon: Nhìn nó chạy về với cái đĩa trong miệng, ai mà không thương.
+loi lon: Con chó nhà tôi nhìn cái đĩa, nhìn tôi, rồi đi về. Nó thông minh quá mà.
+loi gia: Con vàng nhà tôi già rồi, nằm trên chân tôi xem. Chân tôi ấm, nó cũng ấm.
+loi gia: Chó nó không cần giải. Nó cần mình khen.
+
+@lua_trai | dong 24 | Đêm lửa trại | v/lua_trai0 | lang_giua | 780 384 | 1700-2230 | bac_rung | qua | doi
+dung vong 3.6 8.6
+cho bac_rung 1.6,-2.2 xuong
+bay lua_trai 0,.4
+bay cui_ghe -4.6,-1.6
+bay cui_ghe 4.6,-1.6
+bay dong_qua -2.6,-2.2
+gio 30
+tin: Tối hai bốn mùa đông đốt lửa trại ở sân đình, từ năm giờ chiều. Ai cũng mang một món quà, bỏ chung rồi bốc.
+mo: Củi bác phơi từ mùa hạ. Ngồi sát vào. Lửa không cắn, chỉ hơi nóng tính.
+mo: ~vui Lệ cũ: mỗi người bỏ một món vào đống kia, rồi nhắm mắt bốc một món. Bốc trúng của mình thì phải hát.
+moi: Cháu bỏ món gì vào đống quà? Của ít lòng nhiều. Mà lòng nhiều thì của cũng đừng ít quá.
+luat: Chọn một món trong túi làm quà. Người bốc trúng sẽ nhớ mình.
+roi: Quà bốc hết rồi. Ngồi đây nghe củi nổ. Bác nghe cả đời chưa chán.
+loi ong_lac: Có người đi qua bảy mùa đông tìm chỗ ấm. Tới nơi mới biết chỗ ấm là chỗ có người chừa chỗ. Ngồi đi cháu.
+loi ong_thuan: Ông ngồi đây nhìn một vòng. Không thiếu ai. Đó là quà của ông rồi.
+loi chu_tinh: Lửa ấm thì khỏi cần rượu. Chú nói vậy cho chai rượu nó khỏi chờ.
+loi ong_hao: Ông bỏ vào đống quà một món. Tốt lắm. Ông không nói giá. …Bốn trăm hai.
+loi kim: Tôi bốc trúng quà của cha tôi. Cái ví. Rỗng. Ông dặn: "Tự mà bỏ vào."
+loi phi: Tôi bốc được đôi dép! Đúng cỡ chân! Cả làng nhìn đi chỗ khác. Chắc chắn có người biết.
+loi hoa_si: Lửa đổi màu trăm lần một phút. Tôi thở dài thay vì vẽ. Thở dài cũng mệt lắm.
+loi ba_phan: Bà bỏ vào mấy cây nến thơm. Mùa đông mất điện là lúc quà của bà có ích nhất.
+loi co_men: Cô bốc được cái bát. Chính tay cô nặn. Cô phải hát rồi, cháu đừng đi vội nhé.
+loi nhep: Em bốc được kẹo! Ri bốc được vớ! Ri khóc! Em chia cho nó nửa cây. …Một phần ba.
+loi tre: ~cuoi Khoai nướng nè anh! Đen thui vậy chứ trong vàng lắm!
+loi tre: Bác Rừng kể chuyện ma. Em không sợ. Em ngồi giữa cho ấm thôi.
+loi lon: Mặt nóng, lưng lạnh, quay lưng lại thì mặt lạnh. Lửa trại là thế, mà ai cũng mê.
+loi lon: Tối nay chẳng ai nhắc chuyện tiền nong. Nhẹ cả người.
+loi gia: Ngày trước ông Lành ngồi chỗ cháu đang đứng, nướng khoai rồi quên, năm nào cũng cháy.
+loi gia: Ấm quá. Ngủ gật thì gọi bà dậy nhé, bà còn đợi bốc quà.
+
+@giao_thua | dong 30 | Giao thừa | u/sao | lang_giua | 780 384 | 1800-2559 | ong_thuan | | doi
+dung vong 4 9
+cho ong_thuan 0,-1.8 xuong
+bay noi_banh -3.4,-1.8
+bay lua_trai 0,.6
+bay cay_neu -9,-4
+bay cay_neu 9,-4
+bay day_den 0,-6.4
+bay chau_dao -5,-5.2
+bay chau_dao 5,-5.2
+tin: Đêm ba mươi cả làng ngồi canh nồi bánh ở sân đình, từ sáu giờ tối. Nửa đêm ông Thuận đánh chuông.
+mo: Hết một năm rồi. Ngồi đây canh nồi bánh với bà con đi cháu. Nửa đêm ông đánh chuông.
+mo: ~vui Tối nay thức khuya cũng không sao. Ông cho phép. Bà Gừng cũng cho phép, ông hỏi rồi.
+roi: Chưa tới nửa đêm đâu. Ngồi xuống ăn miếng mứt gừng đã.
+loi ba_hoa: Bà chép trang cuối của năm nay. Dòng cuối bà luôn để trống, chờ tiếng chuông.
+loi chu_noi: Bánh sôi bốn tiếng rồi, còn tám tiếng. Ai ngủ gật thì chú nêm muối vào miệng.
+loi ba_gung: Thức một đêm thì được. Mai uống hết ấm này cho bà. Đắng cũng phải uống.
+loi thien: Bà Gừng cho thức thì tôi không cản. Tôi có thức quen rồi.
+loi chi_tam: ~cuoi Đêm nay là đêm của chị! Cả làng thức với chị!
+loi canh: Đi tuần đêm giao thừa là đẹp nhất. Nhà nào cũng sáng đèn, chẳng nhà nào phải lo.
+loi mo_: Nửa đêm chị đánh mõ, ông Thuận đánh chuông. Hai người tập trước cả tuần mà vẫn lệch.
+loi ong_tu: Ông quét đền xong rồi. Năm cũ sạch thì năm mới mới có chỗ mà vào.
+loi hoa_si: Đêm nay tôi vẽ. Vẽ hết những người còn thức. Người ngủ gật tôi vẽ cho râu.
+loi phi: Mai tôi nghỉ một ngày. Một ngày trong năm. Mà tôi vẫn sẽ dậy sớm cho mà xem.
+loi co_que: Sao đêm nay nhiều quá. Mỗi người một ngôi, đếm vẫn dư. Dư là để cho người sắp tới.
+loi nhep: Em thức tới sáng! Em vừa ngáp thôi, ngáp không tính là ngủ!
+loi tre: Bao lâu nữa tới nửa đêm? Giờ thì sao? Giờ thì sao?
+loi tre: Mẹ nói thức qua giao thừa là lớn thêm một tuổi. Em lớn liền hai lần được không?
+loi lon: Ngồi đếm lại cả năm, chuyện dở quên gần hết. Tốt thật.
+loi lon: Cả làng ngồi quanh một nồi bánh. Tôi đi xa mấy cũng nhớ cảnh này.
+loi gia: Thêm một cái Tết nữa. Trời còn cho là mình còn ăn.
+loi gia: Hồi nhỏ mong Tết tới. Già thì mong Tết chậm lại một chút.

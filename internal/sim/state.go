@@ -94,6 +94,7 @@ type State struct {
 	Public  *Job           // what the village builds together
 	Crew    []*Hand        // little folk hired for the farm
 	Morn    []string       // what happened in the night among people: the morning tells it in this order
+	Escort  *Escort        `json:",omitempty"`
 	floors  map[string]*Floor
 
 	db *data.DB
@@ -446,6 +447,9 @@ func (s *State) Open(sh *data.Shop) bool {
 		}
 	}
 	m, f := s.Clock(), func(v int) int { return v/100*60 + v%100 }
+	if q := s.Feast(); q != nil && m >= q.From-30 && m < q.To && s.db.People[sh.ID] == nil { // everybody is at the feast; a pedlar has his shop with him
+		return false
+	}
 	return !s.Storm() && m >= f(sh.Open[0]) && m < f(sh.Open[1])
 }
 
@@ -607,6 +611,12 @@ func (s *State) roll(day int) string {
 		return "nang"
 	}
 	se, n := day/DaysInSeason%4, r.IntN(100)
+	if s.FeastOn(day) != nil { // the village has never had to call off a feast
+		if se == 3 && n < 35 {
+			return "tuyet"
+		}
+		return "nang"
+	}
 	switch p := sky[se]; {
 	case n < p[1]:
 		if se == 3 {
@@ -642,11 +652,15 @@ func (s *State) Sleep(faint bool) {
 	s.tend()
 	s.Built, s.Morn = "", nil
 	s.evening(faint)
+	s.stood()
 	s.Day++
 	r := s.Rand()
 	s.night(r)
 	s.Min = Morning
 	s.Weather, s.Tomorrow = s.Tomorrow, s.roll(s.Day+1)
+	if s.Feast() != nil && (s.Storm() || s.Wet()) { // forecast by an older version of the game
+		s.Weather = "nang"
+	}
 	if s.Date() == 1 {
 		s.newSeason()
 	}

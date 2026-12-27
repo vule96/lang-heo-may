@@ -11,6 +11,7 @@ import do_moi
 import ham
 import nha_minh
 import lang_moi
+import hoi
 import thu
 import ve_dat
 import nguoi
@@ -53,6 +54,8 @@ for n, a in do_moi.CONG.items():
     A["v/" + n] = a
 for n, a in lang_moi.BE.items():
     A["a/" + n] = a
+for n, a in hoi.HOI.items():
+    A[("u/" if n[:2] == "i_" else "h/") + n] = a
 for n, a in ham.HAM.items():
     A["m/" + n] = a
 A.update(thu.xuat())

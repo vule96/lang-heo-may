@@ -33,7 +33,7 @@ var bridge = Box{905, 556, 152, 50}
 // raiseTown puts up what the village and the carpenters have built outside the farm.
 func (w *World) raiseTown() {
 	s := w.S
-	for _, id := range []string{"lang_giua", "nui", "ben_thuyen", "doi_che", "xom_nghe"} {
+	for _, id := range []string{"lang_giua", "nui", "ben_thuyen", "doi_che", "xom_nghe", "xom_tren"} {
 		m := w.Maps[id]
 		m.Stalls, m.Decks, m.Doors = nil, nil, m.Doors[:len(m.Map.Doors)]
 	}
@@ -105,8 +105,11 @@ func (w *World) scaffold(q site) {
 // The market morning of the player: Saturdays from seven to noon.
 const MarketFrom, MarketTo = 7 * 60, 12 * 60
 
-// Market tells whether today is a market day.
-func (w *World) Market() bool { return w.S.Weekday() == 5 && !w.S.Storm() && !w.S.Wet() }
+// Market tells whether today is a market day: a feast in the square leaves no room for it.
+func (w *World) Market() bool {
+	f := w.S.Feast()
+	return w.S.Weekday() == 5 && !w.S.Storm() && !w.S.Wet() && (f == nil || f.Map != "lang_giua")
+}
 
 // stalls puts up what stands in the square today only.
 func (w *World) stalls() {

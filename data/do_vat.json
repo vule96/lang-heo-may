@@ -126,5 +126,7 @@
   {"id": "sach_thu", "ten": "Sách của Thư", "loai": "ky_vat", "mo_ta": "Trang đầu ghi: gửi người nhặt được trang số bảy."},
   {"id": "khan_cham", "ten": "Khăn chàm", "loai": "ky_vat", "mo_ta": "Nhìn gần thì đen, giơ ra nắng thì xanh như trong chính nó có đèn."},
   {"id": "tranh_hoa", "ten": "Tranh của Họa", "loai": "ky_vat", "mo_ta": "Người trong tranh quay mặt lại, và đang cười."},
+  {"id": "con_teu", "ten": "Chú Tễu gỗ", "loai": "ky_vat", "mo_ta": "Ông Rối đẽo từ khúc gỗ sung. Đặt đâu nó cũng cười."},
+  {"id": "sach_do", "ten": "Sách câu đố", "loai": "ky_vat", "mo_ta": "Thầy Nghiên chép tay một trăm câu. Trang đáp án thầy xé mất rồi."},
   {"id": "goi_do", "ten": "Gói đồ nhờ giao", "loai": "ky_vat", "mo_ta": "Buộc dây gai cẩn thận. Đưa tận tay người nhận."}
 ]

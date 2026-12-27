@@ -347,8 +347,9 @@ type World struct {
 	ByID   map[string]*Actor
 	routes map[[2]string][]string
 	turn   int
-	days   [][]data.Stop // where everybody goes today
-	push   int           // frames the player has been pushing against somebody
+	days   [][]data.Stop     // where everybody goes today
+	push   int               // frames the player has been pushing against somebody
+	seats  map[string]string // where people stand at today's feast
 
 	Herd   []*Animal
 	Ride   *Animal // the horse under the player
@@ -458,6 +459,14 @@ func (w *World) today(p *data.Person) []data.Stop {
 	if l := w.builders(p.ID); l != nil && w.S.Weekday() != 2 {
 		best = lay(best, l, p.Home)
 	}
+	if l := w.outing(p); l != nil {
+		if best == nil { // a stranger comes for the feast and goes away after it
+			road := data.Stop{Map: l[0].Map, Spot: w.road(l[0].Map)}
+			best = []data.Stop{road}
+			l[1].Map, l[1].Spot = road.Map, road.Spot
+		}
+		best = lay(best, l, p.Home)
+	}
 	out := slices.Clone(best)
 	for i := range out {
 		out[i].Map = w.Real(out[i].Map)
@@ -526,6 +535,7 @@ func (w *World) Morning() {
 	clear(w.routes) // houses and bridges come and go
 	w.raise()
 	w.raiseTown()
+	w.gather()
 	w.Fit()
 	w.children()
 	w.muster()
@@ -697,6 +707,16 @@ func (w *World) through(a *Actor) {
 		s = w.Maps[to].Places["cua"]
 	}
 	a.Map, a.X, a.Y, a.Dir, a.next, a.think = to, s.X, s.Y, s.Dir, nil, true
+}
+
+// road is the first spot of a map where a way leads out of it.
+func (w *World) road(m string) (o string) {
+	for s := range w.Maps[m].Places {
+		if strings.HasPrefix(s, "tu_") && (o == "" || s < o) {
+			o = s
+		}
+	}
+	return o
 }
 
 // enter puts a guest at the edge of a map.

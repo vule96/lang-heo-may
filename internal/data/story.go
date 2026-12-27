@@ -140,7 +140,10 @@ func (d *DB) story() error {
 			return err
 		}
 	}
-	return d.favours()
+	if err := d.favours(); err != nil {
+		return err
+	}
+	return d.feasts()
 }
 
 func (d *DB) favours() error {

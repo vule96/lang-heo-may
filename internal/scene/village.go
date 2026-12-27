@@ -126,6 +126,8 @@ func (g *Game) village(c cast) {
 			if k := g.S.Baby(); k != nil && (g.S.Growth(k) == sim.Cradle || g.S.Clock() >= 20*60+30 || g.S.Clock() < 6*60) {
 				s = g.A.S("p/noi_em_be." + map[bool]string{true: "nu", false: "nam"}[k.Girl])
 			}
+		case moving[t.Name] > 0:
+			s = g.A.In(t.Name+string(rune('0'+g.T/9%moving[t.Name])), se)
 		case t.Name == "guong":
 			s = g.A.S("v/guong" + map[bool]string{true: "1", false: "0"}[g.T/9%2 == 1 && se != 3])
 		case m.Outdoor:
@@ -263,6 +265,9 @@ func (g *Game) village(c cast) {
 	}
 	g.weatherFX(cx, cy, m.Outdoor)
 }
+
+// moving are the things of a feast that have several pictures: flags in the wind, fires.
+var moving = map[string]int{"co_hoi": 2, "noi_banh": 2, "noi_to": 2, "lua_trai": 3}
 
 // gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.
 func gone(n string) bool {
