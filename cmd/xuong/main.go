@@ -4,7 +4,7 @@
 //	xuong anh out.png scene=toan map=rung day=60                              the whole map
 //	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 ren=riu:2 dem=nha:1 ham=mo_thac:30 cat=tu   what the farm has come to
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
-//	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1]                        the bot farms for so many days; tho = he also mines, fishes, builds
+//	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; luu = keep the farm as save o
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
 package main
@@ -285,7 +285,7 @@ func play(db *data.DB, art *scene.Art, args []string) {
 		if s := g.S; s.Date() == 1 || s.Date() == 16 {
 			fmt.Printf("year %d season %d date %2d  money %7d  earned %7d  met %2d  talks %4d  strength %d/%d  fainted %d", s.Year(), s.Season(), s.Date(), s.Money, s.Earned, s.Count["met"], s.Count["talk"], s.Stam, s.StamMax, s.Count["faint"])
 			if f.Worker {
-				fmt.Printf("  tools %v  floor %d  fish %d  found %d  cooked %d  house %d", []int{s.Tools["cuoc"], s.Tools["liem"], s.Tools["riu"], s.Tools["bua"], s.Tools["binh_tuoi"], s.Tools["can_cau"]}, s.Count["sau:mo_thac"], s.Count["cau"], s.Count["hai"], s.Count["nau"], s.Count["nha"])
+				fmt.Printf("  tools %v  floor %d  fish %d  found %d  insects %d  cooked %d  house %d", []int{s.Tools["cuoc"], s.Tools["liem"], s.Tools["riu"], s.Tools["bua"], s.Tools["binh_tuoi"], s.Tools["can_cau"]}, s.Count["sau:mo_thac"], s.Count["cau"], s.Count["hai"], s.Count["con_trung"], s.Count["nau"], s.Count["nha"])
 			}
 			fmt.Println()
 		}
@@ -310,4 +310,9 @@ func play(db *data.DB, art *scene.Art, args []string) {
 		}
 	}
 	fmt.Println(len(f.Bad), "kinds of trouble")
+	if m["luu"] != "" { // the farm as a save file, to go on with by hand
+		if err := g.S.Save(m["luu"], num(m, "o", 1)-1); err != nil {
+			log.Fatal(err)
+		}
+	}
 }

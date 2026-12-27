@@ -400,6 +400,9 @@ func (f *Farmer) pantry() (o []string) {
 	if !f.Worker || s.Count["nha"] == 0 || s.Money < 3000 {
 		return nil
 	}
+	if s.Has("vot") == 0 {
+		o = append(o, "vot")
+	}
 	for _, t := range []string{"chao", "lo", "xay"} {
 		if !s.Kitchen(t) && s.Money > 9000 {
 			o = append(o, "bep_"+t)
@@ -443,11 +446,7 @@ func (b *Bot) Greet(id string) bool {
 		if !ok || !b.Go(x, y) || g.W.Me.Map != a.Map {
 			return false
 		}
-		if dx, dy := a.X-g.W.Me.X, a.Y-g.W.Me.Y; dx*dx > dy*dy {
-			b.Face(map[bool]world.Dir{true: world.Right, false: world.Left}[dx > 0])
-		} else {
-			b.Face(map[bool]world.Dir{true: world.Down, false: world.Up}[dy > 0])
-		}
+		b.Face(aim(a.X-g.W.Me.X, a.Y-g.W.Me.Y))
 	}
 	return false
 }

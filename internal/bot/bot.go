@@ -91,6 +91,19 @@ func (b *Bot) Hush(pick func([]string) int) {
 	b.fail("a talk that never ends")
 }
 
+// aim is the direction that comes nearest to a line.
+func aim(dx, dy float64) world.Dir {
+	switch {
+	case dx*dx > dy*dy && dx > 0:
+		return world.Right
+	case dx*dx > dy*dy:
+		return world.Left
+	case dy > 0:
+		return world.Down
+	}
+	return world.Up
+}
+
 func toward(dx, dy, near float64) (k scene.Btn) {
 	switch {
 	case dx < -near:
@@ -205,10 +218,11 @@ func (b *Bot) Travel(to, spot string) bool {
 	return true
 }
 
+var step = [4]scene.Btn{scene.BDown, scene.BUp, scene.BLeft, scene.BRight} // by world.Dir
+
 func (b *Bot) Face(d world.Dir) {
-	k := [4]scene.Btn{scene.BDown, scene.BUp, scene.BLeft, scene.BRight}[d]
 	for i := 0; i < 3 && b.G.W.Me.Dir != d; i++ {
-		b.do(scene.Input{Held: k})
+		b.do(scene.Input{Held: step[d]})
 	}
 	b.do(scene.Input{})
 }

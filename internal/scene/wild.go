@@ -56,6 +56,10 @@ func (g *Game) spawnBugs(m *world.Map) {
 			trunks = append(trunks, [2]float64{float64(t.X + q.W/2), float64(t.Y + q.H)})
 		}
 	}
+	near := func(x, y float64) bool { // within reach of a net from the ground one walks on
+		tx, ty := int(x)>>4, int(y)>>4
+		return m.Reached(tx, ty) || m.Reached(tx, ty+1) || m.Reached(tx-1, ty) || m.Reached(tx+1, ty) || m.Reached(tx, ty-1)
+	}
 	r := rand.New(rand.NewPCG(s.Seed+uint64(s.Day), uint64(s.Clock()/60*131+len(m.ID)*7+int(m.ID[0]))))
 	for i := 0; i < m.W*m.H/140; i++ {
 		k := r.IntN(sum)
@@ -84,6 +88,9 @@ func (g *Game) spawnBugs(m *world.Map) {
 			case !m.Free(q.x, q.y) || m.GroundAt(int(q.x), int(q.y)) == 'w':
 				continue
 			}
+			if !near(q.x, q.y) {
+				continue
+			}
 			w.l = append(w.l, q)
 			break
 		}
@@ -100,7 +107,7 @@ func (p *play) stepBugs(g *Game, m *world.Map) {
 	fear := 11.
 	if me.Go {
 		fear = 19
-		if g.Set.Run != g.down(BRun) || len(p.way) > 0 && g.Set.Run {
+		if p.fast {
 			fear = 50
 		}
 	}
@@ -170,11 +177,22 @@ func (p *play) stepBugs(g *Game, m *world.Map) {
 	}
 }
 
+// Prey is the nearest insect that sits or flies at ease, for whoever carries a net.
+func (g *Game) Prey() (x, y float64, ok bool) {
+	near := 260.
+	for _, b := range g.bugs.l {
+		if d := math.Hypot(b.x-g.W.Me.X, b.y-g.W.Me.Y); g.bugs.at == g.W.Me.Map && b.flee == 0 && d < near {
+			x, y, ok, near = b.x, b.y-b.z*.4, true, d
+		}
+	}
+	return
+}
+
 // swat closes the net on whatever is under it.
 func (p *play) swat(g *Game) {
 	x, y, _, _ := g.front()
 	for i, b := range g.bugs.l {
-		if math.Hypot(b.x-x, (b.y-b.z*.4-y)*.8) > 23 || b.flee > 14 {
+		if math.Hypot(b.x-x, (b.y-b.z*.4-y)*.8) > 23 || b.flee > 24 { // a quick hand still gets the one that has just started
 			continue
 		}
 		ic := g.A.Item(g.DB.Items[b.b.ID])

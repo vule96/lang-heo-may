@@ -5,6 +5,7 @@ import (
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"math"
 	"slices"
 )
 
@@ -216,6 +217,44 @@ func (b *Bot) Forage() (n int) {
 	return n
 }
 
+// Net sneaks up on the nearest insect and closes the net over it. True = caught.
+func (b *Bot) Net() bool {
+	g := b.G
+	had, at, still := g.S.Count["con_trung"], g.W.Me.Map, 0
+	var path []world.Pt
+	for i := 0; i < 900 && still < 30 && g.W.Me.Map == at && b.Hold("vot"); i++ {
+		x, y, ok := g.Prey()
+		if !ok {
+			break
+		}
+		me := &g.W.Me
+		dx, dy := x-me.X, y-me.Y+4
+		if math.Hypot(dx, dy) < 27 {
+			for j := 0; j < 5 && me.Dir != aim(dx, dy); j++ {
+				b.do(scene.Input{Held: scene.BRun | step[aim(dx, dy)]})
+			}
+			b.Press(scene.BOk)
+			b.Quiet()
+			break
+		}
+		ox, oy := me.X, me.Y
+		if i%20 == 0 {
+			path = g.W.Way(x, y)
+		}
+		for len(path) > 1 && math.Hypot(path[0].X-ox, path[0].Y-oy) < 5 {
+			path = path[1:]
+		}
+		if len(path) > 1 {
+			dx, dy = path[0].X-ox, path[0].Y-oy
+		}
+		b.do(scene.Input{Held: scene.BRun | toward(dx, dy, 3)}) // on tiptoe
+		if g.W.Me.X == ox && g.W.Me.Y == oy {
+			still++
+		}
+	}
+	return g.S.Count["con_trung"] > had
+}
+
 // Order goes through a craftsman's list until want says yes, and agrees. False = nothing suited.
 func (b *Bot) Order(shop, spot string, answer int, want func(name string) bool) bool {
 	g := b.G
@@ -311,9 +350,27 @@ func (f *Farmer) labour() {
 		if f.Travel([3]string{"rung", "nui", "doi_che"}[s.Day/3%3], "") {
 			f.Forage()
 			f.fell()
+			f.chase()
 		}
 	}
 	f.cook()
+}
+
+// chase goes after a few insects with the net.
+func (f *Farmer) chase() {
+	i := slices.IndexFunc(f.G.S.Bag, func(b sim.Stack) bool { return b.ID == "vot" })
+	if i < 0 {
+		return
+	}
+	if i > 7 {
+		f.bring(i, 7)
+	}
+	for range 6 {
+		f.Net()
+	}
+	if i > 7 {
+		f.bring(i, 7)
+	}
 }
 
 // fell breaks the stumps and rocks of this map while strength lasts.
@@ -450,7 +507,7 @@ func (f *Farmer) cook() {
 	}
 	can := slices.IndexFunc(g.DB.Dishes, func(d *data.Dish) bool {
 		_, missing := s.Portion(d)
-		return s.Knows(d.ID) && len(missing) == 0
+		return s.Knows(d.ID) && len(missing) == 0 && s.Room(d.ID, 0) > 0
 	})
 	if can < 0 || !f.Travel(s.House(), "bep") {
 		return

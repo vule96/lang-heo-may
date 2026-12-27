@@ -29,6 +29,7 @@ type play struct {
 	shake int
 	hint  hint
 	step  float64
+	fast  bool // the last step was a run
 }
 
 type drop struct { // bits flying up from a tile
@@ -186,7 +187,7 @@ func (p *play) walk(g *Game, m *world.Map) {
 		dy++
 	}
 	sp := 1.45
-	if g.Set.Run != g.down(BRun) {
+	if p.fast = g.Set.Run != g.down(BRun); p.fast {
 		sp = 2.35
 	}
 	if g.S.Tired > 80 {
