@@ -117,7 +117,7 @@ func (s *State) toil(min float64) {
 func (s *State) next(h *Hand) bool {
 	if h.Job == "chan" {
 		for _, b := range s.Beasts {
-			if k := s.Of(b); k.House != "" && !b.Petted {
+			if k := s.Of(b); k.House != "" && !b.Petted && !b.Away {
 				h.X, h.Y = 1, b.ID
 				return true
 			}

@@ -17,6 +17,7 @@ type Farmer struct {
 	Visited  map[string]int // people talked to
 	Reckless bool           // works until he drops, once in a while
 	Worker   bool           // also mines, fishes, forages, cooks and builds
+	Breeder  bool           // his animals have young
 	Girl     string         // whom he courts; "" = nobody
 }
 
@@ -51,6 +52,9 @@ func (f *Farmer) Day() {
 		f.chores()
 		f.Travel("nong_trai", "")
 		f.keeper()
+		if f.Breeder {
+			f.stroll()
+		}
 		f.feast()
 		f.neighbour()
 	}

@@ -26,7 +26,9 @@ type Animal struct {
 	K      *data.Kind
 	Coat   string
 	Young  bool
-	Words  string // what is told when one of the village's is stroked
+	Words  string         // what is told when one of the village's is stroked
+	Of     *data.Resident // the line of the village's list it stands for, if it has a name there
+	Pup    bool           // one of a litter that looks for a home
 	Pose   int
 	Z      float64 // how high it has leapt
 	Swim   bool
@@ -84,14 +86,47 @@ func (w *World) muster() {
 			if a.Coat == "" {
 				a.Coat = sim.AnyCoat(k, r)
 			}
+			if q.Name != "" {
+				a.Of = q
+			}
 			if v, ok := m.Areas[q.Area]; ok {
-				a.box = Box{int(v[0]*16) + 10, int(v[1]*16) + 14, int(v[2]*16) - 20, int(v[3]*16) - 20}
+				a.box = ground(v)
 				a.Swim = q.Area == "ao"
 			} else {
 				s := m.Places[q.Spot]
 				a.box = Box{int(s.X) - q.Far, int(s.Y) - 4, 2 * q.Far, q.Far}
 			}
 			a.Map = q.Map
+			w.Herd = append(w.Herd, a)
+			w.drop(a)
+			if l := w.S.Expecting(q.Kind); a.Of != nil && l != nil && l.Mom == q.Name {
+				w.nursery(l, a.Map, a.box)
+			}
+		}
+	}
+	if l := w.S.Expecting("ngua"); l != nil && !home { // the mare stays with ông Nghé until the foal needs her no more
+		a := &Animal{K: w.DB.Kinds["ngua"], Coat: l.Pups[0].Dam, Words: l.About(w.DB.Texts["*ngua_me"][map[bool]int{true: 1}[l.Here(w.S)]].Text), Body: Body{Map: lodge}, box: w.meadow()}
+		w.Herd = append(w.Herd, a)
+		w.drop(a)
+		w.nursery(l, a.Map, a.box)
+	}
+}
+
+const lodge = "xom_nghe" // where the horse stays that has no room at home
+
+// ground is the part of an area where animals amble.
+func ground(v [4]float64) Box {
+	return Box{int(v[0]*16) + 10, int(v[1]*16) + 14, int(v[2]*16) - 20, int(v[3]*16) - 20}
+}
+
+func (w *World) meadow() Box { return ground(w.Maps[lodge].Areas["san_bo"]) }
+
+// nursery puts the young ones of a litter by their mother's side, once they are born.
+func (w *World) nursery(l *sim.Litter, m string, b Box) {
+	for i, u := range l.Pups {
+		if l.Here(w.S) {
+			t := w.DB.Texts["*"+l.Kind+"_con"]
+			a := &Animal{K: w.DB.Kinds[l.Kind], Coat: u.Coat, Young: true, Pup: true, Words: l.About(t[(i+w.S.Day)%len(t)].Text), Body: Body{Map: m}, box: b}
 			w.Herd = append(w.Herd, a)
 			w.drop(a)
 		}
@@ -134,6 +169,8 @@ func (w *World) settle(a *Animal) {
 		a.box = Box{24, 120, w.Maps[a.Map].W*16 - 48, w.Maps[a.Map].H*16 - 140}
 	case pet(k):
 		a.box = Box{236, 200, 130, 40}
+	case a.B.Away: // in bad weather it is indoors
+		a.Map, a.box, a.Hid = lodge, w.meadow(), w.S.Wet() || w.S.Snow()
 	case out && k.ID == "ngua": // stays where it was left
 		a.box = Box{540, 352, 60, 22}
 	case out && k.ID == "vit":
@@ -677,6 +714,21 @@ func (a *Animal) Trot(dx, dy float64) {
 // Keep holds an animal still for the next frame, whatever it had in mind.
 func (a *Animal) Keep() { a.way, a.sent, a.wait, a.hand = nil, false, 60, 2 }
 
+// Taken removes one of a litter from where it played: it has found its home.
+func (w *World) Taken(a *Animal) {
+	w.Herd = slices.DeleteFunc(w.Herd, func(q *Animal) bool { return q == a })
+}
+
+// Pup finds one of a litter by its coat.
+func (w *World) Pup(kind, coat string) *Animal {
+	for _, a := range w.Herd {
+		if a.Pup && a.K.ID == kind && a.Coat == coat {
+			return a
+		}
+	}
+	return nil
+}
+
 // Sold takes an animal out of the world.
 func (w *World) Sold(b *sim.Beast) {
 	w.Herd = slices.DeleteFunc(w.Herd, func(a *Animal) bool { return a.B == b })
@@ -702,5 +754,5 @@ func (a *Animal) Tell(sign string) { a.Bubble, a.BubT = sign, 90 }
 // Rest makes an animal take a pose and keep it for a while.
 func (a *Animal) Rest(pose, frames int) { a.way, a.Pose, a.wait = nil, pose, frames }
 
-// Brood sets a bird on her eggs.
-func (w *World) Brood(a *Animal) { w.settle(a) }
+// Home puts an animal where it belongs now: a bird on her eggs, a horse in its stable.
+func (w *World) Home(a *Animal) { w.settle(a) }

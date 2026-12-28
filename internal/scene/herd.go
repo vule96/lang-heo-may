@@ -130,9 +130,14 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 		h.text, h.do = "Vuốt", reach(func() {
 			a.Tell("tim")
 			g.voice(a)
+			g.S.Notice(k.ID, a.Coat)
+			if own := g.friend(a); own != nil {
+				g.romp(a, own)
+				return
+			}
 			g.Note(a.Words, gfx.Sprite{})
 		})
-		return h, false
+		return h, g.friend(a) != nil && g.S.Count["choi_ngay:"+a.Of.Name] != g.S.Day+1
 	}
 	h.alt = "Xem"
 	st := p.hand(g)
@@ -179,7 +184,9 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 		return h, false
 	}
 	switch {
-	case k.ID == "ngua" && !a.Young && b.Sick == 0:
+	case b.Away && (!a.Young || g.S.Pet("ngua") == nil):
+		h.text, h.do = "Dắt về", func() { p.swap(g, a) }
+	case k.ID == "ngua" && !a.Young && b.Sick == 0 && !b.Away:
 		h.text, h.do = "Cưỡi", func() { p.mount(g, a) }
 	case k.ID == "trau" && !a.Young && b.Sick == 0 && a != g.W.Team:
 		h.text, h.do = "Thắng trâu", func() { p.harness(g, a) }
@@ -305,7 +312,10 @@ func barnSpots(house string) []act {
 	}
 	for i := 0; i < sim.Brood && house == "chuong_ga"; i++ {
 		l = append(l, act{fmt.Sprint("o", i+1), 7, func(g *Game) string {
-			if g.S.Nests[i].Days > 0 {
+			switch {
+			case slices.ContainsFunc(g.S.Beasts, func(b *sim.Beast) bool { return b.Nest == i+1 }): // the bird on it is stroked instead
+				return ""
+			case g.S.Nests[i].Days > 0:
 				return "Xem ổ ấp"
 			}
 			return "Ấp trứng"
@@ -394,7 +404,7 @@ func (g *Game) nest(p *play, i int) {
 		g.Note(fmt.Sprintf("Đặt %s vào ổ, %d ngày nữa nở.", name, g.S.Nests[i].Days), g.A.S("p/o_trung"))
 		if hen != nil {
 			if a := g.W.Of(hen); a != nil {
-				g.W.Brood(a)
+				g.W.Home(a)
 				g.voice(a)
 			}
 		}

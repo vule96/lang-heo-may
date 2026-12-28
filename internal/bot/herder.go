@@ -52,12 +52,13 @@ func (b *Bot) wants(a *world.Animal) bool {
 func (b *Bot) Tend() {
 	g := b.G
 	at := g.W.Me.Map
+	b.Free()
 	tries := map[*world.Animal]int{}
 	for range 200 {
 		var a *world.Animal
 		near := 1e9
 		for _, q := range g.W.Herd {
-			if d := math.Hypot(q.X-g.W.Me.X, q.Y-g.W.Me.Y); q.B != nil && q.Map == at && !q.Hid && tries[q] < 6 && d < near && b.wants(q) {
+			if d := math.Hypot(q.X-g.W.Me.X, q.Y-g.W.Me.Y); q.B != nil && q.Map == at && !q.Hid && q.K.House != "" && tries[q] < 6 && d < near && b.wants(q) {
 				a, near = q, d
 			}
 		}
@@ -87,7 +88,7 @@ func (b *Bot) Tend() {
 		}
 	}
 	miss := 0 // in a row: a hen may stand on one for a while
-	for try := 0; try < 90 && len(g.S.Eggs) > 0 && strings.HasPrefix(at, "chuong_ga") && g.S.Room("trung", 0) > 0; try++ {
+	for try := 0; try < 90 && len(g.S.Eggs) > 0 && g.W.Me.Map == at && strings.HasPrefix(at, "chuong_ga") && g.S.Room("trung", 0) > 0; try++ {
 		e := g.S.Eggs[try%len(g.S.Eggs)]
 		n := len(g.S.Eggs)
 		if g.S.Room(e.ID, e.Q) == 0 { // the bag is full
@@ -124,6 +125,11 @@ func (f *Farmer) chores() {
 			continue
 		}
 		f.Tend()
+		if f.Breeder && house == "chuong_ga" {
+			f.hatch(s.Barn(house))
+		} else if f.Breeder && house == "chuong_bo" {
+			f.mate()
+		}
 		if s.Trough[house] < s.Holds(house) && s.Fed(house) > 0 && f.Travel(s.Barn(house), "kho") {
 			f.Press(scene.BOk)
 			f.Hush(func([]string) int { return 0 })
@@ -222,6 +228,9 @@ func (f *Farmer) livestock() {
 	s := g.S
 	hens, cattle := s.Herd("chuong_ga"), s.Herd("chuong_bo")
 	if sh := g.DB.Shops["trai_ga"]; f.opens(sh) {
+		if f.Breeder {
+			f.cull("chuong_ga", "trai_ga")
+		}
 		if s.Money > 3200 && len(hens) < 8 && s.Season() != 3 {
 			kind := []string{"Gà", "Vịt"}[len(hens)/3%2]
 			f.trade("trai_ga", func(n string) bool { return strings.HasPrefix(n, kind) })
@@ -236,6 +245,12 @@ func (f *Farmer) livestock() {
 		}
 	}
 	if sh := g.DB.Shops["trai_bo"]; f.opens(sh) {
+		if f.Breeder {
+			f.cull("chuong_bo", "trai_bo")
+			if s.Money > 9000 && s.Has("thuoc_giong") == 0 && s.Stalls("chuong_bo") > 0 && slices.ContainsFunc(cattle, f.ripe) {
+				f.trade("trai_bo", func(n string) bool { return n == g.DB.Items["thuoc_giong"].Name })
+			}
+		}
 		if s.Money > 11000 && len(cattle) < 6 && s.Season() != 3 {
 			kind := []string{"Bò", "Dê", "Cừu", "Trâu"}[len(cattle)%4]
 			f.trade("trai_bo", func(n string) bool { return strings.HasPrefix(n, kind) })
@@ -311,19 +326,7 @@ func (f *Farmer) keeper() {
 		return
 	}
 	f.Press(scene.BOk)
-	for i := 0; i < 60 && g.Look().Screen != "play"; i++ {
-		switch g.Look().Screen {
-		case "litter":
-			for range s.Day % 5 {
-				f.Press(scene.BRight)
-			}
-			f.Press(scene.BOk)
-		case "naming":
-			f.name()
-		default:
-			f.Hush(func([]string) int { return s.Day % 2 })
-		}
-	}
+	f.pick(s.Day % 5)
 	if !pets && s.Pet("cho") == nil && s.Pet("meo") == nil {
 		f.fail("no puppy to be had")
 	}

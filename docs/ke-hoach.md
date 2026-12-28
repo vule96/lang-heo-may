@@ -3,7 +3,7 @@
 Viết ngày 28/12/2026. Một năm trong game có 120 ngày.
 
 **Đã chốt với anh:** các ý, thứ tự ba gói, bốn ý học từ game khác, và ba điều kiện: mọi thứ tới tự nhiên, nghĩ mở rộng chứ không đóng khung, điều bất ngờ thì giữ kín.
-**Chưa chốt:** mọi chi tiết còn lại trong file này (con số, tên người, năm nào ra cái gì) là đề xuất. Mỗi ý phải viết thiết kế, anh duyệt, rồi mới viết code.
+**Anh giao hẳn tối 28/12/2026:** làm lần lượt 1.2, 1.3, 2.0, 3.0, tự quyết thiết kế, không phải chờ duyệt từng ý; anh sẽ chơi khi xong hết. Con số, tên người, năm nào ra cái gì trong file này vẫn là đề xuất, làm tới đâu thì viết thiết kế thật tới đó, trước khi viết code.
 
 ## Vì sao phải làm
 
@@ -79,7 +79,8 @@ Mở rộng thì tốn công hơn ước lượng ban đầu (hai ý "nhỏ" th�
 **Anh duyệt thiết kế ngày 28/12/2026.** Đang làm.
 
 - Xong (28/12/2026, `internal/sim/kin.go`): đàn của làng thành đàn thật, tự có lứa mới, thỉnh thoảng có bố từ làng khác để đàn khỏi về một màu; con mình bán về ở với đàn ấy, vuốt thì nó nhận ra, chủ đàn cũng nhắc; ấp trứng chọn con mái ngồi ổ; phối giống thì từ 4 tim được chọn bố; con non theo mẹ, theo bố, có khi hiện lại màu của đời trước; thẻ con vật có tên mẹ và bà. Clip: `xuong phim ... dong_giong`.
-- Chưa làm: tô màu ba lớp và các họ màu hiếm, các đường ngoài lai, người làng tới xem và đặt tên, góc ghi màu đã gặp, lứa chó mèo, ngựa thứ hai, cho máy chơi mười năm.
+- Xong (28/12/2026, `litter.go`): lứa chó mèo, ngựa thứ hai, góc "Đã gặp" trên thẻ con vật. Máy tự chơi biết gây giống (`giong=1`), đã cho chạy mười năm với bốn hạt giống: đàn làng không phình, không về một màu; chừng một phần tám con non hiện lại màu đời trước.
+- Chưa làm, đang kẹt (xem cuối file): tô màu ba lớp và các họ màu hiếm, các đường ngoài lai, người làng tới xem và đặt tên.
 
 Màu lông nằm trong dòng giống của cả làng. Thư ông Nghé trong mùa xuân đầu kể chuồng ông Lành hồi trước đủ tám con. Ông mất, đàn ấy chia về các nhà. Nông trại có thú trở lại thì mấy dòng đó gặp nhau trong chuồng mình.
 
@@ -188,5 +189,6 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 
 ## Còn chờ anh quyết
 
-1. Bốn ý của bản 1.2: xong ý nào đẩy code lên git ý đó (chốt 28/12/2026). Chưa chốt là đủ bốn mới ra bản cài, hay ra từng bản nhỏ.
-2. Ở bản 2.0, có cho cụ nào trong làng mất không, hay chỉ yếu dần và truyền nghề lại? Đề xuất: không ai mất, giữ game ấm áp.
+1. Phần tô màu lông ba lớp của ý 1 (và các họ màu hiếm đi kèm) bị bộ lọc an toàn tự động của Claude chặn tối 28/12/2026, không rõ lý do. Chưa làm, chờ bàn với anh.
+
+Đã quyết: xong ý nào của bản 1.2 thì đẩy code lên git ý đó. Bản 2.0 không cụ nào trong làng mất, chỉ yếu dần và truyền nghề lại, giữ game ấm áp (Claude chọn, anh giao).

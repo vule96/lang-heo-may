@@ -9,6 +9,7 @@ import (
 	"heomay/internal/world"
 	"io/fs"
 	"math"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -33,7 +34,7 @@ func TestWords(t *testing.T) {
 		known[k] = true
 	}
 	for _, k := range g.DB.KindL {
-		known["co_"+k.ID] = true
+		known["co_"+k.ID], known["sap_"+k.ID], known["lua_"+k.ID] = true, true, true
 	}
 	for _, cmds := range g.DB.Cuts { // what the diary can say the neighbours may repeat
 		for _, l := range cmds {
@@ -43,7 +44,7 @@ func TestWords(t *testing.T) {
 		}
 	}
 	text := func(who, s string) {
-		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "").Replace(s))
+		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
 			t.Errorf("%s: unknown name in braces: %s", who, s)
 		}
@@ -457,7 +458,16 @@ func TestNest(t *testing.T) {
 				}
 				a, other := g.W.Of(s.Beasts[pick]), s.Beasts[1-pick]
 				x, y := a.X, a.Y
-				s.Stroke(a.B)
+				if h := g.Look(); h.Who != a || h.Hint != "Vuốt" {
+					t.Errorf("%s, barn %d, basket %d: she sits before him and he is offered %q", kind, big, o, h.Hint)
+				}
+				g.Update(Input{Held: BOk})
+				for range 30 {
+					g.Update(Input{})
+				}
+				if h := g.Look(); !a.B.Petted || h.Who != a || h.Hint != "Xem" {
+					t.Errorf("stroked: %v, then %q", a.B.Petted, h.Hint)
+				}
 				a.Rest(world.Standing, 60)
 				for range 600 {
 					g.Update(Input{})
@@ -534,5 +544,268 @@ func TestEggThatFits(t *testing.T) {
 	s.Bag[3] = sim.Stack{ID: "da", N: 99} // no room for either: the nearest is offered, and says so
 	if e := g.egg(100, 147); e == nil || e.ID != "trung_vit" {
 		t.Errorf("offers %+v", e)
+	}
+}
+
+// Every dog and cat of the village: the player's own plays with it on three days, by button and by mouse; the young ones are born
+// and can be seen; their owner speaks of them before and after, and one is chosen, or none.
+func TestLitters(t *testing.T) {
+	g := load(t)
+	for i := range g.DB.Residents {
+		r := &g.DB.Residents[i]
+		if r.Name == "" {
+			continue
+		}
+		s := sim.New(g.DB, "Vũ", "Heo May", uint64(i))
+		s.Day, s.Count["mo_dau"], s.Rel(r.Owner).Met = 12, 1, true
+		k := g.DB.Kinds[r.Kind]
+		b := s.Join(r.Kind, k.CoatL[i%len(k.CoatL)], "Ki", 90)
+		b.Pts, b.Out, b.Petted = 700, true, true
+		find := func(ok func(*world.Animal) bool) *world.Animal {
+			for _, a := range g.W.Herd {
+				if ok(a) {
+					return a
+				}
+			}
+			t.Fatalf("%s is not to be seen on day %d", r.Name, s.Day)
+			return nil
+		}
+		morning := func() {
+			s.Min, s.Weather, s.Tomorrow = 600, "nang", "nang"
+			g.Farm(s)
+			g.Peek("play")
+		}
+		var notes []string
+		for day := range 3 {
+			morning()
+			a := find(func(a *world.Animal) bool { return a.Of == r })
+			for _, q := range g.W.Folk { // nobody stands in between
+				q.Away = true
+			}
+			g.W.Place(r.Map, r.Spot) // with his own at his heels
+			g.W.Me.Dir = world.Up
+			g.Update(Input{})
+			for i := 0; i < 900 && g.Look().Screen != "play"; i++ { // whoever wants to tell him something first
+				g.Update(Input{Held: []Btn{0, BOk}[i%2]})
+			}
+			a.X, a.Y = g.W.Me.X, g.W.Me.Y-12
+			a.Rest(world.Standing, 999)
+			g.Update(Input{})
+			if h := g.Look(); h.Who != a || h.Hint != "Vuốt" {
+				t.Fatalf("%s: %q for %v", r.Name, h.Hint, h.Who)
+			}
+			if day == 1 { // by mouse
+				g.Draw()
+				z := float64(g.Scale) / float64(g.ViewZ)
+				g.Update(Input{Click: true, Moved: true, Held: BOk, MX: int((a.X - g.cam[0]) / z), MY: int((a.Y - 6 - g.cam[1]) / z)})
+			} else {
+				g.Update(Input{Held: BOk})
+			}
+			for range 30 {
+				g.Update(Input{})
+			}
+			if n := s.Count["choi:"+r.Name]; n != day+1 {
+				t.Fatalf("%s: they have met %d times by day %d", r.Name, n, day+1)
+			}
+			if !slices.Contains(s.Noticed(k), r.Coat) || !slices.Contains(s.Noticed(k), b.Coat) {
+				t.Errorf("the book has not noticed %s: %v", r.Name, s.Noticed(k))
+			}
+			notes = append(notes, g.msg[len(g.msg)-1].text)
+			s.Day++
+		}
+		if notes[0] == notes[1] || notes[1] == notes[2] || !strings.Contains(notes[2], r.Name) || !strings.Contains(notes[0], "Ki") {
+			t.Errorf("%s: %q", r.Name, notes)
+		}
+		l := s.Expecting(r.Kind)
+		if l == nil {
+			t.Fatalf("%s has no young", r.Name)
+		}
+		p := g.DB.People[r.Owner]
+		said := false
+		for range 60 {
+			q := g.Words(p)
+			said = said || strings.HasPrefix(q.Tags[0], "sap_") && strings.Contains(q.Text, r.Name) && !strings.Contains(q.Text, "{")
+		}
+		if !said || g.nursery(p, nil) {
+			t.Errorf("%s does not tell of %s, or gives away what is not there yet", r.Owner, r.Name)
+		}
+		s.Day = l.Born
+		morning()
+		n := 0
+		for _, a := range g.W.Herd {
+			if a.Pup && a.Map == r.Map && a.Young && a.Words != "" && !strings.Contains(a.Words, "{") {
+				n++
+			}
+		}
+		if n != len(l.Pups) {
+			t.Errorf("%d of %d young ones play by %s", n, len(l.Pups), r.Name)
+		}
+		ended := 0
+		answer := func(pick int, then func()) { // the owner speaks, and the player takes the answer
+			if !g.nursery(p, func() { ended++ }) || g.nursery(p, nil) {
+				t.Fatalf("%s asks not once a day", r.Owner)
+			}
+			for g.Look().Screen == "talk" && !g.Look().Ready {
+				g.Update(Input{})
+			}
+			for range pick {
+				g.Update(Input{Held: BDown})
+				g.Update(Input{})
+			}
+			g.Update(Input{Held: BOk})
+			g.Update(Input{})
+			then()
+		}
+		answer(1, func() {})
+		if ended != 1 || s.Own(r.Kind) != 1 {
+			t.Errorf("%s: refused, %d times over, %d of mine", r.Name, ended, s.Own(r.Kind))
+		}
+		s.Day++
+		morning()
+		answer(0, func() {
+			g.Draw()
+			g.Update(Input{Held: BBack}) // looks, and goes without one
+			g.Update(Input{})
+		})
+		if ended != 2 || s.Own(r.Kind) != 1 {
+			t.Errorf("%s: looked, %d times over, %d of mine", r.Name, ended, s.Own(r.Kind))
+		}
+		s.Day++
+		morning()
+		coat := l.Pups[1].Coat
+		answer(0, func() {
+			q, ok := g.Top().(*litter)
+			if !ok || len(q.l) != n {
+				t.Fatalf("no board for the young of %s", r.Name)
+			}
+			g.Draw()
+			if i%2 == 0 {
+				h := q.hits[1]
+				g.Update(Input{Click: true, Moved: true, Held: BOk, MX: h.x + h.w/2, MY: h.y + h.h/2})
+			} else {
+				g.Update(Input{Held: BRight})
+				g.Update(Input{})
+				g.Update(Input{Held: BOk})
+			}
+			for range 30 {
+				g.Update(Input{})
+			}
+			g.Update(Input{Held: BOk}) // the name that is offered
+			g.Update(Input{})
+			for i := 0; i < 400 && g.Look().Screen == "talk"; i++ {
+				g.Update(Input{Held: []Btn{0, BOk}[i%2]})
+			}
+		})
+		c := s.Beasts[len(s.Beasts)-1]
+		if ended != 3 || s.Own(r.Kind) != 2 || c.Coat != coat || c.Mom != r.Name || c.Dad != "Ki" || c.Age != 2 || g.W.Of(c) == nil || len(l.Pups) != n-1 {
+			t.Errorf("%s: %+v, %d times over", r.Name, c, ended)
+		}
+		s.Day++
+		if g.nursery(p, nil) {
+			t.Errorf("%s offers a third one", r.Owner)
+		}
+	}
+}
+
+// After a race his horse has a foal at ông Nghé's. It stays there, grows up, and then the two change places, by button and by
+// mouse: the one he leads home is ridden at once, answers the whistle and runs the races.
+func TestTwoHorses(t *testing.T) {
+	g := load(t)
+	for _, mouse := range []bool{false, true} {
+		s := sim.New(g.DB, "Vũ", "Heo May", 5)
+		s.Day, s.Count["mo_dau"], s.Count["xay:chuong_ngua"], s.Rel("ong_nghe").Met = 140, 1, 1, true
+		a := s.Join("ngua", "nau", "Gió", 200)
+		a.Pts = 600
+		morning := func(w string) {
+			s.Min, s.Weather, s.Tomorrow = 600, w, "nang"
+			g.Farm(s)
+			g.Peek("play")
+			for _, q := range g.W.Folk {
+				q.Away = true
+			}
+		}
+		through := func() { // whatever is said, to its end
+			for i := 0; i < 900 && g.Look().Screen != "play"; i++ {
+				g.Update(Input{Held: []Btn{0, BOk}[i%2]})
+			}
+		}
+		morning("nang")
+		g.placed(a, stable[1], 4)
+		through()
+		l := s.Expecting("ngua")
+		if l == nil || l.Mom != "Mây" || len(l.Pups) != 1 {
+			t.Fatalf("no foal: %+v", l)
+		}
+		for l.Born > s.Day {
+			morning("nang")
+			if g.nursery(g.DB.People["ong_nghe"], nil) || g.W.Pup("ngua", l.Pups[0].Coat) != nil {
+				t.Fatal("the foal is there too early")
+			}
+			mare := false
+			for _, q := range g.W.Herd {
+				mare = mare || q.B == nil && q.K.ID == "ngua" && q.Map == "xom_nghe"
+			}
+			if !mare {
+				t.Fatal("the mare is not with ông Nghé")
+			}
+			s.Day++
+		}
+		morning("nang")
+		if g.W.Pup("ngua", l.Pups[0].Coat) == nil || !g.nursery(g.DB.People["ong_nghe"], nil) {
+			t.Fatal("no foal to be seen or to be had")
+		}
+		through()
+		b := s.Beasts[len(s.Beasts)-1]
+		if b.Kind != "ngua" || !b.Away || b.Mom != "Mây" || b.Dad != "Gió" || b.Name == "" || len(s.Litters) > 0 {
+			t.Fatalf("%+v", b)
+		}
+		s.Day++
+		g.Farm(s)
+		g.Peek("play")
+		if q := g.W.Of(b); q.Map != "xom_nghe" || !q.Young {
+			t.Fatalf("the foal is on %s", q.Map)
+		}
+		b.Age = 121
+		morning("mua")
+		if !g.W.Of(b).Hid {
+			t.Error("out in the rain")
+		}
+		morning("nang")
+		b.Petted, b.Brushed = true, true
+		q := g.W.Of(b)
+		g.W.Place("xom_nghe", "san_bo")
+		g.W.Me.X, g.W.Me.Y, g.W.Me.Dir = 500, 712, world.Up
+		q.X, q.Y = 500, 700
+		q.Rest(world.Standing, 999)
+		g.Update(Input{})
+		if h := g.Look(); h.Who != q || h.Hint != "Dắt về" {
+			t.Fatalf("%q for %v", h.Hint, h.Who)
+		}
+		if mouse {
+			g.Draw()
+			z := float64(g.Scale) / float64(g.ViewZ)
+			g.Update(Input{Click: true, Moved: true, Held: BOk, MX: int((q.X - g.cam[0]) / z), MY: int((q.Y - 10 - g.cam[1]) / z)})
+		} else {
+			g.Update(Input{Held: BOk})
+		}
+		if g.Look().Screen != "talk" {
+			t.Fatal("not asked")
+		}
+		through()
+		for range 60 {
+			g.Update(Input{})
+		}
+		if b.Away || !a.Away || g.W.Ride != q || g.W.Of(a).Map != "xom_nghe" {
+			t.Fatalf("mouse %v: led home %v, the other away %v, he rides %v", mouse, !b.Away, a.Away, g.W.Ride)
+		}
+		s.Sleep(false)
+		morning("nang")
+		if g.W.Of(b).Map != "chuong_ngua" || g.W.Of(a).Map != "xom_nghe" || s.Pet("ngua") != b {
+			t.Errorf("in the morning %s and %s", g.W.Of(b).Map, g.W.Of(a).Map)
+		}
+		g.W.Place("nong_trai", "cua")
+		if why := g.W.Whistle(); why != "" || g.W.Of(b).Map != "nong_trai" {
+			t.Errorf("the whistle: %q", why)
+		}
 	}
 }

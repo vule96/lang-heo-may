@@ -220,6 +220,10 @@ func (f *Farmer) board() {
 		return
 	}
 	f.Press(scene.BOk)
+	if g.Look().Screen == "talk" { // somebody stands before it and wants something himself
+		f.Hush(nil)
+		return
+	}
 	if g.Look().Screen != "notices" {
 		f.fail("the board does not open")
 		return

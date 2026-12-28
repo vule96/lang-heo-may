@@ -15,6 +15,8 @@ gap ~cuoi: Con là cháu nội ông Lành hả? Giống ổng y đúc, nhứt l�
 0 c2: Nhà có bếp chưa con? Có rồi thì qua đây bà bán cho cái chảo. Chưa có thì bảo ông Xoan làm gian bếp đi.
 cn: Bữa nay bà nghỉ bán. Đừng có gõ cửa, bà giả bộ điếc đó.
 0 c3 co_cho: Chó nhà con đó hả? Nó gặp con Vện là hai đứa sủa nhau cả buổi, xong rồi nằm chung một chỗ.
+sap_cho: Con {me} dạo này nằm hoài, bụng tròn vo à. Con {thu} nhà con mà biết nói chắc nó khai.
+lua_cho ~cuoi: Con {me} nó đẻ rồi đó con! Có đứa nhìn cái là biết con của {thu} liền. Con bồng một đứa về nuôi đi, bà không lấy tiền đâu.
 3 ~gian: Ông già nhà bà đánh cờ từ sáng tới tối. Bà nói bán bàn cờ mua nồi cơm, ổng giận ba bữa.
 3: Con Mận coi vậy chớ nó giỏi. Có điều bột nhà bà dạo này cứ hụt hoài, không biết tại sao.
 6: Con Mận nó tưởng bà không biết nó mê làm bánh. Bà biết. Bà đợi nó mở miệng thôi.
@@ -46,6 +48,9 @@ gap ~cuoi: Vô đây, vô đây! Chú là Ba Nồi. Nồi lớn, nồi vừa, n�
 0 ha: Cà chua chín cây mùa này nấu canh chua khỏi cần thêm me.
 0 dong: Đông tới là ba cái nồi chạy hết công suất. Chú đứng bếp đổ mồ hôi như mùa hè.
 t6: Thứ Sáu quán nghỉ. Đầu bếp cũng phải có bữa được người khác nấu cho ăn chớ.
+0 c3 co_meo: Rủ con mèo nhà cháu ra quán chơi! Con Mướp ăn một mình nó buồn, mà buồn thì nó lại ăn thêm!
+sap_meo: Con {me} mấy bữa nay ăn gấp đôi. Chú tưởng nó mê cá kho của chú, ai dè nó có bầu!
+lua_meo ~cuoi: Vô đây coi! Con {me} đẻ rồi, nằm gọn trong cái nồi số ba! Cháu rước một đứa về đi, cho chú xin lại cái nồi.
 3: Ai khó quá thì chú cho ghi sổ. Cuốn sổ đó chú giấu kỹ lắm, vợ chú không biết đâu.
 6 ~cuoi: Cháu trồng, chú nấu, cả làng ăn. Thấy chưa, hai chú cháu mình nuôi cả làng đó!
 8: Con Nếp với con Tẻ mà đứa nào cũng chê nghề bếp thì chú truyền công thức nước dùng cho cháu. Nghe oai chưa?
@@ -376,6 +381,8 @@ gap: Cô biết cháu sẽ tới. … Không phải bói đâu, chị Mõ rao t�
 0 mua: Cô có nói hôm nay mưa chưa? Nói rồi. Cô luôn nói rồi.
 0 dong: Cô thấy màu trắng. Rất nhiều màu trắng. À, cửa sổ mở.
 0 giau: Cung tài lộc của cháu sáng choang. Cô nhìn mà phải nheo mắt.
+sap_cho: Cô gieo quẻ cho con {me}: sắp đông con. Mà thật ra cô sờ bụng nó cũng biết.
+lua_cho ~cuoi: Quẻ nói đúng nhé, con {me} đẻ rồi! Quẻ còn nói cháu sẽ nhận một đứa về. Đừng cãi quẻ.
 3: Nói thật nhé, mười quẻ cô đúng ba. Riêng quẻ "hôm nay chú Tỉnh say" thì đúng mười.
 6 ~ngac: Khoan. Lần này cô thấy thật. Có một người đang nghĩ về cháu, ngay lúc này. … Không, cô không đùa.
 8 ~cuoi: Cô rút cho cháu ba lá, lá nào cũng là mặt trời. Trộn lại, vẫn ra mặt trời.

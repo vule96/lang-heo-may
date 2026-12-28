@@ -104,6 +104,7 @@ type State struct {
 	Trends  []Trend             `json:",omitempty"`
 	Lost    *Beast              `json:",omitempty"` // has run away
 	Flocks  map[string][]*Beast `json:",omitempty"` // the neighbours' animals
+	Litters []*Litter           `json:",omitempty"` // of theirs and the player's own
 	Dig     *Treasure           `json:",omitempty"`
 	floors  map[string]*Floor
 
@@ -153,6 +154,9 @@ func (s *State) Attach(db *data.DB) {
 	}
 	s.Beasts = slices.DeleteFunc(s.Beasts, func(b *Beast) bool { return db.Kinds[b.Kind] == nil })
 	s.settleHerds()
+	for _, b := range s.Beasts { // from before coats were noticed
+		s.Notice(b.Kind, b.Coat)
+	}
 	for l, n := range map[*[]Stack]int{&s.Fridge: 24, &s.Rack: 16} { // both came with the second version of the game
 		if len(*l) == 0 {
 			*l = make([]Stack, n)

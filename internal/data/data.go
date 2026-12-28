@@ -149,6 +149,16 @@ type Line struct {
 	Mood string // face while saying it, from a tag like ~cuoi
 }
 
+// Says finds the line of a person that begins with a tag.
+func (p *Person) Says(tag string) Line {
+	for _, l := range p.Lines {
+		if l.Tags[0] == tag {
+			return l
+		}
+	}
+	return Line{Text: "..."}
+}
+
 type Shop struct {
 	ID     string   `json:"id"`
 	Name   string   `json:"ten"`

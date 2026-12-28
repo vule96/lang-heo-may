@@ -276,3 +276,106 @@ func TestFathers(t *testing.T) {
 		t.Errorf("%d like their grandmother, %d carry her coat unseen", like, unseen)
 	}
 }
+
+// Every dog and cat of the village can become the friend of the player's own; then there are young ones, one of them his very
+// picture, and he may keep one. A third of a kind there never is.
+func TestLitters(t *testing.T) {
+	seen := map[string]bool{}
+	for i := range farm(t).db.Residents {
+		s := farm(t)
+		r := &s.db.Residents[i]
+		if r.Name == "" {
+			continue
+		}
+		if seen[r.Name] {
+			t.Errorf("two are called %s", r.Name)
+		}
+		seen[r.Name] = true
+		k := s.db.Kinds[r.Kind]
+		small := s.Join(r.Kind, k.CoatL[0], "Bé", 2)
+		small.Pts = 900
+		for range 5 {
+			s.Romp(r, small)
+			s.Day++
+		}
+		if len(s.Litters) > 0 {
+			t.Fatalf("%s: young ones of a young one", r.Name)
+		}
+		s.Beasts = nil
+		b := s.Join(r.Kind, k.CoatL[i%len(k.CoatL)], "Ki", 90)
+		b.Pts = 100 * liking
+		s.Count["choi:"+r.Name] = 0
+		for n := 1; n <= romps; n++ {
+			if got := s.Romp(r, b); got != n || s.Romp(r, b) != n || (len(s.Litters) > 0) != (n == romps) {
+				t.Fatalf("%s: they have met on %d days, not %d, %d litters", r.Name, got, n, len(s.Litters))
+			}
+			s.Day++
+		}
+		l := s.Expecting(r.Kind)
+		if l.Here(s) || l.Host != r.Owner || l.Dad() != "Ki" || len(l.Pups) < 3 || !slices.ContainsFunc(l.Pups, func(u Unborn) bool { return u.Coat == b.Coat }) {
+			t.Fatalf("%+v", l)
+		}
+		for !l.Here(s) {
+			s.tend()
+			s.Day++
+		}
+		n, coat := len(l.Pups), l.Pups[1].Coat
+		c := s.Keep(l, 1, "Tí")
+		if c.Coat != coat || c.Mom != r.Name || c.Dad != "Ki" || c.Age != 0 || len(l.Pups) != n-1 || s.Own(r.Kind) != 2 {
+			t.Fatalf("%+v, %d left of %d", c, len(l.Pups), n)
+		}
+		for range suckle {
+			s.tend()
+			s.Day++
+		}
+		for range 9 {
+			s.Romp(r, b)
+			s.Day++
+		}
+		if len(s.Litters) > 0 {
+			t.Errorf("%s: a third one is on its way", r.Name)
+		}
+	}
+	if len(seen) != 11 {
+		t.Errorf("%d dogs and cats with a name", len(seen))
+	}
+}
+
+// A second horse lodges elsewhere: it eats nothing of the farm's and forgets nobody. One of the two is at home at a time.
+func TestTwoHorses(t *testing.T) {
+	s := farm(t)
+	s.Count["xay:chuong_ngua"] = 1
+	a := s.Join("ngua", "den", "Gió", 200)
+	a.Pts = 500
+	if !s.Pairs(a) {
+		t.Fatal("no foal for him")
+	}
+	s.Breed(a, &Beast{Kind: "ngua", Coat: "trang", Name: "Mây"}, "ong_nghe", 40, 90)
+	l := s.Expecting("ngua")
+	if s.Pairs(a) || len(l.Pups) != 1 || l.Host != "ong_nghe" {
+		t.Fatalf("%+v", l)
+	}
+	for !l.Here(s) {
+		s.Trough["chuong_ngua"] = 2
+		s.tend()
+		s.Day++
+	}
+	s.Day += 3
+	b := s.Keep(l, 0, "Chớp")
+	if !b.Away || b.Age != 3 || b.Mom != "Mây" || b.Dad != "Gió" || len(s.Litters) != 0 || len(s.Herd("chuong_ngua")) != 1 || s.Pet("ngua") != a || s.Pairs(a) {
+		t.Fatalf("%+v", b)
+	}
+	pts := b.Pts
+	for range 9 {
+		s.Trough["chuong_ngua"] = 1 // enough for one
+		s.tend()
+		s.Day++
+	}
+	if a.Hungry+b.Hungry > 0 || b.Pts != pts || b.Age != 12 {
+		t.Errorf("home %+v, away %+v", a, b)
+	}
+	s.Swap(b)
+	if b.Away || !a.Away || s.Pet("ngua") != b || len(s.Herd("chuong_ngua")) != 1 {
+		t.Error("they have not changed places")
+	}
+}

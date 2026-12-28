@@ -178,7 +178,7 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Đồ vật**: `do_vat.json`. **Cửa hàng**: `cua_hang.json`.
 - **Cá**: `ca.json` (chỗ, mùa, giờ, trời, bậc cần, cỡ, sức kéo). **Côn trùng**: `con_trung.json`. Hình cả hai ở `art/ca.py`. **Đồ hái lượm**: `hai_luom.json`, hình ở `art/do_moi.py`. **Món ăn**: `mon_an.json` (`can` là nguyên liệu, `hoc` là chỗ học), hình ở `art/mon.py`.
 - **Hầm mỏ**: `ham_mo.json`. **Bậc dụng cụ**: `bac_dung_cu.json`. **Trang sức**: `trang_suc.json`. **Đồ ủ trong chum**: `do_u.json`.
-- **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng; dòng nào có `dan` là đàn thật của người ấy, giữ từ ngày này sang ngày khác). Hình ở `art/thu.py`.
+- **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng; dòng nào có `dan` là đàn thật của người ấy, giữ từ ngày này sang ngày khác). Thêm chó mèo cho làng thì ghi `ten`, `chu`; người chủ cần hai câu thoại mang thẻ `sap_cho`, `lua_cho` (mèo là `sap_meo`, `lua_meo`) để báo tin nó có lứa. Hình ở `art/thu.py`.
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
@@ -196,7 +196,7 @@ Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách 
 
 - **Nhịp ngày, sức, ngất, tiền, trời mưa nắng**: `internal/sim/state.go` (`Sleep`, bảng `sky`). Ruộng, tưới, chất lượng: `field.go`. Dụng cụ và vùng rộng: `tools.go`.
 - **Hầm mỏ**: `sim/mine.go` đào tầng, `scene/mine.go` vẽ và đi lại. **Câu cá**: `sim/fish.go`, `scene/fishing.go`. **Hái lượm, côn trùng**: `wild.go` ở cả hai bên. **Bếp**: `sim/kitchen.go`, `scene/stove.go`.
-- **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Con non theo mẹ hay bố, đàn vật của hàng xóm: `sim/kin.go`. Chó, mèo, ngựa: `scene/pets.go`.
+- **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Con non theo mẹ hay bố, đàn vật của hàng xóm: `sim/kin.go`. Chó, mèo, ngựa: `scene/pets.go`; lứa con chung với hàng xóm, ngựa thứ hai: `litter.go` ở cả hai bên.
 - **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa, chợ phiên**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`, `scene/stall.go`.
 - **Dân làng đi lại**: lịch ở `data/lich.txt`, cách chọn lịch và tìm đường ở `internal/world/world.go`.
 - **Lễ hội**: phần chung ở `scene/feast.go`, `scene/arcade.go`; từng trò: `cakes.go` (gói bánh, cấy lúa), `cocks.go` (gà), `race.go` (ngựa), `beats.go` (bơi, thuyền, hát), `puppets.go` (rối, câu đố), `snow.go`, `flight.go` (đĩa), `judge.go` (chấm thi).
@@ -214,6 +214,7 @@ go run ./cmd/xuong anh a.png map=lang_giua spot=san5 day=36 at=1930       một 
 go run ./cmd/xuong luoi b.png map=rung spot=ghe day=0,30,60,90            bảng ảnh bốn mùa
 go run ./cmd/xuong choi ngay=360 luong=6 seed=1 tho=1                     máy tự chơi ba năm; tho=1 thì cả đào mỏ, câu cá, nấu ăn, xây nhà
 go run ./cmd/xuong choi ngay=90 seed=1 tho=1 luu=thu_muc o=2              như trên rồi cất nông trại thành ô lưu số 2
+go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1 giong=1             máy còn ấp trứng, phối giống, bán bớt, dắt chó mèo đi chơi
 go run ./cmd/xuong anh c.png map=chuong_bo2 nuoi=bo:3+cuu:2 tim=6         có vật nuôi; các chữ khác xem đầu file main.go
 go run ./cmd/xuong anh d.png vo=man con=130 lang=cau+dinh at=1900         có vợ con, cầu và đình đã dựng
 go run ./cmd/xuong anh e.png tu=thu_muc o=2 scene=years                   mở nông trại đã lưu ở ô số 2 trong thư mục ấy
@@ -221,7 +222,7 @@ go run ./cmd/xuong canh e.png man_4 yen_10                                ba ả
 go run ./cmd/xuong canh e.png to "ket_vua_cho@359:1800#1"                 sáu ảnh lớn của một kết cục
 go run ./cmd/xuong choi ngay=360 seed=2 tho=1 anh=/tmp/loi                chụp lại từng chỗ máy tự chơi gặp trục trặc
 go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
-go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg)
+go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg); tên phim ở đầu mỗi file film*.go
 ```
 
 ## Giấy phép

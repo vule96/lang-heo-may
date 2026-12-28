@@ -387,7 +387,7 @@ func (p *play) look(g *Game, m *world.Map) hint {
 	if g.W.Team != nil && g.W.Plough {
 		return hint{key: BOk, text: "Tháo cày", x: g.W.Me.X, y: g.W.Me.Y - 50, do: func() { g.Snd.Play("dat"); g.W.Release() }}
 	}
-	if b := g.S.Pet("cho"); p.hand(g).ID == "dia" && m.Outdoor && b != nil && g.S.Grown(b) && b.Petted { // play comes before everything else
+	if b := g.catcher(); p.hand(g).ID == "dia" && m.Outdoor && b != nil && g.S.Grown(b) && b.Petted { // play comes before everything else
 		return hint{key: BOk, text: "Ném đĩa", x: g.W.Me.X, y: g.W.Me.Y - 50, do: func() { p.throw(g) }}
 	}
 	var best, card hint

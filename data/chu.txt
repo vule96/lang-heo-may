@@ -226,6 +226,44 @@ xu: "Tiền thua cờ, trả lại cho biển." Đếm ra cũng được kha kh�
 0: Coi {ban} như người nhà nên {toi} mới chỉ. Món %s, lửa phải nhỏ, tay phải đều.
 0: Hôm trước {ban} hỏi món %s phải không? {Toi} chép ra giấy rồi đây.
 
+# Chó mèo nhà mình gặp chó mèo trong làng ({thu} là con nhà mình, {me} là con kia), theo thứ tự: lần đầu, lần hai, lần ba, về sau.
+@*choi_cho
+0: {thu} với con {me} ngửi nhau một vòng, vẫy đuôi một cái, coi như đã chào.
+0: {thu} với con {me} rượt nhau quanh sân. Gọi ba tiếng, không đứa nào nghe.
+0: {thu} với con {me} nằm chung một bóng cây, đứa này gác cằm lên đứa kia.
+0: {thu} nhận ra con {me} từ xa, chạy tới trước cả bạn.
+
+@*choi_meo
+0: {thu} với con {me} khè nhau một tiếng, rồi cùng làm như không có gì.
+0: {thu} với con {me} ngồi cách nhau đúng hai gang, giả bộ không nhìn.
+0: {thu} với con {me} liếm tai cho nhau. Bị bắt gặp thì quay đi hết.
+0: {thu} đi thẳng tới chỗ con {me}, chẳng buồn ngó bạn.
+
+# Vuốt một đứa trong lứa mới đẻ.
+@*cho_con
+0: Một đứa nhỏ ngậm gấu quần bạn kéo đi, kéo được nửa bước thì ngã.
+0: Đứa này đang tập sủa, nghe như tiếng nấc. Hình như {thu} hồi nhỏ cũng vậy.
+0: Đứa nhỏ nằm ngửa ra, bụng tròn như cái bánh. Con {me} nhìn bạn, không nói gì.
+0: Nó ngửi tay bạn, nhận ra mùi của {thu}, rồi leo luôn lên giày.
+
+@*meo_con
+0: Một đứa nhỏ khè bạn một tiếng bằng nửa con muỗi, rồi chui vào tay áo.
+0: Đứa này đang rình cái đuôi của con {me}. Con {me} biết, vẫn để yên.
+0: Nó ngủ say tới mức nhấc lên vẫn ngủ. Ngủ giỏi y như {thu}.
+0: Đứa nhỏ leo lên tới đầu gối bạn thì quên mất đường xuống.
+
+@*ngua_con
+0: Con ngựa con đứng dạng bốn chân, nghiêng đầu nhìn bạn. Có cái gì giống {thu} lắm.
+
+# Con ngựa cái gửi ở trại ông Nghé: trước khi đẻ, sau khi đẻ.
+@*ngua_me
+0: Con {me} chậm rãi bước lại, thở phì vào tay bạn. Bụng nó tròn căng.
+0: Con {me} đứng che nắng cho con ngựa con. Bạn bước sang trái, nó cũng bước sang trái.
+
+# Thông nói sau cuộc đua ({chu} là chủ con ngựa kia).
+@*dua_quen
+0: Nãy giờ {thu} nhà cậu với con {me} của {chu} gặm chung một bụi cỏ, kéo không ra. Tôi gửi con {me} bên trại ông Nghé ít lâu. Có gì ông ấy báo cậu.
+
 # Kể chuyện với con vật (%s là tên nó).
 @*tam_su
 0: Bạn kể cho %s nghe hôm nay cuốc được mấy luống. %s chớp mắt, hình như thấy cũng thường.

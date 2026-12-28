@@ -33,6 +33,7 @@ type Beast struct {
 	Calf *Unborn `json:",omitempty"` // what she carries
 	Nest int     `json:",omitempty"` // sits on the eggs of this basket, counted from one
 	Sold int     `json:",omitempty"` // the day it left the player for a neighbour
+	Away bool    `json:",omitempty"` // lodges with ông Nghé: the stable holds one horse
 }
 
 // Hearts goes from none to ten.
@@ -113,10 +114,10 @@ func (s *State) Beast(id int) *Beast {
 	return nil
 }
 
-// Pet is the first animal of a kind, for those one has a single one of.
+// Pet is the first animal of a kind that lives at home.
 func (s *State) Pet(kind string) *Beast {
 	for _, b := range s.Beasts {
-		if b.Kind == kind {
+		if b.Kind == kind && !b.Away {
 			return b
 		}
 	}
@@ -139,7 +140,7 @@ func (s *State) Cap(house string) int {
 // Herd lists who lives in a barn.
 func (s *State) Herd(house string) (o []*Beast) {
 	for _, b := range s.Beasts {
-		if s.Of(b).House == house {
+		if s.Of(b).House == house && !b.Away {
 			o = append(o, b)
 		}
 	}
@@ -178,7 +179,26 @@ func (s *State) Join(kind, coat, name string, age int) *Beast {
 	b.Wait = k.Every
 	s.Beasts = append(s.Beasts, b)
 	s.Count["nuoi:"+kind]++
+	s.Notice(kind, coat)
 	return b
+}
+
+// Notice remembers a coat the player has had in his hands for the first time.
+func (s *State) Notice(kind, coat string) {
+	if n := "mau:" + kind + "." + coat; s.Count[n] == 0 {
+		s.Count[n] = s.Day + 1
+	}
+}
+
+// Noticed lists the coats of a kind he has met, the first ones first.
+func (s *State) Noticed(k *data.Kind) (l []string) {
+	for _, c := range k.CoatL {
+		if s.Count["mau:"+k.ID+"."+c] > 0 {
+			l = append(l, c)
+		}
+	}
+	slices.SortStableFunc(l, func(a, b string) int { return s.Count["mau:"+k.ID+"."+a] - s.Count["mau:"+k.ID+"."+b] })
+	return l
 }
 
 // AnyCoat picks a coat as common as the data say.
@@ -500,7 +520,7 @@ func (s *State) tend() {
 	fine := !s.Wet() && !s.Snow() && s.Season() != 3 // where the farmer forgot them until tomorrow
 	for _, b := range slices.Clone(s.Beasts) {
 		k := s.Of(b)
-		if k.House != "" {
+		if k.House != "" && !b.Away {
 			s.feed(b, k, b.Ate || b.Out && fine, r)
 			if b.Out && !fine {
 				bad := map[bool]int{false: 25, true: 60}[s.Storm()]
@@ -541,6 +561,7 @@ func (s *State) tend() {
 	}
 	s.brood()
 	s.years()
+	s.Litters = slices.DeleteFunc(s.Litters, func(l *Litter) bool { return s.Day+1 >= l.Gone })
 	s.pets(r)
 	s.bees()
 	s.worms()
@@ -624,7 +645,7 @@ func (s *State) raid(r *rand.Rand) {
 	if len(out) == 0 || s.Count["rao_chuong"] > 0 || r.IntN(100) >= 25 {
 		return
 	}
-	if d := s.Pet("cho"); d != nil && s.Grown(d) && r.IntN(100) < 20+d.Tricks["sua"] {
+	if d := s.Best("cho", "sua"); d != nil && r.IntN(100) < 20+d.Tricks["sua"] {
 		d.Warm(20)
 		s.Count["giu_dan"]++
 		s.tell(true, d.ID, "Đêm qua chó hoang mò tới bãi cỏ, %s sủa một trận chúng chạy mất dạng.", d.Name)
@@ -671,15 +692,15 @@ func (s *State) pets(r *rand.Rand) {
 			b.Warm(-3)
 		}
 	}
-	c := s.Pet("meo")
-	if c == nil {
+	c := s.Best("meo", "")
+	if s.Pet("meo") == nil {
 		if n := min(3, s.Grain/6+s.Fodder/6); n > 0 && r.IntN(100) < 15 {
 			s.Grain, s.Fodder = max(0, s.Grain-n), max(0, s.Fodder-n)
 			s.tell(false, 0, "Chuột vào kho, mất mấy suất cám cỏ.")
 		}
 		return
 	}
-	if s.Grown(c) && c.Hearts() >= 3 && r.IntN(100) < 7 {
+	if c != nil && c.Hearts() >= 3 && r.IntN(100) < 7 {
 		id := []string{"ca_com", "tien_co", "ca_ro_dong", "chau_chau", "vo_so"}[r.IntN(5)]
 		if s.Add(id, 1, 0) == 0 {
 			s.tell(false, c.ID, "%s tha về cho bạn: %s.", c.Name, data.Lower(s.db.Items[id].Name))
@@ -692,7 +713,7 @@ const Gather = 17*60 + 30
 
 // Herds tells whether there is a dog that does it.
 func (s *State) Herds() *Beast {
-	if d := s.Pet("cho"); d != nil && s.Grown(d) && d.Knows("dan") {
+	if d := s.Best("cho", "dan"); d != nil && d.Knows("dan") {
 		return d
 	}
 	return nil

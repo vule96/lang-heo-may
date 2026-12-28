@@ -67,6 +67,8 @@ type Resident struct {
 	Young bool   `json:"non"`
 	N     int    `json:"so"`
 	Words string `json:"loi"`
+	Name  string `json:"ten"` // of a dog or a cat
+	Owner string `json:"chu"` // who tells when it has young ones
 	Herd  string `json:"dan"` // whose they are: such a herd is kept from day to day, "" = only a picture
 }
 
@@ -119,6 +121,11 @@ func (d *DB) checkHerd(add func(string, ...any)) {
 		}
 		if r.Herd != "" && d.People[r.Herd] == nil {
 			add("vat_nuoi lang: nobody called %q", r.Herd)
+		}
+		if k.House == "" && (r.Name == "" || d.People[r.Owner] == nil) {
+			add("vat_nuoi lang: a %s without ten or chu on %s", r.Kind, r.Map)
+		} else if p := d.People[r.Owner]; k.House == "" && (p.Says("sap_"+r.Kind).Tags == nil || p.Says("lua_"+r.Kind).Tags == nil) {
+			add("loi_thoai: %s has no line for sap_%s or lua_%s", r.Owner, r.Kind, r.Kind)
 		}
 		if _, area := m.Areas[r.Area]; !area && m.Spots[r.Spot][0] == nil {
 			add("vat_nuoi lang: no place %s%s on %s", r.Area, r.Spot, r.Map)

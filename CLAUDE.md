@@ -7,7 +7,7 @@ Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harve
 ## Chủ dự án đã chốt
 
 - Trao đổi bằng tiếng Việt, ngắn gọn, gọi là "anh". Commit message viết bằng tiếng Anh.
-- **Không tự làm tính năng mới khi chưa chốt.** Thiết kế trước, anh duyệt, rồi mới viết code. Sửa lỗi thì làm luôn.
+- **Từ tối 28/12/2026 anh giao hẳn:** anh chưa chơi bản nào, muốn làm xong hết kế hoạch rồi mới chơi. Làm lần lượt 1.2 → 1.3 → 2.0 → 3.0 theo `docs/ke-hoach.md`, tự quyết thiết kế, không dừng lại xin duyệt. Vẫn viết thiết kế nửa trang vào `docs/ke-hoach.md` trước khi viết code, trả lời đủ sáu câu, ghi rõ chỗ nào mình tự quyết. Không thêm tính năng ngoài kế hoạch. Vì không có người chơi thử, bài thử và máy tự chơi phải kỹ hơn.
 - Muốn chơi lâu hơn ba năm: thêm nhiều năm, kèm nhiều nhân vật, hoạt động, chuyện bất ngờ để không lặp.
 - Không force-push.
 - Tên, nhân vật, bản đồ, lời thoại, hình, nhạc đều tự nghĩ, không lấy của Harvest Moon hay game nào khác. Mượn ý về lối chơi thì được.
@@ -68,12 +68,14 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Mã có gạch dưới ở cuối** (`thu_`, `song_`, `do_`, `tam_`, `mo_`...) là tên người trùng với một từ đã dùng cho việc khác: `thu` là mùa thu, `song` là sông. Ghép tên cảnh thì gọi `Person.Scene`, đừng tự nối chuỗi: nối tay ra `thu__2` là lỗi đã làm Thư kẹt ở 3 tim. `data` giờ báo ngay khi cô nào thiếu cảnh.
 - **Bấm chuột đi đường khác với phím:** phím làm với thứ ngay trước mặt, chuột đi qua hàm `click` trong `scene/play.go`. Thêm thứ gì bấm được bằng phím thì thử cả bằng chuột; bản 1.0 không vào nhà, không quăng câu được bằng chuột vì quên chỗ này.
 - **Bộ gõ tiếng Việt** (UniKey, EVKey) nuốt phím thật rồi gửi Backspace và chữ có dấu, nên W bấm một mình hay E bấm hai lần không tới game. `internal/telex` đoán lại phím đó. Đừng dùng Backspace làm phím tắt.
-- **`State.Count` chứa cả số lần lẫn số ngày.** `su_kien`, `chuyen_ngay:`, `cuoi:`, `canh:` là *ngày cộng 1*; số lần gặp chuyện là `chuyen_lan:`. Bảng tổng kết từng in nhầm ngày thành số lần.
+- **`State.Count` chứa cả số lần lẫn số ngày.** `su_kien`, `chuyen_ngay:`, `cuoi:`, `canh:`, `mau:` (màu lông đã gặp), `choi_ngay:`, `lua_hoi:` là *ngày cộng 1*; số lần gặp chuyện là `chuyen_lan:`, số ngày hai con vật chơi với nhau là `choi:`. Bảng tổng kết từng in nhầm ngày thành số lần.
 - **Trường mới trong file lưu:** file cũ mở ra giá trị 0. Cần điền lại thì làm trong `Attach`, như `recall` ở `internal/sim/album.go`. `sim.Version` vẫn là 1 và chỉ nên tăng khi file mới thật sự không mở được bằng bản cũ: tăng là bản cũ từ chối file.
 - **Kiếm tiền vô hạn:** món nấu chỉ từ đồ mua ở tạp hóa phải bán lỗ; cây ăn quả ba ngày mới ra một đợt.
 - **Máy tự chơi báo lỗi chưa chắc là game lỗi.** Đổi một thứ nhỏ là mọi chuyện ngẫu nhiên xảy ra ngày khác, máy có thể vấp chuyện nó chưa biết xử (người ta nhờ vả trước khi bàn việc). Xem nó đang đứng trước cái gì rồi mới kết luận.
 - **Mua bán trong bài thử** đừng bắt đầu ngày 1: Tết, tiệm đóng cửa. Trước giờ hội chừng một tiếng rưỡi, người bán đã bỏ quầy đi, dù tiệm chưa tới giờ nghỉ.
-- **Con mái đang ngồi ổ** (`Beast.Nest`) không đẻ, không theo đàn ra sân, không bước khỏi ổ. Thêm cách nào làm con vật nhúc nhích thì chừa nó ra.
+- **Con mái đang ngồi ổ** (`Beast.Nest`) không đẻ, không theo đàn ra sân, không bước khỏi ổ. Thêm cách nào làm con vật nhúc nhích thì chừa nó ra; hỏi "còn con nào trong chuồng không" thì dùng `Beast.Shut`, không thì chuông không gọi đàn về được.
+- **Ngựa gửi ở trại ông Nghé** (`Beast.Away`): `Pet`, `Herd` bỏ qua nó, `Own` thì đếm. Lặp thẳng qua `s.Beasts` để làm gì trong chuồng thì nhớ chừa nó ra.
+- **Máy tự chơi mở nhầm bảng rồi đi tiếp** thì kẹt mấy trăm ngày sau đó. `Travel` giờ tự đóng bảng trước khi đi; viết việc mới cho máy thì sau khi bấm nút gọi `Hush` rồi `shut`.
 - **Chữ:** font tự vẽ (`art/lib/pixfont.py`), thiếu ký tự thì hiện "?". `TestScreens` bắt lỗi này.
 - **Thêm người:** bảng hình và chân dung phải vẽ lại, nhìn cả bảng (`art/ca_lang.py`) để chắc là không giống ai. **Đừng chạy lại `art/doi_mat.py`:** nó ghi đè nét mặt trong `dan_lang.json`.
 - **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài.

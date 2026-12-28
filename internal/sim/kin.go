@@ -19,6 +19,7 @@ const (
 type Kin struct {
 	Mom  string `json:",omitempty"` // the mother's name
 	Gran string `json:",omitempty"` // and her mother's
+	Dad  string `json:",omitempty"` // the father's, where he has one
 	Dam  string `json:",omitempty"` // the coat the mother wore
 	Line string `json:",omitempty"` // a coat it carries unseen and may hand down
 	Like string `json:",omitempty"` // the grandmother whose coat it has, where it is not its mother's
@@ -51,7 +52,7 @@ func (s *State) expect(m, f *Beast, r *rand.Rand) Unborn {
 	if r.IntN(2) == 0 {
 		a, b = b, a
 	}
-	u := Unborn{a, Kin{Mom: m.Name, Gran: m.Mom, Dam: m.Coat, Line: b}}
+	u := Unborn{a, Kin{Mom: m.Name, Gran: m.Mom, Dad: f.Name, Dam: m.Coat, Line: b}}
 	if a != m.Coat && a == m.Dam {
 		u.Like = m.Mom
 	}

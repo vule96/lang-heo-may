@@ -117,14 +117,16 @@ func (n *naming) Draw(g *Game) {
 // litter shows the young ones there are to choose from.
 type litter struct {
 	k    *data.Kind
+	l    []sim.Unborn
 	head string
 	cur  int
-	then func(coat string)
+	then func(i int)
+	none func() // he may also go without one, nil = he may not
 	hits hits
 }
 
 func (l *litter) Update(g *Game) {
-	n := len(l.k.CoatL)
+	n := len(l.l)
 	cols := min(3, n)
 	old := l.cur
 	if g.In.Moved {
@@ -146,7 +148,12 @@ func (l *litter) Update(g *Game) {
 	case g.hit(BOk):
 		g.Snd.Play("dong_y")
 		g.Pop()
-		l.then(l.k.CoatL[l.cur])
+		l.then(l.cur)
+		return
+	case g.hit(BBack) && l.none != nil:
+		g.Snd.Play("dong")
+		g.Pop()
+		l.none()
 		return
 	}
 	if old != l.cur {
@@ -157,14 +164,15 @@ func (l *litter) Update(g *Game) {
 func (l *litter) Draw(g *Game) {
 	p := &g.P
 	p.Shade(0, 0, 640, 360, night, 110)
-	n := len(l.k.CoatL)
+	n := len(l.l)
 	cols := min(3, n)
 	w, h := cols*130+40, (n+cols-1)/cols*92+44
 	x, y := 320-w/2, 184-h/2
 	p.Board(x, y, w, h)
 	p.BigLeaf(320, y-14, l.head)
 	l.hits = l.hits[:0]
-	for i, c := range l.k.CoatL {
+	for i, u := range l.l {
+		c := u.Coat
 		X, Y := x+20+i%cols*130, y+26+i/cols*92
 		e, f := edge, paper
 		if i == l.cur {
@@ -187,9 +195,13 @@ func (l *litter) Draw(g *Game) {
 // adopt lets the player choose, then asks for a name; the young one comes home at once.
 func (g *Game) adopt(kind, head, word string, done func(b *sim.Beast)) {
 	k := g.DB.Kinds[kind]
-	g.Push(&litter{k: k, head: head, then: func(coat string) {
-		g.christen(k, coat, true, word, func(name string) {
-			b := g.S.Join(kind, coat, name, 0)
+	var l []sim.Unborn
+	for _, c := range k.CoatL {
+		l = append(l, sim.Unborn{Coat: c})
+	}
+	g.Push(&litter{k: k, l: l, head: head, then: func(i int) {
+		g.christen(k, l[i].Coat, true, word, func(name string) {
+			b := g.S.Join(kind, l[i].Coat, name, 0)
 			g.W.Own(b).Tell("tim")
 			g.Snd.Play("vang")
 			done(b)
@@ -212,7 +224,7 @@ func (g *Game) keeper(p *data.Person, end func()) bool {
 			g.take(p, i, end)
 		})
 		return true
-	case s.Count["xay:chuong_ngua"] > 0 && s.Pet("ngua") == nil:
+	case s.Count["xay:chuong_ngua"] > 0 && s.Own("ngua") == 0:
 		s.Greet(p)
 		g.Say(p, "cuoi", "Chuồng ngựa dựng xong rồi hả? Trại ông Nghé có mấy con ngựa con chưa ai nhận. Chọn đi. Nuôi khéo thì một năm sau nó cõng cậu chạy khắp làng.", func() {
 			g.adopt("ngua", "Chọn ngựa con", "Nó còn run chân, nhưng mắt sáng lắm.", func(b *sim.Beast) {
@@ -543,13 +555,18 @@ func (q *stock) card(g *Game, b *sim.Beast) {
 		tall, step = 70, 17
 	}
 	p.Fill(x, 34, w, tall, gfx.RGB(0xcdeeb0))
+	p.T("Đã gặp", x+4, 38, sub)
+	for i, c := range s.Noticed(k) { // in the corner: the coats of this kind he has met so far
+		q := g.A.Small(g.portrait(k, c, false), 13)
+		p.Draw(q, x+13+i%2*20-q.W/2, 65+i/2*15-q.H)
+	}
 	pic := g.A.Twice(g.portrait(k, b.Coat, !s.Grown(b)))
 	if pic.H*2 < tall-2 {
 		pic = g.A.Twice(pic)
 	}
-	y := 34 + tall
-	p.Oval(518, y-8, pic.W/2-4, 4, night, 60)
-	p.Draw(pic, 518-pic.W/2, y-5-pic.H)
+	y, mid := 34+tall, max(518, x+48+pic.W/2) // a horse makes room for the corner
+	p.Oval(mid, y-8, pic.W/2-4, 4, night, 60)
+	p.Draw(pic, mid-pic.W/2, y-5-pic.H)
 	p.Fill(x, y-1, w, 1, edge)
 	p.BigLeaf(518, y-6, b.Name)
 	kind := k.Name
@@ -588,6 +605,9 @@ func (q *stock) card(g *Game, b *sim.Beast) {
 	}
 	if b.Mom != "" {
 		t := "Con của " + b.Mom
+		if b.Dad != "" {
+			t += " và " + b.Dad
+		}
 		switch {
 		case b.Like != "":
 			t += ", lông giống hệt bà là " + b.Like
@@ -595,6 +615,9 @@ func (q *stock) card(g *Game, b *sim.Beast) {
 			t += ", cháu của " + b.Gran
 		}
 		row(t+".", ink)
+	}
+	if b.Away {
+		row("Đang ở trại ông Nghé.", ink)
 	}
 	if b.Due > 0 {
 		row(fmt.Sprintf("Đang mang thai, còn %d ngày.", b.Due), ink)
@@ -647,9 +670,20 @@ const (
 	late  = 10
 )
 
+// catcher is the dog that is to fetch the disc: the nearest one that is old enough, else any.
+func (g *Game) catcher() *sim.Beast {
+	best, near := g.S.Pet("cho"), 1e9
+	for _, a := range g.W.Herd {
+		if d := math.Hypot(a.X-g.W.Me.X, a.Y-g.W.Me.Y); a.B != nil && a.K.ID == "cho" && !a.Young && a.B.Sick == 0 && a.Map == g.W.Me.Map && d < near {
+			best, near = a.B, d
+		}
+	}
+	return best
+}
+
 // throw sends the disc off; the better the dog knows the game, the farther it dares to follow.
 func (p *play) throw(g *Game) {
-	b := g.S.Pet("cho")
+	b := g.catcher()
 	a := (*world.Animal)(nil)
 	if b != nil {
 		a = g.W.Of(b)

@@ -155,7 +155,7 @@ func (g *Game) Peek(what string) {
 		q.cur, q.act = n, map[bool]int{true: 0, false: -1}[arg != ""]
 		g.Push(q)
 	case "litter":
-		g.Push(&litter{k: g.DB.Kinds[arg], head: "Chọn " + data.Lower(g.DB.Kinds[arg].Young)})
+		g.adopt(arg, "Chọn "+data.Lower(g.DB.Kinds[arg].Young), "", func(*sim.Beast) {})
 	case "naming":
 		k := g.DB.Kinds[arg]
 		g.christen(k, k.CoatL[0], true, "Trứng nở rồi. Đặt cho nó một cái tên.", func(string) {})

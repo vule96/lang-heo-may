@@ -8,6 +8,7 @@ import (
 	"heomay/internal/world"
 	"math"
 	"math/rand/v2"
+	"strings"
 )
 
 // horse is one of those that run at the feast. speed in pixels a frame, sure = how seldom it stumbles, of a hundred.
@@ -627,7 +628,7 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 			g.Fade(func() {
 				g.Push(newRace(g, h, 2, title, r, func(rank int) {
 					after()
-					g.placed(b, rank)
+					g.placed(b, h[4*r.IntN(2)].horse, rank)
 				}))
 			})
 		case 1:
@@ -661,8 +662,8 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 	})
 }
 
-// placed gives the rider his due.
-func (g *Game) placed(b *sim.Beast, rank int) {
+// placed gives the rider his due. Now and then his horse and another one have taken a liking to each other.
+func (g *Game) placed(b *sim.Beast, mate horse, rank int) {
 	b.Warm(40)
 	key := "sau"
 	switch {
@@ -683,5 +684,10 @@ func (g *Game) placed(b *sim.Beast, rank int) {
 		g.prize([]data.Give{{ID: "tien", N: 1200}})
 		g.Note("+20 phiếu quà", g.A.S("i/phieu"))
 	}
-	g.Say(g.DB.People["thong"], map[string]string{"nhat": "cuoi", "nhi": "vui", "sau": ""}[key], g.pickText("*dua_"+key), nil)
+	g.Say(g.DB.People["thong"], map[string]string{"nhat": "cuoi", "nhi": "vui", "sau": ""}[key], g.pickText("*dua_"+key), func() {
+		if g.S.Pairs(b) {
+			g.S.Breed(b, &sim.Beast{Kind: b.Kind, Coat: mate.coat, Name: mate.name}, "ong_nghe", 40, 90)
+			g.Say(g.DB.People["thong"], "cuoi", strings.ReplaceAll(g.S.Expecting(b.Kind).About(g.pickText("*dua_quen")), "{chu}", g.DB.People[mate.who].Name), nil)
+		}
+	})
 }

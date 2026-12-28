@@ -227,7 +227,10 @@ func (q *flight) Draw(g *Game) {
 
 func init() {
 	contests["dia"] = func(g *Game, f *data.Feast, done func(int)) {
-		b := g.S.Pet("cho")
+		b := g.S.Best("cho", "dia")
+		if b == nil {
+			b = g.S.Pet("cho")
+		}
 		if b == nil || !g.S.Grown(b) || b.Sick > 0 {
 			g.Tell(map[bool]string{true: "Nhà mình chưa nuôi chó. Đứng xem các bạn chó nhà người ta bay vậy.", false: "Chó nhà mình còn nhỏ hoặc đang mệt, để nó ở nhà cho khỏe."}[b == nil], func() { done(0) })
 			return

@@ -7,7 +7,7 @@
 //	          di=phai:60+len:20                                                              walk before the picture is taken
 //	          luu=dir o=2                                                                    keep that farm as save 2
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
-//	xuong choi ngay=360 luong=6 seed=1 [tho=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; luu = keep the farm as save o
+//	xuong choi ngay=360 luong=6 seed=1 [tho=1] [giong=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; giong = his animals have young; luu = keep the farm as save o
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong tieng out.wav bo de_con gau_xa                                       noises, two seconds each
 //	xuong luoi out.png scene=play day=0,30,60,90 map=nong_trai,rung ...   a contact sheet of every combination
@@ -476,7 +476,7 @@ func play(db *data.DB, art *scene.Art, args []string) {
 	g.Set.Words = 2
 	g.Begin("Vũ", "Heo May", 0, uint64(num(m, "seed", 1)))
 	f := bot.NewFarmer(bot.New(g), num(m, "luong", 6))
-	f.Reckless, f.Worker = m["lieu"] != "", m["tho"] != ""
+	f.Reckless, f.Worker, f.Breeder = m["lieu"] != "", m["tho"] != "", m["giong"] != ""
 	f.Girl = [7]string{"man", "suong", "nhien", "thu_", "yen", "cham", "nang_nguon"}[(num(m, "seed", 1)-1)%7]
 	if m["ai"] != "" {
 		f.Girl = m["ai"]

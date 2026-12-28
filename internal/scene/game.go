@@ -192,6 +192,9 @@ func (g *Game) Busy() bool { return g.mid != nil }
 
 // Note shows a short message at the side.
 func (g *Game) Note(s string, icon gfx.Sprite) {
+	if icon.Ok() && max(icon.W, icon.H) > 18 { // the picture of an animal
+		icon = g.A.Small(icon, 18)
+	}
 	g.msg = append(g.msg, note{s, icon, 0})
 	if len(g.msg) > 5 {
 		g.msg = g.msg[1:]

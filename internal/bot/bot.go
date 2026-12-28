@@ -223,6 +223,7 @@ func (b *Bot) Go(x, y float64) bool {
 
 // Travel goes to a spot of any map, through doors and over borders. "" = just get to the map.
 func (b *Bot) Travel(to, spot string) bool {
+	b.shut()
 	to = b.G.W.Real(to)
 	for i := 0; i < 12 && b.G.W.Me.Map != to; i++ {
 		w := b.G.W

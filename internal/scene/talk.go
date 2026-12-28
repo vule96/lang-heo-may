@@ -278,6 +278,9 @@ func (g *Game) Words(p *data.Person) data.Line {
 	now, hearts := g.tags(), g.S.Rel(p.ID).Hearts()
 	wife := g.S.AtHome() && g.S.Wife.ID == p.ID
 	now["vo"] = wife
+	for _, l := range g.S.Litters {
+		now["sap_"+l.Kind] = l.Host == p.ID && !l.Here(g.S)
+	}
 	var cs []data.Line
 	var ws []int
 	sum := 0
@@ -314,6 +317,9 @@ func (g *Game) Words(p *data.Person) data.Line {
 			g.said = append(g.said, p.ID+l.Text)
 			if len(g.said) > 60 {
 				g.said = g.said[1:]
+			}
+			if q := g.S.Expecting(strings.TrimPrefix(l.Tags[0], "sap_")); q != nil {
+				l.Text = q.About(l.Text)
 			}
 			return l
 		}

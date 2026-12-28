@@ -13,6 +13,8 @@ gap ~gian: HẢ? NÓI TO LÊN! Cháu ông Lành à? Tốt! Cuốc cùn thì tìm
 0 dong ~cuoi: Ai lạnh cứ vô lò mà đứng! Chú thu phí bằng chuyện cười!
 t5: Thứ Năm nghỉ lò. Chú lên mỏ coi thằng Đá có đào được gì ngon không.
 0 c3: Muốn máy đặt trong chuồng thì đem quặng tới! Máy của chú chạy êm như ru! … Chắc vậy! Chú có nghe đâu!
+sap_meo: Con {me} leo vô thùng giẻ nằm, chú gõ búa cỡ nào nó cũng không ra! Sắp đẻ rồi đó!
+lua_meo ~cuoi: Con {me} ĐẺ RỒI! … Suỵt. Nói nhỏ thôi, tụi nó đang ngủ. Cháu lấy một đứa về không?
 3: Con Nhiên khó tính y như chú. Được cái tay nghề nó hơn chú rồi. Suỵt, nó nghe thấy là nó lên mặt.
 6 ~buon: Cái cuốc ông Lành dùng là món đầu tiên chú tự rèn một mình. Nhìn cháu vác nó đi ngang, chú thấy… bụi bay vô mắt.
 8: Dạo này bữa cơm nào thiếu người là chú lại hỏi "thằng {ten} đâu". Cô Hồng cười chú hoài.
@@ -115,6 +117,11 @@ gap: Ừ… Cháu… là cháu ông Lành… Ừ. Ông là Nghé. Nuôi bò. C�
 0 dong: Thở ra khói. Người với bò như nhau cả.
 t3: Thứ Ba nghỉ. Ông ra gốc đa ngồi. Ngồi ở đâu… thì cũng là ngồi.
 0 c3 co_bo: Con cháu mua… nó ăn được không? Ừ… Nó hay ngoái ra cửa là nó nhớ đàn. Vuốt nó… một lúc.
+0 c3 co_cho: Con Xồm… nó thích có bạn. Cháu dắt con nhà cháu sang, cho chúng nó nằm chung.
+sap_cho: Con {me}… nó đi chậm hẳn. Sắp có bầy rồi. Tại {thu} nhà cháu cả đấy… ừ.
+lua_cho: Con {me} đẻ rồi. Đêm đó ông ngồi với nó… tới sáng. Cháu chọn một đứa đi. Đứa nào nhìn cháu… thì là đứa đó.
+sap_ngua: Con {me} gửi ở trại ông… bụng to rồi. Ít bữa nữa… {thu} nhà cháu lên chức.
+lua_ngua: Con {me} đẻ rồi. Con ngựa con đứng được rồi… chân dài hơn người. Của cháu đấy. Đặt tên cho nó đi.
 3 c3: Trâu thì đừng đòi sữa. Dắt ra ruộng… nó cày một mạch ba luống.
 4 c3 co_bo: Muốn xin giống… cháu chỉ con nào, ông cho con ấy. Người lạ thì… gặp con nào hay con đó.
 0 gui_bo: Con bò cháu để lại… nó ăn được, ngủ được. Cháu đi ngang thì vuốt nó một cái. Nó nhớ tay.
@@ -231,6 +238,9 @@ gap: Chào cháu. Chú là Xoan. Mái nhà ông Lành chú lợp năm kia, lệc
 0 c2: Gỗ thì cháu bổ gốc cây mà lấy, đá thì đập trong ruộng. Còn mồ hôi chú góp. Tiền công tính sau… mà cũng không sau lắm đâu.
 t4: Thứ Tư chú vào rừng chọn gỗ. Gõ vào thân cây, nó trả lời thì mới chặt.
 0 c3: Nới chuồng gà, chuồng bò, dựng chuồng ngựa, chú nhận cả. Ngựa hay đá cửa, chú đóng bản lề ba lớp.
+0 c3 co_cho: Hôm nào cháu dắt chó sang chơi với con Mực đi. Nó buồn, nó gặm hết cái chân ghế thứ ba rồi.
+sap_cho: Con {me} tha hết dăm bào vô một góc làm ổ. Chú đo thử rồi. Vừa khít một bầy.
+lua_cho ~cuoi: Con {me} đẻ trong thùng dăm bào, đứa nào đứa nấy êm ru. Cháu chọn một đứa đi, chú đóng sẵn cái hộp bồng về.
 3: Thằng Kiên theo chú học nghề bảy năm. Nó bào ván thì thẳng, nói chuyện thì cong.
 6: Cái nôi chú đóng hồi thằng Gụ mới đẻ vẫn còn tốt. Ai cần thì chú cho mượn. Chú nói vậy thôi.
 8 ~cuoi: Cái mái lệch nửa phân ấy, hôm nọ chú trèo lên sửa rồi. Giờ chú mới ngủ ngon.
@@ -340,6 +350,9 @@ gap: Chào cháu. Cô là Men, vẽ men gốm. Đừng sờ cái đĩa ướt �
 0 chieu: Gốm cô phơi ngoài sân, bọn trẻ đá bóng cũng ngoài sân. Cô vừa phơi vừa khấn.
 0 mua: Mưa thì ngồi vẽ sóng nước. Nhìn ra cửa là có mẫu.
 0 dong: Cô đang tìm màu xanh của trời sau tuyết. Thử bốn mươi mẻ rồi.
+0 c3 co_meo: Con Sứ nhà cô kén bạn lắm. Cháu dắt mèo nhà cháu sang thử xem, biết đâu lại hợp.
+sap_meo: Con {me} chiếm cái giỏ lót rơm cô để gói bình. Thôi, bình thì đợi được, nó thì không.
+lua_meo ~cuoi: Con {me} đẻ rồi, cả bầy như mẻ gốm mới ra lò, đứa nào cô cũng muốn vẽ. Cháu nhận một đứa không?
 3: Bà ngoại cô có một màu lam giờ thất truyền rồi. Bà bảo trong đó có thứ ngọc nằm sâu dưới núi.
 6 ~cuoi: Chú Nung tán cô bằng cái bát méo. Chú bảo "méo cho vừa tay em". Cô biết thừa là chú làm hỏng.
 8: Nhà cô bốn người bốn cái bát. Cô vừa vẽ cái thứ năm. Có hình cái mũ.
@@ -463,6 +476,8 @@ gap: Lành đấy à? Sao dạo này trẻ ra thế? … Không phải à? Ờ, 
 0 c3 ~cuoi: Dê nhà bà nhai mất vạt áo phơi rồi. Áo rách thì vá, chứ ai giận được con dê.
 4 c3 co_de ~cuoi: Xin giống dê à? Cháu chỉ con nào bà cho con nấy. … Cháu vừa chỉ con nào ấy nhỉ?
 0 gui_de: Đàn dê tự dưng đông thêm một con. Cái Sương bảo là của cháu gửi. Bà cứ tưởng bà đếm nhầm.
+sap_cho: Con {me} dạo này béo ra. Hay là bà cho nó ăn hai lần nhỉ? … À không, nó có chửa.
+lua_cho ~cuoi: Con {me} đẻ bốn đứa. Hay là năm? Cháu đếm giùm bà đi, rồi bế một đứa về cho bà dễ đếm.
 3: Lành này, cậu còn nhớ hôm hai đứa mình trèo cây sung không? … À quên, cháu là thằng cháu.
 6: Bà quên nhiều thứ, nhưng đứa nào tốt với cái Sương thì bà nhớ.
 8 ~cuoi: Ngồi gần đây cho bà nhìn. Ừ. Có cháu hay lên, nhà này bớt vắng.
@@ -483,6 +498,8 @@ gap: Dân ruộng xuống biển hả? Ông là Chài. Nhìn kỹ dưới chân,
 0 c2: Giữ tay lâu thì quăng xa. Con lớn nằm ngoài xa, con nhỏ quanh chân cầu. Đời nó vậy.
 0 c2 dong: Trong vùng có sáu con cá già, sống từ hồi ông còn bé. Mỗi con ở một chỗ, tính nết mỗi khác. Ông gặp hai con, sẩy cả hai.
 0 c3 co_meo: Con Mắm ngửi thấy mùi mèo lạ trên áo cháu rồi. Nó dỗi ông cả ngày nay.
+sap_meo: Con {me} chui vô cuộn lưới của ông nằm, ai đụng vô là nó gầm như sóng. Sắp có bầy rồi đó.
+lua_meo ~cuoi: Con {me} đẻ rồi! Con nào con nấy to bằng con cá ngừ! … Thôi được, bằng con cá cơm. Cháu bắt một đứa về đi.
 3 ~buon: Vợ ông đặt tên con Yến, là con chim bay ra biển rồi bay về. Nó bay ra suốt. May là lần nào cũng về.
 6: Thằng Cua hỏi sao cá không ngủ. Ông nói cá mở mắt mà ngủ. Như ông hồi canh lưới.
 8: Ông đi biển bốn chục năm, nhìn mắt người là biết neo được hay không. Cháu là người neo được.
@@ -565,6 +582,8 @@ gap: Đợi chút, đừng nhìn thẳng mắt nó. … Rồi, nó chịu cậu 
 3 c3 co_cho: Ba tim thì dạy nó sủa trộm. Năm tim thì nó lùa được cả đàn. Đừng vội, nó biết cậu vội.
 0 c3 co_ngua ~cuoi: Ngựa con lớn từng ngày. Cậu chải lông cho nó, nó nhớ mùi tay cậu cả đời.
 0 c3 co_meo: Mèo thì khỏi dạy. Nó đang dạy cậu đó.
+sap_meo: Con {me} tối nào cũng qua nhà tôi ngủ ké. Bụng nó vậy là ít hôm nữa thôi. Cậu về báo {thu} một tiếng.
+lua_meo ~cuoi: Con {me} đẻ trong rổ quần áo của tôi. Ba hôm nay tôi mặc có một bộ. Cậu nhận một đứa không?
 3: Nói chuyện với người tôi hay bí. Với cậu thì đỡ. Cậu… dễ gần như ngựa già. Tôi khen đó.
 6: Có con chó hoang hay đứng bìa rừng nhìn vô làng. Tôi để cơm ba tháng, nó mới cho tôi thấy cái đuôi.
 8: Chó theo ai thì theo cả đời. Tôi có bạn thì cũng kiểu đó.
