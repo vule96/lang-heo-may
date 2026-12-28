@@ -490,7 +490,7 @@ func (f *Farmer) errands() {
 	if sh := g.DB.Shops["lo_ren"]; f.opens(sh) {
 		if o := s.Order; o != nil && s.Day >= o.Day {
 			f.Order("lo_ren", "khach", 0, func(string) bool { return false })
-			if s.Order != nil && g.W.Me.Map == "lo_ren" && g.W.Someone(17) != nil {
+			if s.Order != nil && g.W.Me.Map == "lo_ren" && g.W.Someone(17) != nil && s.Room(o.Tool, 0) > 0 { // with a full bag he cannot take it
 				f.fail("the smith keeps the finished tool")
 			}
 		} else if o == nil {
