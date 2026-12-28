@@ -460,7 +460,8 @@ func (b *Bot) Greet(id string) bool {
 		return false
 	}
 	b.Press(scene.BOk)
-	if b.G.Look().Screen == "play" { // he has just walked on
+	q := b.G.Look()
+	if q.Screen == "play" { // he has just walked on
 		return false
 	}
 	b.Hush(func(p []string) int {
@@ -472,7 +473,7 @@ func (b *Bot) Greet(id string) bool {
 		}
 		return len(p) - 1
 	})
-	return true
+	return q.Speaks == "" || q.Speaks == id // or else somebody has stepped between them
 }
 
 // Approach walks up to a person until he can be spoken to.

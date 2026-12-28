@@ -189,6 +189,7 @@ type Glance struct {
 	Rod    string        // while fishing: nem, doi (waiting), can (a bite), keo (the fight), xong
 	Hint   string        // what the main button would do
 	Who    *world.Animal // and to which animal
+	Speaks string        // whose words are on the board, "" = nobody's
 	Line   float64       // tension of the line, and the middle of its safe zone
 	Safe   float64
 	Me     float64 // in a job of the season: where the basket is, and where it should be
@@ -213,6 +214,9 @@ func (g *Game) Look() Glance {
 		q := Glance{Screen: "talk", Cur: t.cur, Ready: int(t.shown) >= t.full()}
 		if n := len(g.stack); n > 1 {
 			_, q.Story = g.stack[n-2].(*cut)
+		}
+		if t.who != nil {
+			q.Speaks = t.who.ID
 		}
 		if t.page == len(t.pages)-1 {
 			q.Picks = t.picks
