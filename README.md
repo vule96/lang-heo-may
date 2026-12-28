@@ -160,7 +160,7 @@ Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-He
 | `app/` | đóng gói cho Windows (`build.sh`) và Mac (`mac.sh`) |
 | `cmd/xuong` | xưởng: chụp ảnh, quay phim, cho máy tự chơi, không cần cửa sổ |
 | `art/` | mã Python vẽ ra `assets/` |
-| `tools/` | chơi thử bản Windows trong Wine, đo số thứ mới mỗi năm |
+| `tools/` | chơi thử và nghe thử bản Windows trong Wine, đo số thứ mới mỗi năm |
 | `docs/` | ảnh giới thiệu, lời giới thiệu bản mới, [kế hoạch các bản sau](docs/ke-hoach.md) |
 
 Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, từ 1 tới 2 mili giây.
