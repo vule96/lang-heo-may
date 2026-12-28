@@ -30,6 +30,7 @@ Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo
 - **Câu cá, hái lượm, nấu ăn**: 48 loại cá phải giằng co mới lên, 24 loại côn trùng, 74 món ăn.
 - **Hẹn hò, gia đình**: bảy cô gái, mỗi cô một câu chuyện. Sáu cô có người khác cùng theo đuổi, chậm chân là cô ấy cưới người ta. Cưới rồi vợ phụ việc, biết vui biết giận, con lớn dần.
 - **Lễ hội**: 20 hội mỗi năm, 18 hội có trò chơi hoặc thi đấu: gói bánh chưng, đua thuyền, đua ngựa, thi gà, ném tuyết. Từ năm thứ hai, hội nào cũng có thể đổi đề, có khách lạ, có chuyện trục trặc, và năm sau làng còn nhắc lại.
+- **Chợ phiên**: sáng thứ Bảy bày sạp ra bán, mặc cả từng món. Bán thứ gì nhiều thì chợ nổi tiếng vì thứ ấy: chợ có tên, có thêm sạp của hàng xóm, có khách ở xa tuần nào cũng ghé. Nghe người ta nói chuyện trong tuần thì biết phiên tới ai đang cần gì.
 - **Chuyện bất ngờ**: 34 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng. Xử lý cách nào thì về sau làng nhớ cách đó.
 - **Người và vật biết vui buồn**: mệt thì mắt sụp, hết sức thì xanh mặt, cố nữa là lảo đảo rồi ngất. Dân làng cười, giận, co ro, ngáp tùy lúc. Bò cừu thân rồi thì chạy ra đón, bị bỏ quên thì quay lưng, sấm nổ thì nép vào nhau.
 - **Ba năm**: làng chấm tám mặt, có chín kết cục. Sổ sưu tầm bảy trang, trang nào đầy cũng có quà.
@@ -40,7 +41,7 @@ Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo
 
 ### Người trong làng
 
-101 nhân vật, ai cũng có mặt mũi, tính tình, sinh nhật và món thích riêng. Hàng trên là bảy cô gái có thể cưới.
+111 nhân vật, ai cũng có mặt mũi, tính tình, sinh nhật và món thích riêng. Hàng trên là bảy cô gái có thể cưới.
 
 ![Mận, Sương, Nhiên, Thư, Yến, Chàm, Nàng Nguồn và bảy người lớn tuổi trong làng](docs/dan-lang.jpg)
 
@@ -183,9 +184,10 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là vóc dáng (`dang`, bảng `DANG` trong `art/nguoi.py`), nét mặt, tóc, áo. Chân dung lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`; hình đi lại trong làng lấy từ `art/nguoi.py`, `art/dau.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
-- **Việc góp của cho làng** (cầu, đình, bến): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`.
+- **Việc góp của cho làng** (cầu, đình, bến, bãi chợ): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`.
 - **Lễ hội**: `le_hoi.txt`, mỗi hội một đoạn: ngày, chỗ, giờ, đồ bày, chỗ đứng, trò chơi, giải thưởng, ai nói gì. Trò chơi mới thì viết trong `internal/scene` rồi ghi tên vào bảng `contests`. Câu đố rằm: `do_vui.txt`.
 - **Hội mỗi năm một khác**: `hoi/de.txt` (đề của năm: đổi luật, đổi lời), `roi.txt` (tích rối), `hat.txt` (bài hát), `khach.txt` (khách ghé hội), `truc_trac.txt` (chuyện hỏng giữa hội, viết như một cảnh), `du_am.txt` (năm sau người ta nhắc gì). Thêm một đề là thêm một đoạn, đầu file ghi cách viết và các nút chỉnh của từng trò. Hội tự phát, mỗi hội một lần trong đời: `hoi_them.txt`.
+- **Chợ phiên**: `cho/nhom.txt` (nhóm hàng, tên chợ), `sap.txt` (sạp của người làng), `phien.txt` (mỗi phiên một nét, đổi cách mua bán bằng các nút), `tin_don.txt` (ai cần gì, vì chuyện gì), `khach_quen.txt` (khách có chuyện riêng, mỗi lần gặp một đoạn), `thu.txt` (thư lạc). Đầu mỗi file ghi cách viết, trong vài file có chuyện giữ kín. Câu mua bán chung: `loi_thoai/cho_phien.txt`.
 - **Chuyện bất ngờ**: `bat_ngo/*.txt`, mỗi chuyện một dòng đầu (`@mã | tên | bản đồ giờ | điều kiện | nặng nghỉ | hiem`) và một cảnh có câu trả lời để chọn; đầu file `troi_dat.txt` ghi đủ các lệnh. Dòng `so mã.cách …` vừa ghi vào sổ vừa cho dân làng nhắc lại trong mười hai ngày (`loi_thoai/chuyen_la.txt`). Chỗ chôn kho báu: `kho_bau.txt`.
 - **Họp làng và kết cục**: `hop_lang.txt` (tám mặt, ai nói, lời theo điểm, chín kết cục), cảnh ở `canh/ket_cuc.txt`, cách chấm ở `internal/sim/verdict.go`. **Sổ sưu tầm**: `suu_tam.txt` (bảy trang, quà, tài lẻ).
 - **Cảnh truyện mới**: thêm một đoạn `@mã | người số_tim | bản đồ | giờ | điều kiện` vào một file trong `canh/`; `go test ./internal/scene` tự diễn thử tới hết.
@@ -199,7 +201,8 @@ Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách 
 - **Nhịp ngày, sức, ngất, tiền, trời mưa nắng**: `internal/sim/state.go` (`Sleep`, bảng `sky`). Ruộng, tưới, chất lượng: `field.go`. Dụng cụ và vùng rộng: `tools.go`.
 - **Hầm mỏ**: `sim/mine.go` đào tầng, `scene/mine.go` vẽ và đi lại. **Câu cá**: `sim/fish.go`, `scene/fishing.go`. **Hái lượm, côn trùng**: `wild.go` ở cả hai bên. **Bếp**: `sim/kitchen.go`, `scene/stove.go`.
 - **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Con non theo mẹ hay bố, đàn vật của hàng xóm: `sim/kin.go`. Chó, mèo, ngựa: `scene/pets.go`; lứa con chung với hàng xóm, ngựa thứ hai: `litter.go` ở cả hai bên.
-- **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa, chợ phiên**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`, `scene/stall.go`.
+- **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`.
+- **Chợ phiên**: `sim/bazaar.go` (tuần tới họp kiểu gì, ai ra bán, ai cần gì, chợ tên gì), `world/bazaar.go` (chỗ đặt sạp, người đi dạo), `scene/stall.go` (đứng bán, mặc cả), `scene/bazaar.go` (khách quen, sạp hàng xóm, lời đồn). Đọc file chữ: `data/bazaar.go`.
 - **Dân làng đi lại**: lịch ở `data/lich.txt`, cách chọn lịch và tìm đường ở `internal/world/world.go`.
 - **Vui buồn, mệt, ngất**: nét mặt và dáng của mình, nét mặt dân làng ở `scene/mood.go`; lảo đảo rồi ngất, tỉnh lại ở `scene/swoon.go`. Con vật ốm, đói, sợ, hờn, mừng: `world/temper.go`.
 - **Góc nhìn xa gần, máy ảnh, ai ngồi ghế**: `scene/village.go`.
@@ -226,6 +229,7 @@ go run ./cmd/xuong canh e.png man_4 yen_10                                ba ả
 go run ./cmd/xuong canh e.png to "ket_vua_cho@359:1800#1"                 sáu ảnh lớn của một kết cục
 go run ./cmd/xuong choi ngay=360 seed=2 tho=1 anh=/tmp/loi                chụp lại từng chỗ máy tự chơi gặp trục trặc
 go run ./cmd/xuong anh f.png hoi_nam=nau_an.trung ghe=chu_chop met=1      một kỳ hội có đề và khách mình chọn; hong=... là trục trặc
+go run ./cmd/xuong anh g.png scene=market phien=can_dung sap=nep+gu lang=cho   một phiên chợ theo ý mình; can=... là ai cần gì, quen=... là khách quen
 go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
 go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg); tên phim ở đầu mỗi file film*.go
 ```

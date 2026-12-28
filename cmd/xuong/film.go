@@ -30,7 +30,7 @@ type film struct {
 	skip   int    // frames still to be left out
 	label  string // small title over the picture
 	labelT int
-	low    bool       // the title hangs on the left board
+	place  [2]int     // where the title hangs when it is not over the middle
 	last   *gfx.Image // the picture before a cut, which goes dark first
 	dim    int        // frames until a new shot is fully bright
 }
@@ -73,10 +73,13 @@ func (f *film) Roll() { f.skip, f.dim = 0, dip }
 const dip = 9 // frames to go dark, and as many to come back
 
 // Label shows a small leaf with words for some seconds.
-func (f *film) Label(s string) { f.label, f.labelT, f.low = s, 170, false }
+func (f *film) Label(s string) { f.label, f.labelT, f.place = s, 170, [2]int{} }
 
 // Low is a label for a shot of two boards: it hangs on the left one, under the list.
-func (f *film) Low(s string) { f.Label(s); f.low = true }
+func (f *film) Low(s string) { f.Hang(207, 286, s) }
+
+// Hang puts a label where the boards on the screen leave room for it.
+func (f *film) Hang(x, y int, s string) { f.Label(s); f.place = [2]int{x, y} }
 
 func (f *film) take() {
 	if f.skip > 0 {
@@ -88,8 +91,8 @@ func (f *film) take() {
 	if f.labelT > 0 {
 		f.labelT--
 		x, y := 320, 34
-		if f.low {
-			x, y = 207, 286
+		if f.place[0] > 0 {
+			x, y = f.place[0], f.place[1]
 		} else if f.labelT > 160 {
 			y -= (f.labelT - 160) * 6
 		} else if f.labelT < 10 {

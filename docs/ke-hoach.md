@@ -139,7 +139,7 @@ Sáu câu:
 
 ### 3. Chợ phiên lớn theo mình
 
-**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao.** Đang làm.
+**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao. Xong 29/12/2026.**
 
 Trước bản này: thứ Bảy 7:00 tới trưa, ba sạp cố định (cô Quẻ, cô Sim, Cua) và sạp của mình, mỗi buổi tám khách bốc thăm trong làng.
 

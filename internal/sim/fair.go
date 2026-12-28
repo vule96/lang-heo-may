@@ -253,10 +253,10 @@ func (s *State) free(day int) bool {
 }
 
 // Hold puts the farm on the day of a feast that is the way one wants it: for tests and for the workshop. what is a feast, or
-// feast.theme; the others may be empty. again = the visitor has been here before.
+// feast.theme; the others may be empty. again = the visitor has been here before. What is on file becomes last year's.
 func (s *State) Hold(what, visitor, mishap string, again bool) *data.Feast {
 	id, _, _ := strings.Cut(what, ".")
-	q := &Fair{Visitor: visitor, Mishap: mishap, Again: again}
+	q := &Fair{Visitor: visitor, Mishap: mishap, Again: again, Last: s.Fairs[id]}
 	if s.db.Theme[what] != nil {
 		q.Theme = what
 	}

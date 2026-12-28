@@ -390,6 +390,8 @@ func (f *Farmer) market() {
 					return 1 + s.Day/7%2
 				case len(p) == 3 && strings.Contains(p[0], "xu ("): // two fair prices
 					return 1
+				case strings.HasPrefix(p[0], "Bán, lấy"): // a child with its own money
+					return s.Day / 7 % 2
 				case len(p) == 3:
 					return s.Day / 7 % 3
 				}
