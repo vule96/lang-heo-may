@@ -11,7 +11,7 @@ import (
 )
 
 // Version of the game: shown on the first screen, and taken from here by app/build.sh and by the release workflow.
-const Version = "1.0.1"
+const Version = "1.0.2"
 
 // title is the first screen: the farm in the season of the last save, the name of the village on a leaf.
 type title struct {

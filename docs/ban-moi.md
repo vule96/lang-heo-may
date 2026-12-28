@@ -1,4 +1,4 @@
-Bản đầu tiên phát hành trên GitHub: game nông trại tiếng Việt cho Windows và Mac, chơi được trọn ba năm rồi chơi tiếp không giới hạn.
+Bản vá gấp cho 1.0.1: **bản 1.0.1 vừa mở lên là loa rè thật to, xin đừng dùng nữa.** Bản này tiếng nhạc, tiếng động đã đúng. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên.
 
 **Cài đặt**
 
@@ -13,11 +13,8 @@ Bản đầu tiên phát hành trên GitHub: game nông trại tiếng Việt ch
 - 20 lễ hội mỗi năm, 34 chuyện bất ngờ, chín kết cục sau ba năm.
 - Chơi bằng bàn phím, chuột hoặc tay cầm; 10 ô lưu.
 
-**Sửa so với bản 1.0 chơi thử**
+**Sửa so với bản 1.0.1**
 
-- Thư, cô giáo giữ thư viện, kẹt ở 3 tim nên không cưới được: giờ đủ năm cảnh và cưới được. File lưu cũ chơi tiếp bình thường.
-- Chơi bằng chuột: bấm vào cửa nhà là vào nhà, bấm vào người đứng sau quầy là mua bán được, bấm vào mặt nước là quăng câu, bấm vào con côn trùng là vung vợt.
-- Trên Windows, bật UniKey, EVKey kiểu Telex vẫn chơi được: trước đây đang bật bộ gõ thì phím W, hay phím E bấm hai lần liền, bị nuốt mất.
-- Trong nhà, thanh đồ không còn che lối ra.
-- Có bộ cài đặt trên Windows: biểu tượng ở màn hình chính và menu Start, gỡ được trong Cài đặt của Windows.
-- Mở game lần thứ hai thì cửa sổ đang chạy hiện lên, không mở hai nông trại cùng lúc.
+- Tiếng game rè to hết cỡ ngay từ lúc mở, trên mọi máy: đã sửa.
+- Hai quả trứng nằm chồng nhau: nhặt được quả còn chỗ trong túi, không còn báo túi đầy vì quả kia.
+- Dòng nhắn có hình con vật (dạy chó, chó lùa đàn) không còn bị hình che mất chữ đầu.

@@ -148,7 +148,7 @@ func run() error {
 	}
 	w := &window{g: scene.NewGame(db, art, mix, sim.Dir())}
 	w.full = w.g.Set.Full
-	if p, err := eaudio.NewContext(audio.Rate).NewPlayer(mix); err == nil { // a machine without a loudspeaker plays on in silence
+	if p, err := eaudio.NewContext(audio.Rate).NewPlayerF32(mix); err == nil { // the mixer speaks 32-bit floats: taken for 16-bit numbers they are a roar. No loudspeaker = he plays on in silence
 		p.SetBufferSize(70 * time.Millisecond)
 		p.Play()
 		defer p.Close()

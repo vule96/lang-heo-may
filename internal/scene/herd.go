@@ -389,13 +389,21 @@ func (g *Game) work(p *play, m *data.Machine) {
 
 // egg finds what lies in the straw at a point.
 func (g *Game) egg(x, y float64) (best *sim.Egg) {
-	near := 17.
+	const reach = 17.
+	near := 2 * reach
 	for i := range g.S.Eggs {
 		e := &g.S.Eggs[i]
 		if e.House != strings.TrimRight(g.W.Me.Map, "2") {
 			continue
 		}
-		if d := math.Hypot(float64(e.X)-x, float64(e.Y)-3-y); d < near {
+		d := math.Hypot(float64(e.X)-x, float64(e.Y)-3-y)
+		if d >= reach {
+			continue
+		}
+		if g.S.Room(e.ID, e.Q) == 0 { // one that still fits in the bag comes first
+			d += reach
+		}
+		if d < near {
 			best, near = e, d
 		}
 	}
