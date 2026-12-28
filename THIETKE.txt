@@ -1,7 +1,7 @@
 
 # Làng Heo May: thiết kế game · Một game nông trại chơi lâu dài trên Windows: thừa hưởng nông trại bỏ hoang ở làng Heo May, gây dựng lại, làm quen 70 dân làng, lấy vợ sinh con, sau ba năm cả làng đánh giá rồi chơi tiếp không giới hạn.
 ## Tóm tắt
-- Hình: pixel kiểu máy GBA, góc nhìn rộng 40 × 22 ô, khung tre lá. Phóng to, thu nhỏ được trong game.
+- Hình: pixel kiểu máy GBA, góc nhìn gần chừng 20 × 11 ô, lùi ra được tới 40 × 22 ô (phím Z), khung tre lá. Người cân đối, cao chừng hai đầu rưỡi, mỗi người một vóc dáng.
 - Công nghệ: Go và Ebitengine. Ra đúng một file .exe nhỏ, không cài thêm gì, chạy không cần mạng. Luật chơi tách khỏi phần hiển thị nên máy tự chơi hết ba năm trong vài phút để tìm lỗi.
 - Dữ liệu: cây trồng, đồ vật, cá, dân làng, lời thoại, lễ hội nằm trong file riêng, thêm mới không phải sửa code.
 - Cách giao: năm chặng. Mỗi chặng một bản .exe chơi được, mã nguồn và một video ngắn có tiếng.
@@ -20,6 +20,7 @@
 - Thể lực 100, tăng tới 200 nhờ 10 quả sao mai giấu khắp làng
 - Mệt ngầm tăng khi làm quá sức, thức quá nửa đêm, dầm mưa; quá mức thì ngất, tỉnh dậy ở phòng khám
 - Hồi sức bằng ăn, ngủ sớm, ngâm suối nóng, uống thuốc
+- Mệt thì thấy: dưới ba phần mười sức là mắt sụp, thở dốc; hết sức thì xanh mặt, bước chậm, nghe tim đập, viền màn hình tối dần; cố nữa thì lảo đảo, khuỵu xuống rồi ngã, người gần nhất hoặc con chó chạy tới, mắt nhắm dần, tỉnh lại ở phòng khám
 | | Mùa | | Nắng | | Mưa, tuyết | | Bão | 
 | 
 | | Xuân | | 78% | | 22% mưa | | không | 
@@ -113,6 +114,7 @@
 | 
 - Cho ăn, chải lông, vuốt ve, trò chuyện, lùa ra đồng bằng chuông; ăn cỏ đủ hai tiếng thì tối khỏi tốn cỏ khô
 - Bỏ đói, dầm mưa, ở ngoài đêm thì buồn, ốm, rồi có thể chết; có thuốc chữa
+- Tỏ bằng dáng: ốm nằm run, lông xỉn đi; đói đứng chờ bên máng; bão thì nép vào nhau, sấm nổ thì giật mình; ba ngày không ai vuốt thì quay lưng, vuốt là quay lại; từ 8 tim (chó mèo 5 tim) thì chạy ra đón mỗi ngày một lần; chó thấy chủ kiệt sức thì ngồi sát bên, rên khe khẽ
 - Ấp trứng: chọn con mái ngồi ổ, hoặc để ổ rơm; con đang ngồi ổ không đẻ, không ra sân
 - Phối giống: thân với chủ đàn từ 4 tim thì được chọn bố, chưa thân thì gặp con nào hay con đó
 - Con non theo màu mẹ hoặc màu bố, có khi hiện lại màu của đời trước; thẻ con vật ghi tên mẹ và bà

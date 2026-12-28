@@ -27,7 +27,7 @@ def put(im, n, x, y):
 
 def neighbour(n):
     i = who["ds"].index(n)
-    x, y = i % who["cot"] * 9 * who["w"], i // who["cot"] * who["h"]
+    x, y = i % who["cot"] * 12 * who["w"], i // who["cot"] * who["h"]
     return folk.crop((x, y, x + who["w"], y + who["h"]))
 
 
