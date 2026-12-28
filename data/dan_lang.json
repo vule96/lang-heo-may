@@ -4611,5 +4611,359 @@
 "mui": "hech",
 "cai": "no"
 }
+},
+{
+"id": "bay_beo",
+"ten": "ông Bảy Bẹo",
+"gioi": "nam",
+"tuoi": 66,
+"nghe": "bán hàng trên ghe, ở Xẻo Dừa",
+"nha": "",
+"khach": true,
+"sinh": [
+2,
+12
+],
+"toi": "tui",
+"ban": "chú em",
+"thich": [
+"ruou_nep",
+"ca_kho",
+"tra_kho"
+],
+"ghet": [
+"sua_bo",
+"da"
+],
+"hinh": {
+"ao": "ba_ba",
+"c": "#5a4632",
+"toc": "hoi",
+"hair": "bac",
+"khanran": true,
+"rau": "lun",
+"skin": "ngam",
+"dau": "nhon",
+"dang": "gay_cao",
+"mat": "ti",
+"may": "beo",
+"net": "cuoi_nua",
+"mui": "to",
+"vet": [
+"nhan1",
+"ruoi_to"
+],
+"mieng": "tau"
+}
+},
+{
+"id": "khoi_",
+"ten": "chị Khơi",
+"gioi": "nu",
+"tuoi": 31,
+"nghe": "lái ghe, ở Cù Lao Gió",
+"nha": "",
+"khach": true,
+"sinh": [
+1,
+14
+],
+"toi": "chị",
+"ban": "em",
+"thich": [
+"dua_leo",
+"banh_ran",
+"hanh_tim"
+],
+"ghet": [
+"cuc_hoa_mi"
+],
+"hinh": {
+"ao": "soc",
+"c": "#3a9ac0",
+"c2": "#fff4d8",
+"toc": "vai",
+"hair": "nau",
+"skin": "ngam",
+"dau": "vuong",
+"dang": "luc",
+"mat": "to_xech",
+"may": "ram",
+"net": "cuoi_lon",
+"mieng": "toe",
+"mui": "cao",
+"tai": "to",
+"vet": [
+"tan_nhang"
+],
+"khanco": "#e8a03c"
+}
+},
+{
+"id": "ba_bac",
+"ten": "bà Bấc",
+"gioi": "nu",
+"tuoi": 61,
+"nghe": "chủ hiệu lồng đèn ở Phố Đèn",
+"nha": "",
+"khach": true,
+"sinh": [
+2,
+15
+],
+"toi": "bà",
+"ban": "cháu",
+"thich": [
+"tra_sen",
+"lua",
+"hong_do"
+],
+"ghet": [
+"ca_kho",
+"da"
+],
+"hinh": {
+"ao": "ao_dai",
+"c": "#7a1f34",
+"c2": "#ffd870",
+"toc": "bui_cao",
+"mai": "giua",
+"hair": "muoi",
+"skin": "nhot",
+"dau": "dai",
+"dang": "cao",
+"mat": "phuong",
+"may": "manh",
+"net": "tu_tin",
+"mieng": "son",
+"khuyen": "to",
+"mui": "cao",
+"kinh": "nua",
+"cai": "tram",
+"vet": [
+"nhan1"
+]
+}
+},
+{
+"id": "cuoi_",
+"ten": "bé Cuội",
+"gioi": "nu",
+"tuoi": 9,
+"nghe": "coi cái kệ hàng trên đèo",
+"nha": "",
+"khach": true,
+"khi": "buoc:ban_may:3",
+"sinh": [
+0,
+18
+],
+"toi": "con",
+"ban": "chú",
+"thich": [
+"keo_dua",
+"banh_ran",
+"mach_nha"
+],
+"ghet": [
+"ot"
+],
+"hinh": {
+"ao": "yem",
+"c": "#3a3468",
+"c2": "#f0508a",
+"toc": "tet2",
+"hair": "den",
+"skin": "rang",
+"dau": "be_gay",
+"dang": "be_gay",
+"mat": "to_tron",
+"may": "cut",
+"net": "ngo",
+"mieng": "mim",
+"mui": "hech",
+"hat": "len",
+"hat_args": [
+"#c83c5a",
+"#ffe07a"
+],
+"vet": [
+"ma_do"
+]
+}
+},
+{
+"id": "ba_nui",
+"ten": "bà ngoại Cuội",
+"gioi": "nu",
+"tuoi": 77,
+"nghe": "hái chè trên Bản Mây",
+"nha": "",
+"khach": true,
+"khi": "buoc:ban_may:5",
+"sinh": [
+3,
+9
+],
+"toi": "già",
+"ban": "cháu",
+"thich": [
+"dau_gio",
+"tra_gung",
+"chao_hanh"
+],
+"ghet": [
+"muc_ong"
+],
+"hinh": {
+"ao": "the",
+"c": "#2c2a5a",
+"c2": "#e0507a",
+"toc": "bui_thap",
+"hair": "bac",
+"skin": "ngam",
+"dau": "le",
+"dang": "cong",
+"mat": "cup",
+"may": "dai",
+"net": "hien",
+"mieng": "mom",
+"mui": "tet",
+"hat": "moqua",
+"vet": [
+"nhan3"
+],
+"khuyen": "to"
+}
+},
+{
+"id": "tavi_",
+"ten": "ông Tavi",
+"gioi": "nam",
+"tuoi": 54,
+"nghe": "tới từ một nơi rất xa",
+"nha": "",
+"khach": true,
+"sinh": [
+1,
+30
+],
+"toi": "tôi",
+"ban": "bạn",
+"thich": [
+"ca_nuong",
+"com_nam",
+"banh_ran"
+],
+"ghet": [
+"nuoc_mam",
+"da"
+],
+"hinh": {
+"ao": "gi_le",
+"c": "#23505a",
+"c2": "#f0e0b8",
+"toc": "nam_dai",
+"hair": "hung",
+"rau": "quai",
+"skin": "nhot",
+"dau": "vuong",
+"dang": "luc",
+"mat": "sau",
+"iris": "luc",
+"may": "beo",
+"net": "diu",
+"mui": "to",
+"khuyen": true,
+"vet": [
+"seo",
+"ruoi_mat"
+]
+}
+},
+{
+"id": "sau_cat",
+"ten": "ông Sáu Cát",
+"gioi": "nam",
+"tuoi": 82,
+"nghe": "trồng dưa trên cát",
+"nha": "",
+"khach": true,
+"khi": "o_lai:sau_cat",
+"sinh": [
+1,
+8
+],
+"toi": "tui",
+"ban": "cháu",
+"thich": [
+"dua_cat",
+"dua_hau",
+"tra_kho"
+],
+"ghet": [
+"co_dai"
+],
+"hinh": {
+"ao": "ba_ba",
+"c": "#e8d8b0",
+"toc": "hoi",
+"hair": "bac",
+"hat": "rom",
+"hat_args": [
+"#7a9a5a"
+],
+"rau": "dai",
+"skin": "ngam",
+"dau": "dai",
+"dang": "cong",
+"mat": "gia",
+"may": "dai",
+"net": "mo",
+"mui": "khoam",
+"vet": [
+"nhan3"
+]
+}
+},
+{
+"id": "ut_",
+"ten": "cậu Út",
+"gioi": "nam",
+"tuoi": 26,
+"nghe": "vẽ lồng đèn ở Phố Đèn",
+"nha": "",
+"khach": true,
+"sinh": [
+0,
+27
+],
+"toi": "em",
+"ban": "anh",
+"thich": [
+"keo_dua",
+"khoai_nuong"
+],
+"ghet": [
+"nuoc_mam"
+],
+"hinh": {
+"ao": "so_mi",
+"c": "#c0603c",
+"c2": "#ffe9b8",
+"toc": "xu",
+"hair": "den",
+"skin": "ngam",
+"dau": "nhon",
+"dang": "gay_cao",
+"mat": "ti",
+"may": "beo",
+"net": "lo",
+"mui": "to",
+"cai": "but",
+"vet": [
+"lem"
+]
+}
 }
 ]

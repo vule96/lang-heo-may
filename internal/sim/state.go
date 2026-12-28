@@ -110,6 +110,8 @@ type State struct {
 	Bazaar  *Bazaar             `json:",omitempty"` // the next market
 	Trade   map[string]float64  `json:",omitempty"` // what his own stand has brought lately, by kind of goods
 	Sign    string              `json:",omitempty"` // the kind of goods the board over the market gate speaks of
+	Boats   []*Voyage           `json:",omitempty"` // traders on their way here, or here
+	Parcels []*Parcel           `json:",omitempty"` // what they have taken along
 	held    map[string]*data.Feast
 	floors  map[string]*Floor
 
@@ -192,6 +194,7 @@ func (s *State) Attach(db *data.DB) {
 	}
 	s.recall()
 	s.fairs()
+	s.Boats = slices.DeleteFunc(s.Boats, func(v *Voyage) bool { return db.Land(v.Land) == nil })
 	s.bazaar()
 	s.Version = Version
 }
@@ -239,6 +242,9 @@ func (s *State) Room(id string, q int) int {
 	if i == nil {
 		return 0
 	}
+	if i.Kind == "do_nha" {
+		return 99
+	}
 	m, n := maxStack(i), 0
 	for _, b := range s.Bag {
 		if b.N == 0 {
@@ -252,8 +258,16 @@ func (s *State) Room(id string, q int) int {
 
 // Add puts things in the bag and returns how many did not fit.
 func (s *State) Add(id string, n, q int) int {
-	if i := s.db.Items[id]; i != nil && i.Mineral() {
+	switch i := s.db.Items[id]; {
+	case i == nil:
+	case i.Mineral():
 		s.Count["dao:"+id] = 1
+	case i.Kind == "do_nha": // furniture is carried straight to the attic
+		for range n {
+			s.Rooms = append(s.Rooms, Placed{ID: id, Out: true})
+		}
+		s.Count["noi_that"] += n
+		return 0
 	}
 	return put(s.db, s.Bag, id, n, q)
 }
@@ -729,6 +743,7 @@ func (s *State) Sleep(faint bool) {
 	r := s.Rand()
 	s.night(r)
 	s.fairs()
+	s.voyages()
 	s.bazaar()
 	s.Min = Morning
 	if s.Wet() {

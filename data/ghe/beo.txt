@@ -1,0 +1,91 @@
+# Có bí mật, anh đừng mở: để dành ngó cây bẹo của ông Bảy.
+#
+# Đố cây bẹo ở ghe Xẻo Dừa. Mỗi chuyến một câu, theo thứ tự trong file; hết thì quay lại từ câu đã lâu chưa hỏi.
+#
+#   @mã | thứ treo trên sào (mã đồ vật, để trống là không treo gì) | điều kiện (như data/bat_ngo/troi_dat.txt) | chuyện của miền đi tới bước mấy
+#   canh: lời kể.   noi: ông Bảy đố.   chon: câu trả lời, câu đầu là đúng (trong game xáo thứ tự).   dung: đoán trúng, chuyến ấy bớt hai phần mười.
+#   sai: lần lượt cho từng câu sai.   ke: lời kể sau cùng.   cho: đưa thêm gì.
+
+@treo_gi | bi_do dua_thom hanh_tim | |
+canh: Trên cây sào lủng lẳng một trái bí, một trái khóm với một chùm hành.
+noi: Đố chú em, bữa nay tui bán thứ gì?
+chon: Bí, khóm với hành: treo gì bán nấy
+chon: Bán cây sào
+chon: Bán đủ thứ, trừ mấy thứ đang treo
+dung: ~cuoi Trúng phóc! Lệ thứ nhứt: treo gì bán nấy. Dân sông nước ở xa ngó lên là biết, khỏi chèo tới hỏi cho mỏi tay.
+sai: Bán cây sào thì hàng tui móc lên lỗ mũi chú em hả? Thua rồi! Treo gì bán nấy, nhớ nghen.
+sai: Chú em nghĩ sâu quá. Nghĩ sâu là chìm ghe. Treo gì thì bán nấy thôi.
+
+@ao_ut | khoai_lang ao_ut | | 2
+canh: Trên sào có một chùm khoai, với một cái áo con nít đã bạc màu.
+noi: Trên đó có một thứ tui hổng bán. Đố chú em thứ nào?
+chon: Cái áo
+chon: Chùm khoai
+chon: Thứ nào ông cũng bán
+dung: ~ngai Ừ. Lệ thứ nhì: treo mà không bán. … Áo của thằng Út. Nó đi mười hai năm rồi. Tui treo vậy, lỡ có bữa nó đi ngang khúc sông nào, nó ngó lên, nó biết ghe nhà mình.
+sai: ~ngai Khoai thì bán chớ. Cái áo mới hổng bán. … Áo của thằng Út hồi bảy tuổi. Nó đi mười hai năm rồi. Treo vậy, lỡ có bữa nó đi ngang, nó ngó lên, nó biết ghe nhà mình.
+sai: ~buon Cái áo thì không, chú em. Ai trả nhiêu cũng không. Áo thằng Út nhà tui. Nó đi mười hai năm rồi. Treo vậy cho nó thấy, lỡ có bữa nó đi ngang sông.
+ke: Người ta hỏi mua cái áo hoài. Có bà trả tới ba trăm xu. Ông Bảy nói: áo này đang có người mặc.
+
+@khoi_bep | | |
+canh: Cây bẹo trống trơn. Mà sau lái có khói bốc lên, thơm nức.
+noi: Bẹo hổng treo gì hết đó. Đố chú em bữa nay tui bán gì?
+chon: Đồ ăn: tô bún thì treo lên sao được
+chon: Bữa nay ông nghỉ bán
+chon: Bán khói
+dung: ~cuoi Giỏi! Lệ thứ ba: bán mà không treo! Treo tô bún lên đó, nước lèo nó chan xuống đầu tui!
+sai: ~cuoi Nghỉ bán thì tui nấu cho ai ăn cả nồi? Bán bún đó! Bún thì treo lên trời sao được, nên bán mà không treo!
+sai: ~cuoi Khói cho không, bún mới tính tiền! Lệ thứ ba: có thứ bán mà treo không được!
+cho: bun_ca:1
+
+@noi_lung | noi_lung | |
+canh: Trên sào treo đúng một cái nồi nhôm. Ngó từ dưới lên thấy trời qua cái lỗ dưới đáy.
+noi: Cái này hơi khó. Đố chú em, tui bán gì?
+chon: Không bán: ông đang cần người hàn nồi
+chon: Bán nồi cũ
+chon: Bán lỗ
+dung: ~cuoi Trời, chú em thành dân sông rồi! Thiếu cái gì thì treo cái đó. Thợ hàn chèo ngang, ngó lên là ghé. Người đời mà ai thiếu gì cũng treo lên vậy thì đỡ biết mấy.
+sai: ~cuoi Ai mua nồi lủng, chú em! Tui treo để kêu thợ hàn đó. Thiếu gì treo nấy!
+sai: ~cuoi Bán lỗ! Ha! Cái đó tui bán hoài, ngày nào cũng bán! … Mà cái nồi này là để kêu thợ hàn. Thiếu gì thì treo nấy.
+
+@doi_dep | doi_dep | |
+canh: Trên sào treo một đôi dép, nhỏ nước tong tong.
+noi: Bữa nay thì sao? Tui bán gì?
+chon: Dép ướt, ông phơi dép
+chon: Bán dép
+chon: Ông thiếu một đôi dép
+dung: ~cuoi Ờ! Có vậy thôi đó! Đâu phải cái gì treo lên cũng có ý. Có bữa dép ướt thì phơi dép.
+sai: ~cuoi Bán rồi tui đi chưn không hả! Dép ướt thì phơi, chú em ơi! Có bữa người ta treo lên chẳng có ý gì ráo!
+sai: ~cuoi Thiếu đâu mà thiếu, nó đang treo sờ sờ đó! Dép ướt thì phơi thôi! Chú em học nhiều quá rồi, giờ phải quên bớt.
+
+@goi_giay | goi_giay | |
+canh: Đầu sào chỉ có một gói giấy nhỏ xíu, cột bằng sợi chỉ đỏ.
+noi: Coi nhỏ vậy chớ đáng tiền nghen. Đố chú em trong đó là gì?
+chon: Hạt giống
+chon: Thuốc nhức đầu
+chon: Thư tình
+dung: ~vui Đúng rồi. Thứ gì nhỏ mà bán được giá thì chỉ có hạt giống. Treo gói giấy là bán vườn cây chưa mọc.
+sai: ~cuoi Nhức đầu thì tui tự nhức, hổng bán! Hạt giống đó. Bán vườn cây mà nó chưa mọc.
+sai: ~ngai Thư tình thì tui viết có một lá trong đời, đưa rồi. Người ta giữ luôn. … Còn đây là hạt giống.
+cho: hat_dua_thom:1
+
+@o_chim | o_chim | |
+canh: Đầu sào có một cái ổ chim. Trong ổ có tiếng kêu chíp chíp.
+noi: Cái này đố chơi thôi. Tui bán gì?
+chon: Không bán được gì: chim nó làm tổ
+chon: Bán chim
+chon: Bán trứng chim
+dung: ~cuoi Thiệt tình! Tui ghé Cồn Én ngủ có hai đêm, sáng ra nó làm nhà trên cây bẹo của tui! Giờ tui bán hàng bằng miệng tới chừng nào nó dọn đi!
+sai: ~cuoi Bán sao được! Má nó đậu kế bên ngó tui kìa! Nó mướn cây bẹo của tui mà hổng trả tiền!
+sai: ~cuoi Trứng nở hết trơn rồi! Tính ra tui có thêm bốn đứa con! Chèo nhẹ thôi, tụi nó đang ngủ!
+
+@tau_la | la_dua | buoc:xeo_dua:4 | 6
+canh: Đầu sào chỉ treo một tàu lá dừa. Gió thổi qua, nó phất phơ như cờ.
+noi: Lệ cuối cùng. Khó nhứt đó. Treo tàu lá dừa là bán gì?
+chon: Bán chính chiếc ghe
+chon: Bán lá dừa lợp nhà
+chon: Bán dừa
+dung: ~ngac Trời đất, ai chỉ chú em vậy? … Ừ. Treo lá dừa là bán ghe. Mà hổng phải ghe lớn. Chiếc xuồng con cột sau lái kìa, hồi nhỏ thằng Út tập chèo. Một xu.
+sai: ~cuoi Thua rồi nghen! Treo lá dừa là bán ghe! Ở xứ tui ai thấy tàu lá là lại hỏi: bán chiếc nào, sao bán. … Tui bán chiếc xuồng con sau lái. Hồi nhỏ thằng Út tập chèo đó. Một xu.
+sai: ~cuoi Hổng phải đâu. Treo lá dừa là bán ghe! Chiếc xuồng con cột sau lái kìa. Thằng Út tập chèo bằng nó. Một xu, bán cho chú em.
+ke: Mình đưa một xu. Ông Bảy cầm đồng xu lên soi, rồi cất vào túi áo ngực, cài nút lại. “Cho thì nó buồn. Bán thì nó hãnh diện.”

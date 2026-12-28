@@ -123,6 +123,7 @@ func (g *Game) village(c cast) {
 	g.swarmFX(m, cx, cy, add)
 	if !c.Bare {
 		g.boothFX(m, cx, cy, c.Wares, add)
+		g.poleFX(m, cx, cy, add)
 	}
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"
@@ -193,7 +194,7 @@ func (g *Game) village(c cast) {
 			shadow(t.X+s.W/2, foot-3, s.W*36/100, 5)
 		case !m.Outdoor:
 			shadow(t.X+s.W/2, foot-1, s.W*48/100, 2)
-		case s.W > 12 && !strings.HasPrefix(n, "co") && !strings.HasPrefix(n, "sen") && !strings.HasPrefix(n, "lasen") && !strings.HasPrefix(n, "vuon_") && !strings.HasPrefix(n, "thuyen") && !strings.HasPrefix(n, "suoi") && n != "hoa_dai":
+		case s.W > 12 && !strings.HasPrefix(n, "co") && !strings.HasPrefix(n, "sen") && !strings.HasPrefix(n, "lasen") && !strings.HasPrefix(n, "vuon_") && !floats(n) && !strings.HasPrefix(n, "suoi") && n != "hoa_dai" && !strings.HasPrefix(n, "bai_dua"):
 			shadow(t.X+s.W/2, foot-2, max(4, s.W*46/100), 3)
 		}
 		a := uint32(255)
@@ -201,7 +202,7 @@ func (g *Game) village(c cast) {
 			a = 130 // the player stands behind it
 		}
 		bob := 0
-		if strings.HasPrefix(n, "thuyen") {
+		if floats(n) {
 			bob = int(1.4 * math.Sin(float64(g.T)/38+float64(t.X)))
 		}
 		add(foot, func() { v.DrawEx(s, x, y+bob, false, a) })
@@ -365,7 +366,7 @@ var moving = map[string]int{"co_hoi": 2, "noi_banh": 2, "noi_to": 2, "lua_trai":
 
 // glow is the light that things of a feast give in the evening: how far, and how high in the picture it sits.
 var glow = map[string][2]int{"day_den": {74, 20}, "den_sao": {42, 16}, "mam_co": {40, 14}, "lua_trai": {128, 44}, "noi_banh": {58, 44}, "noi_to": {70, 60}, "ban_phieu": {40, 24},
-	"thuyen_ma": {96, 60}, "cao_trang": {30, 14}, "cao_bay": {30, 10}, "da_troi": {40, 22}}
+	"thuyen_ma": {96, 60}, "cao_trang": {30, 14}, "cao_bay": {30, 10}, "da_troi": {40, 22}, "den_ben": {64, 20}, "thuyen_pho_den": {92, 50}, "ghe_xeo_dua": {40, 60}, "ghe_cu_lao": {34, 76}, "tau_la": {44, 84}}
 
 // ghosts cast no shadow, shine a little, and one can see through some of them.
 var ghosts = map[string]uint32{"co_trang": 255, "ma_lai": 170, "nguoi_khuya": 170, "ong_khuya": 225}

@@ -14,6 +14,7 @@ import lang_moi
 import hoi
 import roi
 import cho
+import ghe
 import bat_ngo
 import ket_cuc
 import thu

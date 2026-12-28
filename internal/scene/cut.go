@@ -32,6 +32,8 @@ import (
 //	hang 6 [4 id id ...]  the village stands in rows          chen scene     another scene goes in here
 //	tam_mat               eight people say how the farm has done (hop_lang.txt); cham side shows the mark of one of them
 //	vui_ca_lang           everybody jumps for joy
+//	thu_ve 11 scene       a letter comes in so many days, and that scene with it          hom flag = this very day
+//	o_lai id 30           somebody who came by boat lives here for so many days
 //	don_san               the square without today's stands and decorations
 //	cat name ... | bay name ...   takes these decorations of the feast away | puts them back
 //	tat | thap            its lamps go out | are lit again
@@ -564,6 +566,12 @@ func (c *cut) run(g *Game, l string) {
 		g.S.Count[a[0]] = num(1)
 	case "dem":
 		g.S.Count[a[0]] += num(1)
+	case "hom":
+		g.S.Count[a[0]] = g.S.Day + 1
+	case "thu_ve":
+		g.S.Expect("", a[1], num(0))
+	case "o_lai":
+		g.S.Count["o_lai:"+a[0]] = g.S.Day + num(1)
 	case "hoc":
 		if it := g.DB.Items[a[0]]; !g.S.Knows(a[0]) {
 			g.S.Learn(a[0])
@@ -770,8 +778,12 @@ func (g *Game) CheckCuts() []string {
 				if spot(a[1:]); e == "" {
 					person()
 				}
-			case "tim", "nhay", "quay", "duyen":
+			case "tim", "nhay", "quay", "duyen", "o_lai":
 				person()
+			case "thu_ve":
+				if len(a) < 2 || g.DB.Cuts[a[1]] == nil {
+					e = "thu_ve days scene"
+				}
 			case "noi":
 				if person(); a[0] == "ta" || len(a) < 3 {
 					e = "nobody speaks"
@@ -811,7 +823,7 @@ func (g *Game) CheckCuts() []string {
 					person()
 					a = a[1:]
 				}
-			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh", "tam_mat", "vui_ca_lang", "don_san", "tat", "thap":
+			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh", "tam_mat", "vui_ca_lang", "don_san", "tat", "thap", "hom":
 			case "cat", "bay":
 				for _, n := range a {
 					if !g.A.Has("v/"+n) && moving[n] == 0 {

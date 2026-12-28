@@ -1,0 +1,102 @@
+# Có bí mật, anh đừng mở: để dành mở từng cái hòm.
+#
+# Hòm khóa của Phố Đèn. Mỗi chuyến đấu giá một cái, không ai được mở ra xem trước. Hết hòm mới thì lấy lại từ cái đã bán lâu nhất.
+#
+#   @mã | trong hòm có gì
+#   nha: của ai.   dau: ba điều người mua được biết trước (nặng nhẹ, lắc nghe ra sao, mùi gì).   trong: lời kể lúc mở.   con: thứ không bán được mà cũng nằm trong đó.
+
+@dong_ho | quang_bac:3 tien:350
+nha: Hòm của ông thợ đồng hồ, nhà số mười bảy.
+dau: Không nặng. Một người khiêng được, vừa khiêng vừa huýt sáo được.
+dau: Lắc nhẹ thì leng keng, mà mỗi tiếng lệch nhau một nhịp.
+dau: Mùi dầu máy.
+trong: Mười một cái mặt đồng hồ, không cái nào có kim. Dưới đáy là mấy thỏi bạc vụn với một gói tiền.
+con: Tờ giấy kẹp ở nắp: “Kim thì tôi mang theo. Thời gian phải dùng tiếp chứ.”
+
+@dao_hat | lua:2 tien:100
+nha: Hòm của cô đào hát, nhà số bốn.
+dau: Nhẹ hơn vẻ ngoài.
+dau: Lắc nghe sột soạt, như có người đang thay áo.
+dau: Mùi phấn son, với một chút mùi khói đèn.
+trong: Áo diễn, gấp phẳng phiu, xếp theo thứ tự các vai. Hai tấm lụa còn nguyên chưa kịp may.
+con: Thiếu một cái áo. Cô ghi: “Áo bà bán bánh thì tôi mặc về. Vai đó tôi hát hay nhất.”
+
+@guoc_nho | to_he:1 dieu_giay:1 trong_boi:1 kinh_van_hoa:1 tien:200
+nha: Hòm của một nhà có ba đứa nhỏ, nhà số hai mươi mốt.
+dau: Nhẹ. Khiêng một mình được, mà ai cũng muốn khiêng hai người.
+dau: Lắc thì lộc cộc, lộc cộc, rồi lăn một vòng.
+dau: Mùi kẹo.
+trong: Đồ chơi. Một đôi guốc bằng bàn tay. Mặt trong nắp hòm có vạch bút chì ghi chiều cao, ba màu, tới năm ngoái thì dừng.
+con: Vạch cao nhất đề: “Từ đây trở lên thì đo ở nhà mới.”
+
+@chu_no | tien:1100
+nha: Hòm của ông chủ nợ, nhà số ba mươi tám.
+dau: Nặng. Ván sàn kêu lên khi đặt xuống.
+dau: Lắc không nhúc nhích.
+dau: Mùi giấy cũ với mùi khóa sắt.
+trong: Bốn chục cuốn sổ nợ. Trang nào cũng gạch hết. Kẹp giữa cuốn cuối là một xấp tiền.
+con: Trang cuối ghi: “Người ta trả đủ cả rồi, có mấy nhà trả hai lần vì quên. Ai mua hòm thì tiêu giùm.”
+
+@hom_rong | tien:20
+nha: Hòm của một người không để tên, nhà số chín.
+dau: Nặng vừa phải.
+dau: Lắc thì cộp một tiếng. Một tiếng thôi.
+dau: Không có mùi gì hết.
+trong: Một viên gạch.
+con: Dưới viên gạch có tờ giấy: “Tôi bán cái hòm, chứ có hứa gì bên trong đâu. Hai mươi xu này để bạn uống trà cho bớt giận.”
+
+@trong_hoa | hat_hoa_lam:2 hat_thuy_tien:2 hat_hong_do:2
+nha: Hòm của bà trồng hoa cửa sổ, nhà số mười ba.
+dau: Nhẹ bẫng.
+dau: Lắc nghe rào rào, như mưa nhỏ.
+dau: Mùi đất khô.
+trong: Mấy chục cái phong bì nhỏ, cái nào cũng đựng hạt giống, ngoài ghi tên người bà tính tặng.
+con: Có một phong bì đề: “Cho người lạ.” Chắc là mình.
+
+@thay_thuoc | linh_chi:2 ngai_cuu:4 tien:150
+nha: Hòm của thầy thuốc bắc, nhà số sáu.
+dau: Không nặng không nhẹ, mà khiêng một lúc thấy khỏe ra.
+dau: Lắc nghe như lá khô.
+dau: Mùi thuốc. Đứng cách ba bước còn hết nghẹt mũi.
+trong: Một tủ thuốc nhỏ có hai chục ngăn. Ngăn nào cũng rỗng, trừ hai ngăn.
+con: Ngăn cuối cùng dán chữ: “Buồn.” Trong có một cái kẹo.
+
+@tho_lan | ngoc_trai:2 san_ho:3
+nha: Hòm của ông thợ lặn, nhà số ba mươi.
+dau: Nặng một đầu.
+dau: Lắc nghe như có biển, mà biển ở xa.
+dau: Mùi muối.
+trong: Cát. Dưới cát là san hô, dưới san hô là một túi vải buộc chặt đựng hai viên ngọc.
+con: Trong túi vải có cuộn chỉ với cây kim: “Tính xâu cho bà nó. Bà nó nói để ngọc trong hòm cho nó nhớ biển.”
+
+@nha_giao | giay_cu:3 tien:480
+nha: Hòm của cô giáo già, nhà số hai.
+dau: Nặng. Nặng đều.
+dau: Lắc không kêu, xếp chặt lắm.
+dau: Mùi mực.
+trong: Vở học trò của ba mươi năm. Cuốn nào cũng có chữ đỏ ở cuối trang. Dưới cùng là phong bì tiền thưởng cô chưa tiêu.
+con: Cuốn trên cùng chấm một điểm, bên cạnh ghi thêm: “Mà trò vẽ con mèo ở lề đẹp lắm.”
+
+@linh_gia | huyen_thiet:2 tien:260
+nha: Hòm của ông lính già, nhà số bốn mươi.
+dau: Nhỏ mà nặng. Coi chừng chân.
+dau: Lắc nghe tiếng sắt.
+dau: Mùi thuốc súng, cũ lắm rồi.
+trong: Một cái mũ sắt trồng hành. Hành chết khô rồi, đất vẫn còn. Dưới mũ là hai thỏi huyền thiết.
+con: Mặt trong mũ khắc: “Từ nay mày đựng đất.”
+
+@bep_che | chen_men:2 duong:5 tien:180
+nha: Hòm của bà bán chè đêm, nhà số hai mươi tư.
+dau: Nặng tay, mà phải khiêng cho nhẹ.
+dau: Lắc thì nghe loảng xoảng, bà Bấc nhăn mặt.
+dau: Mùi gừng với đường thắng.
+trong: Chén. Hai cái còn nguyên, bốn cái mẻ, mười mấy cái đã thành mảnh từ lâu.
+con: Tờ giấy lót chén ghi: “Mẻ là tại khách húp mạnh. Tôi giữ lại, vì đó là khách khen.”
+
+@nha_buon | hoang_ngoc:2 ma_nao:2
+nha: Hòm của cậu buôn đá, nhà số ba mươi ba.
+dau: Bé bằng hộp cơm, mà nặng như bao gạo.
+dau: Lắc thì lạo xạo.
+dau: Mùi vội vàng, theo lời bà Bấc.
+trong: Đá, chọn viên đẹp gói vào giấy báo, viên xấu gói vào khăn lụa. Cậu ta gói ngược.
+con: Tờ hóa đơn chưa trả tiền khăn lụa. Bà Bấc nhìn rồi nói: khăn của bà.

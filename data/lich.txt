@@ -321,3 +321,8 @@ cham | cuoi mua | 930 nha_det:quay, 1200 nha_det:det1, 1900 quan_ba_noi:gac, 213
 hoa_si | cuoi | 830 quan_ba_noi:gac, 930 lang_giua:ho_sen2, 1300 quan_ba_noi:ban5, 1430 lang_giua:cho_choi2, 1710 rung:bo_suoi, 1930 quan_ba_noi:ve, 2130 quan_ba_noi:trong
 
 # ---- Chợ phiên: ai có sạp, ai đi xem hàng thì internal/world/bazaar.go tự xếp theo từng phiên.
+# --- Người theo ghe rồi ở lại (o_lai: đang ở lại, internal/sim/voyage.go)
+sau_cat | o_lai | 600 ben_thuyen:bai_dua, 1030 nong_trai:san1, 1200 quan_ba_noi:khach_ghe3, 1400 ben_thuyen:bai_dua, 1730 quan_ba_noi:khach_ghe3, 2000 nha_luoi:trong
+sau_cat | o_lai mua | 800 nha_luoi:ghe1, 1730 quan_ba_noi:khach_ghe3, 2000 nha_luoi:trong
+tavi_ | o_lai | 600 ben_thuyen:va_luoi2, 1200 nha_luoi:khach, 1400 ben_thuyen:va_luoi2, 1730 quan_ba_noi:khach_ghe1, 2000 ben_thuyen:mui_cau, 2130 nha_luoi:trong
+tavi_ | o_lai mua | 800 nha_luoi:khach, 1730 quan_ba_noi:khach_ghe1, 2000 nha_luoi:trong

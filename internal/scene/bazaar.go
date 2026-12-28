@@ -272,9 +272,6 @@ func (q *stall) taste(g *Game, t *data.Regular) {
 func (g *Game) hearsay(p *data.Person) (o data.Line, ok bool) {
 	s := g.S
 	b := s.Bazaar
-	if b == nil {
-		return o, false
-	}
 	pick := func(l []data.Line) bool {
 		for _, t := range l {
 			if t.Tags[0] == p.ID && !g.saidLately(p.ID, t.Text) {
@@ -284,6 +281,14 @@ func (g *Game) hearsay(p *data.Person) (o data.Line, ok bool) {
 			}
 		}
 		return false
+	}
+	for _, v := range s.Boats { // somebody nobody knows is on his way here
+		if l := s.From(v); v.Day-s.Day <= 3 && s.Count["ghe:"+l.ID] == 0 && pick(l.Talk) {
+			return o, true
+		}
+	}
+	if b == nil {
+		return o, false
 	}
 	if s.Market() && p.Kind == "" {
 		if from, to := s.MarketHours(); g.W.Me.Map == "lang_giua" && s.Clock() >= from && s.Clock() < to {
@@ -342,6 +347,11 @@ func (g *Game) marketNews() string {
 func (g *Game) marketday() bool {
 	s := g.S
 	from, to := s.MarketHours()
+	if s.Market() && g.W.Me.Map == "lang_giua" && s.Reached("ban_may") == 4 && s.Season() != 3 && s.Clock() >= from && s.Clock() < to && !s.Late() {
+		s.Count["canh:cuoi_xuong"] = s.Day + 1
+		g.CutWith("cuoi_xuong", map[string]string{}, func() { g.Fade(func() { g.W.Shift() }) })
+		return true
+	}
 	if !s.Market() || g.W.Me.Map != "lang_giua" || s.Count["di_cho"] == s.Day+1 || s.Clock() < from || s.Clock() >= to || s.Late() {
 		return false
 	}

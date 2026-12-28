@@ -19,6 +19,8 @@ type shop struct {
 	goods []sim.Good
 	hits  hits
 	word  string
+
+	thanks []string // what a stranger says when something is bought
 }
 
 func newShop(g *Game, sh *data.Shop, who *data.Person, then func()) *shop {
@@ -147,6 +149,9 @@ func (s *shop) buy(g *Game) {
 	}
 	g.Snd.Play("tien")
 	s.word = [4]string{"Cảm ơn nhé, lần sau lại ghé!", "Đủ chưa, còn cần gì nữa không?", "Của đây. Cầm cẩn thận.", "Khéo chọn đó!"}[(g.S.Count["buy"]+s.n)%4]
+	if n := len(s.thanks); n > 0 {
+		s.word = s.thanks[g.S.Count["buy"]%n]
+	}
 	s.count = false
 	s.load(g)
 }

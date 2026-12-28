@@ -1,0 +1,350 @@
+# Có bí mật, anh đừng mở: để dành xem trong game.
+#
+# Cảnh của những người theo ghe tới. Gọi từ internal/scene/voyage.go. Lệnh: đầu internal/scene/cut.go.
+# ghe_<miền> diễn lần đầu nói chuyện với người buôn miền ấy.
+
+# ---------------------------------------------------------------- Xẻo Dừa
+
+@ghe_xeo_dua
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat bay_beo ghe_la1 phai
+dat ong_chai ghe_la1+4.4,-.4 trai
+noi bay_beo cuoi Chú em ơi! Cho tui xin lu nước ngọt! Ở trên sông toàn nước mà hổng uống được, tức vậy đó!
+noi ong_chai ngai Ông ấy dò bến mình hai đêm rồi mới dám vô. Chống sào chỗ nào cũng không tới đáy.
+noi bay_beo ngac Bến này sâu dữ! Hồi trước ghe tui lớ quớ vô là cạ đáy, rồi cả làng ra coi!
+chon Để cháu gánh nước cho ông. | Giếng ở đầu xóm, ông đi thẳng là tới.
+=1
+ke Hai thùng nước đổ vô lu, lu vẫn chưa đầy. Thêm hai thùng nữa. Ông Bảy gõ vào lu nghe thử: “Đủ uống tới chợ nổi. Dư một gáo rửa mặt.”
+noi bay_beo cuoi Người đâu mà gánh nước hổng hỏi tên! Vậy là hết người lạ rồi nghen!
+tim bay_beo 60
+=2
+ke Ông Bảy xách lu đi. Một lát sau quay lại, lu đầy, theo sau là bốn đứa nhỏ với một con chó.
+noi bay_beo cuoi Xóm này vui quá trời! Đi xin nước mà được cho thêm ba củ khoai!
+tim bay_beo 30
+==
+noi bay_beo vui Tui là Bảy, ở Xẻo Dừa, người ta kêu Bảy Bẹo. Bẹo là cây sào này nè. Ghe bán gì thì treo lên đó.
+ke Cây sào trên mũi ghe trống trơn, có mỗi sợi dây phất phơ.
+noi bay_beo cuoi Bữa nay đi dò đường nên ghe trống. Chuyến sau tui chở hàng thiệt tới. Nhớ nghen: muốn biết tui bán gì thì khỏi hỏi, ngó cây bẹo.
+cho_do keo_dua 2
+
+@tim_ut
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat ba_bac ghe_la1 phai
+ke Mình kể cho bà Bấc nghe về một chiếc ghe ở Xẻo Dừa, trên cây bẹo treo cái áo con nít đã bạc màu. Treo mà không bán.
+ke Bà Bấc đưa tay che ngọn đèn, dù lúc đó không có gió.
+noi ba_bac ngai … Cậu thợ vẽ của bà tên Út. Bà hỏi Út gì. Cậu ấy bảo: Út thôi ạ.
+noi ba_bac buon Mười hai năm trước có đứa nhỏ ngủ ngoài hiên nhà bà. Bà hỏi con đi đâu. Nó nói con đi vẽ.
+noi ba_bac vui Cháu để bà về nói nhỏ với nó. Nói nhỏ thôi. Chuyện này mà nói to là nó chạy.
+co tim_ut 1
+
+@ghe_ao
+toi
+canh ben_thuyen ghe_la1+2.4,-1
+ta ghe_la1+5,.4 trai
+dat bay_beo ghe_la1 phai
+dat ba_bac ghe_la1+6.6,-.4 trai
+dat ut_ ghe_la1+8.4,.2 trai
+sang
+noi bay_beo cuoi Vô coi đi! Treo gì bán nấy! Bí nè, khóm nè!
+di ut_ ghe_la1+2.2,.3
+ke Có người thanh niên đứng dưới cây bẹo, ngước lên. Đứng lâu tới mức ông Bảy phải quay lại nhìn.
+noi bay_beo vui Chú em mua gì? Ngó kỹ dữ vậy.
+noi ut_ ngai … Cái áo đó bao nhiêu vậy, chú.
+noi bay_beo vui Cái đó hổng bán. Áo của thằng…
+ke Ông Bảy ngừng lại. Cây sào trong tay ông nghiêng dần, nghiêng dần. Cái áo hạ xuống tới ngang vai người thanh niên.
+cho 60
+noi ut_ buon Chật rồi, tía.
+cho 60
+noi bay_beo buon … Ừ. Bận sao vừa nữa. … Tía có giặt. Mỗi năm giặt một lần.
+ke Hai người đứng đó, một người cầm cây sào, một người cầm tay áo. Không ai nói gì nữa. Nước vỗ vào mạn ghe.
+noi ba_bac ngai Đi thôi cháu. Chỗ này đủ sáng rồi, không cần thắp thêm.
+toi
+co mien:xeo_dua 4
+co tim_ut 2
+tim bay_beo 150
+tim ut_ 100
+tim ba_bac 80
+so ghe.ao_ut Cái áo trên cây bẹo của ông Bảy đã có người tới nhận. Chật rồi.
+
+# ---------------------------------------------------------------- Cù Lao Gió
+
+@ghe_cu_lao
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat khoi_ ghe_la1 phai
+noi khoi_ cuoi EM ƠI! EM CÓ PHẢI Ở NÔNG TRẠI ĐẦU LÀNG KHÔNG!
+ke Chị ấy đứng cách mình hai bước mà gọi như gọi đò. Mấy con hải âu trên cọc bay hết.
+noi khoi_ ngai À. Ở đây không có gió. Chị quen miệng. Ngoài cù lao mà nói nhỏ là gió nó lấy mất.
+noi khoi_ vui Chị là Khơi, ở Cù Lao Gió. Ba chị gửi trái dưa này cho ông Lành. Dưa trồng trên cát đó em. Hột là của ông Lành cho, lâu lắm rồi.
+chon Ông nội em mất rồi, chị ơi. | Nhìn trái dưa, không biết nói sao.
+=1
+noi khoi_ buon … Vậy hả em.
+=2
+ke Chị ấy nhìn mình, rồi nhìn trái dưa. Gió thổi qua bến, lần này thì nhẹ thôi.
+noi khoi_ buon … Lâu chưa em.
+==
+noi khoi_ buon Ba chị tám mươi hai tuổi, mắt gần như không thấy nữa. Cả năm chỉ chờ có một việc, là thư ông Lành. Ổng hỏi hoài: sao dạo này anh Lành viết thưa.
+noi khoi_ ngai Để chị nghĩ coi phải nói với ba làm sao. Trái dưa em cầm đi. Gửi tới đây rồi thì nó là của nhà em.
+cho_do dua_hau 1
+noi khoi_ vui Còn mua bán thì chị ít lấy tiền lắm, tiền ra ngoài đó gió thổi bay. Em có chuyện gì hay thì kể, chị đổi hàng cho. Ngoài chị thiếu chuyện lắm.
+co mien:cu_lao 1
+
+@thu_sau_1
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat khoi_ ghe_la1 phai
+noi khoi_ ngai Em. Chị chưa nói được. Chị mới mở miệng là ba hỏi: anh Lành khỏe không. Chị nói khỏe. … Vậy là ổng viết thư.
+ke Chị Khơi lấy trong áo ra tờ giấy gấp tư. Chữ to, xiêu vẹo, có chỗ hai dòng đè lên nhau.
+ke “Anh Lành. Dưa năm nay héo. Héo từ gốc héo lên. Tui tưới sáng, tưới trưa, tưới chiều, mà nó vẫn héo. Anh coi sao. Sáu Cát.”
+noi khoi_ buon Em viết thay ông được không? Chị biết là không phải. Còn nếu em muốn nói thật thì em cứ nói, chị không trách.
+chon Viết thay ông: “Trưa nắng đừng tưới. Nước nóng lên là luộc rễ.” | Viết thay ông: “Ra hát cho nó nghe. Tôi vẫn làm vậy.” | Viết thật: “Cháu là cháu ông Lành. Ông cháu mất rồi ạ.”
+=1
+co sau_1a 1
+ke Mình viết bằng nét chữ già dặn nhất mà mình có. Chị Khơi thổi cho khô mực, rồi cười: “Thổi là nghề của ngoài chị.”
+=2
+co sau_1b 1
+ke Viết xong, mình tự hỏi ông nội có từng hát cho dưa nghe không. Rồi nhớ ra là có. Bài con trâu đi chợ.
+=3
+co thu_that 1
+ke Viết có hai câu mà hết nửa buổi. Chị Khơi không đọc, chỉ gấp lại thật phẳng, cất vào chỗ sát ngực.
+==
+noi khoi_ vui Chị đem về. Ba chị mà trả lời thì bưu trạm đưa tới cho em.
+co mien:cu_lao 2
+thu_ve 11 sau_1_ve
+
+@sau_1_ve
+ke Trong hòm thư có một phong bì dày. Mở ra thì cát rơi xuống chân.
+neu thu_that that
+neu sau_1b hat
+ke “Tui nghe anh, trưa ngồi không, ngó dưa. Khó chịu lắm, tay chân cứ muốn tưới. Mà nó sống rồi. Anh viết chữ coi bộ tay còn khỏe. Sáu Cát.”
+toi_nhan het
+nhan hat
+ke “Tui hát. Con Khơi tưởng tui bệnh, nó nấu cháo. Dưa thì không biết có nghe không, mà tui ngủ ngon. Sáng ra thấy nó xanh lại một chút. Chắc nó khen. Sáu Cát.”
+toi_nhan het
+nhan that
+ke “Cháu anh Lành. Tui nghe đọc thư cháu ba ngày. Đọc chậm, vì cứ tới chỗ đó là phải ngừng. Cám ơn cháu nói thật. Vậy giờ tui hỏi cháu: dưa héo thì làm sao?”
+ke Dưới cùng thêm một dòng, chữ nhỏ hơn: “Tui có hỏi thử trời. Trời nói hỏi cháu.”
+nhan het
+cho_do muc_nang 2
+
+@thu_sau_2
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat khoi_ ghe_la1 phai
+noi khoi_ cuoi Thư ba chị nè em. Để chị đọc. … Chị cười trước một cái, tại chị đọc trộm rồi.
+ke “Dưa ra trái. Mà chuột cát nó khoét. Trái nào chín là nó biết trước tui. Đặt bẫy thì tội nó, không đặt thì tội tui. Tính sao đây. Sáu Cát.”
+chon “Trồng riêng cho nó một luống ngoài rìa.” | “Nuôi con mèo.” | “Hái sớm hơn nó một ngày.”
+=1
+co sau_2a 1
+ke Viết xong mới nhớ: bờ ruộng phía tây nhà mình có một luống không bao giờ rào. Giờ mới hiểu ông nội để làm gì.
+=2
+co sau_2b 1
+ke Chị Khơi nói ngoài đó mèo đi phải men theo tường, kẻo gió thổi mất. Mà thôi, để ba chị tự tính.
+=3
+ke Hái sớm hơn một ngày. Nghe thì dễ. Chị Khơi bảo: con chuột đó nó cũng đang tính y như vậy.
+==
+co mien:cu_lao 3
+thu_ve 12 sau_2_ve
+
+@sau_2_ve
+ke Lại có thư, lại có cát. Lần này kèm một gói lá chuối buộc bốn góc.
+neu sau_2a luong
+neu sau_2b meo
+ke “Tui hái sớm một ngày, nó khoét sớm hai ngày. Tui hái sớm ba ngày thì dưa chưa ngọt. Giờ tui với nó ngồi nhìn nhau. Nó cũng già rồi, rụng một cái răng. Sáu Cát.”
+toi_nhan het
+nhan luong
+ke “Tui trồng cho nó một luống. Nó ăn luống của nó, chừa luống của tui. Có bữa nó lộn, tui tằng hắng, nó đi về. Hàng xóm được vậy là tốt rồi. Sáu Cát.”
+toi_nhan het
+nhan meo
+ke “Con mèo với con chuột nằm chung cho đỡ lạnh gió. Giờ tui nuôi cả hai. Dưa còn phân nửa, mà nhà đông vui. Sáu Cát.”
+nhan het
+cho_do muc_nang 1
+cho_do san_ho 2
+
+@thu_sau_3
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat khoi_ ghe_la1 phai
+noi khoi_ ngai Lá này ba chị đọc cho chị viết. Mất ba đêm. Ổng dặn chị đừng thêm chữ nào.
+ke “Hồi đó đi ngang cù lao, thấy tui ngồi trên cát không làm gì, anh Lành cho tui nắm hột. Tui hỏi bao nhiêu tiền. Ảnh nói: chừng nào ăn thấy ngọt thì trả. Giờ ngọt rồi. Trả làm sao đây.”
+chon “Vô đây chơi một chuyến là trả rồi.” | “Cho người khác lại một nắm hột.” | “Gửi một trái, ăn chung.”
+=1
+ke Chị Khơi đọc xong, nhìn ra cửa sông thật lâu. “Ba chị mười mấy năm nay chưa bước chân xuống ghe.”
+=2
+ke Viết tới đây, tự nhiên thấy chữ của mình nghiêng nghiêng về bên trái.
+=3
+ke Chị Khơi cười: “Gửi thì được. Mà một trái thì ổng không chịu đâu. Ổng đếm theo luống.”
+==
+co mien:cu_lao 4
+thu_ve 13 sau_3_ve
+
+@sau_3_ve
+ke Phong bì lần này mỏng dính. Trong đó có mấy dòng thôi, với một hột dưa ép phẳng.
+ke “Con Khơi nó đọc thư cho tui nghe hai lần. Lần thứ hai tui giả bộ ngủ. Chuyến tới tui theo ghe vô. Đừng nấu nướng chi. Tui chỉ muốn rờ cái ruộng của ảnh một cái. Sáu Cát.”
+
+@ghe_sau_cat
+toi
+canh ben_thuyen ghe_la1+2,-1
+ta ghe_la1+3.6,.2 trai
+dat khoi_ ghe_la1+-.2,-.3 phai
+dat sau_cat ghe_la1+1.6,.2 phai
+sang
+noi khoi_ ngai Em ơi. Ba chị vô tới nơi rồi. Say sóng từ ngoài kia vô tới đây, mà ai đỡ ổng cũng không cho.
+ke Ông cụ chống cái mái chèo ngắn làm gậy, đứng im, nghiêng tai nghe bến. Rồi chìa tay ra.
+neu thu_that biet
+noi sau_cat vui Đâu. Đưa tay đây tui coi.
+ke Mình đưa tay. Ông cụ lần theo từng ngón, rồi dừng lại ở ngón cái.
+noi sau_cat ngai Tay anh Lành có cái thẹo chỗ này, bị lưỡi liềm. … Tay này không phải.
+cho 50
+noi sau_cat vui Tui biết từ lá thư đầu. Người ta đọc tui nghe là tui biết. Anh Lành viết câu nào cũng thiếu một chữ, để người khác thêm vô. Cháu viết đủ hết.
+noi khoi_ ngac Ba! Ba biết mà ba để tụi con viết tới giờ!
+noi sau_cat cuoi Thì tao muốn coi nó trả lời làm sao. Mà nó trả lời y như ổng. Thiệt là con cháu.
+toi_nhan chung
+nhan biet
+noi sau_cat vui Cháu anh Lành đó hả. Cháu viết thư thật, nên tui phải đi thật. Người ta đã nói thật với mình thì mình không có gửi lời thăm được.
+ke Ông cụ cầm tay mình, lần theo từng ngón, rồi dừng lại ở ngón cái.
+noi sau_cat ngai Anh Lành có cái thẹo chỗ này, bị lưỡi liềm. Cháu chưa có. Ráng giữ, đừng để có.
+nhan chung
+noi sau_cat vui Hột hồi đó ảnh cho, tui trồng năm này qua năm khác. Giờ nó thành dưa của cát rồi: hột của ảnh, mà ngọt kiểu ngoài tui. Đem về cho cháu đây. Coi như trả.
+cho_do hat_dua_cat 4
+cho_do thu_ong_sau 1
+noi khoi_ ngai Ba chị đòi ở lại một mùa. Ổng nói bãi cát trước bến này bỏ trống uổng quá.
+noi sau_cat cuoi Cát nào mà chẳng là cát. Mai tui trồng.
+co mien:cu_lao 5
+o_lai sau_cat 200
+hom bai_dua
+tim khoi_ 120
+tim sau_cat 200
+so ghe.sau_cat Ông Sáu Cát theo ghe vào thăm ruộng ông nội. Hột dưa ngày xưa ông cho, giờ quay về.
+
+@sau_cat_ve
+canh ben_thuyen ghe_la1+2,-1
+ta ghe_la1+3.6,.2 trai
+dat khoi_ ghe_la1+-.2,-.3 phai
+dat sau_cat ghe_la1+1.6,.2 phai
+noi sau_cat vui Tui về nghen. Dưa ngoài bãi để mấy đứa nhỏ canh. Thằng Cua nó hứa rồi. Nó hứa bằng con ốc.
+noi sau_cat ngai Đất ruộng anh Lành còn thơm lắm. Tui có nằm xuống một lát. Không nói gì, nằm vậy thôi.
+noi khoi_ cuoi Ba chị nói dưa ngoài cù lao chắc đang nhớ ổng. Chị thì chị biết ai nhớ ai.
+co mien:cu_lao 6
+o_lai sau_cat 0
+cho_do hat_dua_cat 3
+
+# ---------------------------------------------------------------- Phố Đèn
+
+@ghe_pho_den
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat ba_bac ghe_la1 phai
+noi ba_bac vui Cháu đứng yên đó cho bà nhìn. … Ừ. Mặt này là mặt biết thắp đèn.
+noi ba_bac vui Bà là Bấc, ở Phố Đèn. Phố bà có bốn mươi mốt nhà, trước cửa nhà nào cũng treo một cái lồng đèn. Người đi biển nhìn cả dãy đèn mà biết đường về.
+noi ba_bac buon Bây giờ còn hai mươi ba cái. Nhà nào dọn đi thì khóa cái hòm lại, gửi bà bán giùm.
+noi ba_bac vui Lệ phố bà: hòm khóa thì không mở cho xem. Mua đồ của người ta là mua luôn cả phần mình không biết. Ai cũng vậy, mua cái gì cũng vậy, chỉ có phố bà là nói thẳng.
+noi ba_bac ngai Còn thứ của cháu trồng, cháu làm, đưa bà mang về bày ngoài ô cửa. Lâu rồi phố bà không có gì mới để nhìn.
+co mien:pho_den 1
+
+@den_ben
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat ba_bac ghe_la1 phai
+noi ba_bac cuoi Bốn mươi mốt nhà rồi, cháu ạ. Mà cậu thợ của bà vẽ dư một cái. Bà hỏi vẽ cho ai, cậu ấy bảo: cho nhà thứ bốn mươi hai.
+ke Cái lồng đèn giấy, một mặt vẽ con trâu đi chợ, mặt kia đề hai chữ: {trai}.
+noi ba_bac vui Bà treo ở đầu bến này. Người đi biển đếm đèn, đếm tới đây là hết. Hết rồi thì là tới nhà.
+hom den_ben
+cho_do den_giay 1
+tim ba_bac 120
+so ghe.den_ben Bà Bấc treo ở đầu bến một ngọn đèn đề tên nông trại {trai}. Phố Đèn tính đó là nhà thứ bốn mươi hai.
+
+# ---------------------------------------------------------------- Bản Mây
+
+@cuoi_ra
+canh nui ke_deo+0,.2
+ta ke_deo+1.4,.8 trai
+dat cuoi_ ke_deo+-4,.4 phai
+ke Bụi cây bên trái cái kệ có hai con mắt. Mình nhìn nó. Nó nhìn mình. Nó chớp trước.
+noi cuoi_ ngai … Chú trả đủ mấy lần rồi. Con đếm hết đó.
+di cuoi_ ke_deo+-1.6,.8
+noi cuoi_ vui Con là Cuội. Cuội là hòn đá, không phải cái người nói dối.
+noi cuoi_ buon Bà ngoại con đau chân. Bà nói không sao. Mà ban đêm con nghe bà thở bằng miệng.
+noi cuoi_ ngai Dưới chú có củ gì, lá gì xoa cho ấm không? Con có tiền. Con có bốn mươi xu với một cái nút áo.
+co mien:ban_may 3
+
+@cuoi_thu
+ke Trước cửa có một tấm lá chuối gói tròn, cột dây rừng. Trên lá viết bằng than: “Bà ngoại đi được từ giường ra tới cửa. Hôm sau đi được từ cửa ra tới suối. Bà nói mai mốt đi chợ.”
+ke Bên dưới vẽ một bà cụ to bằng cái nhà, đứng cạnh một hòn cuội có chân.
+co mien:ban_may 4
+
+@cuoi_xuong
+toi
+canh lang_giua san5+0,.4
+ta san5+1.6,1 trai
+dat ba_nui san5+-1.6,.8 phai
+dat cuoi_ san5+-.2,1.2 phai
+sang
+noi cuoi_ ngac Chú ơi! Sao ở đây người bán đứng ngay đó luôn vậy? Vậy ai canh coi mình có thật thà không?
+noi ba_nui vui Cháu là người trả đủ đó hả. Tối nào con nhỏ cũng thả mấy viên cuội vô rổ cho già nghe. Viên nào kêu trong là già biết viên của ai.
+noi ba_nui ngai Cái chân này bốn năm không xuống đèo. Thứ cháu cho, xoa vô nó ấm. Ấm rồi thì nó đòi đi.
+noi cuoi_ cuoi Bà đi chậm lắm! Con đi trước rồi quay lại, đi trước rồi quay lại! Con đi thành ba lần đường!
+ke Bà cụ thả vào tay mình một viên cuội trắng, nhẵn thín, còn ấm.
+noi ba_nui vui Viên này không để trên đèo nữa. Viên này cháu giữ.
+cho_do soi_trang 1
+co mien:ban_may 5
+tim cuoi_ 120
+tim ba_nui 120
+so ghe.cuoi Bà cháu Cuội xuống đèo đi chợ. Lần đầu tiên hai người thấy người bán đứng sau hàng.
+
+# ---------------------------------------------------------------- Phương Lạ
+
+@ghe_tau_la
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat tavi_ ghe_la1 phai
+dat long ghe_la1+4.4,-.4 trai
+noi tavi_ cuoi Loma!
+ke Ông ấy nói một tràng, tay chỉ cánh buồm rách, chỉ trời, chỉ biển, vỗ ngực, cười. Mình không hiểu được chữ nào.
+noi long ngai Đó. Tôi nói rồi mà. Tôi thử hét to lên thì ông ấy cũng hét to lại. Chắc bên đó tưởng vậy là lịch sự.
+noi tavi_ vui … Mi sola beno. Beno kela astri sa pami.
+ke Câu cuối ông ấy nói chậm hơn, nhìn thẳng vào mình, như hỏi. Rồi nhìn sang Lộng, hỏi lại y như vậy.
+noi long ngac Câu đó gặp ai ông ấy cũng nói. Tôi nghe tới thuộc rồi mà vẫn không biết là gì.
+co mien:tau_la 1
+
+@tau_em
+toi
+canh ben_thuyen va_luoi+0,.8
+gio 1500
+dat chu_luoi va_luoi len
+dat tavi_ va_luoi+4,1.6 trai
+ta va_luoi+5.4,1.8 trai
+dat long va_luoi+-3,1.8 phai
+sang
+ke Chú Lưới đang vá lưới, không ngẩng lên. Tay áo xắn cao. Trên mu bàn tay, cái thẹo năm cánh sậm lại vì nắng.
+di tavi_ va_luoi+1.8,1
+noi tavi_ ngac … Astri. Astri sa pami.
+ke Cây kim vá lưới dừng lại giữa chừng.
+noi chu_luoi ngai Ông này nói gì vậy.
+noi tavi_ buon Mi sola beno. … Ena. Dua. Tira…
+ke Ông ấy đếm, chậm, như người ta đếm cho đứa nhỏ ngủ. Tới đó thì ngừng, nhìn chú Lưới, chờ.
+cho 80
+noi chu_luoi ngac … Kato.
+noi long ngac Chú nói gì vậy, chú?
+noi chu_luoi ngai Chú không biết. … Chú không biết sao chú biết.
+ke Ông ấy tháo sợi dây trên cổ, gỡ cái còi xương cá, đặt vào bàn tay có thẹo. Chú Lưới đưa lên miệng. Ba tiếng ngắn, một tiếng dài. Không ai dạy chú.
+noi chu_luoi buon Hồi năm tuổi chú trôi vô bãi này, ôm cái phao. Ông nội thằng Lộng vớt lên. Hỏi tên, chú không nói được. Kế bên có đống lưới, nên kêu là Lưới.
+noi tavi_ cuoi Beno!
+ke Người to lớn như vậy mà khóc nghe như cười. Chú Lưới vỗ lưng ông ấy, vỗ đều đều, kiểu người ta vỗ cho con cá tỉnh lại.
+noi chu_luoi vui Ừ. … Ừ. Loma.
+co mien:tau_la 5
+o_lai tavi_ 60
+thu_ve 41 tavi_di
+tim chu_luoi 200
+tim tavi_ 200
+cho_do coi_ca 1
+so ghe.tau_em Người tàu lạ đi tìm em trai. Em trai ông ấy ngồi vá lưới ở bến này bốn mươi năm.
+
+@tavi_di
+ke Dưới khe cửa có một mảnh vải buồm, viết bằng than: “Loma. Tàu đợi. Tôi đi. Tôi về. Beno nói: chừng nào lưới rách nhiều thì về vá. Tôi xé sẵn mấy chỗ rồi.”
+ke Bên dưới vẽ hai bàn tay úp lên nhau. Một bàn có ngôi sao.
+co mien:tau_la 6
+o_lai tavi_ 0
+cho_do so_co_la 2

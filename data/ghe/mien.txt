@@ -1,0 +1,158 @@
+# Có bí mật, anh đừng đọc hết: để dành gặp từng người ở bến.
+#
+# Những miền có người tìm tới sau khi làng dựng xong Bến tàu lớn. Miền mới mở ra lần lượt, cách nhau ít nhất 24 ngày (internal/sim/voyage.go).
+#
+#   @mã miền | người buôn | đường: song là đi ghe, nui là qua đèo | điều kiện để chuyến tới lên đường | kiểu làm ăn | hình ở bến
+#   kiểu: beo (đố cây bẹo), chuyen (đổi hàng lấy chuyện kể), hom (đấu giá hòm khóa), ke (kệ hàng không người bán), tieng (nói tiếng lạ)
+#
+#   ten: tên miền.   hang: hàng có thể chở, mỗi chuyến bày năm món.   ua: nhóm hàng người ở đó quý (data/cho/nhom.txt), gửi tới thì hồi âm hậu hơn.
+#   ban ai: người ấy nói trong lúc chờ chuyến đầu tiên của miền.   tin: bảng tin, {hen} là ngày hẹn.
+#   chuong [điều kiện]: cảnh trong data/canh/ghe.txt, mỗi cảnh diễn một lần, mỗi chuyến nhiều nhất một cảnh; dòng đầu là lần gặp đầu tiên.
+#   dau: nói ở chuyến đầu tiên có chở hàng, nếu chuyến ấy chưa diễn cảnh nào.   chao, loi [điều kiện]: câu chào, câu chuyện (điều kiện như data/bat_ngo/troi_dat.txt).
+#   nhan: nhận một món mình gửi đi, {mon} là món.   roi: chuyến này gửi rồi.
+#   chuyen tre / ket / nham / hai / nuoc: nói khi chuyến ghe tới trễ, kẹt gió, chở nhầm hàng, đụng ghe khác, chỉ ghé xin nước.
+
+@xeo_dua | bay_beo | song | | beo | ghe_xeo_dua
+ten: Xẻo Dừa
+hang: dua_xiem keo_dua chieu_lac cay_xoai cay_chuoi hat_dua_thom dua_thom xoai la_dau
+ua: rau an
+ban ong_chai: Đêm qua có ánh đèn ngoài cửa sông. Ghe lạ. Nó vô một khúc, dừng, rồi trở ra. Chắc đang dò coi bến mình sâu tới đâu.
+ban yen: ~ngac Anh có thấy cái ghe treo trái bí trên đầu sào không? Em lặn lên là thấy nó liền! Ai lại đi treo bí lên trời!
+ban long: Có ghe lạ lảng vảng ngoài kia. Tôi chèo ra hỏi thì ông ấy hỏi ngược lại tôi: bến này neo có mất tiền không.
+tin: Ghe Xẻo Dừa {hen} ghé bến. Muốn biết bán gì thì ngó cây bẹo.
+chuong: ghe_xeo_dua
+chuong dem:tim_ut -buoc:xeo_dua:4 ghe:pho_den: ghe_ao
+dau: ~cuoi Đó, tui hẹn là tui tới! Bữa nay ghe đầy nhóc! Khoan hỏi bán gì. Ngó lên trên coi, ngó cây bẹo kìa!
+chao: Chú em ngó cây bẹo chưa? Chưa ngó mà hỏi là tui giận à nghen.
+chao: Ghe tui có ba thứ: hàng, muỗi, với tui. Muỗi thì khỏi trả tiền.
+chao: Vô coi đi! Đứng trên bến ngó xuống thì cái gì cũng nhỏ, giá cũng nhỏ theo!
+chao buoc:xeo_dua:4: ~cuoi Thằng Út sơn lại hai con mắt ghe đó! Giờ ghe nó ngó đường còn rành hơn tui!
+loi: Ở Xẻo Dừa nhà nào cũng day mặt ra sông. Chó giữ nhà cũng day mặt ra sông. Ăn trộm mà đi đường bộ là nó hổng biết.
+loi: Con nít xứ tui biết bơi trước khi biết đi. Có đứa lên bờ bước hai bước là té, nó chửi đất sao cứng quá.
+loi: Chợ nổi họp từ lúc trời chưa sáng. Đông nhứt là lúc chưa thấy mặt người. Mua bán bằng cái giọng không hà.
+loi: Má tụi nhỏ hồi còn sống bán bánh canh đằng mũi, tui chèo đằng lái. Giờ tui nấu gì cũng mặn. Chắc tại nêm chỗ nước lợ.
+loi: Người ta hỏi nhà tui đâu, tui chỉ xuống chưn. Hỏi quê tui đâu, tui chỉ xuống nước.
+loi: Có bữa ghe tui trôi hồi nào hổng hay. Sáng ngủ dậy ở chợ khác. Tui bán luôn ở đó, khách tưởng tui mới mở mối.
+loi buoc:xeo_dua:2 -buoc:xeo_dua:4: ~buon Bữa qua ngang Cồn Én, có đứa con trai đứng trên bờ ngó cây bẹo hoài. Tui chèo vô. Hổng phải nó. Thằng nhỏ hỏi mua khoai.
+loi buoc:xeo_dua:2 -buoc:xeo_dua:4: Cái áo bạc màu rồi. Mỗi năm Tết tui giặt một lần. Hổng dám giặt nhiều, sợ nó phai, thằng nhỏ nhìn hổng ra.
+loi buoc:xeo_dua:4: ~vui Hồi đó nó đi là tại tui chửi nó vẽ bậy lên mui ghe. Giờ nó muốn vẽ chỗ nào thì vẽ. Vẽ lên mặt tui cũng được.
+loi buoc:xeo_dua:4: Cây bẹo thiếu cái áo, tui ngó lên cứ thấy trống trống. Mà trống kiểu này thì tui chịu.
+nhan: {Mon} hả? Được, tui cột lên đầu sào mà chèo về. Ai hỏi thì tui nói: đồ Heo May đó.
+nhan: Đưa đây. Tới Xẻo Dừa tui trao cho người đầu tiên mở miệng khen nó.
+nhan: {Mon} à. Tui hứa hổng ăn dọc đường. … Tui hứa ăn ít thôi.
+roi: Tui nhận một món rồi nghen. Nhiều quá tui lộn, đưa gà cho người hỏi vịt.
+chuyen tre: Trễ mấy bữa hén. Nước ròng, ghe mắc cạn, tui nằm coi trăng. Trăng bữa đó tròn, coi như huề.
+chuyen ket: Gió chướng. Ghe tui nhỏ, gió nó biểu ở lại thì tui ở lại. Cãi với gió làm chi, nó đâu có nghe.
+chuyen nham: ~ngac Chết cha, sáng mở khoang ra toàn đồ của người ta! Đêm qua ngủ chung bến, chắc tui bưng lộn! Thôi chú em mua giùm đi, tui trả tiền lại cho người ta!
+chuyen hai: Bữa nay có ghe khác đậu gần. Kệ, sông rộng. Mà tui bán rẻ hơn nghen. Nói nhỏ vậy thôi.
+chuyen nuoc: Bữa nay ghe trống trơn, có tui với cây sào. Chuyến sau tui chở hàng thiệt. Hứa bằng cây sào này luôn.
+
+@cu_lao | khoi_ | song | ghe:xeo_dua:1 | chuyen | ghe_cu_lao
+ten: Cù Lao Gió
+hang: muc_nang chuong_gio muc_ong rong_bien san_ho nuoc_mam ngoc_trai chong_chong
+ua: rau hoa
+ban chu_tram: Có người viết thư hỏi bến mình còn nhận ghe không. Dấu bưu điện Cù Lao Gió. Chú tưởng ngoài đó hết người ở rồi.
+ban ong_chai: Sáng nay ngoài khơi có cánh buồm nhọn như lá tre. Chỉ dân Cù Lao Gió mới cắt buồm kiểu đó. Cả chục năm rồi ông không thấy.
+ban chi_san: Cù Lao Gió hả em. Gió ngoài đó thổi bay luôn tiếng chào. Người ta gặp nhau là phải nắm áo nhau mà nói.
+tin: Ghe Cù Lao Gió {hen} ghé bến. Dân ngoài đó quý chuyện lạ hơn quý tiền.
+chuong: ghe_cu_lao
+chuong buoc:cu_lao:1: thu_sau_1
+chuong buoc:cu_lao:2 canh:sau_1_ve: thu_sau_2
+chuong buoc:cu_lao:3 canh:sau_2_ve: thu_sau_3
+chuong buoc:cu_lao:4 canh:sau_3_ve: ghe_sau_cat
+chuong buoc:cu_lao:5 lau:ghe_sau_cat:25: sau_cat_ve
+dau: ~cuoi EM ƠI! CHỊ TỚI RỒI NÈ! … À quên, ở đây không có gió.
+chao: ~cuoi CHÀO EM! … Chị la nữa rồi hả. Để chị nói nhỏ lại. Chào em.
+chao: Bữa nay có chuyện gì không em? Chuyện buồn cũng lấy. Ngoài chị thiếu đủ thứ chuyện.
+chao: Em đứng xích vô đây. Chị quen nói chuyện với người đứng dưới gió.
+chao buoc:cu_lao:6: ~vui Ba chị hỏi thăm em. Hỏi thăm bằng miệng thôi, ổng nói để dành thư cho mùa sau.
+loi: Ngoài đó gió đủ mười hai tháng. Áo phơi phải buộc hai đầu, con nít ra đường phải bỏ đá trong túi. Đứa nào quên đá là chiều phải đi kiếm.
+loi: Nhà ngoài chị cửa day về một phía hết. Tính ra không ai có hàng xóm trước mặt, chỉ có hàng xóm sau lưng.
+loi: Chị la quen rồi, về đất liền ai cũng tưởng chị giận. Có lần chị hỏi mua kim chỉ mà bà bán hàng khóc.
+loi: Cả cù lao có một cái ti vi. Gió xoay cột ăng ten, tối nào cũng coi được nửa đầu phim này với nửa sau phim khác. Riết rồi thấy phim nào cũng hay.
+loi: Trăng ngoài đó sáng lắm. Tại gió quét sạch hết mây. Mà nó quét luôn cái nón của chị rồi.
+loi buoc:cu_lao:2 -buoc:cu_lao:5: Đêm nào chị cũng đọc lại thư cho ba nghe. Ổng nói đọc chậm thôi, tới chỗ chấm phải ngừng, ông Lành chấm là có ý.
+loi buoc:cu_lao:5: ~ngai Ba chị biết hết từ đầu. Vậy mà ổng để hai chị em mình giấu ổng suốt. Người già cũng ghê lắm em.
+nhan: {Mon} hả! Chị gói ba lớp, cột bốn góc. Ra tới ngoài khơi mà gió nó đòi thì chị cũng không cho.
+nhan: Để chị mang về đặt giữa sân, rồi kêu cả xóm lại kể: cái này của ai, ở đâu, trồng sao. Em kể chị nghe trước đi.
+nhan: ~vui Ngoài đó {mon} là của hiếm đó em. Chắc phải chia ra cho mỗi nhà nhìn một bữa.
+roi: Chị cất món của em kỹ rồi. Thêm món nữa chị sợ chị nhớ lộn, mang tiếng với cả hai đầu.
+chuyen tre: Chị tới trễ. Bữa đó gió đứng. Em tin không, Cù Lao Gió mà gió đứng! Cả xóm ra sân ngó nhau, không ai biết phải làm gì.
+chuyen ket: Gió ngược rồi. Chị ở lại thêm mấy bữa. Gió nhà chị theo chị vô tới tận đây, không cho chị về.
+chuyen nham: Hàng này không phải của chị. Lúc bốc hàng gió lớn, người ta la gì chị nghe không rõ, cứ gật. Gật xong là nó nằm trong ghe.
+chuyen hai: ~cuoi Đông vui ha em! Ghe kia chị có biết! Chị mới la sang chào, bên đó tưởng cháy ghe!
+chuyen nuoc: Chị ghé xin lu nước thôi. Mai chị đi sớm.
+
+@pho_den | ba_bac | song | ghe:xeo_dua:2 | hom | thuyen_pho_den
+ten: Phố Đèn
+hang: den_long_lua den_keo_quan lua chen_men len_cuon huong_tram
+ua: an quy
+ban hoa_si: Phố Đèn. Tôi có vẽ ở đó một mùa. Đêm xuống không cần trăng. Nghe nói bây giờ người ta dọn đi gần hết rồi.
+ban ong_hao: ~ngac Bà Bấc sắp ghé bến hả? Bà ấy bán hòm khóa! Không cho mở ra xem! Ông ghét cái kiểu đó. … Mấy giờ bà ấy tới?
+ban ba_phan: Phố Đèn là chỗ bán tim đèn, dầu thơm, giấy bồi. Hồi trẻ bà mua hàng ở đó. Bà chủ nhìn mình một cái là biết trong túi có bao nhiêu.
+tin: Thuyền Phố Đèn {hen} ghé bến. Có đấu giá hòm khóa. Ai tiếc tiền xin đứng xa ra một chút.
+chuong: ghe_pho_den
+chuong dem:tim_ut -buoc:xeo_dua:4 ghe:xeo_dua: ghe_ao
+chuong buoc:pho_den:5: den_ben
+dau: Cháu đứng yên đó cho bà nhìn. … Ừ. Mặt này là mặt biết thắp đèn.
+chao: Cháu tới đúng lúc bà vừa khêu lại tim đèn. Vào đây, đứng chỗ sáng.
+chao: Bà bán đèn, lụa, với những thứ người ta để lại. Thứ sau cùng thì bà không biết là thứ gì.
+chao: Ban ngày bà vẫn thắp một ngọn. Không phải để soi. Để nó khỏi quên việc.
+chao buoc:pho_den:5: ~vui Bốn mươi mốt ngọn, cháu ạ. Đêm nào bà cũng đếm. Đếm đủ mới đi ngủ, mà đủ rồi lại vui quá không ngủ được.
+loi: Bà tên Bấc. Bấc là cái tim đèn. Mẹ bà đặt vậy, bảo làm bấc thì cháy trước, mà sáng cũng trước.
+loi: Đèn lồng treo cửa là để người đi biển biết đường về. Nhà nào có người đi thì treo cao hơn một gang. Có nhà treo cao như thế ba mươi năm.
+loi: Thợ giỏi làm đèn thì khó, người biết tắt đèn đúng lúc còn khó hơn. Tắt sớm thì khách lạc, tắt muộn thì cháy giấy.
+loi: Người trả giá nhìn cái hòm. Bà nhìn người trả giá. Bên bà xem hay hơn.
+loi -buoc:pho_den:5: ~buon Mỗi lần có nhà dọn đi, bà đi một vòng cả phố, thắp thay cho nhà ấy một đêm. Đêm sau thì thôi. Dầu cũng phải mua.
+loi buoc:pho_den:3 -buoc:xeo_dua:3: Cậu thợ vẽ của bà khéo tay lắm. Mà cứ mười cái đèn thì tám cái cậu ấy vẽ thêm một tàu lá dừa. Khách đặt hoa mai cũng có lá dừa.
+loi buoc:xeo_dua:4: ~vui Cậu thợ bây giờ vẽ đủ hoa đủ lá rồi. Bà hỏi sao không vẽ lá dừa nữa, cậu ấy bảo: có chỗ khác để nhìn rồi, bà ạ.
+nhan: {Mon}. Bà sẽ đặt ở ô cửa, ghi giấy: “Của Heo May”. Người ta mua hay không thì cũng phải đi chậm lại một bước.
+nhan: Bà nhận. Bà không hứa bán được. Bà hứa nó sẽ được soi đèn tử tế.
+nhan: Ở phố bà, thứ gì cũng đẹp hơn vào ban đêm. {Mon} của cháu rồi sẽ thấy.
+roi: Bà nhận một món rồi. Nhiều hơn thì thành buôn, một món mới là gửi.
+chuyen tre: Bà trễ hẹn. Đêm khởi hành có người gõ cửa xin mua một ngọn nến. Bà ngồi nói chuyện với người ta tới sáng. Lâu rồi phố bà không có ai gõ cửa.
+chuyen ket: Gió này thì đèn nào cũng tắt. Bà neo lại. Cháu có phiền thì bà thắp nhỏ thôi.
+chuyen nham: Bà lấy nhầm khoang. Già rồi, mắt sáng nhờ đèn, mà sáng nay đèn hết dầu. Thôi, nhầm thì cũng là hàng.
+chuyen hai: Bên kia có ghe đậu. Bà dời ngọn đèn sang mạn này, cho người ta ngủ.
+chuyen nuoc: Bà ghé xin ít nước. Mai bà đi.
+
+@ban_may | cuoi_ | nui | ghe:xeo_dua:1 -dong | ke | ke_deo
+ten: Bản Mây
+hang: che_may khan_tho_cam linh_chi nam_huong hat_de mat_ong cu_mai len_cuon
+ua: hoa rung
+ban lai_xa: Trên đèo có cái kệ gỗ, hàng bày sẵn, không ai đứng bán. Giá thì khắc bằng dao. Tôi bỏ tiền vào ống tre. Đi buôn ba chục năm, lần đầu tôi trả đủ mà không có ai nhìn.
+ban bac_rung: Trên suối nóng dạo này có dấu chân nhỏ, chân trần. Tới gần thì không thấy ai. Bác không đi theo. Người ta đi nhẹ như vậy là không muốn mình đi theo.
+ban de_nho: Ngoài đèo có người bày hàng đó anh! Em rình cả buổi mà không thấy chủ! Mà em rình người ta, em thấy như có ai rình em!
+tin: Trên núi, gần suối nóng, có cái kệ hàng của người Bản Mây. Không người bán. Tiền bỏ vào ống tre.
+dau: Một cái kệ gỗ bên đường, hàng bày ngay ngắn, không có ai đứng bán. Giá khắc bằng dao dưới từng món. Bên cạnh treo một ống tre có khe bỏ tiền.
+chao: ~vui Chú tới rồi. Con đứng đây được rồi, không trốn nữa. Mà con vẫn đếm nha.
+chao: Hàng hôm nay con lựa. Trái nào con cắn thử rồi thì con để riêng, không bán.
+loi: Con tên Cuội. Cuội là hòn đá nhỏ dưới suối. Mà con không nói dối bao giờ. Bà ngoại dặn: tên vậy rồi thì càng phải ráng.
+loi: Có người bỏ vô ống tre cái nút áo. Con giữ lại. Chắc bữa đó họ nghèo. Mai mốt họ có tiền, con trả lại cái nút.
+loi: Bà ngoại đau chân, không xuống đèo được. Nên bà nói: để cái kệ đứng bán giùm. Còn con đứng coi giùm cái kệ.
+loi: ~ngac Ở dưới chợ người bán đứng ngay đó luôn hả chú? Vậy ai canh coi mình có thật thà hay không?
+loi: Một viên trắng là một người trả đủ. Con xếp cho bà ngoại coi. Hôm nào đông viên trắng là bà ăn được hai chén.
+loi: Con đếm được tới một ngàn. Mà ở trên bản, thứ gì cũng hết trước khi tới một ngàn. Trừ sao.
+nhan: Con gửi {mon} lên cho bà ngoại coi nha chú. Bà coi bằng tay.
+nhan: {Mon} này để con đi đường trong, mau hơn. Đường ngoài có con chó dữ. Nó dữ mà nó hiền.
+roi: Bữa nay con xách hết nổi rồi chú. Bữa sau nha.
+
+@tau_la | tavi_ | song | ghe:cu_lao:1 -xuan -dong ngay:150 -o_lai:tavi_ | tieng | tau_la
+ten: Phương Lạ
+hang: hop_nhac kinh_van_hoa so_co_la hat_hoa_chuong hat_hoa_lam ngoc_trai
+ua: an rau
+ban yen: ~ngac Có chiếc tàu lạ hoắc! Cột buồm có hình con cá có cánh! Em chào người ta, người ta chào lại một tràng, em không hiểu được chữ nào hết!
+ban long: Tàu lạ xin sửa buồm. Ông trên tàu nói gì tôi không hiểu, tôi nói gì ông ấy cũng không hiểu. Mà cãi nhau được mười phút mới lạ.
+ban ong_dang: Đêm qua ông chớp đèn hỏi: tàu nào. Nó chớp lại dài lắm. Ông giữ đèn bốn chục năm, chưa gặp kiểu chớp đó bao giờ.
+tin: Có tàu phương xa {hen} ghé bến sửa buồm. Chưa ai hiểu ông ấy nói gì. Ai hiểu thì báo ông Thuận.
+chuong: ghe_tau_la
+dau: Loma! … Loma?
+chao: Loma!
+loi: …
+nhan: … Suri!
+roi: Ne, ne. …
+chuyen tre: …
+chuyen ket: …
+chuyen hai: …
+chuyen nham: …
+chuyen nuoc: …

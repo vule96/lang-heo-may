@@ -184,6 +184,9 @@ func (g *Game) tidings() []string {
 	if s.Weekday() == 4 || s.Weekday() == 5 {
 		o = append(o, g.marketNews())
 	}
+	if t := g.boatNews(); t != "" {
+		o = append(o, t)
+	}
 	for _, p := range s.Works() {
 		if !s.Stands(p.ID) {
 			if s.Public != nil && s.Public.ID == p.ID {

@@ -1,0 +1,187 @@
+# Người theo ghe tới, và mấy câu dùng ở bến, ở cái kệ trên đèo. Có bí mật, anh đừng mở: để dành gặp ngoài đời trong game.
+# Lời chào, chuyện kể khi đứng bên ghe thì ở data/ghe/mien.txt. Ở đây là lúc họ lên bờ: ngồi quán tối, đi chợ, hay ở lại làng.
+# Thẻ riêng: ghe_<miền> = đã làm ăn với miền ấy, ghe_ut = cái áo đã có người nhận, ghe_em = người tàu lạ đã tìm thấy em.
+
+@bay_beo
+gap ~cuoi: Chú em nhìn tui chi dữ vậy? Tui là Bảy, ghe đậu ngoài bến kìa! Mai ra đó, tui bày cho coi cây bẹo.
+0: Lên bờ là tui đi hai hàng. Hổng phải say. Đất nó đứng yên quá, chưn tui hổng quen.
+0 toi ~cuoi: Quán này nấu cá kho đúng điệu! Cá nằm trong nồi mà mặt nó còn hãnh diện!
+0 toi: Uống một ly thôi. Ghe hổng có ai coi, có cây bẹo coi. Mà cây bẹo nó hiền.
+0 mua: Mưa trên sông khác mưa trên bờ. Trên bờ mưa rớt xuống. Trên sông mưa rớt hai lần: trên trời với dưới nước dội lên.
+3: Tui đi năm bến, bến nào tui cũng gởi lại một câu tiếu lâm. Chừng nào người ta quên câu đó là tui quay lại.
+6: Người đi ghe hổng sợ sóng. Sợ nhứt là tới bến mà hổng ai ra hỏi. Bến này có người ra hỏi hoài. Cám ơn nghen.
+8 ghe_ut ~vui: Thằng Út nói bữa nào rảnh nó chèo lên thăm chú em. Nó rảnh dữ lắm, mà nó mắc cỡ.
+thich ~cuoi: Trời đất, đúng cái tui thèm từ khúc sông trên! Để tui cất, chớ ăn liền thì mau hết!
+ghet: Thứ này đưa xuống ghe là ghe nó nghiêng một bên đó chú em.
+
+@khoi_
+gap ~cuoi: CHÀO EM! … Chị xin lỗi. Chị là Khơi, ở Cù Lao Gió. Ngồi quán mà chị nói vậy chắc người ta bỏ chạy.
+0: Trong này yên quá. Chị nghe được tiếng mình nhai. Lạ ghê, hóa ra chị nhai cũng to.
+0 toi: Tối ở đây không có gió, chị ngủ không được. Phải nhờ ông Bảy Bẹo quạt giùm. Ổng quạt ba cái rồi ổng ngủ.
+0 mua: Mưa mà rơi thẳng đứng! Ngoài chị mưa bay ngang, muốn hứng nước phải để lu nằm.
+0 trua: Trong này trưa nóng dữ. Chị đứng dưới gốc đa nói chuyện với cái bóng của chị, nó cũng than nóng.
+3: Chị đi ghe từ hồi mười sáu. Ba chị nói con gái đừng ra khơi. Ổng nói xuôi gió nên chị nghe tới nơi, mà chị ngược gió nên chị không nghe.
+6 ~ngai: Ở ngoài đó muốn nói lời thương nhau thì phải la lên, cả xóm đều biết. Riết rồi không ai dám nói. Trong này nói nhỏ được, sướng thiệt.
+thich ~cuoi: Trời ơi thích quá! … Lần này chị la là đúng rồi, em đừng nhắc!
+ghet: Cái này… ngoài chị gió nó cũng chê đó em.
+
+@ba_bac
+gap: Cháu ngồi đi. Bà là Bấc, bán đèn. Người bán đèn ngồi quán thì hay chọn chỗ tối, để xem quán thiếu gì.
+0 toi: Quán này treo đèn hơi thấp. Mà thôi, thấp thì người ta ngồi gần nhau hơn. Chủ quán khéo.
+0: Đi đường xa bà không mang gương. Mang một ngọn đèn nhỏ. Soi mặt người khác thì biết mặt mình.
+0 sang: Buổi sáng bà ít nói. Người làm nghề đèn, tới sáng là hết việc.
+0 mua: Mưa thì giấy ủ lại. Lụa thì không. Nên người giàu không sợ mưa, cháu ạ.
+3: Cháu có biết vì sao lồng đèn hình tròn không? Vì nếu có góc thì gió nó ngồi lại đó.
+6 ~vui: Bà đếm đèn cả đời. Đếm người thì bà dở lắm. Mà ở làng này bà đếm được, vì ai cũng chào hai lần.
+8 ghe_ut ~vui: Cậu thợ của bà mỗi mùa xin nghỉ ba hôm. Bà không hỏi đi đâu. Bà để sẵn cho cậu ấy cái áo mới, rộng rãi.
+thich ~cuoi: Cháu tinh ý. Thứ này dưới ánh đèn sẽ đẹp thêm hai phần.
+ghet: Cháu cất đi. Mùi này bám vào lụa thì ba năm chưa ra.
+
+@ut_
+gap ~ngai: Dạ… em là Út. Em vẽ. Em đứng đây một chút thôi, vẽ xong con mắt ghe em đi.
+0: Mắt ghe phải vẽ sau cùng, anh. Vẽ sớm quá nó thấy mình lúng túng.
+0: Hồi nhỏ em vẽ lên mui ghe, tía rượt em quanh ghe ba vòng. Ghe nhỏ, ba vòng là hết ghe.
+0 sang: Sáng nay tía kêu em dậy bằng cây sào. Mười hai năm rồi, y chỗ cũ, ngay hông.
+0 mua: Mưa là màu chưa khô nó chảy. Con mắt bên trái khóc rồi. Kệ, để vậy cũng đẹp.
+3 ~vui: Em vẽ ba trăm cái lồng đèn, cái nào cũng có lá dừa. Em tưởng em vẽ cho đẹp. Bà Bấc biết trước em.
+6: Tía ít khen lắm. Bữa qua tía ngó con mắt ghe, nói: ờ. Em nghe chữ “ờ” đó cả đêm.
+thich ~cuoi: Dạ, em cám ơn anh! Em để phần tía một nửa.
+ghet ~ngai: Dạ… để em đem cho mấy con cá.
+
+@cuoi_
+gap ~ngai: Con không trốn. Con đứng im thôi. Đứng im khác trốn.
+0: Con coi chừng cái kệ. Cái kệ coi chừng con. Còn chú thì con dê nó coi chừng.
+0 sang ~vui: Sáng nay có sương, con uống hết ba lá. Lá thứ tư để cho con ong.
+0 chieu: Chiều là con đếm viên cuội rồi mang về cho bà ngoại. Bà lấy tay đếm lại. Lần nào cũng đúng.
+0 mua: Mưa con che cho cái kệ bằng lá chuối. Con thì con đứng ngoài. Con có rửa cũng không phai.
+3 ~vui: Chú có biết đường này có mấy cục đá không? Bốn ngàn hai trăm lẻ chín. Hôm qua có một cục lăn xuống, để con trừ lại.
+6 ~cuoi: Con kể cho sao nghe về chú rồi. Kể nhỏ thôi. Nó nhấp nháy là nó nghe.
+thich ~cuoi: Cho con hả! Con ăn một nửa, nửa kia bà ngoại, nửa kia nữa để ngày mai!
+ghet ~buon: Con cám ơn. Con để đây, chắc có con gì nó thích.
+
+@ba_nui
+gap ~vui: Già là bà ngoại con Cuội. Mắt già còn tốt, mà già thích sờ. Sờ thì biết thật hơn.
+0: Trên bản có bốn nhà. Nhà nào nấu cơm trước thì ba nhà kia khỏi nấu.
+0 sang: Hái chè phải hái trước mặt trời. Mặt trời thức là búp chè nó nhắm mắt.
+0 chieu: Chiều già ngồi ngó đường đèo. Hồi trước chờ người lên. Giờ chờ con nhỏ nó chạy lên chạy xuống, coi cũng đủ vui.
+0 mua: Mưa là trời giặt áo cho núi. Đợi núi khô rồi hãy đi, cháu.
+3: Khăn này già dệt hai mùa rẫy. Cháu lật mặt trong mà coi, mặt trong mới là mặt thật.
+6 ~vui: Để hàng ngoài đường không ai canh, người ta nói già dại. Mà mất có ba món, được một đống cuội trắng. Tính ra lời.
+thich ~cuoi: Ấm bụng quá cháu. Ngồi xuống, già rót cho chén chè.
+ghet: Cái này biển quá. Già ở núi, bụng nó không quen sóng.
+
+@tavi_
+gap: Loma! … Mi, Tavi. Ta?
+0: Rimo! Rimo… oka?
+0 toi: Luno. … Luno sa bara. Rimo.
+0 mua: Oka! Oka, oka! … Ne bara. Ne luno. Oka!
+0 -ghe_em: Mi sola beno. … Suri. Suri.
+0 ghe_em ~cuoi: Loma! Tôi ăn cơm! Cơm… rimo! Cơm với cá kho… rimo, rimo!
+0 ghe_em: Beno dạy tôi vá lưới. Tôi vá. Cá… cười. Cá đi hết. Beno… không cười.
+3 ghe_em ~vui: Bốn mươi năm tôi nói với biển. Biển ne nói. Giờ tôi nói với beno. Beno cũng ne nói. Mà tôi nghe.
+3 ghe_em: “Lưới”. Tên hay. Ở nhà tôi, em trai tôi tên… để tôi giữ. Tên đó của mẹ. Tên “Lưới” là của ở đây.
+6 ghe_em ~vui: Tôi hỏi beno: về không? Beno chỉ cái lưới: chưa vá xong. Tôi hiểu. Lưới đó… vá hoài không xong đâu.
+thich ~cuoi: Rimo! Suri! Suri!
+ghet: Ne… ne, ne. Suri. Ne.
+
+@sau_cat
+gap ~vui: Ai đó? À, cái bước này là người có mang cuốc. Tui là Sáu, ở Cù Lao Gió vô.
+0: Cát trong này lặng quá. Ngoài tui, trồng dưa phải nói mau, chớ nói chậm gió nó lấy mất chữ.
+0 sang ~vui: Sáng tui ra rờ từng trái. Trái nào thức rồi thì nó mát, trái nào còn ngủ thì nó ấm.
+0 chieu: Chiều gió biển vô, tui nghe được tiếng con Khơi la ở ngoài kia. Chắc tại tui nhớ. Mà nó la to thiệt.
+0 toi: Tối tui ngồi nghe làng này ngáy. Mỗi nhà một điệu. Nhà cháu ngáy giống anh Lành.
+0 mua: Dưa cát không ưa mưa. Tui che cho nó, nó làm thinh. Dưa mà làm thinh là chịu rồi đó.
+3 ~vui: Anh Lành viết thư hay thiếu một chữ. Có lá ảnh viết: “Tôi nhớ”. Nhớ gì thì không nói. Tui điền vô hoài mà lần nào điền cũng ra chữ khác.
+6 ~ngai: Bữa qua tui nằm xuống ruộng nhà cháu một lát. Người ta tưởng tui té. Không, tui chào ảnh thôi.
+thich ~cuoi: Đưa tui ngửi coi. … Ừ. Ngọt. Trả đủ rồi đó nghen.
+ghet: Cái này tui rờ là biết hổng phải dưa.
+
+# ---------------------------------------------------------------- người làng nói về họ
+
+@chu_luoi
+3 -ghe_em: Cái thẹo này hả. Năm cánh. Có từ hồi chú trôi vô bãi, chú không nhớ vì sao. Trời nắng thì nó sậm lại.
+0 ghe_em ~vui: Ông ấy tập vá lưới. Vá một mắt, hỏng hai mắt. Chú để vậy. Lưới nào có chỗ ông ấy vá, chú giăng riêng.
+6 ghe_em: Bốn mươi năm chú không hỏi mình ở đâu ra. Giờ biết rồi, mà sáng ra vẫn đi vá lưới. Lạ. Nhẹ hơn.
+
+@long
+0 c2 -ghe_em: Chú tôi có cái thẹo hình ngôi sao trên mu bàn tay. Ông nội tôi kể, hồi vớt chú lên, thấy ngôi sao trước rồi mới thấy đứa nhỏ.
+0 ghe_em ~ngai: Vậy tôi có thêm một ông bác nói tiếng lạ. Ổng kéo lưới khỏe hơn tôi. Cậu đừng kể ai.
+0 ghe_xeo_dua: Tôi đua với ông Bảy Bẹo rồi. Ổng thua. Ổng vừa chèo vừa kể chuyện cười, tôi thắng mà tôi sặc nước.
+
+@cua
+0 c2 -ghe_em ~cuoi: Chú Lưới có ngôi sao trên tay đó! Thiệt! Em đòi đổi ba con còng lấy ngôi sao mà chú không chịu!
+0 ghe_xeo_dua ~cuoi: Ông Bảy cho em leo cây bẹo! Em treo em lên đó! Có người hỏi mua em rồi, trả mười hai xu!
+0 ghe_ban_may ~ngac: Trên núi có cái kệ bán đồ mà không có người bán! Vậy lỡ cái kệ buồn thì nó nói chuyện với ai?
+
+@yen
+3 -ghe_em: Em hỏi chú Lưới cái thẹo ngôi sao đâu ra. Chú nói quên rồi. Có ai quên được ngôi sao của mình đâu, anh ha.
+0 ghe_cu_lao ~cuoi: Chị Khơi với em nói chuyện, cả bến bịt lỗ tai! Tụi em thân nhau rồi, cách hai trăm sải vẫn nói được!
+
+@ong_chai
+0 ghe_xeo_dua: Bến đông ghe thì cá nó đi chỗ khác. Mà thôi, người tới thì cá đi, coi như đổi khách.
+0 ghe_pho_den: Thuyền Phố Đèn đậu bến, đêm sáng quá, ông ngủ không được, ngồi vót cần câu dưới ánh đèn người ta. Lời chớ bộ.
+
+@ong_hao
+0 ghe_pho_den: Bữa trước ông mua cái hòm, mở ra có mỗi viên gạch. Gạch Phố Đèn! Đâu phải ai cũng có!
+
+@ba_ngan
+0 ghe_pho_den ~vui: Cô mua cái hòm ngoài bến, trong đó có cái áo diễn. Cô mặc thử một mình trong phòng. … Có hát nữa.
+
+@chu_tram
+0 ghe_cu_lao: Thư Cù Lao Gió lá nào cũng dính cát. Chú đổ cát ra một cái hũ. Đầy hũ là chú có một bãi biển.
+0 ghe_ban_may: Có thư từ Bản Mây xuống, không tem, cột dây rừng. Đúng quy định thì phải trả lại. Mà trả lại thì biết trả cho ai. Chú giao luôn.
+
+@lai_xa
+0 ghe_ban_may: Cái kệ trên đèo đó, tôi đi ngang là đứng thẳng lưng lại. Không ai nhìn mà tự nhiên mình đứng đắn. Lỗ vốn thật.
+
+# ---------------------------------------------------------------- đổi hàng lấy chuyện
+
+@*khoi_moi
+0: Rồi, kể đi em. Chị ngồi xuống rồi nè. Có chuyện gì mới?
+0: Để chị cột dây ghe cho chắc đã, có chuyện hay chị hay buông tay. … Rồi, kể.
+0: Bữa trước chị kể chuyện của em, cả xóm đòi thêm. Bữa nay có gì không em?
+0: Kể chậm thôi, chị phải nhớ từng chữ. Ngoài đó ba chị bắt bẻ dữ lắm.
+
+@*khoi_nghe
+0: Trời đất! Rồi sao nữa? … Hết rồi hả? Chị kể cho người ta thì chị phải thêm khúc đuôi mới được!
+0: Khoan, khoan, để chị nhớ. Trước là vậy, sau là vậy… Ngoài đó tụi nhỏ mê chuyện này lắm đây!
+0: Ha! Chị kể chuyện này là đủ cho cả xóm nói tới Tết! Em lựa đi, muốn món nào?
+0: Có vậy thiệt hả em! … Chị tin. Chuyện nghe khó tin vậy thì chỉ có thiệt thôi.
+0: Chuyện này phải kể lúc trời đứng gió, chớ có gió là uổng! Nè, chị đổi cho em!
+
+@*khoi_du
+0: Bữa nay chị nghe ba chuyện rồi. Nhiều hơn nữa là đi đường chị kể lộn đầu chuyện này với đuôi chuyện kia.
+0: Đầy ghe rồi em! Chuyện mà chở dư là ghe chị nó cười, nó tròng trành!
+
+@*khoi_het
+0: Mấy chuyện đó chị nghe rồi. Không sao, em cứ sống đi, rồi thế nào cũng có chuyện.
+0: Chưa có gì mới hả em? Vậy cũng mừng. Người ta nói nhà nào không có chuyện là nhà đó khỏe.
+
+# ---------------------------------------------------------------- dắt ông Tavi đi tìm
+
+@*dat_di
+ong_dang: Lên hải đăng gặp ông Đăng
+chu_luoi: Ra chỗ chú Lưới đang vá lưới
+ong_thuan: Vào đình gặp ông Thuận
+nhien: Qua lò rèn gặp Nhiên
+
+@*dat_nham
+ong_dang: Leo hai trăm mười bậc. Ông Đăng chìa hai bàn tay ra: chai, dầu, một vết phỏng cũ hình cái quai đèn. Hai ông nhìn nhau, rồi cùng nhìn ra biển một lúc. “Mi sola…” Ông Đăng vỗ vai ông ấy: “Ừ. Tôi hiểu.”
+ong_thuan: Ông Thuận đọc cả bài diễn văn chào mừng. Ông Tavi vỗ tay đúng những chỗ không cần vỗ. Tay ông Thuận thì trơn láng, có mỗi vết mực.
+nhien: Nhiên cởi găng, đưa tay ra: phỏng chỗ này, phỏng chỗ kia, có vết giống con cá, có vết giống cái ấm. Không vết nào giống ngôi sao.
+
+# ---------------------------------------------------------------- cái kệ trên đèo
+
+@*ke_trong
+0: Hàng xếp ngay ngắn, món nhỏ đứng trước, món lớn đứng sau. Gió thổi qua, ống tre kêu vu vu.
+0: Cái kệ đứng một mình bên đường. Có ai đó vừa lau nó, gỗ còn ẩm.
+0: Mấy món hàng nằm trên lá chuối mới hái. Không thấy ai, mà có cảm giác phải chào một tiếng.
+0: Dưới chân kệ có dấu chân trần, nhỏ bằng nửa bàn tay, đi tới rồi đi lui nhiều lần.
+
+@*ke_no
+0: Giữa kệ dựng một miếng gỗ khắc nguệch ngoạc: “Chú còn thiếu %s xu. Không gấp. Con nhớ giùm chú.”
+0: Có tấm lá viết bằng than: “Thiếu %s xu. Chắc hôm đó chú vội.”
+
+@*ke_du
+0: Giữa kệ có gói lá buộc dây rừng: “Hôm trước chú bỏ dư %s xu. Con thối lại. Con đếm hai lần rồi.”
+0: Có gói lá nhỏ đặt ngay ngắn, bên trong là %s xu: “Tiền này của chú. Hàng này giá này thôi.”

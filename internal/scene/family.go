@@ -30,6 +30,10 @@ func (g *Game) news(m map[string]bool) {
 	for _, p := range g.DB.Publics {
 		m["moi_"+p.ID], m["xong_"+p.ID] = s.Recent("lang:"+p.ID, 14), s.Stands(p.ID)
 	}
+	for _, l := range g.DB.Lands {
+		m["ghe_"+l.ID] = s.Count["ghe:"+l.ID] > 0
+	}
+	m["ghe_ut"], m["ghe_em"] = s.Reached("xeo_dua") >= 4, s.Reached("tau_la") >= 5
 	m["giup_nhieu"], m["ban_cho"] = s.Count["giup"] >= 8, s.Count["ban_cho"] > 0
 	for _, k := range []string{"tiem_banh", "tho_ca", "sach_in", "chuong_en", "mau_me", "giay_doi"} {
 		m[k] = s.Count[k] > 0
@@ -119,6 +123,8 @@ func (g *Game) daybreak(l []string) {
 			}
 			next()
 		})
+	case "hoi_am":
+		g.echoed(arg, next)
 	case "ghe_tham":
 		g.CutWith(what, g.advice(), next)
 	case "hop_lang_muon":

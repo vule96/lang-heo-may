@@ -296,6 +296,12 @@ type DB struct {
 	Strays   []*Stray
 	Nom      []*Person // of the village over the fields
 	Swaps    []string  // what people offer when nobody has money
+	Lands    []*Land   // where the traders come from
+	Answers  []*Answer
+	Poles    []*Lesson // what hangs over the boat from Xẻo Dừa
+	Chests   []*Chest
+	Hearsay  []*Hearsay
+	Tongue   Tongue
 	Visitors []*Visitor
 	Mishaps  []*Mishap
 	Echoes   []Echo
@@ -559,6 +565,7 @@ func (d *DB) check() error {
 	d.checkFeasts(add)
 	d.checkFairs(add)
 	d.checkBazaar(add)
+	d.checkVoyages(add)
 	d.checkOmens(add)
 	d.checkMeet(add)
 	for id, m := range d.Maps {

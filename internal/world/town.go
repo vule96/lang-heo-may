@@ -80,6 +80,7 @@ func (w *World) raiseTown() {
 	if s.Public == nil && !s.Stands("dinh") {
 		w.Maps["lang_giua"].Stalls = append(w.Maps["lang_giua"].Stalls, Stall{Thing: Thing{"nen_mong", 489, 144, true}})
 	}
+	w.landing()
 }
 
 // worksite is what the carpenters are at: the player's order first, then the village's.

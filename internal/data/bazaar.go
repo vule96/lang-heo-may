@@ -466,7 +466,7 @@ func (d *DB) checkBazaar(add func(string, ...any)) {
 	}
 	for _, t := range d.Stands {
 		folk("sap", t.Who)
-		talk("sap "+t.Who, t.Talk, t.Who != "chi_thoang")
+		talk("sap "+t.Who, t.Talk, t.Who != "chi_thoang" && !d.People[t.Who].Guest)
 		if d.Trade(t.Trade) == nil {
 			add("cho sap %s: no trade %q", t.Who, t.Trade)
 		}

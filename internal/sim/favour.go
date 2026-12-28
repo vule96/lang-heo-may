@@ -5,6 +5,7 @@ import (
 	"heomay/internal/data"
 	"math/rand/v2"
 	"slices"
+	"strings"
 )
 
 // Asked is a favour on the board, or one the player has taken on.
@@ -75,6 +76,9 @@ func (s *State) asks(f *data.Favour) bool {
 
 // Lives tells whether somebody lives in the village yet.
 func (s *State) Lives(p *data.Person) bool {
+	if p != nil && strings.Contains(p.After, ":") { // somebody a story brings here
+		return s.Fits(p.After)
+	}
 	return p != nil && (p.After == "" || s.Count["lang:"+p.After] > 0)
 }
 

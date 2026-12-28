@@ -575,6 +575,8 @@ def nui():
         tu_xom_tren=(14.1, 60.2, "len"),
         tu_lang_giua=(50.1, 60.2, "len"),
         suoi_nong=(36.4, 21.4, "len"),
+        ke_deo=(29.1, 15.9, "len"),
+        ke_canh=(26.6, 16.1, "phai"),
         ho=(40.4, 33, "phai"),
         ho2=(50, 43.4, "len"),
         thac=(24.6, 20.6, "trai"),
@@ -665,6 +667,8 @@ def ben_thuyen():
     d.vung["bien"] = [0, 28, 74, 18]
     d.don(9, 15, 8, 7.4)
     d.diem(nghi_bien=(12.8, 21.8), ra_dao=(43, 40.2, "phai"))
+    d.diem(ghe_la1=(31.1, 40, "trai"), ghe_la2=(38.4, 35.9, "phai"), ghe_ut1=(29.7, 41.2, "trai"), ghe_ut2=(38.4, 37.8, "phai"), do_xa=(36.5, 40.5))  # beside the boats from far away
+    d.diem(bai_dua=(42, 27.4, "len"), va_luoi2=(51.9, 23.8, "trai"))
     d.vung["nen"] = [9.4, 17, 7, 5.4]
     return d
 

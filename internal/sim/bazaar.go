@@ -307,6 +307,9 @@ func (s *State) StandOf(id string) *data.Stand {
 
 // Wares are the few things that lie on a stand this week.
 func (s *State) Wares(t *data.Stand) []string {
+	if v := s.Ashore(t.Who); v != nil {
+		return s.Cargo(v)
+	}
 	l := slices.Clone(t.Shop.Groups[0].Goods)
 	r := rand.New(rand.NewPCG(s.Seed+uint64(s.Day/7), uint64(len(t.Who))*31+uint64(t.Who[0])))
 	r.Shuffle(len(l), func(i, j int) { l[i], l[j] = l[j], l[i] })

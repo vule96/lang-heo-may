@@ -1,0 +1,143 @@
+# Có bí mật, anh đừng mở: để dành tự đoán từng chữ.
+#
+# Thứ tiếng của người Phương Lạ. Từ nào đã biết thì câu nói hiện ra bằng tiếng mình, từ chưa biết thì để nguyên.
+#
+#   @tu: từ = nghĩa.   @cau: câu theo dịp, viết bằng tiếng lạ.   @bai | từ: một lần ông ấy ra dấu, mình đoán (cách viết như beo.txt).
+
+@tu
+loma = xin chào
+suri = cảm ơn
+mi = tôi
+ne = không
+ta = bạn
+oka = nước
+rimo = ngon
+sola = tìm
+kela = có
+sa = ở
+pami = bàn tay
+astri = ngôi sao
+beno = em trai
+luno = trăng
+vento = gió
+bara = biển
+
+@cau
+chao: Loma! Ta kela rimo?
+chao: Loma, loma! Vento ne kela.
+tim: Mi sola beno. Beno kela astri sa pami.
+nhan: Suri! Suri!
+hang: Rimo! Rimo! … Ne rimo? … Ne, ne: rimo!
+tre: Vento! Vento ne kela! Mi, bara, luno… vento ne kela.
+ket: Vento… ne, ne. Mi sa bara? Ne.
+xong: Loma! Mi ne sola. Beno sa.
+
+@bai | loma
+canh: Ông ấy đặt tay lên ngực, cúi đầu một cái, rồi nhìn mình chờ.
+noi: Loma!
+chon: Xin chào
+chon: Đói bụng
+chon: Đau tim
+dung: Mình đặt tay lên ngực, cúi đầu: “Loma.” Ông ấy cười to đến nỗi con hải âu trên cột buồm bay mất.
+sai: Mình đưa ông ấy cái bánh. Ông ấy ăn, gật gù, phủi tay, rồi lại đặt tay lên ngực: “Loma!”
+sai: Mình đỡ ông ấy ngồi xuống, định chạy đi gọi bác sĩ. Ông ấy lắc đầu quầy quậy, đứng dậy cúi chào lần nữa.
+
+@bai | mi
+canh: Ông ấy chỉ vào ngực mình, vỗ hai cái. Rồi chỉ sang mình, nhướng mày.
+noi: Mi! … Ta?
+chon: Tôi
+chon: Cái áo
+chon: Đánh nhau không
+dung: Mình vỗ ngực: “Mi.” Rồi chỉ ông ấy: “Ta.” Ông ấy mừng quá, chỉ luôn con hải âu: “Ta!” Con hải âu không trả lời.
+sai: Mình khen áo đẹp. Ông ấy cởi áo ra định cho. Phải giằng co một lúc mới trả lại được.
+sai: Mình lùi lại một bước. Ông ấy cũng lùi lại một bước. Hai người đứng nhìn nhau, không ai hiểu sao lại lùi.
+
+@bai | ne
+canh: Ông ấy chỉ con hải âu: “Mi?” Rồi tự lắc đầu, xua tay.
+noi: Ne, ne! Ne mi!
+chon: Không
+chon: Con chim
+chon: Có
+dung: Mình chỉ cái thùng: “Mi?” Rồi lắc đầu: “Ne.” Ông ấy vỗ đùi đánh đét, gọi cả tàu ra xem mình nói lại lần nữa.
+sai: Mình chỉ con hải âu gọi “Ne”. Con hải âu quay lại nhìn. Biết đâu nó tên Ne thật.
+sai: Mình gật đầu. Ông ấy vừa lắc đầu vừa nói “Ne”. Mình vừa gật vừa nói “Ne”. Cả hai chóng mặt.
+
+@bai | oka
+canh: Ông ấy chìa cái ca rỗng, dốc ngược, không rơi giọt nào. Rồi chỉ vào cổ.
+noi: Oka… oka…
+chon: Nước
+chon: Cái ca
+chon: Đau cổ
+dung: Mình múc cho ông ấy ca nước đầy. Ông ấy uống một hơi, thở ra: “Oka…” như gọi tên người quen.
+sai: Mình đưa thêm cho ông ấy cái ca nữa. Giờ ông ấy có hai cái ca rỗng.
+sai: Mình quấn khăn vào cổ cho ông ấy. Ông ấy để yên, có vẻ thích, mà vẫn khát.
+
+@bai | rimo
+canh: Ông ấy bẻ đôi miếng bánh của tàu, đưa mình một nửa. Cứng như ván. Ông ấy nhai, nhắm mắt lại.
+noi: Rimo! … Rimo?
+chon: Ngon
+chon: Cứng
+chon: Bánh
+dung: Mình gật: “Rimo.” Nói dối một chút. Ông ấy cảm động quá, đưa luôn nửa còn lại.
+sai: Mình gõ miếng bánh vào mạn tàu: cộc, cộc. “Rimo.” Ông ấy cũng gõ: cộc, cộc. Rồi ăn tiếp như không.
+sai: Mình chỉ miếng bánh: “Rimo.” Ông ấy lắc đầu, chỉ vào cái miệng đang cười của mình: “Rimo.”
+
+@bai | sola
+canh: Ông ấy úp ba cái ca xuống ván, giấu hạt đậu dưới một cái, đảo lung tung, rồi khoanh tay lại.
+noi: Sola!
+chon: Tìm
+chon: Úp
+chon: Ba
+dung: Mình lật từng cái ca, tới cái thứ ba thì thấy hạt đậu. “Sola, sola!” Ông ấy vỗ tay. Rồi tự nhiên ông ấy thôi cười, nhìn ra biển.
+sai: Mình úp thêm cái ca thứ tư. Ông ấy nhìn, suy nghĩ, rồi đảo luôn cả bốn cái.
+sai: Mình giơ ba ngón tay. Ông ấy giơ ba ngón tay. Hạt đậu vẫn chưa ai thấy.
+
+@bai | kela
+canh: Ông ấy lật cái ca có hạt đậu: “Kela!” Lật cái ca không có gì: “Ne kela.”
+noi: Kela… ne kela. Kela?
+chon: Có
+chon: Hạt đậu
+chon: Mở ra
+dung: Mình thọc tay vào túi, lấy ra đồng xu: “Kela!” Lộn cái túi bên kia: “Ne kela.” Ông ấy gật lia lịa.
+sai: Mình chỉ hạt đậu: “Kela!” Ông ấy bỏ hạt đậu vào miệng nuốt mất: “Ne kela.” Vẫn chưa rõ lắm.
+sai: Mình mở hết mấy cái thùng gần đó ra. Trong một cái thùng có người đang ngủ trưa.
+
+@bai | sa
+canh: Ông ấy đặt cái ca lên thùng: “Sa.” Dời xuống ván: “Sa.” Để lên đầu mình: “Sa!”
+noi: Sa… sa… sa!
+chon: Ở
+chon: Cái ca
+chon: Nặng quá
+dung: Mình đứng xuống bến: “Mi sa.” Nhảy lên tàu: “Mi sa!” Ông ấy cười, dang tay chỉ quanh, như muốn nói: ở đâu cũng được.
+sai: Mình chỉ cái ca: “Sa!” Ông ấy lấy cái ca đi, chỉ chỗ trống trên thùng: “Sa.” Hóa ra không phải.
+sai: Mình ôm đầu than nặng. Ông ấy hoảng, nhấc cái ca xuống ngay rồi thổi thổi lên tóc mình.
+
+@bai | pami
+canh: Ông ấy xòe bàn tay ra trước mặt mình, úp xuống, ngửa lên.
+noi: Pami.
+chon: Bàn tay
+chon: Năm
+chon: Dừng lại
+dung: Mình xòe tay mình ra: “Pami.” Ông ấy cầm lấy, lật lên xem mu bàn tay thật kỹ, rồi trả lại. Có vẻ hơi buồn.
+sai: Mình đưa năm đồng xu. Ông ấy trả lại bốn, giữ một, chắc nghĩ là phong tục.
+sai: Mình đứng im. Ông ấy cũng đứng im. Một lúc sau có con chuồn chuồn đậu lên tay ông ấy.
+
+@bai | astri
+canh: Ông ấy chấm ngón tay vào ca nước, vẽ lên ván một hình năm cánh nhọn. Rồi chỉ lên trời, dù đang ban ngày.
+noi: Astri.
+chon: Ngôi sao
+chon: Con sao biển
+chon: Trời nắng
+dung: Mình chỉ lên trời, nháy nháy mấy ngón tay. “Astri.” Ông ấy gật đầu thật chậm. Vệt nước trên ván khô dần, năm cánh, còn bốn, còn ba.
+sai: Mình chạy đi nhặt con sao biển đem lại. Ông ấy cầm lên ngắm, gật gù, đặt nó xuống nước, rồi lại chỉ lên trời.
+sai: Mình lấy tay che nắng. Ông ấy cũng che. Hình vẽ thì khô mất rồi.
+
+@bai | beno
+canh: Ông ấy để tay ngang ngực mình, rồi hạ xuống ngang hông, như đo một đứa nhỏ. Trong áo ông ấy có cái còi bằng xương cá, đeo chung dây với một sợi dây trống.
+noi: Beno. … Beno.
+chon: Em trai
+chon: Cái còi
+chon: Lùn
+dung: Mình để tay ngang hông: “Beno.” Ông ấy gật. Rồi không vẽ, không ra dấu nữa, chỉ ngồi xuống mạn tàu, tay giữ cái còi.
+sai: Mình chỉ cái còi: “Beno?” Ông ấy lắc đầu, chỉ vào sợi dây trống bên cạnh: “Beno.”
+sai: Mình khom người xuống cho lùn đi. Ông ấy phì cười, rồi thôi cười, rồi đo lại một lần nữa, chậm hơn.

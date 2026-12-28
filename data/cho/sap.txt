@@ -200,3 +200,50 @@ chao: Tô này hơi thiếu hành. Chị biết vì chị ngửi được! Chị
 dau ~cuoi: Chỗ này là chỗ chị đứng với hai cái thúng không, em nhớ không? Giờ hai cái thúng đó đựng bát!
 loi: Người làng Nồm qua đây ăn cháo rồi hỏi sao chị không bán bên đó. Chị nói bên này có người cho chị ngửi nhờ mấy tháng trời, đi sao đành.
 loi ~vui: Sáng nào nhóm bếp chị cũng ngửi khói trước tiên. Người ta sợ khói cay mắt. Chị thì mừng muốn khóc, mà khóc thiệt, tại khói.
+
+# Người từ xa: ghe đang đậu bến đúng thứ Bảy thì họ mang hàng ra chợ (internal/sim/voyage.go, ashore). Hàng bày là hàng chuyến ấy; dòng do chỉ để tham khảo.
+
+@bay_beo | rau | ghe:xeo_dua
+ten: Hàng ghe Xẻo Dừa
+do: dua_xiem keo_dua xoai dua_thom
+chao: Ghe dưới kia, sạp trên này! Tui chạy lên chạy xuống ốm được hai ký rồi!
+chao: Mua đi chú em! Chỗ này hổng có cây bẹo, tui phải nói bằng miệng, mệt quá!
+dau ~cuoi: Lên bờ bày hàng coi cũng ngộ! Tui tính dựng cây bẹo ở đây, mà bà con nói che hết nắng của rau!
+loi: Đứng trên đất bán hàng, tui cứ thấy cái sạp nó trôi. Nắm chặt cái cột cho chắc.
+loi ~vui: Chợ này đông mà hổng ai la. Chợ nổi tụi tui nói chuyện là phải la, riết rồi về nhà nói thầm mà hàng xóm cũng nghe.
+
+@khoi_ | ca | ghe:cu_lao
+ten: Hàng Cù Lao Gió
+do: muc_nang chuong_gio ngoc_trai san_ho
+chao: LẠI ĐÂY EM! À, chị la nhỏ rồi đó. Hồi nãy người ta tưởng cháy chợ.
+chao: Ở chợ thì chị lấy tiền. Chứ ngoài bến thì chị lấy chuyện. Ông Thuận nói chợ phải có luật.
+dau ~cuoi: Chợ trong này không cần lấy đá dằn hàng! Chị bày xong cứ đứng chờ gió tới, chờ hoài không có, ngộ ghê!
+loi: Có bà cụ hỏi chuông gió này treo ở nhà không có gió thì sao. Chị chỉ chị thổi giùm được.
+loi ~vui: Chị bán bằng tiền không quen. Cầm đồng xu cứ muốn hỏi: rồi sao nữa?
+
+@ba_bac | quy | ghe:pho_den
+ten: Hàng Phố Đèn
+do: den_long_lua lua chen_men huong_tram
+chao: Cháu xem đi. Ban ngày thì chưa đẹp, bà nói trước.
+chao: Chợ sáng quá, đèn bà bày ra trông như người ngủ quên. Tối đến nó mới dậy.
+dau: Bà chưa ngồi chợ ban ngày bao giờ. Lạ. Khách nhìn thấy cả nếp nhăn của mình lẫn của bà.
+loi: Có đứa nhỏ hỏi đèn này thắp bằng gì. Bà bảo: bằng việc có người về. Nó bảo nhà nó đủ người rồi, khỏi cần đèn. Bà tặng nó một cái.
+loi ~vui: Hòm khóa thì bà không mang lên chợ. Ông Hào đi vòng quanh sạp bà ba lần để tìm.
+
+@tavi_ | quy | ghe:tau_la
+ten: Hàng Phương Lạ
+do: hop_nhac kinh_van_hoa so_co_la ngoc_trai
+chao: Loma! Loma! Rimo!
+chao: Loma! Ne rimo? Rimo!
+dau ~cuoi: Loma! … Suri, suri! Rimo!
+loi: Rimo. Rimo. … Ne rimo? Rimo!
+loi: Mi sola beno. … Suri.
+
+@cuoi_ | rung | buoc:ban_may:5 -dong
+ten: Hàng Bản Mây
+do: che_may khan_tho_cam hat_de mat_ong linh_chi
+chao: Chú ơi! Hàng của con nè! Bữa nay con đứng ngay đây luôn!
+chao: Chú mua thì bỏ tiền vô ống tre. Con đứng đây mà con không nhìn đâu.
+dau ~cuoi: Ông Thuận cho bà cháu con một chỗ! Bà ngoại ngồi sau lưng con đó, mà bà nhỏ quá chú không thấy!
+loi ~vui: Có người trả thiếu một xu rồi quay lại trả. Đi tới cổng chợ rồi mới nhớ. Con cho người đó hai viên trắng.
+loi: Ở đây đông quá, con đếm không kịp. Con đếm giày thôi, chia đôi là ra người.

@@ -25,12 +25,14 @@
 {"id":"lua_nep","ten":"Lúa nếp","mua":[2],"ngay":14,"lai":0,"gia_hat":150,"gia":100,"hoi":1},
 {"id":"khoai_lang","ten":"Khoai lang","mua":[2],"ngay":6,"lai":3,"gia_hat":130,"gia":29,"hoi":5},
 {"id":"ot_chuong","ten":"Ớt chuông","mua":[2],"ngay":8,"lai":3,"gia_hat":160,"gia":35,"hoi":4},
+{"id":"dua_cat","ten":"Dưa cát","mua":[1],"ngay":12,"lai":0,"gia_hat":240,"gia":185,"hoi":16,"hiem":true},
 {"id":"cu_cai_tuyet","ten":"Củ cải tuyết","mua":[3],"ngay":10,"lai":0,"gia_hat":260,"gia":115,"hoi":10,"hiem":true},
 {"id":"cuc_hoa_mi","ten":"Cúc họa mi","mua":[0],"ngay":9,"lai":0,"gia_hat":120,"gia":55,"hoa":true},
 {"id":"hong_do","ten":"Hồng đỏ","mua":[0,2],"ngay":14,"lai":0,"gia_hat":300,"gia":130,"hoa":true},
 {"id":"huong_duong","ten":"Hướng dương","mua":[1],"ngay":12,"lai":0,"gia_hat":180,"gia":85,"hoa":true},
 {"id":"van_tho","ten":"Vạn thọ","mua":[2],"ngay":8,"lai":0,"gia_hat":120,"gia":50,"hoa":true},
 {"id":"thuy_tien","ten":"Thủy tiên","mua":[3],"ngay":10,"lai":0,"gia_hat":220,"gia":100,"hoa":true},
+{"id":"hoa_chuong","ten":"Hoa chuông lạ","mua":[0,2],"ngay":13,"lai":0,"gia_hat":320,"gia":150,"hoa":true,"hiem":true},
 {"id":"hoa_lam","ten":"Hoa lam","mua":[0,1,2],"ngay":18,"lai":0,"gia_hat":900,"gia":375,"hoa":true,"hiem":true},
 {"id":"co","ten":"Cỏ","mua":[0,1,2],"ngay":10,"lai":6,"gia_hat":50,"gia":0,"co":true}
 ]

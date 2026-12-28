@@ -283,7 +283,8 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 }
 
 // household gives the farm a wife (vo=man), children by their age in days (con=130+30), what the village has built
-// (lang=cau+dinh), hired little folk (thue=thoc:tuoi), a full board (bang=1) and a wedding today (hoi=man).
+// (lang=cau+dinh), hired little folk (thue=thoc:tuoi), a full board (bang=1), a wedding today (hoi=man) and boats at the
+// landing (thuyen=xeo_dua:nham:cu_lao+pho_den, do=treo_gi: the riddle or the chest).
 func household(db *data.DB, s *sim.State, m map[string]string) {
 	if w := m["vo"]; w != "" {
 		s.Wife = &sim.Wife{ID: w, Day: max(0, s.Day-60), Mood: num(m, "long", 85), Due: num(m, "bau", 0)}
@@ -300,6 +301,13 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 		id, job, _ := strings.Cut(a, ":")
 		s.Count["quen_ti_hon"], s.Rel(id).Met = 1, true
 		s.Crew = append(s.Crew, &sim.Hand{ID: id, Job: job, Till: s.Day + 3})
+	}
+	for _, a := range strings.FieldsFunc(m["thuyen"], func(r rune) bool { return r == '+' }) {
+		q := append(strings.Split(a, ":"), "", "")
+		v := s.SetBoat(q[0], q[1], q[2])
+		if m["do"] != "" {
+			v.Ask = m["do"]
+		}
 	}
 	if m["bang"] != "" {
 		for i := 0; i < 5; i++ {

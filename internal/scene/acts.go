@@ -67,7 +67,9 @@ func init() {
 			}
 			return "Ngắm suối"
 		}, func(g *Game, p *play) { g.spring(p) }}},
-		"nui":      {{"suoi_nong", 20, say("Ngâm suối nóng"), func(g *Game, _ *play) { g.bathe() }}},
+		"nui": {{"suoi_nong", 20, say("Ngâm suối nóng"), func(g *Game, _ *play) { g.bathe() }}, {"ke_deo", 14, func(g *Game) string {
+			return map[bool]string{true: "Xem cái kệ bên đường"}[len(g.S.Moored("nui")) > 0]
+		}, func(g *Game, _ *play) { g.shelf() }}},
 		"den_lang": {{"le", 12, say("Thắp hương"), func(g *Game, _ *play) { g.pray() }}},
 		"thu_vien": {{"ke", 12, say("Đọc sách"), func(g *Game, _ *play) { g.readBook() }}},
 	}
@@ -172,7 +174,7 @@ func (g *Game) meet(a *world.Actor) {
 	if q := g.DB.Shops[p.ID]; q != nil && (p.Guest || strings.HasPrefix(a.Goal.Spot, "sap")) { // a pedlar carries his shop with him, a neighbour has a stand at the market
 		sh, counter = q, true
 	}
-	if g.standing(a, end) || g.nursery(p, end) || p.ID == "thong" && g.second(p, chat, end) {
+	if g.ashore(a, end) || g.standing(a, end) || g.nursery(p, end) || p.ID == "thong" && g.second(p, chat, end) {
 		return
 	}
 	if sh == nil || !g.S.Open(sh) || !counter || len(sh.Hello) == 0 {
@@ -419,12 +421,15 @@ func (g *Game) firstCare() string {
 
 // ferry is the boat between the quay and the island.
 func (g *Game) ferry(to, spot string) {
-	if m := g.S.Clock(); m < 6*60 || m >= 21*60 && to == "dao_dua" {
-		g.Tell("Tối rồi, ông Chài neo đò. Sáng mai sáu giờ có chuyến.", nil)
+	late, how := g.S.Clock() < 6*60 || g.S.Clock() >= 21*60 && to == "dao_dua", "Đò máy chạy hai mươi phút."
+	if g.S.Reached("xeo_dua") >= 6 && !g.S.Storm() && (late || g.S.Wet()) { // his own little boat asks nobody
+		late, how = false, "Tự chèo xuồng con, hai mươi phút."
+	} else if g.S.Wet() && to == "dao_dua" {
+		g.Tell("Mưa mù mặt biển, đò không ra đảo hôm nay.", nil)
 		return
 	}
-	if g.S.Wet() && to == "dao_dua" {
-		g.Tell("Mưa mù mặt biển, đò không ra đảo hôm nay.", nil)
+	if late {
+		g.Tell("Tối rồi, ông Chài neo đò. Sáng mai sáu giờ có chuyến.", nil)
 		return
 	}
 	g.W.Dismount()
@@ -437,7 +442,7 @@ func (g *Game) ferry(to, spot string) {
 		}
 		g.W.Shift()
 		g.W.Place(to, spot)
-		g.Note("Đò máy chạy hai mươi phút.", g.A.S("u/n_thuyen"))
+		g.Note(how, g.A.S("u/n_thuyen"))
 	})
 }
 
@@ -565,6 +570,9 @@ func (g *Game) bulletin() string {
 		if f := s.FeastOn(s.Day + d); f != nil && (d > 0 || s.Clock() < f.To) {
 			return data.Lower(f.News)
 		}
+	}
+	if t := g.boatNews(); t != "" && s.Day%2 == 0 {
+		return t
 	}
 	now := g.tags()
 	var fresh, old []string

@@ -225,6 +225,20 @@ func (s *State) Fits(words ...string) bool {
 			})
 		case "moi_xong": // a public work of the last weeks: the feast may have to wait for another one to be over
 			yes = s.Recent("lang:"+arg, apart+6)
+		case "buoc": // buoc:cu_lao:2 = the story of that land has come to its second step
+			id, m := pair()
+			yes = s.Reached(id) >= m
+		case "ghe": // somebody from there is here, or has been here so many times: ghe:cu_lao, ghe:cu_lao:2
+			if id, m := pair(); strings.Contains(arg, ":") {
+				yes = s.Count["ghe:"+id] >= m
+			} else {
+				yes = slices.ContainsFunc(s.Boats, func(v *Voyage) bool { return v.Land == arg && v.Day <= s.Day && s.Day <= v.Till })
+			}
+		case "lau": // lau:sau_2_ve:20 = that scene was played so many days ago at the least
+			id, m := pair()
+			yes = s.Seen(id) && s.Day+1-s.Count["canh:"+id] >= m
+		case "o_lai": // somebody who has come by boat stays for a while
+			yes = s.Count["o_lai:"+arg] > s.Day
 		case "co_vo":
 			yes = s.Wife != nil
 		case "vo_la":

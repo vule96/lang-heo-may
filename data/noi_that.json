@@ -39,5 +39,10 @@
   {"id": "tham_vang", "ten": "Thảm vàng", "hinh": "p/tham_vang", "gia": 540, "kieu": "tham"},
   {"id": "chum_to", "ten": "Chum sành", "hinh": "p/chum_to", "gia": 0},
   {"id": "bon_tam", "ten": "Bồn tắm gỗ", "hinh": "p/bon_tam", "gia": 0},
-  {"id": "nong_tam", "ten": "Nong tằm", "hinh": "p/nong_tam", "gia": 0}
+  {"id": "nong_tam", "ten": "Nong tằm", "hinh": "p/nong_tam", "gia": 0},
+  {"id": "chieu_lac", "ten": "Chiếu lác", "hinh": "p/chieu_lac", "gia": 0, "kieu": "tham"},
+  {"id": "chuong_gio", "ten": "Chuông gió vỏ ốc", "hinh": "p/chuong_gio", "gia": 0, "kieu": "tuong"},
+  {"id": "den_long_lua", "ten": "Lồng đèn lụa", "hinh": "p/den_long_lua", "gia": 0, "kieu": "tuong"},
+  {"id": "den_keo_quan", "ten": "Đèn kéo quân", "hinh": "p/den_keo_quan", "gia": 0},
+  {"id": "hop_nhac", "ten": "Hộp nhạc xứ lạ", "hinh": "p/hop_nhac", "gia": 0}
 ]

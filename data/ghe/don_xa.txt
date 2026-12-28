@@ -1,0 +1,124 @@
+# Có bí mật, anh đừng mở: để dành nghe thiên hạ kể về mình.
+#
+# Chuyện ở nông trại kể cho chị Khơi nghe thì theo ghe đi xa. Lúc quay về bến nó đã khác: câu đầu là mới đi được một vòng, câu sau là đi lâu rồi.
+#
+#   @mã chuyện trong sổ (mã đầy đủ hay phần trước dấu chấm, nhiều mã cách nhau bằng dấu cách)
+#   1, 2: lời người ta kể lại, không biết là đang kể cho chính người trong chuyện nghe.
+
+@bao_quat
+1: Nghe nói ở Heo May có người đứng giữa ruộng cãi nhau tay đôi với cơn bão. Cãi tới sáng. Bão thua.
+2: Có nghe chuyện ông thần ruộng ở đâu trên kia chưa? Bão tới, ổng bắt bão ngồi xuống nhổ cỏ xong mới cho đi.
+@mua_da
+1: Có người lấy đầu hứng mưa đá cho rau. Nghe nói hứng được cả thúng.
+2: Trên đó có người đầu cứng tới mức mưa đá rơi xuống là vỡ thành đá bào. Mùa hè người ta đem đường tới đứng chờ.
+@han_han
+1: Nghe đâu có người đào giếng mà đào sâu quá, nghe thấy tiếng người bên kia trái đất rửa chén.
+2: Heo May có cái giếng không đáy. Thả gàu xuống, kéo lên được gàu của người khác.
+@lu_cuon_cau
+1: Lũ cuốn cầu, có người chạy theo vác cây cầu về.
+2: Có ông kia giận con lũ, cuốn nó lại như cuốn chiếu, dựng ở góc nhà. Năm nào hạn thì đem ra trải.
+@sau_la
+1: Trên đó có người ngồi bắt tay từng con sâu một, ba trăm con, con nào cũng hỏi thăm.
+2: Nghe nói sâu ở Heo May ngoan lắm, ăn cơm biết mời. Có người dạy.
+@cho_hoang
+1: Có người đuổi cả bầy sói bằng một cây đuốc với một câu chửi.
+2: Sói ở vùng trên đó bỏ nghề hết rồi. Có con đi giữ trẻ.
+@chuot_kho
+1: Nghe kể có nông trại nuôi chuột giữ kho, trả lương bằng thóc.
+2: Heo May có cái kho, chuột vô phải ghi sổ. Con nào chữ xấu thì không cho vô.
+@chim_sa
+1: Người ta nói có con bù nhìn đẹp tới nỗi chim bay ngang là đỏ mặt.
+2: Trên đó có con bù nhìn biết hát. Chim mua vé vô coi.
+@cay_khong_lo
+1: Có trái gì ở Heo May to bằng cái nhà. Người ta khoét ruột ra ở.
+2: Biết cái làng trong trái bí không? Có trường học, có trạm xá. Mùa đông đem nấu canh thì cả làng dọn đi.
+@dich_cum
+1: Nghe nói có người nấu một nồi cháo mà cả vùng hết cảm.
+2: Có nồi cháo ở Heo May, người ta chỉ cần đi ngang nghe kể lại là hết ho. … Ủa, tôi hết ho rồi nè.
+@chay_bep
+1: Có người nhảy vô lửa cứu nồi cá kho. Cá không cháy, người không cháy, chỉ có cái nồi mắc cỡ đỏ lên.
+2: Trên đó có nồi cá kho kho từ đời ông cố tới giờ chưa cạn. Lửa tới thì nó tự đậy vung.
+@tre_lac
+1: Nghe nói có đứa nhỏ đi lạc, mà người đi tìm hát hay quá nên nó tự về.
+2: Ở Heo May không ai lạc được đâu. Đường ở đó thấy ai đứng ngẩn ra là nó tự quẹo về nhà người ta.
+@trom_dem
+1: Có người rình trộm ba đêm, tới lúc bắt được thì hai bên ngồi uống trà.
+2: Kẻ trộm nào ghé nông trại đó cũng ra về với nghề mới. Nghe nói phải lấy số.
+@kho_bau
+1: Người ta đồn có người đào ruộng trúng cái trống, đánh một tiếng ba làng nghe.
+2: Dưới ruộng nhà đó có cả một dàn nhạc. Cày sâu một chút là lên bản nhạc.
+@ho_ly
+1: Có người gỡ bẫy cho con cáo trắng. Nó trả ơn bằng một nụ cười. Người đó ngẩn ngơ hết một mùa.
+2: Con cáo ở đó giờ mở tiệm rồi. Chỉ bán cho người từng gỡ bẫy.
+@sinh_doi
+1: Nghe nói bò ở Heo May đẻ sinh đôi, hai con giống nhau tới mức chúng nó cũng lộn.
+2: Trên đó có con bò đẻ một lần ra nguyên một đàn, có sẵn thằng chăn.
+@vat_lac
+1: Có con vật giận chủ bỏ đi bốn ngày. Người chủ viết thư xin lỗi. Nó đọc xong mới về.
+2: Vật nuôi ở nông trại đó mỗi năm được nghỉ phép bốn ngày. Có con đi biển.
+@hang_gia
+1: Có tay bán hạt giống dỏm gặp người ta mời cơm, ăn xong khóc, về đổi nghề.
+2: Dân lừa đảo giờ né Heo May xa lắm. Không phải sợ bị bắt. Sợ được mời cơm.
+@khach_la
+1: Có ông vua cải trang tới Heo May xin trú mưa, được cho ngủ kho rơm. Ổng ngáy to quá nên lộ.
+2: Vua nào đi vi hành cũng phải ghé Heo May. Kho rơm ở đó đặt trước hai năm.
+@chai_thu
+1: Có người nhặt chai thư, trả lời, rồi thành ra nuôi được một cô bé với một ông đầu bếp.
+2: Thả chai xuống biển ở đâu thì nó cũng trôi về Heo May. Bưu điện kiện rồi mà thua.
+@sao_bang
+1: Trên đó sao rơi xuống người ta lượm về lót chuồng gà.
+2: Đêm nào Heo May cũng tối hơn chỗ khác một chút, vì có người lượm hết sao đem cất.
+@cau_vong
+1: Có người leo lên được một phần ba cái cầu vồng thì nó tan. Rớt trúng đống rơm, trong tay còn cầm khúc màu tím.
+2: Vải nhuộm ở Heo May đẹp là vì có người cắt được cầu vồng. Năm sau trời làm cầu vồng cao hơn.
+@mo_sap
+1: Có người chống cột mỏ bằng hai tay suốt một đêm. Sáng ra người ta tính cất nhà lên đó luôn.
+2: Trong núi có ông khổng lồ đứng đỡ trần. Hỏi mỏi không, ổng nói: đỡ giùm một lát thì được.
+@don_hang
+1: Nghe nói có người giao đủ một đơn hàng to tới mức tàu chìm mất một tấc.
+2: Có chiếc tàu chở đồ Heo May nặng quá, không đi được nữa. Giờ nó thành cái đảo. Người ta đang cãi nhau đặt tên.
+@gia_tang gia_rot
+1: Trên đó rau rớt giá thì người ta mời nhau ăn. Người ngoài vô ăn cũng không ai hỏi ở đâu tới.
+2: Có làng kia ăn riết một thứ rau mà hóa xanh. Khỏe lắm. Chỉ hơi khó tìm khi chơi trốn kiếm.
+@hai_nha
+1: Có hai ông giận nhau, có người đem rượu tới, uống tới chén thứ ba thì quên mất là ai giận ai.
+2: Rượu Heo May uống ba chén là huề. Hai nước kia đang đánh nhau, nghe nói có đặt mua rồi.
+@mat_chuong
+1: Có cái chuông đền bỏ nhà đi, người ta dán giấy năn nỉ nó mới về.
+2: Chuông ở đó khôn lắm. Tới giờ nó kêu. Không ai thức dậy là nó vô tận giường lay.
+@thuyen_mat
+1: Có người đốt lửa trên bãi cao tới mức ghe ở biển khác cũng quay đầu về.
+2: Đêm nào ngoài khơi thấy hai mặt trời thì một cái là của Heo May.
+@hong_xong.ruot hong_xong
+1: Có người một mình rượt sáu chục con dê. Bắt được hết. Bị húc có hai trăm lần.
+2: Nghe chuyện sáu trăm con dê chưa? Con nào cũng biết mở then. Có người nói chuyện với con đầu đàn, ký giấy hẳn hoi.
+@hong_ngua
+1: Có con ngựa bỏ cuộc đua, người ta phải cử con trâu chạy thay. Trâu về nhì.
+2: Ở Heo May trâu đua với ngựa. Trâu thắng. Tại ngựa đi hỏi đường.
+@hong_noi
+1: Hội làng nào mà nồi canh nứt đôi, ăn vẫn đủ. Nghe nói mỗi nửa nồi còn đầy hơn cả nồi.
+2: Có cái nồi canh bể làm đôi, mỗi nửa mọc lại thành một nồi. Giờ họ có tám nồi.
+@hong_den hong_phao
+1: Có đêm hội đèn tắt hết, người ta bắt đom đóm thắp lên, sáng tới mức gà gáy nhầm.
+2: Đom đóm vùng trên đó ăn lương làng. Có con làm tới tổ trưởng.
+@hong_gio
+1: Gió bốc mái bạt lên trời, có một ông già bay theo, vẫy tay chào từng nhà.
+2: Trưởng làng ở Heo May bay được. Có điều ổng chỉ bay lúc có gió, mà ổng không nhận.
+@hong_tuyet
+1: Người tuyết ở làng đó hắt hơi, xin khăn, rồi đứng dậy đi về nhà.
+2: Mùa đông trên đó người tuyết tự đắp nhau. Người thường đi ngang phải chào.
+@hong_ngu
+1: Có đứa nhỏ ngủ trong cái trống, người ta đánh trống nó tưởng tim nó đập.
+2: Muốn ngủ ngon thì lên Heo May. Có cái trống, chui vô là ngủ, tới mùa sau nở ra.
+@hong_thuyen
+1: Có ông nhà giàu trôi ra giữa sông, trả giá với người cứu mất nửa tiếng. Chốt được một xu.
+2: Giá cứu người ở Heo May là một xu. Có người nhảy xuống sông hoài vì thấy rẻ.
+@hong_trong hong_ca hong_tieng hong_ao hong_cai hong_giai hong_lua hong_neu
+1: Nghe nói hội làng trên đó cái gì cũng hư được, mà hư rồi thì lại vui hơn.
+2: Có làng nọ mỗi lần mở hội là phải cử người đi phá trước một thứ. Không có gì hư thì người ta không chịu về.
+@khach_quen thu_cu
+1: Chợ trên đó lạ lắm, người ta đi mua một quả trứng mà kể nhau nghe hết một đời.
+2: Đi chợ Heo May nhớ đem theo khăn tay. Mua gì cũng khóc. Mua hành là khóc hai lần.
+@ket
+1: Có người ở xa về cất lại nông trại cũ, làm tới mức cả làng ghi tên vô sổ.
+2: Sổ làng đó nghe nói có tên một người khổng lồ. Hỏi cao bao nhiêu thì người ta chỉ ra ruộng: cao bằng từ đây tới đó.

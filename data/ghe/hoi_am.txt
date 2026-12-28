@@ -1,0 +1,124 @@
+# Có bí mật, anh đừng mở: để dành nhận từng lá thư.
+#
+# Thứ mình gửi theo ghe rồi thì vài tuần sau có hồi âm. Lá nào cũng có gì kèm theo, không để người gửi mất trắng.
+#
+#   @mã | miền | gửi món gì thì được lá này (mã món, #nhóm hàng, #mon là món ăn nào cũng được, * là món gì cũng được) | điều kiện | kèm theo | chuyện của miền đi tới bước mấy
+#   kèm theo: x1.4 = hàng của miền ấy, tính ra gấp 1,4 lần giá món đã gửi; mã:số là món cụ thể.
+#   thu: chữ trong thư, {mon} là món đã gửi.   so: ghi vào sổ.
+#   Lá có bước thì tới trước. Mỗi miền phải có ít nhất một lá cho * không điều kiện.
+
+# ---- Xẻo Dừa: chợ nổi, ai cũng quen ai, thư viết như đang nói vọng từ ghe này sang ghe kia
+
+@xd_1 | xeo_dua | * | | x1.4 |
+thu: “Chào nông trại trên đó! Ông Bảy cột {mon} của bạn lên đầu sào, chèo một vòng chợ nổi. Mười bảy ghe chèo theo hỏi. Ổng không bán. Ổng nói: để coi chơi, coi khỏi tốn tiền.”
+@xd_2 | xeo_dua | * | | x1.35 |
+thu: “{Mon} tới nơi bình an. Ông Bảy thì không, ổng té xuống sông một lần. Lúc té ổng giơ {mon} lên khỏi mặt nước. Cả chợ vỗ tay.”
+@xd_3 | xeo_dua | * | | x1.4 |
+thu: “Tui là Ba Sớm, bán bánh ít. Ông Bảy đưa tui {mon} vì tui là người đầu tiên khen đẹp. Thiệt ra tui khen cái nón của ổng. Mà thôi, tui giữ.”
+@xd_rau1 | xeo_dua | #rau | | x1.5 keo_dua:1 |
+thu: “Đất trên đó trồng ra {mon} mà ngọt vậy, dưới này người ta không tin. Bà Chín đòi cắn thử, rồi bả nói chưa chắc, đòi cắn thêm. Giờ còn cái cuống. Gửi bạn cái cuống nè. À quên, cho heo ăn rồi.”
+@xd_rau2 | xeo_dua | bi_do dua_hau bap_cai | | x1.5 |
+thu: “{Mon} bự quá, thằng Cu Tí ôm nó nhảy xuống sông thử coi có nổi không. Nó nổi. Thằng Cu Tí cũng nổi. Từ bữa đó tụi nhỏ tập bơi bằng đồ của bạn.”
+@xd_an1 | xeo_dua | #mon | | x1.5 dua_xiem:2 |
+thu: “Tui nấu bún nước lèo ba chục năm ở chợ nổi này. Tui nếm {mon} của bạn xong, về ngồi ngó nồi nước lèo của tui một hồi. Sáng nay tui đổi cách nêm. Khách hỏi. Tui nói tại con nước.”
+@xd_an2 | xeo_dua | #an | | x1.4 |
+thu: “Ông Tư sửa máy với ông Sáu bán chiếu giận nhau từ hồi lụt. Bữa nay hai ông chia đôi {mon} của bạn, mỗi ông ăn một nửa, quay lưng lại với nhau mà ăn. Chưa huề. Mà ăn chung thì cũng coi như gần huề.”
+@xd_ca | xeo_dua | #ca | | x1.4 |
+thu: “Trời đất, gửi cá về cho dân sông nước! Cả xóm lại coi. Cá này là cá ở chỗ khác, nó ngó tụi tui lạ lắm. Tụi tui ngó lại nó cũng lạ.”
+@xd_vat | xeo_dua | #vat | | x1.4 |
+thu: “{Mon} của bạn làm con gà nhà bà Chín đứng hình. Nó đi vòng vòng ba bận rồi nằm lên trên. Chắc nó tưởng của nó. Tụi tui không dám lấy lại.”
+@xd_hoa | xeo_dua | #hoa | | x1.5 keo_dua:2 |
+thu: “Đám cưới con Lài đi bằng ghe. Ghe hoa thiếu có đúng một thứ, thì {mon} của bạn tới. Rước dâu ngang chợ, ai cũng hỏi hoa đâu đẹp vậy. Con Lài nói: bà con của em ở trên nguồn. Vậy bạn là bà con của nó rồi đó.”
+@xd_rung | xeo_dua | #rung | | x1.45 |
+thu: “Tụi nhỏ xứ này chưa thấy rừng bao giờ. Tui cho mỗi đứa ngửi {mon} một cái rồi nhắm mắt lại. Thằng Cu Tí nói nó nghe thấy tiếng chim. Nó xạo, mà tui cũng nghe.”
+@xd_quy | xeo_dua | #quy | | x1.3 |
+thu: “{Mon} mắc quá, không ai dám cầm. Bà Chín để trong hũ gạo, tối bà bắc ghế ngồi canh hũ gạo. Bà nhắn: gửi trả bạn đồ này, bà muốn ngủ.”
+
+# ---- Cù Lao Gió: gió, cát, nhà thưa người, thư cầm lên thấy có cát rơi ra
+
+@cl_1 | cu_lao | * | | x1.4 |
+thu: “Mở thư này ra coi chừng cát rơi. … Rơi rồi hả. {Mon} của bạn đặt giữa sân, cả xóm mười một nhà ra ngồi vòng quanh. Khơi kể chuyện nông trại bạn. Gió lớn quá, ai ngồi dưới gió thì nghe trước.”
+@cl_2 | cu_lao | * | | x1.35 |
+thu: “Thưa bạn, {mon} đã tới. Có điều gió giật mất tờ giấy gói, trên đó có tên bạn. Giờ tờ giấy đang ở ngoài biển. Nếu bữa nào có người lạ gọi đúng tên bạn thì đừng ngạc nhiên.”
+@cl_3 | cu_lao | * | | x1.4 |
+thu: “Trường học ngoài này có bốn học trò. Cô giáo lấy {mon} làm bài tập làm văn. Có đứa viết: “Đất liền là nơi người ta cho nhau đồ mà không cần giữ chặt.” Cô cho mười điểm.”
+@cl_rau1 | cu_lao | #rau | | x1.5 |
+thu: “Rau ngoài này lớn sát đất, sợ gió. Ba tôi sờ {mon} của bạn, nói: cái này lớn ở chỗ lặng gió, nó đứng thẳng lưng. Rồi ổng ngồi cầm hoài. Tôi nấu canh trễ một tiếng.”
+@cl_rau2 | cu_lao | dua_hau dua_leo bi_do | | x1.6 |
+thu: “Ba tôi gõ {mon}, áp tai nghe, gật đầu. Hỏi nghe gì, ổng nói: nghe nước. Chỗ người ta nước nhiều tới nỗi nó đi vô trong trái mà ở.”
+@cl_an | cu_lao | #an | | x1.5 |
+thu: “Ngoài này gió lùa, đồ ăn bưng ra tới sân là nguội. {Mon} của bạn tụi tôi ăn trong buồng, đóng hết cửa, thắp đèn. Lần đầu tiên cả xóm nghe thấy tiếng nhai của nhau.”
+@cl_ca | cu_lao | #ca | | x1.35 |
+thu: “Gửi cá ra đảo thì cũng như gửi gió ra cù lao. Mà ông già Bảy Mòi ăn xong nói: cá này nó buồn hơn cá mình. Không ai hiểu. Ông xin thêm miếng nữa để nghĩ cho ra.”
+@cl_vat | cu_lao | #vat | | x1.45 |
+thu: “{Mon} của bạn cho bé Thưa, mới đẻ hai tháng. Nó là đứa nhỏ đầu tiên ngoài này sau chín năm. Cả xóm mười một nhà, tối tối thay nhau hát cho nó nghe. Giọng ai cũng dở. Nó ngủ được là hay.”
+@cl_hoa | cu_lao | #hoa | | x1.6 |
+thu: “Hoa mà ra tới đây còn nguyên cánh! Chị Khơi ngồi ôm nó suốt ba ngày hai đêm, lấy lưng che gió. Tụi tôi cắm vô ly, để trong tủ kính. Có người gõ cửa xin vô nhìn. Có người vô nhìn hai lần.”
+@cl_rung | cu_lao | #rung | | x1.45 |
+thu: “Cù lao có đúng một cái cây, mà nó nằm. Gió thổi từ hồi nó còn nhỏ nên nó mọc nằm luôn. Tụi tôi để {mon} dưới gốc nó. Cho nó biết ngoài kia cây người ta mọc đứng.”
+@cl_quy | cu_lao | #quy | | x1.35 |
+thu: “{Mon} đẹp. Mà ngoài này không ai có dịp nào để đeo, để bày. Bà Mòi cột nó lên khung cửa sổ. Nắng vô một cái là cả nhà có đốm sáng chạy. Con mèo rượt ba ngày nay chưa bắt được.”
+
+# ---- Phố Đèn: thư bà Bấc, chữ ngay ngắn, viết ban đêm
+
+@pd_b2 | pho_den | * | -buoc:pho_den:2 | x1.4 | 2
+thu: “Bà bày {mon} ngoài ô cửa, ghi giấy: của Heo May. Có ông khách đứng nhìn từ chiều tới tối. Rồi ông ấy vào, không hỏi giá, hỏi: căn số chín còn cho thuê không. Đêm nay phố có hai mươi bốn ngọn. Bấc.”
+@pd_b3 | pho_den | * | buoc:pho_den:2 -buoc:pho_den:3 | x1.45 | 3
+thu: “Căn số chín mở quán trà. Khách hỏi trà gì mà thơm, ông chủ đáp: trà thường thôi, tại cái phố. Thêm ba nhà mở cửa. Hai mươi tám ngọn. Cậu thợ vẽ của bà dạo này lạ, đèn nào cũng vẽ thêm một tàu lá dừa. Bấc.”
+@pd_b4 | pho_den | * | buoc:pho_den:3 -buoc:pho_den:4 | x1.5 huong_tram:1 | 4
+thu: “Ba mươi lăm ngọn, cháu ạ. {Mon} của cháu bà không bán, để làm mồi cho người ta dừng chân. Bà hỏi cậu thợ quê ở đâu. Cậu ấy bảo: ở trên sông. Sông nào thì cậu ấy không nói, cứ cúi xuống vẽ lá dừa. Bấc.”
+@pd_b5 | pho_den | * | buoc:pho_den:4 -buoc:pho_den:5 | x1.5 den_long_lua:1 | 5
+thu: “Đêm qua bà đếm ba lần. Lần nào cũng ra bốn mươi mốt. Bà đếm to lên, mấy nhà thò đầu ra cửa đếm theo. Có chiếc thuyền ngoài khơi tắt đèn của nó đi, để nhìn phố cho rõ. Bấc.”
+so: Phố Đèn lại đủ bốn mươi mốt ngọn. Bà Bấc nói: có phần của mấy món mình gửi.
+@pd_1 | pho_den | * | | x1.4 |
+thu: “{Mon} của cháu, bà để cạnh ngọn đèn góc phố. Có hai người yêu nhau hẹn nhau ở đó: chỗ có {mon}. Hôm bà cất vào lau bụi, họ lạc nhau mất nửa buổi. Bà phải bày ra lại. Bấc.”
+@pd_2 | pho_den | * | | x1.35 |
+thu: “Bà có ông khách ba mươi năm nay chỉ xem chứ chưa mua gì. Hôm nay ông ấy mua {mon}. Bà gói tay run. Ông ấy cũng run. Bấc.”
+@pd_an | pho_den | #an | | x1.5 |
+thu: “{Mon} bày ngoài ô cửa không được hai tiếng. Mùi nó đi trước, người theo sau. Bà bán cho người thứ nhất, còn mười bốn người kia thì bà bán tim đèn. Bấc.”
+@pd_rau | pho_den | #rau | | x1.4 |
+thu: “Phố bà xưa nay đẹp mà không có gì để ăn. {Mon} của cháu nằm giữa đèn lồng, ai cũng tưởng đồ giấy. Có người bóp thử. Người ấy phải mua. Bấc.”
+@pd_hoa | pho_den | #hoa | | x1.5 |
+thu: “Hoa của cháu, bà treo ngược cho khô, rồi bồi vào giấy đèn. Đêm thắp lên, trên tường có bóng một khu vườn. Mấy đứa nhỏ đòi bứt. Bấc.”
+@pd_quy | pho_den | #quy | | x1.6 huong_tram:1 |
+thu: “Bà xem {mon} dưới ba thứ ánh sáng: nến, đèn dầu, và trăng. Đẹp nhất dưới trăng. Bà bán cho người chịu đợi tới rằm. Bấc.”
+@pd_vat | pho_den | #vat | | x1.4 |
+thu: “{Mon} của cháu bà đổi được một câu chuyện, một tô cháo, với món này. Câu chuyện thì dài, để gặp bà kể. Tô cháo bà ăn rồi. Bấc.”
+@pd_ca | pho_den | #ca | | x1.35 |
+thu: “Cả đời bà bán đồ để nhìn. Lần này bà bán {mon}, mèo cả phố xếp hàng trước khách. Bà bán cho con đầu tiên. Nó trả bằng cách ở lại. Giờ bà có mèo. Bấc.”
+@pd_rung | pho_den | #rung | | x1.45 |
+thu: “Người phố nhìn {mon} rồi hỏi: cái này để làm gì. Bà bảo: để nhớ là ngoài phố còn có rừng. Một ông mua liền ba lần, vì cứ về tới nhà lại quên. Bấc.”
+
+# ---- Bản Mây: thư không tem, cột bằng dây rừng, sáng ra thấy nằm trước cửa
+
+@bm_1 | ban_may | * | | x1.4 |
+thu: “Con là Cuội. Bà ngoại coi {mon} bằng tay, coi lâu lắm. Bà nói: người trồng cái này có cái bụng thong thả. Con hỏi sao bà biết. Bà nói tại nó tròn.”
+@bm_2 | ban_may | * | | x1.35 |
+thu: “Con để {mon} của chú lên cục đá cao nhất để ai đi ngang cũng thấy. Sáng ra có sương đọng lên. Con đếm được bốn mươi hai giọt. Con đếm hai lần, vì chú gửi có một cái mà.”
+@bm_3 | ban_may | * | | x1.4 |
+thu: “Bản con có bốn nhà. Con chạy đi khoe {mon} nhà nào cũng tới. Xong rồi con chạy đi khoe lại lần nữa, vì nhà thứ nhất coi chưa kỹ.”
+@bm_rau | ban_may | #rau | | x1.5 |
+thu: “Trên này đất dốc, trồng cái gì nó cũng lăn xuống nhà ông Pịt. {Mon} của chú không lăn. Bà ngoại nói: chắc nó biết mình là khách.”
+@bm_an | ban_may | #an | | x1.5 |
+thu: “Tụi con chia {mon} làm chín phần. Có tám người. Phần thứ chín để cho người đi lạc. Sáng ra phần thứ chín hết rồi. Vậy là đêm qua có người đi lạc no bụng.”
+@bm_ca | ban_may | #ca | | x1.45 |
+thu: “Con chưa thấy con này bao giờ. Ông Pịt nói nó sống dưới biển, biển là cái suối mà không thấy bờ bên kia. Con hỏi vậy sao biết có bờ bên kia. Ông Pịt nín luôn tới giờ.”
+@bm_vat | ban_may | #vat | | x1.4 |
+thu: “Con dê nhà con ngửi {mon} của chú rồi kêu lên một tiếng. Bà ngoại nói nó hỏi thăm. Con kêu lại giùm chú rồi. Con kêu giống lắm.”
+@bm_hoa | ban_may | #hoa | | x1.6 |
+thu: “Hoa của chú con cài lên tóc bà ngoại. Bà nói già rồi cài chi. Mà tới tối bà không gỡ. Sáng ra bà cũng không gỡ.”
+@bm_rung | ban_may | #rung | | x1.4 |
+thu: “Chú gửi đồ rừng lên cho người ở rừng hả? Bà ngoại cười rung cả cái giường. Bà nói lâu lắm mới có người thương mình mà thương trật vậy.”
+@bm_quy | ban_may | #quy | | x1.35 |
+thu: “{Mon} sáng quá, con để trên đường đèo cho người đi đêm. Có con đom đóm bay tới đậu kế bên, sáng thi. Tới khuya nó mệt nó đi về.”
+
+# ---- Phương Lạ: thư viết bằng thứ tiếng ấy, dưới có vẽ hình cho dễ hiểu
+
+@tl_1 | tau_la | * | | x1.5 |
+thu: “Loma! Suri, suri! {Mon}… rimo!” Bên dưới vẽ một người cầm {mon}, đứng trên mũi tàu, miệng cười rộng hơn mặt.
+@tl_2 | tau_la | * | | x1.45 |
+thu: “Loma! Mi kela {mon}. Bara ne kela {mon}!” Kèm theo hình vẽ con cá có cánh đang khóc. Chắc nó cũng muốn một phần.
+@tl_3 | tau_la | #an #rau | | x1.6 |
+thu: “Rimo. Rimo. Rimo.” Chữ thứ ba bị nhòe, có dính một vệt gì đó. Đưa lên ngửi thì đúng là {mon}.
+@tl_4 | tau_la | #hoa #quy | | x1.5 |
+thu: “Astri sa pami!” Bên dưới vẽ một bàn tay xòe ra, giữa lòng bàn tay là {mon}, có tia sáng tỏa ra xung quanh.

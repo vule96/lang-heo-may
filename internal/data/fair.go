@@ -89,7 +89,10 @@ func (d *DB) fairs() error {
 			return err
 		}
 	}
-	return d.bazaar()
+	if err := d.bazaar(); err != nil {
+		return err
+	}
+	return d.voyages()
 }
 
 // blocks reads a file of head lines, "@one | two | three", each with lines under it.

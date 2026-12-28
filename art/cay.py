@@ -165,6 +165,25 @@ cay_(
     "pPO",
     {"p": "l", "P": "g", "O": "#2f7a48"},
 )
+cay_(  # its cousin from the sands: pale gold, with orange bands
+    "dua_cat",
+    """
+..gg........gg..
+.glgD.gggg.glgD.
+.DgGDPpOOpPDGgD.
+..DDOpODOpODDD..
+...DpODPpDOPD...
+..DpODPpODPpOD..
+..DPDOpODPpODD..
+..DpODPpODPODD..
+..DPDOpODPpODD..
+...DODPpODPOD...
+....DDOPODDD....
+......DDDD......
+""",
+    "pPO",
+    {"p": "#fff0b0", "P": "#f8cc5c", "O": "#dc8c34"},
+)
 cay_(
     "ca_tim",
     """
@@ -587,6 +606,28 @@ cay_(
 .....DDDD.......
 """,
     "uUVy",
+)
+cay_(  # bells that hang from a stem, three colours on one plant
+    "hoa_chuong",
+    """
+.......gg.......
+....ggggDgg.....
+...gDDgDDDDgg...
+..gDrrDDuuDDgD..
+...rRRrDuUUuDg..
+...rRRrDuUUu.gD.
+..rRRRRruUUUUuD.
+..rwRwRruwUwUuyy
+..D.D.gD.D..DyYy
+.....DgD....yYYy
+.....DgD....ywYw
+.gg..DgD..gg.y..
+glgD.DgD.glgD...
+.DgGDDgDDgGD....
+..DDDGgGDDD.....
+....DDDDDD......
+""",
+    "rRuUyYw",
 )
 cay_(
     "co",

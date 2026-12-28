@@ -460,7 +460,7 @@ func (w *World) today(p *data.Person) []data.Stop {
 	wife := w.S.AtHome() && w.S.Wife.ID == p.ID
 	wed := wife || w.S.Spouse(p.ID) != ""
 	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow(),
-		"vo": wife, "cuoi": wed && !wife}
+		"vo": wife, "cuoi": wed && !wife, "o_lai": w.S.Fits("o_lai:" + p.ID)}
 	if wife && w.S.Wife.Due > 0 && w.S.Wife.Due-w.S.Day < 20 { // near her time she stays at home
 		now["mua"] = true
 	}
@@ -498,6 +498,9 @@ func (w *World) today(p *data.Person) []data.Stop {
 	}
 	if l := w.builders(p.ID); l != nil && w.S.Weekday() != 2 {
 		best = lay(best, l, p.Home)
+	}
+	if l := w.visiting(p); l != nil {
+		best = l
 	}
 	for _, l := range [2][]data.Stop{w.trading(p), w.outing(p)} { // the market first, then a feast somewhere else
 		if l == nil {
