@@ -277,21 +277,27 @@ type DB struct {
 	Tricks    []Trick
 	Residents []Resident
 
-	Cuts    map[string][]string // little scenes by name
-	Tales   []*Tale
-	Couples []Couple
-	FavourL []*Favour
-	Favour  map[string]*Favour
-	Publics []*Public
-	Chores  []*Chore
-	Feasts  []*Feast
-	Riddles []Riddle
-	OmenL   []*Omen
-	Omen    map[string]*Omen
-	Caches  []Cache
-	Sides   []*Side
-	Ends    []*End
-	Leaves  []*Leaf
+	Cuts     map[string][]string // little scenes by name
+	Tales    []*Tale
+	Couples  []Couple
+	FavourL  []*Favour
+	Favour   map[string]*Favour
+	Publics  []*Public
+	Chores   []*Chore
+	Feasts   []*Feast
+	Specials []*Feast // that the village holds once, when it has a reason
+	Theme    map[string]*Theme
+	ThemeL   []*Theme
+	Visitors []*Visitor
+	Mishaps  []*Mishap
+	Echoes   []Echo
+	Riddles  []Riddle
+	OmenL    []*Omen
+	Omen     map[string]*Omen
+	Caches   []Cache
+	Sides    []*Side
+	Ends     []*End
+	Leaves   []*Leaf
 
 	Pics map[string][4]int // where every picture lies in the atlas: x, y, width, height
 }
@@ -540,6 +546,7 @@ func (d *DB) check() error {
 	d.checkHerd(add)
 	d.checkStory(add)
 	d.checkFeasts(add)
+	d.checkFairs(add)
 	d.checkOmens(add)
 	d.checkMeet(add)
 	for id, m := range d.Maps {

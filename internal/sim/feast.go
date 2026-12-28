@@ -11,16 +11,6 @@ type Escort struct {
 	Kept bool // they have met there
 }
 
-// FeastOn is the feast of a day, nil when there is none.
-func (s *State) FeastOn(day int) *data.Feast {
-	for _, f := range s.db.Feasts {
-		if f.Season == day/DaysInSeason%4 && f.Date == day%DaysInSeason+1 {
-			return f
-		}
-	}
-	return nil
-}
-
 func (s *State) Feast() *data.Feast { return s.FeastOn(s.Day) }
 
 // Feasting is the feast that is going on at this hour.

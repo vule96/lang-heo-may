@@ -3,6 +3,7 @@ package data
 import (
 	"fmt"
 	"io/fs"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -31,7 +32,14 @@ type Feast struct {
 	Next         Line
 	Last         Line
 	After        Line
-	Lines        []Line // tag 0 = who says it: a person, or tre, lon, gia
+	Lines        []Line   // tag 0 = who says it: a person, or tre, lon, gia
+	When         []string // of one that is not in the calendar: what must have happened
+
+	// of this year, see fair.go
+	Theme   *Theme
+	Visitor *Visitor
+	Knobs   map[string]string
+	Talk    []Line // before the day. Tag 0 = who
 }
 
 // Tune is the music of the feast.
@@ -133,7 +141,18 @@ func (d *DB) feasts() error {
 	if err := d.riddles(); err != nil {
 		return err
 	}
-	b, err := fs.ReadFile(d.FS, "data/le_hoi.txt")
+	if err := d.readFeasts("le_hoi.txt", &d.Feasts); err != nil {
+		return err
+	}
+	if err := d.readFeasts("hoi_them.txt", &d.Specials); err != nil {
+		return err
+	}
+	return d.fairs()
+}
+
+// readFeasts reads those of the calendar, or those that the village holds for a reason: these have conditions for a date.
+func (d *DB) readFeasts(file string, into *[]*Feast) error {
+	b, err := fs.ReadFile(d.FS, "data/"+file)
 	if err != nil {
 		return err
 	}
@@ -142,7 +161,7 @@ func (d *DB) feasts() error {
 		if l = strings.TrimSpace(l); l == "" || l[0] == '#' {
 			continue
 		}
-		bad := func(e any) error { return fmt.Errorf("le_hoi.txt:%d: %v: %s", n+1, e, l) }
+		bad := func(e any) error { return fmt.Errorf("%s:%d: %v: %s", file, n+1, e, l) }
 		if l[0] == '@' {
 			q := strings.Split(l[1:], "|")
 			for i := range q {
@@ -152,10 +171,14 @@ func (d *DB) feasts() error {
 				return bad("needs ten columns")
 			}
 			f = &Feast{ID: q[0], Name: q[2], Icon: q[3], Map: q[4], Host: q[7], Game: q[8], Pair: q[9] == "doi"}
-			se, day, _ := strings.Cut(q[1], " ")
-			f.Season = index(SeasonID[:], se)
-			if f.Date, err = strconv.Atoi(day); err != nil || f.Season < 0 {
-				return bad("when?")
+			if into == &d.Specials {
+				f.When, f.Season = strings.Fields(q[1]), -1
+			} else {
+				se, day, _ := strings.Cut(q[1], " ")
+				f.Season = index(SeasonID[:], se)
+				if f.Date, err = strconv.Atoi(day); err != nil || f.Season < 0 {
+					return bad("when?")
+				}
 			}
 			if f.X, f.Y, err = pair(strings.Replace(q[5], " ", ",", 1)); err != nil {
 				return bad(err)
@@ -167,7 +190,7 @@ func (d *DB) feasts() error {
 			if f.To, err = clock(z); err != nil {
 				return bad(err)
 			}
-			d.Feasts = append(d.Feasts, f)
+			*into = append(*into, f)
 			continue
 		}
 		if f == nil {
@@ -254,7 +277,7 @@ func index(l []string, s string) int {
 
 // checkFeasts finds feasts that name things, places or pictures that do not exist.
 func (d *DB) checkFeasts(add func(string, ...any)) {
-	for _, f := range d.Feasts {
+	for _, f := range slices.Concat(d.Feasts, d.Specials) {
 		if d.Maps[f.Map] == nil || d.People[f.Host] == nil || len(f.Open) == 0 || f.After.Text == "" || f.News == "" || f.Shape == "" {
 			add("feast %s is not complete", f.ID)
 		}

@@ -106,6 +106,8 @@ type State struct {
 	Flocks  map[string][]*Beast `json:",omitempty"` // the neighbours' animals
 	Litters []*Litter           `json:",omitempty"` // of theirs and the player's own
 	Dig     *Treasure           `json:",omitempty"`
+	Fairs   map[string]*Fair    `json:",omitempty"` // the feasts of this year and of the last one
+	held    map[string]*data.Feast
 	floors  map[string]*Floor
 
 	db *data.DB
@@ -186,6 +188,7 @@ func (s *State) Attach(db *data.DB) {
 		}
 	}
 	s.recall()
+	s.fairs()
 	s.Version = Version
 }
 
@@ -721,6 +724,7 @@ func (s *State) Sleep(faint bool) {
 	s.Day++
 	r := s.Rand()
 	s.night(r)
+	s.fairs()
 	s.Min = Morning
 	if s.Wet() {
 		s.Count["uot"] = s.Day // it rained yesterday

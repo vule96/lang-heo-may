@@ -207,6 +207,13 @@ func (s *State) Fits(words ...string) bool {
 			yes = s.Has(id) >= m
 		case "dem":
 			yes = s.Count[arg] > 0
+		case "vua": // it stands in the diary, and not longer than a year
+			yes = slices.ContainsFunc(s.Diary, func(e Entry) bool {
+				what, _, _ := strings.Cut(e.ID, ".")
+				return (e.ID == arg || what == arg) && s.Day-e.Day <= YearDays
+			})
+		case "moi_xong": // a public work of the last days
+			yes = s.Recent("lang:"+arg, 5)
 		case "vo_la":
 			yes = s.Wife != nil && s.Wife.ID == arg
 		case "con_tuoi": // there is a child of so many days

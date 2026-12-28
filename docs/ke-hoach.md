@@ -100,19 +100,31 @@ Màu lông nằm trong dòng giống của cả làng. Thư ông Nghé trong mù
 
 ### 2. Hội mỗi năm một khác
 
-- **Bây giờ:** hội hát xoay ba bài. Rối nước năm nào cũng chú Tễu và con rồng. Lời mở hội, luật thi không đổi.
-- **Mở rộng:** cả hai mươi hội đều biến đổi, nhờ ghép bốn thứ lại với nhau:
-  - **Đề:** năm nay thi gì, diễn tích gì, hát bài gì.
-  - **Khách:** ai lạ tới dự, đối thủ nào xuất hiện.
-  - **Trục trặc:** có chuyện hỏng giữa hội, mình giúp hay đứng xem đều được.
-  - **Dư âm:** chuyện hội năm ngoái được nhắc lại, thắng thua có người còn cay.
-  - Vài đề, vài khách, vài trục trặc đã ra hàng chục hội khác nhau cho mỗi ngày hội.
-- **Hội kể chuyện thật:** tích rối và bài hát năm nay lấy từ chuyện vừa xảy ra trong làng, có cả chuyện của chính mình. Bão quật, đám cưới, con bê lạ đều có thể lên sân khấu.
-- **Hội tự phát:** được mùa lớn, cầu mới, đám cưới to thì làng bày thêm một hội không có trong lịch, và có khi không bao giờ lặp lại.
-- **Dẫn dắt (đề xuất):** người lo hội than thở, bàn tán trước đó mấy ngày, vì việc của chính họ. Ông Rối than con rồng mục đuôi, Tò với He đi khoe trước. Đề thi báo trước ít nhất ba ngày và luôn làm được bằng thứ mình có thể có.
-- **Dùng lại:** `data/le_hoi.txt`, `scene/feast.go`, `scene/puppets.go`, `scene/beats.go`, `scene/judge.go`; điều kiện như trong `data/bat_ngo`.
-- **Phải làm mới:** cho `le_hoi.txt` ghi nhiều bộ lời, đề, khách theo điều kiện; máy ghép chuyện thật vào khuôn tích rối, lời hát.
-- **Coi chừng:** hội nào cũng có trục trặc thì hết bất ngờ. Có năm phải yên bình.
+**Thiết kế ngày 28/12/2026, Claude tự quyết theo lời anh giao.** Đang làm.
+
+Năm đầu hội diễn ra như cũ để người chơi làm quen. Từ năm hai, trước mỗi hội sáu ngày người lo hội chốt xem năm nay làm gì, và làng bắt đầu bàn tán. Một kỳ hội ghép từ bốn thứ:
+
+- **Đề:** hội nào cũng có vài đề, đổi luật chơi thật chứ không chỉ đổi lời: gói bánh bịt mắt, cấy lùi, bơi ngược sóng, thi bò mẹ bò con, nấu theo món được giao, câu nhiều loài nhất. Không trùng năm ngoái, đề chưa gặp thì tới trước. Có đề chỉ mở khi trong làng hay trong nông trại có chuyện hợp với nó.
+- **Khách:** chừng ba hội thì một hội có người lạ, đi vì việc của họ: gánh hát lưu diễn, người chụp ảnh dạo, tay đua đi tìm đối thủ, giám khảo khó tính. Khách nhớ mình, lần sau tới nói chuyện lần trước.
+- **Trục trặc:** chừng năm hội một lần, không bao giờ hai hội liền nhau. Hỏng giữa chừng, mình xắn tay vào hay đứng xem đều được, cách nào làng cũng nhớ.
+- **Dư âm:** năm sau người ta nhắc: ai thắng, ai còn cay, chuyện hỏng hôm đó giờ sửa ra sao.
+
+**Hội kể chuyện thật:** tích rối nước và bài hát lấy từ chuyện vừa xảy ra trong làng, kể thành lời theo từng điệu múa, từng câu hát. Năm nào làng yên thì diễn tích xưa.
+
+**Hội tự phát:** dựng xong một công trình, được mùa lớn, qua một cơn hoạn nạn thì làng bày thêm một hội ngoài lịch, báo trước bốn ngày, mỗi hội chỉ có một lần trong đời.
+
+Sáu câu:
+
+1. Làng quê nào cũng vậy: hội năm nào cũng bàn đổi trò, có khách xa, có thứ hỏng đúng lúc cần.
+2. Người lo hội đem tới, vì việc của chính họ: con rồng mục đuôi thì ông Rối phải đổi tích, bà Hòa chê năm ngoái gói bánh dễ quá.
+3. Sáu ngày trước đã nghe bàn tán, bảng tin và ti vi báo đề. Đề thi luôn làm được bằng thứ mình có thể có.
+4. Không đi hội cũng không mất gì. Hội vẫn diễn ra.
+5. Năm sau làng nhắc lại; chuyện hỏng hóc được nhắc mười hai ngày; tích rối, bài hát lại lấy chuyện của làng.
+6. Dùng lại lễ hội, bảng tin, ti vi, lời thoại, cách viết cảnh của chuyện bất ngờ. Không thêm bảng mới; tờ lịch thêm một dòng nhắc năm ngoái.
+
+**Chỗ ở:** lời và số trong `data/hoi/*.txt`, thêm một đề là thêm vài dòng. Một kỳ hội là `State.Fairs`; `FeastOn` trả về hội đã ghép sẵn nên các trò cũ không phải biết gì.
+**Chừa chỗ nối:** con vật lạ (ý 1) lên hội thành đề và tích rối; chợ, ghe (ý 3, 4) mang khách tới.
+**Coi chừng:** hội nào cũng có trục trặc thì hết bất ngờ, phải có năm yên bình. Tích và trục trặc cụ thể thì giữ kín, không kể trong chat hay lời giới thiệu.
 
 ### 3. Chợ phiên lớn theo mình
 

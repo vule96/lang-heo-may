@@ -1,0 +1,625 @@
+# Hội mỗi năm một khác: đề của từng năm. Năm đầu hội nào cũng như cũ (data/le_hoi.txt); từ năm hai, sáu ngày trước hội
+# game chọn một đề hợp điều kiện, đề chưa gặp thì tới trước, không trùng năm ngoái. Thêm một đề là thêm một đoạn:
+#
+#   @hội.đề | điều kiện | nút chỉnh của trò chơi
+#
+#   điều kiện: như data/bat_ngo/troi_dat.txt, thêm vua:mo_sap (chuyện ấy mới xảy ra trong vòng một năm).
+#   nút chỉnh: tên=số, viết trơ là 1. tro=... đổi hẳn sang trò khác. Trò nào có nút gì thì xem đầu internal/scene/fair.go.
+#   ten: hiện dưới tên hội và trên lịch.
+#   tin mo moi luat nhat nhi thua roi: thay lời cùng tên trong le_hoi.txt; không viết thì giữ lời cũ.
+#   giai 1|2|3: thưởng riêng của đề.
+#   ban ai: người ấy nói trong sáu ngày trước hội.   loi ai|tre|lon|gia: nói thêm ở hội.
+#   Tích rối ở roi.txt, bài hát ở hat.txt, khách ở khach.txt, trục trặc ở truc_trac.txt, lời nhắc năm ngoái ở du_am.txt.
+
+# ---------------------------------------------------------------- Năm mới, gói bánh chưng
+
+@nam_moi.nho | | nho
+ten: Gói bánh bằng trí nhớ
+tin: Mùng một Tết cả làng ra sân đình, từ tám giờ sáng. Năm nay bà Hòa bắt gói bánh bằng trí nhớ: nhìn một lượt rồi che.
+mo: ~cuoi Năm mới rồi! Chúc cả làng mạnh khỏe, lúa đầy bồ, gà đầy sân!
+mo: Mấy năm nay đứa nào gói xong cũng khoe khéo. Khéo tay hay khéo nhìn thì hôm nay biết. Bà che hết lại.
+moi: Thử gói bằng trí nhớ không cháu? Bà cho nhìn một lượt rồi che. Bà cũng bị che, mà bà che nửa con mắt thôi.
+luat: Nhìn kỹ tám bước, một lát là bị che. Bấm sai thì được nhìn lại một lần.
+nhat: ~ngac Che mắt mà còn nhanh hơn bà! Bà ghi vào sổ đây. Ghi bằng mực đậm.
+ban nep: Bà Hòa bắt gói bánh bằng trí nhớ đó anh. Em tập tối qua. Mở ra thấy có cái khăn lau bàn bên trong.
+ban ong_thuan: Bà nhà ông tập bịt mắt gói bánh ba hôm nay. Ông mất một chiếc dép. Ông không dám hỏi.
+loi nhep: Em có ti hí đâu! Em nháy mắt thôi! Nháy hơi lâu thôi!
+loi te: Con Nếp gói nhầm cái khăn tay của em vào bánh. Ai ăn trúng thì trả em nha.
+
+@nam_moi.ti_hon | | lop=4
+ten: Bánh chưng tí hon
+tin: Mùng một Tết cả làng ra sân đình, từ tám giờ sáng. Năm nay thi gói bánh chưng tí hon cho trẻ con, bốn bước một cái.
+mo: ~cuoi Năm mới rồi! Trẻ con lại đây bà đếm đầu nào. Đủ cả. Đứa nào cũng dài thêm một gang.
+mo: Bánh to tụi nhỏ ăn không hết, bỏ dở là bà xót. Năm nay bà gói cái nào cũng nhỏ bằng bao diêm.
+moi: Gói bánh tí hon với bà không cháu? Mỗi đứa trong làng phải có hai cái. Tính ra là nhiều lắm đấy.
+luat: Bánh nhỏ chỉ có bốn bước. Ai gói được nhiều cái hơn thì thắng.
+nhat: ~ngac Trời, nhỏ xíu mà cái nào cũng vuông! Tụi nhỏ xếp hàng rồi kìa, cháu phát đi.
+ban vai_: Bà Hòa nói Tết này có bánh nhỏ bằng bàn tay em! Em có hai bàn tay. Vậy là hai cái!
+ban ba_hoa: Tết này bà gói bánh cho tụi nhỏ, cái nào cũng tí xíu. Tay cháu to, tập trước đi là vừa.
+loi ri: Em xếp bánh thành cái nhà. Nhà có bốn phòng. Chị Nhép ăn mất cái bếp rồi.
+loi be_: Một miếng là hết một cái! Em ăn chín cái rồi mà vẫn tính là ăn ít!
+
+@nam_moi.khong_lo | | chung=88
+ten: Cái bánh khổng lồ
+tin: Mùng một Tết cả làng ra sân đình, từ tám giờ sáng. Năm nay gói chung một cái bánh chưng to bằng cái chiếu, cần nhiều tay.
+mo: ~cuoi Năm mới rồi! Năm nay khỏi thi với ai. Cả làng gói chung một cái, to bằng cái chiếu!
+mo: Nồi thì chú Ba Nồi đem hàn lại hai lần. Gạo thì mỗi nhà một đấu. Giờ chỉ thiếu tay người thôi.
+moi: Cháu vào gói một góc với bà không? Phải xong trước khi nồi nước sôi.
+luat: Làm đúng thứ tự hiện trên lá. Bánh đầy trước khi hết giờ là cả làng thắng.
+nhat: ~cuoi Đầy rồi! Buộc lạt đi! Cái này bốn người khiêng, mà ăn thì ăn tới rằm.
+nhi: ~vui Thiếu một góc. Thôi, góc ấy để dành, sang năm mình còn có chỗ mà cố.
+thua: Nước sôi mất rồi. Bà gập lá lại cho nó ra hình thoi. Bánh hình thoi thì ăn cũng no.
+roi: Nồi bánh phải nấu hai ngày. Ai đi ngang thì thả giúp bà que củi.
+ban chu_noi: Chú hàn cái nồi cho bà Hòa. Nồi to tới mức chú ngồi vào trong mà hàn. Vợ chú gọi cơm, chú nghe vọng như trong hang.
+ban ong_hao: Mỗi nhà góp một đấu gạo cho cái bánh lớn. Ông góp rồi. Ông đong bằng cái đấu của ông. Đấu của ông hơi nhỏ.
+loi kien: Cái khuôn này tôi đóng. Bốn góc đều chín mươi độ. …Bánh thì tròn dần. Tôi cũng không hiểu.
+loi gu: Em chui lọt vô cái khuôn luôn! Chú Ba Nồi kêu em ra vì sắp đổ gạo!
+
+# ---------------------------------------------------------------- Hội xuống đồng
+
+@xuong_dong.lui | | lui
+ten: Cấy lùi đúng lối
+tin: Mùng tám cả làng xuống đồng ở Xóm Trên, từ tám giờ. Năm nay ông Nghé bắt thi cấy lùi, đúng lối các cụ.
+mo: Từ từ… Mấy năm rồi đứa nào cũng cấy tiến, vừa cắm xong là giẫm lên. Mạ nó khóc, ông nghe thấy.
+mo: Các cụ xưa đi lùi. Năm nay mình làm lại cho đúng. Ai ngã ngửa thì đứng dậy, ruộng mềm lắm.
+moi: Cấy lùi không cháu? Đi lùi thì tay với chân ngược nhau đấy. Ông ngã ba lần rồi.
+luat: Đi lùi nên cái gì cũng ngược: mũi tên chỉ trái thì bấm phải, chỉ lên thì bấm xuống.
+nhat: ~ngac Lùi mà nhanh hơn người ta tiến. Hồi trẻ ông cũng thế. À không, hồi trẻ ông ngã.
+ban be_: Ông nội bắt cả nhà đi lùi từ hôm qua cho quen. Em đi lùi vô chuồng bò. Bò cũng ngạc nhiên lắm.
+ban ong_nghe: Từ từ rồi tới hội xuống đồng. Năm nay ông cho thi cấy lùi. Cháu tập đi lùi dần đi, coi chừng bậc cửa.
+loi buoi: ~cuoi Em lùi thẳng xuống mương luôn! Mà mương mát lắm!
+loi truc: Đi lùi thì nhìn được chỗ mình vừa làm. Em thấy hay, mà ông nội bảo cứ cấy đi đã.
+
+@xuong_dong.ho | | ho
+ten: Cấy theo câu hò
+tin: Mùng tám cả làng xuống đồng ở Xóm Trên, từ tám giờ. Năm nay cấy theo câu hò, ai cắm trúng nhịp trống thì được hai cây một lần.
+mo: Từ từ… Năm nay có bà Đong đứng trên bờ cất câu hò. Bà hò từ sáng tới giờ, chưa ai xuống ruộng.
+mo: ~vui Nghe trống mà cắm. Đúng nhịp thì tay này gọi tay kia, một lần được hai cây.
+moi: Xuống ruộng nghe hò không cháu? Bốn người một thửa. Tai nghe, tay cắm.
+luat: Bấm đúng mũi tên ngay lúc trống gõ thì cắm được hai cây. Lệch nhịp thì được một.
+ban ba_dong: Bà tập hò cho hội xuống đồng đó con. Bà hò trong tiệm, khách đứng nghe rồi quên mua. Lỗ vốn, mà vui.
+ban truc: Năm nay cấy có câu hò. Em thổi sáo theo mà bà Đong đổi câu hoài, em chạy theo hụt hơi.
+loi ba_dong: Hò… ơ… Ai xuống ruộng sâu, nhớ mang theo cái bụng đói, lên bờ có cơm! Thấy bà hay chưa?
+loi co_hong: Bả hò hay thiệt. Mà bả hò tới món nào là cô đói món đó.
+
+@xuong_dong.vit | | vit
+ten: Đàn vịt xuống đồng
+tin: Mùng tám cả làng xuống đồng ở Xóm Trên, từ tám giờ. Coi chừng: đàn vịt nhà cô Mơ năm nay cũng xuống đồng.
+mo: Từ từ… Ông đếm người thì đủ. Ông đếm vịt thì thừa. Vịt nhà cô Mơ, ông mời có một con.
+mo: Nó không ăn thóc. Nó nhổ mạ lên chơi. Ai cấy thì đừng dừng tay lâu quá.
+moi: Xuống ruộng không cháu? Bốn người một thửa, thêm mấy con vịt không ai mời.
+luat: Bấm đúng mũi tên hiện trên bó mạ. Dừng tay lâu thì vịt bơi tới nhổ mất cây vừa cấy.
+nhat: ~cuoi Thẳng hàng, mà vịt không nhổ được mấy cây. Nó nể cháu đấy. Vịt nhà cô Mơ không nể ai bao giờ.
+ban co_mo: Bầy vịt nhà cô biết ngày nào có hội hay sao đó. Mấy bữa nay nó xếp hàng ngoài cổng, đứng ngó về Xóm Trên.
+ban chu_co: Gà thì cãi nhau, vịt thì đi có hàng có lối. Mà nó đi có hàng có lối ra ruộng người ta. Chú chịu.
+loi co_mo: Nó hiền lắm! Nó chỉ mượn cây mạ coi thôi. Coi xong nó để… để ở đâu thì cô không biết.
+loi nhep: Con vịt đi đầu tên Trung Đội Trưởng. Em đặt đó. Nó nghe lời em hơn thằng Ri.
+
+# ---------------------------------------------------------------- Thi nấu ăn
+
+@nau_an.trung | | co=@trung
+ten: Món từ quả trứng
+tin: Ngày mười bốn mùa xuân thi nấu ăn ở sân đình, từ chín giờ. Đề năm nay: món nào cũng được, miễn là có trứng.
+mo: ~cuoi Đề năm nay là trứng! Cô Mơ nói gà nhà cô đẻ nhiều quá, cô đếm không kịp nữa!
+mo: Có trứng thì chấm cao. Không có trứng thì chú vẫn ăn, mà chú ăn trong im lặng.
+moi: Cháu có mang món trứng nào không? Đặt lên bàn đi.
+luat: Phải là món có trứng: trứng gà, trứng vịt đều được. Lạc đề thì bị trừ điểm nặng.
+thua: Chú tìm hoài chưa thấy trứng… hay là chú tìm chưa kỹ? Để chú ăn thêm miếng nữa cho chắc.
+ban chu_noi: Năm nay thi món trứng đó cháu. Trứng luộc cũng tính. Mà luộc cho khéo cũng khó lắm, chú nói thật.
+ban co_mo: Đề thi nấu ăn năm nay là trứng! Tại cô năn nỉ chú Ba Nồi đó. Nhà cô giờ trứng nhiều hơn chỗ ngồi.
+loi chu_co: Đứa nào nấu món trứng cũng phải cám ơn gà nhà chú một tiếng. Nói to lên, nó ở tận Xóm Nghề.
+
+@nau_an.ngheo | | re=140
+ten: Rẻ mà ngon
+tin: Ngày mười bốn mùa xuân thi nấu ăn ở sân đình, từ chín giờ. Đề năm nay: món nhà nghèo, rẻ mà ngon.
+mo: Năm nay chú ra đề này là vì má chú. Hồi nhỏ nhà nghèo, má nấu có mắm với rau mà chú ăn tới giờ chưa quên.
+mo: ~cuoi Đừng ai bưng cua bưng tôm ra đây. Món càng giản dị thì chú càng dễ khóc.
+moi: Cháu có mang món nào dân dã không? Đặt lên bàn đi.
+luat: Món càng ít tiền mà nấu khéo thì điểm càng cao. Đồ hảo hạng vẫn được cộng, sang quá thì bị trừ.
+nhat: ~buon Chú… Miếng này y như má chú nấu. Đợi chú chút. Khói. Khói nó bay vô mắt.
+thua: Ngon! Mà ngon kiểu nhà giàu. Má chú mà thấy là má hỏi: hết bao nhiêu tiền?
+ban co_vung: Ông Nồi nhà cô ra đề món nhà nghèo. Ổng nhớ má. Mấy bữa nay thái hành cũng khóc, không thái hành cũng khóc.
+ban ong_hao: Đề nấu ăn năm nay hay đấy. Rẻ. Ông ủng hộ. Ông ủng hộ bằng lời.
+loi ong_hao: ~cuoi Cuộc thi tử tế nhất từ trước tới giờ. Không ai phí phạm cái gì cả.
+
+@nau_an.chay | | khong=@ca,@tom,@cua,@muc,thit_heo,luon
+ten: Mâm cơm chay
+tin: Ngày mười bốn mùa xuân thi nấu ăn ở sân đình, từ chín giờ. Đề năm nay: món chay, không thịt không cá.
+mo: Năm nay chú nấu chay một ngày. Ông Từ đền làng làm giám khảo chính, thầy Nghiên ngồi ghế phụ.
+mo: ~cuoi Rau, đậu, nấm, bánh, chè, gì cũng được. Miễn là không con nào phải buồn.
+moi: Cháu có mang món chay nào không? Đặt lên bàn đi.
+luat: Món không có thịt, cá, tôm, cua, mực. Trứng với sữa thì ông Từ cho qua. Lạc đề bị trừ điểm nặng.
+thua: Món này… hồi nãy nó còn bơi, đúng không cháu? Ông Từ nhìn cái đĩa rồi chắp tay luôn kìa.
+ban ong_tu: Hội nấu ăn năm nay người ta mời ông làm giám khảo. Ông ăn chay bốn chục năm. Cuối cùng cũng có ngày nó có ích.
+ban chu_noi: Năm nay thi món chay đó cháu. Con heo nhà chú nghe tin, bữa nay nó ăn ngon miệng hẳn.
+loi ong_tu: Ăn chay thì nhẹ người. Ông nếm mười hai món rồi, giờ thấy hơi nặng.
+loi chu_luoi: Chay. Ừ. Hôm nay cá được nghỉ.
+
+# ---------------------------------------------------------------- Đua ngựa đầu xuân
+
+@dua_ngua.bun | | bun
+ten: Đường lầy
+tin: Ngày hai mốt mùa xuân đua ngựa ở bãi trâu Xóm Nghề, từ chín giờ. Mưa xuân làm đường lầy nhiều chỗ, chọn ngựa cho kỹ.
+mo: ~cuoi Chào mọi người. Mưa mấy hôm nên bãi còn lầy. Ngựa thì thích. Áo của kỵ sĩ thì không.
+mo: Vũng bùn không làm ngựa ngã, chỉ làm nó chậm lại. Nhảy qua được thì hơn. Vẫn ba vòng.
+ban thong: Bãi đua lầy rồi. Tôi hỏi ngựa có hoãn không, nó giậm chân. Tôi hiểu là không. Hoặc là nó ngứa.
+ban de_nho: Năm nay chạy đường lầy đó anh. Em chọn con Mây. Nó trắng, chạy xong ai cũng biết nó lội mấy vũng.
+loi co_lua: Năm nào đường lầy là tuần sau cô giặt áo cho cả xóm. Cô mang xà phòng theo sẵn đây.
+
+@dua_ngua.tho | | tho
+ten: Đua ngựa thồ
+tin: Ngày hai mốt mùa xuân đua ngựa thồ ở bãi trâu Xóm Nghề, từ chín giờ. Con nào cũng thồ hai sọt, không nhảy rào được.
+mo: ~cuoi Chào mọi người. Năm nay ngựa thồ hai sọt khoai. Khoai của bác Nho, ai làm rơi thì tự nhặt.
+mo: Đeo sọt thì không nhảy được. Thấy rào là phải lách. Ngựa khôn hơn ngựa nhanh. Vẫn ba vòng.
+ban bac_nho: Ông Nghé mượn bác mười sọt khoai cho ngựa thồ trong hội đua. Bác đếm rồi. Bác sẽ đếm lại.
+ban thong: Năm nay thi ngựa thồ. Ông Nghé bảo ngày xưa ngựa làng mình thồ chứ có đua đâu. Nó nhớ nghề lắm.
+loi chu_tram: Thồ hàng thì phải ghi phiếu. Hai sọt, năm con, mười phiếu. Không ai ghi. Tôi ghi giúp rồi.
+loi ong_nghe: Ngựa thồ mà chạy… Từ từ thôi chứ. Khoai nó xóc.
+
+# ---------------------------------------------------------------- Thi gà
+
+@thi_ga.san_nho | | san=.7
+ten: Sàn hẹp
+tin: Ngày hai tám mùa xuân thi gà ở sân trại cô Mơ. Năm nay sàn hẹp hơn một phần ba, chỉ cần một cú là văng.
+mo: ~cuoi Vô đây, vô đây! Năm nay sàn nhỏ thôi, tại bầy gà con mới nở nó chiếm mất nửa cái sân!
+mo: Sàn nhỏ thì đừng có đứng ngó. Lùi hai bước là ra khỏi vòng rồi đó.
+moi: Cháu có con gà nào đem thi không? Sàn hẹp, gà nhỏ cũng có cửa đó nghe.
+luat: Sàn hẹp hơn mọi năm. Giữ E lấy sức, thả ra là húc. Gà kia sắp húc thì bấm mũi tên ra sau mà né.
+ban nhep: Năm nay sàn đấu nhỏ xíu à! Tại gà con nở nhiều quá. Con Lớp Phó tập đứng một chân cho quen rồi.
+ban co_mo: Sân nhà cô giờ gà con đứng kín nửa. Thôi thi gà năm nay thu cái sàn lại, chớ biết sao giờ.
+loi ri: Con của chị Nhép lùi một bước là rớt. Em cười. Chị ấy cũng cho em rớt.
+
+@thi_ga.tron | | tron=1.55
+ten: Sàn rơm mới
+tin: Ngày hai tám mùa xuân thi gà ở sân trại cô Mơ. Sàn trải rơm mới, trơn lắm: húc một cái là trượt cả sải.
+mo: ~cuoi Vô đây, vô đây! Rơm mới đó, ông Nghé cho. Thơm mà trơn, cô mới té một cái xong!
+mo: Con nào húc trúng thì con kia trượt xa lắm. Mà húc trượt thì cũng trượt luôn, hiểu hông?
+luat: Rơm mới trơn, cú húc nào cũng đẩy xa gấp rưỡi. Giữ E lấy sức, thả ra là húc, bấm mũi tên ra sau để né.
+ban ong_nghe: Ông cho cô Mơ mười bó rơm mới để trải sàn gà. Rơm mới trơn lắm. Ông dặn rồi. Mà ông dặn chậm quá, cô ấy đi mất.
+ban chu_co: Sàn năm nay trơn như đổ mỡ. Con Đại Tướng nhà chú tập trượt cả tuần. Nó trượt oai lắm.
+loi chu_co: Thấy cú trượt đó không? Nó cố ý đó! Đòn mới, tên là Tướng Quân Hạ Sơn!
+
+@thi_ga.dep | | tro=ga_dep
+ten: Gà nào đẹp nhất
+tin: Ngày hai tám mùa xuân thi gà ở sân trại cô Mơ. Năm nay không đấu, chỉ chấm gà đẹp, gà ngoan.
+mo: ~cuoi Vô đây, vô đây! Năm nay khỏi đấu nghe! Con Đại Tướng đang thay lông, chú Cồ nói để nó giữ thể diện!
+mo: Vậy là mình chấm gà đẹp. Lông mượt, mắt sáng, biết đứng yên cho người ta coi là có giải.
+moi: Cháu có con gà nào xinh không? Bồng ra đây cô coi.
+luat: Gà càng thân với chủ, càng khỏe mạnh thì điểm càng cao. Nhớ vuốt ve nó trước khi đem thi.
+nhat: ~cuoi Trời ơi nó đẹp! Nó biết nó đẹp luôn! Coi nó đi kìa, đi như cô dâu!
+nhi: Xinh lắm! Hơi quay mông về phía giám khảo chút. Mà mông cũng xinh.
+thua: Nó mắc cỡ đó mà. Về nói chuyện với nó nhiều vô, năm sau nó tự tin liền.
+ban chu_co: Con Đại Tướng đang thay lông, trông như cái chổi cùn. Năm nay khỏi đấu. Đừng nhìn nó, nó tủi.
+ban ri: Năm nay thi gà đẹp đó anh! Em chải lông cho gà em rồi. Nó mổ em một cái, mà nó mổ nhẹ hơn.
+loi chu_keo: Người ta nhờ chú tỉa lông cho ba con gà. Con thứ ba chú lỡ tay. Đừng hỏi con nào.
+loi ba_ngan: Con kia đeo vòng cổ của cô đấy. Cô cho mượn. Nó hợp hơn cô, cô hơi buồn.
+
+# ---------------------------------------------------------------- Hội bơi
+
+@hoi_boi.nguoc | | loi=3
+ten: Bơi ngược sóng
+tin: Mùng một mùa hạ là hội bơi ngoài bến, từ chín giờ. Năm nay bơi ngược sóng: lỡ một nhịp là bị đẩy lùi.
+mo: Ừ. Hôm nay có sóng. Bơi ra, sóng đẩy vô.
+mo: Đừng cãi nhau với sóng. Tay đều là được. …Hết.
+moi: Xuống nước không cháu? Có sóng. Chậm mà đều thì tới.
+luat: Bấm trái, phải theo đúng nhịp. Lỡ một nhịp là sóng đẩy lùi một đoạn.
+ban yen: Năm nay ba em cho bơi ngược sóng. Em thích lắm! Sóng nó đẩy mình mà mình vẫn đi, thấy mình lì ghê!
+ban long: Chú Lưới bảo năm nay bơi ngược sóng. Tôi tập rồi. Tập một buổi thì tôi về lại… chỗ xuất phát.
+loi long: Tôi bơi bốn chục sải mà vẫn nhìn thấy cái dép của mình. Cái dép ở trên bờ.
+
+@hoi_boi.lan | | lan
+ten: Bơi lặn
+tin: Mùng một mùa hạ là hội bơi ngoài bến, từ chín giờ. Năm nay bơi lặn: dưới nước không thấy gì, phải đếm nhịp trong đầu.
+mo: Năm nay lặn. Dưới đó im. Chú thích.
+mo: Không thấy tay mình thì đếm. Một, hai, một, hai. …Chú đếm vậy ba chục năm.
+moi: Lặn không cháu? Hít cho sâu vô.
+luat: Dấu hiệu mờ dần rồi biến mất trước khi tới vạch. Nhớ lấy nhịp mà bấm trái, phải.
+nhat: ~ngac …Nhanh hơn cá. Chú tưởng cháu là cá thật.
+ban cua: Năm nay bơi dưới nước luôn! Em nín thở được mười giây! Chị Yến nói vậy là chưa ướt tóc.
+ban yen: Hội bơi năm nay thi lặn đó. Dưới nước không có gì để nhìn đâu, mình đếm nhịp trong đầu thôi.
+loi thien: Nín thở quá một phút là phải trồi lên. Không phải khuyên. Là lệnh.
+
+@hoi_boi.dua | | dua
+ten: Bơi ôm dưa
+tin: Mùng một mùa hạ là hội bơi ngoài bến, từ chín giờ. Năm nay mỗi người ôm một quả dưa hấu, phải thật đều tay.
+mo: Chú Ba Nồi đem dưa tới. Nhiều lắm. Nên ôm dưa mà bơi.
+mo: Dưa nó nổi. Người ôm dưa cũng nổi. Mà nó lăn.
+moi: Ôm dưa bơi không cháu? Tay phải thật đều. Lệch là nó tuột.
+luat: Bấm trái, phải thật đúng nhịp. Trúng giữa nhịp mới trườn xa, hơi lệch là quả dưa kéo mình lại.
+nhat: ~vui Tới trước. Dưa còn nguyên. Bổ ra ăn đi.
+thua: Dưa tới bờ trước cháu. Tính cho dưa hạng ba.
+ban chu_noi: Chú đem ba chục quả dưa hấu ra hội bơi cho người ta ôm. Nghe đâu ôm dưa thì khó bơi. Chú thì chỉ thấy khó nhịn.
+ban nep: Hội bơi năm nay ôm dưa đó anh. Em ôm thử một quả trong bếp, trượt một cái, giờ em với quả dưa giận nhau.
+loi cua: Em ôm quả dưa mà nó nổi, em cũng nổi! Em khỏi cần biết bơi luôn!
+
+# ---------------------------------------------------------------- Đua thuyền
+
+@dua_thuyen.suong | | lan
+ten: Đua trong sương
+tin: Mùng bảy mùa hạ đua thuyền ngoài bến, từ chín giờ. Sáng nay sương biển dày, chỉ nghe được tiếng trống.
+mo: Sương dày thế này ông thấy có hai lần. Lần trước là hồi ông lấy vợ. Ông chèo nhầm sang nhà khác.
+mo: ~vui Không thấy đường thì nghe trống. Trống ở đâu thì bến ở đó.
+moi: Thuyền xóm Nông Trại còn thiếu người cầm nhịp. Sương mù cháu có dám ngồi mũi không?
+luat: Vòng sáng tan trong sương trước khi chạm vạch. Nhớ nhịp trống mà bấm E.
+nhat: ~cuoi Về nhất! Từ trong sương chui ra, ông tưởng thuyền của ông nội ông!
+ban ong_chai: Mấy hôm nữa đua thuyền mà gió này là có sương mù. Ông ngửi thấy. Cháu tập nghe trống đi, đừng tập nhìn.
+ban trong_: Trời mà sương thì anh Trống này thành người quan trọng nhất hội. Anh mừng lắm, mà anh không dám nói to.
+ban long: Ông Chài bảo hôm đua có sương mù. Tôi cầu cho tan. Tôi thuộc loại nhìn thấy đường còn chèo vào cột.
+loi hoa_si: Tôi vẽ hội năm nay chỉ hết mực trắng. Ai cũng chê giống tờ giấy chưa vẽ.
+
+@dua_thuyen.hai_ben | | hai_ben
+ten: Chèo hai mạn
+tin: Mùng bảy mùa hạ đua thuyền ngoài bến, từ chín giờ. Năm nay chèo hai mạn, mạn trái mạn phải theo hiệu của người cầm nhịp.
+mo: Năm ngoái thuyền nào cũng chèo thẳng tuột. Chèo thế thì cần gì người cầm nhịp.
+mo: ~vui Năm nay ông thả phao ngoằn ngoèo. Lúc chèo mạn trái, lúc chèo mạn phải, nhầm là đâm phao.
+moi: Thuyền xóm Nông Trại còn thiếu người cầm nhịp. Cháu phân biệt được trái phải không?
+luat: Bấm trái hay phải đúng theo dấu hiệu, đúng lúc nó chạm vạch. Dấu hiệu không theo thứ tự đâu.
+thua: Đâm phao năm lần. Phao của ông giờ có hình cái thuyền cháu.
+ban kien: Tôi đóng mười hai cái phao cho ông Chài. Thả ngoằn ngoèo. …Tôi đo rồi. Ngoằn ngoèo rất đều.
+ban yen: Năm nay đua thuyền phải lượn phao đó! Em cầm lái thì khỏe, tội mấy người chèo phân biệt trái phải.
+loi buoi: Trái là tay cầm đũa hả anh? Em ăn bằng cả hai tay mà…
+
+# ---------------------------------------------------------------- Thi bò
+
+@thi_bo.me_con | | me_con
+ten: Bò mẹ bò con
+tin: Hai mươi mùa hạ thi bò ở bãi trâu Xóm Nghề, từ chín giờ. Năm nay chấm cả nhà: con nào có mẹ, có con ở trại thì được cộng điểm.
+mo: Từ từ… Năm nay ông không chấm một con. Ông chấm một nhà. Bò có nhà có cửa thì mắt nó khác.
+mo: Có mẹ đi cùng thì con bê hết run. Có con đi cùng thì con mẹ đi khoan thai. Ông thích nhìn cái đó.
+moi: Nhà cháu có hai mẹ con nào không? Có một mình cũng được, dắt ra đây.
+luat: Bò có mẹ hay có con đang ở trại thì được cộng nhiều điểm. Sau đó mới tới thân, khỏe, sạch lông.
+nhat: ~cuoi Coi kìa. Nó đi một bước, quay lại nhìn con nó một cái. Nhất. Ông khỏi cần thước.
+ban ong_nghe: Hội bò năm nay ông chấm cả nhà. Mẹ đi với con. Cháu có con bê nào mới sinh thì đừng để nó ở nhà một mình.
+ban ba_sua: Năm nay thi hai mẹ con đó cháu. Hồi con Nâu nhà bà sinh, bà thức với nó ba đêm. Ông nhà bà ngủ từ đêm đầu.
+loi be_: Con bê đi sau mẹ nó, cái đuôi hai đứa vẫy cùng một nhịp luôn!
+
+@thi_bo.hien | | hien
+ten: Con bò hiền nhất
+tin: Hai mươi mùa hạ thi bò ở bãi trâu Xóm Nghề, từ chín giờ. Năm nay chỉ chấm nết: con nào quấn chủ nhất thì thắng.
+mo: Từ từ… Năm nay ông cất cái lược rồi. Ông không nhìn lông nữa.
+mo: Ông thả dây ra, chủ đi trước. Con nào tự đi theo thì con ấy hiền. Có thế thôi.
+moi: Nhà cháu có con nào quấn chủ không? Dắt nó ra, rồi cháu cứ đi, đừng ngoái lại.
+luat: Chỉ tính bò thân với chủ tới đâu. Chải lông hay không năm nay không thành vấn đề.
+nhat: ~cuoi Cháu đi mười bước, nó theo mười bước. Cháu dừng, nó dừng. Ông xem mà… Thôi, giải nhất.
+thua: Nó đi theo được ba bước thì gặp bụi cỏ. Thôi, cỏ cũng ngon thật.
+ban ong_nghe: Năm nay ông chấm con bò hiền nhất. Không cần đẹp. Đẹp thì chải một buổi là xong, hiền thì phải ở với nhau lâu.
+ban truc: Ông nội bảo hội bò năm nay chỉ thi nết. Em với con bò nhà em tập đi dạo. Nó đi nhanh hơn em.
+loi thong: Con số hai không đi theo chủ, nó đi trước chủ. Nó bảo: đường này tôi quen rồi.
+
+@thi_bo.sua | | sua
+ten: Thi sữa
+tin: Hai mươi mùa hạ thi bò ở bãi trâu Xóm Nghề, từ chín giờ. Năm nay bà Sữa chấm, chấm bằng cái cốc: sữa ngon thì bò thắng.
+mo: Từ từ… Năm nay ông nghỉ. Bà nhà ông chấm. Bà ấy chấm bằng lưỡi.
+mo: Sữa ngon là bò vui. Bò vui là chủ tốt. Bà ấy bảo thế, ông không dám cãi.
+moi: Nhà cháu có con nào cho sữa ngon không? Dắt ra đây, bà nhà ông vắt thử một cốc.
+luat: Bò càng thân với chủ thì sữa càng ngon hạng. Bò từng đoạt huy chương được cộng thêm.
+nhat: ~cuoi Bà ấy uống hết cả cốc. Ba chục năm nay bà ấy chỉ nhấp môi thôi. Nhất. Khỏi bàn.
+ban ba_sua: Năm nay bà chấm hội bò. Bà nếm sữa. Cháu nào chăm bò cho lấy lệ là bà biết ngay từ ngụm đầu.
+ban be_: Bà nội chấm sữa năm nay đó anh! Em xin làm người nếm thử. Bà cho em làm người rửa cốc.
+loi ba_sua: Cốc thứ ba thơm mùi cỏ non. Cốc thứ tư thơm mùi… bơ phờ. Con ấy thiếu ngủ.
+
+# ---------------------------------------------------------------- Pháo hoa
+
+@phao_hoa.cham | | tro=phao
+ten: Châm pháo theo trống
+tin: Tối hai bốn mùa hạ, thuyền trưởng Sóng bắn pháo hoa ngoài bến, tám giờ tối. Năm nay ông cần một người châm ngòi giúp.
+mo: ~cuoi Hô! Pháo năm nay bốn dàn, mà ta có hai tay! Một tay ta còn phải giữ râu!
+mo: Anh Trống đánh nhịp, ai nhanh tay thì ra châm. Pháo nổ đúng nhịp trống mới gọi là pháo hoa. Không thì gọi là ồn.
+moi: Này, dân cạn! Có dám châm pháo cho ta không? Bốn dàn, bốn hướng, nghe trống mà châm!
+luat: Tia lửa chạy tới vạch thì bấm đúng mũi tên của dàn pháo. Trúng nhịp là pháo nổ trên trời.
+giai 1: tien:2500 ngoc_trai:1
+giai 2: tien:900 nuoc_ep_dua:2
+giai 3: nuoc_ep_dua:1
+nhat: ~cuoi Hô! Hô! Ta đi bảy vùng biển chưa thấy ai châm đều tay thế! Lên tàu với ta không? Đùa đấy. Nửa đùa.
+nhi: ~vui Có hai phát nổ dưới nước, cá nó giật mình. Còn lại thì đẹp! Đẹp lắm!
+thua: Ngòi ướt, tại ngòi ướt! Không phải tại ngươi! …Mà ngươi châm lên trời chứ không phải châm xuống cát.
+roi: Pháo bắn hết rồi! Đứng xa mấy cái ống ra, còn nóng lắm.
+ban mo_: Thuyền trưởng Sóng đang tìm người châm pháo đó em. Chị rao cả buổi, ai cũng nhìn đi chỗ khác. Em thử không?
+ban cua: Bác Sóng nói cần người nhanh tay châm pháo! Em giơ tay liền! Bác nói tay em ngắn hơn cái ngòi.
+loi trong_: Anh đánh, em châm. Hai anh em mình hôm nay là một ban nhạc, mà nhạc cụ của em nổ được.
+
+@phao_hoa.hinh | | tro=hinh
+ten: Phát pháo cuối cùng
+tin: Tối hai bốn mùa hạ, thuyền trưởng Sóng bắn pháo hoa ngoài bến, tám giờ tối. Phát cuối cùng ông để người làng chọn hình.
+mo: ~cuoi Hô! Ta học được cách xếp thuốc pháo cho ra hình! Mất một bên lông mày, mà đáng!
+mo: Phát cuối đêm nay, một người làng chọn hình. Chọn gì thì cả vịnh nhìn thấy nấy. Nghĩ cho kỹ vào.
+moi: Phát cuối là của ngươi chọn đấy. Muốn thấy hình gì trên trời?
+luat: Chọn một hình cho phát pháo cuối.
+roi: ~cuoi Thấy chưa? To bằng cả cái vịnh! Râu ta cháy thêm một chòm, mà ta không tiếc!
+ban ba_to: Ông Sóng khoe pháo năm nay nổ ra hình được. Bà hỏi hình gì. Ông ấy bảo: hình… gì đó. Bà nghi lắm.
+ban hoa_si: Người ta vẽ được lên trời rồi, tôi còn vẽ lên giấy làm gì. …Tôi vẫn vẽ. Trời đâu có treo tường được.
+loi hoa_si: Bức tranh lớn nhất đời tôi được xem. Còn đúng bốn giây. Tôi thở dài ba giây rồi.
+
+# ---------------------------------------------------------------- Hội mùa, nồi canh chung
+
+@hoi_mua.rau | | loai=nong_san
+ten: Nồi canh rau trăm vị
+tin: Mùng chín mùa thu là hội mùa ở sân đình, từ chín giờ. Nồi canh năm nay toàn rau củ, mỗi nhà góp một thứ mình trồng.
+mo: ~cuoi Được mùa rau quá! Nồi canh năm nay toàn thứ mọc từ đất làng mình lên.
+mo: Đất nuôi mình cả năm, hôm nay mình ăn cho đất vui. Ai có rau góp rau, có củ góp củ. Dép thì vẫn không.
+moi: Cháu góp rau gì vào nồi? Thứ tự tay cháu trồng thì càng quý.
+luat: Chọn một món rau, củ, quả ngoài ruộng thả vào nồi. Món càng ngon hạng thì canh càng ngọt. Lạc món thì canh nhạt.
+ban ba_hoa: Nồi canh hội mùa năm nay toàn rau. Bà ghi sẵn ai góp gì rồi, để khỏi mười nhà cùng góp củ cải.
+ban ong_hao: Năm nay góp rau. Ông mừng. Củ cải nhà ông năm nay… nhỏ mà chắc.
+loi bac_nho: Nồi này nhìn vào là biết nhà nào chăm. Quả bí kia bác nhận ra ngay, nó nằm trước cửa nhà bác cả tháng.
+
+@hoi_mua.bien | | loai=ca
+ten: Nồi canh của biển
+tin: Mùng chín mùa thu là hội mùa ở sân đình, từ chín giờ. Nồi canh năm nay nhường cho dân bến: mỗi nhà góp một con cá, con tôm.
+mo: ~cuoi Năm nay lúa tốt, mà ngoài bến cá còn tốt hơn. Nồi canh này là của biển.
+mo: Ruộng có mùa, biển cũng có mùa. Ăn canh ruộng mãi thì cũng phải mời bến một bữa.
+moi: Cháu có con cá con tôm nào góp vào nồi không? Cá suối cũng tính, suối rồi cũng ra biển.
+luat: Chọn một con cá, tôm, cua, mực hay sò ốc thả vào nồi. Con càng quý thì canh càng ngọt. Lạc món thì canh nhạt.
+ban chu_luoi: Nồi canh năm nay của bến. Ừ. Chú để dành con to.
+ban yen: Hội mùa năm nay nấu canh cá đó! Dân bến tụi em được đứng cạnh nồi luôn. Em học khuấy từ hôm qua, mỏi tay ghê.
+loi ong_chai: Lần đầu làng nấu cho biển một nồi. Ông đứng ngửi thôi cũng thấy no.
+
+@hoi_mua.ngot | | loai=qua,nong_san
+ten: Nồi chè chung
+tin: Mùng chín mùa thu là hội mùa ở sân đình, từ chín giờ. Năm nay không nấu canh mà nấu chè, mỗi nhà góp một món ngọt.
+mo: ~cuoi Tụi nhỏ kéo tới nhà ông, đứng thành hàng, xin một năm nấu chè. Ông làm trưởng làng, ông phải nghe dân.
+mo: Trái cây, bí đỏ, khoai, đậu, bắp, ngọt gì cũng thả vào. Chú Ba Nồi lo nước cốt dừa.
+moi: Cháu góp gì cho ngọt nồi chè nào?
+luat: Chọn trái cây hay nông sản thả vào nồi chè. Món càng ngon hạng thì chè càng ngọt. Cá với hành thì xin để dịp khác.
+ban ri: Tụi em xin ông Thuận nấu chè! Ông gật đầu rồi! Em gật theo, gật muốn rớt cái đầu!
+ban chu_noi: Một nồi chè cho cả làng. Chú tính ra hai chục cân đường. Anh Thiện nghe xong ngồi xuống luôn.
+loi thien: Tôi ăn hai bát rồi. Mai tôi sẽ khuyên mọi người đừng ăn hai bát.
+
+# ---------------------------------------------------------------- Rằm trông trăng, câu đố
+
+@trung_thu.nguoi | | bo=nguoi
+ten: Đố về người làng
+tin: Rằm mùa thu, sân đình phá cỗ, từ năm giờ chiều. Năm nay câu đố của thầy Nghiên toàn đố về người trong làng.
+mo: Trăng lên rồi. Thầy ra câu đố ba chục năm, năm nay mới nghĩ: đố con cua cái nón mãi, sao không đố về nhau?
+mo: ~vui Năm câu, mỗi câu một người làng. Ai hay sang nhà nhau chơi thì khỏi cần học.
+moi: Con thử xem con biết người làng tới đâu nào? Năm câu.
+luat: Nghe tả rồi đoán đó là ai trong làng.
+nhat: ~cuoi Năm câu năm người, trúng cả! Con ở đây rồi, không phải ở trọ nữa.
+nhi: Khá lắm. Người con đoán trượt đang đứng nhìn con kia. Ra chào người ta một tiếng.
+thua: Không sao. Về đi một vòng làng, gõ cửa từng nhà. Bài này học bằng chân.
+ban thay_nghien: Năm nay câu đố đêm rằm là người làng mình. Con cứ đi chơi các nhà cho nhiều, đấy là ôn bài.
+ban ba_voi: Ông Nghiên hỏi thăm bà để làm câu đố. Bà kể ba tiếng. Ông ấy ghi được một câu.
+loi chu_keo: Tả chú mà tả "người biết hết chuyện làng" là lộ rồi. Đố vậy ai mà không biết!
+
+@trung_thu.chuyen | | bo=chuyen
+ten: Đố chuyện trong năm
+tin: Rằm mùa thu, sân đình phá cỗ, từ năm giờ chiều. Năm nay thầy Nghiên đố những chuyện có thật vừa qua ở làng.
+mo: Trăng lên rồi. Năm nay thầy mượn sổ của bà Hòa mà ra câu đố. Bà ấy đứng canh thầy chép từng dòng.
+mo: ~vui Chuyện nào cũng có thật. Ai để ý thì nhớ, ai không để ý thì… hôm nay nhớ.
+moi: Con thử xem một năm qua con để ý được bao nhiêu nào? Năm câu.
+luat: Câu nào cũng hỏi chuyện có thật của làng và của nông trại mình.
+nhat: ~cuoi Nhớ hết! Bà Hòa đang tìm người chép sổ hộ đấy, con liệu mà trốn đi.
+thua: Một năm trôi qua mà con bận quá. Từ mai thỉnh thoảng dừng tay ngó quanh một chút nhé.
+ban ba_hoa: Thầy Nghiên mượn sổ làng của bà để ra câu đố đêm rằm. Bà cho mượn, mà bà ngồi canh.
+ban thay_nghien: Câu đố năm nay toàn chuyện có thật trong làng. Con thử nhớ lại xem năm qua mình gặt được mấy vụ.
+loi ba_hoa: Câu thứ hai thầy ấy chép sai một chữ. Bà sửa rồi. Sửa xong thì câu đố hết khó.
+
+@trung_thu.nguoc | | nguoc
+ten: Có lời giải, tìm câu đố
+tin: Rằm mùa thu, sân đình phá cỗ, từ năm giờ chiều. Năm nay thầy Nghiên treo sẵn lời giải, ai tìm đúng câu đố thì được bánh.
+mo: Trăng lên rồi. Thầy già rồi nên hay lẫn. Tối qua thầy viết lời giải trước, rồi quên mất câu hỏi.
+mo: ~vui Thôi thì đố ngược. Thầy đưa lời giải, trò tìm câu đố. Khó hơn hay dễ hơn thầy cũng chưa biết.
+moi: Con thử đố ngược không? Năm lời giải, mỗi lời một câu đố.
+luat: Đọc lời giải rồi chọn câu đố hợp với nó.
+ban thu_: Thầy viết lời giải trước rồi quên câu hỏi, nên năm nay đố ngược đấy ạ. Em thấy hay, mà thầy cứ ngượng.
+ban nhep: Thầy cho sẵn đáp án luôn! Dễ ẹc! …Mà phải tìm câu hỏi hả? Ủa?
+loi thay_nghien: Ngoài đời cũng vậy con ạ. Lời giải thì đầy, mà hỏi cho đúng câu thì hiếm.
+
+# ---------------------------------------------------------------- Thi cừu
+
+@thi_cuu.long | | long
+ten: Bộ lông dày nhất
+tin: Hai mốt mùa thu thi cừu ở bãi trâu Xóm Nghề, từ chín giờ. Năm nay chỉ thi lông dày. Ai lỡ cắt lông rồi thì năm sau.
+mo: ~cuoi Năm nay cô chỉ chấm một thứ: lông dày! Cô thọc cả cánh tay vào mà chưa tới da là điểm cao!
+mo: Con nào mới cắt lông thì thôi đứng xem cho mát.
+moi: Cháu có con cừu nào lông dày không? Dắt ra đây cô thọc tay thử.
+luat: Chỉ tính lông dày. Cừu chưa cắt lông thì điểm cao, cắt rồi thì gần như không có cửa. Thân với chủ được cộng thêm.
+nhat: ~ngac Cô mất cái thước trong này rồi! Nhất! Nhất! Ai tìm hộ cô cái thước!
+thua: Lông mới nhú như râu ông Nghé. Sang năm nhịn kéo trước hội một tuần nghe cháu.
+ban co_lua: Hội cừu năm nay thi lông dày. Cháu cất cái kéo xén đi, đừng đụng vào con nào hết cho tới hôm ấy.
+ban chi_tam: Mẹ chị thi lông cừu dày nhất năm nay. Chị cũng muốn dày như thế. Chị rét quá.
+loi chu_keo: Cả một bầy tóc dài chưa cắt. Tay chú run. Ai trói tay chú lại đi.
+
+@thi_cuu.ngoan | | hien
+ten: Con cừu ngoan nhất
+tin: Hai mốt mùa thu thi cừu ở bãi trâu Xóm Nghề, từ chín giờ. Năm nay ông Nghé chấm một mình: con nào ngoan nhất thì thắng.
+mo: ~cuoi Năm nay cô nhường ông Nghé chấm. Cô may áo cưới cho người ta, tay toàn kim, không vuốt cừu được.
+mo: Ông Nghé chấm nết. Con nào chịu đứng yên nghe ông nói hết câu là ông cho điểm tối đa.
+moi: Cháu có con cừu nào ngoan không? Dắt ra, để nó nghe ông Nghé nói hết một câu.
+luat: Chỉ tính cừu thân với chủ tới đâu. Lông dài lông ngắn năm nay không tính.
+nhat: ~cuoi Nó đứng nghe ông Nghé nói hết câu! Cô còn chưa nghe hết được! Nhất!
+thua: Ông Nghé mới nói tới chữ thứ ba thì nó đi mất. Cô cũng hiểu cho nó.
+ban ong_nghe: Hội cừu năm nay ông chấm. Ông sẽ nói chuyện với từng con một. Cháu bảo nó… cứ bình tĩnh.
+ban co_lua: Hội cừu năm nay cô bận áo cưới, nhờ ông Nghé chấm nết. Đem theo ghế mà ngồi nghe cháu.
+loi truc: Ông nội nói chuyện với con cừu số một từ chín giờ. Giờ tới đoạn hồi ông còn nhỏ rồi.
+
+# ---------------------------------------------------------------- Đua ngựa mùa thu
+
+@dua_ngua_thu.la | | la
+ten: Lá rụng che rào
+tin: Hai bảy mùa thu đua ngựa ở bãi trâu Xóm Nghề, từ chín giờ. Lá rụng dày quá, hàng rào nằm dưới lá, tới gần mới thấy.
+mo: Lá rụng nhiều nên tôi không quét. Ngựa thích đi trên lá. Nó bảo kêu vui tai.
+mo: ~vui Rào thì vẫn ở đấy, chỉ là khó thấy hơn. Ngựa hay vấp thì coi chừng. Vẫn ba vòng.
+ban thong: Bãi đua đầy lá. Tôi định quét, mà mấy con ngựa đứng nhìn tôi. Thôi để đấy.
+ban buoi: Lá che hết hàng rào luôn đó anh! Em chạy thử một vòng. Em tìm thấy hết hàng rào rồi. Bằng ống chân.
+loi hoa_si: Vàng, đỏ, nâu, thêm năm con ngựa chạy xuyên qua. Tôi thở dài. Đẹp quá thì cũng phải thở dài.
+
+@dua_ngua_thu.dai | | dai=1.45
+ten: Đường đua dài
+tin: Hai bảy mùa thu đua ngựa ở bãi trâu Xóm Nghề, từ chín giờ. Năm nay đường dài gần gấp rưỡi, ngựa bền sức mới ăn.
+mo: Năm nay chạy vòng qua tận gốc đa rồi về. Xa hơn mọi năm. Ngựa nào hấp tấp thì giữa đường thở dốc.
+mo: ~vui Ai cưỡi thì nhớ để dành hơi. Cà rốt trên đường là tôi thả đấy. Vẫn ba vòng.
+ban thong: Đường đua năm nay dài lắm. Mấy con ngựa hỏi tôi có được nghỉ giữa đường không. Tôi bảo để tôi hỏi.
+ban ong_dau: Đường dài thì con chạy nước đầu thua con chạy nước cuối. Ông tính rồi. Ông tính cả đêm. Ông ngủ quên.
+loi co_vung: Đường dài thì cô bán được thêm nước mía. Đừng ai nói với anh Thông là cô bày ra cái đường này.
+
+# ---------------------------------------------------------------- Ném tuyết
+
+@nem_tuyet.doi_phe | | doi_phe
+ten: Đổi phe
+tin: Mùng năm mùa đông ném tuyết ở sân đình, từ chín giờ. Năm nay đổi phe: mình về phe trẻ con, người lớn dàn hàng bên kia.
+mo: ~cuoi Nghiêm! Bọn trẻ khiếu nại với anh: năm nào người lớn cũng đứng gần nồi khoai nướng hơn.
+mo: Nên năm nay đổi sân, đổi luôn người. Phe trẻ con được mượn một người lớn. Chúng nó chọn em đấy.
+moi: Sang phe trẻ con nhé? Bốn ông lớn bên kia ném chậm mà nặng tay.
+luat: Người lớn ném chậm mà toàn cục to, dính một quả mất hai điểm. Trái, phải để chạy; giữ E nặn tuyết rồi thả ra là ném.
+nhat: ~cuoi Phe trẻ con thắng! Mấy ông lớn đang đổ lỗi cho nhau kìa! Anh ghi vào sổ tuần, có vẽ hình!
+nhi: Hòa! Hòa thì chia đôi nồi khoai.
+thua: ~cuoi Người lớn thắng. Họ mừng to hơn cả trẻ con. Anh phải nhắc họ giữ trật tự.
+ban nhep: Năm nay anh về phe em nha! Em xin anh Canh rồi! Em làm tướng, anh làm… anh làm phó tướng của Ri!
+ban chu_de: Nghe nói năm nay chú phải ném tuyết. Tuyết nằm trên tay chú là chảy. Chắc chú ném nước.
+loi ri: Anh về phe em thì em hết phải làm bia đỡ rồi! …Phải không anh?
+
+@nem_tuyet.gio | | gio
+ten: Ném trong gió
+tin: Mùng năm mùa đông ném tuyết ở sân đình, từ chín giờ. Hôm nay gió bấc, ném thẳng mà trúng xiên.
+mo: ~cuoi Nghiêm! Gió bấc cấp bốn! Mũ ai nấy giữ!
+mo: Gió đổi chiều hoài. Ném thì nhìn cái cờ trên mái đình mà đoán. Đoán sai thì xin lỗi người bên cạnh.
+moi: Phe người lớn thiếu tay ném. Gió thế này em vào không?
+luat: Gió thổi tuyết lệch đi, nhìn lá cờ mà ngắm. Trái, phải để chạy; giữ E nặn tuyết rồi thả ra là ném.
+ban canh: Hôm ném tuyết có gió bấc đấy em. Năm kia cũng gió, một quả bay vòng qua đình trúng đúng người ném.
+ban ong_dang: Ông đứng trên hải đăng thấy gió bấc dồn về. Hôm ném tuyết trong làng khéo tuyết ném người.
+loi co_que: Quả thứ ba cô ném trúng ông Đấu. Cô nhắm cây đa. Quẻ nói rồi: hôm nay hợp ném gần.
+
+@nem_tuyet.tuong | | tuong
+ten: Tường tuyết biết đi
+tin: Mùng năm mùa đông ném tuyết ở sân đình, từ chín giờ. Tường tuyết năm nay đặt trên xe trượt, chạy qua chạy lại.
+mo: ~cuoi Nghiêm! Kiên đóng cho mấy bức tường ba cái xe trượt. Tường bây giờ biết đi.
+mo: Núp sau tường mà quên nhìn tường là hở lưng đấy. Kéo tường là chú Đá với chú Xoan, đừng ném hai chú.
+moi: Phe người lớn thiếu tay ném. Em vào không? Nhớ chạy theo tường.
+luat: Tường tuyết trượt qua trượt lại, chờ lúc trống hãy ném. Trái, phải để chạy; giữ E nặn tuyết rồi thả ra là ném.
+ban kien: Tôi lắp xe trượt cho tường tuyết. Trượt êm lắm. …Êm quá, hôm qua nó trượt ra tận bến.
+ban gu: Tường tuyết biết đi đó anh! Em ngồi lên một bức, nó chở em qua sân đình luôn!
+loi chu_xoan: Tôi kéo tường. Ai cũng bảo việc nhẹ. Có ai kéo thử cái tường chưa?
+
+# ---------------------------------------------------------------- Thi câu cá
+
+@cau_ca.nhieu | | cach=nhieu
+ten: Câu nhiều loài
+tin: Mười hai mùa đông thi câu cá ngoài bến, từ bảy giờ sáng tới ba giờ chiều. Năm nay ai câu được nhiều loài khác nhau nhất thì thắng.
+mo: Năm nào cũng đo dài ngắn, ông đo mỏi cả thước. Năm nay ông đếm.
+mo: Mỗi loài tính một. Ba con giống nhau thì vẫn là một. Biển có bao nhiêu mặt thì ông muốn thấy bấy nhiêu.
+moi: Cháu nộp cá chưa? Nộp rồi là ông chốt, không thêm con khác được đâu.
+luat: Đếm số loài cá khác nhau câu được hôm nay ở bến. Con to con nhỏ như nhau.
+nhat: ~ngac Con này, con này, cả con này… Cháu mời cả chợ cá lên bờ à? Nhất!
+nhi: Kha khá mặt đấy. Còn mấy con dưới kia nó thập thò, sang năm hẵng mời.
+thua: Quen mặt cả. Con này hôm qua ông mới thả xong.
+ban ong_chai: Năm nay thi câu ông đếm loài, không đo dài. Cháu ngồi một chỗ đổi mồi đổi giờ mà câu cho lắm mặt.
+ban long: Năm nay thi nhiều loài. Tôi kể được bốn chục loài. Câu được thì… tôi kể được bốn chục loài.
+loi cua: Em câu được ba loài! Cá, ủng, với cái vớ của anh Lộng!
+
+@cau_ca.be | | cach=be
+ten: Con cá bé nhất
+tin: Mười hai mùa đông thi câu cá ngoài bến, từ bảy giờ sáng tới ba giờ chiều. Năm nay con ngắn nhất mới thắng.
+mo: Cá to thì ai cũng khoe. Con cá bé câu khó hơn nhiều: nó rỉa chứ nó không cắn.
+mo: ~vui Năm nay ai câu được con bé nhất thì thắng. Đo xong là thả hết, đấy là lệ.
+moi: Cháu nộp cá chưa? Nộp rồi là ông chốt.
+luat: Con ngắn nhất câu được hôm nay ở bến mới tính. Đo xong thì thả về.
+nhat: ~cuoi Bằng cái móng tay út! Ông phải đeo kính mới đo được. Nhất!
+nhi: Bé đấy, mà nó vẫn to hơn con của người ta một cái vảy.
+thua: Con này mà gọi là bé thì ông cũng là trẻ con.
+ban chu_luoi: Năm nay thi cá bé. Cá bé khôn lắm. Phải nhẹ tay.
+ban ong_chai: Ông tuyên bố rồi: năm nay con bé nhất được giải. Lộng nó buồn, nó mới mua cái thước dài.
+loi long: Cả đời tôi khoe con sổng mất to thế này. Năm nay phải khoe ngược lại. Nó bé… thế này này!
+
+@cau_ca.tong | | cach=tong
+ten: Cộng cả xâu
+tin: Mười hai mùa đông thi câu cá ngoài bến, từ bảy giờ sáng tới ba giờ chiều. Năm nay cộng chiều dài mọi con câu được.
+mo: Năm ngoái có người ngồi từ sáng tới chiều, được mười con, mà thua người được một con. Ông nghĩ mãi thấy không phải.
+mo: Năm nay ông cộng cả xâu. Chăm thì được. Trời lạnh, mà cần cù thì ấm.
+moi: Cháu nộp cá chưa? Nộp rồi là ông chốt, câu thêm không tính nữa đâu.
+luat: Cộng chiều dài mọi con câu được hôm nay ở bến. Càng nhiều con càng hơn.
+nhat: ~ngac Xâu này kéo từ đầu cầu tới cuối cầu! Ông hết thước rồi, ông đo bằng dây neo đây!
+nhi: Xâu cá đẹp lắm. Người kia ngồi lâu hơn cháu có hai con thôi.
+thua: Mới có mấy con mà chân đã tê rồi hả? Vào đây ăn canh cho ấm.
+ban ong_chai: Năm nay thi câu ông cộng cả xâu, đừng ngồi chờ con to. Cháu ra sớm vào, mặc cho ấm.
+ban thien: Thi câu năm nay tính tổng, nghĩa là sẽ có người ngồi ngoài gió tám tiếng. Tôi sắc sẵn hai nồi thuốc cảm rồi.
+loi bac_rung: Bác câu được chín con. Con nào cũng xin về. Bác mềm lòng, giờ còn bốn.
+
+# ---------------------------------------------------------------- Chó ném đĩa
+
+@nem_dia.tong | | cach=tong
+ten: Cộng cả ba lần
+tin: Hai mươi mùa đông thi chó ném đĩa ngoài bãi cát, từ chín giờ. Năm nay cộng cả ba lần ném, lần nào rơi thì mất lần ấy.
+mo: Chào mọi người, chào các bạn chó. Năm ngoái có bạn đớp được một lần rồi ngủ hai lần. Vẫn thắng.
+mo: ~vui Các bạn khác phàn nàn với tôi. Nên năm nay cộng cả ba lần. Đều thì hơn hay.
+luat: Cộng số mét của cả ba lần. Giữ E lấy đà, thả ra là ném; chó chạy gần tới đĩa thì bấm E cho nó đớp.
+ban thong: Năm nay cộng cả ba lần ném. Chó nào cũng tán thành. Con Vện nhà Dẻ tán thành hai lần.
+ban de_nho: Con Vện nhà em lần nào cũng đớp, mà gần xịt à. Năm nay cộng lại thì tụi em có cửa rồi!
+loi canh: Đều đặn ba lần, đúng giờ, đúng chỗ. Đấy mới là tác phong. Con chó tuần của anh nên xem.
+
+@nem_dia.moc | | moc=48
+ten: Ném trúng mốc
+tin: Hai mươi mùa đông thi chó ném đĩa ngoài bãi cát, từ chín giờ. Năm nay cắm cờ ở mét bốn tám, ai cho chó đớp gần cờ nhất thì thắng.
+mo: Chào mọi người, chào các bạn chó. Năm nay xa không ăn thua. Tôi cắm lá cờ kia kìa.
+mo: Ném sao cho nó đớp ngay chỗ cờ. Xem gió, xem tay, rồi xem nó có thèm nghe mình không.
+luat: Lần nào chó đớp gần cờ nhất thì tính lần ấy. Giữ E lấy đà, thả ra là ném; tới gần đĩa thì bấm E cho nó đớp.
+nhat: ~cuoi Ngay cán cờ! Bạn ấy còn tính tha luôn lá cờ về. Cho bạn ấy đấy.
+nhi: Lệch có mấy bước chân. Chân chó ấy, ngắn thôi.
+thua: Bạn ấy đớp đẹp lắm, mà ở xóm khác. Không sao, xóm ấy cũng vỗ tay.
+ban gu: Em làm cái cán cờ cho hội ném đĩa nè anh! Con chó nào tới gần cờ nhất là ăn. Đừng để nó gặm cờ nha!
+ban thong: Năm nay thi chính xác. Tôi hỏi mấy bạn chó có biết bốn mươi tám mét là bao xa không. Các bạn ngồi xuống gãi tai.
+loi phi: Bốn mươi tám mét đúng bằng quãng con chó cỏ đuổi tôi mỗi sáng. Tôi đi đo rồi. Vừa đo vừa chạy.
+
+@nem_dia.gio | | gio=2.2
+ten: Gió lớn
+tin: Hai mươi mùa đông thi chó ném đĩa ngoài bãi cát, từ chín giờ. Hôm nay gió lớn, lúc xuôi lúc ngược, xem gió rồi hãy ném.
+mo: Chào mọi người, chào các bạn chó. Tai bạn nào cũng đang bay. Vậy là gió lớn.
+mo: ~vui Gió xuôi thì đĩa đi xa lắm. Gió ngược thì nó quay về. Đợi được gió thì hơn khỏe tay.
+luat: Gió rất mạnh và đổi mỗi lần ném. Giữ E lấy đà, thả ra là ném; chó chạy gần tới đĩa thì bấm E cho nó đớp.
+ban yen: Bãi cát mấy bữa nay gió lắm. Hội ném đĩa chắc đĩa bay ra tới phao luôn, em chuẩn bị thuyền vớt rồi.
+ban de_nho: Hôm qua em ném thử cho con Vện. Cái đĩa bay ngược lại trúng em. Con Vện khen em bắt giỏi.
+loi ong_chai: Gió này mà căng buồm thì đi được ba hải lý một giờ. Con chó kia cũng cỡ đó.
+
+# ---------------------------------------------------------------- Đêm lửa trại, đống quà
+
+@lua_trai.tu_lam | | tu_lam
+ten: Quà tự tay làm
+tin: Tối hai bốn mùa đông đốt lửa trại ở sân đình, từ năm giờ chiều. Quà năm nay phải là thứ mình trồng, mình nuôi, mình nấu.
+mo: Củi bác phơi từ mùa hạ. Ngồi sát vào. Năm nay bác đổi lệ một chút.
+mo: ~vui Quà phải tự tay mình làm ra. Củ khoai mình trồng hơn cái vòng mình mua. Tay người ta ấm ở trong đó.
+moi: Cháu bỏ món gì tự tay làm vào đống quà nào?
+luat: Đồ mình trồng, nuôi, nấu, ủ thì người bốc quý lắm. Đồ mua hay nhặt được thì họ nhận cho phải phép.
+ban bac_rung: Đêm lửa trại năm nay bác xin mỗi người một món tự tay làm. Bác đẽo cái thìa. Đẽo ba hôm rồi, giờ nó thành cái tăm.
+ban man: Quà lửa trại năm nay phải tự làm đó! Em nướng bánh. Mẻ này cháy ít thôi. Cháy một mặt thôi.
+loi ong_hao: Ông tự tay… gói món này. Gói cũng là làm. Giấy đẹp mà.
+loi kim: Lần đầu tôi tự tay làm một thứ. Nó méo. Tôi ngắm nó cả ngày hôm nay.
+
+@lua_trai.an | | an
+ten: Quà ăn được
+tin: Tối hai bốn mùa đông đốt lửa trại ở sân đình, từ năm giờ chiều. Quà năm nay phải ăn được, bốc trúng là nướng ăn ngay.
+mo: Củi bác phơi từ mùa hạ. Lửa này nướng gì cũng chín.
+mo: ~cuoi Năm ngoái bốc xong ai cũng ôm quà ngồi đói. Năm nay quà nào cũng phải ăn được. Bốc trúng gì nướng nấy.
+moi: Cháu bỏ món gì ăn được vào đống quà nào?
+luat: Quà phải là đồ ăn thức uống. Món càng ngon hạng thì người bốc càng vui. Bỏ hòn đá vào là họ nhớ mình theo kiểu khác.
+ban buoi: Quà lửa trại năm nay toàn đồ ăn đó anh! Em xin đổi chỗ ngồi cho gần đống quà rồi!
+ban bac_rung: Năm nay quà lửa trại phải ăn được. Bác nghĩ ra lúc đang đói. Lúc đói bác hay nghĩ ra điều đúng.
+loi te: Con Nếp bốc trúng món của em. Ớt nhồi ớt. Nó đang uống nước. Uống từ nãy tới giờ.
+
+# ---------------------------------------------------------------- Giao thừa
+
+@giao_thua.uoc | | tro=uoc
+ten: Cây nêu treo điều ước
+tin: Đêm ba mươi cả làng ngồi canh nồi bánh ở sân đình, từ sáu giờ tối. Năm nay mỗi người treo một điều ước lên cây nêu.
+mo: Hết một năm rồi. Cây nêu năm nay ông chọn cây cao, để điều ước đỡ phải leo.
+mo: ~vui Mỗi người viết một điều, gấp lại, treo lên. Chỉ một thôi. Ước nhiều quá thì trời biết nghe cái nào.
+moi: Cháu treo điều ước chưa? Giấy với bút đây. Viết xong gấp lại, đừng cho ông xem. …Cho ông xem một góc thôi.
+luat: Chọn một điều cho năm mới.
+roi: Điều ước của cháu treo cành thứ ba, bên trái. Ông không đọc đâu. Gió nó lật thì ông chịu.
+ban ong_thuan: Đêm ba mươi năm nay làng treo điều ước lên cây nêu. Cháu nghĩ trước đi. Ông nghĩ từ mùa thu, giờ mới bỏ bớt còn hai.
+ban nhep: Đêm giao thừa được viết điều ước đó anh! Em viết chữ nhỏ thôi, để nhét được mười điều vô một tờ!
+loi ri: Em ước chị Nhép ước cho em một cái.
+loi ong_hao: Ông viết rồi. Không nói được. Gợi ý thôi: có số không ở cuối. Nhiều số không.
+loi nhep: Em ước mười điều. Điều thứ mười là ước thêm mười điều nữa!
+
+@giao_thua.ke | | tro=ke
+ten: Kể chuyện năm cũ
+tin: Đêm ba mươi cả làng ngồi canh nồi bánh ở sân đình, từ sáu giờ tối. Năm nay quanh bếp lửa, mỗi người kể một chuyện của năm cũ.
+mo: Hết một năm rồi. Ngồi xích lại đây. Bà Hòa ghi sổ thì ghi việc, mà việc với chuyện nó khác nhau.
+mo: ~vui Đêm nay ai cũng kể một chuyện. Chuyện vui kể trước, chuyện buồn kể sau, kể xong bỏ vào lửa.
+moi: Tới lượt cháu rồi. Năm qua cháu nhớ nhất chuyện gì?
+luat: Chọn một chuyện của năm qua để kể.
+roi: Chuyện của cháu bà Hòa chép lại rồi. Bà ấy chép còn hay hơn lúc cháu kể.
+ban ba_hoa: Đêm ba mươi năm nay mỗi người kể một chuyện. Bà mang sổ theo. Kể sai là bà nhắc.
+ban ong_lac: Ta nghe nói đêm cuối năm làng này ngồi kể chuyện. Ta đi đâu thì đi, đêm ấy ta về.
+loi chu_tinh: Chuyện của chú có khúc giữa chú không nhớ. Mà cả làng nhớ. Cả làng kể hộ chú.
+loi ong_thuan: Ông Lành, ông nội cháu, kể chuyện hay nhất làng. Kể một nửa thì cười, không ai biết khúc sau ra sao.
