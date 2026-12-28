@@ -67,14 +67,14 @@ func sales(house string) func(*Game) []offer {
 		for _, b := range g.S.Herd(house) {
 			k := g.S.Of(b)
 			pic := g.portrait(k, b.Coat, !g.S.Grown(b))
-			o = append(o, offer{icon: pic, pic: pic, name: b.Name, note: fmt.Sprintf("%d tim", b.Hearts()), desc: fmt.Sprintf("Trả %s xu. Bán rồi là không gặp lại nữa.", Xu(g.S.Worth(b))), verb: "Bán", done: "{Toi} sẽ chăm nó tử tế, {ban} yên tâm.",
+			o = append(o, offer{icon: pic, pic: pic, name: b.Name, note: fmt.Sprintf("%d tim", b.Hearts()), desc: fmt.Sprintf("Trả %s xu. Bán rồi thì nó về ở với đàn trong làng, ghé qua vẫn gặp.", Xu(g.S.Worth(b))), verb: "Bán", done: "{Toi} sẽ chăm nó tử tế, {ban} yên tâm.",
 				do: func() string {
 					g.Ask(nil, "", fmt.Sprintf("Bán %s lấy %s xu thật à?", b.Name, Xu(g.S.Worth(b))), []string{"Bán", "Không, giữ lại"}, func(i int) {
 						if i != 0 {
 							return
 						}
 						g.S.SellBeast(b.ID)
-						g.W.Sold(b)
+						g.W.Sold(b) // among the neighbour's from tomorrow
 						g.Snd.Play("tien")
 						if q, ok := g.Top().(*bench); ok {
 							q.load(g)

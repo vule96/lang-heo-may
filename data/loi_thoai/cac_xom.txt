@@ -47,6 +47,9 @@ gap: Đợi cô chút, con Bông nó đang giận. … Rồi. Cô là Mơ, nuôi
 t2: Thứ Hai trại nghỉ. Cho đàn gà nó đỡ phải nghe cô nói một ngày.
 0 c3 co_ga ~cuoi: Đàn nhà cháu ra sao rồi? Nhớ nhặt trứng mỗi sáng, để lâu là chúng nó giẫm vỡ.
 3 c3: Muốn ấp thì chọn trứng mới, đặt vào ổ rơm trong chuồng. Gà ba ngày nở, vịt năm ngày.
+0 c3 co_ga: Con nào ngồi ổ thì gà con theo dòng con ấy. Nhà cô con nào cháu con nào, cô thuộc hơn ngày giỗ.
+0 gui_ga: Con cháu để lại cho cô, sáng nào cũng đứng riêng một góc ngó ra cổng. Cháu ghé vuốt nó một cái đi.
+0 gui_vit ~cuoi: Vịt cháu gửi, cô thả chung trên ao Xóm Trên rồi. Lúc xuống ao nó đi sau cùng, lúc về ăn nó đi đầu.
 3: Hai đứa sinh đôi nhà cô, con Nhép nói cả ngày, thằng Ri cả ngày không nói. Cộng lại chia đôi là vừa.
 6: Chú Cồ trông dữ thế thôi, chứ gà ốm là chú ấy bỏ cơm. Cô phải dỗ cả hai.
 8: Lúc nào ốm thì nhắn cô một tiếng, cô hầm cháo mang sang. Không phải gà nhà cô đâu, cô mua gà nhà khác.
@@ -113,6 +116,10 @@ gap: Ừ… Cháu… là cháu ông Lành… Ừ. Ông là Nghé. Nuôi bò. C�
 t3: Thứ Ba nghỉ. Ông ra gốc đa ngồi. Ngồi ở đâu… thì cũng là ngồi.
 0 c3 co_bo: Con cháu mua… nó ăn được không? Ừ… Nó hay ngoái ra cửa là nó nhớ đàn. Vuốt nó… một lúc.
 3 c3: Trâu thì đừng đòi sữa. Dắt ra ruộng… nó cày một mạch ba luống.
+4 c3 co_bo: Muốn xin giống… cháu chỉ con nào, ông cho con ấy. Người lạ thì… gặp con nào hay con đó.
+0 gui_bo: Con bò cháu để lại… nó ăn được, ngủ được. Cháu đi ngang thì vuốt nó một cái. Nó nhớ tay.
+0 gui_trau: Con trâu của cháu với con trâu nhà ông… đứng cạnh nhau cả buổi. Chẳng nói gì. Như ông với cháu.
+0 gui_cuu: Cừu cháu gửi… tối nào cũng chen vào giữa. Chỗ đó ấm nhất. Khôn thế.
 3: Con bò già nhất tên Vàng. Hai mươi mốt tuổi. Hết sữa rồi. Thì nó nghỉ hưu… có sao đâu.
 6: Ông nói chậm, nhiều người nghe chưa hết câu đã đi mất. Cháu thì chịu đứng nghe. Được lắm.
 8 ~cuoi: Thằng Bê… nó coi cháu như anh ruột. Ông cũng… ừ. Coi vậy.
@@ -454,6 +461,8 @@ gap: Lành đấy à? Sao dạo này trẻ ra thế? … Không phải à? Ờ, 
 0 thu: Gió heo may về thì xương bà báo trước cả cái đài.
 0 ha: Trời nóng thế này mà ai lại bắt bà mặc áo bông. À, bà tự mặc.
 0 c3 ~cuoi: Dê nhà bà nhai mất vạt áo phơi rồi. Áo rách thì vá, chứ ai giận được con dê.
+4 c3 co_de ~cuoi: Xin giống dê à? Cháu chỉ con nào bà cho con nấy. … Cháu vừa chỉ con nào ấy nhỉ?
+0 gui_de: Đàn dê tự dưng đông thêm một con. Cái Sương bảo là của cháu gửi. Bà cứ tưởng bà đếm nhầm.
 3: Lành này, cậu còn nhớ hôm hai đứa mình trèo cây sung không? … À quên, cháu là thằng cháu.
 6: Bà quên nhiều thứ, nhưng đứa nào tốt với cái Sương thì bà nhớ.
 8 ~cuoi: Ngồi gần đây cho bà nhìn. Ừ. Có cháu hay lên, nhà này bớt vắng.

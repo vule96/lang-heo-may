@@ -20,6 +20,7 @@ Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harve
 - **Bản sau phải mở được file lưu của mọi bản trước.**
 - Chơi được bằng bàn phím, chuột, tay cầm. Chỉ cách chơi ít chữ, ngay trong mấy ngày đầu.
 - Giao game bằng `.zip` có bộ cài bên trong, y như Chiếu Hết và Giáp Chiến: app của anh không tải thẳng `.exe` được. Mỗi gói lớn kèm một video ngắn có tiếng.
+- **Xong mỗi phần thì dựng một clip ngắn có tiếng gửi anh** (anh dặn lại 28/12/2026), kể cả khi chưa ra bản mới. Quay bằng `cmd/xuong phim`, mỗi phần một file `cmd/xuong/film*.go`; xem lại từng cảnh trước khi gửi, không để lộ điều giữ kín.
 - **Thứ mới phải tới một cách tự nhiên**, không gượng ép: tự nó xảy ra, hoặc có người, có chuyện dẫn tới, như những gì game đang làm. Cách kiểm ở mục "Đưa ý mới vào cho tự nhiên".
 - **Mượn ý thì nghĩ rộng ra, đừng đóng khung.** Nói ít hiểu nhiều: game khác có một màu hiếm thì mình có cả một họ màu hiếm. Ý nào cũng phải mở được thêm và còn điều chưa ai đoán ra. Bốn câu tự hỏi ở `docs/ke-hoach.md`, nguyên tắc 5.
 - **Điều bất ngờ thì giữ kín, kể cả với anh.** Màu lông hiếm có những màu nào, bao nhiêu, làm sao có: không nói ở đâu hết (chat, commit, README, lời giới thiệu, ảnh, video). Cách giữ ở `docs/ke-hoach.md`, mục "Giữ kín với anh".
@@ -71,7 +72,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Trường mới trong file lưu:** file cũ mở ra giá trị 0. Cần điền lại thì làm trong `Attach`, như `recall` ở `internal/sim/album.go`. `sim.Version` vẫn là 1 và chỉ nên tăng khi file mới thật sự không mở được bằng bản cũ: tăng là bản cũ từ chối file.
 - **Kiếm tiền vô hạn:** món nấu chỉ từ đồ mua ở tạp hóa phải bán lỗ; cây ăn quả ba ngày mới ra một đợt.
 - **Máy tự chơi báo lỗi chưa chắc là game lỗi.** Đổi một thứ nhỏ là mọi chuyện ngẫu nhiên xảy ra ngày khác, máy có thể vấp chuyện nó chưa biết xử (người ta nhờ vả trước khi bàn việc). Xem nó đang đứng trước cái gì rồi mới kết luận.
-- **Mua bán trong bài thử** đừng bắt đầu ngày 1: Tết, tiệm đóng cửa.
+- **Mua bán trong bài thử** đừng bắt đầu ngày 1: Tết, tiệm đóng cửa. Trước giờ hội chừng một tiếng rưỡi, người bán đã bỏ quầy đi, dù tiệm chưa tới giờ nghỉ.
+- **Con mái đang ngồi ổ** (`Beast.Nest`) không đẻ, không theo đàn ra sân, không bước khỏi ổ. Thêm cách nào làm con vật nhúc nhích thì chừa nó ra.
 - **Chữ:** font tự vẽ (`art/lib/pixfont.py`), thiếu ký tự thì hiện "?". `TestScreens` bắt lỗi này.
 - **Thêm người:** bảng hình và chân dung phải vẽ lại, nhìn cả bảng (`art/ca_lang.py`) để chắc là không giống ai. **Đừng chạy lại `art/doi_mat.py`:** nó ghi đè nét mặt trong `dan_lang.json`.
 - **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài.

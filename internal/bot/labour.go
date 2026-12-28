@@ -311,6 +311,9 @@ func (f *Farmer) useUp() {
 			for i := 0; i < 200 && g.W.Someone(17) != nil; i++ { // not as a present for whoever stands there
 				f.Wait(5)
 			}
+			if g.W.Someone(17) != nil { // he is at home here: another time
+				return
+			}
 			f.Press(scene.BAlt)
 			f.Wait(3)
 			f.Hush(nil)
@@ -522,7 +525,8 @@ func (f *Farmer) errands() {
 // opens tells whether it is worth walking to a shop now.
 func (f *Farmer) opens(sh *data.Shop) bool {
 	s := f.G.S
-	return s.Open(sh) && s.Clock() < sh.Open[1]/100*60-90
+	q := s.Feast() // the keepers leave for it before they lock up
+	return s.Open(sh) && s.Clock() < sh.Open[1]/100*60-90 && (q == nil || s.Clock() < q.From-90)
 }
 
 // cook makes whatever the recipe book and the larder allow, and eats it when tired.

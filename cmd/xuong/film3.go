@@ -163,7 +163,7 @@ func stage3(f *film) {
 
 	// something hatches
 	fresh()
-	s.Nests[0] = sim.Nest{Kind: "ga", Coat: "ri", Days: 1}
+	s.Nests[0] = sim.Nest{Kind: "ga", Days: 1, Unborn: sim.Unborn{Coat: "ri"}}
 	f.at(21, 2120, "nang", s.House(), "giuong")
 	f.only(30, func() { f.Wait(30) })
 	f.Cut()

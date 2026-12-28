@@ -78,6 +78,9 @@ Mở rộng thì tốn công hơn ước lượng ban đầu (hai ý "nhỏ" th�
 
 **Anh duyệt thiết kế ngày 28/12/2026.** Đang làm.
 
+- Xong (28/12/2026, `internal/sim/kin.go`): đàn của làng thành đàn thật, tự có lứa mới, thỉnh thoảng có bố từ làng khác để đàn khỏi về một màu; con mình bán về ở với đàn ấy, vuốt thì nó nhận ra, chủ đàn cũng nhắc; ấp trứng chọn con mái ngồi ổ; phối giống thì từ 4 tim được chọn bố; con non theo mẹ, theo bố, có khi hiện lại màu của đời trước; thẻ con vật có tên mẹ và bà. Clip: `xuong phim ... dong_giong`.
+- Chưa làm: tô màu ba lớp và các họ màu hiếm, các đường ngoài lai, người làng tới xem và đặt tên, góc ghi màu đã gặp, lứa chó mèo, ngựa thứ hai, cho máy chơi mười năm.
+
 Màu lông nằm trong dòng giống của cả làng. Thư ông Nghé trong mùa xuân đầu kể chuồng ông Lành hồi trước đủ tám con. Ông mất, đàn ấy chia về các nhà. Nông trại có thú trở lại thì mấy dòng đó gặp nhau trong chuồng mình.
 
 - **Ba lớp:** nền, hoa văn, nét riêng từng con, lớp nào cũng di truyền. Đủ chín loài, từ gà tới mèo. Ong với tằm không có lông nên để yên.

@@ -66,7 +66,9 @@ func (b *Bot) Tend() {
 		}
 		tries[a]++
 		if !b.Near(a) {
-			continue
+			if a = g.Look().Who; a == nil || a.B == nil || !b.wants(a) { // unless another one stands before it and wants something too
+				continue
+			}
 		}
 		for i := 0; i < 5 && b.wants(a); i++ {
 			if b.Wait(1); g.Look().Who != a {
@@ -184,13 +186,16 @@ func (f *Farmer) fromBeasts(b sim.Stack) bool {
 func (f *Farmer) bell(out bool) {
 	s := f.G.S
 	for i, house := range []string{"chuong_ga", "chuong_bo"} {
-		if slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }) && f.Travel("nong_trai", []string{"chuong1", "chuong2"}[i]) {
-			for try := 0; try < 24 && slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }); try++ { // a hen in the way is stroked first, a herd on its way must arrive
+		left := func() bool {
+			return slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out && b.Nest == 0 })
+		}
+		if left() && f.Travel("nong_trai", []string{"chuong1", "chuong2"}[i]) {
+			for try := 0; try < 24 && left(); try++ { // a hen in the way is stroked first, a herd on its way must arrive
 				f.Press(scene.BOk)
 				f.Quiet()
 				f.Wait(5 + try/3*20)
 			}
-			if slices.ContainsFunc(s.Herd(house), func(b *sim.Beast) bool { return b.Out != out }) && (!out || s.Grazing() == "") {
+			if left() && (!out || s.Grazing() == "") {
 				f.fail("the bell of %s is not heard", house)
 			}
 		}

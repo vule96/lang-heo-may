@@ -359,6 +359,11 @@ func (g *Game) tags() map[string]bool {
 	for _, b := range s.Beasts {
 		m["co_"+b.Kind] = true
 	}
+	for _, l := range s.Flocks {
+		for _, b := range l {
+			m["gui_"+b.Kind] = m["gui_"+b.Kind] || b.Sold > 0
+		}
+	}
 	g.news(m)
 	for k, d := range s.Count { // what has happened lately
 		if e, ok := strings.CutPrefix(k, "su:"); ok && s.Day-d < 12 {

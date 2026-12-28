@@ -221,11 +221,11 @@ func (s *State) Fits(words ...string) bool {
 	return true
 }
 
-// strays are the animals of the barns that could get lost: grown, and not near their time.
+// strays are the animals of the barns that could get lost: grown, not near their time, not on eggs.
 func (s *State) strays() []*Beast {
 	var l []*Beast
 	for _, b := range s.Beasts {
-		if s.Of(b).House != "" && s.Grown(b) && b.Due == 0 {
+		if s.Of(b).House != "" && s.Grown(b) && b.Due == 0 && b.Nest == 0 {
 			l = append(l, b)
 		}
 	}

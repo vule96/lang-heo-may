@@ -586,10 +586,22 @@ func (q *stock) card(g *Game, b *sim.Beast) {
 	if !s.Grown(b) {
 		row(fmt.Sprintf("Còn %d ngày nữa thì lớn.", k.Grow-b.Age), ink)
 	}
+	if b.Mom != "" {
+		t := "Con của " + b.Mom
+		switch {
+		case b.Like != "":
+			t += ", lông giống hệt bà là " + b.Like
+		case b.Gran != "":
+			t += ", cháu của " + b.Gran
+		}
+		row(t+".", ink)
+	}
 	if b.Due > 0 {
 		row(fmt.Sprintf("Đang mang thai, còn %d ngày.", b.Due), ink)
 	}
-	if k.Give != "" && s.Grown(b) && b.Sick == 0 {
+	if b.Nest > 0 {
+		row(fmt.Sprintf("Đang ngồi ổ, còn %d ngày thì trứng nở.", s.Nests[b.Nest-1].Days), ink)
+	} else if k.Give != "" && s.Grown(b) && b.Sick == 0 {
 		what, grade := data.Lower(g.DB.Items[k.Give].Name), [4]string{"thường", "ngon", "hảo hạng", "vàng"}[b.Grade()]
 		switch {
 		case k.How == "nhat" && k.Every == 1:

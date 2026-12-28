@@ -1,6 +1,8 @@
 package sim
 
 import (
+	"slices"
+	"strings"
 	"testing"
 )
 
@@ -50,7 +52,7 @@ func TestCalf(t *testing.T) {
 	s.Purchase("bo", "vang", "Nâu")
 	c := s.Pet("bo")
 	s.Add("thuoc_giong", 1, 0)
-	if why := s.Mate(c); why != "" {
+	if why := s.Mate(c, nil); why != "" {
 		t.Fatal(why)
 	}
 	for range s.Of(c).Carry {
@@ -121,5 +123,156 @@ func TestHoney(t *testing.T) {
 	}
 	if st, ok := s.Honey(0); !ok || st.ID != "mat_van_tho" || st.N != 1 {
 		t.Errorf("honey after %d days: %v", jarDays, st)
+	}
+}
+
+// The neighbours keep the same animals from day to day, have young of their own, never too few or too many, and not all of one coat.
+func TestFlocks(t *testing.T) {
+	s := farm(t)
+	if len(s.Flocks) < 6 {
+		t.Fatalf("only %d herds in the village", len(s.Flocks))
+	}
+	_, key := s.Keeper("bo")
+	was := s.Flocks[key][0]
+	rested(s)
+	if s.Flocks[key][0] != was {
+		t.Error("another cow stands there in the morning")
+	}
+	born, mixed := 0, 0
+	for range 10 * 120 {
+		before := map[string]int{}
+		for k, l := range s.Flocks {
+			before[k] = len(l)
+		}
+		s.years()
+		s.Day++
+		for k, l := range s.Flocks {
+			_, grown, young := s.wants(k)
+			old := 0
+			for _, b := range l {
+				if s.Grown(b) {
+					old++
+				}
+				if b.Coat == "" {
+					t.Fatalf("%s: an animal without a coat", k)
+				}
+			}
+			if old == 0 || old > grown+guests+1 || len(l) > grown+young+guests+2 {
+				t.Fatalf("day %d, %s: %d head, %d grown, the data want %d and %d", s.Day, k, len(l), old, grown, young)
+			}
+			born += max(0, len(l)-before[k])
+		}
+		if l := s.Flocks[key]; slices.ContainsFunc(l, func(b *Beast) bool { return b.Coat != l[0].Coat }) {
+			mixed++
+		}
+	}
+	if mixed < 700 {
+		t.Errorf("the cows are of several coats on only %d days of ten years", mixed)
+	}
+	if born < 100 {
+		t.Errorf("%d young in ten years", born)
+	}
+}
+
+// What is sold lives on with a neighbour; a chick takes after the hen that sat on the egg, and she lays nothing meanwhile.
+func TestKin(t *testing.T) {
+	s := farm(t)
+	s.Money, s.Grain = 99999, 900
+	s.Purchase("ga", "ac", "Mơ")
+	s.Purchase("ga", "trang", "Tép")
+	h, eggs, hers := s.Beasts[0], 0, 0
+	h.Mom = "Bông"
+	for n := range 60 {
+		s.Add("trung", 1, 0)
+		slot := 0
+		for i := range s.Bag {
+			if s.Bag[i].ID == "trung" {
+				slot = i
+			}
+		}
+		if why := s.Hatch(n%Brood, slot, h); why != "" || h.Nest != n%Brood+1 || len(s.Sitters("ga")) != 1 {
+			t.Fatalf("%s, nest %d, %d other hens", why, h.Nest, len(s.Sitters("ga")))
+		}
+		s.Eggs = nil
+		for range 3 {
+			s.FillTrough("chuong_ga")
+			rested(s)
+		}
+		eggs += len(s.Eggs)
+		c := s.Beasts[len(s.Beasts)-1]
+		if len(s.Beasts) != 3 || c.Age != 0 || c.Mom != "Mơ" || c.Gran != "Bông" || h.Nest != 0 {
+			t.Fatalf("no chick of hers: %d birds, %+v", len(s.Beasts), c)
+		}
+		if c.Coat == "ac" {
+			hers++
+		}
+		c.Name = "Con"
+		s.SellBeast(c.ID)
+	}
+	if hers < 15 {
+		t.Errorf("%d chicks of 60 have their mother's coat", hers)
+	}
+	if eggs > 60*3 {
+		t.Errorf("%d eggs in the straw: the sitting hen lays too", eggs)
+	}
+	_, key := s.Keeper("ga")
+	known := 0
+	for _, b := range s.Flocks[key] {
+		if b.Name == "Con" {
+			known++
+		}
+	}
+	if known == 0 {
+		t.Error("nobody sees again what he has sold")
+	}
+}
+
+// A friend lets the player choose the father; a stranger does not. A calf wears its mother's or its father's coat, now and then
+// one that has only run in their lines, and what does not show goes on to its own young.
+func TestFathers(t *testing.T) {
+	s := farm(t)
+	if _, l := s.Fathers("bo"); l != nil {
+		t.Error("a stranger may choose")
+	}
+	s.Rel("ong_nghe").Pts = 500
+	_, key := s.Keeper("bo")
+	s.Flocks[key] = []*Beast{{Kind: "bo", Coat: "dom", Age: 200}, {Kind: "bo", Coat: "nau", Age: 200}, {Kind: "bo", Coat: "nau", Age: 300}, {Kind: "bo", Coat: "vang", Age: 1}}
+	_, l := s.Fathers("bo")
+	if len(l) != 2 {
+		t.Fatalf("%d to choose from", len(l))
+	}
+	coats, like, unseen := map[string]int{}, 0, 0
+	const n = 800
+	for range n {
+		c := s.Join("bo", "vang", "Nâu", 200)
+		c.Kin = Kin{Mom: "Vá", Dam: "dom", Line: "dom"}
+		s.Add("thuoc_giong", 1, 0)
+		if why := s.Mate(c, l[1]); why != "" || c.Calf == nil {
+			t.Fatal(why)
+		}
+		c.Due = 1
+		s.tend()
+		b := s.Beasts[len(s.Beasts)-1]
+		if coats[b.Coat]++; b.Mom != "Nâu" || b.Gran != "Vá" || b.Dam != "vang" || c.Calf != nil {
+			t.Fatalf("%+v", b)
+		}
+		if b.Like != "" {
+			like++
+		}
+		if (b.Coat == "dom") != (b.Like == "Vá") || (b.Like != "") != strings.Contains(s.News[len(s.News)-1].Text, "giống hệt bà nó, con Vá") {
+			t.Fatalf("%+v: %s", b.Kin, s.News[len(s.News)-1].Text)
+		}
+		if b.Line == "dom" {
+			unseen++
+		}
+		s.Beasts, s.Day = nil, s.Day+1
+	}
+	for c, want := range map[string]int{"vang": n * 3 / 8, "nau": n / 2, "dom": n / 8} {
+		if got := coats[c]; got < want*3/4 || got > want*5/4 {
+			t.Errorf("%d calves of %d are %s, about %d were to be", got, n, c, want)
+		}
+	}
+	if like != coats["dom"] || unseen < n/12 || unseen > n/6 {
+		t.Errorf("%d like their grandmother, %d carry her coat unseen", like, unseen)
 	}
 }

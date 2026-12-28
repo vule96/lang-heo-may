@@ -7,6 +7,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -66,8 +67,20 @@ func (w *World) muster() {
 		if home {
 			continue
 		}
-		for range max(1, q.N) {
+		var kept []*sim.Beast
+		n := max(1, q.N)
+		if q.Herd != "" {
+			kept = w.S.Kept(q)
+			n = len(kept)
+		}
+		for i := range n {
 			a := &Animal{K: k, Coat: q.Coat, Young: q.Young, Words: q.Words}
+			if kept != nil {
+				a.Coat = kept[i].Coat
+				if kept[i].Name != "" { // once the player's own
+					a.Words = kept[i].Name + " nhận ra bạn, bước lại dụi đầu vào tay."
+				}
+			}
 			if a.Coat == "" {
 				a.Coat = sim.AnyCoat(k, r)
 			}
@@ -132,6 +145,10 @@ func (w *World) settle(a *Animal) {
 	default:
 		a.Map = w.S.Barn(k.House)
 		m := w.Maps[a.Map]
+		if p, ok := m.Places["o"+strconv.Itoa(a.B.Nest)]; ok { // on her eggs
+			a.X, a.Y, a.Dir, a.Pose, a.wait = p.X, p.Y-7, Down, Lying, 1<<30
+			return
+		}
 		a.box = Box{18, 124, m.W*16 - 36, m.H*16 - 142}
 	}
 	w.drop(a)
@@ -191,10 +208,12 @@ func (w *World) Ring(house string) string {
 			return "Cả đàn còn đang đi, đợi chúng tới nơi đã."
 		}
 	}
-	in := func(b *sim.Beast) bool { return !b.Out }
-	out := slices.ContainsFunc(herd, in)
+	out, some := slices.ContainsFunc(herd, (*sim.Beast).Shut), slices.ContainsFunc(herd, func(b *sim.Beast) bool { return b.Out })
+	if !out && !some {
+		return "Con nào cũng đang ngồi ổ, để yên cho chúng ấp."
+	}
 	if why := s.Grazing(); out && why != "" {
-		if !slices.ContainsFunc(herd, func(b *sim.Beast) bool { return b.Out }) {
+		if !some {
 			return why
 		}
 		out = false // some are still outside: at least those come in
@@ -339,6 +358,10 @@ func (w *World) errand(a *Animal) {
 
 // amble is what an animal does with its time.
 func (w *World) amble(a *Animal) {
+	if a.B != nil && a.B.Nest > 0 { // stays on her eggs, whoever has stroked her
+		a.way, a.Pose = nil, Lying
+		return
+	}
 	if len(a.way) > 0 {
 		p := a.way[0]
 		d := math.Hypot(p.X-a.X, p.Y-a.Y)
@@ -395,7 +418,7 @@ func (w *World) before(a *Animal, x, y float64) bool {
 
 // shove makes an animal step out of the player's way.
 func (w *World) shove(a *Animal) {
-	if a.sent || len(a.way) > 0 {
+	if a.sent || len(a.way) > 0 || a.B != nil && a.B.Nest > 0 {
 		return
 	}
 	for _, t := range [4]float64{0, .8, -.8, math.Pi} { // away from him, or past him
@@ -678,3 +701,6 @@ func (a *Animal) Tell(sign string) { a.Bubble, a.BubT = sign, 90 }
 
 // Rest makes an animal take a pose and keep it for a while.
 func (a *Animal) Rest(pose, frames int) { a.way, a.Pose, a.wait = nil, pose, frames }
+
+// Brood sets a bird on her eggs.
+func (w *World) Brood(a *Animal) { w.settle(a) }

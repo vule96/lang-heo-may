@@ -30,6 +30,7 @@ type film struct {
 	skip   int    // frames still to be left out
 	label  string // small title over the picture
 	labelT int
+	low    bool       // the title hangs on the left board
 	last   *gfx.Image // the picture before a cut, which goes dark first
 	dim    int        // frames until a new shot is fully bright
 }
@@ -72,7 +73,10 @@ func (f *film) Roll() { f.skip, f.dim = 0, dip }
 const dip = 9 // frames to go dark, and as many to come back
 
 // Label shows a small leaf with words for some seconds.
-func (f *film) Label(s string) { f.label, f.labelT = s, 170 }
+func (f *film) Label(s string) { f.label, f.labelT, f.low = s, 170, false }
+
+// Low is a label for a shot of two boards: it hangs on the left one, under the list.
+func (f *film) Low(s string) { f.Label(s); f.low = true }
 
 func (f *film) take() {
 	if f.skip > 0 {
@@ -83,13 +87,15 @@ func (f *film) take() {
 	g.Draw()
 	if f.labelT > 0 {
 		f.labelT--
-		y := 34
-		if f.labelT > 160 {
+		x, y := 320, 34
+		if f.low {
+			x, y = 207, 286
+		} else if f.labelT > 160 {
 			y -= (f.labelT - 160) * 6
 		} else if f.labelT < 10 {
 			y -= (10 - f.labelT) * 6
 		}
-		g.P.BigLeaf(320, y, f.label)
+		g.P.BigLeaf(x, y, f.label)
 	}
 	k := 3
 	if f.sheet > 0 {

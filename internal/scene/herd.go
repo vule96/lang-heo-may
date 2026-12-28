@@ -7,6 +7,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"slices"
 	"strings"
 )
 
@@ -148,16 +149,7 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 		})
 		return h, true
 	case st.ID == "thuoc_giong" && k.Carry > 0 && b.Due == 0:
-		h.text, h.do = "Phối giống", reach(func() {
-			if why := g.S.Mate(b); why != "" {
-				g.Snd.Play("sai")
-				g.Note(why, gfx.Sprite{})
-				return
-			}
-			a.Tell("tim")
-			g.Snd.Play("quen")
-			g.Note(fmt.Sprintf("Chừng %d ngày nữa %s sinh.", k.Carry, b.Name), g.A.S("i/thuoc_giong"))
-		})
+		h.text, h.do = "Phối giống", reach(func() { g.mate(a) })
 		return h, true
 	case g.S.Ready(b) && g.S.Owns(k.How) && g.S.Room(k.Give, b.Grade()) > 0:
 		take()
@@ -212,6 +204,36 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 }
 
 func big(k *data.Kind) bool { return k.Size > 9 }
+
+// mate asks a neighbour for the father, if he is a friend; a stranger gets whichever comes along.
+func (g *Game) mate(a *world.Animal) {
+	b, k := a.B, a.K
+	give := func(father *sim.Beast) {
+		if why := g.S.Mate(b, father); why != "" {
+			g.Snd.Play("sai")
+			g.Note(why, gfx.Sprite{})
+			return
+		}
+		a.Tell("tim")
+		g.Snd.Play("quen")
+		g.Note(fmt.Sprintf("Chừng %d ngày nữa %s sinh.", k.Carry, b.Name), g.A.S("i/thuoc_giong"))
+	}
+	who, l := g.S.Fathers(b.Kind)
+	if len(l) < 2 || !g.S.Grown(b) || b.Sick > 0 || g.S.Stalls(k.House) <= 0 { // nothing to choose, or it will not come to that
+		give(nil)
+		return
+	}
+	q := &chooser{title: "Xin giống con nào?", rule: data.Upper(g.DB.People[who].Name) + " cho chọn. Con non theo mẹ, theo bố, có khi theo đời trước nữa."}
+	for _, f := range l {
+		q.l = append(q.l, option{icon: g.portrait(k, f.Coat, false), name: k.Name + " " + k.Colour[f.Coat], note: f.Name})
+	}
+	q.then = func(i int) {
+		if i >= 0 {
+			give(l[i])
+		}
+	}
+	g.Push(q)
+}
 
 // milk takes what the animal gives and lifts it for all to see.
 func (p *play) milk(g *Game, a *world.Animal) {
@@ -362,13 +384,41 @@ func (g *Game) nest(p *play, i int) {
 		return
 	}
 	name := data.Lower(g.itemOf(g.S.Bag[slot]).Name)
-	if why := g.S.Hatch(i, slot); why != "" {
-		g.Snd.Play("sai")
-		g.Note(why, gfx.Sprite{})
+	lay := func(hen *sim.Beast) {
+		if why := g.S.Hatch(i, slot, hen); why != "" {
+			g.Snd.Play("sai")
+			g.Note(why, gfx.Sprite{})
+			return
+		}
+		g.Snd.Play("dat")
+		g.Note(fmt.Sprintf("Đặt %s vào ổ, %d ngày nữa nở.", name, g.S.Nests[i].Days), g.A.S("p/o_trung"))
+		if hen != nil {
+			if a := g.W.Of(hen); a != nil {
+				g.W.Brood(a)
+				g.voice(a)
+			}
+		}
+	}
+	hens := g.S.Sitters(map[string]string{"trung": "ga", "trung_vit": "vit"}[g.S.Bag[slot].ID])
+	if len(hens) == 0 {
+		lay(nil)
 		return
 	}
-	g.Snd.Play("dat")
-	g.Note(fmt.Sprintf("Đặt %s vào ổ, %d ngày nữa nở.", name, g.S.Nests[i].Days), g.A.S("p/o_trung"))
+	q := &chooser{title: "Con nào ngồi ổ?", rule: "Con non theo dòng nó. Trong lúc ấp nó không đẻ."}
+	for _, b := range hens {
+		q.l = append(q.l, option{icon: g.portrait(g.S.Of(b), b.Coat, false), name: b.Name, note: fmt.Sprintf("%d tim", b.Hearts())})
+	}
+	q.l = append(q.l, option{icon: g.A.S("p/o_trung"), name: "Để ổ rơm", note: "không rõ mẹ"})
+	q.then = func(n int) {
+		switch {
+		case n < 0:
+		case n < len(hens):
+			lay(hens[n])
+		default:
+			lay(nil)
+		}
+	}
+	g.Push(q)
 }
 
 // work runs a machine on everything in the bag that it takes.
@@ -389,13 +439,21 @@ func (g *Game) work(p *play, m *data.Machine) {
 
 // egg finds what lies in the straw at a point.
 func (g *Game) egg(x, y float64) (best *sim.Egg) {
-	near := 17.
+	const reach = 17.
+	near := 2 * reach
 	for i := range g.S.Eggs {
 		e := &g.S.Eggs[i]
 		if e.House != strings.TrimRight(g.W.Me.Map, "2") {
 			continue
 		}
-		if d := math.Hypot(float64(e.X)-x, float64(e.Y)-3-y); d < near {
+		d := math.Hypot(float64(e.X)-x, float64(e.Y)-3-y)
+		if d >= reach {
+			continue
+		}
+		if g.S.Room(e.ID, e.Q) == 0 { // one that still fits in the bag comes first
+			d += reach
+		}
+		if d < near {
 			best, near = e, d
 		}
 	}
@@ -418,10 +476,8 @@ func (p *play) gather(g *Game, e *sim.Egg) {
 // ring is the bell that opens the pasture and calls everybody home.
 func ring(house string) act {
 	return act{map[string]string{"chuong_ga": "chuong1", "chuong_bo": "chuong2"}[house], 13, func(g *Game) string {
-		for _, b := range g.S.Herd(house) {
-			if !b.Out {
-				return map[string]string{"chuong_ga": "Thả gà vịt", "chuong_bo": "Lùa ra đồng cỏ"}[house]
-			}
+		if l := g.S.Herd(house); slices.ContainsFunc(l, (*sim.Beast).Shut) || !slices.ContainsFunc(l, func(b *sim.Beast) bool { return b.Out }) {
+			return map[string]string{"chuong_ga": "Thả gà vịt", "chuong_bo": "Lùa ra đồng cỏ"}[house]
 		}
 		return "Gọi về chuồng"
 	}, func(g *Game, _ *play) {

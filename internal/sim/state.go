@@ -85,25 +85,26 @@ type State struct {
 	Hives   []Hive
 	Trays   []Tray // of silkworms
 
-	Wife    *Wife          `json:",omitempty"`
-	Kids    []*Kid         `json:",omitempty"`
-	Fiancee string         `json:",omitempty"` // who has taken the betel tray
-	WedDay  int            `json:",omitempty"`
-	Duyen   map[string]int // girl -> how far she and the other man have come, 0..1000
-	Board   []*Asked       // favours that hang in the square
-	Taken   []*Asked       // favours the player has promised
-	Public  *Job           // what the village builds together
-	Crew    []*Hand        // little folk hired for the farm
-	Morn    []string       // what happened in the night among people: the morning tells it in this order
-	Escort  *Escort        `json:",omitempty"`
-	Omen    string         `json:",omitempty"` // an event that waits somewhere today
-	Tries   int            `json:",omitempty"` // and for how many days it has waited
-	Later   []Later        `json:",omitempty"`
-	Diary   []Entry        `json:",omitempty"`
-	Bulk    *Bulk          `json:",omitempty"`
-	Trends  []Trend        `json:",omitempty"`
-	Lost    *Beast         `json:",omitempty"` // has run away
-	Dig     *Treasure      `json:",omitempty"`
+	Wife    *Wife               `json:",omitempty"`
+	Kids    []*Kid              `json:",omitempty"`
+	Fiancee string              `json:",omitempty"` // who has taken the betel tray
+	WedDay  int                 `json:",omitempty"`
+	Duyen   map[string]int      // girl -> how far she and the other man have come, 0..1000
+	Board   []*Asked            // favours that hang in the square
+	Taken   []*Asked            // favours the player has promised
+	Public  *Job                // what the village builds together
+	Crew    []*Hand             // little folk hired for the farm
+	Morn    []string            // what happened in the night among people: the morning tells it in this order
+	Escort  *Escort             `json:",omitempty"`
+	Omen    string              `json:",omitempty"` // an event that waits somewhere today
+	Tries   int                 `json:",omitempty"` // and for how many days it has waited
+	Later   []Later             `json:",omitempty"`
+	Diary   []Entry             `json:",omitempty"`
+	Bulk    *Bulk               `json:",omitempty"`
+	Trends  []Trend             `json:",omitempty"`
+	Lost    *Beast              `json:",omitempty"` // has run away
+	Flocks  map[string][]*Beast `json:",omitempty"` // the neighbours' animals
+	Dig     *Treasure           `json:",omitempty"`
 	floors  map[string]*Floor
 
 	db *data.DB
@@ -151,6 +152,7 @@ func (s *State) Attach(db *data.DB) {
 		s.Wife = nil
 	}
 	s.Beasts = slices.DeleteFunc(s.Beasts, func(b *Beast) bool { return db.Kinds[b.Kind] == nil })
+	s.settleHerds()
 	for l, n := range map[*[]Stack]int{&s.Fridge: 24, &s.Rack: 16} { // both came with the second version of the game
 		if len(*l) == 0 {
 			*l = make([]Stack, n)

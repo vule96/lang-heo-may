@@ -32,12 +32,12 @@
   {"id": "dan", "ten": "Lùa đàn", "tim": 5}
  ],
  "lang": [
-  {"o": "xom_nghe", "vung": "san_ga", "loai": "ga", "so": 7, "loi": "Đàn gà nhà cô Mơ xúm lại, tưởng có thóc."},
-  {"o": "xom_nghe", "vung": "san_ga", "loai": "ga", "non": true, "so": 4, "loi": "Gà con kêu chiêm chiếp rồi chạy tọt đi."},
-  {"o": "xom_nghe", "vung": "san_bo", "loai": "bo", "so": 3, "loi": "Bò nhà ông Nghé nhai cỏ, chẳng buồn ngẩng lên."},
-  {"o": "xom_nghe", "vung": "san_bo", "loai": "bo", "non": true, "loi": "Con bê dụi mũi ướt nhẹp vào tay."},
-  {"o": "xom_nghe", "vung": "san_bo", "loai": "trau", "mau": "xam", "loi": "Con trâu mộng nhà ông Nghé. Đứng gần mới thấy nó to."},
-  {"o": "xom_nghe", "vung": "san_bo", "loai": "cuu", "so": 2, "loi": "Lông cừu êm như bông, tay ngập tới cổ tay."},
+  {"o": "xom_nghe", "vung": "san_ga", "loai": "ga", "dan": "co_mo", "so": 7, "loi": "Đàn gà nhà cô Mơ xúm lại, tưởng có thóc."},
+  {"o": "xom_nghe", "vung": "san_ga", "loai": "ga", "dan": "co_mo", "non": true, "so": 4, "loi": "Gà con kêu chiêm chiếp rồi chạy tọt đi."},
+  {"o": "xom_nghe", "vung": "san_bo", "loai": "bo", "dan": "ong_nghe", "so": 3, "loi": "Bò nhà ông Nghé nhai cỏ, chẳng buồn ngẩng lên."},
+  {"o": "xom_nghe", "vung": "san_bo", "loai": "bo", "dan": "ong_nghe", "non": true, "loi": "Con bê dụi mũi ướt nhẹp vào tay."},
+  {"o": "xom_nghe", "vung": "san_bo", "loai": "trau", "dan": "ong_nghe", "mau": "xam", "loi": "Con trâu mộng nhà ông Nghé. Đứng gần mới thấy nó to."},
+  {"o": "xom_nghe", "vung": "san_bo", "loai": "cuu", "dan": "ong_nghe", "so": 2, "loi": "Lông cừu êm như bông, tay ngập tới cổ tay."},
   {"o": "xom_nghe", "cho": "trai_bo", "xa": 56, "loai": "cho", "mau": "xu", "loi": "Con Xồm nhà ông Nghé nằm ngửa ra đòi gãi bụng."},
   {"o": "xom_nghe", "cho": "lo_ren", "xa": 44, "loai": "meo", "mau": "xam", "loi": "Con mèo Than nhà chú Đe. Nó xám từ nhỏ, không phải vì muội."},
   {"o": "lang_giua", "cho": "tap_hoa", "xa": 52, "loai": "cho", "mau": "vang", "loi": "Con Vện nhà bà Đong vẫy đuôi tít mù."},
@@ -46,10 +46,10 @@
   {"o": "lang_giua", "cho": "goc_da", "xa": 60, "loai": "meo", "mau": "tam_the", "loi": "Con mèo tam thể gốc đa. Nhà nào cũng nhận là của nhà mình."},
   {"o": "xom_tren", "cho": "xuong_moc", "xa": 54, "loai": "cho", "mau": "muc", "loi": "Con Mực nhà chú Xoan, đầu dính đầy mùn cưa."},
   {"o": "xom_tren", "cho": "lo_gom", "xa": 46, "loai": "meo", "mau": "trang", "loi": "Con mèo Sứ của lò gốm, trắng như men mới."},
-  {"o": "xom_tren", "vung": "ao", "loai": "vit", "so": 5, "loi": "Vịt nhà ai thả, lội một vòng rồi quay đi."},
+  {"o": "xom_tren", "vung": "ao", "loai": "vit", "dan": "co_mo", "so": 5, "loi": "Vịt nhà ai thả, lội một vòng rồi quay đi."},
   {"o": "ben_thuyen", "cho": "nha_chai", "xa": 48, "loai": "meo", "mau": "vang", "loi": "Con mèo Mắm của ông Chài, người lúc nào cũng thơm mùi cá."},
   {"o": "ben_thuyen", "cho": "va_luoi", "xa": 48, "loai": "meo", "mau": "mun", "loi": "Con mèo mun canh cả buổi, đợi có người quăng cho con cá vụn."},
   {"o": "doi_che", "cho": "nha_che", "xa": 60, "loai": "cho", "mau": "phu_quoc", "loi": "Con Vằn canh đồi chè. Nó nhớ mặt bạn rồi."},
-  {"o": "doi_che", "cho": "san_che", "xa": 80, "loai": "de", "so": 3, "loi": "Dê nhà bà Búp nhấm thử vạt áo của bạn."}
+  {"o": "doi_che", "cho": "san_che", "xa": 80, "loai": "de", "dan": "ba_bup", "so": 3, "loi": "Dê nhà bà Búp nhấm thử vạt áo của bạn."}
  ]
 }

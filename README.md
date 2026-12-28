@@ -178,7 +178,7 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Đồ vật**: `do_vat.json`. **Cửa hàng**: `cua_hang.json`.
 - **Cá**: `ca.json` (chỗ, mùa, giờ, trời, bậc cần, cỡ, sức kéo). **Côn trùng**: `con_trung.json`. Hình cả hai ở `art/ca.py`. **Đồ hái lượm**: `hai_luom.json`, hình ở `art/do_moi.py`. **Món ăn**: `mon_an.json` (`can` là nguyên liệu, `hoc` là chỗ học), hình ở `art/mon.py`.
 - **Hầm mỏ**: `ham_mo.json`. **Bậc dụng cụ**: `bac_dung_cu.json`. **Trang sức**: `trang_suc.json`. **Đồ ủ trong chum**: `do_u.json`.
-- **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng). Hình ở `art/thu.py`.
+- **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng; dòng nào có `dan` là đàn thật của người ấy, giữ từ ngày này sang ngày khác). Hình ở `art/thu.py`.
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
@@ -196,7 +196,7 @@ Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách 
 
 - **Nhịp ngày, sức, ngất, tiền, trời mưa nắng**: `internal/sim/state.go` (`Sleep`, bảng `sky`). Ruộng, tưới, chất lượng: `field.go`. Dụng cụ và vùng rộng: `tools.go`.
 - **Hầm mỏ**: `sim/mine.go` đào tầng, `scene/mine.go` vẽ và đi lại. **Câu cá**: `sim/fish.go`, `scene/fishing.go`. **Hái lượm, côn trùng**: `wild.go` ở cả hai bên. **Bếp**: `sim/kitchen.go`, `scene/stove.go`.
-- **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Chó, mèo, ngựa: `scene/pets.go`.
+- **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Con non theo mẹ hay bố, đàn vật của hàng xóm: `sim/kin.go`. Chó, mèo, ngựa: `scene/pets.go`.
 - **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa, chợ phiên**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`, `scene/stall.go`.
 - **Dân làng đi lại**: lịch ở `data/lich.txt`, cách chọn lịch và tìm đường ở `internal/world/world.go`.
 - **Lễ hội**: phần chung ở `scene/feast.go`, `scene/arcade.go`; từng trò: `cakes.go` (gói bánh, cấy lúa), `cocks.go` (gà), `race.go` (ngựa), `beats.go` (bơi, thuyền, hát), `puppets.go` (rối, câu đố), `snow.go`, `flight.go` (đĩa), `judge.go` (chấm thi).

@@ -410,3 +410,129 @@ func TestRodAndNetByMouse(t *testing.T) {
 		}
 	}
 }
+
+// An egg is laid under the bird that has been chosen, by button and by mouse; the last choice is the straw. She stays on it,
+// and the bell still sends the others out and calls them home: hens and ducks, in both barns, in every basket.
+func TestNest(t *testing.T) {
+	g := load(t)
+	for _, big := range []int{0, 1} {
+		for o := range sim.Brood {
+			for i, pick := range []int{1, 0, 2} { // the second bird, the first one, the straw
+				kind, egg := "ga", "trung"
+				if (o+i)%2 == 1 {
+					kind, egg = "vit", "trung_vit"
+				}
+				s := sim.New(g.DB, "Vũ", "Heo May", 3)
+				s.Day, s.Min, s.Weather, s.Count["mo_dau"], s.Count["xay:chuong_ga_lon"] = 12, 600, "nang", 1, big
+				for _, n := range []string{"Mơ", "Tép"} {
+					s.Join(kind, g.DB.Kinds[kind].CoatL[0], n, 20)
+				}
+				s.Add(egg, 3, 0)
+				g.Farm(s)
+				g.Peek("play")
+				g.W.Place(s.Barn("chuong_ga"), fmt.Sprint("o", o+1))
+				g.nest(g.walker(), o)
+				q, ok := g.Top().(*chooser)
+				if !ok || len(q.l) != 3 {
+					t.Fatal("nobody is asked who shall sit")
+				}
+				g.Draw()
+				if i == 1 { // by mouse
+					h := q.hits[pick]
+					g.Update(Input{Click: true, Moved: true, Held: BOk, MX: h.x + h.w/2, MY: h.y + h.h/2})
+				} else {
+					for range pick {
+						g.Update(Input{Held: BRight})
+						g.Update(Input{})
+					}
+					g.Update(Input{Held: BOk})
+				}
+				g.Update(Input{})
+				n := s.Nests[o]
+				if n.Days != g.DB.Kinds[kind].Hatch || pick < 2 && (n.Mom != s.Beasts[pick].Name || s.Beasts[pick].Nest != o+1) || pick == 2 && n.Mom != "" {
+					t.Errorf("%s, barn %d, basket %d, choice %d: %+v, sitting %d %d", kind, big, o, pick, n, s.Beasts[0].Nest, s.Beasts[1].Nest)
+				}
+				if pick == 2 {
+					continue
+				}
+				a, other := g.W.Of(s.Beasts[pick]), s.Beasts[1-pick]
+				x, y := a.X, a.Y
+				s.Stroke(a.B)
+				a.Rest(world.Standing, 60)
+				for range 600 {
+					g.Update(Input{})
+				}
+				if a.X != x || a.Y != y || a.Pose != world.Lying {
+					t.Errorf("she has left her eggs: %v %v -> %v %v", x, y, a.X, a.Y)
+				}
+				for _, out := range []bool{true, false} {
+					if g.W.Ring("chuong_ga"); other.Out != out || a.B.Out {
+						t.Errorf("%s: the bell, out = %v: the other one %v, she %v", kind, out, other.Out, a.B.Out)
+					}
+				}
+				g.W.Ring("chuong_ga")
+				s.Beasts = append(s.Beasts, &sim.Beast{ID: 99, Kind: "cho", Coat: "vang", Name: "Ki", Age: 99, Tricks: map[string]int{"dan": 100}})
+				if s.Min = sim.Gather; !other.Out {
+					t.Error("not let out again")
+				}
+				if g.dusk(); other.Out {
+					t.Error("the dog leaves them out because one sits on her eggs")
+				}
+			}
+		}
+	}
+}
+
+// A friend's herd is offered for a father; to give it up costs nothing.
+func TestMate(t *testing.T) {
+	g := load(t)
+	for _, key := range []Btn{BOk, BBack} {
+		s := sim.New(g.DB, "Vũ", "Heo May", 3)
+		s.Day, s.Min, s.Count["mo_dau"] = 40, 600, 1
+		s.Rel("ong_nghe").Pts = 500
+		s.Flocks["ong_nghe:bo"] = []*sim.Beast{{Kind: "bo", Coat: "dom", Age: 200}, {Kind: "bo", Coat: "nau", Age: 200, Name: "Khoai"}}
+		b := s.Join("bo", "vang", "Nâu", 90)
+		b.Line = "" // hands down nothing but its own coat
+		s.Add("thuoc_giong", 1, 0)
+		g.Farm(s)
+		g.Peek("play")
+		g.W.Place("chuong_bo", "cua")
+		g.mate(g.W.Of(b))
+		q, ok := g.Top().(*chooser)
+		if !ok || len(q.l) != 2 {
+			t.Fatal("nothing to choose")
+		}
+		g.Draw()
+		g.Update(Input{Held: BRight})
+		g.Update(Input{})
+		g.Update(Input{Held: key})
+		if key == BOk && (b.Due == 0 || b.Calf.Coat != "nau" && b.Calf.Line != "nau" || s.Has("thuoc_giong") > 0) || key == BBack && (b.Due > 0 || s.Has("thuoc_giong") == 0) {
+			t.Errorf("after key %d: calf %+v, due %d, %d doses", key, b.Calf, b.Due, s.Has("thuoc_giong"))
+		}
+	}
+}
+
+// Of two eggs on one spot the bag may have room for only one kind: that one is picked up, whichever lies nearer.
+func TestEggThatFits(t *testing.T) {
+	g := load(t)
+	s := sim.New(g.DB, "Vũ", "Heo May", 3)
+	s.Day, s.Count["mo_dau"] = 12, 1
+	for i := range s.Bag {
+		s.Bag[i] = sim.Stack{ID: "da", N: 99}
+	}
+	s.Bag[3] = sim.Stack{ID: "trung", N: 2}
+	s.Eggs = []sim.Egg{{House: "chuong_ga", X: 100, Y: 150, ID: "trung_vit"}, {House: "chuong_ga", X: 103, Y: 153, ID: "trung"}}
+	g.Farm(s)
+	g.Peek("play")
+	g.W.Place("chuong_ga", "cua")
+	if e := g.egg(100, 147); e == nil || e.ID != "trung" {
+		t.Errorf("offers %+v", e)
+	}
+	if e := g.egg(140, 147); e != nil {
+		t.Errorf("reaches %+v from afar", e)
+	}
+	s.Bag[3] = sim.Stack{ID: "da", N: 99} // no room for either: the nearest is offered, and says so
+	if e := g.egg(100, 147); e == nil || e.ID != "trung_vit" {
+		t.Errorf("offers %+v", e)
+	}
+}

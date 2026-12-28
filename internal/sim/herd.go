@@ -29,6 +29,10 @@ type Beast struct {
 	Due     int            `json:",omitempty"` // days until it gives birth
 	Tricks  map[string]int `json:",omitempty"` // practice so far; 100 = it knows
 	Medal   bool           `json:",omitempty"` // has won a show
+	Kin
+	Calf *Unborn `json:",omitempty"` // what she carries
+	Nest int     `json:",omitempty"` // sits on the eggs of this basket, counted from one
+	Sold int     `json:",omitempty"` // the day it left the player for a neighbour
 }
 
 // Hearts goes from none to ten.
@@ -70,8 +74,9 @@ type Egg struct {
 
 // Nest is a brooding basket: a kind of bird and the days still to go.
 type Nest struct {
-	Kind, Coat string
-	Days       int
+	Kind string
+	Days int
+	Unborn
 }
 
 // News is what the morning tells about the animals.
@@ -164,13 +169,13 @@ func (s *State) Barn(house string) string {
 	return house
 }
 
-// Join adds an animal to the farm.
+// Join adds an animal to the farm; nobody knows what runs in the line of one that comes from elsewhere.
 func (s *State) Join(kind, coat, name string, age int) *Beast {
 	s.Count["con"]++
+	k := s.db.Kinds[kind]
 	b := &Beast{ID: s.Count["con"], Kind: kind, Coat: coat, Name: name, Age: age, Pts: 60}
-	if k := s.db.Kinds[kind]; k.Every > 0 {
-		b.Wait = k.Every
-	}
+	b.Line = AnyCoat(k, s.Rand2(b.ID))
+	b.Wait = k.Every
 	s.Beasts = append(s.Beasts, b)
 	s.Count["nuoi:"+kind]++
 	return b
@@ -217,12 +222,19 @@ func (s *State) Worth(b *Beast) int {
 	return v / 10 * 10
 }
 
-// SellBeast gives an animal away for money.
+// SellBeast gives an animal to a neighbour for money: it lives with his from now on.
 func (s *State) SellBeast(id int) {
-	if i := slices.IndexFunc(s.Beasts, func(b *Beast) bool { return b.ID == id }); i >= 0 {
-		s.Money += s.Worth(s.Beasts[i])
-		s.Earned += s.Worth(s.Beasts[i])
-		s.Beasts = slices.Delete(s.Beasts, i, i+1)
+	i := slices.IndexFunc(s.Beasts, func(b *Beast) bool { return b.ID == id })
+	if i < 0 {
+		return
+	}
+	b := s.Beasts[i]
+	s.Money += s.Worth(b)
+	s.Earned += s.Worth(b)
+	s.Beasts = slices.Delete(s.Beasts, i, i+1)
+	if _, key := s.Keeper(b.Kind); key != "" {
+		b.Out, b.Nest, b.Sick, b.Hungry, b.Due, b.Calf, b.Sold = false, 0, 0, 0, 0, nil, max(1, s.Day)
+		s.Flocks[key] = append(s.Flocks[key], b)
 	}
 }
 
@@ -262,18 +274,25 @@ func (s *State) Grazing() string {
 	return ""
 }
 
-// Drive lets everyone of a barn out, or calls them home; whoever has had two hours of grass needs no hay tonight.
+// Shut tells whether an animal is indoors and could be let out: one that sits on eggs does not leave them.
+func (b *Beast) Shut() bool { return !b.Out && b.Nest == 0 }
+
+// Drive lets everyone of a barn out, or calls them home.
 func (s *State) Drive(house string, out bool) {
 	for _, b := range s.Herd(house) {
-		if b.Out == out {
-			continue
-		}
-		if b.Out = out; out {
-			b.Since = s.Clock()
-		} else if s.Clock()-b.Since >= 120 {
-			b.Ate = true
+		switch {
+		case !out:
+			s.bringIn(b)
+		case b.Shut():
+			b.Out, b.Since = true, s.Clock()
 		}
 	}
+}
+
+// bringIn fetches one home; whoever has had two hours of grass needs no hay tonight.
+func (s *State) bringIn(b *Beast) {
+	b.Ate = b.Ate || b.Out && s.Clock()-b.Since >= 120
+	b.Out = false
 }
 
 // Stroke is the daily kindness: the first one counts.
@@ -330,8 +349,8 @@ func (s *State) Cure(b *Beast) bool {
 	return true
 }
 
-// Mate gives the potion: "" = a young one is on its way.
-func (s *State) Mate(b *Beast) string {
+// Mate gives the potion: "" = a young one is on its way. father = one of the neighbours' animals, nil = whichever.
+func (s *State) Mate(b, father *Beast) string {
 	k := s.Of(b)
 	switch {
 	case k.Carry == 0:
@@ -348,12 +367,14 @@ func (s *State) Mate(b *Beast) string {
 	if !s.Take("thuoc_giong", 1) {
 		return "Chưa có liều phối giống."
 	}
-	b.Due = k.Carry
+	u := s.expect(b, father, s.Rand2(b.ID))
+	b.Due, b.Calf = k.Carry, &u
 	return ""
 }
 
-// Hatch lays an egg from the bag into a basket.
-func (s *State) Hatch(nest, slot int) string {
+// Hatch lays an egg from the bag into a basket. With a bird to sit on it the young one is hers; nil = straw keeps it warm, and
+// nobody knows whose it is.
+func (s *State) Hatch(nest, slot int, hen *Beast) string {
 	st := s.Bag[slot]
 	for _, k := range s.db.KindL {
 		if k.Hatch == 0 || k.Give != st.ID || st.N == 0 {
@@ -362,8 +383,17 @@ func (s *State) Hatch(nest, slot int) string {
 		if s.Nests[nest].Days > 0 {
 			return "Ổ này đang ấp rồi."
 		}
+		if hen != nil && hen.Kind != k.ID {
+			return hen.Name + " không ấp trứng này."
+		}
 		s.TakeAt(slot, 1)
-		s.Nests[nest] = Nest{k.ID, AnyCoat(k, s.Rand2(nest+31)), k.Hatch}
+		r := s.Rand2(nest + 31)
+		s.Nests[nest] = Nest{k.ID, k.Hatch, Unborn{AnyCoat(k, r), Kin{Line: AnyCoat(k, r)}}}
+		if hen != nil {
+			s.Nests[nest].Unborn = s.expect(hen, nil, r)
+			s.bringIn(hen)
+			hen.Nest = nest + 1
+		}
 		return ""
 	}
 	return "Trứng gà, trứng vịt mới ấp được."
@@ -500,15 +530,17 @@ func (s *State) tend() {
 		}
 		if b.Due > 0 {
 			if b.Due--; b.Due == 0 {
-				c := s.Join(b.Kind, b.Coat, "", 0)
-				if r.IntN(3) == 0 {
-					c.Coat = AnyCoat(k, r)
+				if b.Calf == nil { // mated before fathers were known
+					u := s.expect(b, nil, r)
+					b.Calf = &u
 				}
-				s.tell(true, c.ID, "%s sinh rồi! Một chú %s con đứng còn chưa vững.", b.Name, data.Lower(k.Name))
+				s.born(b.Kind, *b.Calf, fmt.Sprintf("%s sinh rồi! Một chú %s con đứng còn chưa vững.", b.Name, data.Lower(k.Name)))
+				b.Calf = nil
 			}
 		}
 	}
 	s.brood()
+	s.years()
 	s.pets(r)
 	s.bees()
 	s.worms()
@@ -548,6 +580,9 @@ func (s *State) feed(b *Beast, k *data.Kind, grazed bool, r *rand.Rand) {
 	if k.Give == "" || !s.Grown(b) || b.Sick > 0 {
 		return
 	}
+	if b.Nest > 0 { // whoever sits does not lay
+		return
+	}
 	if b.Wait > 0 {
 		b.Wait--
 	}
@@ -567,8 +602,13 @@ func (s *State) brood() {
 			continue
 		}
 		if n.Days--; n.Days == 0 {
-			b := s.Join(n.Kind, n.Coat, "", 0)
-			s.tell(true, b.ID, "Trứng nở rồi! Một chú %s ướt nhẹp chui ra khỏi vỏ.", data.Lower(s.Of(b).Young))
+			for _, h := range s.Beasts {
+				if h.Nest == i+1 {
+					h.Nest = 0
+					h.Warm(20)
+				}
+			}
+			s.born(n.Kind, n.Unborn, fmt.Sprintf("Trứng nở rồi! Một chú %s ướt nhẹp chui ra khỏi vỏ.", data.Lower(s.db.Kinds[n.Kind].Young)))
 		}
 	}
 }

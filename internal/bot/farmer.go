@@ -338,7 +338,7 @@ func (f *Farmer) town() {
 			f.Wait(30)
 			f.Hush(nil)
 		}
-		if g.S.Open(sh) && f.Travel("tap_hoa", "khach") {
+		if f.opens(sh) && f.Travel("tap_hoa", "khach") {
 			f.shop(need)
 		}
 	}
@@ -380,14 +380,16 @@ func (f *Farmer) visit(n int) {
 // shop buys seed for so many beds, then what the kitchen lacks.
 func (f *Farmer) shop(need int) {
 	g := f.G
-	f.Press(scene.BOk)
-	f.Hush(func(p []string) int { return 0 })
+	for try := 0; try < 3 && g.Look().Screen != "shop"; try++ { // the keeper may have something else on his mind first
+		f.Press(scene.BOk)
+		f.Hush(func(p []string) int { return 0 })
+	}
 	if g.Look().Screen != "shop" {
 		f.fail("the shop does not open")
 		return
 	}
 	for ; need > 0; need-- {
-		if id := f.best(g.Look().Picks); id == "" || !f.buy(id) {
+		if id := f.best(g.Look().Picks); id == "" || g.S.Room(id, 0) == 0 || !f.buy(id) {
 			break
 		}
 	}
