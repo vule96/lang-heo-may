@@ -1,9 +1,9 @@
-"""The program's icon, 32x32 enlarged: the farmhouse on its hill at sunrise. Writes assets/bieu_tuong.png and cmd/heomay/heomay.ico."""
+"""The program's icon, 32x32 enlarged: the farmhouse on its hill at sunrise. Writes assets/bieu_tuong.png, cmd/heomay/heomay.ico and app/heomay.icns."""
 
 import json
 import math
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 N = 32
 sheet, at = Image.open("../assets/hinh.png").convert("RGBA"), json.load(open("../assets/hinh.json"))
@@ -37,6 +37,15 @@ for k in range(4):  # furrows
 im = Image.fromarray(a)
 house = spr("u/n_nha")
 im.alpha_composite(house.resize((house.width, house.height)), ((N - house.width) // 2 - 2, 24 - house.height + 1))
+
+# Macs want the picture in a smooth rounded square with air round it.
+big, mask = Image.new("RGBA", (1024, 1024)), Image.new("L", (1024, 1024))
+pen = ImageDraw.Draw(big)
+pen.rounded_rectangle((100, 100, 923, 923), 185, fill=rgb("#1f5a3c"))
+ImageDraw.Draw(mask).rounded_rectangle((122, 122, 901, 901), 163, fill=255)
+big.paste(im.resize((832, 832), 0), (96, 96), mask.crop((96, 96, 928, 928)))
+big.save("../app/heomay.icns")
+
 a = np.array(im)
 d = np.minimum(np.minimum(xx, N - 1 - xx), np.minimum(yy, N - 1 - yy))
 c = np.minimum(xx, N - 1 - xx) + np.minimum(yy, N - 1 - yy)

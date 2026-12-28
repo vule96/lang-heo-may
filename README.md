@@ -1,16 +1,24 @@
 # Làng Heo May
 
-Game nông trại cho Windows, tiếng Việt: thừa hưởng nông trại bỏ hoang của ông nội, gây dựng lại, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Chơi bằng bàn phím, chuột hoặc tay cầm, không cần mạng.
+Game nông trại cho Windows và Mac, tiếng Việt: thừa hưởng nông trại bỏ hoang của ông nội, gây dựng lại, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Chơi bằng bàn phím, chuột hoặc tay cầm, không cần mạng.
 
 ![Màn hình đầu, nông trại, hầm mỏ, câu cá, hẹn hò, đám cưới, lễ hội, chuyện bất ngờ và họp làng](docs/gioi-thieu.jpg)
 
 ## Tải về
 
-**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (8 MB, Windows 10 và 11, 64-bit). Giải nén rồi chạy file bên trong. Windows có thể cảnh báo vì [app chưa ký số](#app-chưa-ký-số).
+**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (8 MB, Windows 10 và 11, 64-bit)
 
-- **Cài**: bấm đúp `Lang-Heo-May-Windows-Setup.exe`, đợi vài giây là chơi được. Không hỏi quyền quản trị, không phải cài thêm gì. Biểu tượng có ở màn hình chính và menu Start.
-- **Lên bản mới**: thoát game, chạy bộ cài mới đè lên. Nông trại đang chơi vẫn còn.
-- **Gỡ**: Cài đặt của Windows, mục Ứng dụng, chọn Làng Heo May rồi Gỡ cài đặt. File lưu vẫn ở lại `%AppData%\LangHeoMay`, muốn bỏ hẳn thì xóa thư mục đó.
+**[Tải bản Mac](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Mac.dmg)** (macOS 13 trở lên, cả chip Apple lẫn Intel)
+
+Máy có thể cảnh báo lúc mở lần đầu vì [app chưa ký số](#app-chưa-ký-số). Không phải cài thêm gì.
+
+| | Windows | Mac |
+|---|---|---|
+| **Cài** | Giải nén, bấm đúp `Lang-Heo-May-Windows-Setup.exe`, đợi vài giây. Không hỏi quyền quản trị. Biểu tượng có ở màn hình chính và menu Start. | Mở file `.dmg`, kéo Lang Heo May vào thư mục Applications. |
+| **Lên bản mới** | Thoát game, chạy bộ cài mới đè lên. | Thoát game, kéo bản mới vào Applications, chọn Replace. |
+| **Gỡ** | Cài đặt của Windows, mục Ứng dụng, chọn Làng Heo May rồi Gỡ cài đặt. | Kéo Lang Heo May trong Applications vào Thùng rác. |
+
+Lên bản mới hay gỡ game thì nông trại đã lưu vẫn còn, xem [File lưu](#file-lưu).
 
 Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo-may/releases).
 
@@ -72,9 +80,9 @@ Mẹo nhỏ:
 | Lịch và bản đồ | M | bấm vào đồng hồ | Back |
 | Sổ: người làng, vật nuôi, gia đình, việc đã nhận, sưu tầm, ba năm | J | | bấm cần trái |
 | Xa gần | Z, + và − | | cần phải |
-| Toàn màn hình | F11, Alt+Enter | | |
+| Toàn màn hình | F11, Alt+Enter (Mac: Option+Enter) | | |
 
-Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc). Bật bộ gõ tiếng Việt kiểu Telex (UniKey, EVKey) vẫn chơi được.
+Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc). Trên Windows, bật bộ gõ tiếng Việt kiểu Telex (UniKey, EVKey) vẫn chơi được. Trên Mac, đang dùng OpenKey hay EVKey thì chuyển sang tiếng Anh khi chơi.
 
 ### File lưu
 
@@ -82,13 +90,16 @@ Có 10 ô, nằm ở `%AppData%\LangHeoMay`. Bản mới luôn mở được fil
 
 ## App chưa ký số
 
-SmartScreen của Windows có thể chặn lần đầu. Bấm "More info" ("Thêm thông tin") rồi "Run anyway" ("Vẫn chạy"). Muốn hết cảnh báo thì cần chứng chỉ ký của Microsoft.
+- Windows: SmartScreen có thể chặn lần đầu. Bấm "More info" ("Thêm thông tin") rồi "Run anyway" ("Vẫn chạy").
+- Mac: nếu máy báo không mở được app, vào System Settings, Privacy & Security, bấm "Open Anyway". App tự đóng gói trên chính máy đó thì không bị chặn.
+
+Muốn hết cảnh báo thì cần chứng chỉ ký của Microsoft và tài khoản Apple Developer.
 
 ## Chạy từ mã nguồn
 
 Nhờ Claude làm tiếp thì mở thư mục này và bảo nó đọc `CLAUDE.md` trước: file đó ghi những gì đã chốt, cách kiểm tra, các bẫy đã gặp và việc còn lại.
 
-Cần [Go](https://go.dev/dl/) 1.24 trở lên. Trên Windows không cần cài gì thêm.
+Cần [Go](https://go.dev/dl/) 1.24 trở lên. Trên Windows không cần cài gì thêm, trên Mac chạy `xcode-select --install` một lần.
 
 ```bash
 go run ./cmd/heomay         # chạy thử
@@ -111,9 +122,17 @@ Trên PowerShell của Windows thì bỏ hai chữ `GOOS=windows GOARCH=amd64` �
 
 Bộ cài làm cùng một kiểu với [Chiếu Hết](https://github.com/vule96/chieu-het) và [Giáp Chiến](https://github.com/vule96/giap-chien): cài cho riêng người đang dùng máy, ghi đè bản cũ, đợi nếu game còn đang mở. Tranh bên cạnh vẽ bằng `art/bo_cai.py`.
 
+## Đóng gói cho Mac
+
+```bash
+sh app/mac.sh         # chạy trên máy Mac, cần Go và xcode-select --install
+```
+
+Ra `dist/Lang-Heo-May-Mac.dmg`, bên trong là app chạy cả chip Apple lẫn Intel. Phần mở cửa sổ cần bộ biên dịch của Apple nên không đóng được từ Windows hay Linux; không có máy Mac thì để GitHub làm như mục dưới.
+
 ## Ra bản mới bằng GitHub Actions
 
-1. Đổi số phiên bản ở `Version` trong `internal/scene/title.go`. Chỉ một chỗ đó, bộ cài và thông tin của tệp exe tự lấy theo.
+1. Đổi số phiên bản ở `Version` trong `internal/scene/title.go`. Chỉ một chỗ đó, bản Windows và bản Mac tự lấy theo.
 2. Viết lại `docs/ban-moi.md`: lời giới thiệu của bản này trên trang Releases.
 3. Đẩy lên một tag cùng số:
 
@@ -121,7 +140,7 @@ Bộ cài làm cùng một kiểu với [Chiếu Hết](https://github.com/vule9
 git tag v1.0.1 && git push origin v1.0.1
 ```
 
-Máy của GitHub chạy bài thử, đóng bộ cài rồi đăng `Lang-Heo-May-Windows.zip` lên trang Releases. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy.
+Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.
 
 ## Cấu trúc
 
@@ -138,7 +157,7 @@ Máy của GitHub chạy bài thử, đóng bộ cài rồi đăng `Lang-Heo-May
 | `internal/audio` | nhạc cụ, bản nhạc, tiếng động, đều tổng hợp lúc chạy, không có file ghi âm |
 | `internal/bot` | máy tự chơi bằng nút bấm thật |
 | `cmd/heomay` | cửa sổ, bàn phím, chuột, tay cầm, loa |
-| `app/` | bộ cài Windows |
+| `app/` | đóng gói cho Windows (`build.sh`) và Mac (`mac.sh`) |
 | `cmd/xuong` | xưởng: chụp ảnh, quay phim, cho máy tự chơi, không cần cửa sổ |
 | `art/` | mã Python vẽ ra `assets/` |
 | `tools/` | chơi thử bản Windows trong Wine, đo số thứ mới mỗi năm |

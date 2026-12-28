@@ -1,12 +1,13 @@
-# Đẩy lên một tag như v1.1.0 thì máy của GitHub chạy bài thử, đóng bộ cài Windows rồi đăng ở trang Releases, lời giới thiệu lấy từ docs/ban-moi.md.
-# Bấm Run workflow trong tab Actions thì chỉ đóng bộ cài, lấy ở mục Artifacts của lượt chạy.
+# Đẩy lên một tag như v1.1.0 thì máy của GitHub chạy bài thử, đóng bản Windows và bản Mac rồi đăng ở trang Releases,
+# lời giới thiệu lấy từ docs/ban-moi.md. Bản Mac hỏng thì bản Windows vẫn được đăng.
+# Bấm Run workflow trong tab Actions thì chỉ đóng gói, lấy ở mục Artifacts của lượt chạy.
 name: Build app
 on:
   workflow_dispatch:
   push:
     tags: ['v*']
 permissions:
-  contents: write # để đăng bản phát hành
+  contents: read
 jobs:
   windows:
     runs-on: ubuntu-latest
@@ -28,10 +29,53 @@ jobs:
           name: lang-heo-may-windows
           path: dist/Lang-Heo-May-Windows.zip
           if-no-files-found: error
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+      - name: Đóng gói
+        run: sh app/mac.sh "$PWD/dist"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lang-heo-may-mac
+          path: dist/Lang-Heo-May-Mac.dmg
+          if-no-files-found: error
+      - name: Mở thử 20 giây, chụp màn hình # máy ảo có khi không cho vẽ, nên hỏng bước này không tính là hỏng
+        id: open
+        continue-on-error: true
+        run: |
+          hdiutil attach -quiet -mountpoint /tmp/dia dist/Lang-Heo-May-Mac.dmg
+          "/tmp/dia/Lang Heo May.app/Contents/MacOS/heomay" & game=$!
+          sleep 20
+          screencapture -x man-hinh.png || true
+          kill -0 "$game"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mac-mo-thu
+          path: man-hinh.png
+          if-no-files-found: ignore
+
+  release:
+    needs: [windows, mac]
+    if: ${{ !cancelled() && github.ref_type == 'tag' && needs.windows.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # để đăng bản phát hành
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: lang-heo-may-*
+          merge-multiple: true
+          path: dist
       - name: Đăng bản phát hành
-        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --title "Làng Heo May ${GITHUB_REF_NAME#v}" --notes-file docs/ban-moi.md
-          gh release upload "$GITHUB_REF_NAME" dist/Lang-Heo-May-Windows.zip --clobber
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
