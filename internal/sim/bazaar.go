@@ -160,6 +160,9 @@ func (s *State) bazaar() {
 			if busy[t.Who] || !s.Lives(s.db.People[t.Who]) || !s.fitsOn(day, t.When) || t.Who == "chu_keo" && len(s.db.Needs) == 0 {
 				continue
 			}
+			if l := s.db.Land(t.Who); l != nil && l.Way == "song" { // they come when their boat does (voyage.go)
+				continue
+			}
 			w[i] = 3
 			if t.Trade == lean {
 				w[i] += 4

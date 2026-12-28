@@ -495,3 +495,42 @@ khach_quen.ong_khuya: Cháu ra đó rồi phải không. Khỏi kể. Nhìn mặ
 @phi
 khach_quen.khuy: Tôi đưa thư mười năm, đường nào cũng thuộc. Vậy mà chưa bao giờ nghĩ có đứa đi được tới nơi bằng một cái khuy.
 
+
+# ---- chuyện của người theo ghe (data/canh/ghe.txt, data/ghe/hoi_am.txt)
+
+@ong_chai
+ghe.ao_ut ~vui: Ông ngồi câu kế bên, ông thấy hết. Cá cắn câu ông cũng không giật. Có lúc phải để yên cho người ta.
+
+@chu_tram
+ghe.ao_ut: Mười hai năm mà không có lá thư nào. Chú nghĩ hoài. Hóa ra có thứ phải treo lên cho người ta thấy, chứ không gửi được.
+
+@ba_voi
+ghe.sau_cat ~vui: Hai ông già viết thư cho nhau mấy chục năm mà cả làng không ai biết. Ông cháu giấu kỹ thật.
+
+@ong_dau
+ghe.sau_cat: Ông Sáu đánh cờ với ông bằng cách sờ quân. Thua ông hai ván. Ông nghi là ông ấy nhường.
+
+@cua
+ghe.sau_cat ~cuoi: Ông Sáu giao dưa cho em canh! Em hứa bằng con ốc! Mà con ốc nó bò đi đâu mất rồi, lời hứa còn không anh?
+
+@yen
+ghe.den_ben ~cuoi: Có cái đèn ở đầu bến, giờ em chèo về khuya khỏi phải hát cho cha biết là em!
+ghe.tau_em: Chú Lưới khóc đó anh. Em ngồi trên thuyền thấy hết. Cả bến ai cũng giả bộ nhìn đi chỗ khác.
+
+@ong_dang
+ghe.den_ben: Đèn của ông quét xa mười dặm. Đèn của cháu soi được ba bước. Mà người ta vô tới bờ rồi thì cần đúng ba bước đó.
+
+@de_nho
+ghe.cuoi ~ngac: Con Cuội nó leo nhanh hơn em! Em dùng dây, nó dùng chân! Em hỏi bí quyết, nó nói: đừng có nặng!
+
+@ong_thuan
+ghe.cuoi ~vui: Con bé ấy hỏi ông: làng mình có ống tre không. Ông nói có hòm công đức. Nó bảo: vậy là ống tre to.
+
+@long
+ghe.tau_em ~ngai: Hồi nhỏ tôi hỏi chú tôi ở đâu ra. Chú nói: biển. Tôi cứ tưởng chú đùa.
+
+@ba_hoa
+ghe.tau_em: Trong sổ làng có trang ghi: “Vớt được một bé trai, chừng năm tuổi, không rõ tên.” Hôm nay bà viết thêm một dòng. Chờ bốn mươi năm mới viết được.
+
+@hoa_si
+hoi_am.pd_b5 ~vui: Phố Đèn lại sáng đủ dãy, khách buôn kể vậy. Mùa sau tôi về đó vẽ. Vẽ ban đêm, khỏi cần trăng.

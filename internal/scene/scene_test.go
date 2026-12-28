@@ -49,6 +49,9 @@ func TestWords(t *testing.T) {
 	for _, l := range g.DB.Strays {
 		known["thu_cu."+l.No] = true
 	}
+	for _, a := range g.DB.Answers {
+		known["hoi_am."+a.ID] = a.Diary != ""
+	}
 	text := func(who, s string) {
 		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "", "{Mon}", "", "{that}", "", "{That}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {

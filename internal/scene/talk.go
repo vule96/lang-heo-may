@@ -38,6 +38,9 @@ func (g *Game) Fill(p *data.Person, s string) string {
 func (g *Game) talk(p *data.Person, mood, text string, picks []string, then func(int)) {
 	t := &talk{who: p, mood: mood, picks: picks, then: then}
 	w := 580
+	if p != nil {
+		text = g.strange(p, text)
+	}
 	l := g.A.F.Wrap(g.Fill(p, text), w)
 	per := 3
 	if p == nil {

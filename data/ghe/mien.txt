@@ -57,6 +57,7 @@ ban chi_san: Cù Lao Gió hả em. Gió ngoài đó thổi bay luôn tiếng ch�
 tin: Ghe Cù Lao Gió {hen} ghé bến. Dân ngoài đó quý chuyện lạ hơn quý tiền.
 chuong: ghe_cu_lao
 chuong buoc:cu_lao:1: thu_sau_1
+chuong buoc:cu_lao:2 dem:thu_cu_lao: thu_muoi_nam
 chuong buoc:cu_lao:2 canh:sau_1_ve: thu_sau_2
 chuong buoc:cu_lao:3 canh:sau_2_ve: thu_sau_3
 chuong buoc:cu_lao:4 canh:sau_3_ve: ghe_sau_cat

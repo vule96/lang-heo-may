@@ -107,6 +107,7 @@
   {"id": "mat_hong", "ten": "Mật hoa hồng", "loai": "vat_nuoi", "gia": 145, "hoi": 14, "mo_ta": "Mở nắp là thơm cả bếp."},
   {"id": "mat_thuy_tien", "ten": "Mật thủy tiên", "loai": "vat_nuoi", "gia": 175, "hoi": 15, "mo_ta": "Trong veo. Ông Mật cất riêng một hũ."},
   {"id": "mat_hoa_lam", "ten": "Mật hoa lam", "loai": "vat_nuoi", "gia": 300, "hoi": 30, "met": -10, "mo_ta": "Xanh lam. Cả đời ông Mật mới nếm hai lần."},
+  {"id": "mat_chuong", "ten": "Mật hoa chuông", "loai": "vat_nuoi", "gia": 165, "hoi": 18, "met": -4, "mo_ta": "Một muỗng ba vị: chua, ngọt, rồi hơi mặn. Ong nhà mình cũng ngạc nhiên."},
   {"id": "cam_ga", "ten": "Bao cám", "loai": "nang_cap", "mua": 100, "mo_ta": "Đủ mười suất cho gà vịt. Đổ thẳng vào thùng cám trong chuồng."},
   {"id": "bo_co", "ten": "Mười bó cỏ khô", "loai": "nang_cap", "mua": 200, "hinh": "i/co_kho", "mo_ta": "Đủ mười suất cho gia súc. Bê chở thẳng tới kho rơm."},
   {"id": "ban_chai", "ten": "Bàn chải", "loai": "nang_cap", "mua": 800, "mo_ta": "Treo sẵn trong chuồng. Chải lông cho bò, dê, cừu, trâu, ngựa mỗi ngày một lần."},

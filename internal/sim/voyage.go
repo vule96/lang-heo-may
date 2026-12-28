@@ -369,9 +369,10 @@ func (s *State) Answer(land, id string, q int) (*data.Answer, []data.Give) {
 		if slices.Contains(l.Dear, s.db.TradeOf(id)) {
 			worth *= 1.25
 		}
+		worth = max(30, worth)
 		best := ""
 		for _, g := range l.Goods {
-			if i := s.db.Items[g]; i.Price > 0 && !i.Gear() && i.Kind != "hat" && float64(i.Price) <= worth && (best == "" || i.Price > s.db.Items[best].Price || r.IntN(3) == 0) {
+			if i := s.db.Items[g]; i.Price > 0 && !i.Gear() && i.Kind != "hat" && i.Kind != "cay_giong" && float64(i.Price) <= worth && (best == "" || i.Price > s.db.Items[best].Price || r.IntN(3) == 0) {
 				best = g
 			}
 		}
@@ -380,7 +381,7 @@ func (s *State) Answer(land, id string, q int) (*data.Answer, []data.Give) {
 			gifts = append(gifts, data.Give{ID: best, N: n})
 			worth -= float64(n * s.db.Items[best].Price)
 		}
-		if c := int(worth) / 10 * 10; c >= 20 {
+		if c := (int(worth) + 9) / 10 * 10; c >= 10 {
 			gifts = append(gifts, data.Give{ID: "tien", N: c})
 		}
 	}

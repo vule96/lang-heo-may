@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // Those who come from far away: how each of them does business, what is given to them to take along, the shelf by the pass.
@@ -63,11 +64,24 @@ func (g *Game) ashore(a *world.Actor, end func()) bool {
 
 func (g *Game) say(p *data.Person, l data.Line, then func()) { g.Say(p, l.Mood, l.Text, then) }
 
-// foreign is a sentence of the language nobody understands, as far as he understands it.
+// foreign is a sentence of the language nobody understands.
 func (g *Game) foreign(when string) data.Line {
 	l := g.DB.Tongue.Say[when]
 	g.S.Count["tieng:"+when]++
-	return data.Line{Text: g.S.Understood(l[g.S.Count["tieng:"+when]%len(l)])}
+	return data.Line{Text: l[g.S.Count["tieng:"+when]%len(l)]}
+}
+
+// strange is what one hears when he speaks: the words one knows. What everybody else would say here he says in his own way,
+// till he has found whom he looks for.
+func (g *Game) strange(p *data.Person, text string) string {
+	l := g.DB.Land(p.ID)
+	if l == nil || l.Kind != "tieng" {
+		return text
+	}
+	if g.S.Reached(l.ID) < 5 && strings.ContainsFunc(text, func(r rune) bool { return r > 0x7f && unicode.IsLetter(r) }) {
+		text = g.foreign("chao").Text
+	}
+	return g.S.Understood(text)
 }
 
 // fitting takes one of the lines whose conditions hold, a different one each time.
@@ -110,7 +124,7 @@ func (g *Game) deck(p *data.Person, v *sim.Voyage, l *data.Land, end func()) {
 		add(!v.Done && s.Locked(v) != nil, "Đấu giá hòm khóa", func() { g.auction(p, v, back) })
 	}
 	if l.Kind == "chuyen" {
-		add(true, "Đổi hàng bằng một chuyện", func() { g.trade(p, v, back) })
+		add(v.Told < sim.Ears, "Đổi hàng bằng một chuyện", func() { g.trade(p, v, back) })
 	} else {
 		add(true, "Cho xem hàng", func() { g.hold(p, v, l, end) })
 	}
@@ -143,7 +157,7 @@ func (g *Game) hold(p *data.Person, v *sim.Voyage, l *data.Land, end func()) {
 		}
 	}
 	if l.Kind == "tieng" {
-		sh.Hello = []string{g.foreign("hang").Text}
+		sh.Hello = []string{g.strange(p, g.foreign("hang").Text)}
 	}
 	sh.Groups = append(sh.Groups, struct {
 		Name  string   `json:"ten"`
@@ -153,7 +167,7 @@ func (g *Game) hold(p *data.Person, v *sim.Voyage, l *data.Land, end func()) {
 	g.Snd.Play("mo")
 	q := newShop(g, sh, p, end)
 	if l.Kind == "tieng" {
-		q.thanks = []string{g.S.Understood("Suri!"), g.S.Understood("Suri, suri!")}
+		q.thanks = []string{g.strange(p, "Suri!"), g.strange(p, "Suri, suri!")}
 	}
 	g.Push(q)
 }
@@ -276,7 +290,7 @@ func (g *Game) pole(p *data.Person, v *sim.Voyage, l *data.Land, end func()) {
 // guess is one word of the language: he shows what he means.
 func (g *Game) guess(p *data.Person, v *sim.Voyage, end func()) {
 	s, n := g.S, g.S.NextWord()
-	g.quiz(p, n, s.Understood(n.Say), func(right bool, q data.Line) {
+	g.quiz(p, n, n.Say, func(right bool, q data.Line) {
 		if v.Told++; right {
 			s.Count["chu:"+n.ID] = s.Day + 1
 			g.Note("“"+data.Upper(n.ID)+"”: "+g.DB.Tongue.Words[n.ID], gfx.Sprite{})
@@ -307,7 +321,7 @@ func (g *Game) lead(p *data.Person, end func()) {
 	for _, q := range l {
 		o = append(o, q.Text)
 	}
-	g.Ask(p, "buon", s.Understood("Mi sola beno. Beno kela astri sa pami."), append(o, "Để nghĩ thêm"), func(i int) {
+	g.Ask(p, "buon", "Mi sola beno. Beno kela astri sa pami.", append(o, "Để nghĩ thêm"), func(i int) {
 		if i >= len(l) {
 			end()
 			return
@@ -340,10 +354,6 @@ func brief(s string, most int) string {
 // trade: she takes no money, only what has happened here since she came last. The more she hears, the better the goods.
 func (g *Game) trade(p *data.Person, v *sim.Voyage, end func()) {
 	s := g.S
-	if v.Told >= sim.Ears {
-		g.Say(p, "vui", g.pickText("*khoi_du"), end)
-		return
-	}
 	l := s.Untold()
 	if len(l) == 0 {
 		g.Say(p, "", g.pickText("*khoi_het"), end)
@@ -363,7 +373,15 @@ func (g *Game) trade(p *data.Person, v *sim.Voyage, end func()) {
 		s.Count["ke_chuyen"]++
 		v.Told++
 		s.Warm(p.ID, 15)
-		g.Say(p, "cuoi", g.pickText("*khoi_nghe"), func() { g.thanksFor(v, end) })
+		g.Say(p, "cuoi", g.pickText("*khoi_nghe"), func() {
+			g.thanksFor(v, func() {
+				if v.Told < sim.Ears {
+					end()
+					return
+				}
+				g.Say(p, "vui", g.pickText("*khoi_du"), end)
+			})
+		})
 	})
 }
 
@@ -634,6 +652,17 @@ func (g *Game) balm() {
 	}
 }
 
+// melon: one a day may be picked on the beach while they are ripe.
+func (g *Game) melon() {
+	g.S.Count["hai_dua"] = g.S.Day + 1
+	g.Snd.Play("hai")
+	g.S.Reward([]data.Give{{ID: "dua_cat", N: 1}})
+	i := g.DB.Items["dua_cat"]
+	w := g.walker()
+	w.lift, w.liftT = g.A.Item(i), 90
+	g.Note("+1 "+i.Name, g.A.Item(i))
+}
+
 // ---- what one sees and hears of them
 
 // boatNews is what the notice board says about whoever is expected, "" = nobody.
@@ -670,11 +699,15 @@ func (g *Game) poleFX(m *world.Map, cx, cy int, add func(int, func())) {
 		if q == nil {
 			continue
 		}
+		hang := q.Hang
+		if n := g.S.Reached(b.Boat); (n == 2 || n == 3) && !slices.Contains(hang, "ao_ut") { // it is always there, whatever he sells
+			hang = append(slices.Clone(hang), "ao_ut")
+		}
 		s := g.A.S("v/" + g.S.From(v).Pic)
 		x, y := b.X-s.W/2-cx, b.Y-s.H-cy
 		bob := int(1.4 * math.Sin(float64(g.T)/38+float64(b.X-s.W/2)))
 		add(b.Y+1, func() {
-			for i, id := range q.Hang {
+			for i, id := range hang {
 				w := g.A.Item(g.DB.Items[id])
 				dx := 90 - i*13
 				sway := int(1.2 * math.Sin(float64(g.T)/31+float64(i)*1.7))

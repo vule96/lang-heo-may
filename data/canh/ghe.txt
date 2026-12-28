@@ -49,6 +49,7 @@ dat ut_ ghe_la1+8.4,.2 trai
 sang
 noi bay_beo cuoi Vô coi đi! Treo gì bán nấy! Bí nè, khóm nè!
 di ut_ ghe_la1+2.2,.3
+quay ut_ trai
 ke Có người thanh niên đứng dưới cây bẹo, ngước lên. Đứng lâu tới mức ông Bảy phải quay lại nhìn.
 noi bay_beo vui Chú em mua gì? Ngó kỹ dữ vậy.
 noi ut_ ngai … Cái áo đó bao nhiêu vậy, chú.
@@ -128,6 +129,22 @@ ke “Cháu anh Lành. Tui nghe đọc thư cháu ba ngày. Đọc chậm, vì c
 ke Dưới cùng thêm một dòng, chữ nhỏ hơn: “Tui có hỏi thử trời. Trời nói hỏi cháu.”
 nhan het
 cho_do muc_nang 2
+
+@thu_muoi_nam
+canh ben_thuyen ghe_la1+1.6,-1
+ta ghe_la1+1.7,0 trai
+dat khoi_ ghe_la1 phai
+ke Mình đưa chị Khơi lá thư mua được ở sạp chú Trạm. Giấy đã ngả màu, dưới góc còn dính mấy hạt cát.
+noi khoi_ ngac Chữ ba chị! Hồi mắt ổng còn sáng! … Lá này gửi mười năm rồi mà.
+noi khoi_ buon Ổng mời ông em ra coi dưa. Rồi không thấy ai ra. Ổng không trách, chỉ nói: chắc anh Lành bận cái ruộng.
+chon Em ra thay ông được không chị? | Vậy giờ mời ông Sáu vô đây.
+=1
+noi khoi_ vui Để chị hỏi ba. Mà chị biết ổng sẽ nói gì rồi: khách trẻ thì để khách ở nhà lo ruộng, ông già rảnh hơn, ông già đi.
+=2
+noi khoi_ vui Chị cũng đang tính y vậy. Mà ổng bướng lắm. Phải để ổng tưởng là ổng tự nghĩ ra.
+==
+noi khoi_ ngai Chị đem lá này về để dưới gối ổng. Sáng ra ổng hỏi ai để, chị nói gió.
+tim khoi_ 80
 
 @thu_sau_2
 canh ben_thuyen ghe_la1+1.6,-1
@@ -250,6 +267,13 @@ ta ghe_la1+1.7,0 trai
 dat ba_bac ghe_la1 phai
 noi ba_bac cuoi Bốn mươi mốt nhà rồi, cháu ạ. Mà cậu thợ của bà vẽ dư một cái. Bà hỏi vẽ cho ai, cậu ấy bảo: cho nhà thứ bốn mươi hai.
 ke Cái lồng đèn giấy, một mặt vẽ con trâu đi chợ, mặt kia đề hai chữ: {trai}.
+toi
+canh ben_thuyen ra_dao+-2,-1
+gio 1910
+ta ra_dao+-1.4,.4 phai
+dat ba_bac ra_dao+-3,.1 phai
+vat den_ben ra_dao+.8,-1.3
+sang
 noi ba_bac vui Bà treo ở đầu bến này. Người đi biển đếm đèn, đếm tới đây là hết. Hết rồi thì là tới nhà.
 hom den_ben
 cho_do den_giay 1
@@ -261,10 +285,12 @@ so ghe.den_ben Bà Bấc treo ở đầu bến một ngọn đèn đề tên nô
 @cuoi_ra
 canh nui ke_deo+0,.2
 ta ke_deo+1.4,.8 trai
-dat cuoi_ ke_deo+-4,.4 phai
+dat cuoi_ ke_deo+-4,.3 phai
+vat bui0 ke_deo+-4,.9
 ke Bụi cây bên trái cái kệ có hai con mắt. Mình nhìn nó. Nó nhìn mình. Nó chớp trước.
 noi cuoi_ ngai … Chú trả đủ mấy lần rồi. Con đếm hết đó.
 di cuoi_ ke_deo+-1.6,.8
+quay cuoi_ phai
 noi cuoi_ vui Con là Cuội. Cuội là hòn đá, không phải cái người nói dối.
 noi cuoi_ buon Bà ngoại con đau chân. Bà nói không sao. Mà ban đêm con nghe bà thở bằng miệng.
 noi cuoi_ ngai Dưới chú có củ gì, lá gì xoa cho ấm không? Con có tiền. Con có bốn mươi xu với một cái nút áo.
@@ -281,6 +307,7 @@ canh lang_giua san5+0,.4
 ta san5+1.6,1 trai
 dat ba_nui san5+-1.6,.8 phai
 dat cuoi_ san5+-.2,1.2 phai
+quanh
 sang
 noi cuoi_ ngac Chú ơi! Sao ở đây người bán đứng ngay đó luôn vậy? Vậy ai canh coi mình có thật thà không?
 noi ba_nui vui Cháu là người trả đủ đó hả. Tối nào con nhỏ cũng thả mấy viên cuội vô rổ cho già nghe. Viên nào kêu trong là già biết viên của ai.
@@ -322,6 +349,7 @@ ke Chú Lưới đang vá lưới, không ngẩng lên. Tay áo xắn cao. Trên
 di tavi_ va_luoi+1.8,1
 noi tavi_ ngac … Astri. Astri sa pami.
 ke Cây kim vá lưới dừng lại giữa chừng.
+quay chu_luoi phai
 noi chu_luoi ngai Ông này nói gì vậy.
 noi tavi_ buon Mi sola beno. … Ena. Dua. Tira…
 ke Ông ấy đếm, chậm, như người ta đếm cho đứa nhỏ ngủ. Tới đó thì ngừng, nhìn chú Lưới, chờ.

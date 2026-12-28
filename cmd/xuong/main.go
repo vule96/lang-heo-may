@@ -375,6 +375,14 @@ func stage(db *data.DB, art *scene.Art, name string, small int) []*gfx.Image {
 	for _, p := range db.Folk {
 		s.Rel(p.ID).Met = true
 	}
+	for _, l := range db.Lands { // with his boat at the landing
+		if slices.ContainsFunc(l.Acts, func(a data.Line) bool { return a.Text == name }) || name == map[string]string{"pho_den": "tim_ut", "tau_la": "tau_em", "ban_may": "cuoi_ra"}[l.ID] {
+			s.SetBoat(l.ID, "", "")
+		}
+	}
+	if name == "cuoi_xuong" {
+		s.SetMarket("", []string{"nep", "chu_tram"}, nil, nil)
+	}
 	if db.Omen[strings.SplitN(name, "@", 2)[0]] != nil {
 		demoField(db, s)
 		s.Money, s.Stam, s.Fodder = 90000, s.StamMax, 60

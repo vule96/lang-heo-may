@@ -18,7 +18,7 @@ const (
 )
 
 // honeys: flower of the field -> honey.
-var honeys = map[string]string{"cuc_hoa_mi": "mat_cuc", "van_tho": "mat_van_tho", "huong_duong": "mat_huong_duong", "hong_do": "mat_hong", "thuy_tien": "mat_thuy_tien", "hoa_lam": "mat_hoa_lam"}
+var honeys = map[string]string{"cuc_hoa_mi": "mat_cuc", "van_tho": "mat_van_tho", "huong_duong": "mat_huong_duong", "hong_do": "mat_hong", "thuy_tien": "mat_thuy_tien", "hoa_lam": "mat_hoa_lam", "hoa_chuong": "mat_chuong"}
 
 // blossom is the honey of the flower there is most of in the field, nine plants at least.
 func (s *State) blossom() string {

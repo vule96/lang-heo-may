@@ -592,6 +592,7 @@ for n_, c_ in dict(
     mat_van_tho=("#ffc888", "#f09038", "#b86030"),
     mat_thuy_tien=("#fcfcec", "#e8ecb0", "#b0b878"),
     mat_hoa_lam=("#d8e0ff", "#90a8f0", "#5868b8"),
+    mat_chuong=("#ffe4d8", "#f0a0a8", "#a85a80"),
 ).items():
     v_(
         n_,

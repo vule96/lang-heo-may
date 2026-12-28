@@ -22,7 +22,7 @@ func TestMarketsOfTenYears(t *testing.T) {
 			case 90:
 				s.Count["lang:dinh"], s.Count["lang:cau"], s.Count["lang:ben"] = 1, 1, 1
 			case 260:
-				s.Count["lang:cho"] = 1
+				s.Count["lang:cho"], s.Count["mien:ban_may"] = 1, 5
 			}
 			b := s.Bazaar
 			if b == nil || b.Day < s.Day || b.Day > s.Day+6 {
@@ -104,8 +104,9 @@ func TestMarketsOfTenYears(t *testing.T) {
 		}
 	}
 	for _, q := range db.Stands {
-		if seen["sap:"+q.Who] == 0 {
-			t.Errorf("%s never sells", q.Who)
+		l := db.Land(q.Who)
+		if afar := l != nil && l.Way == "song"; (seen["sap:"+q.Who] == 0) != afar { // those come with their boats, see TestVoyagesOfTenYears
+			t.Errorf("%s sells %d times", q.Who, seen["sap:"+q.Who])
 		}
 	}
 	for _, q := range db.Needs {

@@ -16,6 +16,7 @@ func marketplace(g *Game, wide bool, air string, stands, needs, tales []string) 
 	for _, id := range []string{"cau", "dinh", "ben"} {
 		s.Count["lang:"+id] = 1
 	}
+	s.Count["mien:ban_may"] = 5
 	if wide {
 		s.Count["lang:cho"], s.Count["canh:cho_chat"] = 1, 1
 	}

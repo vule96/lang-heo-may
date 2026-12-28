@@ -31,7 +31,7 @@ khach ong_chai: ~cuoi Người ta mua cá ở chợ của cậu rồi ra bến h
 khach thu_: Mèo trong làng tự dưng siêng đi chợ hẳn. Em đếm được sáu con ngồi thành hàng. Trật tự hơn học trò của em.
 khach ba_ngan: Đi chợ về, vạt áo cô dính một cái vảy, lóng lánh. Cô để nguyên vậy đi ăn giỗ. Có người hỏi cô mua ở đâu.
 
-@vat | vat_nuoi -mat_ong -mat_cuc -mat_hong -mat_huong_duong -mat_thuy_tien -mat_van_tho -mat_hoa_lam -lua -len_cuon
+@vat | vat_nuoi -mat_ong -mat_cuc -mat_hong -mat_huong_duong -mat_thuy_tien -mat_van_tho -mat_hoa_lam -mat_chuong -lua -len_cuon
 ten: trứng, sữa, len
 cho: Chợ Be Be
 goi: Chợ gì mà gà cục tác, bò ụm ò, dê be be, người trả giá cũng phải la cho to hơn dê. Mấy đứa nhỏ gọi là Chợ Be Be. Ông thấy đúng.
@@ -40,7 +40,7 @@ khach co_mo: ~cuoi Trứng ở chợ nhiều quá! Mấy con gà nhà cô nghe t
 khach ba_sua: Người ta hỏi mua phô mai của bà mà cứ gọi là “cái cục trắng trắng”. Thôi, gọi gì thì gọi. Ăn rồi quay lại là được.
 khach be_: Con bò nhà em nghe nói có Chợ Be Be, nó hỏi sao không có Chợ Ụm Bò. Em hứa với nó rồi. Anh coi sao đi.
 
-@hoa | hoa mat_ong mat_cuc mat_hong mat_huong_duong mat_thuy_tien mat_van_tho mat_hoa_lam
+@hoa | hoa mat_ong mat_cuc mat_hong mat_huong_duong mat_thuy_tien mat_van_tho mat_hoa_lam mat_chuong
 ten: hoa và mật
 cho: Chợ Hương
 goi: Có con bướm bay theo ông từ chợ về tới giường. Vợ ông hỏi ông đi đâu mà thơm vậy. Ông khai là đi chợ, bà ấy không tin. Gọi là Chợ Hương.
