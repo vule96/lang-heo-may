@@ -12,7 +12,7 @@ Game nông trại cho Windows. Go + Ebitengine, đóng thành một file .exe, c
 | Tặng, ăn thứ đang cầm, xem con vật trước mặt | F | chuột phải | X |
 | Quay lại, tạm dừng | Esc | | B, Start |
 | Đổi đồ đang cầm | 1–8, Q, R | con lăn, hoặc bấm vào ô | LB, RB |
-| Túi đồ, bản đồ, sổ (người làng, vật nuôi, gia đình, việc đã nhận) | Tab, M, J | | Y, Back, bấm cần trái |
+| Túi đồ, bản đồ, sổ (người làng, vật nuôi, gia đình, việc đã nhận, sưu tầm, ba năm) | Tab, M, J | | Y, Back, bấm cần trái |
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter | | |
 
@@ -62,6 +62,9 @@ Sửa file trong `data/` rồi `go test ./...`; mã gõ sai sẽ được báo.
 - **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
 - **Việc góp của cho làng** (cầu, đình, bến): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`.
+- **Lễ hội**: `le_hoi.txt`, mỗi hội một đoạn: ngày, chỗ, giờ, đồ bày, chỗ đứng, trò chơi, giải thưởng, ai nói gì. Trò chơi mới thì viết trong `internal/scene` rồi ghi tên vào bảng `contests`. Câu đố rằm: `do_vui.txt`.
+- **Chuyện bất ngờ**: `bat_ngo/*.txt`, mỗi chuyện một dòng đầu (`@mã | tên | bản đồ giờ | điều kiện | nặng nghỉ | hiem`) và một cảnh có câu trả lời để chọn; đầu file `troi_dat.txt` ghi đủ các lệnh. Dòng `so mã.cách …` vừa ghi vào sổ vừa cho dân làng nhắc lại trong mười hai ngày (`loi_thoai/chuyen_la.txt`). Chỗ chôn kho báu: `kho_bau.txt`.
+- **Họp làng và kết cục**: `hop_lang.txt` (tám mặt, ai nói, lời theo điểm, chín kết cục), cảnh ở `canh/ket_cuc.txt`, cách chấm ở `internal/sim/verdict.go`. **Sổ sưu tầm**: `suu_tam.txt` (bảy trang, quà, tài lẻ).
 - **Cảnh truyện mới**: thêm một đoạn `@mã | người số_tim | bản đồ | giờ | điều kiện` vào một file trong `canh/`; `go test ./internal/scene` tự diễn thử tới hết.
 
 Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py`.
@@ -75,7 +78,10 @@ go run ./cmd/xuong choi ngay=360 luong=6 seed=1 tho=1                     máy t
 go run ./cmd/xuong choi ngay=90 seed=1 tho=1 luu=thu_muc o=2              như trên rồi cất nông trại thành ô lưu số 2
 go run ./cmd/xuong anh c.png map=chuong_bo2 nuoi=bo:3+cuu:2 tim=6         có vật nuôi; các chữ khác xem đầu file main.go
 go run ./cmd/xuong anh d.png vo=man con=130 lang=cau+dinh at=1900         có vợ con, cầu và đình đã dựng
+go run ./cmd/xuong anh e.png tu=thu_muc scene=years                       mở nông trại đã lưu trong thư mục ấy
 go run ./cmd/xuong canh e.png man_4 yen_10                                ba ảnh của mỗi cảnh truyện
+go run ./cmd/xuong canh e.png to "ket_vua_cho@359:1800#1"                 sáu ảnh lớn của một kết cục
+go run ./cmd/xuong choi ngay=360 seed=2 tho=1 anh=/tmp/loi                chụp lại từng chỗ máy tự chơi gặp trục trặc
 go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
-go run ./cmd/xuong phim c.mp4 chang4                                      quay phim (cần ffmpeg)
+go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg)
 ```

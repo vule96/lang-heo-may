@@ -214,7 +214,9 @@ func (b *Bot) Go(x, y float64) bool {
 			return true
 		}
 	}
-	b.fail("stuck on the way to %.0f, %.0f", x, y)
+	if b.G.S.Feasting() == nil { // in the crowd of a feast one cannot get everywhere
+		b.fail("stuck on the way to %.0f, %.0f", x, y)
+	}
 	return false
 }
 

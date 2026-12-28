@@ -392,6 +392,9 @@ func (f *Farmer) shop(need int) {
 		}
 	}
 	for _, id := range f.pantry() {
+		if g.DB.Items[id].Kind != "nang_cap" && g.S.Room(id, 0) == 0 { // the seed has filled the bag
+			break
+		}
 		for t := 0; t < 6 && !slices.Contains(g.Look().Picks, id); t++ {
 			f.Press(scene.BNext)
 		}
@@ -438,7 +441,7 @@ func (f *Farmer) pantry() (o []string) {
 		}
 	}
 	for _, id := range []string{"gia_vi", "gao", "dau_an", "bot", "duong"} {
-		for n := s.Larder(id); n < 3; n++ {
+		for n := s.Larder(id); n < 3 && s.Room(id, 0) > 0; n++ {
 			o = append(o, id)
 		}
 	}
