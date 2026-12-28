@@ -336,9 +336,14 @@ func (f *Farmer) labour() {
 		if s.Season() == 3 {
 			mine = "mo_ho"
 		}
+		f.lunch()
 		deep := s.Count["sau:"+mine]/sim.Stop*sim.Stop + sim.Stop // down to the next stop of the lift first, then for ore
+		stone := s.Stock("da") < 320
 		f.Mine(mine, 22, func(id string) bool {
-			return id != "da" && (g.W.Floor.N >= deep || g.DB.Items[id].Price > 60 || f.short(id))
+			if id == "da" {
+				return stone && g.W.Floor.N >= deep
+			}
+			return g.W.Floor.N >= deep || g.DB.Items[id].Price > 60 || f.short(id)
 		})
 	case s.Day%3 == 1:
 		m, spot := [4]string{"ben_thuyen", "nui", "xom_nghe", "lang_giua"}[s.Day/3%4], [4]string{"mui_cau2", "ho2", "ben_song", "ho_sen2"}[s.Day/3%4]
@@ -352,12 +357,24 @@ func (f *Farmer) labour() {
 		}
 	default:
 		if f.Travel([3]string{"rung", "nui", "doi_che"}[s.Day/3%3], "") {
+			f.lunch()
 			f.Forage()
 			f.fell()
 			f.chase()
 		}
 	}
 	f.cook()
+}
+
+// lunch is rice from the inn, paid for and eaten on the way: a person would walk there, the bot saves the steps.
+func (f *Farmer) lunch() {
+	const price, gain = 80, 18
+	s := f.G.S
+	for s.Stam+gain <= s.StamMax && s.Eaten < 130 && s.Money > 1500 {
+		s.Money -= price
+		s.Eaten += gain
+		s.Heal(gain, 0)
+	}
 }
 
 // chase goes after a few insects with the net.

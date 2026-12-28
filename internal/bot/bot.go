@@ -16,6 +16,7 @@ type Bot struct {
 	Frame  func() // called after every frame, to draw it for a film
 	Frames int
 	Bad    []string // what went wrong
+	Seen   func()   // called when something goes wrong for the first time, to take a picture of it
 	fails  map[string]int
 }
 
@@ -32,6 +33,9 @@ func (b *Bot) do(in scene.Input) {
 func (b *Bot) fail(f string, a ...any) {
 	s := fmt.Sprintf(f, a...)
 	if b.fails[s]++; b.fails[s] == 1 {
+		if b.Seen != nil {
+			b.Seen()
+		}
 		g := b.G
 		b.Bad = append(b.Bad, fmt.Sprintf("day %d %d:%02d %s (%.0f, %.0f) %s: %s", g.S.Day, g.S.Clock()/60, g.S.Clock()%60, g.W.Me.Map, g.W.Me.X, g.W.Me.Y, g.Look().Screen, s))
 	}
@@ -182,8 +186,11 @@ func (b *Bot) Go(x, y float64) bool {
 					break
 				}
 				b.do(scene.Input{Held: k})
-				if b.G.Look().Screen != "play" { // a locked door says so
+				if b.G.Look().Screen != "play" { // a locked door says so, or somebody tells him the news on the way
 					b.Hush(nil)
+					if math.Hypot(w.Me.X-x, w.Me.Y-y) > 40 && b.G.W.Me.Map == at {
+						break nodes
+					}
 					return false
 				}
 				if w = b.G.W; w.Me.Map != at || b.G.Busy() {

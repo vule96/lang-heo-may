@@ -201,11 +201,8 @@ func (b *bag) one(g *Game) {
 		b.send(g, 1)
 		return
 	}
-	if i := g.itemOf(*st); i.Eat() {
-		if g.S.Eat(b.cur) {
-			g.Snd.Play("an")
-			g.Note(fmt.Sprintf("Thể lực %+d", i.Heal), g.A.Item(i))
-		}
+	if g.itemOf(*st).Eat() {
+		g.eat(b.cur)
 	}
 }
 

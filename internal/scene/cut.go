@@ -667,7 +667,7 @@ func (g *Game) CheckCuts() []string {
 	var bad []string
 	vars := map[string]string{"em": "man", "re": "phi", "ket": "them_nam"}
 	for name := range g.DB.Cuts {
-		m, fork := "", "" // the map, and the one on which the question is asked
+		m, fork := "", ""                    // the map, and the one on which the question is asked
 		if strings.HasPrefix(name, "ket_") { // it follows the meeting
 			m = "dinh_lang"
 		}

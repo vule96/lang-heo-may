@@ -378,7 +378,8 @@ func (s *State) Stage(t *Tile) int {
 	return 3
 }
 
-const fruitDays = 25
+// A fruit tree grows for so many days and then bears again every so many.
+const fruitDays, fruitRest = 25, 3
 
 // Grown says whether a fruit tree has reached full size.
 func (t *Tile) Grown() bool { return t.K == Sapling && t.Age >= fruitDays }
@@ -395,7 +396,7 @@ func (s *State) grow() {
 			switch {
 			case t.K == Sapling:
 				t.Age++
-				t.Ripe = t.Age >= fruitDays && (p.Glass || s.db.Fruits[t.Crop].Season == s.Season())
+				t.Ripe = t.Age >= fruitDays && (p.Glass || s.db.Fruits[t.Crop].Season == s.Season()) && (t.Ripe || t.Age%fruitRest == 0)
 			case t.Crop != "" && !t.Dead:
 				c := s.db.Crops[t.Crop]
 				if p.Glass && s.Count["kinh_vo"] > 0 && !c.Grows(s.Season()) {

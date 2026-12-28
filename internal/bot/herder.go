@@ -88,6 +88,9 @@ func (b *Bot) Tend() {
 	for try := 0; try < 90 && len(g.S.Eggs) > 0 && strings.HasPrefix(at, "chuong_ga") && g.S.Room("trung", 0) > 0; try++ {
 		e := g.S.Eggs[try%len(g.S.Eggs)]
 		n := len(g.S.Eggs)
+		if g.S.Room(e.ID, e.Q) == 0 { // the bag is full
+			continue
+		}
 		if !b.Go(float64(e.X), float64(e.Y+9)) {
 			continue
 		}

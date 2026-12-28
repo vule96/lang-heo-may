@@ -386,7 +386,7 @@ func (f *Farmer) gig() {
 	g := f.G
 	s := g.S
 	boss := [4]string{"ba_bup", "chu_luoi", "bac_nho", "ong_thuan"}[s.Season()]
-	if a := g.W.ByID[boss]; s.Date() < 8 || s.Date() > 22 || s.Stam < 50 || s.Clock() < 8*60 || s.Clock() > 15*60 || a.Away || !s.Rel(boss).Met || !f.Travel(a.Map, "") || !f.Approach(boss) {
+	if a := g.W.ByID[boss]; s.Date() < 8 || s.Date() > 22 || s.Stam < 50 || s.Clock() < 8*60 || s.Clock() > 15*60 || s.Feast() != nil || a.Away || !s.Rel(boss).Met || !f.Travel(a.Map, "") || !f.Approach(boss) {
 		return
 	}
 	for i := 0; i < 3 && g.Look().Screen != "catch" && f.Approach(boss); i++ { // he may have other things to say first

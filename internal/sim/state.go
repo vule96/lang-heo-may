@@ -49,6 +49,7 @@ type State struct {
 	Stam     int
 	StamMax  int
 	Tired    int // 0..100, hidden; the face and a hint show it
+	Eaten    int `json:",omitempty"` // strength that food has given today
 	Bag      []Stack
 	Chest    []Stack
 	Bin      []Stack
@@ -400,24 +401,32 @@ func (s *State) Spend(n int) bool {
 	return s.Tired < 100
 }
 
-// Eat something from a slot.
-func (s *State) Eat(k int) bool {
+// Full is the strength that food gives in one day; what is eaten beyond that hardly helps any more.
+const Full = 220
+
+// Eat something from a slot; gain is the strength it gave.
+func (s *State) Eat(k int) (gain int, ok bool) {
 	i := s.db.Items[s.Bag[k].ID]
 	if s.Bag[k].N == 0 || i == nil || !i.Eat() {
-		return false
+		return 0, false
 	}
-	n := i.Heal
+	gain = i.Heal
 	if s.boon("mon") && s.db.Dish[i.ID] != nil {
-		n = n * 5 / 4
+		gain = gain * 5 / 4
 	}
-	s.Heal(n, i.Tire)
+	if gain > 0 && i.Kind != "thuoc" {
+		good := min(gain, max(0, Full-s.Eaten))
+		s.Eaten += gain
+		gain = good + (gain-good)/4
+	}
+	s.Heal(gain, i.Tire)
 	if i.ID == "sao_mai" {
 		s.StamMax = min(200, s.StamMax+10)
 		s.Stam = s.StamMax
 	}
 	s.Count["eat"]++
 	s.TakeAt(k, 1)
-	return true
+	return gain, true
 }
 
 // Heal adds strength and changes tiredness (negative = rest).
@@ -700,7 +709,7 @@ func (s *State) Sleep(faint bool) {
 	}
 	s.grow()
 	s.tend()
-	s.Built, s.Morn = "", nil
+	s.Built, s.Morn, s.Eaten = "", nil, 0
 	s.evening(faint)
 	s.stood()
 	s.Day++

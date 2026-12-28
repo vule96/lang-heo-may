@@ -6,7 +6,7 @@ import (
 )
 
 // Rich is the income of three years that nobody in the valley can beat.
-const Rich = 300_000
+const Rich = 450_000
 
 // Mark is how well the farmer has done on one of the eight sides of data/hop_lang.txt, of a hundred.
 func (s *State) Mark(side string) int {
@@ -25,7 +25,7 @@ func (s *State) Mark(side string) int {
 				medals++
 			}
 		}
-		n = part(hearts, 60, 90) + part(medals, 2, 10)
+		n = part(hearts, 80, 90) + part(medals, 2, 10)
 	case "tinh":
 		n = part(s.Friends(), 40, 100)
 	case "nha":

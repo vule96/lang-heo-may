@@ -51,7 +51,7 @@
 0: "Sổ tay người tưới nước", trang 2: Cây chỉ lớn vào những ngày có nước. Quên tưới thì nó không chết, nó chỉ dỗi, đứng yên một ngày.
 0: "Phân ủ và những điều chưa kể", trang 15: Bón càng dày, chăm càng đều thì nông sản càng ngon, bán được gấp rưỡi, gấp đôi.
 0: "Trời của làng Heo May", trang 1: Xuân và thu mưa vừa. Hạ có bão, đông có bão tuyết. Hai ngày ấy đừng mở cửa.
-0: "Cây ăn quả cho người biết đợi", trang 4: Trồng ở chỗ trống, quanh gốc chừa một ô. Hai mươi lăm ngày sau, đúng mùa, ngày nào cũng có quả.
+0: "Cây ăn quả cho người biết đợi", trang 4: Trồng ở chỗ trống, quanh gốc chừa một ô. Hai mươi lăm ngày sau, đúng mùa, cứ ba ngày một đợt quả.
 0: "Lễ phép căn bản", thầy Nghiên soạn: Ai cũng có món thích và món ghét. Tặng nhầm một lần thì học, tặng nhầm hai lần thì tệ.
 0: "Lễ phép căn bản", phần hai: Quà đúng ngày sinh nhật quý gấp ba ngày thường.
 0: "Người làm quá sức", bác sĩ Thiện sưu tầm: Hết thể lực mà vẫn cố thì mệt ngấm vào người. Mệt quá thì ngất, ngất thì tốn tiền thuốc.

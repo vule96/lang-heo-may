@@ -1,10 +1,10 @@
 {
  "mo_thac": {"ten": "Mỏ Thác", "tang": 100, "lop": [[1, "dat"], [26, "da"], [51, "tim"], [76, "xanh"]],
   "quang": [
-   ["than_da", 1, 60, 26],
-   ["quang_dong", 1, 70, 40],
-   ["quang_bac", 8, 100, 26],
-   ["quang_vang", 25, 100, 18],
+   ["than_da", 1, 60, 46],
+   ["quang_dong", 1, 70, 76],
+   ["quang_bac", 8, 100, 56],
+   ["quang_vang", 25, 100, 40],
    ["thach_anh", 1, 100, 7],
    ["ma_nao", 5, 100, 6],
    ["ho_phach", 12, 100, 5],
@@ -26,9 +26,9 @@
   "ruong": {"10": "xu:600", "20": "mon", "30": "xu:1500", "40": "mon", "50": "sao_mai", "60": "xu:3000", "70": "mon", "80": "kim_cuong", "90": "mon", "100": "sao_mai"}},
  "mo_ho": {"ten": "Mỏ Hồ", "tang": 255, "lop": [[1, "bang"], [51, "den"], [121, "lua"], [201, "sao"]],
   "quang": [
-   ["quang_bac", 1, 80, 30],
-   ["quang_vang", 1, 160, 30],
-   ["huyen_thiet", 15, 255, 16],
+   ["quang_bac", 1, 80, 60],
+   ["quang_vang", 1, 160, 60],
+   ["huyen_thiet", 15, 255, 26],
    ["ngoc_bich", 1, 120, 8],
    ["lam_ngoc", 1, 160, 8],
    ["hong_ngoc", 10, 200, 8],

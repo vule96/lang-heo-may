@@ -26,7 +26,7 @@ func TestCompanions(t *testing.T) {
 	}
 	dog, horse, buffalo := join("cho", "vang", "Vàng"), join("ngua", "nau", "Gió"), join("trau", "xam", "Mực")
 	s.Bag[6], s.Bag[7] = sim.Stack{ID: "coi", N: 1}, sim.Stack{ID: "dia", N: 1}
-	s.Min = 10 * 60
+	s.Day, s.Min = 3, 10*60 // not on New Year, when every shop is shut
 	g.W.Morning()
 	ok := func(good bool, what string) {
 		t.Helper()

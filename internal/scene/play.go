@@ -732,18 +732,30 @@ func (p *play) offer(g *Game) {
 	}
 	p.eatT = 0
 	ic := g.A.Item(i)
-	if g.S.Eat(p.slot) {
-		g.Snd.Play("an")
+	if g.eat(p.slot) {
 		p.lift, p.liftT = ic, 30
-		t := fmt.Sprintf("Thể lực +%d", i.Heal)
-		if i.Tire < 0 {
-			t += ", bớt mệt"
-		}
-		if i.Heal < 0 {
-			t = "Đắng nghét! Bụng quặn lên."
-		}
-		g.Note(t, ic)
 	}
+}
+
+// eat takes something from the bag into the mouth and says how it was.
+func (g *Game) eat(slot int) bool {
+	i := g.itemOf(g.S.Bag[slot])
+	n, ok := g.S.Eat(slot)
+	if !ok {
+		return false
+	}
+	g.Snd.Play("an")
+	t := fmt.Sprintf("Thể lực +%d", n)
+	switch {
+	case i.Heal < 0:
+		t = "Đắng nghét! Bụng quặn lên."
+	case g.S.Eaten > sim.Full:
+		t += ". No căng rồi, ăn thêm chẳng được bao nhiêu."
+	case i.Tire < 0:
+		t += ", bớt mệt"
+	}
+	g.Note(t, g.A.Item(i))
+	return true
 }
 
 // click: with the mouse alone one can walk, work and talk.

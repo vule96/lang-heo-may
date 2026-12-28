@@ -325,7 +325,7 @@ func Load(f fs.FS) (*DB, error) {
 		d.Fruits[c.ID] = c
 		s := SeasonNames([]int{c.Season})
 		d.Items[c.ID] = &Item{ID: c.ID, Name: c.Name, Kind: "qua", Price: c.Price, Heal: c.Heal, Desc: "Quả mùa " + s + ", hái trên cây."}
-		d.Items["cay_"+c.ID] = &Item{ID: "cay_" + c.ID, Name: "Cây " + Lower(c.Name), Kind: "cay_giong", Price: c.Cost / 10, Buy: c.Cost, Icon: "v/mam_cay", Of: c.ID, Desc: "Lớn trong 25 ngày, mùa " + s + " ngày nào cũng có quả."}
+		d.Items["cay_"+c.ID] = &Item{ID: "cay_" + c.ID, Name: "Cây " + Lower(c.Name), Kind: "cay_giong", Price: c.Cost / 10, Buy: c.Cost, Icon: "v/mam_cay", Of: c.ID, Desc: "Lớn trong 25 ngày, mùa " + s + " cứ ba ngày một đợt quả."}
 	}
 	if err := d.work(); err != nil {
 		return nil, err
