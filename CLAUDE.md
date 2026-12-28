@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.0.2**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu, sửa lỗi rè loa của 1.0.1. Nhánh `main` là bản 1.1.0 (người và vật vẽ lại hết, góc nhìn gần, ai cũng biết vui buồn), chờ anh chơi thử rồi đăng; sau đó tới 1.2.
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.0.2**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu, sửa lỗi rè loa của 1.0.1. Nhánh `main` là bản 1.2.0 (hội mỗi năm một khác, chợ lớn theo mình, ghe buôn từ nhiều miền), trước đó là 1.1.0 (người và vật vẽ lại hết, góc nhìn gần, ai cũng biết vui buồn). Hai tag `v1.1.0`, `v1.2.0` nằm sẵn trong thư mục trên máy anh, chờ anh đẩy lên.
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -13,7 +13,7 @@ Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harve
 - Tên, nhân vật, bản đồ, lời thoại, hình, nhạc đều tự nghĩ, không lấy của Harvest Moon hay game nào khác. Mượn ý về lối chơi thì được.
 - Không dùng lại giao diện của Chiếu Hết và Giáp Chiến (bàn học gỗ, giấy vở, bảng gỗ chữ sứ, thú bông lông xù).
 - Giao diện: hình pixel kiểu máy GBA đời xưa anh chơi, nét và rõ; khung tre, bảng tên lá chuối, giờ ở góc trên. **Góc nhìn gần** (tối 28/12/2026, thay cho góc rộng 40 × 22 ô): người và vật to trong khung hình, chừng 20 × 11 ô, phím Z thì lùi ra. Bảy kiểu giao diện khác anh đã xem và bỏ.
-- **Nhân vật cân đối, cao chừng hai đầu rưỡi, không làm đầu to.** Bản đầu to anh đã chê. "Mỗi người mỗi nét": có đẹp có xấu, cao thấp, béo gầy, già trẻ. Bản đầu tiên mặt giống nhau cũng đã bị chê.
+- **Nhân vật cân đối, cao chừng hai đầu rưỡi, không làm đầu to.** Anh đã xem và chốt kiểu hình này sáng 29/12/2026: người mới vẽ đúng tỉ lệ và nét ấy, đừng đổi nữa. Bản đầu to trước đó anh đã chê. "Mỗi người mỗi nét": có đẹp có xấu, cao thấp, béo gầy, già trẻ. Bản đầu tiên mặt giống nhau cũng đã bị chê.
 - **Con vật phải dễ thương**, nhất là bò.
 - **Chăm từng trạng thái của người và vật**, tỉ mỉ tới cái nhỏ nhất: mệt thì mắt sụp, hết sức thì xanh mặt, lảo đảo một hai giây rồi mới ngất; vui, buồn, giận, giật mình cũng phải thấy được. Con vật thì tỏ bằng dáng, không bằng mặt.
 - **Mặc định đi bộ, giữ Shift mới chạy.** Ai thích chạy luôn thì bật trong Cài đặt.
@@ -109,7 +109,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 ## Chưa kiểm được
 
 - Anh mở 1.0.1 trên Windows thật tối 28/12/2026: cài được, vào được, tiếng rè to; bản 1.0.2 anh nói đã hết rè. Độ mượt, tay cầm thật, bộ gõ thì chưa ai thử. Mới thử bằng Wine và máy tự chơi.
-- Bản 1.1.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
+- Bản 1.1.0 và 1.2.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
 - Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
 - **Bản Mac: chưa ai chơi thử trên máy Mac thật.** GitHub Actions đã đóng xong (28/12/2026), file có đủ chip Apple và Intel. Trên máy Mac của GitHub, game mở được và sau 20 giây vẫn chạy. Ảnh chụp lúc đó (`mac-mo-thu` ở mục Artifacts của lượt chạy) chưa ai xem: nơi làm việc của Claude bị chặn tải Artifacts, nhờ anh mở.
@@ -143,7 +143,7 @@ Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và 
 Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết thì mình tự quyết, viết vào đó trước rồi mới viết code.
 
 1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
-2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong ở `main`, anh chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
+2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong, anh đã chốt kiểu hình người (29/12/2026), chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
 3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong ở `main`; phần màu còn dở, bàn với anh rồi mới làm tiếp), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
 4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
 5. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
@@ -158,6 +158,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.0 (28/12/2026): một file .exe trong zip, giao trong chat. Lỗi nặng: không cưới được Thư, chơi bằng chuột không vào nhà được, bật UniKey thì mất phím.
 - 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài, có bản Mac đầu tiên. Đăng ở trang Releases. **Lỗi rất nặng: loa rè to hết cỡ trên mọi máy.**
 - 1.0.2 (28/12/2026): vá gấp từ mã 1.0.1 (nhánh `sua-1.0.2`, tag `v1.0.2`): tiếng đúng, nhặt được trứng nằm chồng, hình con vật không che chữ. Anh đã đẩy tag, bản dựng xong ("build thành công").
-- 1.1.0 (chưa đăng): bản thử giao trong chat tối 28/12/2026.
+- 1.1.0 (chưa đăng): bản thử giao trong chat đêm 28/12/2026.
+- 1.2.0 (chưa đăng): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Ba clip giao trong chat sáng 29/12/2026.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

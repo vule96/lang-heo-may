@@ -1,4 +1,4 @@
-Bản 1.1.0 vẽ lại toàn bộ người và vật, kéo góc nhìn lại gần, và cho ai cũng biết vui buồn. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên. Ai còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.
+Bản 1.2.0 làm cho năm sau không giống năm trước: hội đổi đề, chợ lớn lên theo mình, ghe từ xa tìm tới bến. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
 
 **Cài đặt**
 
@@ -7,16 +7,16 @@ Bản 1.1.0 vẽ lại toàn bộ người và vật, kéo góc nhìn lại gầ
 
 **Mới trong bản này**
 
-- **Người và vật vẽ lại hết.** Dân làng cân đối, mỗi người một dáng, một mặt: cao thấp, béo gầy, già trẻ. Bò, cừu, dê, gà, vịt, chó, mèo, ngựa, trâu cũng có hình mới. Ai tới chỗ có ghế thì ngồi xuống ghế.
-- **Góc nhìn gần.** Người và vật to, rõ. Muốn nhìn rộng thì bấm Z.
-- **Mệt là thấy ngay.** Mắt sụp, thở dốc, rồi xanh mặt; cố nữa thì lảo đảo, ngã xuống, có người chạy tới đỡ. Mình và dân làng còn vui, buồn, giận, giật mình, ngượng, co ro vì lạnh, ngáp khi khuya.
-- **Con vật tỏ bằng dáng.** Ốm thì nằm run, đói thì đứng chờ bên máng, sấm nổ thì nép vào nhau, mấy hôm không ai vuốt thì quay lưng, thân rồi thì chạy ra đón. Chó thấy chủ kiệt sức thì ngồi sát bên.
-- **Con non có mẹ có bố.** Trứng ấp chọn được gà mái ngồi ổ, bò cừu dê trâu phối giống thì thân với chủ đàn là chọn được bố, con sinh ra giống mẹ hoặc bố. Đàn vật nhà ông Nghé, cô Mơ và mấy nhà khác là đàn thật, con mình bán về đó vẫn gặp lại được.
-- **Chó mèo có bạn trong làng**, chơi với nhau lâu thì có lứa con chung. Ngựa nuôi được con thứ hai.
-- **Bình thường đi bộ, giữ Shift mới chạy.** Thích chạy luôn thì bật trong Cài đặt.
-- **Lời nhắc phím chỉ đúng dụng cụ:** đứng trước đá thì hiện "Lấy búa", bấm E là cầm búa lên.
+- **Hội mỗi năm một khác.** Từ năm thứ hai, hội nào cũng có thể đổi đề, và đổi đề là đổi luật chơi thật: gói bánh bịt mắt, cấy lùi, bơi ngược sóng. Có năm khách lạ ghé, có năm hỏng giữa chừng. Tích rối nước và bài hát kể đúng chuyện vừa xảy ra trong làng, năm sau người ta còn nhắc.
+- **Hội tự phát.** Dựng xong một công trình, được mùa lớn, qua một cơn hoạn nạn thì làng bày thêm một hội ngoài lịch.
+- **Chợ phiên lớn theo mình.** Bán thứ gì nhiều thì chợ nghiêng về thứ ấy và mang tên ấy. Hàng xóm ra mở sạp, mỗi người một cớ. Khách ở xa tuần nào cũng ghé, kể thêm một đoạn chuyện. Trong tuần để ý nghe thì biết phiên tới ai cần gì, mang đúng món thì họ trả hơn giá.
+- **Bãi chợ mới.** Bán đắt quá thì chợ chật, góp gỗ, đá, tiền là có hai dãy lều với một cái cổng.
+- **Ghe buôn từ nhiều miền.** Góp xong bến tàu lớn thì có người từ nơi xa tìm tới, mỗi miền một kiểu làm ăn. Gửi một món theo ghe, vài tuần sau có hồi âm kèm quà.
+- **Thêm người, thêm đồ.** 119 nhân vật (thêm 22), hai loại cây chỉ người ở xa mới có hạt, năm món bày trong nhà, vài chục món ăn, món chơi mua ở chợ và ở bến.
 
 **Sửa**
 
-- Từ một triệu xu trở lên, số tiền đè lên hình đồng xu.
-- Người làng đi tới đúng chỗ mình đang đứng thì đứng chồng lên mình, nay đứng đợi bên cạnh.
+- Đang giằng cá thì không còn bị bảng lời thoại chen ngang.
+- Trong các bảng chọn đồ, bấm xuống mà hàng dưới ngắn hơn thì tới món cuối, không đứng yên.
+
+Lên thẳng từ bản 1.0 thì có thêm mọi thứ của 1.1.0: người và vật vẽ lại hết, góc nhìn gần, mệt thì thấy ngay trên mặt, con non có mẹ có bố. Ai còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.

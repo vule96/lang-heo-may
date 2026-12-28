@@ -60,7 +60,7 @@ chuong buoc:cu_lao:1: thu_sau_1
 chuong buoc:cu_lao:2 dem:thu_cu_lao: thu_muoi_nam
 chuong buoc:cu_lao:2 canh:sau_1_ve: thu_sau_2
 chuong buoc:cu_lao:3 canh:sau_2_ve: thu_sau_3
-chuong buoc:cu_lao:4 canh:sau_3_ve: ghe_sau_cat
+chuong buoc:cu_lao:4 canh:sau_3_ve -thu -dong: ghe_sau_cat
 chuong buoc:cu_lao:5 lau:ghe_sau_cat:25: sau_cat_ve
 dau: ~cuoi EM ƠI! CHỊ TỚI RỒI NÈ! … À quên, ở đây không có gió.
 chao: ~cuoi CHÀO EM! … Chị la nữa rồi hả. Để chị nói nhỏ lại. Chào em.

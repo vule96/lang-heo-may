@@ -525,11 +525,16 @@ func (b *Bot) Approach(id string) bool {
 	return false
 }
 
-// stow puts wood, stone and ore into the chest at home, once there is a load of it.
+// stow puts wood, stone and ore into the chest at home, once there is a load of it, and with them what only fills the bag:
+// keepsakes, and seed for another season.
 func (f *Farmer) stow() {
 	g := f.G
 	heavy := func(b sim.Stack) bool {
-		return b.N > 0 && (b.ID == "go" || b.ID == "da" || g.DB.Items[b.ID].Kind == "quang")
+		if b.N == 0 {
+			return false
+		}
+		kind := g.DB.Items[b.ID].Kind
+		return b.ID == "go" || b.ID == "da" || kind == "quang" || kind == "ky_vat" || kind == "hat" && !f.useful(b)
 	}
 	n := 0
 	for _, b := range g.S.Bag {
