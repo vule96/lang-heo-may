@@ -118,10 +118,10 @@ Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và 
 
 ## Việc tiếp theo
 
-Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết trong đó là đề xuất, **chưa thiết kế nào được duyệt, đừng viết code trước**.
+Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết trong đó là đề xuất, ý nào ghi "Anh duyệt thiết kế" thì mới viết code. Tới 28/12/2026 mới duyệt một ý: màu lông hiếm.
 
 1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
-2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: màu lông hiếm, hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nhiều miền. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
+2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: màu lông hiếm (duyệt 28/12/2026, đang làm), hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nhiều miền. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
 3. **Bản 1.1:** anh chơi thử 1.0.1 rồi góp ý thì sửa, xen vào lúc nào cũng được.
 4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
 5. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.

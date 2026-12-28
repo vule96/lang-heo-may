@@ -76,16 +76,23 @@ Mở rộng thì tốn công hơn ước lượng ban đầu (hai ý "nhỏ" th�
 
 ### 1. Màu lông hiếm
 
-- **Bây giờ:** gia súc, gia cầm mỗi loài có hai tới bốn màu, năm đầu đã gặp được. Con non hai phần ba theo màu mẹ, còn lại ra màu bất kỳ trong các màu đó. Trứng nở ra màu ngẫu nhiên. Ngựa chưa sinh sản.
-- **Mở rộng:**
-  - Không chỉ gà, bò, ngựa: loài nào cũng có họ màu riêng, chia nhiều bậc hiếm. Có bậc cả đời nông trại may ra gặp một lần.
-  - Lai chỉ là một đường. Nghĩ thêm ít nhất năm đường khác hẳn nhau, đường nào cũng hợp lẽ với làng quê. Có những đường nào thì giữ kín luôn.
-  - Đừng dừng ở màu trơn. Ghép nhiều lớp để hai nông trại khó mà giống nhau.
-- **Dẫn dắt (đề xuất):** không có bảng hướng dẫn. Các cụ kể mỗi người một phách, nửa đúng nửa sai. Con đầu tiên ra đời thì ông Nghé hoặc cô Mơ qua xem, đi vòng quanh ba lượt rồi đoán già đoán non. Làng tự đặt tên cho màu ấy, tin đồn sang chợ, sang hội thi.
-- **Sổ:** chỉ ghi màu đã gặp. Không để ô trống, không báo còn thiếu bao nhiêu.
-- **Dễ mở:** đã thử, thêm một màu là thêm một dòng trong `art/thu.py`, rồi tên và độ hiếm trong `data/vat_nuoi.json`; hình con lớn, con non, ngựa có yên tự vẽ ra theo. Riêng gà con, vịt con hiện chưa đổi theo màu.
-- **Phải làm mới:** sổ gốc gác của từng con, trứng nhớ mẹ, chỗ cho ngựa thứ hai (đề xuất: ngựa con ở nhờ trại ông Nghé).
-- **Coi chừng:** hàm bày bán (`today` trong `scene/market.go`) và hàm chọn màu (`AnyCoat`) đang lấy mọi màu có trong dữ liệu, nên màu hiếm phải có dấu riêng để không lộ ra ở quầy bán. Cũng đừng để nó thành máy in tiền: cái quý là hiếm, đẹp, được nhắc tới.
+**Anh duyệt thiết kế ngày 28/12/2026.** Đang làm.
+
+Màu lông nằm trong dòng giống của cả làng. Thư ông Nghé trong mùa xuân đầu kể chuồng ông Lành hồi trước đủ tám con. Ông mất, đàn ấy chia về các nhà. Nông trại có thú trở lại thì mấy dòng đó gặp nhau trong chuồng mình.
+
+- **Ba lớp:** nền, hoa văn, nét riêng từng con, lớp nào cũng di truyền. Đủ chín loài, từ gà tới mèo. Ong với tằm không có lông nên để yên.
+- **Nửa mẹ, nửa bố:** có nét hiện ngay, có nét vài đời sau mới lộ. Mẹ do mình chọn, bố là con của nhà khác. Thân với nhà nào thì xin được đúng con mình muốn.
+- **Đàn của làng thành đàn thật:** trước bản này bò ông Nghé, gà cô Mơ mỗi sáng một màu khác. Nay chúng cố định và tự có lứa mới. Con mình bán đi về sống ở đó.
+- **Mỗi nông trại một mạch riêng, nhiều bậc hiếm.** Đích: con lạ đầu tiên tới khoảng năm hai, không bao giờ hai con một lúc, năm mười vẫn còn thứ chưa thấy.
+- **Lai chỉ là một đường.** Các đường khác đều có dấu hiệu trước, không đường nào mua được bằng tiền. Bán lại thì giá như con thường.
+- **Làng đặt tên màu:** người rành loài đó tới xem, ai thân với mình nhất thì đặt.
+- **Sổ:** thẻ con vật có tên mẹ và bà; trang vật nuôi có góc ghi màu đã gặp. Không ô trống, không báo còn thiếu.
+- **Ba chỗ đổi luật cũ:**
+  - Ấp trứng: chọn con mái ngồi ổ thì con non theo dòng nó, nhưng nó nghỉ đẻ mấy hôm. Để ổ rơm như cũ vẫn nở, chỉ là không rõ mẹ.
+  - Chó, mèo: tối đa hai con mỗi loài. Con thứ hai xin từ lứa chung với chó mèo hàng xóm.
+  - Ngựa: có thể có con thứ hai, ở bên trại ông Nghé. Muốn cưỡi con nào thì dắt con đó về.
+- **File lưu cũ:** con đang nuôi giữ nguyên hình, gốc gác ghi "không rõ".
+- **Giữ kín, kể cả với anh:** có màu nào, bao nhiêu, các đường ngoài lai, con hiếm có ích gì không.
 
 ### 2. Hội mỗi năm một khác
 
@@ -178,6 +185,5 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 
 ## Còn chờ anh quyết
 
-1. Bốn ý của bản 1.2 giao từng ý một hay gộp đủ bốn rồi giao?
-2. Con màu hiếm chỉ để ngắm và khoe, hay có ích thêm chút? Anh không trả lời thì Claude tự quyết và giữ kín.
-3. Ở bản 2.0, có cho cụ nào trong làng mất không, hay chỉ yếu dần và truyền nghề lại? Đề xuất: không ai mất, giữ game ấm áp.
+1. Bốn ý của bản 1.2: xong ý nào đẩy code lên git ý đó (chốt 28/12/2026). Chưa chốt là đủ bốn mới ra bản cài, hay ra từng bản nhỏ.
+2. Ở bản 2.0, có cho cụ nào trong làng mất không, hay chỉ yếu dần và truyền nghề lại? Đề xuất: không ai mất, giữ game ấm áp.
