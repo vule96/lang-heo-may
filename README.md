@@ -146,7 +146,7 @@ Máy của GitHub chạy bài thử, đóng bộ cài rồi đăng `Lang-Heo-May
 
 Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, từ 1 tới 2 mili giây.
 
-File lưu của mọi bản đã phát hành nằm trong `internal/bot/testdata`; `go test` mở từng file rồi chơi tiếp 60 ngày. Bản nào có thêm trường mới trong file lưu thì bỏ thêm một file của bản đó vào.
+File lưu của các bản trước nằm trong `internal/bot/testdata`; `go test` mở từng file rồi chơi tiếp 60 ngày. Bản nào có thêm trường mới trong file lưu thì bỏ thêm một file của bản đó vào.
 
 ## Thêm nội dung
 
