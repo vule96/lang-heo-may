@@ -460,6 +460,10 @@ func (b *Bot) Greet(id string) bool {
 		return false
 	}
 	b.Press(scene.BOk)
+	q := b.G.Look()
+	if q.Screen == "play" { // he has just walked on
+		return false
+	}
 	b.Hush(func(p []string) int {
 		if len(p) == 3 {
 			return 1
@@ -469,7 +473,7 @@ func (b *Bot) Greet(id string) bool {
 		}
 		return len(p) - 1
 	})
-	return true
+	return q.Speaks == "" || q.Speaks == id // or else somebody has stepped between them
 }
 
 // Approach walks up to a person until he can be spoken to.
@@ -486,7 +490,10 @@ func (b *Bot) Approach(id string) bool {
 		m := g.W.Maps[a.Map]
 		x, y, ok := a.X, a.Y+15, false
 		for _, o := range [4][2]float64{{0, 15}, {15, 0}, {-15, 0}, {0, -14}} {
-			if m.Free(a.X+o[0], a.Y+o[1]) {
+			taken := slices.ContainsFunc(g.W.Here(a.Map), func(c *world.Actor) bool {
+				return c != a && math.Abs(c.X-a.X-o[0]) < 10 && math.Abs(c.Y-a.Y-o[1]) < 7
+			})
+			if m.Free(a.X+o[0], a.Y+o[1]) && !taken {
 				x, y, ok = a.X+o[0], a.Y+o[1], true
 				break
 			}

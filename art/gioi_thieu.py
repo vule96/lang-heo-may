@@ -57,7 +57,7 @@ def shot(*words):
 
 SCENES = [
     (lambda: shot("scene=title"), "Làng Heo May", "nông trại ông nội để lại"),
-    (lambda: film(3, 38), "Nông trại", "41 loại cây, nuôi cả đàn"),
+    (lambda: film(3, 73), "Nông trại", "41 loại cây, nuôi cả đàn"),
     (lambda: film(2, 37.5), "Hầm mỏ", "hai hầm, sâu tới 255 tầng"),
     (lambda: film(2, 63), "Câu cá", "48 loại, mưa nắng mỗi khác"),
     (lambda: film(4, 15), "Hẹn hò", "bảy cô gái, trả lời sao tùy mình"),

@@ -18,7 +18,12 @@ func (b *Bot) Cast(hold int) bool {
 	for i := 0; i < max(2, hold); i++ {
 		b.do(scene.Input{Held: scene.BOk})
 	}
-	b.do(scene.Input{})
+	if b.G.Look().Screen != "play" { // somebody has spoken to him just now: he throws when that is over
+		b.Hush(nil)
+	}
+	for i := 0; i < 40 && b.G.Look().Rod == ""; i++ { // the arm may still be busy with what he has done before
+		b.do(scene.Input{})
+	}
 	if b.G.Look().Rod == "" {
 		b.Quiet()
 		return false
@@ -485,7 +490,7 @@ func (f *Farmer) errands() {
 	if sh := g.DB.Shops["lo_ren"]; f.opens(sh) {
 		if o := s.Order; o != nil && s.Day >= o.Day {
 			f.Order("lo_ren", "khach", 0, func(string) bool { return false })
-			if s.Order != nil && g.W.Me.Map == "lo_ren" && g.W.Someone(17) != nil {
+			if s.Order != nil && g.W.Me.Map == "lo_ren" && g.W.Someone(17) != nil && s.Room(o.Tool, 0) > 0 { // with a full bag he cannot take it
 				f.fail("the smith keeps the finished tool")
 			}
 		} else if o == nil {
@@ -540,7 +545,8 @@ func (f *Farmer) cook() {
 		_, missing := s.Portion(d)
 		return s.Knows(d.ID) && len(missing) == 0 && s.Room(d.ID, 0) > 0
 	})
-	if can < 0 || !f.Travel(s.House(), "bep") {
+	place := slices.ContainsFunc(s.Bag, func(b sim.Stack) bool { return b.N == 0 }) // it may turn out better than those he has
+	if can < 0 || !place || !f.Travel(s.House(), "bep") {
 		return
 	}
 	n := s.Count["nau"]
@@ -556,9 +562,12 @@ func (f *Farmer) cook() {
 			f.Press(scene.BUp)
 		}
 	}
-	f.Press(scene.BOk)
-	f.Wait(2)
-	f.Press(scene.BBack)
+	for i := 0; i < 9 && g.Look().Screen != "play"; i++ {
+		f.Press(scene.BOk)
+		f.Wait(2)
+		f.Press(scene.BBack)
+		f.Quiet()
+	}
 	f.Hush(nil)
 	if s.Count["nau"] == n {
 		f.fail("the stove does not cook %s", g.DB.Dishes[can].ID)
