@@ -20,7 +20,10 @@ type Bot struct {
 	fails  map[string]int
 }
 
-func New(g *scene.Game) *Bot { return &Bot{G: g, fails: map[string]int{}} }
+func New(g *scene.Game) *Bot {
+	g.Set.Dash = true
+	return &Bot{G: g, fails: map[string]int{}}
+}
 
 func (b *Bot) do(in scene.Input) {
 	b.G.Update(in)
@@ -62,7 +65,7 @@ func (b *Bot) Press(k scene.Btn) {
 
 // Quiet waits until the screen is still: no fade, no swing of a tool.
 func (b *Bot) Quiet() {
-	for i := 0; i < 400 && (b.G.Busy() || b.G.Look().Screen == "play" && !b.G.Look().Ready); i++ {
+	for i := 0; i < 1200 && (b.G.Busy() || b.G.Look().Screen == "play" && !b.G.Look().Ready); i++ {
 		b.do(scene.Input{})
 	}
 }

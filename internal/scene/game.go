@@ -72,9 +72,9 @@ type Scene interface {
 type Settings struct {
 	Music, Effects int  // 0..10
 	Pace           int  // 0 slow, 1 normal, 2 fast clock
-	Run            bool // always run
+	Dash           bool // runs without Shift, and walks with it
 	Full           bool
-	Zoom           int
+	Far            int // how many steps the village is seen from farther away than from close by
 	Words          int // 0 slow, 1 normal, 2 at once
 }
 
@@ -106,6 +106,7 @@ type Game struct {
 	cam      [2]float64
 	msg      []note
 	parts    particles
+	feel     feeling
 	lamp     lamps
 	bugs     swarm
 	airKey   tint
@@ -127,7 +128,7 @@ type note struct {
 }
 
 func NewGame(db *data.DB, a *Art, snd Sound, dir string) *Game {
-	g := &Game{DB: db, A: a, Snd: snd, Dir: dir, Scale: 3, UI: gfx.New(640, 360), Set: Settings{Music: 7, Effects: 8, Pace: 1, Run: true, Full: true, Words: 1}}
+	g := &Game{DB: db, A: a, Snd: snd, Dir: dir, Scale: 3, UI: gfx.New(640, 360), Set: Settings{Music: 7, Effects: 8, Pace: 1, Full: true, Words: 1}}
 	if b, err := os.ReadFile(filepath.Join(dir, "caidat.json")); err == nil {
 		json.Unmarshal(b, &g.Set)
 	}
@@ -188,7 +189,13 @@ func (g *Game) Fade(f func()) {
 }
 
 // Busy is true while the screen changes; nobody should press anything then.
-func (g *Game) Busy() bool { return g.mid != nil }
+func (g *Game) Busy() bool {
+	switch g.Top().(type) {
+	case *swoon, *waking:
+		return true
+	}
+	return g.mid != nil
+}
 
 // Note shows a short message at the side.
 func (g *Game) Note(s string, icon gfx.Sprite) {
@@ -235,6 +242,9 @@ func (g *Game) Update(in Input) {
 	}
 	if g.bannerT > 0 {
 		g.bannerT--
+	}
+	if g.feel.t > 0 {
+		g.feel.pass()
 	}
 	for i := 0; i < len(g.msg); i++ {
 		if g.msg[i].t++; g.msg[i].t > 170 {

@@ -928,11 +928,11 @@ func (g *Game) rider(b *world.Body, cx, cy int, shadow func(x, y, rx, ry int)) {
 	default:
 		s := int(world.DX[b.Dir])
 		horse()
-		body(-s*3, 58, 31)
+		body(-s*3, 60, 33)
 		for i := range 10 { // the leg on this side
 			X, Y := x-s*3-2+i*s/4, y-29-bob+i
 			v.Fill(X-1, Y, 6, 1, dark)
-			v.Fill(X, Y, 4, 1, map[bool]gfx.Color{true: gfx.RGB(0x4a6ab8), false: gfx.RGB(0x6b4632)}[i < 7])
+			v.Fill(X, Y, 4, 1, map[bool]gfx.Color{true: gfx.RGB(0xc8553a), false: gfx.RGB(0x8a5236)}[i < 7])
 		}
 		v.Fill(x-s*3-3+2*s, y-19-bob, 7, 1, dark)
 	}

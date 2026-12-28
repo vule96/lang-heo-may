@@ -70,7 +70,7 @@ Mẹo nhỏ:
 
 | Việc | Bàn phím | Chuột | Tay cầm |
 | --- | --- | --- | --- |
-| Đi; giữ để đi chậm | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái hoặc nút bốn hướng; LT, RT |
+| Đi; giữ để chạy | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái hoặc nút bốn hướng; LT, RT |
 | Làm, nói chuyện, chọn, vào cửa | E, Enter, Cách; cửa thì cứ đi thẳng vào | bấm vào người, đồ vật, ô đất, cửa | A |
 | Dồn sức cho dụng cụ, quăng cần | giữ E rồi thả | bấm vào ô đất hay mặt nước, giữ rồi thả | giữ A rồi thả |
 | Tặng, ăn thứ đang cầm, xem con vật trước mặt | F | chuột phải | X |

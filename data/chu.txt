@@ -373,3 +373,92 @@ x: ngủ say, hai nắm tay để ngang tai. Mình đưa nôi rất khẽ.
 x: mở mắt nhìn mình, chép miệng, rồi ngủ tiếp.
 x: thở đều đều. Căn nhà tự nhiên thấy chật lại, mà ấm.
 x: túm lấy vạt áo mình trong lúc ngủ. Đành đứng im một lúc lâu.
+
+# Ngất vì kiệt sức, hoặc ngủ gục lúc hai giờ sáng. Tiếng gọi nghe được lần cuối: ai đang ở gần thì người ấy gọi.
+@*ngat_lon
+0: “{ten}! {ten} ơi! Có ai không, gọi anh Thiện mau!”
+0: “Có người ngã! Lại đây khiêng giúp tôi một tay!”
+0: “Mở mắt ra xem nào! Đừng ngủ, đừng ngủ ở đây!”
+
+@*ngat_tre
+0: “Anh ơi! Anh ơi dậy đi! …Bác sĩ ơi! Bác sĩ Thiện ơi!”
+0: “Anh ấy đổ cái rầm luôn! Em không có đụng vô nha! Có ai không!”
+
+@*ngat_gia
+0: “Trời ơi con cháu nhà ai thế này… Bớ làng nước, lại đây giúp một tay!”
+0: “Nằm yên, nằm yên đấy cháu. Già này gọi người ngay đây.”
+
+@*ngat_cho
+0: Gâu! Gâu gâu! Con {cho} sủa mãi không thôi, rồi có tiếng chân người chạy tới.
+0: Có cái gì ươn ướt liếm lên má. Rồi con {cho} sủa vang cả một góc làng.
+
+@*ngat_vang
+0: Tiếng dế xa dần. Rồi có tiếng bước chân, và một chùm sáng đèn pin.
+0: Trời quay một vòng rồi tắt. Có ai đó gọi tên mình, từ xa lắm.
+
+# Không có ai ở gần thì ai là người tìm thấy, theo bản đồ; 0 = mọi chỗ khác.
+@*ai_tim
+0: canh
+xom_nghe: thong
+rung: bac_rung
+ben_thuyen: ong_chai
+doi_che: suong
+xom_tren: ong_roi
+ham: tung
+nui: tung
+bai_dau: anh_phu
+dao_dua: ong_dang
+
+@*o_dau
+0: ngoài đường
+nong_trai: ngoài ruộng
+lang_giua: giữa làng
+xom_nghe: bên Xóm Nghề
+xom_tren: trên Xóm Trên
+rung: trong rừng
+ben_thuyen: ngoài bến
+doi_che: trên đồi chè
+nui: trên núi
+ham: dưới hầm mỏ
+bai_dau: bên Bãi Dâu
+dao_dua: ngoài Đảo Dừa
+
+# Anh Thiện nói lúc mình tỉnh dậy. {Ai} là người tìm thấy.
+@*tinh_ngat
+0 ~buon: Tỉnh rồi à? {Ai} thấy cậu nằm {o_dau}, cõng cậu tới đây. Thấy mặt mình xanh thì phải ngồi xuống ăn cái gì đã.
+0 ~buon: Nằm yên đã. {Ai} vác cậu từ {o_dau} về, lúc tới nơi còn thở to hơn cả cậu. Tôi phải khám cho hai người.
+0 ~gian: Lại là cậu. {Ai} bảo cậu ngã {o_dau} như cây chuối đổ. Cái giường này tôi sắp khắc tên cậu lên rồi đấy.
+0 ~buon: Mạch ổn rồi. Hoa mắt, chân run mà còn làm nốt một luống, có phải thế không? Luống ấy có chạy đi đâu. {Ai} thì chạy muốn đứt hơi vì cậu.
+
+@*tinh_guc
+0 ~buon: Hai giờ sáng cậu ngủ gục {o_dau}. {Ai} đi ngang, tưởng khúc gỗ, suýt ngồi lên. Có giường thì về giường mà ngủ.
+0 ~vui: Không ốm gì cả. Cậu chỉ buồn ngủ thôi. {Ai} khiêng cậu tới mà cậu còn ngáy. Trước nửa đêm nhớ về nhà.
+0 ~buon: Tôi thức khuya vì có việc. Còn cậu thức khuya rồi nằm {o_dau} cho sương nó phủ. {Ai} lo cho cậu cả đêm.
+
+@*tinh_bao
+0 ~buon: Tỉnh rồi à? {Ai} với tôi đưa cậu về nhà trước khi bão tới. Hôm nay nằm yên đấy, tôi chạy về phòng khám đây.
+
+# Gặp mình lúc mặt xanh lè, mỗi người chỉ kêu một lần trong ngày.
+@*xanh_mat_lon
+0: Mặt {ban} xanh như tàu lá chuối rồi kìa! Ngồi xuống đã, việc gì cũng để đấy.
+0: Trời, {ban} đứng còn không vững. Về nhà nằm đi, ruộng nó không chạy mất đâu.
+0: {Ban} ăn gì chưa? Nhìn {ban} mà {toi} cũng hoa mắt theo.
+0: Này, {ban} nghe {toi} nói không? Chóng mặt thì vịn vào đây. Đừng cố nữa.
+
+@*xanh_mat_tre
+0: Mặt {ban} đổi màu rồi! Giống con tắc kè! …{Ban} có sao không?
+0: {Ban} đi mà cứ nghiêng nghiêng. Để {toi} đỡ cho! …Thôi, {toi} đỡ không nổi đâu.
+
+@*xanh_mat_gia
+0: Đứng lại cho {toi} xem nào. …Xanh thế này mà còn cầm cuốc à? Về nằm ngay.
+0: Hồi trẻ {toi} cũng cố như thế, làm thêm được ba luống rồi nằm ba ngày. {Ban} tính xem có lời không.
+0: Người chứ có phải con trâu đâu. Mà con trâu mệt nó còn biết nằm.
+
+# Báo một lần trong ngày: vừa thấm mệt, vừa hết sức.
+@*bao_met
+0: Thấm mệt rồi. Ăn chút gì, hay nghỉ tay một lát.
+0: Mồ hôi chảy vào mắt. Nên kiếm cái gì ăn.
+
+@*bao_xanh
+0: Mặt xanh lè, chân bủn rủn. Làm nữa là ngất đấy.
+0: Trời đất chao nghiêng. Phải ăn, hoặc về ngủ ngay.

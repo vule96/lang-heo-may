@@ -73,10 +73,10 @@ func (h *hand) read(w *window) scene.Input {
 				h.pad = false
 			}
 		}
-		if inpututil.IsKeyJustPressed(ebiten.KeyZ) && !typing { // one key goes from the widest view to the closest and back
-			in.Held |= scene.BIn
-			if w.g.Set.Zoom >= w.g.Scale {
-				w.g.Set.Zoom = -1
+		if inpututil.IsKeyJustPressed(ebiten.KeyZ) && !typing { // one key goes from the closest view to the widest and back
+			in.Held |= scene.BOut
+			if w.g.Set.Far >= w.g.Scale {
+				w.g.Set.Far = -1
 			}
 		}
 	}

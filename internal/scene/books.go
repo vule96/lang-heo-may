@@ -409,7 +409,7 @@ func (q *pause) rows(g *Game) [][2]string {
 		}
 		return "Không"
 	}
-	r := [][2]string{{"Nhạc", bar(s.Music)}, {"Tiếng động", bar(s.Effects)}, {"Đồng hồ chạy", [3]string{"Chậm", "Vừa", "Nhanh"}[s.Pace]}, {"Chữ hiện", [3]string{"Chậm", "Vừa", "Hiện ngay"}[s.Words]}, {"Luôn chạy (Shift để đi bộ)", on(s.Run)}, {"Toàn màn hình", on(s.Full)}, {"Phím điều khiển", ""}}
+	r := [][2]string{{"Nhạc", bar(s.Music)}, {"Tiếng động", bar(s.Effects)}, {"Đồng hồ chạy", [3]string{"Chậm", "Vừa", "Nhanh"}[s.Pace]}, {"Chữ hiện", [3]string{"Chậm", "Vừa", "Hiện ngay"}[s.Words]}, {"Luôn chạy", on(s.Dash)}, {"Toàn màn hình", on(s.Full)}, {"Phím điều khiển", ""}}
 	if !q.set {
 		r = append(r, [2]string{"Bỏ dòng chỉ dẫn", on(g.S.Count["bo_chi_dan"] > 0)}, [2]string{"Về màn hình đầu", ""}, [2]string{"Chơi tiếp", ""})
 	} else {
@@ -470,8 +470,8 @@ func (q *pause) change(g *Game, d int) {
 		s.Pace = (s.Pace + d + 3) % 3
 	case "Chữ hiện":
 		s.Words = (s.Words + d + 3) % 3
-	case "Luôn chạy (Shift để đi bộ)":
-		s.Run = !s.Run
+	case "Luôn chạy":
+		s.Dash = !s.Dash
 	case "Toàn màn hình":
 		s.Full = !s.Full
 	case "Phím điều khiển":
@@ -552,7 +552,7 @@ func (k *keys) Draw(g *Game) {
 		p.T(h, [3]int{92, 236, 440}[i], 60, sub)
 	}
 	p.Fill(86, 72, 468, 1, line)
-	for i, r := range [][3]string{{"Đi lại", "WASD, mũi tên, bấm chuột xuống đất", "Cần trái"}, {"Làm, nói chuyện, chọn", "E, Enter, chuột trái", "A"}, {"Tặng, ăn, xem vật nuôi", "F, chuột phải", "X"}, {"Đổi đồ trên tay", "1–8, Q, R, lăn chuột", "LB, RB"}, {"Đi bộ, chạy", "Giữ Shift", "LT"}, {"Túi đồ", "Tab", "Y"}, {"Lịch và bản đồ", "M", "Back"}, {"Người làng, vật nuôi", "J", "Nhấn cần trái"}, {"Phóng to, thu nhỏ", "Phím + và –, Z", "Lên, xuống trên cần phải"}, {"Cài đặt, quay lại", "Esc", "Start, B"}, {"Toàn màn hình", "F11", ""}} {
+	for i, r := range [][3]string{{"Đi lại", "WASD, mũi tên, bấm chuột xuống đất", "Cần trái"}, {"Làm, nói chuyện, chọn", "E, Enter, chuột trái", "A"}, {"Tặng, ăn, xem vật nuôi", "F, chuột phải", "X"}, {"Đổi đồ trên tay", "1–8, Q, R, lăn chuột", "LB, RB"}, {"Chạy", "Giữ Shift", "LT, RT"}, {"Túi đồ", "Tab", "Y"}, {"Lịch và bản đồ", "M", "Back"}, {"Người làng, vật nuôi", "J", "Nhấn cần trái"}, {"Phóng to, thu nhỏ", "Phím + và –, Z", "Lên, xuống trên cần phải"}, {"Cài đặt, quay lại", "Esc", "Start, B"}, {"Toàn màn hình", "F11", ""}} {
 		y := 80 + i*21
 		if i%2 == 1 {
 			p.Fill(86, y-4, 468, 19, gfx.RGB(0xf8ecc8))
@@ -628,7 +628,9 @@ func (g *Game) wake() {
 			g.Tell(p.Done, nil)
 		}
 	}
+	g.feel = feeling{net: "ngap", pose: Raise, t: 64} // he stretches
 	if s.Count["wreck_day"] == s.Day && s.Count["wreck"] > 0 {
+		g.feel = feeling{net: "buon", t: 240}
 		g.Tell("Bão tan. Phải ra xem ruộng nương thế nào.", nil)
 	}
 	if s.Count["kinh_vo"] == s.Day {

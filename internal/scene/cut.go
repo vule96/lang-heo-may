@@ -232,6 +232,9 @@ func (c *cut) animate() (hold bool) {
 		if a.BubT > 0 {
 			a.BubT--
 		}
+		if a.NetT > 0 {
+			a.NetT--
+		}
 		if a.Hop > 0 {
 			a.Hop--
 		}
@@ -441,6 +444,9 @@ func (c *cut) run(g *Game, l string) {
 	case "bong":
 		if q := c.actor(a[0]); q != nil {
 			q.Bubble, q.BubT = a[1], 90
+			if n := signNet[a[1]]; n != "" {
+				feels(q, n, 150)
+			}
 		}
 		g.Snd.Play("bong")
 	case "bong_con":
@@ -470,6 +476,9 @@ func (c *cut) run(g *Game, l string) {
 			return
 		}
 		c.block, c.last = true, ""
+		if q := c.actor(w[0]); q != nil && moodNet[w[1]] != "" {
+			feels(q, moodNet[w[1]], 240)
+		}
 		g.Say(c.person(g, w[0]), w[1], c.fill(g, w[2]), nil)
 	case "ke":
 		if c.fast {
@@ -592,7 +601,7 @@ func (c *cut) crowd(g *Game, n, rows int, first ...string) {
 }
 
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28, Props: c.props, Bare: c.bare}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28, Props: c.props, Bare: c.bare, Net: g.bearing(0).net, Stage: true}
 	if c.clock < 0 {
 		q.Clock = g.S.Clock()
 	}

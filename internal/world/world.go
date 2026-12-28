@@ -351,7 +351,9 @@ type Actor struct {
 	Speed  float64
 	Bubble string // little sign over the head
 	BubT   int
-	Hop    int       // frames left of a leap for joy
+	Hop    int    // frames left of a leap for joy
+	Net    string // what shows on the face, for so many frames
+	NetT   int
 	Hand   *sim.Hand // at work on the farm: one of the little folk
 }
 
@@ -675,6 +677,9 @@ func (w *World) Step(clock bool) {
 		}
 	}
 	for _, a := range w.Folk {
+		if a.NetT > 0 {
+			a.NetT--
+		}
 		if a.BubT > 0 {
 			a.BubT--
 		}

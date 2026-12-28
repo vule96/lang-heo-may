@@ -247,6 +247,7 @@ func (g *Game) settle(a *world.Actor, end func()) bool {
 		left := g.S.Settle(k, f)
 		g.Snd.Play("tien")
 		a.Bubble, a.BubT = "tim", 120
+		g.Feel("vui", 120)
 		g.Note(fmt.Sprintf("+%s xu", Xu(f.Pay)), g.A.S("i/xu"))
 		if f.Gift != "" {
 			it := g.DB.Items[f.Gift]

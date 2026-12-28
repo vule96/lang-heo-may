@@ -84,6 +84,11 @@ func (t *talk) full() int {
 
 func (t *talk) Update(g *Game) {
 	t.in++
+	if t.who != nil && t.in == 1 { // the little figure on the map feels the same
+		if a := g.W.ByID[t.who.ID]; a != nil && a.Map == g.W.Me.Map && moodNet[t.mood] != "" {
+			feels(a, moodNet[t.mood], 200)
+		}
+	}
 	if n := len(g.stack); n > 1 {
 		if c, ok := g.stack[n-2].(*cut); ok {
 			if g.skipping() {

@@ -162,6 +162,7 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 	case !b.Petted:
 		h.text, h.do = "Vuốt", reach(func() {
 			g.S.Stroke(b)
+			g.Feel("vui", 60)
 			a.Tell("tim")
 			g.voice(a)
 		})
@@ -178,7 +179,7 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 		return h, false
 	case g.S.Ready(b):
 		h.text, h.do = "Xem", func() {
-			g.Snd.Play("sai")
+			g.Refuse()
 			g.Note(fmt.Sprintf("Cần %s. Trại bò ông Nghé có bán.", data.Lower(g.DB.Items[k.How].Name)), g.A.S("i/"+k.How))
 		}
 		return h, false
@@ -217,7 +218,7 @@ func (g *Game) mate(a *world.Animal) {
 	b, k := a.B, a.K
 	give := func(father *sim.Beast) {
 		if why := g.S.Mate(b, father); why != "" {
-			g.Snd.Play("sai")
+			g.Refuse()
 			g.Note(why, gfx.Sprite{})
 			return
 		}
@@ -247,7 +248,7 @@ func (p *play) milk(g *Game, a *world.Animal) {
 	st, ok := g.S.Milk(a.B)
 	i := g.DB.Items[st.ID]
 	if !ok {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Túi đồ đầy rồi.", g.A.Item(i))
 		return
 	}
@@ -364,7 +365,7 @@ func (g *Game) fill(house string) {
 		g.Snd.Play("gieo")
 		g.Note(fmt.Sprintf("Đổ %d %s %s. Kho còn %d.", n, unit, food, g.S.Fed(house)), g.A.S(icon))
 	case g.S.Fed(house) == 0:
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note(map[bool]string{true: "Hết cám rồi. Mua ở trại gà, hay xay bắp cũng được.", false: "Hết cỏ khô rồi. Cắt cỏ ngoài ruộng, hay mua ở trại bò."}[house == "chuong_ga"], g.A.S(icon))
 	default:
 		g.Note(fmt.Sprintf("Máng còn đầy. Kho có %d suất.", g.S.Fed(house)), g.A.S(icon))
@@ -384,19 +385,19 @@ func (g *Game) nest(p *play, i int) {
 		}
 	}
 	if slot < 0 {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Chưa có trứng nào để ấp.", g.A.S("i/trung"))
 		return
 	}
 	if g.S.Stalls("chuong_ga") <= 0 {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Chuồng gà chật rồi, nở ra không có chỗ.", gfx.Sprite{})
 		return
 	}
 	name := data.Lower(g.itemOf(g.S.Bag[slot]).Name)
 	lay := func(hen *sim.Beast) {
 		if why := g.S.Hatch(i, slot, hen); why != "" {
-			g.Snd.Play("sai")
+			g.Refuse()
 			g.Note(why, gfx.Sprite{})
 			return
 		}
@@ -435,7 +436,7 @@ func (g *Game) nest(p *play, i int) {
 func (g *Game) work(p *play, m *data.Machine) {
 	out := g.S.Run(m)
 	if len(out) == 0 {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note(map[string]string{"may_xot": "Bỏ trứng vào túi rồi quay lại đây.", "may_pho_mai": "Bỏ sữa vào túi rồi quay lại đây.", "may_len": "Bỏ lông cừu vào túi rồi quay lại đây.", "khung_cui": "Đủ năm cái kén mới dệt được một tấm."}[m.ID], g.A.S("p/"+m.ID))
 		return
 	}
@@ -474,7 +475,7 @@ func (p *play) gather(g *Game, e *sim.Egg) {
 	st, ok := g.S.PickEgg(e)
 	i := g.itemOf(st)
 	if !ok {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Túi đồ đầy rồi.", g.A.Item(i))
 		return
 	}

@@ -98,14 +98,16 @@ func (g *Game) caveHint(x, y float64, tx, ty int) hint {
 func (g *Game) openChest(f *sim.Floor, c *sim.Cell) {
 	l := g.S.OpenChest(f, c)
 	if l.Say != "" {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Tell(l.Say, nil)
 		return
 	}
 	g.Snd.Play("ruong")
+	g.Cheer()
 	switch {
 	case l.Curse != "":
 		g.Snd.Play("nguyen")
+		g.Feel("ngac", 200)
 		g.Tell("Rương mở ra, gió lạnh ùa tới. "+g.S.Item(l.Curse).Name+" dính chặt vào tay, không sao buông ra được. Dưới đáy rương có dòng chữ: “Làm cho hết nợ, rồi mang tới đền.”", nil)
 	case l.Dish != nil:
 		g.Tell("Trong rương có cuộn giấy cũ, chữ viết tay: cách nấu "+data.Lower(l.Dish.Name)+". Chép vào sổ thôi!", nil)
@@ -125,6 +127,7 @@ func (p *play) caveStep(g *Game) bool {
 	if b := g.W.StepBats(); b != nil {
 		g.S.Heal(-3-f.N/40, 1)
 		g.Snd.Play("doi")
+		g.Feel("ngac", 40)
 		p.shake = 8
 		p.burst(b.X, b.Y, 6, gfx.RGB(0x6c5488), gfx.RGB(0x48345c))
 		if g.S.Stam == 0 {
@@ -137,6 +140,7 @@ func (p *play) caveStep(g *Game) bool {
 		p.shake = 20
 		p.way, p.after = nil, nil
 		g.goDown(f.Mine, n, func() {
+			g.feel = feeling{net: "choang", pose: Kneel, t: 120}
 			g.Tell(fmt.Sprintf("Đất sụt! Rơi một mạch xuống tầng %d. Ê ẩm cả người.", g.W.Floor.N), nil)
 		})
 		return true

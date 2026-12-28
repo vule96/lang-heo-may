@@ -20,10 +20,15 @@ type cast struct {
 	Pose  int    // 0 = by walking, 3 raise, 4 swing
 	Tool  string // picture in the hand
 	Lift  gfx.Sprite
-	Zoom  int // 0 = the player's choice
+	Zoom  int  // 0 = the player's choice
+	Stage bool // a scene in which several people move about, seen from a step farther away
 	Shake int
-	Clock int // -1 = the farm's own clock
-	Look  int // what the player wears
+	Clock int    // -1 = the farm's own clock
+	Look  int    // what the player wears
+	Net   string // the face he makes
+	Lying bool
+	Off   [2]int // out of his place: a tremble, a breath
+	Still int
 	Rise  int // the picture is moved up by this much, out from under the speech board
 	Props []prop
 	Bare  bool // without the stands and decorations of today
@@ -34,10 +39,16 @@ type piece struct {
 	draw func()
 }
 
+// near is how large the village is drawn: twice the size of the boards, unless the player has stepped back.
+func (g *Game) near() int { return g.Scale*2 - min(g.Scale, g.Set.Far) }
+
 // village paints a map. Order: ground, water, field, flat things, then everything by its feet, then weather and light.
 func (g *Game) village(c cast) {
 	m, se := g.W.Maps[c.Map], g.S.Season()
-	z := g.Scale + g.Set.Zoom
+	z := g.near()
+	if c.Stage {
+		z = min(z, (g.Scale*5+1)/3)
+	}
 	switch {
 	case m.ID == world.Cave: // a storey is smaller than the widest view
 		z = max(z, g.Scale*4/3)
@@ -217,7 +228,11 @@ func (g *Game) village(c cast) {
 				shadow(int(p.X), int(p.Y), map[bool]int{true: 6, false: 8}[small], 2)
 			}
 			hop := int(6 * math.Abs(math.Sin(float64(p.Hop)*math.Pi/18)))
-			v.DrawEx(s, int(p.X)-15-cx, int(p.Y)-40-hop-cy, fl, body)
+			sway := g.sway(p)
+			v.DrawEx(s, int(p.X)-15+sway-cx, int(p.Y)-40-hop-cy, fl, body)
+			if net := g.mien(p); net != "" {
+				g.A.Mien(v, g.A.Row(p.P), p.Dir, stand(&p.Body), net, int(p.X)-15+sway-cx, int(p.Y)-40-hop-cy, body)
+			}
 			if m.Outdoor && g.S.Wet() && !small {
 				v.DrawEx(g.A.S("u/o"+string(rune('0'+p.P.Index*7%5))), int(p.X)-15-cx, int(p.Y)-46-(stand(&p.Body)&1)-cy, p.Dir == world.Left, 255)
 			}
@@ -348,9 +363,17 @@ func (g *Game) player(c cast, cx, cy int, shadow func(x, y, rx, ry int)) {
 		g.rider(b, cx, cy, shadow)
 		return
 	}
-	s, fl := g.A.Me(b.Dir, f, c.Look)
 	x, y := int(b.X)-cx, int(b.Y)-cy
+	if c.Lying {
+		h, _ := g.A.MeAs(world.Down, 0, Bare, c.Net)
+		s := g.A.turned("nam."+c.Net, 1, h)
+		shadow(int(b.X), int(b.Y), 17, 3)
+		v.Draw(s, x-27, y-s.H+7)
+		return
+	}
+	s, fl := g.A.MeAs(b.Dir, f, max(c.Look, g.wears(g.W.Maps[c.Map])), c.Net)
 	shadow(int(b.X), int(b.Y), 8, 2)
+	x, y = x+c.Off[0], y+c.Off[1]
 	tool := func() {
 		if c.Tool == "" {
 			return

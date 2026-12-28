@@ -133,6 +133,7 @@ func (g *Game) weatherFX(cx, cy int, outdoor bool) {
 			} else if hash(t/60*13) > .985 && t%60 == 0 {
 				g.parts.flash = 12
 				g.Snd.Play("sam")
+				g.Feel("ngac", 34)
 			}
 		}
 	case "tuyet", "bao_tuyet":

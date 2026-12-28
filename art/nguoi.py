@@ -1,1055 +1,563 @@
-"""Walking sprites for everybody, 30x42, built from the same description as the portrait.
-sheet(spec) -> dict[(direction, frame)] with directions xuong (down), len (up), trai (left); right is a mirror. Frames 0 stand, 1 and 2 steps.
+"""Walking figures for everybody, 30x42, from the same description as the portrait: two and a half heads tall, each with a build, a face, a
+cut of hair and clothes of his own. frame(spec, direction, frame, feeling): directions xuong (down), len (up), trai (left; right is a mirror);
+frames 0 stand, 1 and 2 steps, and for the player 3 arms up, 4 push, 5 hands on the knees, 6 kneel, 7 a hand to the brow, 8 sit.
 """
 
 from mat import SKIN, HAIR, tone, C, mix, np, nb
+from nho import nho
+import dau
+from dau import NET
 
 FW, FH = 30, 42
-OX, OY = 4, 9  # the 22x33 drawing grid sits here; tall people and hats use the room above
+DAT = 40  # the row of the soles
+INK = "#40283c"
 
 
-def g(s):
-    return [list(l.ljust(22, ".")[:22]) for l in s.strip("\n").split("\n")]
+def ramp(c):
+    """Light, base, shade, and the line where something else lies over it."""
+    return tone(c, 0.3), c, tone(c, -0.22), mix(tone(c, -0.48), INK, 0.35)
 
 
-# keys: 123 shirt light/base/shade, 45 second colour, 67 trousers, 89 shoes, sSz skin, # outline
-F_TOP = g("""
-.....##11222233##.....
-....#112222222233#....
-...#11#22222222#33#...
-...#11#22222222#33#...
-...#ss#22222222#sS#...
-....###22222233###....
-""")
-F_TOP1 = g("""
-.....##11222233##.....
-....#112222222233#....
-...#11#22222222#33#...
-...#ss#22222222#33#...
-....###22222222#33#...
-......#22222233#sS#...
-""")
-F_LEG = g("""
-......#66666677#......
-......#66666677#......
-......#666##677#......
-......#666##677#......
-......#888##889#......
-.......###..###.......
-""")
-F_LEG1 = g("""
-......#66666677#......
-......#66666677#......
-......#666##677#......
-......#666#.#89#......
-......#888#..##.......
-.......###............
-""")
-S_TOP = g("""
-......##112223##......
-.....#1122222233#.....
-.....#122#1122#33#....
-.....#122#1122#33#....
-.....#222#ssS##33#....
-......#222####33#.....
-""")
-S_TOP1 = g("""
-......##112223##......
-.....#1122222233#.....
-.....#1#1122#2233#....
-....#ss#122#22233#....
-.....###222222233#....
-......#222222233#.....
-""")
-S_TOP2 = g("""
-......##112223##......
-.....#1122222233#.....
-.....#122222#1122#....
-.....#122222#2#ss#....
-.....#1222222###......
-......#222222233#.....
-""")
-S_LEG = g("""
-......#66666677#......
-......#66666677#......
-.......#666677#.......
-.......#666677#.......
-......#888889#........
-.......######.........
-""")
-S_LEG1 = g("""
-......#66666677#......
-.....#666666677#......
-.....#666###677#......
-....#666#..#677#......
-...#888#....#889#.....
-....###......###......
-""")
-F_ROBE = g("""
-......#22222233#......
-.....#1222222233#.....
-.....#1222222233#.....
-.....#1222222233#.....
-......#888##889#......
-.......###..###.......
-""")
-F_ROBE1 = g("""
-......#22222233#......
-.....#1222222233#.....
-.....#1222222233#.....
-.....#122222223##.....
-......#888#####.......
-.......###............
-""")
-S_ROBE = g("""
-......#12222233#......
-.....#1222222233#.....
-.....#1222222233#.....
-.....#1222222233#.....
-......#888889##.......
-.......######.........
-""")
-S_ROBE1 = g("""
-......#12222233#......
-.....#1222222233#.....
-....#12222222233#.....
-....#122222222233#....
-...#888##.##.#889#....
-....###......###......
-""")
-K_TOP = g("""
-......##122223##......
-.....#1#222222#3#.....
-.....#s#222222#S#.....
-......##222222##......
-""")
-K_TOP1 = g("""
-......##122223##......
-.....#1#222222#3#.....
-.....#s#222222#3#.....
-......##222222#S#.....
-""")
-K_LEG = g("""
-.......#666677#.......
-.......#66##77#.......
-.......#88##89#.......
-........##..##........
-""")
-K_LEG1 = g("""
-.......#666677#.......
-.......#66#.##........
-.......#88#...........
-........##............
-""")
-KS_TOP = g("""
-.......##1223##.......
-......#12#122#3#......
-......#12#sS##3#......
-.......#22##33#.......
-""")
-KS_TOP1 = g("""
-.......##1223##.......
-......#1#12#223#......
-......#s#22#223#......
-.......#222233#.......
-""")
-KS_LEG = g("""
-.......#666677#.......
-........#6677#........
-.......#8889#.........
-........####..........
-""")
-KS_LEG1 = g("""
-.......#666677#.......
-......#66##77#........
-.....#88#..#89#.......
-......##....##........
-""")
-# poses of the player: 3 arms up, 4 blow or push forwards
-F_TOP3 = g("\n".join(["......#22222222#......"] * 5 + ["......#22222233#......"]))
-F_TOP4 = g("""
-.....##11222233##.....
-....#112222222233#....
-....#112222222233#....
-....#11#ssss#2233#....
-.....##.sSSs.###......
-......#22222233#......
-""")
-S_TOP3 = g("\n".join(["......##112223##......"] + ["......#122222233#....."] * 5))
-S_TOP4 = g("""
-......##112223##......
-...###1122222233#.....
-..#ss112222222333#....
-..#sS#122222233##.....
-...##.#22222233#......
-......#222222233#.....
-""")
-B_TOP4 = g("""
-.....##11222233##.....
-....#112222222233#....
-....#112222222233#....
-....#112222222233#....
-.....##22222233##.....
-......#22222233#......
-""")
-TAY = """
-.##.
-#ss#
-#sS#
-#12#
-#12#
-#122
-.#22
-..##"""
-TAY_NGANG = """
-.##...
-#ss#..
-#sS#..
-.#12#.
-.#122#
-..#22#
-...##."""
-HEADW = {9: (7, 14), 10: (6, 15), 11: (5, 16), 19: (5, 16), 20: (6, 15), 21: (8, 13)}
+def tron(m):
+    """Takes the corners off a mask."""
+    q = np.pad(m, 1)
+    u, d, l, r = q[:-2, 1:-1], q[2:, 1:-1], q[1:-1, :-2], q[1:-1, 2:]
+    return m & ~((~u & ~l) | (~u & ~r) | (~d & ~l) | (~d & ~r))
 
 
-def hm(y):
-    return HEADW.get(y, (4, 17)) if 9 <= y <= 21 else None
+class Tranh:
+    """A small canvas: every part gets light from the upper left and shade at the lower right, and draws a line into what lies beneath."""
 
-
-class Grid:
     def __init__(s):
-        s.p = {}
+        s.a = np.zeros((FH, FW, 3), np.uint8)
+        s.z = np.zeros((FH, FW), bool)
+        s.d = np.zeros((FH, FW, 3), np.uint8)
 
-    def put(s, x, y, c):
-        s.p[x, y] = c
+    def m(s, rows):
+        """{row: (first, last column)} as a mask."""
+        o = np.zeros((FH, FW), bool)
+        for y, (a, b) in rows.items():
+            if 0 <= y < FH and b >= a:
+                o[y, max(0, a) : max(0, b + 1)] = True
+        return o
 
-    def row(s, y, a, b, c):
-        [s.put(x, y, c) for x in range(a, b + 1)]
+    def cho(s, pts, w):
+        """A limb: a brush of w pixels drawn through the points."""
+        o = np.zeros((FH, FW), bool)
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = max(1, int(max(abs(x1 - x0), abs(y1 - y0)) * 2))
+            for i in range(n + 1):
+                x, y = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n
+                X, Y = int(np.floor(x - w / 2 + 0.5)), int(np.floor(y - w / 2 + 0.5))
+                o[max(0, Y) : max(0, Y + w), max(0, X) : max(0, X + w)] = True
+        return tron(o) if w > 2 else o
 
-    def art(s, rows, y0, x0=0, only=None):
-        for j, r in enumerate(rows):
-            for i, c in enumerate(r):
-                if c not in ". ":
-                    s.put(x0 + i, y0 + j, c)
+    def mieng(s, m, r, hi=1, sh=1, vien=True):
+        if vien:
+            e = nb(m) & ~m & s.z
+            s.a[e] = s.d[e]
+        up, dn = np.zeros_like(m), np.zeros_like(m)
+        if hi:
+            up[hi:, hi:] = m[:-hi, :-hi]
+        if sh:
+            dn[:-sh, :-sh] = m[sh:, sh:]
+        s.a[m] = C(r[1])
+        if sh:
+            s.a[m & ~dn] = C(r[2])
+        if hi:
+            s.a[m & ~up & (dn if sh else m)] = C(r[0])
+        s.d[m] = C(r[3])
+        s.z |= m
 
+    def cham(s, x, y, c, trong=None):
+        """One pixel; trong = only inside this mask."""
+        if 0 <= x < FW and 0 <= y < FH and (trong is None or trong[y, x]):
+            s.a[y, x] = C(c)
+            s.z[y, x] = True
+            if trong is None and not s.d[y, x].any():
+                s.d[y, x] = C(INK)
 
-def art(gr, txt, y0, x0=0):
-    gr.art([list(l) for l in txt.strip("\n").split("\n")], y0, x0)
+    def hinh(s, q, d, trong=()):
+        """Pixels drawn elsewhere: {(x, y): colour}, d = the colour of their outline, which spares the places in trong."""
+        m = np.zeros((FH, FW), bool)
+        for x, y in q:
+            if 0 <= x < FW and 0 <= y < FH:
+                m[y, x] = True
+        e = nb(m) & ~m & s.z
+        for x, y in trong:
+            if 0 <= x < FW and 0 <= y < FH:
+                e[y, x] = False
+        s.a[e] = C(d)
+        for (x, y), c in q.items():
+            if 0 <= x < FW and 0 <= y < FH:
+                s.a[y, x] = C(c)
+        s.d[m] = C(d)
+        s.z |= m
 
-
-# ------------------------------------------------------------------ hair
-FRINGE = dict(
-    ngang=[14] * 14,
-    lech=[15, 14, 13, 13, 12, 12, 11, 11, 11, 12, 13, 14, 14, 15],
-    giua=[16, 14, 13, 12, 12, 11, 10, 10, 11, 12, 12, 13, 14, 16],
-    vuot=[13, 11, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 13],
-    re=[13, 12, 11, 10, 11, 12, 12, 12, 12, 12, 12, 12, 13, 14],
-    ngo=[15] * 14,
-    lua=[14, 13, 14, 12, 13, 14, 12, 13, 14, 12, 13, 13, 12, 14],
-    nhon=[13, 14, 12, 13, 12, 14, 12, 13, 14, 12, 13, 12, 14, 13],
-    dinh=[12, 11, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 12],
-)
-STY = dict(  # style: (front fringe, side length front, length behind, extras)
-    dai=("lech", 24, 25),
-    vai=("lech", 22, 23),
-    nam_dai=("giua", 21, 22),
-    bob=("ngang", 19, 20),
-    ngo_nu=("ngo", 19, 20),
-    tet1=("lech", 17, 19),
-    tet2=("ngang", 17, 19),
-    duoi=("lua", 16, 18),
-    bui_cao=("vuot", 14, 18),
-    bui_doi=("lech", 16, 18),
-    bui_thap=("giua", 16, 18),
-    tomboy=("lua", 16, 19),
-    van=("giua", 15, 18),
-    xoan_nu=("lech", 20, 22),
-    ngan_nam=("lua", 14, 18),
-    re=("re", 14, 18),
-    vuot=("vuot", 13, 18),
-    ngo=("ngo", 15, 18),
-    lua=("lua", 14, 18),
-    nhon=("nhon", 13, 17),
-    xu=("ngang", 13, 17),
-    dinh=("dinh", 11, 16),
-    chom=("dinh", 9, 9),
-    hoi=("dinh", 9, 9),
-)
-CAP = {7: (7, 14), 8: (5, 16), 9: (4, 17)}
-
-
-def cap(y):
-    return CAP.get(y, (3, 18))
-
-
-def curly(s):
-    return s in ("xu", "xoan_nu")
-
-
-def shade(x, y, s, d):
-    if y in (9, 10) and (x * 3 + y) % 5:
-        return "h"
-    return "k" if (x + (d == "trai")) % 4 == 0 and y > 11 else "H"
-
-
-def hair_front(gr, s, d, m=None):
-    fr, sl, bl = STY[s]
-    f = FRINGE[m if m in FRINGE else fr]
-    if s == "chom":
-        if d == "len":
-            [gr.row(y, *cap(y + 1), "C") for y in range(9, 12)]
-        art(gr, ".#HH#.\n#HhHH#\n#HHHk#\n.#HH#.", 5, 8)
-        return
-    if s == "hoi":
-        for y in range(12, 18 if d != "len" else 19):
-            if d == "len" and y > 12:
-                gr.row(y, 4, 17, "H" if y < 18 else "k")
-            if d != "len":
-                gr.row(y, 3, 4, "H")
-            if d == "xuong":
-                gr.row(y, 17, 18, "H")
-            if d == "trai":
-                gr.row(y, 13, 17, "H" if y < 17 else "k")
-                gr.p.pop((3, y), None)
-        if d == "trai":
-            for y in range(12, 18):
-                gr.put(4, y, "s")
-                gr.p.pop((3, y), None)
-        return
-    if d == "xuong":
-        for y in range(7, 26):
-            a, b = cap(y)
-            for x in range(a, b + 1):
-                i = min(13, max(0, x - 4))
-                lim = f[i] if 4 <= x <= 17 else sl
-                if x in (4, 17):
-                    lim = max(lim, sl - 1)
-                if y <= lim:
-                    gr.put(x, y, shade(x, y, s, d))
-    elif d == "len":
-        for y in range(7, bl + 1):
-            a, b = cap(y) if y < 20 else (4, 17)
-            for x in range(a, b + 1):
-                if y == bl and (x % 3 == 0) and bl > 19:
-                    continue
-                gr.put(x, y, shade(x, y, s, d) if y < bl - 1 else "k")
-    else:
-        for y in range(7, bl + 1):
-            a, b = cap(y) if y < 20 else (12, 18)
-            for x in range(a, b + 1):
-                back = x >= (13 if y > 13 else 12 if y > 12 else 10)
-                lim = bl if back else (f[max(0, min(13, int((x - 3) * 1.5)))] - 1 if x > 3 else min(13, sl - 2))
-                if y <= lim:
-                    gr.put(x, y, shade(x, y, s, d))
+    def xong(s):
+        o = np.zeros((FH, FW, 4), np.uint8)
+        o[..., :3] = s.a
+        o[s.z, 3] = 255
+        e = nb(s.z) & ~s.z
+        for dy, dx in ((1, 0), (0, 1), (0, -1), (-1, 0)):  # the outline is a dark tone of what it goes round
+            q = np.roll(s.z, (dy, dx), (0, 1)) & e
+            o[q, :3] = np.roll(s.d, (dy, dx), (0, 1))[q]
+        o[e, 3] = 255
+        return o
 
 
-def extras_behind(gr, s, d):
-    fr, sl, bl = STY[s]
-    if d == "xuong" and bl >= 20:
-        for y in range(14, bl + 1):
-            gr.row(y, 3 if bl > 21 else 3, 18, "k")
-    if s == "duoi":
-        if d == "trai":
-            art(gr, ".##..\n#HH#.\n#HHH#\n#hHH#\n.#HH#\n.#HH#\n.#Hk#\n.#Hk#\n..#k#\n..##.", 10, 17)
-        if d == "xuong":
-            art(gr, ".##.\n#HH#\n#HH#\n#Hk#\n#Hk#\n.#k#\n..#.", 9, 17)
+# ---------------------------------------------------------------- builds
+# T rows of the trunk with half its width from the front; F, B = what lies before and behind the middle from the side; L rows of leg,
+# tay = how thick an arm is, xoe = how far it stands off, co = rows of neck, cui = the head sinks forward
+N, V = "nam", "nu"
+DANG = {
+    ("thuong", N): dict(T=(3, 5, 5, 5, 5, 5, 5, 5, 5), F=(2, 3, 4, 4, 4, 4, 4, 4, 4), B=(2, 3, 4, 4, 4, 3, 3, 4, 4), L=6, tay=3, xoe=2, co=1),
+    ("thuong", V): dict(T=(2, 4, 4, 4, 3, 3, 4, 5, 5), F=(1, 3, 4, 4, 3, 3, 3, 3, 3), B=(2, 3, 3, 3, 3, 3, 4, 4, 4), L=6, tay=2, xoe=2, co=1),
+    ("cao", N): dict(T=(3, 5, 6, 6, 5, 5, 5, 5, 5, 5), F=(2, 3, 4, 4, 4, 4, 4, 4, 4, 4), B=(2, 3, 4, 4, 4, 4, 3, 3, 4, 4), L=8, tay=3, xoe=2, co=1),
+    ("cao", V): dict(T=(2, 4, 4, 4, 3, 3, 3, 4, 5, 5), F=(1, 3, 4, 4, 3, 3, 3, 3, 3, 3), B=(2, 3, 3, 3, 3, 3, 3, 4, 4, 4), L=8, tay=2, xoe=2, co=1),
+    ("gay_cao", N): dict(T=(2, 4, 4, 4, 4, 4, 4, 4, 4, 4), F=(1, 2, 3, 3, 3, 3, 3, 3, 3, 3), B=(2, 3, 3, 3, 3, 3, 3, 3, 3, 3), L=9, tay=2, xoe=2, co=2),
+    ("gay_cao", V): dict(T=(2, 3, 4, 4, 3, 3, 3, 4, 4, 4), F=(1, 2, 3, 3, 3, 2, 2, 3, 3, 3), B=(2, 3, 3, 3, 3, 3, 3, 3, 4, 4), L=9, tay=2, xoe=2, co=1),
+    ("om", N): dict(T=(2, 4, 4, 4, 4, 4, 4, 4, 4), F=(1, 2, 3, 3, 3, 3, 3, 3, 3), B=(2, 3, 3, 3, 3, 3, 3, 3, 3), L=7, tay=2, xoe=2, co=1),
+    ("om", V): dict(T=(2, 3, 4, 4, 3, 3, 3, 4, 4), F=(1, 2, 3, 3, 3, 2, 2, 3, 3), B=(2, 3, 3, 3, 3, 3, 3, 4, 4), L=6, tay=2, xoe=2, co=1),
+    ("lun", N): dict(T=(3, 5, 5, 5, 5, 5, 5), F=(2, 3, 4, 4, 4, 4, 4), B=(2, 3, 4, 4, 4, 4, 4), L=4, tay=3, xoe=1, co=0),
+    ("lun", V): dict(T=(2, 4, 4, 4, 4, 5, 5), F=(1, 3, 4, 4, 3, 3, 3), B=(2, 3, 3, 3, 3, 4, 4), L=4, tay=2, xoe=2, co=0),
+    ("map", N): dict(T=(3, 5, 6, 6, 7, 7, 7, 7, 6), F=(2, 4, 5, 6, 6, 7, 7, 6, 5), B=(3, 4, 4, 4, 4, 4, 4, 4, 4), L=5, tay=3, xoe=1, co=0),
+    ("map", V): dict(T=(3, 5, 6, 6, 6, 6, 7, 7, 7), F=(2, 4, 5, 5, 5, 5, 5, 5, 4), B=(3, 4, 4, 4, 4, 4, 5, 5, 5), L=5, tay=3, xoe=1, co=0),
+    ("beo", N): dict(T=(4, 6, 7, 8, 9, 9, 9, 9, 9, 8), F=(3, 5, 6, 7, 8, 9, 9, 9, 8, 7), B=(3, 5, 5, 5, 5, 5, 5, 5, 5, 5), L=4, tay=4, xoe=0, co=0),
+    ("beo", V): dict(T=(3, 5, 7, 7, 7, 8, 9, 9, 9, 8), F=(2, 4, 6, 7, 6, 6, 7, 7, 6, 6), B=(3, 5, 5, 5, 5, 5, 6, 6, 6, 6), L=4, tay=4, xoe=0, co=0),
+    ("lun_map", N): dict(T=(4, 6, 7, 8, 8, 8, 8, 7), F=(3, 5, 6, 7, 8, 8, 7, 6), B=(3, 5, 5, 5, 5, 5, 5, 5), L=3, tay=4, xoe=0, co=0),
+    ("lun_map", V): dict(T=(3, 5, 6, 7, 7, 8, 8, 8), F=(2, 5, 6, 6, 6, 6, 6, 6), B=(3, 4, 5, 5, 5, 6, 6, 6), L=3, tay=3, xoe=1, co=0),
+    ("luc", N): dict(T=(5, 7, 8, 8, 7, 7, 6, 6, 6, 6), F=(3, 5, 6, 6, 5, 5, 4, 4, 4, 4), B=(3, 5, 5, 5, 5, 4, 4, 4, 4, 4), L=6, tay=4, xoe=1, co=0),
+    ("luc", V): dict(T=(3, 6, 6, 6, 5, 5, 5, 5, 5), F=(2, 4, 5, 5, 4, 4, 4, 4, 4), B=(3, 4, 4, 4, 4, 4, 4, 4, 4), L=7, tay=3, xoe=2, co=1),
+    ("cong", N): dict(T=(4, 5, 5, 5, 5, 5, 5, 5), F=(3, 4, 4, 4, 4, 4, 4, 3), B=(5, 6, 6, 5, 5, 4, 4, 4), L=5, tay=2, xoe=1, co=0, cui=(-4, 2)),
+    ("cong", V): dict(T=(4, 5, 5, 5, 5, 5, 5), F=(3, 4, 4, 4, 4, 4, 3), B=(5, 6, 6, 5, 4, 4, 4), L=4, tay=2, xoe=1, co=0, cui=(-4, 2)),
+    ("be", N): dict(T=(2, 4, 4, 4, 4, 4), F=(1, 3, 3, 3, 3, 3), B=(2, 3, 3, 3, 3, 3), L=4, tay=2, xoe=1, co=0),
+    ("be_gay", N): dict(T=(2, 3, 3, 3, 3, 3), F=(1, 2, 3, 3, 3, 2), B=(2, 2, 2, 2, 2, 3), L=5, tay=2, xoe=1, co=0),
+    ("be_bu", N): dict(T=(3, 5, 5, 6, 6, 5), F=(2, 4, 5, 5, 5, 4), B=(3, 3, 4, 4, 4, 4), L=3, tay=3, xoe=0, co=0),
+    ("be_lon", N): dict(T=(2, 4, 4, 4, 4, 4, 4, 4), F=(1, 3, 3, 3, 3, 3, 3, 3), B=(2, 3, 3, 3, 3, 3, 3, 3), L=6, tay=2, xoe=2, co=0),
+    ("be_ti", N): dict(T=(3, 4, 4, 4), F=(2, 3, 4, 4), B=(2, 3, 3, 3), L=2, tay=2, xoe=1, co=0),
+}
+NGAN = ("co_tron", "soc", "yem_jean", "tap_de")  # short sleeves
+DAI = ("ao_dai", "the", "yem", "blouse")  # what hangs over the legs
 
 
-def extras_over(gr, s, d):
-    if s == "bui_cao":
-        art(gr, ".####.\n#hHHk#\n#HHkk#\n.####.", 4, 8 if d != "trai" else 9)
-    if s == "bui_doi":
-        if d == "trai":
-            art(gr, ".###.\n#hHk#\n#HHk#\n.###.", 5, 12)
-        else:
-            art(gr, ".###.\n#hHk#\n#HHk#\n.###.", 5, 3)
-            art(gr, ".###.\n#hHk#\n#HHk#\n.###.", 5, 14)
-    if s == "bui_thap":
-        if d == "trai":
-            art(gr, ".###\n#hHk#\n#HHk#\n.###", 15, 16)
-        if d == "len":
-            art(gr, ".####.\n#hHHk#\n#HHkk#\n.####.", 16, 8)
-    if s == "duoi" and d == "len":
-        art(gr, ".####.\n.#rr#.\n#hHHk#\n#HHHk#\n#HHkk#\n.#Hk#.\n.#Hk#.\n..##..", 13, 8)
-    br = "#Hh#\n#kH#\n#Hh#\n#kH#\n#Hh#\n#rR#\n.##."
-    if s == "tet1":
-        if d == "xuong":
-            art(gr, br, 19, 2)
-        if d == "trai":
-            art(gr, br, 18, 15)
-        if d == "len":
-            art(gr, br, 19, 15)
-    if s == "tet2":
-        if d == "xuong":
-            art(gr, br, 18, 1)
-            art(gr, br, 18, 17)
-        if d == "trai":
-            art(gr, br, 18, 14)
-        if d == "len":
-            art(gr, br, 19, 4)
-            art(gr, br, 19, 14)
-    if s == "van":
-        for x in range(4, 18):
-            gr.put(x, 9 if 6 < x < 15 else 10, "v")
-            gr.put(x, 10 if 6 < x < 15 else 11, "V")
-            gr.put(x, 8, "v") if 6 <= x <= 15 else None
+def dang(p):
+    k = p.get("dang", "be" if p.get("age") == "tre" else "thuong")
+    return DANG.get((k, p.get("sex", "nu"))) or DANG[k, N]
 
 
-# ------------------------------------------------------------------ hats: a b c = light, base, shade; A B = trim
-HATS = dict(
-    non="""
-..........##..........
-.........#ab#.........
-........#aabc#........
-.......#aaabbc#.......
-......#aaaabbbc#......
-.....#aaaaabbbbc#.....
-....#aaaaaabbbbbc#....
-...#aaaaaaabbbbbbc#...
-..#aaaaaaaabbbbbbbc#..
-.#dddddddddddddddddd#.
-..####################""",
-    rom="""
-.......########.......
-.....##aaaaabbb##.....
-....#aaaaaabbbbbc#....
-....#aaaaabbbbbbc#....
-....#AAAAAAAAAABB#....
-.####AAAAAAAAAABB####.
-#aaaaabbbbbbbbbbbbccc#
-.####dddddddddddddd###""",
-    taibeo="""
-.......########.......
-.....##aabbbbbc##.....
-....#aabbbbbbbbcc#....
-....#aabbbbbbbbcc#....
-...##ddddddddddddd##..
-..#aabbbbbbbbbbbbbcc#.
-..###################.""",
-    noi="""
-..........##..........
-......###bbbb###......
-....##aabbbbbbcc##....
-...#aabbbbbbbbbbcc#...
-...#abbbbbbbbbbbcc#...
-....#dddddddddddd#....
-""",
-    bep="""
-......###..###........
-.....#aaa##aaa###.....
-....#aaaaaaaaaaab#....
-....#aaaaaaaaaabb#....
-.....#aaaaaaaabb#.....
-.....#abaabaabab#.....
-.....#aaaaaaaaab#.....
-""",
-    dong="""
-......##########......
-....##bbbbbbbbbc##....
-...#aaaaaaaaaaabbc#...
-...#bbbbbbbbbbbbcc#...
-...#aaaaaaaaaaabbc#...
-....##dddddddddd##....
-""",
-    len="""
-.........#AA#.........
-.........#AB#.........
-......##abbbbc##......
-....##abbabbabbc##....
-...#aabbabbabbabcc#...
-...#AABAABAABAABAB#...
-...#AABAABAABAABAB#...
-""",
-)
-
-
-def hat(gr, h, d):
-    if h == "luoitrai":
-        art(
-            gr,
-            ".......########.......\n.....##aabbbbbc##.....\n....#aabbbbbbbbcc#....\n...#aabbbbbbbbbbcc#...\n...#abbbbbbbbbbbcc#...",
-            5,
-        )
-        if d == "xuong":
-            art(gr, "....#dddddddddddd#....\n....##############....", 10)
-        elif d == "trai":
-            art(gr, ".#dddddddd########....\n..########............", 10)
-        else:
-            art(gr, "....##############....", 10)
-    elif h == "tho":
-        art(
-            gr,
-            ".......########.......\n.....##aabbbbbc##.....\n....#aabbbbbbbbcc#....\n...#aabbbbbbbbbbcc#...\n..#dddddddddddddddd#..\n..##################..",
-            5,
-        )
-        if d != "len":
-            art(gr, ".##.\n#yy#\n#yy#\n.##.", 6, 9 if d == "xuong" else 4)
-    elif h == "bang":
-        for x in range(3, 19):
-            gr.put(x, 11, "b" if x < 15 else "c")
-            gr.put(x, 10, "a" if x < 12 else "b")
-        gr.row(10, 2, 2, "#")
-        gr.row(11, 2, 2, "#")
-        if d == "trai":
-            art(gr, "##.\nbb#\n#bb#\n.##", 10, 18)
-        if d == "len":
-            art(gr, ".####.\n#bccb#\n.#bb#.\n.#cc#.", 11, 8)
-        if d == "xuong":
-            art(gr, "##\nb#\n##", 11, 19)
-    elif h == "moqua":
-        for y in range(7, 23):
-            a, b = cap(y) if y < 20 else (5, 16) if y < 22 else (7, 14)
-            for x in range(a, b + 1):
-                inner = (
-                    d == "xuong"
-                    and 5 <= x <= 16
-                    and y >= 12 - (1 if 9 <= x <= 12 else 0) - (1 if 10 <= x <= 11 else 0)
-                    and y <= 19
-                ) or (d == "trai" and 4 <= x <= 12 and 12 <= y <= 19)
-                if not inner:
-                    gr.put(x, y, "a" if x < 6 and y < 14 else "c" if x > 15 else "b")
-    else:
-        t = HATS[h].strip("\n").split("\n")
-        y0 = {"non": 1, "rom": 4, "taibeo": 5, "noi": 5, "bep": 3, "dong": 5, "len": 4}[h]
-        gr.art([list(l) for l in t], y0)
-        if h == "non":
-            for y in range(1, 11):
-                pass
-
-
-# ------------------------------------------------------------------ clothes recolour the plain body
-def dress(gr, p, d, y0, kid):
-    a = p.get("ao", "co_tron")
-    q = gr.p
-    inn = lambda x, y: q.get((x, y)) in ("1", "2", "3")
-    mid = range(8, 14) if not kid else range(9, 13)
-    hb = 4 if kid else 6
-    for y in range(y0, y0 + hb + (5 if a in ("ao_dai", "the", "yem", "blouse") else 0)):
-        k = y - y0
-        for x in range(2, 21):
-            c = q.get((x, y))
-            if c is None:
-                continue
-            if a == "soc" and c in "123" and k % 2 == 1:
-                q[x, y] = "5" if c == "3" else "4"
-            if a == "ca_ro" and c in "123" and ((x % 3 == 0) or k == 3):
-                q[x, y] = "4"
-            if d == "xuong":
-                if a == "tap_de" and x in mid and k >= 2 and (inn(x, y) or c in "67"):
-                    q[x, y] = "4" if x < max(mid) else "5"
-                if a == "tap_de" and x in (min(mid), max(mid)) and k < 2 and inn(x, y):
-                    q[x, y] = "4"
-                if a == "gi_le" and c in "123" and x in (10, 11):
-                    q[x, y] = "w"
-                if a == "yem" and c in "123" and x in range(9, 13):
-                    q[x, y] = "4" if x < 12 else "5"
-                if a == "blouse" and c in "123" and x in (10, 11):
-                    q[x, y] = "4"
-                if (
-                    a in ("ba_ba", "so_mi", "ao_dai", "the")
-                    and x == 10 + (k > 2 and a in ("ao_dai", "the"))
-                    and k in (1, 3, 5)
-                    and inn(x, y)
-                ):
-                    q[x, y] = "y" if a in ("ba_ba", "ao_dai") else "w"
-                if a == "so_mi" and k == 0 and x in (9, 10, 11, 12) and inn(x, y):
-                    q[x, y] = "w"
-            if a == "yem_jean":
-                if c in "123" and k >= 3 and 7 <= x <= 14:
-                    q[x, y] = "6" if x < 13 else "7"
-                if c in "123" and k < 3 and x in (8, 13):
-                    q[x, y] = "6"
-            if a == "gi_le" and c in "123" and (x < 7 or x > 14 or (d == "trai" and 9 < x < 14)) and k >= 1:
-                q[x, y] = "w"
-            if a == "tap_de" and d == "trai" and c in "123" and x <= 8 and k >= 2:
-                q[x, y] = "4"
-    if p.get("khanco") or p.get("khanran"):
-        for x in range(6, 16):
-            for k in (0, 1):
-                if (x, y0 + k) in q and q[x, y0 + k] != "#":
-                    q[x, y0 + k] = ("r" if x < 12 else "R") if p.get("khanco") else ("w" if (x + k) % 2 else "K")
-        if d == "xuong":
-            for x, y in ((9, 2), (10, 2), (9, 3)):
-                q[x, y0 + y] = "r" if p.get("khanco") else "w"
-
-
-LEGC = dict(ba_ba="#4a4458", yem="#5a3a4a", ao_dai="#fff4e8", the="#fff4e8", yem_jean=None)
-
-
-def key(p):
+def mau(p):
+    """Ramps of what he wears."""
     c, c2 = p.get("c", "#7fd084"), p.get("c2", "#ffd870")
-    sk = SKIN[p.get("skin", "sang")]
-    h = HAIR[p.get("hair", "den")]
-    t = p.get("quan") or LEGC.get(p.get("ao")) or "#6a5a7a"
-    if p.get("ao") == "yem_jean":
-        t, c, c2 = c, c2, c
-    if p.get("ao") == "blouse":
+    a = p.get("ao", "co_tron")
+    q = p.get("quan") or dict(ba_ba="#4a4458", yem=mix(tone(c, -0.3), "#4a2a48", 0.45), ao_dai="#fff4e8", the="#fff4e8", tap_de="#5a6a8a", blouse="#6a7a9a", gi_le="#6a5a4a", soc="#4a5a86", ca_ro="#5a6a8c", so_mi="#6a5a5a").get(a, "#6a5a7a")
+    if a == "yem_jean":
+        q, c, c2 = c, c2, c
+    if a == "blouse":
         c2, c = c, "#f6f8fc"
-    hc = {
-        "rom": ("#ffeaa4", "#f7d684", "#d9a050"),
-        "non": ("#fff0b4", "#fbdc88", "#e2b058"),
-        "bep": ("#ffffff", "#e4e8f4", "#b8c0d4"),
-        "dong": ramp3("#46406c"),
-        "noi": ramp3("#b0405a"),
-        "luoitrai": ramp3("#4f86d8"),
-        "taibeo": ramp3("#8a9a54"),
-        "nam": ramp3("#e8b83c"),
-        "bang": ramp3("#e0463c"),
-        "tho": ramp3("#f0b43c"),
-        "moqua": ramp3("#3a3048"),
-        "len": ramp3("#e05a4c"),
-    }.get(p.get("hat"), ("#ffffff", "#ffffff", "#ffffff"))
-    ha = [x for x in p.get("hat_args", ()) if isinstance(x, str)]
-    if ha and p["hat"] not in ("non", "rom", "bep"):
-        hc = ramp3(ha[0])
-    band = ha[0] if ha and p.get("hat") == "rom" else "#9a6238"
-    trim = ha[1] if len(ha) > 1 and p.get("hat") == "len" else "#fff4e0" if p.get("hat") == "len" else band
-    kc = p.get("khanco") or "#e0463c"
-    sh = p.get("giay", "#8a5236")
-    return {
-        "1": tone(c, 0.28),
-        "2": c,
-        "3": tone(c, -0.24),
-        "4": c2,
-        "5": tone(c2, -0.22),
-        "6": t,
-        "7": tone(t, -0.24),
-        "8": sh,
-        "9": tone(sh, -0.28),
-        "s": sk[0],
-        "S": sk[1],
-        "z": sk[2],
-        "h": h[0],
-        "H": h[1],
-        "k": h[2],
-        "#": "#40283c",
-        "e": "#2f1c30",
-        "t": mix(sk[0], "#f47a80", 0.5),
-        "m": "#c84a50",
-        "a": hc[0],
-        "b": hc[1],
-        "c": hc[2],
-        "d": tone(hc[2], -0.12),
-        "A": trim,
-        "B": tone(trim, -0.22),
-        "r": kc,
-        "R": tone(kc, -0.26),
-        "w": "#ffffff",
-        "W": "#e8dcd0",
-        "K": "#4a4058",
-        "y": "#ffe070",
-        "v": "#8a62ac",
-        "V": "#5a3a78",
-        "g": "#c8ecff",
-        "q": "#4a3a58",
-        "C": mix(h[1], sk[1], 0.5),
-        "G": "#8a5a34",
-    }
+    if a == "gi_le":
+        c, c2 = "#fbf4ea", c
+    return dict(ao=ramp(c), hai=ramp(c2), quan=ramp(q), giay=ramp(p.get("giay", "#8a5236")))
 
 
-def ramp3(c):
-    return tone(c, 0.32), c, tone(c, -0.26)
+# ---------------------------------------------------------------- poses: hands and feet, from the front and from the side
 
 
-# build -> columns added to the trunk (front, side), rows added to legs and trunk
-THAN = dict(
-    thuong=(0, 0, 0, 0),
-    map=(2, 2, 0, 0),
-    beo=(4, 3, 0, 0),
-    om=(-2, 0, 0, 0),
-    cao=(0, 0, 2, 1),
-    gay_cao=(-2, 0, 2, 1),
-    lun=(0, 0, -1, -1),
-    lun_map=(3, 2, -1, -1),
-    cong=(0, 0, 0, -1),
-    luc=(2, 1, 0, 1),
-    be=(0, 0, 0, 0),
-    be_bu=(2, 2, 0, 0),
-    be_gay=(0, 0, 0, 0),
-    be_lon=(0, 0, 1, 1),
-    be_ti=(0, 0, -1, -1),  # a child of two
-)
-RONG = dict(map=2, bu=2, be_bu=2, le=2, tron=0)  # heads that are drawn wider
-CAO_DAU = ("dai", "hop", "mom", "tran")  # heads that are drawn one row longer
+def tay_truoc(g, f):
+    """Both arms from the front as points from the shoulder: (left on the picture, right on the picture)."""
+    T = g["T"]
+    n = len(T)
+    l = n - 2 + (n > 6)
+    x = g["xoe"]
+    be = lambda i: max(0, T[i] - T[1] - 1)  # a belly pushes them aside
+    a = [(0, 0), (-x * 0.6 - be(n // 2), l * 0.5), (-x - be(n - 2), l)]
+    if f == 1:
+        return [(0, 0), (-x - be(n // 2), l * 0.45), (-x + 1 - be(n - 2), l - 2)], [(0, 0), (x + 0.6 + be(n // 2), l * 0.5), (x + 1 + be(n - 2), l - 1)]
+    if f == 3:  # up in the air
+        return [(0, 0), (-3, -3), (-3, -9)], [(0, 0), (3, -3), (3, -9)]
+    if f == 4:  # before the chest
+        return [(0, 0), (-1, l * 0.5), (4, l * 0.62)], [(0, 0), (1, l * 0.5), (-4, l * 0.62)]
+    if f == 5:
+        return [(0, 0), (-2, l * 0.5), (0, l)], [(0, 0), (2, l * 0.5), (0, l)]
+    if f in (6, 8):
+        return [(0, 0), (-1, l * 0.5), (0, l - 1)], [(0, 0), (1, l * 0.5), (0, l - 1)]
+    if f == 7:
+        return a, [(0, 0), (4, -1), (1, -7)]
+    return a, [(-u, v) for u, v in a]
 
 
-def them_cot(q, at, n):
-    """n > 0 repeats column `at`, n < 0 drops columns next to it; the figure stays centred."""
-    o = {}
-    h = abs(n) // 2
-    for (x, y), c in q.items():
-        if n >= 0:
-            if x <= at:
-                o[x - h, y] = c
-            if x == at:
-                [o.__setitem__((x - h + i, y), c) for i in range(1, n + 1)]
-            if x > at:
-                o[x - h + n, y] = c
-        else:
-            if x <= at - h:
-                o[x + h, y] = c
-            if x > at - h - n:
-                o[x + n + h, y] = c
-    return o
+def tay_ngang(g, f):
+    """(near arm, far arm) from the side."""
+    n = len(g["T"])
+    l = n - 2 + (n > 6)
+    if f == 1:
+        return [(0, 0), (-1, l * 0.5), (-4, l - 1)], [(0, 0), (2, l * 0.5), (4, l - 2)]
+    if f == 2:
+        return [(0, 0), (2, l * 0.5), (4, l - 2)], [(0, 0), (-1, l * 0.5), (-4, l - 1)]
+    if f == 3:
+        return [(0, 0), (-3, -3), (-4, -9)], [(0, 0), (-1, -4), (-1, -10)]
+    if f == 4:
+        return [(0, 0), (-3, l * 0.4), (-7, l * 0.4)], [(0, 0), (-3, l * 0.3), (-7, l * 0.25)]
+    if f == 5:
+        return [(-1, 0), (-2, l * 0.5), (-4, l)], [(-2, 0), (-4, l * 0.5), (-5, l)]
+    if f in (6, 8):
+        return [(0, 0), (-1, l * 0.5), (-3, l - 1)], [(0, 0), (-2, l * 0.5), (-4, l - 1)]
+    if f == 7:
+        return [(0, 0), (-4, -2), (-3, -8)], [(0, 0), (1, l * 0.5), (0, l)]
+    return [(0, 0), (0.6, l * 0.5), (-0.6, l)], None
 
 
-def them_hang(q, at, n):
-    """Rows above stay glued to the rows below: the feet never move."""
-    o = {}
-    for (x, y), c in q.items():
-        if n >= 0:
-            if y > at:
-                o[x, y] = c
-            if y == at:
-                [o.__setitem__((x, y - i), c) for i in range(0, n + 1)]
-            if y < at:
-                o[x, y - n] = c
-        elif y > at:
-            o[x, y] = c
-        elif y <= at + n:
-            o[x, y - n] = c
-    return o
+def canh_tay(t, p, g, M, S, x, y, pts, w, toi=False):
+    """An arm: skin all the way, the sleeve over it."""
+    r = tuple(mix(c, "#4a2a50", 0.18) for c in S) if toi else S
+    ao = tuple(mix(c, "#4a2a50", 0.18) for c in M["ao"]) if toi else M["ao"]
+    P = [(x + u, y + v) for u, v in pts]
+    a = p.get("ao", "co_tron")
+    (x0, y0), (x1, y1), (x2, y2) = P
+    nho = max(2, w - 1)  # a forearm is thinner than what is above it
+    if a in NGAN:
+        q = [P[0], (x0 + (x1 - x0) * 0.72, y0 + (y1 - y0) * 0.72)]
+        t.mieng(t.cho(P, w) if w < 3 else t.cho(P[:2], w) | t.cho(P[1:], nho), r, 1, 1)
+    else:
+        q = [P[0], P[1], (x1 + (x2 - x1) * 0.6, y1 + (y2 - y1) * 0.6)]
+    ban = 3 if w > 2 else 2
+    t.mieng(t.cho([(x2, y2 - 0.5), (x2, y2 + 0.5)], ban) if w > 2 else t.cho([(x2, y2), (x2, y2)], 2), r, 1, 1, a not in NGAN)
+    m = t.cho(q, w) if len(q) < 3 or w < 3 else t.cho(q[:2], w) | t.cho(q[1:], max(nho, 3))
+    t.mieng(m, ao, 1, 1)
+    if a == "soc":
+        for Y in range(int(y0) - 1, FH, 2):
+            for X in range(FW):
+                if m[min(FH - 1, max(0, Y)), X]:
+                    t.cham(X, Y, M["hai"][1], m)
+    if a == "ca_ro":
+        for Y, X in zip(*np.where(m)):
+            if X % 3 == 0 or Y % 3 == 0:
+                t.cham(X, Y, M["hai"][1], m)
+    return m
 
 
-NHO = dict(  # the little folk, 14 x 18: from the front, from behind, from the side
-    xuong="""
-....######....
-..##aaabbb##..
-.#aawwabbbbc#.
-#aaawwabbwwbc#
-#aabbbbbbwwbc#
-#abwwbbbbbbcc#
-.############.
-...#ssssss#...
-...#sesses#...
-...#sesses#...
-...#tsssst#...
-....#smms#....
-...#112223#...
-..#s122223s#..
-...#122223#...
-...#66##77#...
-...#88##89#...
-....##..##....""",
-    len="""
-....######....
-..##aaabbb##..
-.#aabbbwwbbc#.
-#aabwwbwwbbbc#
-#aabwwbbbbwwc#
-#abbbbbbbbwwc#
-.############.
-...#HHHHHH#...
-...#HHHHHk#...
-...#HHHHHk#...
-...#sHHHks#...
-....#ssss#....
-...#112223#...
-..#s122223s#..
-...#122223#...
-...#66##77#...
-...#88##89#...
-....##..##....""",
-    trai="""
-....######....
-..##aaabbb##..
-.#aawwabbbbc#.
-#aaawwabbwwbc#
-#aabbbbbbwwbc#
-#abwwbbbbbbcc#
-.############.
-...#sssHHH#...
-...#esesHH#...
-...#esesHk#...
-..#stssssk#...
-...#mssss#....
-....#12223#...
-....#1ss23#...
-....#12223#...
-....#6677#....
-....#8889#....
-.....####.....""",
-)
-
-
-def nho(p, d, f):
-    """One of the little folk, on the same canvas as the big ones."""
-    r = [list(l) for l in NHO[d].strip("\n").split("\n")]
-    if p.get("rau") and d != "len":
-        for y, x0, x1 in ((10, 4, 9), (11, 4, 9)) if d == "xuong" else ((10, 3, 7), (11, 4, 7)):
-            for x in range(x0, x1 + 1):
-                if r[y][x] in "st" or y == 11 and r[y][x] in "s":
-                    r[y][x] = "H"
-        if p["rau"] in ("dai", "quai") and d == "xuong":
-            r[12][5:9] = "HHHH"
-            r[13][6:8] = "HH" if p["rau"] == "dai" else r[13][6:8]
-    if p.get("kinh") and d == "xuong":
-        for x in (4, 6, 7, 9):
-            r[8][x] = "q"
-    if p.get("net") in ("ngu", "diu", "cuoi_lon") and d != "len":  # eyes shut: asleep, or laughing
-        for x in range(14):
-            if r[8][x] == "e":
-                r[8][x] = "s"
-    if p.get("sex") == "nu" and d == "xuong":  # hair on both sides of the face
-        for y in (7, 8, 9):
-            r[y][4], r[y][9] = ("H", "k") if r[y][4] != "e" else (r[y][4], r[y][9])
-    im = np.zeros((FH, FW, 4), np.uint8)
-    k = dict(key(p), w=p["hat_args"][1])
-    up = 1 if f else 0
-    for y, l in enumerate(r):
-        for x, c in enumerate(l):
-            Y = y + FH - 19 - (up if y < 15 else 0)
-            if f and y >= 15 and d != "trai":  # one foot off the ground
-                left = x < 7
-                if left == (f == 1):
-                    Y -= 1
-            X = x + 8 + (1 if f and d == "trai" and y >= 16 and (x > 6) == (f == 1) else 0)
-            if c in k:
-                im[Y, X, :3] = C(k[c])
-                im[Y, X, 3] = 255
-    return im
-
-
-def frame(p, d, f):
+def frame(p, d, f, mood=None):
     if p.get("hat") == "nam":
         return nho(p, d, f)
-    kid = p.get("age") == "tre"
-    robe = p.get("ao") in ("ao_dai", "the", "yem") or p.get("vay")
-    gr = Grid()
-    s = p.get("toc", "dai" if p.get("sex", "nu") == "nu" else "ngan_nam")
+    guong = f == 2 and d != "trai"  # from the front the second step is the mirror of the first
+    if guong:
+        f = 1
+    g, M = dang(p), mau(p)
+    T, L = g["T"], g["L"]
+    sk = [mix(c, *dau.DA[mood]) if p.get("toi") and mood in ("xanh", "choang") else c for c in SKIN[p.get("skin", "sang")]]
+    S = (sk[0], sk[0], sk[1], mix(sk[2], INK, 0.25))
+    a = p.get("ao", "co_tron")
+    t = Tranh()
+    ngang = d == "trai"
     bob = 1 if f in (1, 2, 4) else 0
-    hy = 5 if kid else 0
-    H_ = Grid()
-    if p.get("hat") != "moqua":
-        extras_behind(H_, s, d)
-    top, leg = {("trai", 0): (S_TOP, S_LEG), ("trai", 1): (S_TOP1, S_LEG1), ("trai", 2): (S_TOP2, S_LEG1)}.get(
-        (d, f), ((F_TOP, F_LEG), (F_TOP1, F_LEG1), (F_TOP1, F_LEG1))[min(f, 2)]
-    )
-    if f == 3:
-        top, leg = (S_TOP3 if d == "trai" else F_TOP3), (S_LEG if d == "trai" else F_LEG)
-    if f == 4:
-        top, leg = {"trai": S_TOP4, "len": B_TOP4}.get(d, F_TOP4), (S_LEG1 if d == "trai" else F_LEG)
-    if robe and not kid and f < 3:
-        leg = {("trai", 0): S_ROBE, ("trai", 1): S_ROBE1, ("trai", 2): S_ROBE1}.get(
-            (d, f), (F_ROBE, F_ROBE1, F_ROBE1)[min(f, 2)]
-        )
-    if kid:
-        top, leg = {
-            ("trai", 0): (KS_TOP, KS_LEG),
-            ("trai", 1): (KS_TOP1, KS_LEG1),
-            ("trai", 2): (KS_TOP1, KS_LEG1),
-        }.get((d, f), ((K_TOP, K_LEG), (K_TOP1, K_LEG1), (K_TOP1, K_LEG1))[min(f, 2)])
-    n = 4 if kid else 6
-    y_leg = 33 - n
-    y_top = y_leg - n
-    B_ = Grid()
-    B_.art(leg, y_leg)
-    B_.art(top, y_top)
-    dress(B_, p, d, y_top, kid)
-    if p.get("ao") == "ba_ba" and not kid:
-        for x in range(7, 15):
-            if B_.p.get((x, y_leg)) in ("6", "7"):
-                B_.p[x, y_leg] = "2" if x < 13 else "3"
-    if p.get("ao") in ("blouse", "tap_de") and not kid:
-        for y in (y_leg, y_leg + 1, y_leg + 2 if p["ao"] == "blouse" else y_leg):
-            for x in range(7, 15):
-                if B_.p.get((x, y)) in ("6", "7"):
-                    if p["ao"] == "blouse":
-                        B_.p[x, y] = ("2" if x < 13 else "3") if x not in (10, 11) or d != "xuong" else B_.p[x, y]
-                    elif d == "xuong" and 8 <= x <= 13:
-                        B_.p[x, y] = "4" if x < 13 else "5"
-    dang = p.get("dang", "be" if kid else "thuong")
-    wf, ws, dl, dt = THAN[dang]
-    nw = ws if d == "trai" else wf
-    if nw:
-        B_.p = them_cot(B_.p, 10, nw)
-    if dl:
-        B_.p = them_hang(B_.p, y_leg + 1, dl)
-    if dt:
-        B_.p = them_hang(B_.p, y_leg - dl - 2, dt)
-    if dang == "cong":  # bent back and a stick
-        if d == "trai":
-            for y, (a, b) in enumerate(((14, 16), (13, 17), (13, 17), (13, 16))):
-                [B_.put(x, y_top + 1 + y, "#" if x == b or y in (0, 3) and x > 13 else "3") for x in range(a, b + 1)]
-        sx = {"xuong": 3, "len": 18, "trai": 2}[d]
-        for y in range(y_top + 3, 32):
-            B_.put(sx, y, "G")
-        B_.put(sx + (1 if d != "len" else -1), y_top + 3, "G")
-    up = dl + dt - (1 if dang == "cong" else 0)
-    # head
-    M = Grid()
-    if d == "len":
-        for y in range(9, 21):
-            M.row(y, *hm(y), "s" if s in ("hoi", "chom") else "H")
-        if s not in ("dai", "vai", "bob", "ngo_nu", "nam_dai", "xoan_nu"):
-            [M.put(x, y, "S") for x in (3, 18) for y in (15, 16)]
-        M.row(20, 8, 13, "S")
+    ha = {5: 3, 6: L - 1, 8: L}.get(f, 0)  # how far the trunk sinks
+    hong = DAT - 1 - L + ha  # first row of the legs
+    vai = hong - len(T) - bob * 0  # first row of the trunk
+    dy = -bob  # head and trunk rise while a foot is in the air
+    than = {}
+    for i, h in enumerate(T):
+        y = vai + i + (dy if i < len(T) - 2 else 0)
+        than[y] = (15 - g["F"][i], 14 + g["B"][i]) if ngang else (15 - h, 14 + h)
+        if dy and i == len(T) - 3:
+            than[y + 1] = than[y]
+    y0 = vai + dy
+    vay = a in ("yem",) or p.get("vay")
+    hb = T[-1]
+    # ---- the head sits on the trunk; what hangs behind it comes first
+    cx, cy = g.get("cui", (0, 0))
+    hx = (cx if ngang else 0) + (-3 if f == 5 and ngang else 0)
+    cam = y0 - g["co"] + cy + (2 if f == 5 else 0)  # the row of the chin
+    D = dau.ve(p, d, mood)
+    ox, oy = 9 + hx, cam - D["R"]
+    at = lambda q: {(x + ox, y + oy): c for (x, y), c in q.items()}
+    if D["sau"] and d != "len":
+        t.hinh(at(D["sau"]), D["vien_toc"])
+    if g["co"] or d == "len":
+        w = 2 if g["tay"] < 3 else 3
+        t.mieng(t.m({y: (15 - w + hx // 2, 14 + w + hx // 2) for y in range(cam - 1, y0 + 2)}), (S[2], S[2], S[2], S[3]), 0, 0)
+    sy = y0 + 2
+    w = g["tay"]
+    if ngang:
+        near, far = tay_ngang(g, f)
+        sx = 14.5 + (g["B"][2] - g["F"][2]) * 0.2
+        if far:
+            canh_tay(t, p, g, M, S, sx, sy, far, w, True)
+    chan(t, p, g, M, S, d, f, hong, hb, vay)
+    ao_than(t, p, g, M, S, d, f, than, y0, hong, hb, vay)
+    if ngang:
+        if f not in (3, 7):
+            canh_tay(t, p, g, M, S, sx, sy, near, w)
     else:
-        for y in range(9, 22):
-            M.row(y, *hm(y), "s")
-        L = [(15, "S"), (16, "S"), (17, "S"), (18, "S")]
-        for y in range(13, 20):
-            M.put(17, y, "S") if d == "xuong" else M.put(12, y, "S")
-        for x in range(5, 17):
-            M.put(x, 12, "S")
-        if d == "xuong":
-            M.put(3, 15, "s")
-            M.put(3, 16, "s")
-            M.put(18, 15, "S")
-            M.put(18, 16, "S")
-        ex = (7, 13) if d == "xuong" else (5, 10)
-        net = p.get("net", "vui")
-        ek = (
-            "to"
-            if p.get("mat", "to") in ("to", "to_xech", "to_cup", "to_tron", "be", "nam", "loi", "tron", "phuong")
-            and net not in ("ngu", "kenh", "say", "met")
-            else "nho"
-        )
-        smile = net in ("tuoi", "cuoi_lon", "diu")
-        for i, x in enumerate(ex):
-            if smile:
-                M.put(x, 16, "e")
-                M.put(x + 1, 16, "e")
-                M.put(x - 1, 17, "e") if i == 0 or True else None
-                M.put(x + 2, 17, "e")
-            elif ek in ("nho", "cham"):
-                M.put(x + (1 if i == 0 else 0), 16, "e")
-                M.put(x + (1 if i == 0 else 0), 17, "e")
-            else:
-                [M.put(x + u, y, "e") for u in (0, 1) for y in (15, 16, 17)]
-        bl = (5, 6, 15, 16) if d == "xuong" else (4, 5, 11, 12)
-        for x in bl:
-            M.put(x, 18, "t")
-        mx = 10 if d == "xuong" else 7
-        M.put(mx, 19, "m")
-        M.put(mx + 1, 19, "m") if p.get("sex", "nu") == "nu" and not kid else None
-        if p.get("mieng") in ("toe", "khenh", "sun", "vang", "ho", "mom_cuoi") or net in ("tuoi", "cuoi_lon", "khoe"):
-            M.put(mx, 19, "m")
-            M.put(mx + 1, 19, "m")
-            M.put(mx, 18, "w")
-            M.put(mx + 1, 18, "w")
-        nz = p.get("mui", "cham")
-        if nz in ("to", "cu", "do", "tet", "khoam", "dai"):
-            nx = mx if d == "xuong" else 3
-            c_ = "r" if nz == "do" else "z"
-            M.put(nx, 17, c_)
-            M.put(nx + 1, 17, c_) if d == "xuong" else M.put(3, 18, c_) if nz in ("khoam", "dai") else None
-        if p.get("may") in ("ram", "noi", "xech", "beo") and not smile:
-            for i, x in enumerate(ex):
-                M.put(x, 13 if ek == "to" else 14, "k")
-                M.put(x + 1, 13 if ek == "to" else 14, "k")
-        if p.get("may") == "dai":
-            for i, x in enumerate(ex):
-                M.put(x, 14, "h")
-                M.put(x + 1, 14, "h")
-        if p.get("chot") and d != "len":
-            M.put(ex[0], 15, "q")
-            M.put(ex[0] + 1, 15, "q")
-            M.put(ex[0], 16, "q")
-            M.put(ex[0] + 1, 16, "q")
-            [M.put(x, 14, "q") for x in range(5, 17 if d == "xuong" else 13)]
-        if net == "say":
-            [M.put(x, 17, "t") for x in range(5, 16)] if d == "xuong" else None
-        rk = p.get("rau")
-        rc = "H"
-        if rk in ("quai",):
-            for y in (18, 19, 20, 21):
-                for x in range(hm(y)[0], (hm(y)[1] if d == "xuong" else 13) + 1):
-                    if y > 18 or x < hm(y)[0] + 2 or x > (hm(y)[1] if d == "xuong" else 13) - 2:
-                        M.put(x, y, "H")
-            M.put(mx, 19, "m")
-            M.put(mx + 1, 19, "m")
-        if rk == "dai":
-            for y in range(18, 26):
-                a, b = (6, 15) if y < 21 else (7, 14) if y < 23 else (8, 13) if y < 25 else (9, 12)
-                o_ = 0 if d == "xuong" else -2
-                M.row(y, a + o_, b + o_, "H" if y < 24 else "k")
-        if rk in ("mep", "ghi_dong", "ca_tre"):
-            M.row(18, mx - (2 if rk != "mep" else 1), mx + (3 if rk != "mep" else 2), "H")
-        if rk == "ca_tre":
-            M.put(mx - 2, 19, "H")
-            M.put(mx + 3, 19, "H")
-            M.put(mx - 2, 20, "H")
-            M.put(mx + 3, 20, "H")
-        if rk == "chom_cam":
-            M.put(mx, 21, "H")
-            M.put(mx + 1, 21, "H")
-        if rk == "de":
-            M.row(18, mx - 1, mx + 2, "H")
-            M.row(21, mx, mx + 1, "H")
-            M.row(22, mx, mx + 1, "H")
-        if p.get("kinh") == "ram":
-            for x in ex:
-                [M.put(x + u, y, "q") for u in (-1, 0, 1, 2) for y in (15, 16)]
-        elif p.get("kinh") and p["kinh"] != "mot":
-            for x in ex:
-                [M.put(x + u, y, "w") for u in (-1, 2) for y in (15, 16, 17)]
-                [M.put(x + u, 14, "q") for u in (-1, 0, 1, 2)]
-                [M.put(x + u, 18, "q") for u in (0, 1)]
-            M.put(ex[0] + 3, 15, "q")
-            M.put(ex[0] + 4, 15, "q") if d == "xuong" else None
-    if p.get("hat") != "moqua":
-        hair_front(M, s, d, p.get("mai"))
-    if s in ("chom", "dinh"):
-        for (x, y), c in list(M.p.items()):
-            if s == "chom" and c in "Hhk" and y > 9:
-                M.p[x, y] = "C"
-    hw = RONG.get(p.get("dau"), 0)
-    X = Grid()
-    if p.get("hat") != "moqua":
-        extras_over(X, s, d)
-    if p.get("hat"):
-        hat(X, p["hat"], d)
-    if p.get("hoa") and d != "len":
-        art(X, ".w.\nwyw\n.w.", 10, 15 if d == "xuong" else 12)
-    if p.get("cai") == "sen":  # a wreath of water lilies
-        for x in range(4, 18, 3):
-            y = 9 if 6 < x < 15 else 10
-            art(X, "wtw\nwyw", y, x - 1)
-    if hw:  # a wide head opens in the middle, hat and buns with it
-        for G_ in (M, X, H_):
-            G_.p = them_cot(G_.p, 10 if d != "trai" else 13, hw)
-    # outline of the head group
-    pts = set(M.p)
-    O = Grid()
-    for x, y in pts:
-        for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if (a, b) not in pts:
-                O.put(a, b, "#")
-    # compose; the head bobs one pixel while stepping
-    out = {}
-    dyh = hy + bob - up
-    dxh = -2 if dang == "cong" and d == "trai" else 0
-    bh = {(x + dxh, y + dyh): c for (x, y), c in H_.p.items()}
-    pb = set(bh)
-    for x, y in pb:
-        for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if (a, b) not in pb:
-                out[a, b] = "#"
-    out.update(bh)
-    out.update(B_.p)
-    for G_ in (O, M, X):
-        out.update({(x + dxh, y + dyh): c for (x, y), c in G_.p.items()})
-    if f == 3:
-        ar = Grid()
-        if d == "trai":
-            art(ar, TAY_NGANG, 14, 0)
+        l, r = tay_truoc(g, f)
+        k = 15 - T[1] - w / 2 + 0.5 + (w > 3), 14 + T[1] + w / 2 + 0.5 - (w > 3)
+        if d == "len" and f == 4:
+            l, r = [(u * 0.3, v) for u, v in l], [(u * 0.3, v) for u, v in r]
+        if f != 3 and f != 7:
+            canh_tay(t, p, g, M, S, k[0], sy, l, w)
+            canh_tay(t, p, g, M, S, k[1], sy, r, w)
+    if D["sau"] and d == "len":
+        t.hinh(at(D["sau"]), D["vien_toc"])
+    t.hinh(at(D["mat"]), D["vien_da"])
+    if D["toc"]:  # no line between a face and the hair over it
+        q = {k: c for k, c in at(D["toc"]).items()}
+        t.hinh(q, D["vien_toc"], trong=set(at(D["mat"])))
+    if D["tren"]:
+        t.hinh(at(D["tren"]), D["vien_mu"])
+    if ngang and f in (3, 7):  # a raised arm passes before the head
+        canh_tay(t, p, g, M, S, sx, sy, near, w)
+    if not ngang and f in (3, 7):
+        l, r = tay_truoc(g, f)
+        k = 15 - T[1] - w / 2 + 0.5 + (w > 3), 14 + T[1] + w / 2 + 0.5 - (w > 3)
+        canh_tay(t, p, g, M, S, k[0], sy, l, w)
+        canh_tay(t, p, g, M, S, k[1], sy, r, w)
+    if p.get("dang") == "cong":  # a stick
+        x = 8 if ngang else 15 - T[1] - w - g["xoe"] - 1
+        for y in range(DAT - 13, DAT + 1):
+            t.cham(x, y, "#a8743c" if y % 5 else "#8a5a34")
+        t.cham(x + 1, DAT - 13, "#a8743c")
+    o = t.xong()
+    return o[:, ::-1] if guong else o
+
+
+def chan(t, p, g, M, S, d, f, hong, hb, vay):
+    """Legs and shoes."""
+    L, q, gi = g["L"], M["quan"], M["giay"]
+    y1 = DAT - 2  # last row of the trousers
+    toi = tuple(mix(c, "#3a2048", 0.25) for c in q)
+    if d == "trai":
+        F, B = g["F"][-1], g["B"][-1]
+        w = max(3, min(5, (F + B) // 2 + 1))
+        mid = 14.5 + (B - F) / 2
+        if f in (1, 2):
+            u = 4 if L > 3 else 2
+            for s_, r in ((-1 if f == 1 else 1, toi), (1 if f == 1 else -1, q)):
+                x = mid + s_ * u
+                t.mieng(t.cho([(mid, hong), (mid + s_ * u * 0.45, hong + L * 0.5), (x, y1 - (s_ > 0))], w), r, 1, 1)
+                k = int(round(x - w / 2))
+                giay(t, k - 2, DAT - 1 - (s_ > 0), w + 1, gi, s_ > 0)
+        elif f == 6:
+            t.mieng(t.m({y: (15 - F - 1, 14 + B + 4) for y in range(DAT - 3, DAT)}), q)
+            giay(t, 14 + B + 3, DAT - 2, 4, gi, False)
+        elif f == 8:
+            t.mieng(t.m({y: (15 - F - 6, 14 + B) for y in range(DAT - 3, DAT)}), q)
+            giay(t, 15 - F - 8, DAT - 4, 3, gi, False)
         else:
-            art(ar, TAY, 14, 0)
-            art(ar, TAY, 14, 18)
-            [ar.put(21 - x, y, c) for (x, y), c in list(ar.p.items()) if x < 4]
-        out.update(ar.p) if d != "len" else [out.setdefault(k_, c) for k_, c in ar.p.items()]
-    if f == 2 and d != "trai":
-        out = {(21 - x, y): c for (x, y), c in out.items()}
-    im = np.zeros((FH, FW, 4), np.uint8)
-    k = key(p)
-    for (x, y), c in out.items():
-        X_, Y_ = x + OX, y + OY - 1
-        if 0 <= X_ < FW and 0 <= Y_ < FH and c in k:
-            im[Y_, X_, :3] = C(k[c])
-            im[Y_, X_, 3] = 255
-    return im
+            x = int(round(mid - w / 2))
+            t.mieng(t.m({y: (x - 1, x + w - 2) for y in range(hong, y1 + 1)}), toi, 0, 0)
+            giay(t, x - 3, DAT - 1, w + 1, gi, False)
+            t.mieng(t.m({y: (min(15 - F, x) if y < hong + 2 else x, max(14 + B, x + w) if y < hong + 2 else x + w) for y in range(hong - 1, y1 + 1)}), q)
+            giay(t, x - 2, DAT - 1, w + 2, gi, False)
+        return
+    w = max(3, hb - 1)
+    xl, xr = 15 - hb, 14 + hb - w + 1
+    if f in (6, 8):
+        m = {DAT - 2 + i: (15 - hb - 2 + (i == 0), 14 + hb + 2 - (i == 0)) for i in range(3)}
+        t.mieng(t.m(m), q)
+        if f == 8:
+            giay(t, 15 - hb - 1, DAT - 1, 4, gi, False)
+            giay(t, 14 + hb - 2, DAT - 1, 4, gi, False)
+        return
+    if f == 5:
+        for x, s_ in ((xl - 1, -1), (xr + 1, 1)):
+            t.mieng(t.m({y: (x, x + w - 1) for y in range(hong, y1 + 1)}), q)
+            giay(t, x - (s_ < 0), DAT - 1, w + 1, gi, False)
+        t.mieng(t.m({y: (15 - hb, 14 + hb) for y in range(hong - 1, hong + 1)}), q, 1, 1, False)
+        return
+    len_ = 2 if f == 1 else 0  # the left foot on the picture is in the air
+    for x, n, s_ in ((xl, len_, -1), (xr, 0, 1)):
+        giay(t, x - (s_ < 0), DAT - 1 - n, w + 1, gi, False)
+        t.mieng(t.m({y: (x, x + w - 1) for y in range(hong, y1 + 1 - n)}), q)
+    t.mieng(t.m({y: (15 - hb, 14 + hb) for y in range(hong - 1, hong + (2 if L > 3 else 1))}), q, 1, 1, False)
 
 
-def sheet(p):
-    return {(d, f): frame(p, d, f) for d in ("xuong", "len", "trai") for f in range(3)}
+def giay(t, x, y, w, r, got):
+    """A shoe two rows high; got = only its toe is on the ground."""
+    t.mieng(t.m({y: (x + 1, x + w - 1), y + 1: (x, x + w - 1)}), r, 1, 1)
+
+
+def ao_than(t, p, g, M, S, d, f, than, y0, hong, hb, vay):
+    """What covers the trunk, with the marks that tell one garment from another."""
+    a = p.get("ao", "co_tron")
+    ngang, truoc = d == "trai", d == "xuong"
+    A, H, Q = M["ao"], M["hai"], M["quan"]
+    n, L = len(g["T"]), g["L"]
+    than = dict(than)
+    lac = {1: -1}.get(f, 0)  # a hem swings
+    duoi = {}
+    if f < 5 and (a in DAI or vay):
+        dai_ = {"ao_dai": L - 1, "the": L - 2, "blouse": max(2, L - 3), "yem": L}.get(a, L)
+        for i in range(dai_):
+            y = hong + i
+            k = min(2, (i + 1) // 2) - (i == dai_ - 1) if vay else min(1, (i + 1) // 2)
+            duoi[y] = (15 - g["F"][-1] - k + (lac if i > 1 else 0), 14 + g["B"][-1] + k + (lac if i > 1 else 0)) if ngang else (15 - hb - k + (lac if i > 1 else 0), 14 + hb + k + (lac if i > 1 else 0))
+    if vay:
+        m = t.m({**{y: than[y] for y in sorted(than)[-3:]}, **duoi})
+        t.mieng(m, Q, 1, 2)
+        for i, x in enumerate(range(10, 21, 3)):  # folds, and a hem of another colour
+            for y in sorted(duoi)[1 + i % 2 :]:
+                t.cham(x + (y - hong) // 3 * (1 if x > 14 else -1), y, Q[2] if i % 2 else Q[0], m)
+        y = max(duoi)
+        for x in range(FW):
+            t.cham(x, y - 1, H[2] if x % 2 else H[1], m) if m[y - 1, x] else None
+        m = t.m({y: v for y, v in than.items() if y < hong - 1})
+    else:
+        m = t.m({**than, **duoi})
+    t.mieng(m, A, 1, 2)
+    ys = sorted(than)
+    mid = 14.5
+    px = lambda x, y, c: t.cham(x, y, c, m)
+    if a == "soc":
+        for i, y in enumerate(ys):
+            if i % 2:
+                for x in range(FW):
+                    if m[y, x]:
+                        px(x, y, H[2] if x > than[y][1] - 2 else H[1])
+    if a == "ca_ro":
+        for y in ys:
+            for x in range(FW):
+                if m[y, x] and (x % 3 == 0 or y % 3 == 0):
+                    px(x, y, H[2] if x > than[y][1] - 2 else H[1] if (x % 3 or y % 3) else H[3])
+    if a in ("co_tron", "soc", "ca_ro", "tap_de") and truoc:  # a round neck
+        for x in (13, 14, 15, 16):
+            px(x, y0 + 1, S[1])
+        for x in (13, 16):
+            px(x, y0 + 1, S[2])
+    if a == "so_mi":
+        if truoc:
+            for x, y in ((13, 1), (12, 2), (16, 1), (17, 2)):
+                px(x, y0 + y, A[0])
+            for x, y in ((14, 1), (15, 1)):
+                px(x, y0 + y, S[2])
+            for y in range(y0 + 2, hong):
+                px(15, y, A[3] if (y - y0) % 3 == 0 else A[2])
+        for x in range(FW):  # a belt
+            if m[hong - 1, x]:
+                px(x, hong - 1, "#5a3a34")
+        if truoc:
+            px(14, hong - 1, "#ffd870"), px(15, hong - 1, "#ffd870")
+    if a == "ba_ba":
+        if truoc:
+            for x, y in ((14, 1), (15, 1), (14, 2)):
+                px(x, y0 + y, S[1] if y == 1 else S[2])
+            for y in range(y0 + 3, hong):
+                px(14, y, A[2])
+                if (y - y0) % 2:
+                    px(14, y, H[1])
+            for x in (11, 12, 17, 18):  # two pockets
+                px(x, hong - 3, A[3])
+        elif not ngang:
+            pass
+        for x in range(FW):
+            if hong < DAT and m[hong - 1, x]:
+                px(x, hong - 1, A[2])
+    if a in ("ao_dai", "the"):
+        x = 16 if truoc else None
+        if truoc:
+            for i, y in enumerate(range(y0 + 2, y0 + 6)):
+                px(15 + i, y, A[3] if i % 2 else H[1])
+            for x in (13, 14, 15, 16):
+                px(x, y0 + 1, A[0])
+            px(14, y0 + 1, H[1]), px(15, y0 + 1, H[1])
+            for y in sorted(duoi):  # the slits at both sides
+                px(duoi[y][0] + 1, y, A[2])
+                px(duoi[y][1] - 1, y, A[3])
+    if a == "yem":  # an open jacket over a bodice, a sash
+        if truoc:
+            for i, y in enumerate(ys):
+                if y >= hong - 1:
+                    break
+                for x in range(13 - (i > 2), 17 + (i > 2)):
+                    px(x, y, S[1] if i < 2 else H[1] if x < 16 else H[2])
+            for y in ys[1 : n - 1]:
+                px(12 - (y - y0 > 2), y, A[3]), px(17 + (y - y0 > 2), y, A[3])
+        y = hong - 2
+        for x in range(FW):
+            if m[y, x]:
+                px(x, y, H[2] if x > 16 else H[1])
+        if truoc:
+            for i in range(4):
+                t.cham(13, y + 1 + i, H[2] if i % 2 else H[1])
+                t.cham(12, y + 2 + i, H[2])
+    if a == "blouse":
+        if truoc:
+            for y in ys[1:] + sorted(duoi):
+                w = 1 if y < hong - 2 else 1
+                for x in range(15 - w, 15 + w):
+                    px(x, y, H[1] if y < hong else Q[1])
+                px(14 - w, y, A[3]), px(15 + w, y, A[3])
+            px(18, y0 + 4, A[3]), px(17, y0 + 4, A[3])
+    if a == "gi_le":
+        for i, y in enumerate(ys):
+            if i < 1 or y >= hong:
+                continue
+            l, r = than[y]
+            for x in range(l, r + 1):
+                if truoc and x in (13, 14, 15, 16) and not (i > 4 and x in (13, 16)):
+                    continue
+                if ngang and x < l + 2:
+                    continue
+                px(x, y, H[0] if x == l else H[2] if x > r - 2 else H[1])
+            if truoc:
+                px(13 if i < 5 else 14, y, H[3]) if i > 4 else px(12, y, H[3])
+                px(17 if i < 5 else 15, y, H[3])
+        if truoc:
+            for x, y in ((14, 1), (15, 1)):
+                px(x, y0 + y, S[2])
+    if a == "yem_jean":  # bib and braces
+        for i, y in enumerate(ys):
+            l, r = than[y]
+            for x in range(l, r + 1):
+                bib = i >= 4 or ((12 <= x <= 17) if truoc else (12 <= x <= 17) if d == "len" else x < 13) and i >= 3
+                day = i < 4 and (x in (12, 17) if not ngang else x in (13, 14))
+                if bib or day:
+                    px(x, y, Q[2] if x > r - 2 and i >= 4 else Q[0] if x == l else Q[1])
+        if truoc:
+            px(12, y0 + 3, "#ffd870"), px(17, y0 + 3, "#ffd870")
+            for x in (13, 14, 15, 16):
+                px(x, y0 + 5, Q[3])
+            for x in (13, 14, 15, 16):
+                px(x, y0 + 1, S[1] if x < 16 else S[2])
+    if a == "tap_de" and d != "len":  # an apron to the knees
+        rows = {y: (max(than[y][0], 11), min(than[y][1], 18)) if truoc else (than[y][0], 12) for i, y in enumerate(ys) if i >= 2}
+        w = min(hb, 5) if truoc else 0
+        for i in range(max(1, L - 3) if f < 5 else 0):
+            rows[hong + i] = (15 - w, 14 + w) if truoc else (15 - g["F"][-1] - 1, 12)
+        q = t.m(rows)
+        t.mieng(q, H, 1, 1)
+        if truoc:
+            t.cham(12, y0 + 1, H[2], m), t.cham(17, y0 + 1, H[2], m)
+            for x in (13, 14, 15, 16):
+                t.cham(x, hong - 2, H[2], q)
+    if a == "tap_de":
+        for x in range(FW):
+            if m[hong - 3, x] and not (truoc and 11 <= x <= 18):
+                px(x, hong - 3, H[2])
+        if d == "len":
+            for x, y in ((13, 0), (16, 0), (14, 1), (15, 1), (13, 2), (16, 2)):
+                px(x, hong - 3 + y, H[1])
+    if p.get("khanco") or p.get("khanran"):  # a scarf round the neck
+        K = ramp(p.get("khanco") or "#f8f4f0")
+        q = t.m({y0 + i: (max(than[y0 + i][0], 11 - (i == 1)), min(than[y0 + i][1], 18 + (i == 1))) for i in range(3)})
+        if truoc:  # the knot and its two ends
+            q |= t.m({y0 + 3: (11, 13), y0 + 4: (11, 12), y0 + 5: (11, 11)})
+        t.mieng(q, K, 1, 1)
+        if p.get("khanran"):
+            for y, x in zip(*np.where(q)):
+                if (x + y) % 2:
+                    t.cham(x, y, "#4a3a58" if (x // 2 + y // 2) % 2 else "#8a7a98", q)
+
+
+def mu_rom():
+    """The player's straw hat by itself, for when it rolls away."""
+    X = dau.Luoi()
+    dau.mu(X, dict(TOI, hat="rom"), "xuong")
+    k = dau.key(dict(TOI, hat="rom", _toc="mam"), None)
+    t = Tranh()
+    t.hinh({(x + 9, y + 11): k[c] for (x, y), c in X.items()}, dau.mu_vien(TOI, k))
+    a = t.xong()
+    ys, xs = np.where(a[..., 3] > 0)
+    return a[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1].copy()
+
+
+# the player: a sprig of hair that will not lie down and has grown through his straw hat, a checked scarf, brick-red dungarees
+TOI = dict(toi=True, sex="nam", toc="mam", hair="nau", ao="yem_jean", c="#c8553a", c2="#fff0cc", khanran=True, dang="thuong", mat="to", may="thuong", net="hien", iris="nau", mui="thuong")

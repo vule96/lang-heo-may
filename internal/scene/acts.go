@@ -139,6 +139,12 @@ func (g *Game) meet(a *world.Actor) {
 		return
 	}
 	chat := func() {
+		if k := "thay_xanh:" + p.ID; g.worn() == spent && g.S.Count[k] != g.S.Day+1 { // anybody can see it
+			g.S.Count[k] = g.S.Day + 1
+			g.S.Greet(p)
+			g.Say(p, "ngac", g.pickText("*xanh_mat_"+ageOf(p)), end)
+			return
+		}
 		if g.present(p, end) || p.ID == "thong" && g.keeper(p, end) || g.lesson(p, end) {
 			return
 		}
@@ -148,7 +154,7 @@ func (g *Game) meet(a *world.Actor) {
 		} else if g.S.Birthday(p) && !g.S.Rel(p.ID).Gifted {
 			l = data.Line{Text: "Hôm nay sinh nhật {toi} đó! {Ban} có nhớ không?", Mood: "cuoi"}
 		}
-		g.Say(p, l.Mood, l.Text, func() { g.invite(p, end) })
+		g.Say(p, l.Mood, l.Text, func() { g.invite(p, func() { end(); g.blush(p) }) })
 	}
 	sh := g.DB.Shops[a.Map]
 	counter := strings.HasPrefix(a.Goal.Spot, "quay") || a.Goal.Spot == "bep" || a.Goal.Spot == "chay_ban"
@@ -197,6 +203,7 @@ var trades = map[string]func(g *Game, p *data.Person, hi string, chat, end func(
 			g.Snd.Play("vang")
 			w := g.walker()
 			w.lift, w.liftT = g.A.Item(i), 200
+			g.Feel("vui", 200)
 			word := i.Name + " của {ban} đây. Nhấc thử coi, vừa tay không?"
 			if g.S.Count["nang_do"] == 1 {
 				word = i.Name + " của {ban} đây. Đồ này khác đồ cũ: giữ " + g.keyName(BOk) + " một lúc rồi hãy thả, một nhát làm được mấy ô liền."
@@ -313,6 +320,8 @@ func (g *Game) gift(a *world.Actor, slot int) {
 	}
 	a.Bubble, a.BubT = map[string]string{"thich": "tim", "sinh_nhat": "tim", "ghet": "gian", "qua": "y"}[res], 120
 	g.Snd.Play(map[string]string{"thich": "thich", "sinh_nhat": "thich", "ghet": "sai", "qua": "dong_y"}[res])
+	g.Feel(map[string]string{"thich": "vui", "sinh_nhat": "vui", "ghet": "buon", "qua": "vui"}[res], 110)
+	feels(a, map[string]string{"thich": "vui", "sinh_nhat": "vui", "ghet": "gian", "qua": "vui"}[res], map[string]int{"ghet": 1800}[res]+300)
 	say, now := data.Line{}, g.tags()
 	now["vo"] = g.S.AtHome() && g.S.Wife.ID == p.ID
 	for _, l := range p.Lines { // the most particular answer that fits
@@ -321,13 +330,7 @@ func (g *Game) gift(a *world.Actor, slot int) {
 		}
 	}
 	if say.Text == "" {
-		key := "*" + res + "_lon"
-		if p.Age < 14 {
-			key = "*" + res + "_tre"
-		} else if p.Age >= 60 {
-			key = "*" + res + "_gia"
-		}
-		say = data.Line{Text: g.pickText(key), Mood: map[string]string{"thich": "cuoi", "sinh_nhat": "cuoi", "ghet": "buon"}[res]}
+		say = data.Line{Text: g.pickText("*" + res + "_" + ageOf(p)), Mood: map[string]string{"thich": "cuoi", "sinh_nhat": "cuoi", "ghet": "buon"}[res]}
 	}
 	g.Say(p, say.Mood, say.Text, end)
 }
@@ -356,27 +359,6 @@ func (g *Game) herald(day int, when string) {
 	if f := g.S.FeastOn(day); f != nil {
 		g.Note(fmt.Sprintf("%s: %s, từ %s ở %s", when, f.Name, hourText(f.From), data.Lower(g.W.Maps[f.Map].Name)), g.A.S(f.Icon))
 	}
-}
-
-func (g *Game) faint() {
-	g.Snd.Play("ngat")
-	g.Fade(func() {
-		had := g.S.Money
-		g.S.Sleep(true)
-		g.W.Morning()
-		t := "Tỉnh rồi à? Người ta khiêng cậu tới lúc nửa đêm đấy. Làm gì thì làm, thấy mệt là phải về."
-		if g.S.Storm() { // nobody can walk home today
-			g.W.Place(g.S.House(), "giuong")
-			t = "Tỉnh rồi à? Tôi đưa cậu về nhà trước khi bão tới. Hôm nay nằm yên đấy, tôi chạy về phòng khám đây."
-		} else {
-			g.W.Place("phong_kham", "giuong")
-		}
-		g.save()
-		if n := had - g.S.Money; n > 0 {
-			t += fmt.Sprintf(" Tiền thuốc hết %s xu.", Xu(n))
-		}
-		g.Say(g.DB.People["thien"], "buon", t, func() { g.stories(g.S.News, func() { g.daybreak(g.S.Morn) }) }) // the night went on without him
-	})
 }
 
 func (g *Game) save() {

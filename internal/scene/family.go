@@ -240,7 +240,7 @@ func (g *Game) homely(p *data.Person, end func()) {
 	w := g.S.Wife
 	l := g.Words(p)
 	g.S.Greet(p)
-	after := end
+	after := func() { end(); g.blush(p) }
 	if w.Dish != "" || w.Bring != "" {
 		after = func() {
 			for _, id := range []*string{&w.Dish, &w.Bring} {

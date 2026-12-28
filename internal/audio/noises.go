@@ -239,6 +239,48 @@ var noises = map[string]func() *clip{
 		p.thud(.72, 80, .3, 1.2)
 		return p.done(.3, 0)
 	},
+	"choang": func() *clip { // the world goes round
+		p := newPad(1.7, 21)
+		ph := 0.
+		p.each(0, 1.7, func(t float64) float64 {
+			ph += (420 - 170*t + 46*math.Sin(2*math.Pi*3.1*t)) / Rate
+			return (math.Sin(2*math.Pi*ph) + .35*math.Sin(4.01*math.Pi*ph)) * min(1, t*5) * min(1, (1.7-t)*1.6)
+		})
+		p.dust(0, 1.6, 300, 900, 1.5, .5, .9, .5)
+		return p.done(.2, 0)
+	},
+	"khuyu": func() *clip { // knees on the ground
+		p := newPad(.4, 22)
+		p.thud(0, 104, .16, 1)
+		p.dust(.01, .2, 1100, 500, 1, .01, .12, .5)
+		return p.done(.3, .04)
+	},
+	"nga": func() *clip { // and all of him
+		p := newPad(.8, 23)
+		p.thud(0, 64, .34, 1.3)
+		p.thud(.08, 92, .2, .6)
+		p.dust(0, .5, 620, 220, 1, .012, .3, .7)
+		return p.done(.42, .03)
+	},
+	"ngap": func() *clip { // a long yawn
+		p := newPad(1.5, 24)
+		p.glide(.02, .5, 210, 330, .8, 1, .5, .3, .1)
+		p.glide(.45, .95, 330, 150, 1, 1, .45, .25, .1)
+		p.dust(0, 1.4, 700, 1500, 1.4, .5, .6, .35)
+		return p.done(.17, .05)
+	},
+	"tho": func() *clip { // out of breath
+		p := newPad(.95, 25)
+		p.dust(0, .3, 1300, 2100, 2, .16, .12, .8)
+		p.dust(.42, .5, 1700, 800, 2, .1, .32, 1)
+		return p.done(.12, .06)
+	},
+	"tim_dap": func() *clip {
+		p := newPad(.5, 26)
+		p.thud(0, 58, .14, 1)
+		p.thud(.19, 50, .16, .75)
+		return p.done(.26, 0)
+	},
 	"chuong": func() *clip { // the temple bell
 		p := newPad(5.2, 19)
 		for i, m := range [7][3]float64{{1, 1, 5}, {2.01, .6, 3.6}, {2.42, .5, 3}, {3.02, .35, 2.2}, {4.1, .3, 1.6}, {5.4, .2, 1}, {.5, .5, 5}} {
