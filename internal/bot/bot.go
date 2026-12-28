@@ -204,6 +204,9 @@ func (b *Bot) Go(x, y float64) bool {
 				}
 				if w = b.G.W; w.Me.Map != at || b.G.Busy() {
 					b.Quiet()
+					if w = b.G.W; w.Me.Map == at && at != "ham" { // it was only a scene that faded out, not the next floor of the mine
+						break nodes
+					}
 					return true
 				}
 				if d := math.Hypot(p.X-w.Me.X, p.Y-w.Me.Y); d < near-.1 {
@@ -263,7 +266,8 @@ func (b *Bot) Travel(to, spot string) bool {
 		b.Quiet()
 		if s := b.G.Look().Screen; s == "cut" || s == "talk" { // a story begins on the doorstep
 			b.Hush(nil)
-			if b.G.W.Me.Map != to && b.G.W.Me.Map != from {
+			b.Quiet()
+			if b.G.W.Me.Map != to { // it has left him before the door, or somewhere else
 				continue
 			}
 		}
