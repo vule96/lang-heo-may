@@ -19,7 +19,7 @@ func (f *Farmer) feast() {
 	if !f.Travel(q.Map, "") {
 		return
 	}
-	if !f.Go(q.X, q.Y+30) {
+	if m := g.W.Maps[q.Map]; m.Free(q.X, q.Y+30) && !f.Go(q.X, q.Y+30) { // in the middle of the pond there is nothing to do
 		f.Go(q.X, q.Y+70)
 	}
 	for i := 0; i < 600 && s.Clock() < q.From+2; i++ {
@@ -97,10 +97,10 @@ func (f *Farmer) join(q *data.Feast) {
 			return
 		}
 		for i := 0; i < 8 && s.Count["thi_cau_ngay"] != s.Day+1 && f.Hold("can_cau"); i++ {
-			if !f.Go(592, 588) {
+			if !f.Go(610, 560) { // at the edge of the pier
 				return
 			}
-			f.Face(world.Down)
+			f.Face(world.Right)
 			f.Cast(40)
 			f.Hush(nil)
 		}

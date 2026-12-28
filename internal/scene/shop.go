@@ -172,7 +172,9 @@ func (s *shop) Draw(g *Game) {
 	}
 	h := func(v int) string { return fmt.Sprintf("%d:%02d", v/100, v%100) }
 	op := "Mở " + h(s.sh.Open[0]) + "–" + h(s.sh.Open[1])
-	if len(s.sh.Rest) > 0 {
+	if n := len(s.sh.Rest); n > 5 {
+		op = "Chợ phiên thứ Bảy, " + h(s.sh.Open[0]) + "–" + h(s.sh.Open[1])
+	} else if n > 0 {
 		op += ", nghỉ " + data.Weekdays[s.sh.Rest[0]]
 	}
 	p.TR(op, sx+sw-14, sy+21, sub)

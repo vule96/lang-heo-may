@@ -517,6 +517,9 @@ func play(db *data.DB, art *scene.Art, args []string) {
 	}
 	fmt.Println()
 	fmt.Println("bag", g.S.Bag)
+	for _, e := range g.S.Diary {
+		fmt.Printf("  day %d %s: %s\n", e.Day, e.ID, e.Text)
+	}
 	fmt.Println(f.Frames, "frames")
 	for i, b := range f.Bad {
 		if i < 25 {

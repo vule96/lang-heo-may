@@ -160,13 +160,14 @@ func (w *World) lanes(m *Map, f *data.Feast) (o []Pt) {
 	return o
 }
 
-// beside finds a clear spot near the way in, for the one who has come for the player's sake.
+// beside finds a clear spot near the way in, for the one who has come for the player's sake: south of a round crowd, behind
+// one that stands along the water.
 func (w *World) beside(m *Map, f *data.Feast) (Pt, bool) {
-	for r := f.R[0] + 1.5; r < 14; r++ {
+	for i := range 12 {
 		for _, dx := range [3]float64{26, -26, 50} {
-			y := f.Y + r*16*.66
+			y := f.Y + (f.R[0]+1.5+float64(i))*16*.66
 			if f.Shape == "bo" {
-				y = f.R[0] - r*8
+				y = f.R[0] - f.R[1]*21 - float64(i)*8
 			}
 			if m.Free(f.X+dx, y) && m.Free(f.X+dx+8, y) && m.Free(f.X+dx-8, y) {
 				return Pt{f.X + dx, y}, true

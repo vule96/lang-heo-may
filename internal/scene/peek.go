@@ -23,6 +23,8 @@ func (g *Game) Peek(what string) {
 	}
 	g.Reset(newPlay())
 	switch name {
+	case "wake":
+		g.wake()
 	case "bag":
 		g.Push(newBag(g, bagOnly))
 	case "ship":
@@ -152,6 +154,7 @@ type Glance struct {
 	Picks  []string
 	Cur    int
 	Ready  bool          // the words have all appeared
+	Story  bool          // a scene asks, not somebody on the road
 	Rod    string        // while fishing: nem, doi (waiting), can (a bite), keo (the fight), xong
 	Hint   string        // what the main button would do
 	Who    *world.Animal // and to which animal
@@ -177,6 +180,9 @@ func (g *Game) Look() Glance {
 		return q
 	case *talk:
 		q := Glance{Screen: "talk", Cur: t.cur, Ready: int(t.shown) >= t.full()}
+		if n := len(g.stack); n > 1 {
+			_, q.Story = g.stack[n-2].(*cut)
+		}
 		if t.page == len(t.pages)-1 {
 			q.Picks = t.picks
 		}

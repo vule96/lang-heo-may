@@ -218,5 +218,8 @@
     {"ten": "Hàng lạ", "do": ["sao_mai", "hat_hoa_lam", "ruou_nep"]},
     {"ten": "Hạt mùa tới", "do": ["@hat_sau"]}
   ]
- }
+ },
+  {"id": "co_que", "ten": "Sạp cô Quẻ", "nguoi": ["co_que"], "mo": [700, 1200], "nghi": [0, 1, 2, 3, 4, 6], "chao": ["Hạt này cô xem ngày cả rồi. Gieo hôm nay là hợp mệnh {ban}.", "Đừng hỏi cô mai mưa hay nắng. Hỏi cô bán hạt gì thì cô trả lời được.", "Cô bấm quẻ thấy {ban} sắp mua hai gói. Đừng làm quẻ cô sai."], "nhom": [{"ten": "Hạt mùa này", "do": ["@hat"]}, {"ten": "Hạt mùa tới", "do": ["@hat_sau"]}]},
+  {"id": "co_sim", "ten": "Sạp cô Sim", "nguoi": ["co_sim"], "mo": [700, 1200], "nghi": [0, 1, 2, 3, 4, 6], "chao": ["Há miệng ra… Vừa chưa? Vừa là mua đi.", "Mứt mới sên đêm qua, còn dính nồi. Ăn thử một miếng không mất tiền, miếng thứ hai thì có.", "Dưa này đúng ngày thứ ba. Tới chiều là thành ngày thứ tư rồi đó."], "nhom": [{"ten": "Dưa mứt", "do": ["cu_cai_muoi", "dua_hanh", "mang_chua", "mut_dau", "mut_gung", "trung_muoi"]}, {"ten": "Quà sáng", "do": ["banh_ran", "xoi_dau_xanh", "banh_quy", "tra_hoa", "nuoc_voi"]}]},
+  {"id": "cua", "ten": "Sạp của Cua", "nguoi": ["cua"], "mo": [700, 1200], "nghi": [0, 1, 2, 3, 4, 6], "chao": ["Anh mua đi anh! Giá em tự nghĩ ra đó!", "Con này còn nhảy nè! … Ủa, nó nhảy đi đâu rồi?", "Chị Yến dặn em không được bán cái cân. Còn lại bán hết!"], "nhom": [{"ten": "Hàng biển", "do": ["ca_com", "ca_nuc", "muc_ong", "nuoc_mam", "rong_bien", "san_ho"]}, {"ten": "Đồ dùng", "do": ["cam_ca", "phan_u", "rao_tre", "vot", "dia", "banh_thuong"]}]}
 ]

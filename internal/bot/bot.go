@@ -63,14 +63,15 @@ func (b *Bot) Quiet() {
 	}
 }
 
-// Hush answers every talk on the screen: pick says which answer to take, by its number, for each question.
+// Hush answers every talk on the screen: pick says which answer to take, by its number, for each question. A story is
+// skipped up to its questions; without a pick it gets another answer every day.
 func (b *Bot) Hush(pick func([]string) int) {
 	b.Quiet()
-	n := 0
+	n, asked := 0, b.G.S.Day
 	for i := 0; i < 4000; i++ {
 		q := b.G.Look()
-		if q.Screen == "cut" {
-			b.do(scene.Input{})
+		if q.Screen == "cut" || q.Story && len(q.Picks) == 0 {
+			b.Press(scene.BMenu)
 			continue
 		}
 		if q.Screen == "contest" { // a game that knows how it is played
@@ -115,6 +116,8 @@ func (b *Bot) Hush(pick func([]string) int) {
 		want := len(q.Picks) - 1
 		if pick != nil {
 			want = pick(q.Picks)
+		} else if q.Story {
+			want, asked = asked%len(q.Picks), asked+1 // the next one, should this be too dear
 		}
 		for j := 0; j < 12 && b.G.Look().Cur != want; j++ {
 			b.Press(scene.BDown)

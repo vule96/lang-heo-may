@@ -9,7 +9,7 @@
 #   Không có tên, không có nặng: chỉ chuyện khác gọi tới (sau <số ngày> <mã>, hen <mã>). <mã>.bo được gọi khi mình đã hẹn mà không tới.
 #   Dòng "so mã.cách ..." ghi vào sổ, về sau dân làng nhắc bằng thẻ mã.cách trong data/loi_thoai/chuyen_la.txt.
 
-@bao_quat | Bão quật nông trại | sang | sau_bao | 100 40
+@bao_quat | Bão quật nông trại | sang | sau_bao | 100 100
 toi
 canh nong_trai 24 25
 gio 620

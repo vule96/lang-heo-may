@@ -484,7 +484,11 @@ func (s *State) Goods(list []string) []Good {
 	var o []Good
 	add := func(id string) {
 		if i := s.db.Items[id]; i != nil && s.canBuy(id) {
-			o = append(o, Good{i, i.Buy})
+			c := i.Buy
+			if c == 0 { // what no shop has: a stand at the market asks twice what the thing would bring
+				c = i.Price * 2
+			}
+			o = append(o, Good{i, c})
 		}
 	}
 	for _, g := range list {

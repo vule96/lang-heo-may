@@ -504,7 +504,7 @@ func (d *DB) check() error {
 	for _, s := range d.ShopL {
 		for _, g := range s.Groups {
 			for _, i := range g.Goods {
-				if i[0] != '@' && (d.Items[i] == nil || d.Items[i].Buy == 0) {
+				if i[0] != '@' && (d.Items[i] == nil || d.Items[i].Buy+d.Items[i].Price == 0) {
 					add("shop %s: %q has no price", s.ID, i)
 				}
 			}

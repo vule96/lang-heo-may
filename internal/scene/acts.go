@@ -152,7 +152,7 @@ func (g *Game) meet(a *world.Actor) {
 	}
 	sh := g.DB.Shops[a.Map]
 	counter := strings.HasPrefix(a.Goal.Spot, "quay") || a.Goal.Spot == "bep" || a.Goal.Spot == "chay_ban"
-	if q := g.DB.Shops[p.ID]; q != nil { // a pedlar carries his shop with him
+	if q := g.DB.Shops[p.ID]; q != nil && (p.Guest || strings.HasPrefix(a.Goal.Spot, "sap")) { // a pedlar carries his shop with him, a neighbour has a stand at the market
 		sh, counter = q, true
 	}
 	if p.ID == "thong" && g.second(p, chat, end) {
