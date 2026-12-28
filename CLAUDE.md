@@ -77,6 +77,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài.
 - **`go.mod` có `replace`** trỏ golang.org/x sang GitHub vì nơi làm việc của Claude chặn proxy của Go. Ở đó cần thêm `GOPROXY=direct GOSUMDB=off GOFLAGS=-mod=mod`.
 - **Bản Mac chỉ đóng được trên máy Mac** (`app/mac.sh`) hoặc bằng GitHub Actions, vì phần mở cửa sổ của Ebitengine cần bộ biên dịch của Apple. Trên Linux kiểm được một nửa: `GOOS=darwin GOARCH=arm64 go vet ./internal/...`.
+- **GitHub có lúc hết máy Mac:** phần `mac` chờ đủ 15 phút không có máy thì tự hủy ("not acquired by Runner"), bản Windows vẫn đăng. Không phải lỗi code: bấm Re-run failed jobs, xong nó tự đăng thêm file Mac vào đúng bản đó.
+- **Tag phải có chữ v và đủ ba số** (`v1.0.1`). Tạo bản phát hành bằng tay trên web với tag khác kiểu thì không máy nào chạy.
 - **Thứ chỉ có trên Windows** (nghe cửa sổ để đoán phím bộ gõ nuốt, chặn mở hai lần) nằm trong file `*_windows.go`; file `alone_other.go` là phần rỗng cho Mac. Mac tự chặn mở app hai lần.
 - **`cmd/heomay` không chạy bài thử được khi không có màn hình** (Ebitengine đòi mở cửa sổ ngay khi nạp). Thứ gì cần thử thì để trong `internal/`.
 - **Giữ nguyên** thư mục lưu `%AppData%\LangHeoMay` (đổi là mất nông trại), khóa gỡ cài `vn.vule.langheomay` (đổi là hiện hai mục trong Cài đặt Windows), và mutex `LangHeoMay.Running` ghi ở hai chỗ: `cmd/heomay/alone_windows.go`, `app/setup.nsi`.
@@ -87,9 +89,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - Chưa ai chơi thử trên Windows thật: độ mượt, tay cầm thật, nghe nhạc bằng tai, bộ cài. Mới thử bằng Wine và máy tự chơi.
 - Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
-- **Bản Mac chưa đóng, chưa chạy lần nào.** `app/mac.sh` mới diễn tập bằng công cụ giả trên Linux. Lượt GitHub Actions đầu tiên sẽ đóng thật và chụp lại màn hình lúc mở game (`mac-mo-thu` ở mục Artifacts): tải về xem trước khi báo anh.
+- **Bản Mac: chưa ai chơi thử trên máy Mac thật.** GitHub Actions đã đóng xong (28/12/2026), file có đủ chip Apple và Intel. Trên máy Mac của GitHub, game mở được và sau 20 giây vẫn chạy. Ảnh chụp lúc đó (`mac-mo-thu` ở mục Artifacts của lượt chạy) chưa ai xem: nơi làm việc của Claude bị chặn tải Artifacts, nhờ anh mở.
 - Trên Mac, đang bật OpenKey hay EVKey thì có thể mất phím như UniKey bên Windows, chưa chữa. Bộ gõ có sẵn của Mac thì theo mã nguồn thư viện, phím tới game trước rồi mới tới bộ gõ, nên không sao; chưa thử thật.
-- Workflow trên GitHub chưa chạy lần nào.
 - **Lỗi nhỏ còn lại:** chơi bằng chuột vẫn phải bấm Esc để đóng bảng và mở Cài đặt.
 - Độ vui, nhịp chơi, chỗ gây chán: chưa có người thật nào đánh giá.
 
@@ -118,7 +119,7 @@ Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và 
 
 Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết trong đó là đề xuất, **chưa thiết kế nào được duyệt, đừng viết code trước**.
 
-1. **Đưa lên GitHub** nếu chưa: nhánh `main` và tag `v1.0.1`. Xem lượt chạy ở tab Actions có lỗi không, trang Releases đã có đủ `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` chưa. Lỗi ở phần Mac thì sửa trước khi làm việc khác.
+1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
 2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: màu lông hiếm, hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nhiều miền. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
 3. **Bản 1.1:** anh chơi thử 1.0.1 rồi góp ý thì sửa, xen vào lúc nào cũng được.
 4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
@@ -132,6 +133,6 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 ## Bản đã giao
 
 - 1.0 (28/12/2026): một file .exe trong zip, giao trong chat. Lỗi nặng: không cưới được Thư, chơi bằng chuột không vào nhà được, bật UniKey thì mất phím.
-- 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài. Bản Windows giao trong chat; bản Mac lần đầu có là do GitHub đóng. Chưa có trên trang Releases.
+- 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài, có bản Mac đầu tiên. Đăng ở trang Releases.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.
