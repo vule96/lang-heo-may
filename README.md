@@ -150,11 +150,14 @@ File lưu của các bản trước nằm trong `internal/bot/testdata`; `go tes
 
 ## Thêm nội dung
 
-Sửa file trong `data/` rồi `go test ./...`; mã gõ sai sẽ được báo.
+Sửa file trong `data/` rồi `go test ./...`; mã gõ sai, thiếu hình hay thiếu chữ đều được báo kèm tên.
+
+Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép một dòng trong `data/ca.json` rồi sửa mã, tên, chỗ, mùa, giờ; thêm một dòng `con("ca_moi", ...)` cạnh các loài khác trong `art/ca.py`; vào `art/` chạy `python xuat.py` (chừng một phút); rồi `go test ./...`. Sổ sưu tầm, giá bán và chỗ câu tự có loài mới.
+
 
 - **Cây trồng**: một dòng trong `cay_trong.json` (mùa 0–3, số ngày, số ngày ra lại, giá hạt, giá bán, thể lực). Hình cây ở `art/cay.py`, hình quả ở `art/vat.py`.
 - **Đồ vật**: `do_vat.json`. **Cửa hàng**: `cua_hang.json`.
-- **Cá**: `ca.json` (chỗ, mùa, giờ, trời, bậc cần, cỡ, sức kéo). **Côn trùng**: `con_trung.json`. **Đồ hái lượm**: `hai_luom.json`. **Món ăn**: `mon_an.json` (`can` là nguyên liệu, `hoc` là chỗ học).
+- **Cá**: `ca.json` (chỗ, mùa, giờ, trời, bậc cần, cỡ, sức kéo). **Côn trùng**: `con_trung.json`. Hình cả hai ở `art/ca.py`. **Đồ hái lượm**: `hai_luom.json`, hình ở `art/do_moi.py`. **Món ăn**: `mon_an.json` (`can` là nguyên liệu, `hoc` là chỗ học), hình ở `art/mon.py`.
 - **Hầm mỏ**: `ham_mo.json`. **Bậc dụng cụ**: `bac_dung_cu.json`. **Trang sức**: `trang_suc.json`. **Đồ ủ trong chum**: `do_u.json`.
 - **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng). Hình ở `art/thu.py`.
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
@@ -194,7 +197,7 @@ go run ./cmd/xuong choi ngay=360 luong=6 seed=1 tho=1                     máy t
 go run ./cmd/xuong choi ngay=90 seed=1 tho=1 luu=thu_muc o=2              như trên rồi cất nông trại thành ô lưu số 2
 go run ./cmd/xuong anh c.png map=chuong_bo2 nuoi=bo:3+cuu:2 tim=6         có vật nuôi; các chữ khác xem đầu file main.go
 go run ./cmd/xuong anh d.png vo=man con=130 lang=cau+dinh at=1900         có vợ con, cầu và đình đã dựng
-go run ./cmd/xuong anh e.png tu=thu_muc scene=years                       mở nông trại đã lưu trong thư mục ấy
+go run ./cmd/xuong anh e.png tu=thu_muc o=2 scene=years                   mở nông trại đã lưu ở ô số 2 trong thư mục ấy
 go run ./cmd/xuong canh e.png man_4 yen_10                                ba ảnh của mỗi cảnh truyện
 go run ./cmd/xuong canh e.png to "ket_vua_cho@359:1800#1"                 sáu ảnh lớn của một kết cục
 go run ./cmd/xuong choi ngay=360 seed=2 tho=1 anh=/tmp/loi                chụp lại từng chỗ máy tự chơi gặp trục trặc
