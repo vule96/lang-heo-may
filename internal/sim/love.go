@@ -112,7 +112,7 @@ func (s *State) Ceiling(p *data.Person) int {
 		return Won
 	}
 	for _, h := range steps {
-		if !s.Seen(p.ID + "_" + number(h)) {
+		if !s.Seen(p.Scene(h)) {
 			return (h+2)*100 - 1
 		}
 	}
@@ -122,7 +122,7 @@ func (s *State) Ceiling(p *data.Person) int {
 // Next is the scene that waits for a girl, nil when none does.
 func (s *State) Next(p *data.Person) *data.Tale {
 	for _, t := range s.db.Tales {
-		if t.Who == p.ID && t.Suitor == "" && t.ID == p.ID+"_"+number(t.Need) && !s.Seen(t.ID) {
+		if t.Who == p.ID && t.Suitor == "" && t.ID == p.Scene(t.Need) && !s.Seen(t.ID) {
 			if s.Rel(p.ID).Hearts() >= t.Need {
 				return t
 			}
@@ -218,7 +218,7 @@ func (s *State) Propose(p *data.Person) string {
 		return "khac"
 	case p.Kind == "than" && !s.TasksDone():
 		return "viec"
-	case s.Rel(p.ID).Hearts() < 10 || p.Kind != "than" && !s.Seen(p.ID+"_10"):
+	case s.Rel(p.ID).Hearts() < 10 || p.Kind != "than" && !s.Seen(p.Scene(10)):
 		return "tim"
 	case s.Count["nha"] < 2:
 		return "nha"
@@ -296,7 +296,7 @@ func (s *State) Courts() bool {
 		return false
 	}
 	for _, p := range s.db.Folk {
-		if p.Love && s.Rel(p.ID).Hearts() >= 10 && s.Spouse(p.ID) == "" && (s.Seen(p.ID+"_10") || p.Kind == "than" && s.TasksDone()) {
+		if p.Love && s.Rel(p.ID).Hearts() >= 10 && s.Spouse(p.ID) == "" && (s.Seen(p.Scene(10)) || p.Kind == "than" && s.TasksDone()) {
 			return true
 		}
 	}

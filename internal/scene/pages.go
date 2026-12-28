@@ -102,7 +102,7 @@ func (g *Game) nextStep(p *data.Person) string {
 		}
 		return w + "."
 	}
-	if s.Rel(p.ID).Hearts() >= 10 && s.Seen(p.ID+"_10") {
+	if s.Rel(p.ID).Hearts() >= 10 && s.Seen(p.Scene(10)) {
 		return "Mang cơi trầu đỏ tới được rồi."
 	}
 	if man := s.Suitor(p.ID); s.Duyen[p.ID] >= 200 && man != "" {

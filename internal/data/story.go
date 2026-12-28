@@ -217,6 +217,13 @@ func (d *DB) checkStory(add func(string, ...any)) {
 			add("%s: no rival %q", c.Girl, c.Man)
 		}
 	}
+	for _, p := range d.Folk {
+		for h := 2; p.Love && p.Kind != "than" && h <= 10; h += 2 { // without one of them her heart stands still for ever
+			if d.Cuts[p.Scene(h)] == nil {
+				add("%s: no scene %s", p.ID, p.Scene(h))
+			}
+		}
+	}
 	for _, f := range d.FavourL {
 		if d.People[f.Who] == nil || f.To != "" && d.People[f.To] == nil {
 			add("favour %s: nobody of that name", f.ID)

@@ -93,6 +93,37 @@ func TestCourtshipAndFamily(t *testing.T) {
 	}
 }
 
+// Every girl can be won by going where she is: a year of being kind, walking into her scenes when they are due.
+func TestEveryGirlCanBeWon(t *testing.T) {
+	for _, p := range farm(t).db.Folk {
+		if !p.Love || p.Kind == "than" { // the lady of the spring has seven tasks instead of scenes
+			continue
+		}
+		s := farm(t)
+		s.Count["nha"] = 2
+		s.Rel(p.ID).Met = true
+		for s.Day < 200 && s.Propose(p) != "" {
+			s.Warm(p.ID, 60)
+			for m := range s.db.Maps {
+				for s.Min = Morning; s.Min < PassOut; s.Min += 30 {
+					if q := s.Story(m); q != nil && q.Who == p.ID && q.Suitor == "" {
+						if q.ID == p.Scene(q.Need) && s.Next(p) != q {
+							t.Errorf("%s: the book does not know of %s", p.ID, q.ID)
+						}
+						s.Told(q)
+					}
+				}
+			}
+			s.Min = 20 * 60
+			s.Sleep(false)
+		}
+		if s.Fiancee != p.ID {
+			t.Errorf("%s stays at %d hearts: %s", p.ID, s.Rel(p.ID).Hearts(), s.Propose(p))
+		}
+		t.Log(p.ID, s.Day)
+	}
+}
+
 func TestFavoursAndWorks(t *testing.T) {
 	s := farm(t)
 	for _, p := range s.db.Folk {

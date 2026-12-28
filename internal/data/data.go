@@ -105,6 +105,11 @@ func (p *Person) Face() string {
 // Title is the name with a capital, for the start of a line or a label.
 func (p *Person) Title() string { return Upper(p.Name) }
 
+// Scene is the name of a girl's scene at so many hearts: thu_, whose id must not be that of the autumn, has thu_2.
+func (p *Person) Scene(hearts int) string {
+	return strings.TrimSuffix(p.ID, "_") + "_" + strconv.Itoa(hearts)
+}
+
 // Upper capitalises the first letter.
 func Upper(s string) string {
 	for i, r := range s {
