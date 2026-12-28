@@ -61,6 +61,7 @@ for n, a in hoi.HOI.items():
 for n, a in ham.HAM.items():
     A["m/" + n] = a
 A.update(thu.xuat())
+A["v/mu_rom"] = nguoi.mu_rom()
 for lv in range(4):  # the player's house by size and roof
     for i, roof in enumerate(nha_minh.ROOFS):
         a = nha_minh.doi_mai(nha_minh.nha_cap(lv), roof)
@@ -259,32 +260,79 @@ def ghi_png(im, f):
         Image.fromarray(im).save(f)
 
 
-def dan():
+def toi():
+    """The player: a row for every face he makes, under each other for his straw hat, without it, and for the wedding."""
+    fw, fh = nguoi.FW, nguoi.FH
+    P1 = nguoi.TOI
+    L = (dict(P1, hat="rom"), P1, dict(P1, ao="the", c="#2f4a9a", c2="#ffd870", quan="#fff4e8", hat="dong", hat_args=("#2f4a9a",), khanran=False))
+    N = len(nguoi.NET)
+    im = np.zeros((fh * len(L) * N, 27 * fw, 4), np.uint8)
+    for r_, (q, m) in enumerate((q, m) for q in L for m in nguoi.NET):
+        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(9)]):
+            im[r_ * fh : (r_ + 1) * fh, j * fw : (j + 1) * fw] = nguoi.frame(q, d, f, m)
+    ghi_png(lam_tron(im), f"{OUT}/nguoi_choi.png")
+    print("nguoi choi", im.shape, os.path.getsize(f"{OUT}/nguoi_choi.png") // 1024, "KB")
+
+
+def net(ai):
+    """What everybody feels, seen from the front and from the side: only what differs from his resting face."""
+    NET = ("nham", "vui", "met", "xanh", "gian", "buon", "ngac", "ngai", "ret", "ngap")
+    W, x, y, hh, o, l = 1024, 0, 0, 0, [], []
+    for _, s in ai:
+        for d in ("xuong", "trai"):
+            a = nguoi.frame(s, d, 0)
+            q = [nguoi.frame(s, d, 0, m) for m in NET]
+            z = [(b != a).any(-1) for b in q]
+            ys, xs = np.where(np.any(z, 0))
+            if not len(ys):  # the little folk keep a straight face
+                o.append([0] * 6)
+                continue
+            x0, y0, w, h = xs.min(), ys.min(), xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+            if x + w * len(NET) > W:
+                x, y, hh = 0, y + hh, 0
+            o.append([int(v) for v in (x, y, w, h, x0, y0)])
+            for i, (b, m) in enumerate(zip(q, z)):
+                l.append((y, x + i * w, np.where(m[..., None], b, 0)[y0 : y0 + h, x0 : x0 + w]))
+            x, hh = x + w * len(NET), max(hh, h)
+    im = np.zeros((y + hh, W, 4), np.uint8)
+    for y, x, b in l:
+        im[y : y + b.shape[0], x : x + b.shape[1]] = b
+    ghi_png(lam_tron(im), f"{OUT}/net.png")
+    json.dump(dict(net=NET, o=o), open(f"{OUT}/net.json", "w"), separators=(",", ":"))
+    print("net", im.shape, os.path.getsize(f"{OUT}/net.png") // 1024, "KB")
+
+
+def dan_net():
+    L = json.load(open("../data/dan_lang.json"))
+    net([(p["id"], spec(p)) for p in L] + bien_dang(L, spec))
+
+
+def di():
+    """Everybody from three sides: standing, two steps, on a stool; then what they feel, and the player."""
     L = json.load(open("../data/dan_lang.json"))
     fw, fh = nguoi.FW, nguoi.FH
-    n = 9
+    n = 12
     cols = 4
     ai = [(p["id"], spec(p)) for p in L] + bien_dang(L, spec)
     im = np.zeros((((len(ai) + cols - 1) // cols) * fh, cols * n * fw, 4), np.uint8)
     for i, (_, s) in enumerate(ai):
-        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(3)]):
+        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in (0, 1, 2, 9)]):
             im[(i // cols) * fh : (i // cols + 1) * fh, ((i % cols) * n + j) * fw : ((i % cols) * n + j + 1) * fw] = (
                 nguoi.frame(s, d, f)
             )
     ghi_png(lam_tron(im), f"{OUT}/nguoi.png")
     print("nguoi", im.shape, os.path.getsize(f"{OUT}/nguoi.png") // 1024, "KB")
-    P0 = dict(
-        sex="nam", hat="rom", khanco="#e0463c", ao="co_tron", c="#6f97e8", c2="#a8c4f8", quan="#e0c088", toc="ngan_nam"
-    )
-    P1 = {k: v for k, v in P0.items() if k != "hat"}
-    P2 = dict(P1, ao="the", c="#2f4a9a", c2="#ffd870", quan="#fff4e8", hat="dong", hat_args=("#2f4a9a",))  # the bridegroom
-    P2.pop("khanco")
-    im = np.zeros((fh * 3, 15 * fw, 4), np.uint8)
-    for r_, q in enumerate((P0, P1, P2)):
-        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(5)]):
-            im[r_ * fh : (r_ + 1) * fh, j * fw : (j + 1) * fw] = nguoi.frame(q, d, f)
-    ghi_png(lam_tron(im), f"{OUT}/nguoi_choi.png")
-    json.dump(dict(w=fw, h=fh, cot=cols, ds=[i for i, _ in ai]), open(f"{OUT}/nguoi.json", "w"))
+    net(ai)
+    toi()
+    da = [int(nguoi.SKIN[s.get("skin", "sang")][0][1:], 16) for _, s in ai]
+    ngoi = [0 if s.get("hat") == "nam" else nguoi.dang(s)["L"] - nguoi.GHE for _, s in ai]  # how much lower a head is when they sit
+    json.dump(dict(w=fw, h=fh, cot=cols, ds=[i for i, _ in ai], da=da, ngoi=ngoi), open(f"{OUT}/nguoi.json", "w"))
+
+
+def dan():
+    di()
+    L = json.load(open("../data/dan_lang.json"))
+    ai = [(p["id"], spec(p)) for p in L] + bien_dang(L, spec)
     os.makedirs(f"{OUT}/chan_dung", exist_ok=True)
     T_ = 0
     for ten, s in ai:
@@ -333,6 +381,6 @@ def lang():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     w = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for k, f in dict(hinh=ghi, dan=dan, chu=chu, lang=lang).items():
-        if w in (k, "all"):
+    for k, f in dict(hinh=ghi, dan=dan, chu=chu, lang=lang, toi=toi, net=dan_net, di=di).items():
+        if w == k or w == "all" and k not in ("toi", "net", "di"):
             f()

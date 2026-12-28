@@ -12,7 +12,7 @@ import (
 
 // Peek opens any screen by name, without playing up to it: for pictures and tests.
 //
-//	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
+//	play  swoon  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
 //	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
 //	album:2 (the third leaf)  album:2:5 (a thing on it)  years  finale:vua_cho  assembly  parade
@@ -27,6 +27,9 @@ func (g *Game) Peek(what string) {
 	switch name {
 	case "wake":
 		g.wake()
+	case "swoon": // swoon, or swoon:ngu at two in the morning
+		g.S.Tired = map[bool]int{true: 60, false: 100}[arg == "ngu"]
+		g.faint()
 	case "bag":
 		g.Push(newBag(g, bagOnly))
 	case "ship":

@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.0.2**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu, sửa lỗi rè loa của 1.0.1. Nhánh `main` đang làm dở bản 1.2.
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.0.2**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu, sửa lỗi rè loa của 1.0.1. Nhánh `main` là bản 1.1.0 (người và vật vẽ lại hết, góc nhìn gần, ai cũng biết vui buồn), chờ anh chơi thử rồi đăng; sau đó tới 1.2.
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -12,8 +12,12 @@ Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harve
 - Không force-push.
 - Tên, nhân vật, bản đồ, lời thoại, hình, nhạc đều tự nghĩ, không lấy của Harvest Moon hay game nào khác. Mượn ý về lối chơi thì được.
 - Không dùng lại giao diện của Chiếu Hết và Giáp Chiến (bàn học gỗ, giấy vở, bảng gỗ chữ sứ, thú bông lông xù).
-- Giao diện: hình pixel kiểu máy GBA, góc nhìn rộng 40 × 22 ô, bố cục cân bằng, khung tre, bảng tên lá chuối.
-- **Càng nhiều nhân vật càng tốt, và ai cũng phải khác nhau:** khuôn mặt, vóc dáng, tuổi, tính tình và cả nét biểu cảm. Bản đầu mặt giống nhau đã bị chê.
+- Giao diện: hình pixel kiểu máy GBA đời xưa anh chơi, nét và rõ; khung tre, bảng tên lá chuối, giờ ở góc trên. **Góc nhìn gần** (tối 28/12/2026, thay cho góc rộng 40 × 22 ô): người và vật to trong khung hình, chừng 20 × 11 ô, phím Z thì lùi ra. Bảy kiểu giao diện khác anh đã xem và bỏ.
+- **Nhân vật cân đối, cao chừng hai đầu rưỡi, không làm đầu to.** Bản đầu to anh đã chê. "Mỗi người mỗi nét": có đẹp có xấu, cao thấp, béo gầy, già trẻ. Bản đầu tiên mặt giống nhau cũng đã bị chê.
+- **Con vật phải dễ thương**, nhất là bò.
+- **Chăm từng trạng thái của người và vật**, tỉ mỉ tới cái nhỏ nhất: mệt thì mắt sụp, hết sức thì xanh mặt, lảo đảo một hai giây rồi mới ngất; vui, buồn, giận, giật mình cũng phải thấy được. Con vật thì tỏ bằng dáng, không bằng mặt.
+- **Mặc định đi bộ, giữ Shift mới chạy.** Ai thích chạy luôn thì bật trong Cài đặt.
+- **Càng nhiều nhân vật càng tốt, và ai cũng phải khác nhau:** khuôn mặt, vóc dáng, tuổi, tính tình và cả nét biểu cảm.
 - Bản nào của game gốc nhiều tính năng hơn thì theo bản đó; được thêm tính năng hợp với game.
 - Không tự bỏ tính năng nào. Buộc phải làm gọn thì nói rõ.
 - Chơi không cần mạng, không phải cài thêm gì. Mượt 60 khung hình/giây trên máy anh (i5-14600KF, RTX 5060 Ti).
@@ -69,7 +73,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Mã có gạch dưới ở cuối** (`thu_`, `song_`, `do_`, `tam_`, `mo_`...) là tên người trùng với một từ đã dùng cho việc khác: `thu` là mùa thu, `song` là sông. Ghép tên cảnh thì gọi `Person.Scene`, đừng tự nối chuỗi: nối tay ra `thu__2` là lỗi đã làm Thư kẹt ở 3 tim. `data` giờ báo ngay khi cô nào thiếu cảnh.
 - **Bấm chuột đi đường khác với phím:** phím làm với thứ ngay trước mặt, chuột đi qua hàm `click` trong `scene/play.go`. Thêm thứ gì bấm được bằng phím thì thử cả bằng chuột; bản 1.0 không vào nhà, không quăng câu được bằng chuột vì quên chỗ này.
 - **Bộ gõ tiếng Việt** (UniKey, EVKey) nuốt phím thật rồi gửi Backspace và chữ có dấu, nên W bấm một mình hay E bấm hai lần không tới game. `internal/telex` đoán lại phím đó. Đừng dùng Backspace làm phím tắt.
-- **`State.Count` chứa cả số lần lẫn số ngày.** `su_kien`, `chuyen_ngay:`, `cuoi:`, `canh:`, `mau:` (màu lông đã gặp), `choi_ngay:`, `lua_hoi:` là *ngày cộng 1*; số lần gặp chuyện là `chuyen_lan:`, số ngày hai con vật chơi với nhau là `choi:`. Bảng tổng kết từng in nhầm ngày thành số lần.
+- **`State.Count` chứa cả số lần lẫn số ngày.** `su_kien`, `chuyen_ngay:`, `cuoi:`, `canh:`, `mau:` (màu lông đã gặp), `choi_ngay:`, `lua_hoi:` là *ngày cộng 1*; `bao_met`, `bao_xanh`, `thay_xanh:` cũng vậy; số lần gặp chuyện là `chuyen_lan:`, số ngày hai con vật chơi với nhau là `choi:`; `biet_chay` là 1 khi đã nhắc phím chạy. Bảng tổng kết từng in nhầm ngày thành số lần.
 - **Trường mới trong file lưu:** file cũ mở ra giá trị 0. Cần điền lại thì làm trong `Attach`, như `recall` ở `internal/sim/album.go`. `sim.Version` vẫn là 1 và chỉ nên tăng khi file mới thật sự không mở được bằng bản cũ: tăng là bản cũ từ chối file.
 - **Kiếm tiền vô hạn:** món nấu chỉ từ đồ mua ở tạp hóa phải bán lỗ; cây ăn quả ba ngày mới ra một đợt.
 - **Máy tự chơi báo lỗi chưa chắc là game lỗi.** Đổi một thứ nhỏ là mọi chuyện ngẫu nhiên xảy ra ngày khác, máy có thể vấp chuyện nó chưa biết xử (người ta nhờ vả trước khi bàn việc). Xem nó đang đứng trước cái gì rồi mới kết luận.
@@ -79,7 +83,10 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Máy tự chơi mở nhầm bảng rồi đi tiếp** thì kẹt mấy trăm ngày sau đó. `Travel` giờ tự đóng bảng trước khi đi; viết việc mới cho máy thì sau khi bấm nút gọi `Hush` rồi `shut`.
 - **Chữ:** font tự vẽ (`art/lib/pixfont.py`), thiếu ký tự thì hiện "?". `TestScreens` bắt lỗi này.
 - **Thêm người:** bảng hình và chân dung phải vẽ lại, nhìn cả bảng (`art/ca_lang.py`) để chắc là không giống ai. **Đừng chạy lại `art/doi_mat.py`:** nó ghi đè nét mặt trong `dan_lang.json`.
-- **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài.
+- **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài. `xuat.py di` chỉ vẽ lại người (8 giây), `hinh` chỉ đồ vật và con vật, `toi` chỉ nhân vật chính. Công cụ `xuong` gói sẵn hình bên trong: vẽ xong phải `go build` lại rồi mới xem.
+- **Người trên bản đồ** cao 42 hàng, đế giày ở hàng 40, vẽ từ bảng vóc dáng `DANG` trong `art/nguoi.py` và bảng nét mặt trong `art/dau.py`. Mỗi người 12 khung: ba hướng, mỗi hướng đứng, hai bước, ngồi. Nét mặt lúc vui buồn là những miếng vá nhỏ (`net.png`) đè lên khung đang đứng, nên đổi chỗ cái đầu thì phải đổi cả `sink` (ngồi) hoặc chỗ nhích một hàng (bước).
+- **Ai ngồi, ai đứng** là do chỗ đứng: tới một điểm có ghế (`ghe`) hay băng (`ghe_dai`) thì tự ngồi (`seat` trong `scene/village.go`). Muốn ai ngồi thì đặt ghế ngay điểm đó, không cần ghi gì thêm.
+- **Trong cảnh, máy ảnh tự nhích để thấy người đang nói** (`follow` trong `scene/cut.go`), nhưng phòng nhỏ vừa khung thì không nhích được: đừng đặt người nói sát vách trái, chân dung che mất. `TestCutsEnd` bắt lỗi này.
 - **`go.mod` có `replace`** trỏ golang.org/x sang GitHub vì nơi làm việc của Claude chặn proxy của Go. Ở đó cần thêm `GOPROXY=direct GOSUMDB=off GOFLAGS=-mod=mod`.
 - **Bản Mac chỉ đóng được trên máy Mac** (`app/mac.sh`) hoặc bằng GitHub Actions, vì phần mở cửa sổ của Ebitengine cần bộ biên dịch của Apple. Trên Linux kiểm được một nửa: `GOOS=darwin GOARCH=arm64 go vet ./internal/...`.
 - **GitHub có lúc hết máy Mac:** phần `mac` chờ đủ 15 phút không có máy thì tự hủy ("not acquired by Runner"), bản Windows vẫn đăng. Không phải lỗi code: bấm Re-run failed jobs, xong nó tự đăng thêm file Mac vào đúng bản đó.
@@ -92,7 +99,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 
 ## Chưa kiểm được
 
-- Anh mở 1.0.1 trên Windows thật tối 28/12/2026: cài được, vào được, nhưng tiếng rè to (đã sửa ở 1.0.2, chờ anh nghe lại). Độ mượt, tay cầm thật, bộ gõ thì chưa ai thử. Mới thử bằng Wine và máy tự chơi.
+- Anh mở 1.0.1 trên Windows thật tối 28/12/2026: cài được, vào được, tiếng rè to; bản 1.0.2 anh nói đã hết rè. Độ mượt, tay cầm thật, bộ gõ thì chưa ai thử. Mới thử bằng Wine và máy tự chơi.
+- Bản 1.1.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
 - Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
 - **Bản Mac: chưa ai chơi thử trên máy Mac thật.** GitHub Actions đã đóng xong (28/12/2026), file có đủ chip Apple và Intel. Trên máy Mac của GitHub, game mở được và sau 20 giây vẫn chạy. Ảnh chụp lúc đó (`mac-mo-thu` ở mục Artifacts của lượt chạy) chưa ai xem: nơi làm việc của Claude bị chặn tải Artifacts, nhờ anh mở.
@@ -123,11 +131,11 @@ Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và 
 
 ## Việc tiếp theo
 
-Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết trong đó là đề xuất, ý nào ghi "Anh duyệt thiết kế" thì mới viết code. Tới 28/12/2026 mới duyệt một ý: màu lông hiếm.
+Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết thì mình tự quyết, viết vào đó trước rồi mới viết code.
 
 1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
-2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: màu lông hiếm (duyệt 28/12/2026, đang làm), hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nhiều miền. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
-3. **Bản 1.1:** anh chơi thử 1.0.1 rồi góp ý thì sửa, xen vào lúc nào cũng được.
+2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong ở `main`, anh chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
+3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong ở `main`; phần màu còn dở, bàn với anh rồi mới làm tiếp), hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nhiều miền. Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
 4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
 5. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
 6. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
@@ -140,6 +148,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 
 - 1.0 (28/12/2026): một file .exe trong zip, giao trong chat. Lỗi nặng: không cưới được Thư, chơi bằng chuột không vào nhà được, bật UniKey thì mất phím.
 - 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài, có bản Mac đầu tiên. Đăng ở trang Releases. **Lỗi rất nặng: loa rè to hết cỡ trên mọi máy.**
-- 1.0.2 (28/12/2026): vá gấp từ mã 1.0.1 (nhánh `sua-1.0.2`, tag `v1.0.2`): tiếng đúng, nhặt được trứng nằm chồng, hình con vật không che chữ. Bản Windows giao trong chat; lên trang Releases khi anh đẩy tag.
+- 1.0.2 (28/12/2026): vá gấp từ mã 1.0.1 (nhánh `sua-1.0.2`, tag `v1.0.2`): tiếng đúng, nhặt được trứng nằm chồng, hình con vật không che chữ. Anh đã đẩy tag, bản dựng xong ("build thành công").
+- 1.1.0 (chưa đăng): bản thử giao trong chat tối 28/12/2026.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

@@ -48,11 +48,11 @@ nhan xong
 
 @cho_hoang.quay_lai | | sang
 toi
-canh nong_trai 4 14.4
+canh nong_trai 9 14.4
 gio 620
-ta 7 14.4 trai
-vat a/cho.muc.xuong4 3.4 15.4
-dat thong 1.8 14 phai
+ta 10.6 14.4 trai
+vat a/cho.muc.xuong4 8.2 15.4
+dat thong 6.8 14 phai
 sang
 ke Con chó què nằm ngay đầu cổng nông trại, mặt quay ra đường. Con lớn thì không thấy đâu.
 noi thong ngai Đứng yên. … Nó không xin ăn. Nó đang gác.

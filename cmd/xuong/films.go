@@ -18,7 +18,7 @@ func angling(f *film) {
 	g.S.Add("can_cau", 1, 0)
 	g.S.Tools["can_cau"] = 1
 	f.at(12, 900, "nang", "ben_thuyen", "mui_cau")
-	g.Set.Zoom = 2
+	g.Set.Far = 1
 	for range 4 {
 		f.Cast(70)
 		f.Wait(30)
@@ -92,7 +92,7 @@ func stage1(f *film) {
 	x0, y0 := sim.FieldX+14, sim.FieldY+2
 	f.at(0, 730, "nang", "nong_trai", "nha_minh")
 	s.Count["bo_chi_dan"] = 0
-	g.Set.Zoom = 1
+	g.Set.Far = 2
 	f.Label("Trồng trọt")
 	g.W.Me.X, g.W.Me.Y = float64(x0*16+8), float64((y0-3)*16)
 	for j := -1; j <= 1; j++ {
@@ -126,7 +126,7 @@ func stage1(f *film) {
 		}
 	}
 	f.Wait(20)
-	g.Set.Zoom = 0
+	g.Set.Far = 3
 
 	// the village
 	f.at(2, 1505, "nang", "lang_giua", "nga_tu")
@@ -205,7 +205,7 @@ func stage1(f *film) {
 
 	// harvest and wages
 	f.at(9, 1610, "nang", "nong_trai", "nha_minh")
-	g.Set.Zoom = 1
+	g.Set.Far = 2
 	for k, c := range []string{"cu_cai", "dau_tay", "khoai_tay", "bap_cai"} {
 		for j := -1; j <= 1; j++ {
 			for i := -1; i <= 1; i++ {
@@ -225,7 +225,7 @@ func stage1(f *film) {
 		f.Press(scene.BOk)
 		f.Wait(8)
 	}
-	g.Set.Zoom = 0
+	g.Set.Far = 3
 	s.Add("cu_cai", 21, 1)
 	s.Add("dau_tay", 14, 2)
 	f.Cut()
@@ -328,7 +328,7 @@ func stage2(f *film) {
 	x0, y0 := sim.FieldX+12, sim.FieldY+3
 	s.At(x0+7, y0+1).K, s.At(x0+8, y0-1).K, s.At(x0+8, y0+3).K, s.At(x0+11, y0+1).K = sim.BigStump, sim.Rock, sim.Stump, sim.Boulder
 	f.at(11, 730, "nang", "nong_trai", "nha_minh")
-	g.Set.Zoom = 1
+	g.Set.Far = 2
 	f.Label("Giữ nút lâu, làm cả vùng")
 	g.W.Me.X, g.W.Me.Y, g.W.Me.Dir = float64(x0*16-8), float64(y0*16+12), world.Right
 	for _, tool := range []string{"cuoc", "hat_cu_cai", "binh_tuoi"} {
@@ -388,7 +388,7 @@ func stage2(f *film) {
 	f.Wait(110)
 
 	// the rod
-	g.Set.Zoom = 1
+	g.Set.Far = 2
 	for i, q := range []struct {
 		day, at    int
 		w, m, spot string
@@ -422,7 +422,7 @@ func stage2(f *film) {
 			f.Net()
 		}
 	})
-	g.Set.Zoom = 0
+	g.Set.Far = 3
 	f.at(40, 1955, "nang", "rung", "nha_rung")
 	f.only(230, func() { f.Travel("rung", "ghe") })
 

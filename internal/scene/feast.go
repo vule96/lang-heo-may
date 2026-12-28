@@ -162,7 +162,9 @@ func (g *Game) award(f *data.Feast, rank int) {
 	p := g.DB.People[f.Host]
 	s.Warm(f.Host, warm)
 	g.Snd.Play([3]string{"thang_hoi", "vang", "chuong"}[k])
+	g.Feel([3]string{"vui", "vui", "buon"}[k], 120)
 	if rank == 1 {
+		g.Cheer()
 		g.cheer(f.Map)
 	}
 	g.Say(p, l.Mood, l.Text, func() { g.prize(f.Prize[k]) })
@@ -184,6 +186,7 @@ func (g *Game) prize(l []data.Give) {
 // cheer makes the people of a map jump for joy.
 func (g *Game) cheer(m string) {
 	for i, a := range g.W.Here(m) {
+		feels(a, "vui", 260)
 		if i%2 == 0 {
 			a.Hop = 36 + i%3*12
 		} else {
@@ -194,13 +197,7 @@ func (g *Game) cheer(m string) {
 
 // feastWords is what somebody says at a feast: his own words first, then what people of his age say.
 func (g *Game) feastWords(f *data.Feast, p *data.Person) data.Line {
-	age := "lon"
-	switch {
-	case p.Age < 14:
-		age = "tre"
-	case p.Age >= 60:
-		age = "gia"
-	}
+	age := ageOf(p)
 	var own, all []data.Line
 	for _, l := range f.Lines {
 		switch l.Tags[0] {

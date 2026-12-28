@@ -8,6 +8,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/world"
 	"io/fs"
+	"slices"
 	"strings"
 )
 
@@ -27,7 +28,14 @@ type Art struct {
 	Places map[string][2]int // labels of the painted village map
 	fw, fh int
 	cols   int
-	rows   map[string]int // people in wedding clothes and children stand below the villagers: name -> row
+	nets   *gfx.Image // what the villagers feel, to be laid over their faces
+	net    struct {
+		Net []string
+		O   [][6]int // two for each row of the sheet, front and side: where it is, how large, and its place in the frame
+	}
+	rows map[string]int // people in wedding clothes and children stand below the villagers: name -> row
+	Skin []gfx.Color    // of each row
+	sink []int          // how much lower they are when they sit
 }
 
 func (a *Art) png(name string) (*gfx.Image, error) {
@@ -48,8 +56,10 @@ func LoadArt(f fs.FS) (*Art, error) {
 	var folk struct {
 		W, H, Cot int
 		DS        []string
+		DA        []uint32
+		Ngoi      []int
 	}
-	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places} {
+	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places, "net": &a.net} {
 		b, err := fs.ReadFile(f, "assets/"+n+".json")
 		if err == nil {
 			err = json.Unmarshal(b, v)
@@ -61,9 +71,10 @@ func LoadArt(f fs.FS) (*Art, error) {
 	for n, r := range at {
 		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
 	}
-	a.fw, a.fh, a.cols, a.rows = folk.W, folk.H, folk.Cot, map[string]int{}
+	a.fw, a.fh, a.cols, a.rows, a.sink = folk.W, folk.H, folk.Cot, map[string]int{}, folk.Ngoi
 	for i, n := range folk.DS {
 		a.rows[n] = i
+		a.Skin = append(a.Skin, gfx.RGB(folk.DA[i]))
 	}
 	b, err := fs.ReadFile(f, "assets/chu.txt")
 	if err != nil {
@@ -72,7 +83,7 @@ func LoadArt(f fs.FS) (*Art, error) {
 	if a.F, err = gfx.ParseFont(b); err != nil {
 		return nil, err
 	}
-	for n, p := range map[string]**gfx.Image{"nguoi": &a.folk, "nguoi_choi": &a.me, "nho": &a.small, "lang.0": &a.Lang[0], "lang.1": &a.Lang[1], "lang.2": &a.Lang[2], "lang.3": &a.Lang[3]} {
+	for n, p := range map[string]**gfx.Image{"nguoi": &a.folk, "nguoi_choi": &a.me, "nho": &a.small, "net": &a.nets, "lang.0": &a.Lang[0], "lang.1": &a.Lang[1], "lang.2": &a.Lang[2], "lang.3": &a.Lang[3]} {
 		if *p, err = a.png(n); err != nil {
 			return nil, err
 		}
@@ -211,14 +222,37 @@ func stand(b *world.Body) int {
 // Row of a person in the sheet, in the clothes he wears now.
 func (a *Art) Row(p *data.Person) int { return a.rows[p.Face()] }
 
+const sitting = 3 // the frame of a villager on a stool
+
 // Folk is a villager's frame; flip mirrors it.
 func (a *Art) Folk(index int, d world.Dir, f int) (s gfx.Sprite, flip bool) {
 	row, col := int(d), 0
 	if d == world.Right {
 		row, flip = 2, true
 	}
-	col = index%a.cols*9 + row*3 + f
+	col = index%a.cols*12 + row*4 + f
 	return gfx.Sprite{Img: a.folk, X: col * a.fw, Y: index / a.cols * a.fh, W: a.fw, H: a.fh}, flip
+}
+
+// Mien lays a feeling over the face of a villager whose frame f stands with its corner at x, y.
+func (a *Art) Mien(v *gfx.Image, index int, d world.Dir, f int, net string, x, y int, al uint32) {
+	k := slices.Index(a.net.Net, net)
+	if k < 0 || d == world.Up {
+		return
+	}
+	o := a.net.O[index*2+b2i(d != world.Down)]
+	flip := d == world.Right || d == world.Down && f == 2 // the second step is the first one in a mirror
+	X := x + o[4]
+	if flip {
+		X = x + a.fw - o[4] - o[2]
+	}
+	y += o[5]
+	if f == sitting {
+		y += a.sink[index]
+	} else if f > 0 { // the head rises with every step
+		y--
+	}
+	v.DrawEx(gfx.Sprite{Img: a.nets, X: o[0] + k*o[2], Y: o[1], W: o[2], H: o[3]}, X, y, flip, al)
 }
 
 // Head is the head and shoulders of a villager's sprite, whatever his height: 26 wide, h tall.
@@ -248,11 +282,26 @@ const (
 	Groom
 )
 
-// Me is the player: frames 3 and 4 raise and swing a tool.
-func (a *Art) Me(d world.Dir, f, look int) (s gfx.Sprite, flip bool) {
+// The poses of the player besides standing and the two steps.
+const (
+	Raise = iota + 3
+	Swing
+	Spent // hands on his knees
+	Kneel
+	Brow // a hand to his brow
+	Seated
+)
+
+// The faces he makes, in the order of NET in art/nguoi.py.
+var nets = [...]string{"", "nham", "vui", "met", "xanh", "choang", "gian", "buon", "ngac", "ngai", "ret", "nong", "an", "an1", "ngap"}
+
+// Me is the player with his everyday face.
+func (a *Art) Me(d world.Dir, f, look int) (s gfx.Sprite, flip bool) { return a.MeAs(d, f, look, "") }
+
+func (a *Art) MeAs(d world.Dir, f, look int, net string) (s gfx.Sprite, flip bool) {
 	row := int(d)
 	if d == world.Right {
 		row, flip = 2, true
 	}
-	return gfx.Sprite{Img: a.me, X: (row*5 + f) * a.fw, Y: look * a.fh, W: a.fw, H: a.fh}, flip
+	return gfx.Sprite{Img: a.me, X: (row*9 + f) * a.fw, Y: (look*len(nets) + slices.Index(nets[:], net)) * a.fh, W: a.fw, H: a.fh}, flip
 }

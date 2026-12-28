@@ -97,8 +97,26 @@ type particles struct {
 
 func hash(n int) float64 { v := math.Sin(float64(n)*127.1+31.7) * 43758.5453; return v - math.Floor(v) }
 
+// thunder comes now and then in a storm: a flash, weaker under a roof, and man and beast start.
+func (g *Game) thunder(outdoor bool) {
+	if g.parts.flash > 0 {
+		g.parts.flash--
+		if g.parts.flash%5 < 3 {
+			g.View.Shade(0, 0, g.View.W, g.View.H, white, map[bool]uint32{true: 90, false: 34}[outdoor])
+		}
+	} else if hash(g.T/60*13) > .985 && g.T%60 == 0 {
+		g.parts.flash = 12
+		g.Snd.Play("sam")
+		g.Feel("ngac", 34)
+		g.W.Startle()
+	}
+}
+
 func (g *Game) weatherFX(cx, cy int, outdoor bool) {
 	v, s, t := g.View, g.S, g.T
+	if s.Weather == "bao" && !g.inMine() {
+		g.thunder(outdoor)
+	}
 	if !outdoor {
 		return
 	}
@@ -122,17 +140,6 @@ func (g *Game) weatherFX(cx, cy int, outdoor bool) {
 			if q := (t + i*7) % 24; q < 8 {
 				x, y := int(wrap(hash(i+t/24*31)*W*3-float64(cx), W)), int(wrap(hash(i+77+t/24*17)*H*3-float64(cy), H))
 				v.Fill(x-q/3, y, 1+q/3*2, 1, gfx.RGB(0xc8e4fa))
-			}
-		}
-		if s.Weather == "bao" {
-			if g.parts.flash > 0 {
-				g.parts.flash--
-				if g.parts.flash%5 < 3 {
-					v.Shade(0, 0, v.W, v.H, white, 90)
-				}
-			} else if hash(t/60*13) > .985 && t%60 == 0 {
-				g.parts.flash = 12
-				g.Snd.Play("sam")
 			}
 		}
 	case "tuyet", "bao_tuyet":

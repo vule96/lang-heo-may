@@ -17,7 +17,7 @@ func disc(f *film) {
 	d.Out, d.Petted, d.Tricks = true, true, map[string]int{"dia": 50}
 	g.S.Bag[7] = sim.Stack{ID: "dia", N: 1}
 	f.at(12, 900, "nang", "nong_trai", "xe")
-	g.Set.Zoom = 2
+	g.Set.Far = 1
 	f.Hold("dia")
 	for i, w := range []world.Dir{world.Right, world.Left, world.Down, world.Up} {
 		f.play(w, i%2 == 0)
@@ -219,7 +219,7 @@ func stage3(f *film) {
 	dog.Tricks = map[string]int{"ngoi": 100, "nam": 88, "sua": 100, "dan": 100, "dia": 60}
 	s.Bag[6], s.Bag[7] = sim.Stack{ID: "coi", N: 1}, sim.Stack{ID: "dia", N: 1}
 	f.at(66, 1530, "nang", "nong_trai", "xe")
-	g.Set.Zoom = 1
+	g.Set.Far = 2
 	f.Label("Dạy chó, chơi ném đĩa")
 	f.Hold("dia")
 	for i, d := range []world.Dir{world.Right, world.Left, world.Right} {
@@ -228,7 +228,7 @@ func stage3(f *film) {
 	f.Wait(20)
 
 	// the dog drives everybody home
-	g.Set.Zoom = 0
+	g.Set.Far = 3
 	f.at(66, 1728, "nang", "nong_trai", "ra_co")
 	for _, b := range s.Beasts {
 		b.Out = true
@@ -286,14 +286,14 @@ func stage3(f *film) {
 		*s.At(sim.FieldX+4+k, sim.FieldY) = sim.Tile{K: sim.Tilled, Crop: "huong_duong", Age: 12, Ripe: true, Wet: true}
 		*s.At(sim.FieldX+4+k, sim.FieldY+1) = sim.Tile{K: sim.Tilled, Crop: "huong_duong", Age: 12, Ripe: true, Wet: true}
 	}
-	g.Set.Zoom = 1
+	g.Set.Far = 2
 	f.at(46, 1000, "nang", "nong_trai", "to_ong")
 	x, y := world.HiveAt(g.W.Maps["nong_trai"], 0)
 	g.W.Me.X, g.W.Me.Y, g.W.Me.Dir = float64(x), float64(y+11), world.Up
 	f.Label("Nuôi ong: trồng hoa gì, mật ấy")
 	f.Wait(60)
 	press("Lấy mật", 80)
-	g.Set.Zoom = 0
+	g.Set.Far = 3
 	s.Trays = []sim.Tray{{On: true, Age: 8}, {On: true, Age: 14}}
 	s.Rooms = append(s.Rooms, sim.Placed{ID: "nong_tam", X: 76, Y: 150}, sim.Placed{ID: "nong_tam", X: 104, Y: 150})
 	s.Add("la_dau", 9, 0)

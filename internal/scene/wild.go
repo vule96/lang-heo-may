@@ -203,6 +203,7 @@ func (p *play) swat(g *Game) {
 		first := g.S.Count["bat:"+b.b.ID] == 1
 		g.bugs.l = append(g.bugs.l[:i], g.bugs.l[i+1:]...)
 		g.Snd.Play("bat_ca")
+		g.Feel("vui", 60+60*b2i(first))
 		p.lift, p.liftT = ic, 50
 		s := "Bắt được " + data.Lower(b.b.Name) + "!"
 		if first {
@@ -334,7 +335,7 @@ func (p *play) pickUp(g *Game, f *sim.Find) {
 	i := g.DB.Items[f.ID]
 	first := g.S.Count["gap:"+f.ID] == 0
 	if !g.S.Gather(f) {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Túi đồ đầy rồi.", gfx.Sprite{})
 		return
 	}

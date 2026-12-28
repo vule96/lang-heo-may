@@ -11,7 +11,7 @@ import (
 )
 
 // Version of the game: shown on the first screen, and taken from here by app/build.sh and by the release workflow.
-const Version = "1.0.2"
+const Version = "1.1.0"
 
 // title is the first screen: the farm in the season of the last save, the name of the village on a leaf.
 type title struct {
@@ -218,7 +218,7 @@ func (g *Game) Begin(name, farm string, slot int, seed uint64) {
 
 func (t *title) Draw(g *Game) {
 	x := 330 + 190*math.Sin(float64(g.T)/900)
-	g.village(cast{Map: "nong_trai", X: x, Y: 200, Clock: 540})
+	g.village(cast{Map: "nong_trai", X: x, Y: 200, Clock: 540, Stage: true})
 	p := &g.P
 	t.hits = t.hits[:0]
 	if t.mode == 0 || t.mode == 3 {

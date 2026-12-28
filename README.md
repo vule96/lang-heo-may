@@ -31,6 +31,7 @@ Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo
 - **Hẹn hò, gia đình**: bảy cô gái, mỗi cô một câu chuyện. Sáu cô có người khác cùng theo đuổi, chậm chân là cô ấy cưới người ta. Cưới rồi vợ phụ việc, biết vui biết giận, con lớn dần.
 - **Lễ hội**: 20 hội mỗi năm, 18 hội có trò chơi hoặc thi đấu: gói bánh chưng, đua thuyền, đua ngựa, thi gà, ném tuyết.
 - **Chuyện bất ngờ**: 34 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng. Xử lý cách nào thì về sau làng nhớ cách đó.
+- **Người và vật biết vui buồn**: mệt thì mắt sụp, hết sức thì xanh mặt, cố nữa là lảo đảo rồi ngất. Dân làng cười, giận, co ro, ngáp tùy lúc. Bò cừu thân rồi thì chạy ra đón, bị bỏ quên thì quay lưng, sấm nổ thì nép vào nhau.
 - **Ba năm**: làng chấm tám mặt, có chín kết cục. Sổ sưu tầm bảy trang, trang nào đầy cũng có quà.
 
 ### Bốn mùa
@@ -62,7 +63,7 @@ Mẹo nhỏ:
 - Dọn dần ruộng: liềm cắt cỏ, búa đập đá nhỏ, rìu chặt cành và gốc cây nhỏ. Gốc cây to cần rìu bạc, đá to cần búa bạc, tảng đá lớn nhất cần búa vàng.
 - Dụng cụ đã nâng bậc thì giữ nút lâu để làm cả vùng rộng.
 - Đồng hồ dừng khi ở trong nhà, cứ thong thả nấu ăn, xem sổ.
-- Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Cố quá sẽ ngất, mất một phần mười số tiền đang có.
+- Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Mặt xanh là sắp ngất, mà ngất thì mất một phần mười số tiền đang có.
 - Trò chuyện mỗi ngày và tặng món người ta thích thì tim tăng. Tặng trúng món nào thì sổ (phím J) ghi lại món đó.
 - Bấm M xem lịch để biết sinh nhật và lễ hội sắp tới.
 
@@ -70,7 +71,7 @@ Mẹo nhỏ:
 
 | Việc | Bàn phím | Chuột | Tay cầm |
 | --- | --- | --- | --- |
-| Đi; giữ để đi chậm | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái hoặc nút bốn hướng; LT, RT |
+| Đi; giữ để chạy | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái hoặc nút bốn hướng; LT, RT |
 | Làm, nói chuyện, chọn, vào cửa | E, Enter, Cách; cửa thì cứ đi thẳng vào | bấm vào người, đồ vật, ô đất, cửa | A |
 | Dồn sức cho dụng cụ, quăng cần | giữ E rồi thả | bấm vào ô đất hay mặt nước, giữ rồi thả | giữ A rồi thả |
 | Tặng, ăn thứ đang cầm, xem con vật trước mặt | F | chuột phải | X |
@@ -82,7 +83,7 @@ Mẹo nhỏ:
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter (Mac: Option+Enter) | | |
 
-Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc). Trên Windows, bật bộ gõ tiếng Việt kiểu Telex (UniKey, EVKey) vẫn chơi được. Trên Mac, đang dùng OpenKey hay EVKey thì chuyển sang tiếng Anh khi chơi.
+Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc). Không muốn giữ Shift thì bật "Luôn chạy" ở đó. Trên Windows, bật bộ gõ tiếng Việt kiểu Telex (UniKey, EVKey) vẫn chơi được. Trên Mac, đang dùng OpenKey hay EVKey thì chuyển sang tiếng Anh khi chơi.
 
 ### File lưu
 
@@ -137,7 +138,7 @@ Ra `dist/Lang-Heo-May-Mac.dmg`, bên trong là app chạy cả chip Apple lẫn 
 3. Đẩy lên một tag cùng số:
 
 ```bash
-git tag v1.0.1 && git push origin v1.0.1
+git tag v1.1.0 && git push origin v1.1.0
 ```
 
 Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.
@@ -180,7 +181,7 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Hầm mỏ**: `ham_mo.json`. **Bậc dụng cụ**: `bac_dung_cu.json`. **Trang sức**: `trang_suc.json`. **Đồ ủ trong chum**: `do_u.json`.
 - **Vật nuôi**: `vat_nuoi.json` (giá, ngày lớn, cho gì, mấy ngày một lần, giống nào hay gặp, tên gọi sẵn, máy trong chuồng, trò dạy chó, con vật của dân làng; dòng nào có `dan` là đàn thật của người ấy, giữ từ ngày này sang ngày khác). Thêm chó mèo cho làng thì ghi `ten`, `chu`; người chủ cần hai câu thoại mang thẻ `sap_cho`, `lua_cho` (mèo là `sap_meo`, `lua_meo`) để báo tin nó có lứa. Hình ở `art/thu.py`.
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
-- **Người**: `dan_lang.json`, phần `hinh` là các nét mặt, tóc, áo lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`.
+- **Người**: `dan_lang.json`, phần `hinh` là vóc dáng (`dang`, bảng `DANG` trong `art/nguoi.py`), nét mặt, tóc, áo. Chân dung lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`; hình đi lại trong làng lấy từ `art/nguoi.py`, `art/dau.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
 - **Việc góp của cho làng** (cầu, đình, bến): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`.
 - **Lễ hội**: `le_hoi.txt`, mỗi hội một đoạn: ngày, chỗ, giờ, đồ bày, chỗ đứng, trò chơi, giải thưởng, ai nói gì. Trò chơi mới thì viết trong `internal/scene` rồi ghi tên vào bảng `contests`. Câu đố rằm: `do_vui.txt`.
@@ -199,13 +200,15 @@ Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách 
 - **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Con non theo mẹ hay bố, đàn vật của hàng xóm: `sim/kin.go`. Chó, mèo, ngựa: `scene/pets.go`; lứa con chung với hàng xóm, ngựa thứ hai: `litter.go` ở cả hai bên.
 - **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa, chợ phiên**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`, `scene/stall.go`.
 - **Dân làng đi lại**: lịch ở `data/lich.txt`, cách chọn lịch và tìm đường ở `internal/world/world.go`.
+- **Vui buồn, mệt, ngất**: nét mặt và dáng của mình, nét mặt dân làng ở `scene/mood.go`; lảo đảo rồi ngất, tỉnh lại ở `scene/swoon.go`. Con vật ốm, đói, sợ, hờn, mừng: `world/temper.go`.
+- **Góc nhìn xa gần, máy ảnh, ai ngồi ghế**: `scene/village.go`.
 - **Lễ hội**: phần chung ở `scene/feast.go`, `scene/arcade.go`; từng trò: `cakes.go` (gói bánh, cấy lúa), `cocks.go` (gà), `race.go` (ngựa), `beats.go` (bơi, thuyền, hát), `puppets.go` (rối, câu đố), `snow.go`, `flight.go` (đĩa), `judge.go` (chấm thi).
 - **Chuyện bất ngờ**: `sim/omen.go` chọn chuyện và nhớ hậu quả, `scene/omen.go` diễn. **Lệnh viết cảnh**: đầu file `scene/cut.go`.
 - **Họp làng, kết cục**: `sim/verdict.go`. **Sổ sưu tầm**: `album.go` ở cả hai bên.
 - **Phím, chuột, tay cầm**: `cmd/heomay/hand.go`; bấm chuột vào thứ gì trong làng thì làm gì: hàm `click` trong `scene/play.go`. Dòng chỉ dẫn mấy ngày đầu: hàm `task` trong `scene/acts.go`. Màn Cài đặt: `scene/books.go`.
 - **Bộ gõ tiếng Việt đang bật**: `internal/telex`, nghe cửa sổ ở `cmd/heomay/listen_windows.go`; ô gõ tên ở `scene/typing.go`.
 - **Khung tre, màu bảng**: `scene/ui.go`. Ánh sáng theo giờ: `scene/light.go`. **Tiếng**: nhạc cụ `audio/voices.go`, tiếng động `audio/noises.go`, con vật `audio/beasts.go`.
-- **Hình**: mỗi file trong `art/` có dòng đầu nói nó vẽ gì. Người và chân dung: `guong.py`, `toc.py`, `nguoi.py`; nhà `nha_cua.py`, `lang_nha.py`; phòng `phong.py`; bản đồ `ban_do.py`.
+- **Hình**: mỗi file trong `art/` có dòng đầu nói nó vẽ gì. Người đi lại trong làng: `nguoi.py` (thân, áo quần, tư thế), `dau.py` (đầu, tóc, nét mặt), `nho.py` (người tí hon); chân dung: `guong.py`, `toc.py`, `chan_dung.py`; con vật: `thu.py`; nhà `nha_cua.py`, `lang_nha.py`; phòng `phong.py`; bản đồ `ban_do.py`.
 
 ## Xưởng
 

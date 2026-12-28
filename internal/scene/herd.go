@@ -58,6 +58,12 @@ func (g *Game) drawHerd(m *world.Map, cx, cy int, add func(int, func())) {
 					rx = rx * 7 / 10
 				}
 				v.Oval(x, y, max(4, rx), 2+a.K.Size/7, night, 62)
+				if a.Trembling(g.T) {
+					x += g.T / 2 % 2
+				}
+				if a.B != nil && a.B.Sick > 0 {
+					s = g.A.dull(s)
+				}
 				v.DrawEx(s, x-s.W/2, y+2-s.H-int(a.Z), fl, 255)
 			}
 			sign := a.Bubble
@@ -94,6 +100,24 @@ func (g *Game) drawHerd(m *world.Map, cx, cy int, add func(int, func())) {
 			add(int(q.Y)-11, func() { v.Draw(g.A.S("p/o_trung"), int(q.X)-8-cx, int(q.Y)-23-cy) })
 		}
 	}
+}
+
+// dull is the coat of an animal that is ill: the colour has gone out of it.
+func (a *Art) dull(s gfx.Sprite) gfx.Sprite {
+	return a.keep(fmt.Sprintf("om %d,%d", s.X, s.Y), func() *gfx.Image {
+		m := gfx.New(s.W, s.H)
+		m.Draw(s, 0, 0)
+		for i, c := range m.Pix {
+			if c>>24 == 0 {
+				continue
+			}
+			r, g, b := c&255, c>>8&255, c>>16&255
+			l := (r*3 + g*5 + b*2) / 10
+			mix := func(v, to gfx.Color) gfx.Color { return (v*45 + l*35 + to*20) / 100 }
+			m.Pix[i] = c&0xff000000 | mix(r, 120) | mix(g, 128)<<8 | mix(b, 150)<<16
+		}
+		return m
+	}).Whole()
 }
 
 // wish is the sign over an animal that wants something the player can see to.
@@ -161,7 +185,12 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 		return h, true
 	case !b.Petted:
 		h.text, h.do = "Vuốt", reach(func() {
+			if g.W.Temper(a) == world.Sulky {
+				a.Dir = [4]world.Dir{world.Up, world.Down, world.Right, world.Left}[g.W.Me.Dir]
+				g.Note(b.Name+" chịu quay đầu lại rồi. Mấy hôm nay chưa ai vuốt nó.", gfx.Sprite{})
+			}
 			g.S.Stroke(b)
+			g.Feel("vui", 60)
 			a.Tell("tim")
 			g.voice(a)
 		})
@@ -178,7 +207,7 @@ func (p *play) care(g *Game, a *world.Animal) (h hint, more bool) {
 		return h, false
 	case g.S.Ready(b):
 		h.text, h.do = "Xem", func() {
-			g.Snd.Play("sai")
+			g.Refuse()
 			g.Note(fmt.Sprintf("Cần %s. Trại bò ông Nghé có bán.", data.Lower(g.DB.Items[k.How].Name)), g.A.S("i/"+k.How))
 		}
 		return h, false
@@ -217,7 +246,7 @@ func (g *Game) mate(a *world.Animal) {
 	b, k := a.B, a.K
 	give := func(father *sim.Beast) {
 		if why := g.S.Mate(b, father); why != "" {
-			g.Snd.Play("sai")
+			g.Refuse()
 			g.Note(why, gfx.Sprite{})
 			return
 		}
@@ -247,7 +276,7 @@ func (p *play) milk(g *Game, a *world.Animal) {
 	st, ok := g.S.Milk(a.B)
 	i := g.DB.Items[st.ID]
 	if !ok {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Túi đồ đầy rồi.", g.A.Item(i))
 		return
 	}
@@ -364,7 +393,7 @@ func (g *Game) fill(house string) {
 		g.Snd.Play("gieo")
 		g.Note(fmt.Sprintf("Đổ %d %s %s. Kho còn %d.", n, unit, food, g.S.Fed(house)), g.A.S(icon))
 	case g.S.Fed(house) == 0:
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note(map[bool]string{true: "Hết cám rồi. Mua ở trại gà, hay xay bắp cũng được.", false: "Hết cỏ khô rồi. Cắt cỏ ngoài ruộng, hay mua ở trại bò."}[house == "chuong_ga"], g.A.S(icon))
 	default:
 		g.Note(fmt.Sprintf("Máng còn đầy. Kho có %d suất.", g.S.Fed(house)), g.A.S(icon))
@@ -384,19 +413,19 @@ func (g *Game) nest(p *play, i int) {
 		}
 	}
 	if slot < 0 {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Chưa có trứng nào để ấp.", g.A.S("i/trung"))
 		return
 	}
 	if g.S.Stalls("chuong_ga") <= 0 {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Chuồng gà chật rồi, nở ra không có chỗ.", gfx.Sprite{})
 		return
 	}
 	name := data.Lower(g.itemOf(g.S.Bag[slot]).Name)
 	lay := func(hen *sim.Beast) {
 		if why := g.S.Hatch(i, slot, hen); why != "" {
-			g.Snd.Play("sai")
+			g.Refuse()
 			g.Note(why, gfx.Sprite{})
 			return
 		}
@@ -435,7 +464,7 @@ func (g *Game) nest(p *play, i int) {
 func (g *Game) work(p *play, m *data.Machine) {
 	out := g.S.Run(m)
 	if len(out) == 0 {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note(map[string]string{"may_xot": "Bỏ trứng vào túi rồi quay lại đây.", "may_pho_mai": "Bỏ sữa vào túi rồi quay lại đây.", "may_len": "Bỏ lông cừu vào túi rồi quay lại đây.", "khung_cui": "Đủ năm cái kén mới dệt được một tấm."}[m.ID], g.A.S("p/"+m.ID))
 		return
 	}
@@ -474,7 +503,7 @@ func (p *play) gather(g *Game, e *sim.Egg) {
 	st, ok := g.S.PickEgg(e)
 	i := g.itemOf(st)
 	if !ok {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Túi đồ đầy rồi.", g.A.Item(i))
 		return
 	}

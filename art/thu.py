@@ -83,461 +83,562 @@ class Ve:
 
     def vien(s, col=INK):
         m = s.a[..., 3] > 0
-        s.a[nb(m) & ~m] = (*C(col), 255)
+        x = m & (s.a[..., :3] != C(INK)).any(-1)  # what has its own outline already gets no second one
+        s.a[nb(x) & ~m] = (*C(col), 255)
         return s.a
 
 
 # ------------------------------------------------------------------ heads. abc coat, ABC second coat, h H horn, i inner ear, m M n muzzle, K eye, # ink
+def guong(nua):
+    """Heads from the front are drawn as their left half, the middle column last; the light stays on the left."""
+    q = str.maketrans("acAC", "caCA")
+    return "\n".join(l + l[-2::-1].translate(q).replace("KKw", "wKK").replace("Kw", "wK") for l in g(nua))
+
+
 DAU = {
     "bo": (
         """
-...#h#.......
-...#Hh#......
-....#HH##.##.
-...#abbbb#ic#
-..#abbbbbc##.
-.#abbbbbbbc#.
-.#abKbbbbbc#.
-#mabKbbbbbc#.
-#mmabbbbbbc#.
-#mmmbbbbbcc#.
-#nmmmbbbcc#..
-#mmmmMbcc#...
-.#MMMM###....
-..####.......
+...........#h#.....
+....#h#....#Hh#....
+....#hH####HH#.##..
+.....#HaabbbH###ic#
+....#aaabbbbbb#iic#
+...#aabbbbbbbbb#c#.
+..#abbbbbbbbbbbc#..
+..#bbwKbbbwKKbbc#..
+..#bbKKbbbKKKbbc#..
+..#bbKKbbbKKKbbc#..
+.#mmmmmmbtttbbcc#..
+#mmmmmmmmbbbbbc#...
+#mnmmmnmmMbbbcc#...
+#mmmmmmmmMbbcc#....
+.#MmmmmMM#ccc#.....
+..#######.###......
 """,
-        """
-.#h#.........#h#.
-.#Hh#.#####.#hH#.
-..#HH#aabbb#HH#..
-.###aaabbbbbb###.
-#ib#abbbbbbbc#bi#
-.##abbbbbbbbbc##.
-...#bKbbbbbKb#...
-...#bKbbbbbKb#...
-...#bbmmmmmbc#...
-...#mmmmmmmmm#...
-...#mnmmmmmnM#...
-...#mmmmmmmMM#...
-....#MMMMMMM#....
-.....#######.....
-""",
+        guong("""
+.....#h#....
+.....#hh#...
+......#HH###
+.###.#aaabbb
+#iib##aabbbb
+#iibb#abbbbb
+.#bb#abbbbbb
+..##abbbbbbb
+...#abwKKbbb
+...#abKKKbbb
+...#abKKKbbb
+...#abKKKbbb
+...#atttbbbb
+...#mmmmmmmm
+..#mmmmmmmmm
+..#mmmnmmmmm
+..#mmmmmmmmm
+...#Mmmmmmmm
+....########
+"""),
     ),
     "trau": (
         """
-.......####...
-......#hhhH##.
-....##hH##HHH#
-...#hhH#..#HH#
-...#hH#####H#.
-...#HHbbbb##..
-..#abbbbbbc#c#
-.#abbbbbbbbc#.
-.#abKbbbbbbc#.
-#mabKbbbbbbc#.
-#mmabbbbbbbc#.
-#mmmbbbbbbcc#.
-#nmmmbbbbcc#..
-#mmmmMbbcc#...
-.#MMMM####....
-..####........
+..####........###...
+.#hhH#.......#Hhh#..
+#hhH##.......##Hh#..
+#hhH#..#####..#Hh#..
+#hhhH##aabbb##Hhh#..
+.#hhhHaabbbbHhhh##..
+..###Haabbbbb#H##.##
+....#abbbbbbbb##ic#.
+....#abbbbbbbbb#c#..
+...#abwKbbwKKbbc#...
+...#abKKbbKKKbbc#...
+...#abKKbbKKKbbc#...
+..#mmmmmbbtttbcc#...
+.#mmmmmmmbbbbbcc#...
+.#mnmmnmmMbbbcc#....
+.#mmmmmmmMbbcc#.....
+..#MmmmMM#ccc#......
+...#######.##.......
 """,
-        """
-..##..............##..
-.#hh#............#hh#.
-#hH#..............#Hh#
-#hH#..............#Hh#
-#hhH#....####....#Hhh#
-.#hhHH###abbb###HHhh#.
-..##HHHHabbbbcHHHH##..
-...####abbbbbbc####...
-..#ic##abbbbbbc##ci#..
-...##.#abbbbbbbc#.##..
-......#bKbbbbKbc#.....
-......#bKbbbbKbc#.....
-......#bbmmmmmbc#.....
-......#mmmmmmmmM#.....
-......#mnmmmmnmM#.....
-......#mmmmmmmMM#.....
-.......#MMMMMMM#......
-........#######.......
-""",
+        guong("""
+...####......
+..#hhH##.....
+.#hhH#.......
+.#hhH#....###
+.#hhhH####aab
+..#hhhHHHaabb
+...##HHHaabbb
+.###.##abbbbb
+#iib##abbbbbb
+.#ib##abbbbbb
+..####abwKKbb
+.....#abKKKbb
+.....#abKKKbb
+.....#atttbbb
+.....#mmmmmmm
+....#mmmmmmmm
+....#mmnmmmmm
+....#mmmmmmmm
+.....#Mmmmmmm
+......#######
+"""),
     ),
     "cuu": (
         """
-....#####...
-..##wwwww##.
-.#wwwwwwWWW#
-.#wwWwwWWWW#
-.#ffffWWW#e#
-#ffffffW#eE#
-#fffKffF##..
-#fffKffF#...
-#fffffff#...
-#nffffF#....
-.#ffFF#.....
-..####......
+.....######....
+...##wwwwww##..
+..#wwwwwwwwWW#.
+.#wwwwwwwwwwWW#
+.#wwwwwwwwwwWW#
+.#wffwffwwwWWW#
+#ffffffffwW##..
+#fwKfffwKKfeE#.
+#fKKfffKKKfeeE#
+#fKKfffKKKf#EE#
+#ffffffttFF###.
+.#nnfffffF#....
+.#fmmffFF#.....
+..#FFFF##......
+...####........
 """,
-        """
-.....#######.....
-...##wwwwwWW##...
-..#wwwwwwwwwWW#..
-..#wwWwwwWwwWW#..
-.##wwfwffffwWW##.
-#ee#ffffffffF#ee#
-.##ffffffffffF##.
-...#fKfffffKf#...
-...#fKfffffKf#...
-...#fffffffff#...
-....#ffnfnfF#....
-....#fffffFF#....
-.....#FFFFF#.....
-......#####......
-""",
+        guong("""
+.....######
+...##wwwwww
+..#wwwwwwww
+.#wwwwwwwww
+.#wwwwwwwww
+.#wwwffwwff
+###wfffffff
+#eefffffffF
+#eEfwKKffff
+.##fKKKffff
+..#fKKKffff
+..#ftttffff
+...#fffffnn
+...#fffffmn
+....#FFFFFF
+.....######
+"""),
     ),
     "de": (
         """
-.....#hh#....
-....#hH##hh#.
-....#hH#hHH#.
-...#abbb#H##.
-..#abbbbb##c#
-.#abbbbbbbcc#
-.#abKbbbbb##.
-#mabKbbbbc#..
-#mmabbbbbc#..
-#nmmbbbbc#...
-#mmmmbbc#....
-.#####wW#....
-....#wW#.....
-.....##......
+......#h#..#h#...
+.....#hh#.#hh#...
+.....#hH##hH#....
+.....#HH##HH#....
+....##aabbbb###..
+...#aabbbbbbb#i#.
+...#abbbbbbbbbii#
+..#bwKbbwKKbbc#i#
+..#bKKbbKKKbbc##.
+..#bKKbbKKKbbc#..
+.#mmbbbbtttbc#...
+#mmmmbbbbbbc#....
+#nmmnmbbbbc#.....
+.#mmmMbbcc#......
+..#ww###c#.......
+..#wW#.##........
+...##............
 """,
-        """
-..#h#.......#h#..
-.#hH#.......#Hh#.
-.#hH#.#####.#Hh#.
-..#HH#aabbb#HH#..
-...##aabbbbb##...
-###.#abbbbbc#.###
-#ic##bbbbbbc##ci#
-.###bKbbbbbKb###.
-...#bKbbbbbKb#...
-...#bbbmmmbbc#...
-....#bmmmmmc#....
-....#mnmmmnM#....
-.....#mmmmM#.....
-......#wwW#......
-......#wWW#......
-.......#W#.......
-........#........
-""",
+        guong("""
+...#h#.....
+...#hh#....
+....#hH#...
+....#HH####
+.###.#Haabb
+#ii###abbbb
+#iibb#abbbb
+.#iib#bbbbb
+..###bwKKbb
+....#bKKKbb
+....#bKKKbb
+....#btttbb
+.....#bbmmm
+.....#mmmmm
+.....#mnmmm
+......#mmmm
+.......#www
+.......#wWw
+........###
+"""),
     ),
     "ngua": (
         """
-......##.##...
-.....#bb#bb#..
-.....#abbbM##.
-....#abbbbMMM#
-...#abbbbbMMM#
-...#abbKbbbMM#
-..#abbbKbbbMMM
-..#abbbbbbbbMM
-.#abbbbbbbbbM#
-.#abbbbbbbbb#.
-#mmbbbbbbcc#..
-#nmmbbbcc##...
-#mmmmcc##.....
-.#LLL##.......
-..###.........
+.........##..##....
+........#bi##bc#...
+.......##MMbbbc#...
+......#MMMMbbbc#...
+.....#aMMMMbbbbc#..
+.....#abMMbbbbbc#..
+....#abbMbbbbbbbc#.
+....#abbbbbbbbbbc#.
+....#bwKbbbwKKbbc#.
+....#bKKbbbKKKbbc#.
+....#bKKbbbKKKbbc#.
+...#abKKbbbKKKbbc#.
+...#abbbbbbtttbcc#.
+..#mmmbbbbbbbbcc#..
+.#mmmmmbbbbbbcc#...
+#mmmmmmmbbbccc#....
+#mnmmnmmLbcc##.....
+#mmmmmmmLc##.......
+.#LmmmLL##.........
+..######...........
 """,
-        """
-..#.........#..
-.#b#.#####.#b#.
-.#bb#MMMMM#bb#.
-.#ibbMMMMMbbi#.
-..#abbMMMbbc#..
-..#abbMMMbbc#..
-..#abbbMbbbc#..
-..#bKbbMbbKb#..
-..#bKbbbbbKb#..
-...#bbbbbbb#...
-...#abbbbbc#...
-...#abbbbbc#...
-...#mmmmmmm#...
-...#mnmmmnm#...
-...#mmmmmmL#...
-....#LLLLL#....
-.....#####.....
-""",
+        guong("""
+...##......
+..#ib#.....
+..#iib#..##
+..#iibb#MMM
+...#iaMMMMM
+...#aabMMMM
+...#abbbMMM
+...#abbbbMM
+...#abbbbbM
+..#abbbbbbb
+..#abwKKbbb
+..#abKKKbbb
+..#abKKKbbb
+..#abKKKbbb
+...#atttbbb
+...#abbbbbb
+...#mmmmmmm
+..#mmmmmmmm
+..#mmnmmmmm
+..#mmmmmmmm
+...#LLmmmmm
+....#######
+"""),
     ),
     "cho": (
         """
-.....#..#...
-....#b##b#..
-....#ib#bb#.
-...#abbbbb#.
-..#abbbbbbc#
-.#abbKbbbbc#
-#AAabKbbbbc#
-KKAAbbbbbbc#
-#AAAAbbbbc#.
-.#BBAAbbc#..
-..######....
+...##......##..
+..#ic#....#ic#.
+..#iic#..#iicc#
+..#aabbbbbbbcc#
+.#abbbbbbbbbbc#
+.#abbbbbbbbbbc#
+.#bwKbbbwKKbbc#
+.#bKKbbbKKKbbc#
+#ABKKBBBKKKBBc#
+#AAABBBBtttBC#.
+#KKABBBBBBBBC#.
+#AAAABBBBBCC#..
+.#AnnBBBCC##...
+..#tt#####.....
+...##..........
 """,
-        """
-.#..........#.
-#b#........#b#
-#ib#.####.#bi#
-#iib#abbb#bii#
-.#babbbbbbcb#.
-..#abbbbbbc#..
-..#bKbbbbKb#..
-..#bKbAAbKb#..
-..#bbAKKAbc#..
-..#cAAKKAAc#..
-...#AAttAA#...
-....#BBBB#....
-.....####.....
-""",
+        guong("""
+.##.......
+#ii#......
+#iib##.###
+#iibbb#abb
+.#abbbbbbb
+.#abbbbbbb
+.#bbbbbbbb
+.#bbwKKbbb
+.#bbKKKbbb
+.#BBKKKBBA
+.#BBtttBAA
+..#BBBAAKK
+..#BBBAAAK
+...#CBBAtt
+....#####t
+.........#
+"""),
     ),
     "cup": (
         """
-....#####...
-...#abbbb##.
-..#abbbbeee#
-.#abbKbbeeE#
-#AabbKbbeeE#
-KKAAbbbb#eE#
-#AAAAbbbb##.
-.#BBAAbbc#..
-..######....
+.....######....
+...##aabbbb##..
+..#aabbbbbeee#.
+..#abbbbbeeeE#.
+.#abbbbbbeeeE#.
+.#bwKbbwKKeeE#.
+.#bKKbbKKKeeE#.
+.#bKKbbKKKeEE#.
+#aabbbbtttEE#..
+#KKabbbbbcc#...
+#aaabbbbcc#....
+.#bnnbbcc#.....
+..#tt####......
+...##..........
 """,
-        """
-....######....
-..##abbbbc##..
-.#eeabbbbbeE#.
-#eeebbbbbbeEE#
-#eE#bKbbKb#EE#
-#eE#bKbbKb#EE#
-#eE#bbAAbb#EE#
-.##bbAKKAbb##.
-..#bAAKKAAb#..
-...#AAttAA#...
-....#BBBB#....
-.....####.....
-""",
+        guong("""
+......####
+....##aabb
+...#eabbbb
+..#eeebbbb
+.#eeebbbbb
+.#eeebbbbb
+#eeEwKKbbb
+#eeEbKKbbb
+#eeEbKKbbb
+#eE#bttbbb
+.##.#abbKK
+.....#abbK
+......#btt
+.......##t
+.........#
+"""),
     ),
     "corgi": (
         """
-....#...#...
-...#b#.#b#..
-...#ib##bb#.
-...#bbbbbb#.
-..#AbbbbbbC#
-.#AAbKbbbbc#
-#AAAbKbbbbc#
-KKAAAbbbbbc#
-#AAAAAAbbc#.
-.#BBAAAAb#..
-..#######...
+..##.......##..
+.#ic#.....#ic#.
+.#iic#...#iicc#
+.#iibc###iiccc#
+.#abbbAbbbbbcc#
+.#abbbAbbbbbbc#
+.#bwKbAwKKbbbc#
+.#bKKbAKKKbbbc#
+#ABKKAAKKKBBBc#
+#AAAAAAtttBBC#.
+#KKAAABBBBBBC#.
+#AAAAABBBBCC#..
+.#AnnABBCC##...
+..#tt#####.....
+...##..........
 """,
-        """
-.##........##.
-#bb#......#bb#
-#ibb#....#bbi#
-#iibb####bbii#
-.#ibbbAAbbbi#.
-..#bbbAAbbb#..
-..#bKbAAbKb#..
-..#bKAAAAKb#..
-..#bAAKKAAb#..
-..#AAAKKAAA#..
-...#AAttAA#...
-....#BBBB#....
-.....####.....
-""",
+        guong("""
+.##........
+#ii#.......
+#iib#......
+#iibb#.####
+#iibbb#abbA
+.#abbbbbbbA
+.#abbbbbbbA
+.#bbbbbbbAA
+.#bbwKKbbAA
+.#bbKKKbbAA
+.#BBKKKBAAA
+.#BBtttAAAA
+..#BBAAAAKK
+..#BBAAAAAK
+...#CCAAAtt
+....######t
+..........#
+"""),
     ),
     "xu": (
         """
-...######...
-.##aabbbb##.
-.#aabbbbbbc#
-#baabbKbbbc#
-KKbbbKbbbccc
-#AAAbbbbbcc#
-.#BAAbbbccc#
-..#abb#bcc#.
-...##..###..
+....#######....
+..##aabaabb##..
+.#abbabbabbbb#.
+.#abbbbbbbbab#.
+#abbbabbbbbbbc#
+#bbwKbbwKKbabc#
+#abKKbbKKKbbbc#
+#bbKKbbKKKabcc#
+#aabbbbtttbbbc#
+#KKaabbbbbabc#.
+#aaabbabbbbcc#.
+.#abnnbbabcc#..
+..#cttcbcc##...
+...########....
 """,
-        """
-....######....
-..##aabbbb##..
-.#aabbbbbbbc#.
-#cbabbabbabbc#
-#cbbbabbabbbc#
-#cbcbKbbKbcbc#
-#ccbbKAAKbbcc#
-.#cbbAKKAbbc#.
-..#bAAKKAAb#..
-..#cbAttAbc#..
-...##bbbb##...
-.....####.....
-""",
+        guong("""
+....#####
+..##abbab
+.#abbabbb
+.#bbbbbab
+#abbabbbb
+#bbbbbbbb
+#abwKKbbb
+#bbKKKbbb
+#abKKKbbb
+#bbtttbaa
+#abbbaaKK
+.#bbbaaaK
+.#cbbbatt
+..#cbbcct
+...######
+"""),
     ),
     "meo": (
         """
-....#...#...
-...#b#.#b#..
-...#ib##bb#.
-..#abbbbbbc#
-.#abbbbbbbc#
-.#abwKbbbbc#
-#AbbKKbbbbc#
-nAAbbbbbbbc#
-#AAAbbbbbc#.
-.#AAbbbbc#..
-..#######...
-""",
-        """
-.#..........#.
-#b#........#b#
-#ib#......#bi#
-#iib######bii#
+..#......#....
+.#i#....#ic#..
+.#ii#..#iic#..
+.#iibbbbiicc#.
+.#abbbbbbbbc#.
 #abbbbbbbbbbc#
-#abbbbbbbbbbc#
-#abwKbbbbwKbc#
-#abKKbbbbKKbc#
-#bbbAAnnAAbbc#
-.#bAAAttAAAc#.
-..##########..
+#bwKbbbwKKbbc#
+#bKKbbbKKKbbc#
+#BKKBBBKKKBbc#
+#AAnABBtttBcc#
+.#AAABBBBBcc#.
+..#BnnBBcc##..
+...#######....
 """,
+        guong("""
+.#.......
+#i#......
+#ii#...##
+#iib###bb
+#aibbbbbb
+#abbbbbbb
+#bbbbbbbb
+#bwKKbbbb
+#bKKKbbbB
+#BKKKBBBA
+#BtttBBAA
+.#BBBBAAn
+..#BBBBnA
+...#CCBBB
+....#####
+"""),
     ),
     "be": (
         """
-......##.##
-..####ic#c#
-.#abbbb###.
-#abbbbbbc#.
-#abKbbbbc#.
-#mbKbbbbc#.
-#mmbbbbbc#.
-#nmmbbbc#..
-#mmmMcc#...
-.#MMM##....
-..###......
+...............##.
+.....#####.####ic#
+....#aabbb##iiic#.
+...#aabbbbbb#cc#..
+..#abbbbbbbbbc#...
+..#bbbbbbbbbbc#...
+..#bwKbbbwKKbc#...
+..#bKKbbbKKKbc#...
+..#bKKbbbKKKbc#...
+.#mmmmmbtttbcc#...
+#mmmmmmmbbbbc#....
+#mnmmnmmMbbcc#....
+.#MmmmMM#ccc#.....
+..######.###......
 """,
-        """
-....#######....
-.###aabbbbc###.
-#ibbabbbbbcbbi#
-.###bbbbbbb###.
-...#bKbbbKb#...
-...#bKbbbKb#...
-...#bbmmmbc#...
-...#mmmmmmM#...
-...#mnmmnmM#...
-....#MMMMM#....
-.....#####.....
-""",
+        guong("""
+......######
+.###.#aaabbb
+#iib##aabbbb
+#iibb#abbbbb
+.###abbbbbbb
+...#abwKKbbb
+...#abKKKbbb
+...#abKKKbbb
+...#abKKKbbb
+...#atttbbbb
+...#mmmmmmmm
+..#mmmmmmmmm
+..#mmmnmmmmm
+...#Mmmmmmmm
+....########
+"""),
     ),
     "cuu_con": (
         """
-...####...
-..#wwwW##.
-.#wwwwWfF#
-#fffWWW#F#
-#fKffFW##.
-#fKfffF#..
-#ffffFF#..
-#nfffF#...
-.#FFF#....
-..###.....
+....#####...
+..##wwwww##.
+.#wwwwwwwWW#
+.#wwwwwwwWW#
+.#ffwfwwwWW#
+#ffffffwW##.
+#fwKfwKKfeE#
+#fKKfKKKfeE#
+#fKKfKKKF##.
+.#fffttF#...
+.#nffffF#...
+..#FFFF#....
+...####.....
 """,
-        """
-....#####....
-..##wwwww##..
-.#wwwwwwwWW#.
-##wwffffwWW##
-#fffffffffFF#
-.##fKffKfF##.
-..#fKffKfF#..
-..#ffffffF#..
-...#fnnfF#...
-....#FFF#....
-.....###.....
-""",
+        guong("""
+....#####
+..##wwwww
+.#wwwwwww
+.#wwwwwww
+.#wwffwff
+##wffffff
+#effwKKff
+#EffKKKff
+.##fKKKff
+..#ftttff
+...#fffnn
+....#FFFF
+.....####
+"""),
     ),
     "de_con": (
         """
-....#.#....
-...#h#h#...
-..#abbb###.
-.#abbbbbcc#
-#abKbbbb##.
-#mbKbbbc#..
-#mmbbbbc#..
-#nmmbbc#...
-.#MMM##....
-..###......
+.....##.##....
+....#hh#hh#...
+...##aabbb###.
+...#abbbbbb#i#
+..#abbbbbbbii#
+..#bwKbwKKbci#
+..#bKKbKKKbc#.
+..#bKKbKKKbc#.
+.#mbbbbtttc#..
+#mmmbbbbbcc#..
+#nmnmbbbcc#...
+.#mmMccc##....
+..#######.....
 """,
-        """
-...#h#.#h#...
-...#hH#Hh#...
-##.#abbbc#.##
-#ic#bbbbb#ci#
-.##bKbbKbc##.
-..#bKbbKbc#..
-..#bbmmbbc#..
-...#mmmmM#...
-...#mnnmM#...
-....#MMM#....
-.....###.....
-""",
+        guong("""
+...##....
+..#hh#...
+...#hH###
+.##.#aabb
+#ii##abbb
+#iib#bbbb
+.###bwKKb
+...#bKKKb
+...#bKKKb
+...#btttb
+....#bbmm
+....#mmmm
+....#mnmm
+.....####
+"""),
     ),
     "ngua_con": (
         """
-....##.##..
-...#bb#b#..
-...#abbMM#.
-..#abbbbMM#
-..#abKbbMM#
-.#abbKbbbM#
-.#abbbbbbM#
-#abbbbbbc#.
-#mbbbbbc#..
-#nmbbcc#...
-.#mLL##....
-..###......
+.......##..##...
+......#bi##bc#..
+.....##MMbbbc#..
+....#MMMMbbbbc#.
+...#aMMMbbbbbc#.
+...#abMbbbbbbc#.
+...#bwKbbwKKbc#.
+...#bKKbbKKKbc#.
+...#bKKbbKKKbc#.
+..#mbbbbbtttcc#.
+.#mmmmbbbbbcc#..
+#mnmnmmbbbcc#...
+#mmmmmLbcc##....
+.#LmmLL###......
+..#####.........
 """,
-        """
-.#.......#.
-#b#.###.#b#
-#bb#MMM#bb#
-#ib#MMM#bi#
-.#abbMbbc#.
-.#bbbMbbc#.
-.#bKbbbKc#.
-.#bKbbbKc#.
-..#bbbbc#..
-..#bbbbc#..
-..#mmmmm#..
-..#mnmnL#..
-...#LLL#...
-....###....
-""",
+        guong("""
+..##.....
+.#ib#....
+.#iib#.##
+..#iib#MM
+..#aaMMMM
+..#abbMMM
+..#abbbMM
+..#bbbbbM
+..#bwKKbb
+..#bKKKbb
+..#bKKKbb
+..#btttbb
+...#mmmmm
+..#mmmmmm
+..#mmnmmm
+...#mmmmm
+....#####
+"""),
     ),
 }
 KEY = dict(K="#2c1c34", w="#ffffff", W="#cfc8dc", i="#f0a8a0", m="#ffd8c4", M="#e0a898", L="#e0a898", n="#8c4c50", h="#fff2d0", H="#cdb088", f="#ffe8d0", F="#e0bca8", t="#f48ea0", e="#6c6484", E="#4a4462")
 KEY["#"] = INK
 
 SAU = str.maketrans("KwmMnABCt", "bbbbbbbbb")  # the back of a head is its front without a face
+LEN_SAU = str.maketrans("KfFmMntw", "wwWwwwww")  # that of a sheep is all wool
 
 
 def dau(ten, nhin, co, ngu=False):
     """A head: nhin 0 from the side, 1 from the front, 2 from behind; ngu = eyes shut."""
     r = g(DAU[ten][min(nhin, 1)])
-    if nhin == 2:
-        r = [l.translate(SAU) for l in r]
+    if nhin == 2:  # nothing of the face, and what is below the eyes is behind the shoulders
+        n = max(y for y, l in enumerate(r) if "K" in l) + 1
+        r = [l.translate(SAU if "f" not in "".join(r) else LEN_SAU) for l in r[:n]]
     if ngu:
         o = []
         for y, l in enumerate(r):
@@ -598,6 +699,8 @@ def ngang(p, co, fr):
         for x, k in near:
             v.put(v.r(x - 1, yl, 1, hl - k), B[2])
             chan(v, x, yl, hl, lw, G, co.get("mong"), k)
+    if p.get("vu") and not nam:
+        v.to(v.o(Hx - 3.5, y1 - 0.5, 3.6, 2.8), ("#ffd4cc", "#f8b0ac", "#e08c90"), 1, 1)
     v.to(m, A, 2, 3, spots=[(f(v, x0, y0, x1, y1), z) for f, z in co.get("dom", ())])
     if p.get("long"):
         v.put(xoan(v, x0, y0, x1, y1) & m, A[2])
@@ -612,6 +715,7 @@ def ngang(p, co, fr):
             v.to(v.r(x, dat - 3, lw + 3, 3), G, 1, 1, sep=B[2])
     hx, hy = p["dau"][{3: 1, 4: 2}.get(fr, 0)]
     q = dau(p["mat"], 0, co, nam)
+    hy = min(hy, H - 1 - q.shape[0])
     nx, ny = p["co"]  # where the neck leaves the body and how thick it is
     cx, cy = hx + q.shape[1] * 0.62, hy + q.shape[0] * 0.55
     if ny:
@@ -656,17 +760,19 @@ def doc(p, co, fr, sau=False):
         if p.get("long"):  # wool hangs over the tops of the legs
             v.to(m & v.r(0, 0, W, int(cy + ry)), A, 2, 3)
             v.put(xoan(v, cx - rx, cy - ry, cx + rx, cy + ry) & m, A[2])
-    else:
+    elif sau or p["mat"] != "meo":  # the paws of a cat are under its chin
         for x in (xl - 1, W - lw - xl - 1):
             v.to(v.r(x, dat - 3, lw + 2, 3), G, 1, 1, sep=B[2])
     q = dau(p["mat"], 2 if sau else 1, co, nam)
-    hy = p["daud"][{3: 1, 4: 2}.get(fr, 0)] if not sau else p["daus"]
+    hy = min(H - 1 - q.shape[0], p["daud"][{3: 1, 4: 2}.get(fr, 0)]) if not sau else int(cy - ry - ha) + 4 - q.shape[0]
     hx = int(round(cx - q.shape[1] / 2))
     if sau:
         w = Ve(W, H)  # the head is beyond the body
         w.dan(q, hx, hy + ha + (2 if fr == 3 else 0))
         z = (w.a[..., 3] > 0) & ~(v.a[..., 3] > 0)
+        e = nb(v.a[..., 3] > 0) & z
         v.a[z] = w.a[z]
+        v.put(e, mix(A[2], INK, 0.3))
         p["duoid"](v, cx, cy, ry, A, co, fr)
     else:
         if p.get("bomd"):
@@ -716,7 +822,7 @@ def ngoi(p, co, nhin):
     rx, ry = p["mong"]
     cx = W / 2
     q = dau(p["mat"], nhin, co)
-    hy = p["daud"][0] if nhin == 1 else p["daus"] + 1
+    hy = p["daud"][0] if nhin == 1 else H - 13 - q.shape[0]
     m = v.o(cx, dat - 4.5, rx + 1.4, 5) | v.o(cx, dat - min(8, H - 18), rx, min(7, H - 17))
     v.to(m, A, 2, 3, spots=[(f(v, cx - rx, dat - 14, cx + rx, dat), z) for f, z in co.get("domd", ())])
     xl = int(round(cx - lw - 0.5))
@@ -848,68 +954,68 @@ def xoan(v, x0, y0, x1, y1):
 
 LOAI = {
     "bo": dict(
-        kho=(46, 33), khod=(28, 36), than=(12, 38, 15), chan=(8, 4), buoc=(14, 31), dau=((1, 2), (0, 17), (1, 13)), co=(6, 10), mat="bo",
-        duoi=duoi_bo, duoid=duoi_bod, mong=(9.5, 9), daud=(4, 10, 10), daus=2,
+        kho=(42, 33), khod=(28, 36), than=(11, 35, 17), chan=(6, 5), buoc=(13, 28), dau=((0, 1), (0, 15), (0, 14)), co=(7, 0), mat="bo",
+        duoi=duoi_bo, duoid=duoi_bod, mong=(10.4, 9.5), daud=(3, 10, 11), daus=0, vu=True,
     ),
     "bo_con": dict(
-        kho=(33, 26), khod=(22, 28), than=(9, 27, 10), chan=(8, 3), buoc=(11, 21), dau=((1, 2), (0, 13), (1, 11)), co=(4, 7), mat="be",
-        duoi=duoi_bo, duoid=duoi_bod, mong=(6.5, 6.5), daud=(4, 9, 9), daus=3,
+        kho=(32, 26), khod=(24, 28), than=(9, 25, 11), chan=(5, 4), buoc=(10, 19), dau=((0, 3), (0, 11), (0, 12)), co=(4, 0), mat="be",
+        duoi=duoi_bo, duoid=duoi_bod, mong=(7.4, 6.5), daud=(4, 9, 10), daus=3,
     ),
     "trau": dict(
-        kho=(50, 35), khod=(32, 40), than=(13, 42, 17), chan=(8, 5), buoc=(15, 34), dau=((1, 2), (0, 18), (1, 14)), co=(7, 12), mat="trau",
-        duoi=duoi_bo, duoid=duoi_bod, mong=(11, 10), daud=(4, 11, 11), daus=2,
+        kho=(46, 36), khod=(32, 40), than=(12, 39, 19), chan=(7, 5), buoc=(14, 32), dau=((0, 0), (0, 16), (0, 15)), co=(8, 0), mat="trau",
+        duoi=duoi_bo, duoid=duoi_bod, mong=(12.4, 10.5), daud=(3, 12, 13), daus=0,
     ),
     "trau_con": dict(
-        kho=(33, 26), khod=(22, 28), than=(9, 27, 10), chan=(8, 3), buoc=(11, 21), dau=((1, 2), (0, 13), (1, 11)), co=(4, 7), mat="be",
-        duoi=duoi_bo, duoid=duoi_bod, mong=(6.5, 6.5), daud=(4, 9, 9), daus=3,
+        kho=(33, 27), khod=(24, 28), than=(9, 26, 12), chan=(5, 4), buoc=(10, 20), dau=((0, 3), (0, 11), (0, 12)), co=(4, 0), mat="be",
+        duoi=duoi_bo, duoid=duoi_bod, mong=(7.4, 6.5), daud=(4, 9, 10), daus=3,
     ),
     "cuu": dict(
-        kho=(38, 30), khod=(28, 32), than=(8, 33, 17), chan=(6, 3), buoc=(13, 25), dau=((1, 4), (0, 15), (1, 9)), co=(4, 0), mat="cuu",
-        duoi=duoi_ngan, duoid=duoi_ngand, mong=(11, 9.5), daud=(3, 8, 8), daus=2, long=bong,
+        kho=(36, 30), khod=(28, 32), than=(8, 32, 18), chan=(5, 4), buoc=(13, 23), dau=((0, 4), (0, 13), (0, 12)), co=(4, 0), mat="cuu",
+        duoi=duoi_ngan, duoid=duoi_ngand, mong=(12, 10), daud=(5, 10, 11), daus=1, long=bong,
     ),
     "cuu_tron": dict(
-        kho=(36, 28), khod=(24, 30), than=(9, 31, 12), chan=(7, 3), buoc=(12, 24), dau=((1, 3), (0, 14), (1, 9)), co=(4, 7), mat="cuu",
-        duoi=duoi_ngan, duoid=duoi_ngand, mong=(8, 8), daud=(3, 8, 8), daus=2,
+        kho=(34, 28), khod=(26, 30), than=(8, 28, 13), chan=(6, 4), buoc=(11, 21), dau=((0, 2), (0, 12), (0, 12)), co=(4, 0), mat="cuu",
+        duoi=duoi_ngan, duoid=duoi_ngand, mong=(8.4, 8), daud=(3, 9, 10), daus=1,
     ),
     "cuu_con": dict(
-        kho=(26, 22), khod=(19, 24), than=(7, 21, 10), chan=(6, 2), buoc=(9, 16), dau=((1, 3), (0, 10), (1, 8)), co=(3, 0), mat="cuu_con",
-        duoi=duoi_ngan, duoid=duoi_ngand, mong=(6.5, 6), daud=(3, 7, 7), daus=2, long=bong,
+        kho=(26, 23), khod=(20, 24), than=(7, 22, 12), chan=(4, 3), buoc=(10, 16), dau=((0, 3), (0, 9), (0, 9)), co=(3, 0), mat="cuu_con",
+        duoi=duoi_ngan, duoid=duoi_ngand, mong=(7.6, 6.8), daud=(4, 9, 10), daus=2, long=bong,
     ),
     "de": dict(
-        kho=(38, 32), khod=(24, 34), than=(11, 32, 12), chan=(9, 3), buoc=(13, 26), dau=((1, 1), (0, 16), (1, 9)), co=(4, 7), mat="de",
-        duoi=duoi_de, duoid=duoi_ded, mong=(7.5, 7.5), daud=(1, 8, 8), daus=0,
+        kho=(37, 33), khod=(24, 34), than=(11, 32, 13), chan=(7, 4), buoc=(13, 25), dau=((0, 1), (0, 14), (0, 13)), co=(5, 8), mat="de",
+        duoi=duoi_de, duoid=duoi_ded, mong=(8, 8), daud=(1, 9, 10), daus=0,
     ),
     "de_con": dict(
-        kho=(26, 24), khod=(18, 26), than=(8, 21, 8), chan=(8, 2), buoc=(9, 17), dau=((1, 2), (0, 12), (1, 9)), co=(3, 5), mat="de_con",
-        duoi=duoi_de, duoid=duoi_ded, mong=(5, 5.5), daud=(3, 8, 8), daus=3,
+        kho=(27, 24), khod=(19, 26), than=(8, 22, 9), chan=(5, 3), buoc=(9, 17), dau=((0, 2), (0, 10), (0, 10)), co=(4, 0), mat="de_con",
+        duoi=duoi_de, duoid=duoi_ded, mong=(6, 6), daud=(4, 10, 11), daus=3,
     ),
     "ngua": dict(
-        kho=(56, 46), khod=(28, 48), than=(17, 47, 16), chan=(16, 4), buoc=(19, 40), dau=((2, 1), (1, 27), (3, 17)), co=(7, 12), mat="ngua",
-        duoi=duoi_ngua, duoid=duoi_nguad, mong=(9, 9.5), daud=(3, 14, 16), daus=2, bom=bom_ngua,
+        kho=(54, 46), khod=(28, 48), than=(17, 46, 19), chan=(12, 5), buoc=(19, 38), dau=((2, 1), (1, 24), (2, 18)), co=(8, 13), mat="ngua",
+        duoi=duoi_ngua, duoid=duoi_nguad, mong=(10.4, 10.5), daud=(4, 15, 18), daus=1, bom=bom_ngua,
     ),
     "ngua_con": dict(
-        kho=(36, 32), khod=(20, 34), than=(10, 29, 10), chan=(13, 3), buoc=(12, 24), dau=((1, 1), (0, 18), (1, 13)), co=(4, 7), mat="ngua_con",
-        duoi=duoi_xu, duoid=duoi_chod, mong=(6, 6.5), daud=(3, 12, 14), daus=3,
+        kho=(34, 32), khod=(20, 34), than=(10, 28, 12), chan=(9, 4), buoc=(12, 22), dau=((0, 3), (0, 16), (0, 15)), co=(5, 8), mat="ngua_con",
+        duoi=duoi_xu, duoid=duoi_chod, mong=(7, 7), daud=(4, 13, 15), daus=4,
     ),
     "cho": dict(
-        kho=(34, 27), khod=(22, 30), than=(9, 25, 9), chan=(8, 3), buoc=(10, 20), dau=((1, 3), (0, 14), (1, 13)), co=(3, 6), mat="cho",
-        duoi=duoi_cho, duoid=duoi_chod, mong=(5.5, 6), daud=(5, 11, 11), daus=2,
+        kho=(33, 27), khod=(22, 30), than=(9, 26, 11), chan=(5, 4), buoc=(10, 20), dau=((0, 4), (0, 11), (0, 13)), co=(4, 0), mat="cho",
+        duoi=duoi_cho, duoid=duoi_chod, mong=(6.6, 6.4), daud=(6, 12, 14), daus=5,
     ),
     "cup": dict(
-        kho=(34, 27), khod=(22, 30), than=(9, 25, 9), chan=(8, 3), buoc=(10, 20), dau=((1, 5), (0, 15), (1, 14)), co=(3, 6), mat="cup",
-        duoi=duoi_xu, duoid=duoi_chod, mong=(5.5, 6), daud=(6, 12, 12), daus=3,
+        kho=(33, 27), khod=(22, 30), than=(9, 26, 11), chan=(5, 4), buoc=(10, 20), dau=((0, 5), (0, 12), (0, 14)), co=(4, 0), mat="cup",
+        duoi=duoi_xu, duoid=duoi_chod, mong=(6.6, 6.4), daud=(8, 14, 15), daus=6,
     ),
     "corgi": dict(
-        kho=(36, 24), khod=(22, 28), than=(9, 28, 10), chan=(5, 3), buoc=(11, 22), dau=((1, 2), (0, 11), (1, 10)), co=(3, 7), mat="corgi",
-        duoi=duoi_cut, duoid=duoi_cutd, mong=(6.5, 6.5), daud=(4, 10, 10), daus=1,
+        kho=(35, 25), khod=(22, 28), than=(9, 30, 12), chan=(3, 4), buoc=(11, 23), dau=((0, 3), (0, 9), (0, 11)), co=(4, 0), mat="corgi",
+        duoi=duoi_cut, duoid=duoi_cutd, mong=(7.6, 6.6), daud=(5, 10, 12), daus=3,
     ),
     "xu": dict(
-        kho=(34, 25), khod=(24, 28), than=(8, 27, 12), chan=(5, 3), buoc=(11, 21), dau=((1, 5), (0, 14), (1, 12)), co=(3, 7), mat="xu",
-        duoi=duoi_xu, duoid=duoi_chod, mong=(7.5, 7), daud=(5, 11, 11), daus=3, long=bong,
+        kho=(33, 26), khod=(24, 28), than=(8, 27, 14), chan=(4, 3), buoc=(11, 20), dau=((0, 4), (0, 11), (0, 12)), co=(3, 0), mat="xu",
+        duoi=duoi_xu, duoid=duoi_chod, mong=(8.6, 7.6), daud=(6, 12, 13), daus=3, long=bong,
     ),
     "meo": dict(
-        kho=(32, 27), khod=(20, 28), than=(9, 23, 8), chan=(6, 2), buoc=(10, 19), dau=((1, 8), (0, 15), (1, 14)), co=(3, 5), mat="meo",
-        duoi=duoi_meo, duoid=duoi_meod, mong=(5, 5.5), daud=(8, 12, 13), daus=4,
+        kho=(31, 27), khod=(20, 28), than=(9, 23, 10), chan=(4, 3), buoc=(10, 18), dau=((0, 6), (0, 12), (0, 14)), co=(4, 0), mat="meo",
+        duoi=duoi_meo, duoid=duoi_meod, mong=(6, 6), daud=(7, 12, 13), daus=6,
     ),
 }
 for k, u in (("cho", 0), ("cup", 2), ("corgi", 0), ("xu", 2)):  # a puppy is a big head on a small body
@@ -1006,54 +1112,62 @@ MAU = {
 # ------------------------------------------------------------------ poultry: bodies drawn whole, heads set on them. r R comb, y Y beak and legs
 GA = {
     "than": """
-.............##..
-............#bb#.
-.##........#bbc#.
-#bb##....##bbbc#.
-#bbbb####bbbbc#..
-#bbbbbaabbbbbc#..
-#bbbbabbbbbbc#...
-#bbbbabbbbbcc#...
-.#bbbbaaabbc#....
-..#bbbbbbbc#.....
-...#ccccc##......
-....#####........
+..............##.
+.............#ab#
+............#abc#
+.####......#abbc#
+#abbb######abbc#.
+#abbbbbbbbbbbbc#.
+#abbbaaabbbbbbc#.
+#bbbabbbbbbbbcc#.
+#bbbabbbbbbccc#..
+.#bbbacccccbc#...
+..#bbbbbbbcc#....
+...#ccccccc#.....
+....#######......
 """,
     "dau": """
-..#rr#..
-.#rrrr#.
-..#abbb#
-.#aKbbb#
-Y#aKbbb#
-YYbbbbb#
-.#rbbbb.
-..#rbbb.
+...##.##..
+..#rr#rr#.
+..#rrrrr#.
+.#aabbbbb#
+.#abbbbbb#
+.#bwKbbbb#
+Y#bKKbbbb#
+YYbKKbbbc#
+.#rttbbbc#
+.#rrbbbb..
+..#rbbbb..
 """,
     "xuong": """
-.....#rr#.....
+.....####.....
 ....#rrrr#....
-....#abbb#....
-...#abbbbb#...
-...#bKbbKb#...
-...#bKYYKb#...
-..#abbYYbbb#..
+...##rrrr##...
+..#aabbbbbb#..
+..#abbbbbbb#..
+..#bwKbbwKb#..
+..#bKKbbKKb#..
+..#bKKYYKKb#..
+..#ttbYYbtt#..
 .#abbbrrbbbb#.
 #abbbbrrbbbbc#
 #abbbbbbbbbbc#
 #bcbbbbbbbbcb#
 #bccbbbbbbccb#
 .#bbccccccbb#.
-..###cccc###..
-.....####.....
+..##cccccc##..
+....######....
 """,
     "len": """
-.....#rr#.....
-....#abbb#....
-...#abbbbb#...
-...#bbbbbb#...
-..#abb##bbb#..
+.....####.....
+....#rrrr#....
+...##rrrr##...
+..#aabbbbbb#..
+..#abbbbbbb#..
+..#bbbbbbbb#..
+..#bbb##bbb#..
 .#abb#ab#bbb#.
-#abb#abbb#bbc#
+#abb#abbc#bbc#
 #abb#abbc#bbc#
 #bbb#abbc#bbc#
 #bbbb####bbcc#
@@ -1064,50 +1178,58 @@ YYbbbbb#
 }
 VIT = {
     "than": """
-.............#...
-............#b#..
-.#.........#bb#..
-#b##....###bbc#..
-#bbb####bbbbbc#..
-#bbbbbaaaabbc#...
-#bbbbabbbbbbc#...
-#bbbbabbbbbcc#...
-.#bbbbaaabbc#....
-..#bbbbbbbc#.....
-...#ccccc##......
-....#####........
+.............##..
+............#ab#.
+............#abc#
+.####.....##abbc#
+#abbb#####abbbc#.
+#abbbbbbbbbbbbc#.
+#abbbaaaabbbbbc#.
+#bbbabbbbbbbbcc#.
+#bbbabbbbbbccc#..
+.#bbbacccccbc#...
+..#bbbbbbbcc#....
+...#ccccccc#.....
+....#######......
 """,
     "dau": """
-...###..
-..#hhh#.
-.#hhhHH#
-.#hKhHH#
-YYhKhHH#
-YYYhhH#.
-..#wwww.
-..#bbbb.
+....####..
+...#hhhh#.
+..#hhhhhH#
+..#hhhhhH#
+..#wKhhhH#
+..#KKhhhH#
+YYYKKhhHH#
+YYYYtthHH#
+.YYhhhhH#.
+..#wwwww..
+..#bbbbb..
 """,
     "xuong": """
 .....####.....
 ....#hhhh#....
-...#hhhhHH#...
-...#hKhhKh#...
-...#hKYYKh#...
-...#hYYYYH#...
-....#YYYY#....
+...#hhhhhH#...
+..#hhhhhhhH#..
+..#hwKhhwKH#..
+..#hKKhhKKH#..
+..#hKKYYKKH#..
+..#tYYYYYYt#..
+...#YYYYYY#...
 ...##wwww##...
 ..#abbbbbbb#..
-.#abbbbbbbbb#.
+.#abbbbbbbbc#.
 #abcbbbbbbcbc#
 #bbccbbbbccbb#
 .#bbbccccbbb#.
-..###cccc###..
-.....####.....
+..##cccccc##..
+....######....
 """,
     "len": """
 .....####.....
-....#hhHH#....
-...#hhhhHH#...
+....#hhhh#....
+...#hhhhhH#...
+..#hhhhhhhH#..
+..#hhhhhhHH#..
 ...#hhhhHH#...
 ....#wwww#....
 ...#abbbbb#...
@@ -1122,34 +1244,37 @@ YYYhhH#.
 }
 CON = {  # chicks and ducklings
     "trai": """
-..####...
-.#abbb#..
-#aKbbbb#.
-Y#Kbbbb#.
-.#bbbabb#
-.#bbabbc#
-..#bbbc#.
-...####..
+..#####..
+.#abbbb#.
+#abbbbbb#
+#bwKbbbb#
+Y#KKbbbb#
+YbKKbabb#
+#bttabbc#
+.#bbbbc#.
+..#####..
 """,
     "xuong": """
-..####..
-.#abbb#.
-#abbbbb#
-#bKYYKb#
-#abYYbc#
-#cbbbbc#
-.#cccc#.
-..####..
+..#####..
+.#abbbb#.
+#abbbbbb#
+#bwKbwKb#
+#bKKYKKb#
+#ttbYbtt#
+#cbbbbbc#
+.#ccccc#.
+..#####..
 """,
     "len": """
-..####..
-.#abbb#.
-#abbbbb#
-#bbbbbb#
-#bcbbcb#
-#cbccbc#
-.#cccc#.
-..####..
+..#####..
+.#abbbb#.
+#abbbbbb#
+#bbbbbbb#
+#bbcbcbb#
+#bbbcbbb#
+#cbbbbbc#
+.#ccccc#.
+..#####..
 """,
 }
 
@@ -1160,21 +1285,26 @@ def gia_cam(H, co, fr, d):
     k.update(zip("abc", co["long"]))
     k.update(zip("hH", co.get("dau", co["long"][:2])))
     k["w"] = co.get("vong", co["long"][0])
-    v = Ve(20, 21) if d == "trai" else Ve(16, 20)
+    v = Ve(22, 23) if d == "trai" else Ve(16, 21)
     dat = v.h - 1
     ha = 3 if fr == 4 else 0
     b = spr(H["than"] if d == "trai" else H[d], k)
     y = dat - 3 - b.shape[0] + ha
     if fr != 4:
-        for i, x in enumerate((8, 11) if d == "trai" else (5, 9)):
+        for i, x in enumerate((9, 13) if d == "trai" else (5, 10)):
             t = (fr == 1 and i == 0) or (fr == 2 and i == 1)
             v.put(v.r(x + (t and d == "trai"), dat - 4, 1, 4 - t), "#d68830")
             v.put(v.r(x - (1 if d == "trai" else 0) + (t and d == "trai"), dat - 1 - t, 2, 1), "#d68830")
     if d == "trai":
-        v.dan(b, 2, y)
+        v.dan(b, 4, y)
         q = spr(H["dau"], k)
-        x, yy = {1: (0, y - 4), 2: (1, y - 4), 3: (-1, y + 3)}.get(fr, (1, y - 4))
+        x, yy = {1: (0, y - 5), 2: (1, y - 5), 3: (0, y + 2)}.get(fr, (1, y - 5))
         v.dan(q, x, yy)
+        if fr == 3:  # with its head down there is no neck to close the outline
+            z = v.a[..., 3] > 0
+            e = np.zeros_like(z)
+            e[1:, :11] = z[:-1, :11] & ~z[1:, :11] & (v.a[:-1, :11, :3] != C(INK)).any(-1)
+            v.put(e & (v.xx < x + 10) & (v.yy > yy + 8), INK)
     else:
         v.dan(b, 1, y - (0 if fr != 3 or d == "len" else -2))
     return v.a
@@ -1184,11 +1314,11 @@ def ga_con(co, fr, d):
     k = dict(KEY, Y="#f0903c")
     k.update(zip("abc", co["long"]))
     b = spr(CON[d], k)
-    v = Ve(11, 12)
+    v = Ve(11, 13)
     dat = v.h - 1
     ha = 2 if fr == 4 else 0
     if fr != 4:
-        for i, x in enumerate((4, 6) if d == "trai" else (3, 6)):
+        for i, x in enumerate((4, 7) if d == "trai" else (3, 7)):
             t = (fr == 1 and i == 0) or (fr == 2 and i == 1)
             v.put(v.r(x, dat - 3, 1, 3 - t), "#d68830")
     v.dan(b, 1, dat - 2 - b.shape[0] + ha + (1 if fr == 3 else 0))

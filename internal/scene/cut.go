@@ -232,6 +232,9 @@ func (c *cut) animate() (hold bool) {
 		if a.BubT > 0 {
 			a.BubT--
 		}
+		if a.NetT > 0 {
+			a.NetT--
+		}
 		if a.Hop > 0 {
 			a.Hop--
 		}
@@ -329,6 +332,26 @@ func (g *Game) kid(n string) *sim.Kid {
 		return nil
 	}
 	return g.S.Kids[i]
+}
+
+const rise = 28 // the middle of a scene is so much higher than that of a picture without a speech board
+
+// follow glides the camera as far as it takes to see somebody beside the portrait and above the board; whoever is out of
+// the picture is fetched only if must.
+func (c *cut) follow(g *Game, b *world.Body, must bool) {
+	m := g.W.Maps[c.mapID]
+	if b == nil || m == nil {
+		return
+	}
+	g.zoom(g.size(m, true))
+	cx, cy := g.corner(m, c.want[0], c.want[1], rise)
+	k := float64(g.ViewZ) / float64(g.Scale)
+	x, y := (b.X-float64(cx))*k, (b.Y-float64(cy))*k
+	dx, dy := x-max(172, min(600, x)), y-max(24+34*k, min(244, y))
+	if dx == 0 && dy == 0 || !must && (x < 0 || x > 640 || y < 0 || y > 340) {
+		return
+	}
+	c.want = [2]float64{float64(cx+g.View.W/2) + dx/k, float64(cy+g.View.H/2+12-rise) + dy/k}
 }
 
 func (c *cut) run(g *Game, l string) {
@@ -441,6 +464,9 @@ func (c *cut) run(g *Game, l string) {
 	case "bong":
 		if q := c.actor(a[0]); q != nil {
 			q.Bubble, q.BubT = a[1], 90
+			if n := signNet[a[1]]; n != "" {
+				feels(q, n, 150)
+			}
 		}
 		g.Snd.Play("bong")
 	case "bong_con":
@@ -470,6 +496,13 @@ func (c *cut) run(g *Game, l string) {
 			return
 		}
 		c.block, c.last = true, ""
+		if q := c.actor(w[0]); q != nil {
+			c.follow(g, c.me, false)
+			c.follow(g, &q.Body, true)
+			if moodNet[w[1]] != "" {
+				feels(q, moodNet[w[1]], 240)
+			}
+		}
 		g.Say(c.person(g, w[0]), w[1], c.fill(g, w[2]), nil)
 	case "ke":
 		if c.fast {
@@ -592,7 +625,7 @@ func (c *cut) crowd(g *Game, n, rows int, first ...string) {
 }
 
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28, Props: c.props, Bare: c.bare}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: rise, Props: c.props, Bare: c.bare, Net: g.bearing(0).net, Stage: true}
 	if c.clock < 0 {
 		q.Clock = g.S.Clock()
 	}

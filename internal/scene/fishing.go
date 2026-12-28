@@ -57,7 +57,7 @@ func (g *Game) shore(m *world.Map, reach int) (x, y float64, far int, place stri
 func (p *play) cast(g *Game, m *world.Map) {
 	if _, _, far, _ := g.shore(m, 2); far == 0 {
 		g.Note("Đứng quay mặt ra nước rồi quăng.", g.A.Item(g.S.Item("can_cau")))
-		g.Snd.Play("sai")
+		g.Refuse()
 		return
 	}
 	if !g.S.Spend(3) {
@@ -76,6 +76,9 @@ func (p *play) fish(g *Game, m *world.Map) {
 	next := func(s int) { r.stage, r.t = s, 0 }
 	stop := func(why string) {
 		p.rod = nil
+		if g.feel.t == 0 && why != "" {
+			g.Feel("buon", 80)
+		}
 		if why != "" {
 			g.Note(why, gfx.Sprite{})
 		}
@@ -115,6 +118,7 @@ func (p *play) fish(g *Game, m *world.Map) {
 	case waiting:
 		if g.hit(BOk) {
 			g.Snd.Play("vung")
+			g.Feel("ngac", 50)
 			stop("Chưa cắn mà! Đợi phao chìm hẳn đã.")
 			return
 		}
@@ -128,6 +132,7 @@ func (p *play) fish(g *Game, m *world.Map) {
 			}
 			g.Snd.Play("can")
 			g.Snd.Play("tom")
+			g.Feel("ngac", biteTime)
 			next(biting)
 		}
 	case biting:
@@ -183,6 +188,7 @@ func (p *play) fight(g *Game, tier int, next func(int), stop func(string)) {
 	}
 	if g.down(BOk) {
 		r.line += 1.35
+		g.Feel("gian", 6) // with all his might
 	} else {
 		r.line -= 1.25
 	}
@@ -206,6 +212,7 @@ func (p *play) fight(g *Game, tier int, next func(int), stop func(string)) {
 	switch {
 	case r.worn >= 100:
 		g.Snd.Play("dut")
+		g.Feel("gian", 110)
 		stop("Đứt dây! Nó mạnh quá.")
 	case r.slack >= 150:
 		stop("Dây chùng quá, nó vuột mất rồi.")
@@ -227,8 +234,9 @@ func (p *play) land(g *Game) {
 		g.Note("Túi đồ đầy, đành thả về nước.", g.A.Item(i))
 		return
 	}
-	if c.Fish == nil {
+	if g.Feel("vui", 80); c.Fish == nil {
 		g.Snd.Play("hut")
+		g.Feel("met", 90)
 		g.Note("Câu được "+data.Lower(i.Name)+".", g.A.Item(i))
 		return
 	}
@@ -242,6 +250,7 @@ func (p *play) land(g *Game) {
 	}
 	switch {
 	case c.Fish.King:
+		g.Feel("vui", 200)
 		g.Snd.Play("vang")
 		g.Tell(fmt.Sprintf("Mặt nước vỡ tung! %s, dài %d phân, nằm trên bờ mà mắt vẫn nhìn mình như nhìn đứa trẻ. Chuyện này cả làng sẽ kể tới mùa sau.", i.Name, c.Cm), nil)
 	case c.First:

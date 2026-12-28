@@ -342,35 +342,40 @@ func (b *beats) water(g *Game) {
 	}
 }
 
-// swimmer: head and shoulders over the water, an arm that comes round, foam behind.
+// swimmer: head and shoulders over the water, the arms coming round behind them, foam in his wake.
 func (b *beats) swimmer(g *Game, i, x, y int, move float64) {
 	p := &g.P
-	var s gfx.Sprite
-	fl := true
-	if i == 2 {
-		s, fl = g.A.Me(world.Right, 0, 1)
-	} else {
-		s, fl = g.A.Folk(g.A.Row(g.DB.People[b.who[i]]), world.Right, 0)
+	s, fl := g.A.Me(world.Right, 0, Bare)
+	skin := gfx.RGB(0xffe4c6)
+	if i != 2 {
+		n := g.A.Row(g.DB.People[b.who[i]])
+		s, fl = g.A.Folk(n, world.Right, 0)
+		skin = g.A.Skin[n]
 	}
 	bob := int(2 * math.Sin(move))
 	for k := range 5 {
 		p.Oval(x-26-k*13, y+4+k%2*3, 9-k, 3, white, uint32(150-k*26))
 	}
+	for a := range 2 { // half a turn apart: from behind over the head, and under water back again
+		t := float64(a)*math.Pi - move
+		hx, hy := 38*math.Cos(t), -44*math.Sin(t)
+		if hy > 4 {
+			continue
+		}
+		for r, c := range [2]gfx.Color{gfx.Mix(skin, gfx.RGB(0x40283c), 170), skin} {
+			for k := range 13 {
+				q := float64(k) / 12
+				w := 5 - r + k/11
+				p.Oval(x-4+int(hx*q), y-6+bob+int(hy*q), w, w, c, 255)
+			}
+		}
+		if hx > 0 && hy > -16 { // the hand goes in
+			p.Oval(x-4+int(hx), y+2, 9, 3, white, 220)
+		}
+	}
 	p.DrawEx(g.A.Twice(crown(s, 23)), x-26, y-42+bob, fl, 255)
 	p.Oval(x, y+5, 27, 5, gfx.RGB(0x7cc8f6), 255)
 	p.Oval(x, y+7, 27, 5, gfx.RGB([2]uint32{0x4ba2e2, 0x5cb4ee}[b2i(i == 2)]), 255)
-	skin := gfx.RGB(0xf2b88c)
-	for a := range 2 { // two arms, half a turn apart
-		t := move + float64(a)*math.Pi
-		ax, ay := x+int(24*math.Cos(t)), y-8-int(20*math.Sin(t))
-		if math.Sin(t) > -.2 {
-			p.Oval(ax, ay, 6, 6, gfx.RGB(0x7a3c34), 255)
-			p.Oval(ax, ay, 5, 5, skin, 255)
-			p.Oval((ax+x)/2, (ay+y-4)/2, 5, 5, skin, 255)
-		} else {
-			p.Oval(ax, y+4, 7, 3, white, 200)
-		}
-	}
 }
 
 // boat: a dragon, six people and their oars.

@@ -88,7 +88,7 @@ func (q *parade) Update(g *Game) {
 }
 
 func (q *parade) Draw(g *Game) {
-	g.village(cast{Map: "lang_giua", X: q.x, Y: q.y - 14, Folk: q.folk, Me: q.me, Clock: 16*60 + 20, Bare: true})
+	g.village(cast{Map: "lang_giua", X: q.x, Y: q.y - 14, Folk: q.folk, Me: q.me, Clock: 16*60 + 20, Bare: true, Stage: true})
 	p := &g.P
 	name := func(s string, x, y float64, up bool) {
 		X, Y := g.board(x, y)

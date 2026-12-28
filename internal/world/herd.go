@@ -42,6 +42,12 @@ type Animal struct {
 	late   int
 	inside bool // the errand ends in the barn
 	hand   int  // frames it is moved by the scene and not by itself
+	leap   int  // frames left of its hops
+	fright int  // frames it goes on trembling
+	still  int  // frames it stands for whoever strokes or milks it
+	huff   bool // has shown its back already
+	met    int  // the day, plus one, on which it last ran to its master
+	hurry  int  // frames it has been running to him, or standing at the trough
 }
 
 const yard = "nong_trai"
@@ -197,6 +203,13 @@ func (w *World) fits(a *Animal, x, y float64) bool {
 	if a.Swim {
 		return m.GroundAt(int(x)-9, int(y)-8) == 'w' && m.GroundAt(int(x)+9, int(y)-8) == 'w' && m.GroundAt(int(x), int(y)+6) == 'w'
 	}
+	half := float64(a.K.Size) * 1.6
+	if a.Young {
+		half *= .7
+	}
+	if !m.Outdoor && (x < 14+half || x > float64(m.W*16)-14-half) { // its head would be in the wall
+		return false
+	}
 	return m.Free(x, y) && (!big(a.K) || m.Free(x-8, y) && m.Free(x+8, y))
 }
 
@@ -229,7 +242,7 @@ func (w *World) crowded(a *Animal, p Pt) bool {
 
 func (w *World) drop(a *Animal) {
 	p, _ := w.somewhere(a)
-	a.X, a.Y, a.Dir, a.wait = p.X, p.Y, Dir(w.rng.IntN(4)), w.rng.IntN(200)
+	a.X, a.Y, a.Dir, a.wait = p.X, p.Y, w.turned(a), w.rng.IntN(200)
 	a.Pose = []int{Standing, Grazing, Lying}[w.rng.IntN(3)]
 }
 
@@ -327,8 +340,16 @@ func (a *Animal) toward(p Pt, sp float64) bool {
 	return false
 }
 
+// turned is a way to look for an animal that has nothing to look at.
+func (w *World) turned(a *Animal) Dir {
+	if a.Swim {
+		return Left + Dir(w.rng.IntN(2))
+	}
+	return Dir(w.rng.IntN(4))
+}
+
 func (a *Animal) face(dx, dy float64) {
-	if math.Abs(dx) > math.Abs(dy)*.8 {
+	if a.Swim || math.Abs(dx) > math.Abs(dy)*.8 { // half of a duck from behind looks like nothing on earth
 		a.Dir = Left
 		if dx > 0 {
 			a.Dir = Right
@@ -348,6 +369,11 @@ func (w *World) stepHerd() {
 	for _, a := range w.Herd {
 		if a.BubT > 0 {
 			a.BubT--
+		}
+		a.fright, a.still = max(0, a.fright-1), max(0, a.still-1)
+		if a.leap > 0 {
+			a.leap--
+			a.Z = map[bool]float64{true: 3, false: 6}[big(a.K)] * math.Abs(math.Sin(float64(a.leap)*math.Pi/14))
 		}
 		a.Go = false
 		if a.hand > 0 {
@@ -388,7 +414,9 @@ func (w *World) errand(a *Animal) {
 		if a.sent = false; a.inside {
 			w.settle(a)
 		} else {
-			a.Swim = a.K.ID == "vit"
+			if a.Swim = a.K.ID == "vit"; a.Swim {
+				a.Dir = w.turned(a)
+			}
 		}
 	}
 }
@@ -397,6 +425,9 @@ func (w *World) errand(a *Animal) {
 func (w *World) amble(a *Animal) {
 	if a.B != nil && a.B.Nest > 0 { // stays on her eggs, whoever has stroked her
 		a.way, a.Pose = nil, Lying
+		return
+	}
+	if len(a.way) == 0 && w.moody(a) {
 		return
 	}
 	if len(a.way) > 0 {
@@ -443,7 +474,7 @@ func (w *World) amble(a *Animal) {
 	case r < 80:
 		a.Pose, a.wait = Lying, 400+w.rng.IntN(900)
 	default:
-		a.Pose, a.wait, a.Dir = Standing, 50+w.rng.IntN(160), Dir(w.rng.IntN(4))
+		a.Pose, a.wait, a.Dir = Standing, 50+w.rng.IntN(160), w.turned(a)
 	}
 }
 
@@ -519,6 +550,9 @@ func (w *World) heelAt(a *Animal) {
 // heel follows the player some steps behind; when he rests, so does it.
 func (w *World) heel(a *Animal, back int) {
 	if a.Map != w.Me.Map { // waits at the door
+		return
+	}
+	if w.anxious(a) {
 		return
 	}
 	p := w.step(back)
@@ -748,11 +782,18 @@ func (w *World) Follow(a *Animal) {
 	}
 }
 
-// Tell puts a sign over an animal's head.
-func (a *Animal) Tell(sign string) { a.Bubble, a.BubT = sign, 90 }
+// Tell puts a sign over an animal's head; one that is glad hops twice.
+func (a *Animal) Tell(sign string) {
+	a.Bubble, a.BubT = sign, 90
+	if sign == "tim" {
+		a.leap = 28
+	}
+}
 
 // Rest makes an animal take a pose and keep it for a while.
-func (a *Animal) Rest(pose, frames int) { a.way, a.Pose, a.wait = nil, pose, frames }
+func (a *Animal) Rest(pose, frames int) {
+	a.way, a.Pose, a.wait, a.still = nil, pose, frames, frames
+}
 
 // Home puts an animal where it belongs now: a bird on her eggs, a horse in its stable.
 func (w *World) Home(a *Animal) { w.settle(a) }

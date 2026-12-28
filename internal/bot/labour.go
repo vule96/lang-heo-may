@@ -513,7 +513,7 @@ func (f *Farmer) errands() {
 		for _, p := range offers {
 			if s.Stock("go") >= p.Wood && s.Stock("da") >= p.Stone && s.Money >= p.Cost+1500 {
 				f.Order("xuong_moc", "khach", 0, func(x string) bool { return x == p.Name })
-				if g.W.Me.Map == "xuong_moc" && s.Job == nil && g.W.Someone(17) != nil {
+				if g.W.Me.Map == "xuong_moc" && s.Job == nil && g.W.Someone(17) != nil && s.Stock("go") >= p.Wood { // he may have asked for wood himself
 					f.fail("the carpenter does not build %s", p.ID)
 				}
 				break

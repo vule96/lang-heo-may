@@ -32,7 +32,9 @@ type play struct {
 	hint  hint
 	step  float64
 	fast  bool // the last step was a run
+	trek  int  // frames on foot, as long as he does not know that he can run
 	disc  *disc
+	worn  int    // how worn out he was in the last frame
 	still int    // frames without a step, for hints that would only be in the way while riding
 	at    string // the map of the last frame: a new one may begin with a scene
 	last  [3]int // tile and direction of the last furrow
@@ -106,6 +108,7 @@ func (p *play) Update(g *Game) {
 			return
 		}
 	}
+	p.weigh(g)
 	w.Step(m.Outdoor)
 	g.chatter()
 	if m.Outdoor {
@@ -172,9 +175,9 @@ func (p *play) menus(g *Game) {
 		g.Snd.Play("mo")
 		g.Push(newPause(g))
 	case g.hit(BIn):
-		g.Set.Zoom = min(g.Scale, g.Set.Zoom+1)
+		g.Set.Far = max(0, g.Set.Far-1)
 	case g.hit(BOut):
-		g.Set.Zoom = max(0, g.Set.Zoom-1)
+		g.Set.Far = min(g.Scale, g.Set.Far+1)
 	}
 	old := p.slot
 	if g.In.Slot > 0 && g.In.Slot <= 8 {
@@ -208,11 +211,19 @@ func (p *play) walk(g *Game, m *world.Map) {
 		dy++
 	}
 	sp, ride, plough := 1.45, g.W.Ride != nil, g.W.Team != nil && g.W.Plough
-	if p.fast = g.Set.Run != g.down(BRun); p.fast {
+	if p.fast = g.Set.Dash != g.down(BRun); p.fast {
 		sp = 2.35
 	}
-	if g.S.Tired > 80 {
-		sp *= .7
+	if b.Go && g.S.Count["biet_chay"] == 0 { // told once, on the first long way he goes at a walk
+		if p.trek++; p.fast {
+			g.S.Count["biet_chay"] = 1
+		} else if p.trek > 360 {
+			g.S.Count["biet_chay"] = 1
+			g.Note(map[bool]string{true: "Giữ LT để chạy", false: "Giữ Shift để chạy"}[g.In.Pad], gfx.Sprite{})
+		}
+	}
+	if g.worn() == spent { // he can hardly put one foot before the other
+		p.fast, sp = false, 1.1
 	}
 	switch {
 	case ride:
@@ -283,6 +294,9 @@ func (p *play) walk(g *Game, m *world.Map) {
 			snd = "chan_tuyet"
 		}
 		g.Snd.Play(snd)
+		if p.fast {
+			p.kick(g, snd)
+		}
 	}
 	if d := m.DoorAt(b.X, b.Y); d != nil {
 		p.door(g, d)
@@ -318,6 +332,10 @@ func (p *play) door(g *Game, d *world.Door) {
 			g.W.Place(to, spot)
 			if len(g.W.Me.Map) > 7 && g.W.Me.Map[:8] == "nha_minh" {
 				g.W.Me.Dir = world.Up
+			}
+			if g.S.Wet() && !inside { // he shakes the rain off
+				g.feel = feeling{net: "nham", t: 34, shake: true}
+				p.burst(g.W.Me.X, g.W.Me.Y-26, 14, gfx.RGB(0xc4ecff), gfx.RGB(0x7cc8f6))
 			}
 		})
 	}
@@ -451,8 +469,11 @@ func (p *play) look(g *Game, m *world.Map) hint {
 			}
 			return hint{key: BOk, text: n, x: float64(tx*16 + 8), y: float64(ty*16 - 8), do: func() { p.pick(g, tx, ty) }}
 		}
-		if st.N > 0 && pl.At(tx, ty) != nil {
-			if v := p.verb(g, st); v != "" {
+		if t := pl.At(tx, ty); st.N > 0 && t != nil {
+			if i := p.fitter(g, st, t.Needs()); i >= 0 { // the wrong tool would only cost strength
+				return hint{key: BOk, text: "Lấy " + data.Lower(g.itemOf(g.S.Bag[i]).Name), x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.slot, p.leafT = i, 90; g.Snd.Play("chon") }}
+			}
+			if v := p.verb(g, st); v != "" && !g.idle(t, st.ID) {
 				return hint{key: BOk, text: v, x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }}
 			}
 		}
@@ -461,6 +482,19 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		return hint{key: BOk, text: "Quăng câu", x: x, y: y - 20, do: func() { p.use(g) }}
 	}
 	return card
+}
+
+// idle tells whether a stroke would change nothing on a tile: done already, or not its place. A better tool reaches beyond it.
+func (g *Game) idle(t *sim.Tile, tool string) bool {
+	return g.S.Tools[tool] == 0 && (tool == "cuoc" && t.K != sim.Bare || tool == "binh_tuoi" && (t.K != sim.Tilled || t.Wet))
+}
+
+// fitter finds the tool a tile asks for among the things at hand, when another one is held out to it; -1 = none.
+func (p *play) fitter(g *Game, st *sim.Stack, need string) int {
+	if need == "" || st.ID == need || !slices.Contains([]string{"cuoc", "liem", "riu", "bua"}, st.ID) {
+		return -1
+	}
+	return slices.IndexFunc(g.S.Bag[:8], func(b sim.Stack) bool { return b.N > 0 && b.ID == need })
 }
 
 func (p *play) verb(g *Game, st *sim.Stack) string {
@@ -486,7 +520,7 @@ func (p *play) verb(g *Game, st *sim.Stack) string {
 func (p *play) pick(g *Game, tx, ty int) {
 	st, ok := g.S.Pick(g.S.Plot(g.W.Me.Map), tx, ty)
 	if !ok {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note("Túi đồ đầy rồi.", gfx.Sprite{})
 		return
 	}
@@ -496,6 +530,7 @@ func (p *play) pick(g *Game, tx, ty int) {
 	name := i.Name
 	if st.Q > 0 {
 		name += [4]string{"", " ngon", " hảo hạng", " vàng"}[st.Q]
+		g.Feel("vui", 30+20*st.Q)
 	}
 	g.Note(fmt.Sprintf("+%d %s", st.N, name), g.A.Item(i))
 }
@@ -530,7 +565,7 @@ func (p *play) use(g *Game) {
 	_, _, tx, ty := g.front()
 	pl := g.S.Plot(g.W.Me.Map)
 	fail := func(why string) {
-		g.Snd.Play("sai")
+		g.Refuse()
 		g.Note(why, g.A.Item(i))
 	}
 	switch i.Kind {
@@ -744,11 +779,19 @@ func (p *play) offer(g *Game) {
 // eat takes something from the bag into the mouth and says how it was.
 func (g *Game) eat(slot int) bool {
 	i := g.itemOf(g.S.Bag[slot])
+	pale := g.worn() == spent
 	n, ok := g.S.Eat(slot)
 	if !ok {
 		return false
 	}
 	g.Snd.Play("an")
+	g.feel = feeling{net: "an", t: 70}
+	if pale && g.worn() < spent || i.Heal >= 40 { // the colour comes back into his cheeks
+		g.feel.then = "vui"
+	}
+	if i.Heal < 0 {
+		g.feel.then = "choang"
+	}
 	t := fmt.Sprintf("Thể lực +%d", n)
 	switch {
 	case i.Heal < 0:
@@ -986,7 +1029,20 @@ func (p *play) Draw(g *Game) {
 	if p.liftT > 0 {
 		c.Lift, c.Pose = p.lift, 3
 	}
+	still := p.still
+	if me.Go || c.Pose != 0 {
+		still = 0
+	}
+	b := g.bearing(still)
+	if c.Net = b.net; c.Pose == 0 && !me.Go {
+		c.Pose = b.pose
+	}
+	c.Off = [2]int{b.dx, b.dy}
 	g.village(c)
+	g.aura(b, int(me.X-g.cam[0]), int(me.Y-g.cam[1]), still)
+	if g.worn() == spent {
+		g.gloom(.3 + .1*math.Sin(float64(g.T)/14))
+	}
 	if p.rod != nil {
 		p.drawRod(g)
 	}
@@ -1015,20 +1071,36 @@ func (p *play) Draw(g *Game) {
 		}
 	}
 	if h := p.hint; h.text != "" && (p.still > 40 || g.W.Ride == nil && (g.W.Team == nil || !g.W.Plough)) && g.Top() == Scene(p) && p.act == 0 && p.hold == 0 && p.rod == nil && p.disc == nil && !g.Busy() {
-		x, y := g.board(h.x, h.y)
-		w := g.A.F.Width(h.text) + 14
-		if h.alt != "" {
-			w += g.A.F.Width(h.alt) + 20
-		}
-		x, y = min(630-w, max(6, x-w/2)), max(4, y)
-		k := g.P.Key(x, y, g.keyName(h.key))
-		st := gfx.Style{Col: white, Outline: dark}
-		n := g.P.Text(g.A.F, h.text, x+k+3, y+1, st)
-		if h.alt != "" {
-			x += k + n + 9
-			k = g.P.Key(x, y, g.keyName(BAlt))
-			g.P.Text(g.A.F, h.alt, x+k+3, y+1, st)
-		}
+		g.prompt(h)
+	}
+}
+
+// prompt says on a slip what the main button would do: over the thing itself, but never across the player's face.
+func (g *Game) prompt(h hint) {
+	p, me := &g.P, &g.W.Me
+	w := g.A.F.Width(h.text) + g.A.F.Width(g.keyName(h.key)) + 17
+	if h.alt != "" {
+		w += g.A.F.Width(h.alt) + g.A.F.Width(g.keyName(BAlt)) + 19
+	}
+	x, y := g.board(h.x, h.y)
+	x0, top := g.board(me.X-14, me.Y-45)
+	x1, foot := g.board(me.X+14, me.Y)
+	if x -= w / 2; x < x1 && x+w > x0 && y < foot && y+17 > top {
+		x, y = (x0+x1-w)/2, top-20
+	}
+	x, y = min(634-w, max(6, x)), max(4, y)
+	p.Shade(x+1, y+2, w, 17, night, 80)
+	p.Fill(x, y+1, w, 15, dark)
+	p.Fill(x+1, y, w-2, 17, dark)
+	p.Fill(x+1, y+1, w-2, 15, fill)
+	p.Fill(x+1, y+15, w-2, 1, shd)
+	x += 4
+	x += p.Key(x, y+3, g.keyName(h.key)) + 4
+	x += p.T(h.text, x, y+5, ink)
+	if h.alt != "" {
+		x += 9
+		x += p.Key(x, y+3, g.keyName(BAlt)) + 4
+		p.T(h.alt, x, y+5, ink)
 	}
 }
 
@@ -1136,10 +1208,7 @@ func (p *play) hud(g *Game) {
 		b.Draw(g.A.S("m/thang"), 320-w/2+7, 9)
 		b.T(t, 320-w/2+26, 14, ink)
 	}
-	b.Green(532, 6, 102, 28)
-	b.Draw(g.A.S("i/xu"), 539, 15)
-	b.Large(Xu(s.Money), 610, 13, ink, shd, gfx.Right)
-	b.T("xu", 615, 19, sub)
+	g.coins()
 	if s.Count["xem_tv"] == s.Day+1 {
 		w := map[string]string{"nang": "Mai nắng", "mua": "Mai mưa", "bao": "Mai bão", "tuyet": "Mai tuyết", "bao_tuyet": "Mai bão tuyết"}[s.Tomorrow]
 		ww := g.A.F.Width(w) + 34
@@ -1158,7 +1227,7 @@ func (p *play) hud(g *Game) {
 	}
 	// strength
 	b.Green(16, 336, 118, 18)
-	b.Draw(g.A.S("u/mat_nd"), 6, 337)
+	g.mug(8, 334)
 	b.Fill(26, 342, 78, 7, gfx.RGB(0x5a352c))
 	b.Fill(27, 343, 76, 5, line)
 	k := 76 * s.Stam / s.StamMax

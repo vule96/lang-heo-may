@@ -345,14 +345,21 @@ func (g *Game) counter(who *data.Person, word string, shelf []string) {
 
 // purse shows the money and the hour in the corner of a full-screen board.
 func (g *Game) purse() {
+	g.coins()
 	p := &g.P
-	p.Green(532, 6, 102, 28)
-	p.Draw(g.A.S("i/xu"), 539, 15)
-	p.Large(Xu(g.S.Money), 610, 13, ink, shd, gfx.Right)
-	p.T("xu", 615, 19, sub)
 	p.Green(532, 39, 102, 19)
 	t, part := ClockText(g.S.Clock())
 	p.TC(t+" "+part+", "+data.Weekdays[g.S.Weekday()], 583, 46, ink)
+}
+
+// coins is the plate with the money in the corner, which grows with it.
+func (g *Game) coins() {
+	p, t := &g.P, Xu(g.S.Money)
+	w := max(102, 2*g.A.F.Width(t)+48)
+	p.Green(634-w, 6, w, 28)
+	p.Draw(g.A.S("i/xu"), 641-w, 15)
+	p.Large(t, 610, 13, ink, shd, gfx.Right)
+	p.T("xu", 615, 19, sub)
 }
 
 func (g *Game) speech(who *data.Person, word string) {
