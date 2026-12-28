@@ -149,6 +149,9 @@ func (s *shop) buy(g *Game) {
 	}
 	g.Snd.Play("tien")
 	s.word = [4]string{"Cảm ơn nhé, lần sau lại ghé!", "Đủ chưa, còn cần gì nữa không?", "Của đây. Cầm cẩn thận.", "Khéo chọn đó!"}[(g.S.Count["buy"]+s.n)%4]
+	if q.Item.Kind == "do_nha" {
+		s.word = "Món này chở về tận nhà cho. Mở rương, sang Kho nội thất là thấy."
+	}
 	if n := len(s.thanks); n > 0 {
 		s.word = s.thanks[g.S.Count["buy"]%n]
 	}

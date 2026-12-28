@@ -3,7 +3,7 @@ thu_moi.py so_nam hat_giong      (6 năm mất chừng 2 phút)"""
 import glob, gzip, json, subprocess, sys, tempfile
 
 years, seed = int(sys.argv[1]), sys.argv[2]
-kinds = ("gat:", "bat:", "dao:", "nau:", "gap:", "chuyen_lan:", "de:", "khach:", "hong:", "phien:", "sap:", "can:", "quen_xong:", "thu_cu:")  # six books, what the feasts have been, what the market has been
+kinds = ("gat:", "bat:", "dao:", "nau:", "gap:", "chuyen_lan:", "de:", "khach:", "hong:", "phien:", "sap:", "can:", "quen_xong:", "thu_cu:", "beo:", "hom:", "hoi_am:", "chu:", "mien:", "canh:ghe_")  # six books, what the feasts, the market and the boats have been
 seen = set()
 for y in range(1, years + 1):
     with tempfile.TemporaryDirectory() as d:

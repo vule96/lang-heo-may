@@ -522,6 +522,9 @@ func play(db *data.DB, art *scene.Art, args []string) {
 	if m["ai"] != "" {
 		f.Girl = m["ai"]
 	}
+	for _, id := range strings.FieldsFunc(m["lang"], func(r rune) bool { return r == '+' }) { // the village has built that already
+		g.S.Count["lang:"+id] = 1
+	}
 	if m["anh"] != "" { // a picture of every kind of trouble: anh=/tmp/x -> /tmp/x0.png ...
 		f.Seen = func() {
 			g.Draw()
@@ -590,6 +593,11 @@ func play(db *data.DB, art *scene.Art, args []string) {
 		fmt.Printf(" %s %d/%d", q.ID, g.S.Filled(q), q.Goal)
 	}
 	fmt.Printf("\n  own stand: %d market days, %d coins for goods worth %d; the market leans to %q", f.Stall[0], f.Stall[1], f.Stall[2], g.S.Lean())
+	fmt.Print("\n  boats:")
+	for _, l := range db.Lands { // met, things sent there, how far their story has come
+		fmt.Printf(" %s %d/%d/%d", l.ID, g.S.Count["ghe:"+l.ID], g.S.Count["gui:"+l.ID], g.S.Reached(l.ID))
+	}
+	fmt.Printf("; %d stories told, %d chests, %d white pebbles", g.S.Count["ke_chuyen"], g.S.Count["mua_hom"], g.S.Count["cuoi_trang"])
 	fmt.Printf("\n  market %d, dug %d, broke %d, ate %d\n", g.S.Count["ban_cho"], g.S.Count["dao"], g.S.Count["dap"], g.S.Count["eat"])
 	for _, e := range g.S.Diary {
 		fmt.Printf("  day %d %s: %s\n", e.Day, e.ID, e.Text)

@@ -309,9 +309,9 @@ func TestTongueToTheEnd(t *testing.T) {
 		s.Boats = nil
 		v := s.SetBoat("tau_la", "", "")
 		g.W.Morning()
-		for range 4 {
+		for range 5 {
 			n := s.NextWord()
-			if n == nil || v.Told >= 3 {
+			if n == nil || v.Told >= wordy {
 				break
 			}
 			known := s.Count["chu:"+n.ID] > 0

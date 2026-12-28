@@ -17,7 +17,10 @@ import (
 // Those who come from far away: how each of them does business, what is given to them to take along, the shelf by the pass.
 // The words are in data/ghe and data/canh/ghe.txt, the rules in internal/sim/voyage.go.
 
-const barter = 180 // what a story is worth at the least, in goods
+const (
+	barter = 180 // what a story is worth at the least, in goods
+	wordy  = 4   // words that can be guessed on one voyage
+)
 
 // ashore is the talk with somebody beside his boat. False = he is not there.
 func (g *Game) ashore(a *world.Actor, end func()) bool {
@@ -129,7 +132,7 @@ func (g *Game) deck(p *data.Person, v *sim.Voyage, l *data.Land, end func()) {
 		add(true, "Cho xem hàng", func() { g.hold(p, v, l, end) })
 	}
 	if l.Kind == "tieng" {
-		add(s.NextWord() != nil && v.Told < 3, "Đoán coi ông ấy nói gì", func() { g.guess(p, v, back) })
+		add(s.NextWord() != nil && v.Told < wordy, "Đoán coi ông ấy nói gì", func() { g.guess(p, v, back) })
 		add(s.Reached(l.ID) < 5 && g.grasped(), "Dắt ông ấy đi tìm", func() { g.lead(p, end) })
 	}
 	add(l.ID == "pho_den" && s.Reached("pho_den") >= 3 && s.Reached("xeo_dua") >= 2 && s.Reached("xeo_dua") < 4 && s.Count["tim_ut"] == 0, "Hỏi về cậu thợ hay vẽ lá dừa", func() {
@@ -671,11 +674,7 @@ func (g *Game) boatNews() string {
 	if v == nil || g.S.Count["ghe:"+g.DB.Lands[0].ID] == 0 {
 		return ""
 	}
-	n := v.Said%sim.DaysInSeason + 1
-	when := "ngày " + strconv.Itoa(n)
-	if n <= 10 {
-		when = "mùng " + strconv.Itoa(n)
-	}
+	when := dayWord(v.Said)
 	switch {
 	case g.S.Day >= v.Day:
 		when = "đang"
@@ -683,6 +682,31 @@ func (g *Game) boatNews() string {
 		return "Ghe " + g.S.From(v).Name + " hẹn " + when + " mà chưa thấy. Ông Chài nói cứ để đèn ở đầu bến."
 	}
 	return strings.ReplaceAll(g.S.From(v).News, "{hen}", when)
+}
+
+// dayWord is a day as people name it: mùng 3, ngày 17.
+func dayWord(day int) string {
+	n := day%sim.DaysInSeason + 1
+	if n <= 10 {
+		return "mùng " + strconv.Itoa(n)
+	}
+	return "ngày " + strconv.Itoa(n)
+}
+
+// lookout: those who live by the water have seen or heard who comes next.
+func (g *Game) lookout(p *data.Person) (o data.Line, ok bool) {
+	v := g.S.Expected()
+	if v == nil || g.S.Day >= v.Day || g.S.Day > v.Said || g.S.Count["ghe:"+v.Land] == 0 {
+		return o, false
+	}
+	for _, l := range g.DB.Texts["*ghe_sap"] {
+		if l.Tags[0] == p.ID && !g.saidLately(p.ID, l.Text) {
+			g.said = append(g.said, p.ID+l.Text)
+			l.Text = strings.NewReplacer("{cho}", g.S.From(v).Name, "{hen}", dayWord(v.Said)).Replace(l.Text)
+			return l, true
+		}
+	}
+	return o, false
 }
 
 // poleFX hangs the goods on the pole of the boat that shows them there.

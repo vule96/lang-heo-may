@@ -138,7 +138,7 @@ nhan: Con gửi {mon} lên cho bà ngoại coi nha chú. Bà coi bằng tay.
 nhan: {Mon} này để con đi đường trong, mau hơn. Đường ngoài có con chó dữ. Nó dữ mà nó hiền.
 roi: Bữa nay con xách hết nổi rồi chú. Bữa sau nha.
 
-@tau_la | tavi_ | song | ghe:cu_lao:1 -xuan -dong ngay:150 -o_lai:tavi_ | tieng | tau_la
+@tau_la | tavi_ | song | ghe:cu_lao:1 -dong ngay:150 -o_lai:tavi_ | tieng | tau_la
 ten: Phương Lạ
 hang: hop_nhac kinh_van_hoa so_co_la hat_hoa_chuong hat_hoa_lam ngoc_trai
 ua: an rau

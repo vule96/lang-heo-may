@@ -53,7 +53,7 @@ func TestWords(t *testing.T) {
 		known["hoi_am."+a.ID] = a.Diary != ""
 	}
 	text := func(who, s string) {
-		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "", "{Mon}", "", "{that}", "", "{That}", "").Replace(s))
+		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "", "{Mon}", "", "{that}", "", "{That}", "", "{hen}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
 			t.Errorf("%s: unknown name in braces: %s", who, s)
 		}

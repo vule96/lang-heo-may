@@ -166,7 +166,9 @@ Sáu câu:
 
 ### 4. Ghe buôn từ nhiều miền
 
-**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao.** Đang làm.
+**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao. Xong 29/12/2026.**
+
+Đợt đầu năm miền, tám người, 49 lá hồi âm, 21 cảnh. Sáu nông trại, mỗi nông trại mười năm (`TestVoyagesOfTenYears`): góp xong bến chừng một tuần thì ghe đầu tiên tới, năm miền mở đủ trong khoảng năm tháng, sau đó chừng tám ngày có một chuyến ghe, mười ngày thì ba ngày bến có ghe đậu. Bến tốn 400 gỗ, 200 đá, 80.000 xu, nên với người chơi thường thì ý này bắt đầu từ cuối năm hai, đúng lúc cần thứ mới.
 
 Trước bản này: thuyền trưởng Sóng ghé bến mỗi mùa ba đợt nhưng không bán gì, lái buôn Xa tới mỗi Chủ nhật. Góp xong Bến tàu lớn thì ngoài chuyến đò ra đảo, bến vẫn vắng.
 

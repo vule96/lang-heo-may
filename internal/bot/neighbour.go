@@ -33,6 +33,7 @@ func (f *Farmer) neighbour() {
 	if s.Day%30 == 17 {
 		f.abroad()
 	}
+	f.boats()
 }
 
 // court goes to see the girl: her story first, then a present and a few words.

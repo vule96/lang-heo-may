@@ -134,6 +134,15 @@ ghet: Cái này tui rờ là biết hổng phải dưa.
 @lai_xa
 0 ghe_ban_may: Cái kệ trên đèo đó, tôi đi ngang là đứng thẳng lưng lại. Không ai nhìn mà tự nhiên mình đứng đắn. Lỗ vốn thật.
 
+# ---------------------------------------------------------------- mấy hôm trước khi ghe tới: {cho} là miền, {hen} là ngày hẹn
+
+@*ghe_sap
+ong_chai: Ghe {cho} hẹn {hen} ghé. Ông dọn chỗ rồi, còn cất mấy cái giỏ đi cho người ta khỏi vấp.
+yen ~cuoi: Ghe {cho} {hen} tới đó anh! Em neo đò xích ra một khúc rồi, bến mình giờ phải nhường nhau!
+long: Ghe {cho} hẹn {hen}. Tôi canh từ sáng. Không phải mong đâu. Canh vậy thôi.
+chu_luoi: Ghe {cho}, {hen}. Nước vừa.
+cua ~cuoi: Anh ơi {hen} ghe {cho} tới đó! Em đếm từng ngày bằng vỏ ốc! Mà em lỡ ăn mất hai con rồi, chắc còn đúng!
+
 # ---------------------------------------------------------------- đổi hàng lấy chuyện
 
 @*khoi_moi

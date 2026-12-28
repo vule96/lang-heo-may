@@ -287,6 +287,9 @@ func (g *Game) hearsay(p *data.Person) (o data.Line, ok bool) {
 			return o, true
 		}
 	}
+	if l, ok := g.lookout(p); ok {
+		return l, true
+	}
 	if b == nil {
 		return o, false
 	}

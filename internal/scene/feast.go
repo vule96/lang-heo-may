@@ -198,7 +198,11 @@ func (g *Game) prize(l []data.Give) {
 	}
 	for _, q := range l {
 		if it := g.DB.Items[q.ID]; it != nil {
-			g.Note(fmt.Sprintf("+%d %s", q.N, it.Name), g.A.Item(it))
+			where := ""
+			if it.Kind == "do_nha" {
+				where = ", trong Kho nội thất"
+			}
+			g.Note(fmt.Sprintf("+%d %s%s", q.N, it.Name, where), g.A.Item(it))
 		}
 	}
 }

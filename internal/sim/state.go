@@ -6,6 +6,7 @@ import (
 	"math/rand/v2"
 	"slices"
 	"strconv"
+	"strings"
 )
 
 func number(n int) string { return strconv.Itoa(n) }
@@ -195,6 +196,12 @@ func (s *State) Attach(db *data.DB) {
 	s.recall()
 	s.fairs()
 	s.Boats = slices.DeleteFunc(s.Boats, func(v *Voyage) bool { return db.Land(v.Land) == nil })
+	s.Parcels = slices.DeleteFunc(s.Parcels, func(p *Parcel) bool {
+		if scene, ok := strings.CutPrefix(p.ID, "@"); ok {
+			return db.Cuts[scene] == nil
+		}
+		return db.Land(p.Land) == nil || db.Items[p.ID] == nil
+	})
 	s.bazaar()
 	s.Version = Version
 }

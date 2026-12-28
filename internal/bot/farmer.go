@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"heomay/internal/data"
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"heomay/internal/world"
@@ -302,7 +303,7 @@ func (f *Farmer) sells(b sim.Stack) bool {
 		return false
 	}
 	switch i.Kind {
-	case "nong_san", "hoa", "qua", "hai", "ca", "da_quy", "do_co", "con_trung":
+	case "nong_san", "hoa", "qua", "qua_cho", "hai", "ca", "da_quy", "do_co", "con_trung":
 		return i.Price > 0 && b.ID != "ngoc_trai"
 	case "vat_lieu", "rac":
 		most := map[string]int{"go": 700, "da": 300}[b.ID] // for the carpenter
@@ -311,6 +312,8 @@ func (f *Farmer) sells(b sim.Stack) bool {
 		return b.N > 25 || f.G.S.Stock(b.ID) > 60
 	case "mon":
 		return b.N > 4
+	case "nau": // presents from far away; flour and sugar are for the kitchen
+		return i.Price > 0 && slices.ContainsFunc(f.G.DB.Lands, func(l *data.Land) bool { return slices.Contains(l.Goods, b.ID) })
 	}
 	return false
 }
