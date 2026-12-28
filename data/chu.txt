@@ -239,17 +239,17 @@ xu: "Tiền thua cờ, trả lại cho biển." Đếm ra cũng được kha kh�
 
 # Tên gợi ý cho con.
 @*ten_con
-nam: Thóc
+nam: Tôm
 nam: Tí
 nam: Bách
 nam: Đậu
 nam: Sóc
 nam: An
-nam: Nghé
+nam: Nhím
 nam: Khoai
 nu: Gạo
 nu: Na
-nu: Mơ
+nu: Thỏ
 nu: Bông
 nu: Sen
 nu: Ngô

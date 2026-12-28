@@ -137,17 +137,20 @@ func (q *finale) Draw(g *Game) {
 		}
 	}
 	p.Fill(326, 46, 1, 278, line)
-	fish, dishes := 0, 0
+	fish, dishes, tales := 0, 0, 0
 	for _, f := range g.DB.FishL {
 		fish += s.Count["bat:"+f.ID]
 	}
 	for _, d := range g.DB.Dishes {
 		dishes += s.Count["nau:"+d.ID]
 	}
+	for _, o := range g.DB.OmenL {
+		tales += s.Count["chuyen_lan:"+o.ID]
+	}
 	for i, r := range [][2]string{
 		{"Nông sản đã hái", Xu(s.Count["pick"])}, {"Tiền gửi bán", Xu(s.Earned) + " xu"}, {"Cá đã câu", Xu(fish) + " con"},
 		{"Món đã nấu", Xu(dishes)}, {"Vật nuôi trong chuồng", fmt.Sprint(len(s.Beasts))}, {"Người thân từ năm tim", fmt.Sprint(s.Friends())},
-		{"Lễ hội đã dự", fmt.Sprintf("%d, thắng %d", s.Count["di_hoi"], s.Count["thang_hoi"])}, {"Chuyện lạ đã gặp", fmt.Sprint(s.Count["su_kien"])}, {"Việc đã giúp", fmt.Sprint(s.Count["giup"])},
+		{"Lễ hội đã dự", fmt.Sprintf("%d, thắng %d", s.Count["di_hoi"], s.Count["thang_hoi"])}, {"Chuyện lạ đã gặp", fmt.Sprint(tales)}, {"Việc đã giúp", fmt.Sprint(s.Count["giup"])},
 	} {
 		y := 50 + i*17
 		if q.t < 20+i*6 {

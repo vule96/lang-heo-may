@@ -262,7 +262,10 @@ func (g *Game) tellFound(f *data.Leaf, id string, n int) string {
 	case "cay", "hai_luom":
 		return fmt.Sprintf("Đã hái %s", Xu(n))
 	case "ca":
-		return fmt.Sprintf("Đã câu %d, dài nhất %d cm", n, g.S.Count["dai:"+id])
+		if cm := g.S.Count["dai:"+id]; cm > 0 {
+			return fmt.Sprintf("Đã câu %d, dài nhất %d cm", n, cm)
+		}
+		return fmt.Sprintf("Đã câu %d", n)
 	case "mon":
 		return fmt.Sprintf("Đã nấu %d lần", n)
 	case "con_trung":

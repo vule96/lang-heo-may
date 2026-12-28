@@ -21,7 +21,7 @@ type parade struct {
 }
 
 const (
-	paradeGap  = 27.  // pixels between two walkers, who go in two files
+	paradeGap  = 30.  // pixels between two walkers, who go in two files
 	paradeWalk = .9   // how fast they come
 	paradePan  = .36  // and how fast the picture goes to meet them
 	paradeRoad = 31.6 // the road through the village, in tiles

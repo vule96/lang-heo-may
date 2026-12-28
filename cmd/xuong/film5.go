@@ -163,9 +163,9 @@ func stage5(f *film) {
 	f.Wait(90)
 
 	// three years are over
-	s.Count["pick"], s.Earned, s.Count["di_hoi"], s.Count["thang_hoi"], s.Count["giup"], s.Count["lam_thue_tong"], s.Count["su_kien"] = 1640, 436000, 52, 14, 27, 6, 41
+	s.Count["pick"], s.Earned, s.Count["di_hoi"], s.Count["thang_hoi"], s.Count["giup"], s.Count["lam_thue_tong"] = 1640, 436000, 52, 14, 27, 6
 	s.Wife = &sim.Wife{ID: "man", Day: 107, Mood: 92}
-	s.Kids = []*sim.Kid{{Name: "Thóc", Mum: "man", Born: 160, Seen: 3}}
+	s.Kids = []*sim.Kid{{Name: "Tôm", Mum: "man", Born: 160, Seen: 3}}
 	for i := range 9 {
 		s.Rooms = append(s.Rooms, sim.Placed{ID: "ghe", X: i})
 	}
@@ -179,9 +179,12 @@ func stage5(f *film) {
 	for _, l := range g.DB.Leaves {
 		for i, id := range l.IDs {
 			if i*7%10 < 8 {
-				s.Count[map[string]string{"cay": "gat:", "ca": "bat:", "khoang": "dao:", "mon": "nau:", "con_trung": "bat:", "hai_luom": "gap:", "chuyen": "chuyen_lan:"}[l.ID]+id] = 4 + i%9
+				s.Count[map[string]string{"cay": "gat:", "ca": "bat:", "khoang": "dao:", "mon": "nau:", "con_trung": "bat:", "hai_luom": "gap:", "chuyen": "chuyen_lan:"}[l.ID]+id] = map[bool]int{true: 1 + i%2, false: 4 + i%9}[l.ID == "chuyen"]
 			}
 		}
+	}
+	for _, c := range g.DB.FishL {
+		s.Count["dai:"+c.ID] = c.Size[1] * 9 / 10
 	}
 	for i, l := range g.DB.Leaves {
 		if i != 1 {
