@@ -1,22 +1,26 @@
 # Làng Heo May
 
-Game nông trại cho Windows, tiếng Việt: thừa hưởng nông trại bỏ hoang của ông nội, gây dựng lại, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Một file `.exe`, chạy không cần mạng.
+Game nông trại cho Windows, tiếng Việt: thừa hưởng nông trại bỏ hoang của ông nội, gây dựng lại, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Chơi bằng bàn phím, chuột hoặc tay cầm, không cần mạng.
 
 ![Màn hình đầu, nông trại, hầm mỏ, câu cá, hẹn hò, đám cưới, lễ hội, chuyện bất ngờ và họp làng](docs/gioi-thieu.jpg)
 
 ## Tải về
 
-**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (9 MB, Windows 10 và 11, 64-bit). Giải nén rồi bấm đúp `Lang Heo May.exe`, không phải cài gì. Windows có thể cảnh báo vì [app chưa ký số](#app-chưa-ký-số).
+**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (8 MB, Windows 10 và 11, 64-bit). Giải nén rồi chạy file bên trong. Windows có thể cảnh báo vì [app chưa ký số](#app-chưa-ký-số).
+
+- **Cài**: bấm đúp `Lang-Heo-May-Windows-Setup.exe`, đợi vài giây là chơi được. Không hỏi quyền quản trị, không phải cài thêm gì. Biểu tượng có ở màn hình chính và menu Start.
+- **Lên bản mới**: thoát game, chạy bộ cài mới đè lên. Nông trại đang chơi vẫn còn.
+- **Gỡ**: Cài đặt của Windows, mục Ứng dụng, chọn Làng Heo May rồi Gỡ cài đặt. File lưu vẫn ở lại `%AppData%\LangHeoMay`, muốn bỏ hẳn thì xóa thư mục đó.
 
 Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo-may/releases).
 
 ## Trong game có gì
 
-- **Trồng trọt**: 41 loại rau củ, hoa, cây ăn quả theo mùa. Có nhà kính, mương nước và guồng tưới ruộng tự động.
-- **Vật nuôi**: gà, vịt, bò, cừu, dê, trâu, ong, tằm. Nuôi chó hoặc mèo, dạy chó canh trộm; nuôi ngựa từ nhỏ để cưỡi, chở hàng, đi đua.
+- **Trồng trọt**: 41 loại rau củ, hoa, cây ăn quả theo mùa. Có nhà kính để trồng trái mùa, có guồng nước tưới giùm nửa ruộng.
+- **Vật nuôi**: gà, vịt, bò, cừu, dê, trâu, ong, tằm. Nhận chó hoặc mèo từ nhỏ, về sau nuôi thêm được con kia; dạy chó canh trộm. Nuôi ngựa để cưỡi, chở hàng, đi đua.
 - **Hầm mỏ**: hai hầm, một hầm sâu 255 tầng chỉ vào được khi hồ đóng băng. Lấy quặng về lò rèn nâng dụng cụ.
 - **Câu cá, hái lượm, nấu ăn**: 48 loại cá phải giằng co mới lên, 24 loại côn trùng, 74 món ăn.
-- **Hẹn hò, gia đình**: bảy cô gái, mỗi cô một câu chuyện, có người khác cùng theo đuổi. Cưới rồi vợ phụ việc, biết vui biết giận, con lớn dần.
+- **Hẹn hò, gia đình**: bảy cô gái, mỗi cô một câu chuyện. Sáu cô có người khác cùng theo đuổi, chậm chân là cô ấy cưới người ta. Cưới rồi vợ phụ việc, biết vui biết giận, con lớn dần.
 - **Lễ hội**: 20 hội mỗi năm, 18 hội có trò chơi hoặc thi đấu: gói bánh chưng, đua thuyền, đua ngựa, thi gà, ném tuyết.
 - **Chuyện bất ngờ**: 34 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng. Xử lý cách nào thì về sau làng nhớ cách đó.
 - **Ba năm**: làng chấm tám mặt, có chín kết cục. Sổ sưu tầm bảy trang, trang nào đầy cũng có quà.
@@ -35,41 +39,46 @@ Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo
 
 ### Mấy ngày đầu
 
-1. **Dọn đất**: liềm cắt cỏ, búa đập đá nhỏ, rìu chặt cành. Đá to và gốc cây để sau, khi dụng cụ đã nâng bậc.
-2. **Gieo hạt**: trong túi có sẵn hai gói hạt củ cải. Cuốc đất, đứng giữa rồi gieo, mỗi gói được 9 ô.
-3. **Tưới mỗi ngày**, trừ hôm mưa. Củ cải năm ngày là hái được.
-4. **Bán**: bỏ nông sản vào thùng gỗ cạnh giếng, 17:00 có người tới lấy và trả tiền.
-5. **Mua thêm hạt** ở tạp hóa bà Đong, mở 9:00 tới 17:00, nghỉ Chủ nhật.
-6. **Xem tivi** mỗi sáng để biết thời tiết ngày mai.
-7. **Đi ngủ** trước nửa đêm. Game lưu lúc ngủ.
+Dòng chữ dưới đồng hồ luôn nhắc việc nên làm tiếp. Không cần nữa thì tắt ở Cài đặt, mục "Bỏ dòng chỉ dẫn".
+
+1. **Xới đất**: ra ruộng phía dưới nhà, tìm khoảng trống gần lối đi, cầm cuốc xới 9 ô thành hình vuông 3 × 3.
+2. **Gieo hạt**: đứng vào ô chính giữa rồi gieo, một gói phủ đủ 9 ô. Trong túi có sẵn hai gói hạt củ cải.
+3. **Tưới mỗi ngày**, trừ hôm mưa. Hết nước thì múc ở giếng cạnh nhà. Củ cải năm ngày là nhổ được.
+4. **Vào làng làm quen**: gặp ai cũng chào một câu, mỗi ngày một lần. Tạp hóa bà Đong bán hạt, mở 8:00 tới 17:00, nghỉ Chủ nhật.
+5. **Bán**: bỏ nông sản vào thùng gỗ cạnh giếng, 17:00 có người tới lấy và trả tiền. Bỏ sau giờ đó thì sáng hôm sau mới lấy.
+6. **Xem tivi** trong nhà để biết thời tiết ngày mai.
+7. **Đi ngủ** trước 23:00 thì sáng dậy đầy sức, 2:00 chưa ngủ là ngất. Game lưu lúc ngủ.
 
 Mẹo nhỏ:
 
+- Dọn dần ruộng: liềm cắt cỏ, búa đập đá nhỏ, rìu chặt cành và gốc cây nhỏ. Gốc cây to cần rìu bạc, đá to cần búa bạc, tảng đá lớn nhất cần búa vàng.
+- Dụng cụ đã nâng bậc thì giữ nút lâu để làm cả vùng rộng.
 - Đồng hồ dừng khi ở trong nhà, cứ thong thả nấu ăn, xem sổ.
-- Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Cố quá sẽ ngất.
-- Trò chuyện mỗi ngày và tặng món người ta thích thì tim tăng. Món thích ghi trong sổ (phím J).
+- Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Cố quá sẽ ngất, mất một phần mười số tiền đang có.
+- Trò chuyện mỗi ngày và tặng món người ta thích thì tim tăng. Tặng trúng món nào thì sổ (phím J) ghi lại món đó.
 - Bấm M xem lịch để biết sinh nhật và lễ hội sắp tới.
-- Giữ nút lâu khi dụng cụ đã nâng bậc thì làm được cả vùng rộng.
 
 ### Phím
 
 | Việc | Bàn phím | Chuột | Tay cầm |
 | --- | --- | --- | --- |
-| Đi; giữ để đi nhẹ | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái, LT/RT |
-| Làm, nói chuyện, chọn | E, Enter, Cách | chuột trái | A |
-| Dồn sức cho dụng cụ, quăng cần | giữ E rồi thả | giữ chuột trái rồi thả | giữ A rồi thả |
+| Đi; giữ để đi chậm | WASD hoặc mũi tên; Shift | bấm vào chỗ muốn tới, hoặc giữ chuột trái | cần trái hoặc nút bốn hướng; LT, RT |
+| Làm, nói chuyện, chọn, vào cửa | E, Enter, Cách; cửa thì cứ đi thẳng vào | bấm vào người, đồ vật, ô đất, cửa | A |
+| Dồn sức cho dụng cụ, quăng cần | giữ E rồi thả | bấm vào ô đất hay mặt nước, giữ rồi thả | giữ A rồi thả |
 | Tặng, ăn thứ đang cầm, xem con vật trước mặt | F | chuột phải | X |
-| Quay lại, tạm dừng | Esc | | B, Start |
+| Quay lại, tạm dừng | Esc | vẫn dùng Esc | B, Start |
 | Đổi đồ đang cầm | 1–8, Q, R | con lăn, hoặc bấm vào ô | LB, RB |
-| Túi đồ, bản đồ, sổ (người làng, vật nuôi, gia đình, việc đã nhận, sưu tầm, ba năm) | Tab, M, J | | Y, Back, bấm cần trái |
+| Túi đồ | Tab, I | bấm vào ô đang cầm | Y |
+| Lịch và bản đồ | M | bấm vào đồng hồ | Back |
+| Sổ: người làng, vật nuôi, gia đình, việc đã nhận, sưu tầm, ba năm | J | | bấm cần trái |
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter | | |
 
-Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc).
+Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc). Bật bộ gõ tiếng Việt kiểu Telex (UniKey, EVKey) vẫn chơi được.
 
 ### File lưu
 
-Có 10 ô, nằm ở `%AppData%\LangHeoMay`. Bản mới luôn mở được file lưu của bản cũ. Muốn chép nông trại sang máy khác thì chép cả thư mục này. Game sập thì trong đó có file `loi.txt` ghi lý do.
+Có 10 ô, nằm ở `%AppData%\LangHeoMay`. Bản mới luôn mở được file lưu của bản cũ. Muốn chép nông trại sang máy khác thì chép cả thư mục này. Lỡ game tự tắt thì trong đó có file `loi.txt` ghi lý do, gửi kèm khi báo lỗi.
 
 ## App chưa ký số
 
@@ -86,23 +95,33 @@ go run ./cmd/heomay         # chạy thử
 go test ./...               # máy tự chơi, diễn thử mọi cảnh, mở mọi file lưu cũ; chừng 4 phút
 ```
 
-Đóng thành `.exe`, làm được cả trên Mac và Linux:
+## Đóng gói cho Windows
 
 ```bash
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "Lang Heo May.exe" ./cmd/heomay
+sh app/build.sh       # cần Go và NSIS (apt install nsis zip, brew install makensis); lần đầu cần mạng để tải thư viện
+```
+
+Ra ba tệp trong `dist/`: `Lang Heo May.exe` chứa trọn trò chơi, chép đi đâu cũng chạy; bộ cài `Lang-Heo-May-Windows-Setup.exe`; và `Lang-Heo-May-Windows.zip` gói bộ cài để gửi cho người chơi. Chạy được trên Mac, Linux hoặc WSL, không cần máy Windows. Chỉ cần tệp exe thì khỏi cài NSIS:
+
+```bash
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o "Lang Heo May.exe" ./cmd/heomay
 ```
 
 Trên PowerShell của Windows thì bỏ hai chữ `GOOS=windows GOARCH=amd64` ở đầu.
 
+Bộ cài làm cùng một kiểu với [Chiếu Hết](https://github.com/vule96/chieu-het) và [Giáp Chiến](https://github.com/vule96/giap-chien): cài cho riêng người đang dùng máy, ghi đè bản cũ, đợi nếu game còn đang mở. Tranh bên cạnh vẽ bằng `art/bo_cai.py`.
+
 ## Ra bản mới bằng GitHub Actions
 
-Đổi số phiên bản ở `internal/scene/title.go`, rồi đẩy lên một tag cùng số:
+1. Đổi số phiên bản ở `Version` trong `internal/scene/title.go`. Chỉ một chỗ đó, bộ cài và thông tin của tệp exe tự lấy theo.
+2. Viết lại `docs/ban-moi.md`: lời giới thiệu của bản này trên trang Releases.
+3. Đẩy lên một tag cùng số:
 
 ```bash
-git tag v1.0 && git push origin v1.0
+git tag v1.0.1 && git push origin v1.0.1
 ```
 
-Máy của GitHub chạy bài thử, đóng game rồi đăng `Lang-Heo-May-Windows.zip` lên trang Releases. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy.
+Máy của GitHub chạy bài thử, đóng bộ cài rồi đăng `Lang-Heo-May-Windows.zip` lên trang Releases. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy.
 
 ## Cấu trúc
 
@@ -115,17 +134,19 @@ Máy của GitHub chạy bài thử, đóng game rồi đăng `Lang-Heo-May-Wind
 | `internal/world` | bản đồ, tìm đường, dân làng đi lại theo lịch, con vật đi lại theo ý nó |
 | `internal/scene` | các màn: đi trong làng, nói chuyện, túi, cửa hàng, lịch, cảnh truyện |
 | `internal/gfx` | vẽ điểm ảnh |
+| `internal/telex` | đoán lại phím mà UniKey nuốt mất khi ghép dấu |
 | `internal/audio` | nhạc cụ, bản nhạc, tiếng động, đều tổng hợp lúc chạy, không có file ghi âm |
 | `internal/bot` | máy tự chơi bằng nút bấm thật |
 | `cmd/heomay` | cửa sổ, bàn phím, chuột, tay cầm, loa |
+| `app/` | bộ cài Windows |
 | `cmd/xuong` | xưởng: chụp ảnh, quay phim, cho máy tự chơi, không cần cửa sổ |
 | `art/` | mã Python vẽ ra `assets/` |
 | `tools/` | chơi thử bản Windows trong Wine, đo số thứ mới mỗi năm |
-| `docs/` | ảnh giới thiệu |
+| `docs/` | ảnh giới thiệu, lời giới thiệu bản mới |
 
 Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, từ 1 tới 2 mili giây.
 
-File lưu của mọi bản đã phát hành nằm trong `internal/bot/testdata`; `go test` mở từng file rồi chơi tiếp 60 ngày. Phát hành bản mới thì bỏ thêm một file vào đó.
+File lưu của mọi bản đã phát hành nằm trong `internal/bot/testdata`; `go test` mở từng file rồi chơi tiếp 60 ngày. Bản nào có thêm trường mới trong file lưu thì bỏ thêm một file của bản đó vào.
 
 ## Thêm nội dung
 
@@ -145,7 +166,24 @@ Sửa file trong `data/` rồi `go test ./...`; mã gõ sai sẽ được báo.
 - **Họp làng và kết cục**: `hop_lang.txt` (tám mặt, ai nói, lời theo điểm, chín kết cục), cảnh ở `canh/ket_cuc.txt`, cách chấm ở `internal/sim/verdict.go`. **Sổ sưu tầm**: `suu_tam.txt` (bảy trang, quà, tài lẻ).
 - **Cảnh truyện mới**: thêm một đoạn `@mã | người số_tim | bản đồ | giờ | điều kiện` vào một file trong `canh/`; `go test ./internal/scene` tự diễn thử tới hết.
 
-Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py`.
+Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py`. Ba tấm ảnh của README do `gioi_thieu.py` ghép, cần phim quay bằng `xuong phim` và ffmpeg.
+
+## Muốn sửa gì thì vào đâu
+
+Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách chúng chạy thì ở đây. Luật nằm bên `sim`, hình và nút bấm nằm bên `scene`; nhiều việc có hai file cùng tên ở hai bên.
+
+- **Nhịp ngày, sức, ngất, tiền, trời mưa nắng**: `internal/sim/state.go` (`Sleep`, bảng `sky`). Ruộng, tưới, chất lượng: `field.go`. Dụng cụ và vùng rộng: `tools.go`.
+- **Hầm mỏ**: `sim/mine.go` đào tầng, `scene/mine.go` vẽ và đi lại. **Câu cá**: `sim/fish.go`, `scene/fishing.go`. **Hái lượm, côn trùng**: `wild.go` ở cả hai bên. **Bếp**: `sim/kitchen.go`, `scene/stove.go`.
+- **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Chó, mèo, ngựa: `scene/pets.go`.
+- **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa, chợ phiên**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`, `scene/stall.go`.
+- **Dân làng đi lại**: lịch ở `data/lich.txt`, cách chọn lịch và tìm đường ở `internal/world/world.go`.
+- **Lễ hội**: phần chung ở `scene/feast.go`, `scene/arcade.go`; từng trò: `cakes.go` (gói bánh, cấy lúa), `cocks.go` (gà), `race.go` (ngựa), `beats.go` (bơi, thuyền, hát), `puppets.go` (rối, câu đố), `snow.go`, `flight.go` (đĩa), `judge.go` (chấm thi).
+- **Chuyện bất ngờ**: `sim/omen.go` chọn chuyện và nhớ hậu quả, `scene/omen.go` diễn. **Lệnh viết cảnh**: đầu file `scene/cut.go`.
+- **Họp làng, kết cục**: `sim/verdict.go`. **Sổ sưu tầm**: `album.go` ở cả hai bên.
+- **Phím, chuột, tay cầm**: `cmd/heomay/hand.go`; bấm chuột vào thứ gì trong làng thì làm gì: hàm `click` trong `scene/play.go`. Dòng chỉ dẫn mấy ngày đầu: hàm `task` trong `scene/acts.go`. Màn Cài đặt: `scene/books.go`.
+- **Bộ gõ tiếng Việt đang bật**: `internal/telex`, nghe cửa sổ ở `cmd/heomay/listen_windows.go`; ô gõ tên ở `scene/typing.go`.
+- **Khung tre, màu bảng**: `scene/ui.go`. Ánh sáng theo giờ: `scene/light.go`. **Tiếng**: nhạc cụ `audio/voices.go`, tiếng động `audio/noises.go`, con vật `audio/beasts.go`.
+- **Hình**: mỗi file trong `art/` có dòng đầu nói nó vẽ gì. Người và chân dung: `guong.py`, `toc.py`, `nguoi.py`; nhà `nha_cua.py`, `lang_nha.py`; phòng `phong.py`; bản đồ `ban_do.py`.
 
 ## Xưởng
 
