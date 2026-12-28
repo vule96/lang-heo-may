@@ -41,6 +41,7 @@ type hurdle struct {
 	x      float64
 	lane   int
 	carrot bool
+	mud    bool
 	gone   bool
 }
 
@@ -53,13 +54,19 @@ const (
 	mostBets = 30
 )
 
-// field draws five horses for a race: with what form, and what a ticket on each would bring.
-func field(r *rand.Rand) (h [5]runner, odds [5]float64) {
+// rider goes from village to village to find somebody who is faster (data/hoi/khach.txt).
+var rider = horse{"Đuổi Theo", "den", "vo_ngua", 4.42, 88}
+
+// field draws five horses for a race: with what form, and what a ticket on each would bring. guest = the rider is among them.
+func field(r *rand.Rand, guest bool) (h [5]runner, odds [5]float64) {
 	p := r.Perm(len(stable))
 	sum := 0.
 	var w [5]float64
 	for i := range h {
 		h[i] = runner{horse: stable[p[i]], lane: i, y: float64(i), wind: 1, form: r.IntN(3) - 1}
+		if i == 0 && guest {
+			h[i].horse = rider
+		}
 		w[i] = math.Exp((h[i].speed+.09*float64(h[i].form)+.0042*float64(h[i].sure-85))*9 - 37)
 		sum += w[i]
 	}
@@ -70,8 +77,12 @@ func field(r *rand.Rand) (h [5]runner, odds [5]float64) {
 }
 
 // race runs by itself when the player only watches; mine = the number of his own horse, -1 for none.
+// Knobs: bun = mud that slows; tho = baskets on the saddle, no jumping; la = leaves over the fences; dai=1.45 times as long.
 type race struct {
 	arcade
+	long  float64
+	load  bool
+	hid   bool
 	h     [5]runner
 	mine  int
 	l     []hurdle
@@ -80,20 +91,31 @@ type race struct {
 	title string
 }
 
-func newRace(g *Game, h [5]runner, mine int, title string, r *rand.Rand, done func(int)) *race {
+func newRace(g *Game, f *data.Feast, h [5]runner, mine int, title string, r *rand.Rand, done func(int)) *race {
+	mud, load, hid, long := f.Knob("bun", 0) > 0, f.Knob("tho", 0) > 0, f.Knob("la", 0) > 0, f.Knob("dai", 1)
 	how := "Ngồi xem thôi, hò to vào."
 	rule := title
 	if mine >= 0 {
 		rule = "Lên, xuống để đổi đường. Giữ mũi tên phải để thúc ngựa, thúc mãi thì hụt hơi. E để nhảy rào. Cà rốt làm ngựa khỏe lại."
 		how = "Chuột: bấm trên, dưới ngựa để đổi đường, giữ để thúc, chuột phải để nhảy."
+		switch {
+		case load:
+			rule = "Ngựa thồ không nhảy được: lên, xuống để lách qua chỗ trống. Giữ mũi tên phải để thúc ngựa, thúc mãi thì hụt hơi. Cà rốt làm ngựa khỏe lại."
+		case mud:
+			rule += " Vũng bùn không làm ngã, chỉ làm chậm: lách hay nhảy qua đều được."
+		case hid:
+			rule += " Lá che kín rào, tới gần mới thấy."
+		case long > 1:
+			rule += " Đường dài gần gấp rưỡi, nhớ để dành hơi."
+		}
 	}
-	q := &race{arcade: newArcade(g, rule, how, done), h: h, mine: mine, title: title}
+	q := &race{arcade: newArcade(g, rule, how, done), h: h, mine: mine, title: title, long: raceLen * long, load: load, hid: hid}
 	q.r = r
-	for x := 760.; x < raceLen-300; x += 420 + r.Float64()*150 {
+	for x := 760.; x < q.long-300; x += 420 + r.Float64()*150 {
 		free := r.IntN(5)
 		for lane := range 5 {
 			if lane != free && r.IntN(100) < 58 {
-				q.l = append(q.l, hurdle{x: x, lane: lane})
+				q.l = append(q.l, hurdle{x: x, lane: lane, mud: mud && r.IntN(3) > 0})
 			}
 		}
 		if r.IntN(100) < 55 {
@@ -123,6 +145,9 @@ func (q *race) Update(g *Game) {
 		if i == q.mine {
 			goal = q.ride(g, h)
 		}
+		if q.load {
+			goal *= .86
+		}
 		if h.stumble > 0 {
 			h.stumble--
 			goal = 1.6
@@ -136,7 +161,16 @@ func (q *race) Update(g *Game) {
 		}
 		for k := range q.l { // what lies in the way
 			o := &q.l[k]
-			if o.gone || o.lane != h.lane && !(i == q.mine && math.Abs(h.y-float64(o.lane)) < .45) || o.x < h.x-10 || o.x > h.x+90 {
+			if o.gone || o.lane != h.lane && !(i == q.mine && math.Abs(h.y-float64(o.lane)) < .45) || o.x < h.x-10-60*b2f(o.mud) || o.x > h.x+90 {
+				continue
+			}
+			if o.mud {
+				if i != q.mine && h.jump == 0 && o.x-h.x > 50 && o.x-h.x < 58 && q.r.IntN(100) < 30 {
+					h.jump = 34
+				}
+				if h.jump < 6 && o.x-h.x < 26 {
+					h.v = min(h.v, 2.5)
+				}
 				continue
 			}
 			if o.carrot {
@@ -147,20 +181,24 @@ func (q *race) Update(g *Game) {
 				}
 				continue
 			}
-			if i != q.mine && h.jump == 0 && o.x-h.x < 62 {
+			if i != q.mine && q.load {
+				if hash(k*7+i*31)*100 < float64(h.sure) {
+					h.lane = q.dodge(o, h.lane)
+				}
+			} else if i != q.mine && h.jump == 0 && o.x-h.x < 62 {
 				h.jump = 34
 				if q.r.IntN(100) >= h.sure {
 					h.jump = 8 // too late
 				}
 			}
-			if o.x-h.x < 26 && h.jump < 6 && h.stumble == 0 {
+			if o.lane == h.lane && o.x-h.x < 26 && h.jump < 6 && h.stumble == 0 {
 				h.stumble, o.gone = 46, true
 				if i == q.mine || o.x-q.cam < 640 && o.x > q.cam {
 					g.Snd.Play("go")
 				}
 			}
 		}
-		if h.x >= raceLen {
+		if h.x >= q.long {
 			q.home++
 			h.place = q.home
 			if q.home == 1 {
@@ -175,7 +213,7 @@ func (q *race) Update(g *Game) {
 	if q.mine >= 0 {
 		lead = q.h[q.mine].x + 90
 	}
-	q.cam += (max(0, min(raceLen-420, lead-270)) - q.cam) * .12
+	q.cam += (max(0, min(q.long-420, lead-270)) - q.cam) * .12
 	if q.t%11 == 0 {
 		g.Snd.Play("vo_ngua")
 	}
@@ -189,6 +227,20 @@ func (q *race) Update(g *Game) {
 		n := q.winner()
 		q.finish(g, 0, fmt.Sprintf("Số %d, %s, về nhất!", n+1, q.h[n].name))
 	}
+}
+
+// dodge is a lane beside this one where nothing stands at the same height, or the same one.
+func (q *race) dodge(o *hurdle, lane int) int {
+	for _, to := range [2]int{lane + 1, lane - 1} {
+		free := to >= 0 && to < 5
+		for _, b := range q.l {
+			free = free && (b.lane != to || b.carrot || b.gone || math.Abs(b.x-o.x) > 60)
+		}
+		if free {
+			return to
+		}
+	}
+	return lane
 }
 
 func (q *race) winner() int {
@@ -212,7 +264,7 @@ func (q *race) ride(g *Game, h *runner) float64 {
 	if down && h.lane < 4 {
 		h.lane++
 	}
-	if (g.hit(BOk) && !g.In.Click || g.hit(BAlt)) && h.jump == 0 {
+	if (g.hit(BOk) && !g.In.Click || g.hit(BAlt)) && h.jump == 0 && !q.load {
 		h.jump = 34
 		g.Snd.Play("nem")
 	}
@@ -238,11 +290,21 @@ func (q *race) help(g *Game) Btn {
 	}
 	h := &q.h[q.mine]
 	o := Btn(0)
-	if h.wind > .25 || h.x > raceLen-900 {
+	if h.wind > .25 || h.x > q.long-900 {
 		o = BRight
 	}
-	for _, l := range q.l {
-		if !l.carrot && !l.gone && l.lane == h.lane && l.x > h.x && l.x-h.x < 78 && h.jump == 0 {
+	for i, l := range q.l {
+		if l.carrot || l.gone || l.lane != h.lane || l.x < h.x {
+			continue
+		}
+		if q.load && l.x-h.x < 150 && g.T%6 == 0 {
+			switch to := q.dodge(&q.l[i], h.lane); {
+			case to > h.lane:
+				o |= BDown
+			case to < h.lane:
+				o |= BUp
+			}
+		} else if l.x-h.x < 78 && h.jump == 0 {
 			o |= BOk
 		}
 	}
@@ -298,20 +360,33 @@ func (q *race) Draw(g *Game) {
 			p.Fill(x, y, 22, 2, gfx.RGB(0xf6e2b8))
 		}
 	}
-	if x := int(raceLen) - cam + gate + 40; x < 660 {
+	if x := int(q.long) - cam + gate + 40; x < 660 {
 		for y := 126; y < 356; y += 8 {
 			p.Fill(x, y, 8, 8, gfx.RGB([2]uint32{0xffffff, 0x40283c}[y/8%2]))
 			p.Fill(x+8, y, 8, 8, gfx.RGB([2]uint32{0x40283c, 0xffffff}[y/8%2]))
 		}
 	}
+	lead := q.cam + 270
+	if q.mine >= 0 {
+		lead = q.h[q.mine].x
+	}
 	for lane := range 5 {
 		foot := laneTop + lane*laneStep
 		for _, o := range q.l {
 			if x := int(o.x) - cam + gate + 52; o.lane == lane && !o.gone && x > -30 && x < 660 {
-				if o.carrot {
+				switch {
+				case o.carrot:
 					s := g.A.Twice(g.A.S("i/ca_rot"))
 					p.Draw(s, x-16, foot-30-int(3*math.Abs(math.Sin(float64(g.T)/12))))
-				} else {
+				case o.mud:
+					p.Oval(x+24, foot, 52, 9, gfx.RGB(0x7a5030), 255)
+					p.Oval(x+24, foot, 48, 7, gfx.RGB(0x97683e), 255)
+					p.Oval(x+10, foot-2, 16, 2, gfx.RGB(0xc49a68), 255)
+				case q.hid && o.x-lead > 190: // a heap of leaves like any other
+					for k := range 26 {
+						p.Oval(x-14+int(hash(k+int(o.x))*34), foot-int(hash(k*3+int(o.x))*22), 4, 3, gfx.RGB([4]uint32{0xd8702c, 0xe8a83c, 0xb84c2c, 0xf0c45c}[k%4]), 255)
+					}
+				default:
 					s := g.A.S("h/rao")
 					p.Draw(s, x-11, foot-24)
 				}
@@ -327,7 +402,7 @@ func (q *race) Draw(g *Game) {
 	p.Plate(150, 8, 340, 22, plateRim, fill, plateDk)
 	p.Fill(166, 18, 308, 2, edge)
 	for i := range q.h {
-		x := 166 + int(308*min(1, q.h[i].x/raceLen))
+		x := 166 + int(308*min(1, q.h[i].x/q.long))
 		p.Oval(x, 19, 7, 7, dark, 255)
 		p.Oval(x, 19, 6, 6, numbers[i], 255)
 		p.Flat(fmt.Sprint(i+1), x+1, 15, white, gfx.Center)
@@ -377,6 +452,14 @@ func (q *race) mount(g *Game, i, x, y int) {
 		X, Y := x-10+k/4, y-58-bob+k
 		p.Fill(X-1, Y, 12, 1, dark)
 		p.Fill(X+1, Y, 8, 1, map[bool]gfx.Color{true: gfx.RGB(0x4a6ab8), false: gfx.RGB(0x6b4632)}[k < 14])
+	}
+	if q.load { // a basket on this side, full of sweet potatoes
+		p.Oval(x-20, y-26-bob, 13, 11, dark, 255)
+		p.Oval(x-20, y-26-bob, 12, 10, gfx.RGB(0xc8924c), 255)
+		for k := range 4 {
+			p.Fill(x-31, y-32-bob+k*4, 23, 1, gfx.RGB(0x8a5a2c))
+			p.Oval(x-28+k*5, y-37-bob-k%2*2, 4, 3, gfx.RGB([2]uint32{0xb0506a, 0xc8687c}[k%2]), 255)
+		}
 	}
 	p.Fill(x-2, y-38-bob, 14, 2, dark)
 	p.Oval(x+4, y-22, 9, 9, dark, 255) // its number on the flank
@@ -603,7 +686,8 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 	}
 	round := s.Count["dua_vong"]
 	r := rand.New(rand.NewPCG(s.Seed, uint64(s.Day*8+round)))
-	h, odds := field(r)
+	guest := round == 2 && f.Knob("doi_thu", 0) > 0
+	h, odds := field(r, guest)
 	picks := []string{"Xem bảng phiếu", "Lát nữa"}
 	b := s.Pet("ngua")
 	own := round == 2 && b != nil && s.Grown(b) && b.Sick == 0
@@ -618,7 +702,11 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 			s.Count["du_thi"]++
 		}
 	}
-	g.Ask(p, "", fmt.Sprintf("Vòng %d sắp chạy. Năm con, năm đường. Mua phiếu thì cô Vung ghi sổ, tôi chỉ lo ngựa.", round+1), picks, func(i int) {
+	ask := fmt.Sprintf("Vòng %d sắp chạy. Năm con, năm đường. Mua phiếu thì cô Vung ghi sổ, tôi chỉ lo ngựa.", round+1)
+	if guest {
+		ask = "Vòng cuối. Cô Vó cưỡi con Đuổi Theo, đường số một. Ngựa làng mình chưa con nào chạy trước nó được nửa sân."
+	}
+	g.Ask(p, "", ask, picks, func(i int) {
 		if !own {
 			i++
 		}
@@ -626,9 +714,16 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 		case 0:
 			h[2] = runner{horse: horse{b.Name, b.Coat, "", 4.02 + .045*float64(b.Hearts()), 100}, lane: 2, y: 2, wind: 1}
 			g.Fade(func() {
-				g.Push(newRace(g, h, 2, title, r, func(rank int) {
+				g.Push(newRace(g, f, h, 2, title, r, func(rank int) {
 					after()
-					g.placed(b, h[4*r.IntN(2)].horse, rank)
+					if q := s.Fair(); q != nil {
+						q.Rank = rank
+					}
+					g.placed(b, h[4*r.IntN(2)].horse, rank, func() {
+						if guest {
+							g.parting(f, rank)
+						}
+					})
 				}))
 			})
 		case 1:
@@ -638,7 +733,7 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 				}
 				g.Fade(func() {
 					var q *race
-					q = newRace(g, h, -1, title+": "+h[0].name+", "+h[1].name+", "+h[2].name+", "+h[3].name+", "+h[4].name, r, func(int) {
+					q = newRace(g, f, h, -1, title+": "+h[0].name+", "+h[1].name+", "+h[2].name+", "+h[3].name+", "+h[4].name, r, func(int) {
 						after()
 						w := q.winner()
 						won := int(math.Round(float64(n[w]) * odds[w]))
@@ -663,7 +758,7 @@ func racing(g *Game, f *data.Feast, done func(int)) {
 }
 
 // placed gives the rider his due. Now and then his horse and another one have taken a liking to each other.
-func (g *Game) placed(b *sim.Beast, mate horse, rank int) {
+func (g *Game) placed(b *sim.Beast, mate horse, rank int, then func()) {
 	b.Warm(40)
 	key := "sau"
 	switch {
@@ -687,7 +782,9 @@ func (g *Game) placed(b *sim.Beast, mate horse, rank int) {
 	g.Say(g.DB.People["thong"], map[string]string{"nhat": "cuoi", "nhi": "vui", "sau": ""}[key], g.pickText("*dua_"+key), func() {
 		if g.S.Pairs(b) {
 			g.S.Breed(b, &sim.Beast{Kind: b.Kind, Coat: mate.coat, Name: mate.name}, "ong_nghe", 40, 90)
-			g.Say(g.DB.People["thong"], "cuoi", strings.ReplaceAll(g.S.Expecting(b.Kind).About(g.pickText("*dua_quen")), "{chu}", g.DB.People[mate.who].Name), nil)
+			g.Say(g.DB.People["thong"], "cuoi", strings.ReplaceAll(g.S.Expecting(b.Kind).About(g.pickText("*dua_quen")), "{chu}", g.DB.People[mate.who].Name), then)
+			return
 		}
+		then()
 	})
 }

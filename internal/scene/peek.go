@@ -104,22 +104,28 @@ func (g *Game) Peek(what string) {
 	case "race": // race:2 = he rides in the third lane, race:-1 = he watches
 		n, _ := strconv.Atoi(arg)
 		r := g.S.Rand()
-		h, _ := field(r)
+		h, _ := field(r, g.S.Fair() != nil && g.S.Fair().Visitor == rider.who)
 		if n >= 0 {
 			h[n].name = "Gió"
 		}
-		g.Push(newRace(g, h, n, "Vòng 3", r, func(int) {}))
+		f := g.S.Feast()
+		if f == nil {
+			f = &data.Feast{}
+		}
+		g.Push(newRace(g, f, h, n, "Vòng 3", r, func(int) {}))
 	case "bets":
-		h, odds := field(g.S.Rand())
+		h, odds := field(g.S.Rand(), false)
 		g.Push(&bets{h: h, odds: odds, title: "Vòng 1", then: func([5]int, bool) {}})
 	case "exchange":
 		g.Push(&exchange{})
 	case "contest": // contest:hoi_boi
-		for _, f := range g.DB.Feasts {
-			if f.ID == arg {
-				contests[f.Game](g, f, func(int) {})
+		f := g.S.Feast() // as it is held this year
+		for _, q := range g.DB.Feasts {
+			if q.ID == arg && (f == nil || f.ID != arg) {
+				f = q
 			}
 		}
+		contests[f.Game](g, f, func(int) {})
 	case "catch":
 		n, _ := strconv.Atoi(arg)
 		c := newCatch(&gigs[n], g.DB.People[gigs[n].Boss], 7)

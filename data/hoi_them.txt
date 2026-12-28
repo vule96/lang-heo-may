@@ -1,0 +1,211 @@
+# Hội không có trong lịch: làng vừa làm xong một việc lớn, hoặc vừa qua một chuyện khó, thì bốn ngày sau rủ nhau mở hội.
+# Mỗi hội chỉ có một lần. Viết như data/le_hoi.txt, cột thứ hai là điều kiện (như data/bat_ngo/troi_dat.txt) thay cho ngày;
+# moi_xong:cau là công trình ấy mới xong trong năm ngày; cach:sinh_doi:26 là chuyện ấy xảy ra từ 26 ngày trước, muộn lắm là 33.
+
+@hoi_cau | moi_xong:cau | Hội thông cầu | u/i_noi | bai_dau | 497 443 | 900-1500 | ba_dau | qua |
+dung vong 3 11
+cho ba_dau 0,-1.6 xuong
+cho anh_phu -2.2,-1.4 xuong
+cho chi_sa 2.2,-1.4 xuong
+bay dong_qua -3.4,.6
+bay co_hoi -4,-3
+bay co_hoi 4.4,-3
+bay day_den 0,-4.4
+gio 40
+tin: Mừng cây cầu mới, hai bờ sông ăn chung một bữa ở Bãi Dâu, từ chín giờ sáng. Mỗi người mang theo một món quà.
+mo: ~cuoi Qua được rồi! Qua được thiệt rồi! Bao nhiêu năm bà đứng bên này nhìn khói bếp bên đó, giờ bà ngửi được luôn!
+mo: Bên đó chưa biết mặt bên này, bên này chưa thuộc tên bên đó. Vậy đổi quà đi, đổi rồi là quen.
+moi: Con có mang gì theo không? Bỏ vô đống đó, rồi thò tay bốc lại một món của người khác.
+luat: Chọn một món trong túi để góp. Người bốc trúng sẽ nhớ mình, và mình cũng được bốc một món.
+roi: Bốc xong hết rồi. Giờ thì ngồi xuống ăn. Ăn xong đi bộ qua cầu cho xuống cơm, rồi quay lại ăn tiếp.
+loi anh_phu: ~cuoi Hồi đóng cọc, anh đứng dưới nước. Hôm nay anh đứng trên. Trên này nhìn dòng sông hiền ghê.
+loi chi_sa: Hoa chị trồng giờ đi bộ qua chợ được rồi. Trước phải đi thuyền, tới nơi nó say sóng, cụp hết.
+loi nu_: ~cuoi Em chạy qua cầu chín lần rồi! Lần thứ mười em đi bộ, tại em mệt!
+loi ong_thuan: Ông đi qua đi lại năm lượt. Người ta hỏi ông quên gì. Ông có quên gì đâu. Ông đi cho sướng.
+loi chu_xoan: Đi mạnh vào! Nhảy cũng được! Cầu này chú bảo hành tới đời cháu chú!
+loi ong_hao: Cầu tốt. Có ai tính thu tiền qua cầu chưa? … Ông hỏi vậy thôi.
+loi mo_: BÊN KIA NGHE RÕ KHÔNG? … À quên, bên kia đang đứng ngay đây.
+loi tre: Có một cái ván kêu cót két! Đi tới đó là phải nhảy qua, không là thua!
+loi lon: Trước giờ chỉ thấy đèn bên này, giờ mới biết đèn nào nhà ai.
+loi gia: Hồi trẻ tôi có quen một người bên này sông. Nước to quá, thôi nhau. … Kia kìa, ông ấy ngồi kia kìa.
+loi gia: Có cầu rồi thì già cũng đi chơi xa được. Xa có hai trăm bước, mà là xa.
+
+@hoi_dinh | moi_xong:dinh | Lễ mở cửa đình | v/trong_cai | lang_giua | 780 384 | 1600-2100 | cu_xam | hat | doi
+dung vong 3.4 11.5
+cho cu_xam 0,-1.6 xuong
+cho ong_thuan -2.4,-1.6 xuong
+cho co_phach 2.2,-1.6 xuong
+cho senh 3.8,-1 xuong
+bay trong_cai -4.2,-1.6
+bay day_den 0,-6.4
+bay co_hoi -8,-4
+bay co_hoi 8,-4
+giai 1 tien:2500 ruou_nep:2
+giai 2 tien:900 tra_gung:2
+giai 3 banh_troi:1
+gio 45
+tin: Đình làng sửa xong rồi! Chiều nay mở cửa đình, từ bốn giờ, có cụ Xẩm hát mở màn. Ai muốn hát thì lên hát với cụ.
+mo: Đình mới, ngói mới, mà tiếng vang thì vẫn cũ. Cụ gõ thử một cái là biết ngay: vẫn cái đình ấy.
+mo: ~vui Cụ hát mở màn. Hát xong ai lên thì lên. Đình mới phải có người hát sai thì nó mới ấm.
+moi: Lên hát với cụ một bài không? Cụ không thấy cháu đâu, nên cháu khỏi run.
+luat: Nốt trôi tới vạch thì bấm đúng mũi tên của nốt. Bấm trúng thì tiếng hát cất lên.
+nhat: ~ngac Tiếng ấy bay lên tận xà rồi quay xuống. Đình nó nhận giọng cháu rồi đấy.
+nhi: ~cuoi Hay! Chỗ chênh kia là chỗ hay nhất, đừng sửa.
+thua: Không sao. Đình cũng cười. Cháu có nghe ngói nó rung không?
+roi: Giờ thì cụ ngồi nghe. Mỗi người bước vào đình có một tiếng chân, cụ đang học cho thuộc.
+loi ong_thuan: ~cuoi Hai trăm viên ngói mới, ba trăm viên ngói cũ. Ông xếp xen nhau, cho viên cũ dạy viên mới.
+loi co_phach: Sân gạch này nảy lắm. Cô gõ chân từ sáng, gõ tới mức anh Kiên ra hỏi còn chỗ nào long không.
+loi senh: Đình rộng quá, trốn học không biết trốn góc nào cho kín.
+loi ong_hao: Mười hai viên gạch của ông vẫn còn! Ông vừa đếm! Có một viên kê ngược, thôi, ông cho qua.
+loi kien: Cột bên trái có vết khắc của tôi. Khắc hồi bảy tuổi. Tôi thay cả cái xà mà không dám đụng vào nó.
+loi ba_hoa: Bà quét cái sân này bốn chục năm. Hôm nay bà ngồi, để người khác quét. … Người ta quét sót một góc kia kìa.
+loi thay_nghien: Trên xà có ghi một câu, thầy đọc mãi mới ra: “Ai đến sau, nhớ chỉ cho nhau chỗ dột.”
+loi tre: Trong đình nói “A” là nó nói lại “A”! Em nói “cho em kẹo” mà nó không cho!
+loi lon: Sửa đình xong thấy người đông hẳn ra. Chắc tại trước giờ ai cũng sợ ngói rơi.
+loi gia: Đám cưới tôi ở đình này. Cái cột kia tôi có vịn. Nó còn nhớ tay tôi.
+
+@hoi_ben | moi_xong:ben | Hội mở bến | v/thuyen_do | ben_thuyen | 592 420 | 1000-1600 | ong_dang | thuyen |
+dung bo 404 3
+cho ong_dang 0,.6 xuong
+cho ong_chai -2,1 xuong
+cho chi_san 2,1 xuong
+bay co_hoi -5,-1.6
+bay co_hoi 5,-1.6
+bay day_den 0,-3
+bay trong_cai -.2,-.6
+giai 1 tien:3000 ngoc_trai:1
+giai 2 tien:1200
+giai 3 nuoc_ep_dua:1
+gio 45
+tin: Bến tàu mới xong! Làng mở hội đón chuyến tàu lớn đầu tiên, từ mười giờ sáng ngoài bến. Có đua thuyền ra tận phao rồi quay vào.
+mo: Ông gác đèn ở nhiều bến. Bến nào cũng có một ngày đầu tiên. Ngày ấy người ta ăn mặc đẹp mà quên mang ghế.
+mo: ~vui Tàu lớn vào tới nơi thì phải có thuyền nhỏ ra đón. Đó là phép lịch sự của biển.
+moi: Ra đón tàu không cháu? Thuyền nào về trước thì được buộc sợi dây đầu tiên vào bến mới.
+luat: Bấm đúng lúc trống gõ để cả thuyền chèo một nhịp. Càng đều tay càng nhanh.
+nhat: ~cuoi Sợi dây đầu tiên là của cháu. Buộc cho chắc vào. Người ta sẽ tháo nó mấy chục năm nữa.
+nhi: Về nhì. Cháu buộc sợi thứ hai. Tàu mà có một sợi thì nó xoay vòng.
+thua: Về cuối thì được cái này: thấy hết lưng của mọi người. Ông ở hải đăng cũng toàn thấy thế.
+roi: Tàu neo rồi. Đêm nay ông thắp đèn sớm nửa tiếng, cho nó quen chỗ ngủ.
+loi ong_chai: ~cuoi Bến cũ của ông có bảy cái ván. Bến này ông đếm tới ba trăm thì ông nghỉ, vì ông vui quá đếm lộn.
+loi chi_san: Muối nhà chị mai đi tàu lớn. Chị nói với nó: đi xa thì đừng có tan.
+loi yen: Đứng ở mút cầu nhảy xuống sâu lắm anh! Em thử ba lần rồi! Đừng nói cha em!
+loi cua: Con cáy của em nó dọn qua bến mới ở rồi! Bến cũ nó cho em thuê!
+loi song_: ~cuoi Cuối cùng cũng có bến xứng với tàu ta! Mười năm nay ta neo mà cứ sợ làm sập nhà người ta!
+loi lai_xa: Bến lớn thì hàng nhiều. Hàng nhiều thì tôi hết độc quyền. … Tôi vẫn chúc mừng. Chúc hơi nhỏ thôi.
+loi phi: Từ nay có thư đi biển. Tôi hỏi rồi, tàu không cần tôi đạp xe theo.
+loi tre: Tàu nó hú một cái, em hú lại, nó hú nữa! Nó nói chuyện với em!
+loi lon: Nhìn tàu vô bến mà nổi da gà. Làng mình giờ có trên bản đồ rồi đó.
+loi gia: Hồi đó tôi tiễn thằng con ở cái bến cũ. Bến này đẹp thế này, chắc nó cũng muốn về coi.
+
+@hoi_sau_bao | cach:bao_quat:1 | Bữa cơm sau bão | u/i_noi | lang_giua | 780 384 | 1000-1600 | ba_voi | canh |
+dung vong 4 11.5
+cho ba_voi -2.4,-.6 xuong
+cho chu_noi 2.2,-.8 xuong
+bay noi_to 0,.4
+bay ban_dai -5.6,-2.6
+bay ban_dai 5.6,-2.6
+gio 60
+tin: Bão qua rồi, nhà nào cũng còn nguyên người. Bà Vối rủ cả làng ăn chung một bữa ở sân đình, từ mười giờ sáng.
+mo: ~cuoi Bà bán nước mấy chục năm, hôm nay bà không bán. Bà đãi! Nhà ai tốc mái thì ngồi gần nồi cho ấm!
+mo: Bão nó tới nó gõ cửa từng nhà. Vậy mình cũng gõ cửa từng nhà, rủ ra đây ăn. Cho huề.
+moi: Cháu góp gì vào nồi nào? Có gì góp nấy. Cây gãy, quả rụng, bỏ vào nồi thì cũng ngon như thường.
+luat: Chọn một thứ ăn được trong túi để bỏ vào nồi. Đồ ngon thì cả làng vui, đồ lạ thì cả làng đau bụng.
+roi: Ăn hết đi. Hết nồi này bà nấu ấm nước vối. Uống vào là quên cái tiếng gió.
+loi kien: Mười bốn cái mái, mấy ngày. Tay tôi giờ cầm đũa còn run như cầm búa.
+loi buoi: ~cuoi Em vác được ba chục cây cột! Tối về em nằm em thấy em vẫn đang vác!
+loi ong_hao: Nhà ông không sao hết. … Ông có đem theo hai chục viên ngói thừa. Để kia kìa. Đừng hỏi ai để.
+loi co_que: Quẻ báo có gió. Quẻ không báo có bữa cơm này. Quẻ cũng còn phải học.
+loi canh: Đêm bão anh đi tuần ba vòng. Vòng thứ ba là gió đẩy anh đi, anh có đi đâu.
+loi ba_gung: Bà phát gừng từ hôm qua. Ai cũng bảo không lạnh, mà ai cũng xin thêm.
+loi thu_: Thư viện dột đúng kệ thơ. Em phơi sách ngoài sân, cả làng đi ngang đọc hết một lượt.
+loi tre: Hôm bão nhà em ngủ chung hết một giường! Vui lắm! Chừng nào bão nữa?
+loi lon: Hôm đó nghe gió mà chỉ sợ. Giờ ngồi đây thì thấy đói.
+loi gia: Tôi qua bảy trận bão lớn rồi. Trận nào nhớ nhất? Trận có người qua gõ cửa.
+
+@hoi_mo | cach:mo_sap:1 | Bữa cơm thợ mỏ | u/i_noi | xom_nghe | 512 668 | 1000-1600 | chu_da | ke |
+dung vong 4 12
+cho chu_da 0,-1.4 xuong
+cho tung -2,-1.2 xuong
+bay noi_banh 3.2,-1.6
+bay ban_dai -4.4,-2.6
+bay ban_dai 4.8,-2.8
+tin: Người dưới mỏ về đủ cả. Chú Đá mời cả làng ra Xóm Nghề ăn một bữa, từ mười giờ sáng. Ai có chuyện thì kể.
+mo: Chú làm cai mỏ hai mươi mấy năm, ngày nào cũng đếm người. Hôm nay chú đếm bát. Đếm bát vui hơn.
+mo: Ăn cho no. Rồi mỗi người kể một chuyện. Dưới hầm tối, thứ thắp được lâu nhất là chuyện kể.
+moi: Tới lượt cháu. Kể một chuyện gì của năm nay đi. Chuyện nhỏ cũng được.
+luat: Chọn một chuyện trong năm để kể cho mọi người nghe.
+roi: Chuyện của cháu chú để dành, mai xuống hầm chú kể lại cho mấy đứa nghe.
+loi tung: ~vui Tôi ăn ba bát rồi. Không phải đói. Tôi ngồi ăn mà nhìn thấy trời.
+loi canh: Anh xin chú Đá cho anh xuống mỏ một ngày. Chú hỏi có sợ tối không. Anh bảo anh làm ca đêm mà.
+loi thien: Tay cậu Tùng liền tốt. Tôi dặn đừng cầm cuốc một tháng. Cậu ấy cầm đũa, tôi cho qua.
+loi nhien: Em rèn cho mỗi người thợ một cái còi sắt. Thổi một tiếng là đá cũng phải trả lời.
+loi chu_de: CHÚ RÈN LẠI HẾT ĐỒ CHỐNG HẦM RỒI! SẮT DÀY GẤP ĐÔI! NÚI CÓ MUỐN CŨNG CHỊU!
+loi ong_tu: Ông thắp một nén ở đền từ hôm đó. Hôm nay ông thắp nén nữa, để cảm ơn cho đủ đôi.
+loi tre: Chú thợ mỏ cho em đội nón có đèn! Em nhìn đâu là chỗ đó sáng!
+loi lon: Hôm đó cả xóm đứng ngoài cửa hầm mà không ai dám thở mạnh.
+loi gia: Ông nhà tôi ngày trước cũng thợ mỏ. Sáng nào đi tôi cũng dặn một câu. Chiều về ông ấy trả lời câu ấy.
+
+@hoi_quan | cach:chay_bep.mo_lai:1 | Khai trương quán Ba Nồi | u/i_noi | lang_giua | 780 384 | 1000-1500 | chu_noi | nau |
+dung vong 4 11.5
+cho chu_noi -1.2,-1.8 xuong
+cho co_vung 1,-1.8 xuong
+bay ban_dai 0,-.4
+bay noi_banh 4,-2.6
+bay co_hoi -6,-4
+bay co_hoi 6,-4
+bay day_den 0,-6.4
+giai 1 tien:2500 gia_vi:10
+giai 2 tien:900
+giai 3 com_nam:2
+gio 60
+tin: Quán Ba Nồi khai trương lại, đãi cả làng ở sân đình từ mười giờ sáng. Ai có món tủ thì đem ra, chú Nồi chọn món mới cho quán.
+mo: ~cuoi Bếp mới! Mái mới! Cái chảo thì vẫn cái chảo cũ, chú không cho ai thay! Hôm nay ăn khỏi trả tiền!
+mo: Quán cháy một lần thì biết ai là khách, ai là người nhà. Hôm nay chú đếm thấy… không có khách nào hết trơn.
+moi: Cháu có món nào ngon không? Món thắng thì chú ghi tên cháu lên bảng, bán tới chừng nào quán còn mở.
+luat: Chọn một món tự nấu trong túi. Món càng khó, nguyên liệu càng tươi thì điểm càng cao.
+nhat: ~ngac Trời ơi món này! Chú ghi bảng liền! Chữ to! To hơn chữ cá kho luôn!
+nhi: ~vui Ngon lắm! Để chú bán ngày chẵn. Ngày lẻ thì… cho cái chảo nó nghỉ.
+thua: Món này để dành ăn trong nhà thôi cháu. Người nhà thì mới dám nói thiệt vậy đó.
+roi: Ăn đi, ăn nữa đi! Hôm nay chú không tính tiền mà vợ chú vẫn tính. Bả tính trong đầu.
+loi co_vung: Đãi cả làng một bữa hết bao nhiêu, cô biết. Cô không nói. Cô chỉ ngồi xuống uống miếng nước.
+loi te: Bếp mới có bốn lò. Em xin một lò nấu món cay. Chú Nồi khoanh phấn quanh chỗ em đứng.
+loi nep: ~cuoi Bát mới hết trơn! Ba mươi hai cái! … Hai mươi chín cái!
+loi chu_tinh: Quán cháy có chín bữa mà chú tỉnh hết bảy bữa. Khổ lắm cháu ơi.
+loi chu_nung: Bát mới chú nung đó. Chú nung dư mười cái. Chú biết con Nếp.
+loi ong_dau: Bàn cờ của ông cũng cháy một góc. Mất con xe. Từ đó ông đánh lại giỏi hơn.
+loi hoa_si: Tôi vẽ lại bảng hiệu. Chú Nồi bảo vẽ chú gầy bớt. Cô Vung bảo vẽ đúng.
+loi tre: Hôm nay ăn không mất tiền! Em ăn từ sáng tới giờ! Bụng em nó hỏi em có sao không!
+loi lon: Chín ngày không có quán mới thấy, mình ghé đó đâu phải tại đói.
+loi gia: Cháy nhà ra mặt… hàng xóm. Hôm đó tôi thấy đủ mặt cả.
+
+@hoi_day_thang | cach:sinh_doi:26 | Đầy tháng hai con bê | a/bo_con.vang.xuong0 | xom_nghe | 512 668 | 900-1400 | ba_sua | do |
+dung vong 4 12
+cho ba_sua 0,-1.4 xuong
+cho ong_nghe -2.2,-1.4 xuong
+cho be_ 2,-1.2 xuong
+bay ban_dai 4.6,-2.6
+bay co_hoi -5,-3
+bay co_hoi 6.4,-3.4
+giai 1 tien:1500 pho_mai:3
+giai 2 tien:600 sua_bo:2
+giai 3 sua_bo:1
+gio 40
+tin: Hai con bê sinh đôi tròn tháng! Bà Sữa làm tiệc đầy tháng ở Xóm Nghề, từ chín giờ sáng. Có đố vui lấy sữa.
+mo: ~cuoi Đầy tháng hai đứa! Làng mình sáu chục năm rồi mới có bê sinh đôi! Bà vắt sữa từ ba giờ sáng để đãi!
+mo: Ông nhà bà bảo: người ta đầy tháng cho cháu, bà đầy tháng cho bê. Bà bảo: thì cháu mình cũng hay kêu “ụm bò” đấy.
+moi: Đáp năm câu đố lấy sữa không cháu? Đáp trật bà vẫn cho uống. Nhưng phải uống đứng.
+luat: Năm câu đố, mỗi câu ba lời đáp. Càng trúng nhiều, quà càng to.
+nhat: ~cuoi Trúng hết! Cho cháu cả bánh phô mai, bà để dành cho người thông minh, chờ mãi mới có.
+nhi: ~vui Giỏi đấy! Trật có một hai câu, hai con bê nó còn chưa biết câu nào.
+thua: Không sao! Uống sữa vào cho sáng dạ, sang năm đố lại.
+roi: Hết đố rồi. Vào mà sờ hai đứa. Nhẹ tay chỗ lỗ tai, chỗ ấy nó thích lắm.
+loi ong_nghe: Từ từ… để ông phân biệt. Con này là con… À. Nó quay lưng lại mất rồi.
+loi be_: ~cuoi Em phân biệt được hết á! Con có xoáy bên trái là anh, con đạp em là em!
+loi thong: Hai con nhìn nhau mà nhai cùng một nhịp. Tôi dạy ngựa cả đời chưa thấy đôi nào ăn ý vậy.
+loi thien: Tôi được mời tới khám cho bê. Tôi có nói tôi là bác sĩ cho người. Bà Sữa bảo: “Thì sao?”
+loi co_lua: Cô may cho hai đứa hai cái yếm. Giống nhau. Giờ lại càng không ai phân biệt được.
+loi ong_hao: Hai con bê một lúc. Tính ra con thứ hai là không mất vốn. Chủ nó giỏi đấy.
+loi nhep: Em với thằng Ri cũng sinh đôi nè! Mà không ai làm đầy tháng có sữa cho uống hết!
+loi tre: Cho em ôm một con! Con còn lại thằng kia ôm! Đủ luôn!
+loi lon: Tới dự đầy tháng bê mà cũng phải mặc áo đẹp. Bà Sữa đứng ngoài cổng bà xét.
+loi gia: Ngày trước nhà nào có bê sinh đôi là cả xóm sang xin vía. Tôi sang xin đây.

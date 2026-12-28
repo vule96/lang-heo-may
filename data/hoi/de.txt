@@ -3,7 +3,7 @@
 #
 #   @hội.đề | điều kiện | nút chỉnh của trò chơi
 #
-#   điều kiện: như data/bat_ngo/troi_dat.txt, thêm vua:mo_sap (chuyện ấy mới xảy ra trong vòng một năm).
+#   điều kiện: như data/bat_ngo/troi_dat.txt, thêm vua:mo_sap (chuyện ấy mới xảy ra trong vòng một năm), cach:mo_sap:1 (từ một tới tám ngày trước), co_vo.
 #   nút chỉnh: tên=số, viết trơ là 1. tro=... đổi hẳn sang trò khác. Trò nào có nút gì thì xem đầu internal/scene/fair.go.
 #   ten: hiện dưới tên hội và trên lịch.
 #   tin mo moi luat nhat nhi thua roi: thay lời cùng tên trong le_hoi.txt; không viết thì giữ lời cũ.
@@ -203,7 +203,7 @@ mo: Ừ. Hôm nay có sóng. Bơi ra, sóng đẩy vô.
 mo: Đừng cãi nhau với sóng. Tay đều là được. …Hết.
 moi: Xuống nước không cháu? Có sóng. Chậm mà đều thì tới.
 luat: Bấm trái, phải theo đúng nhịp. Lỡ một nhịp là sóng đẩy lùi một đoạn.
-ban yen: Năm nay ba em cho bơi ngược sóng. Em thích lắm! Sóng nó đẩy mình mà mình vẫn đi, thấy mình lì ghê!
+ban yen: Năm nay chú Lưới cho bơi ngược sóng. Em thích lắm! Sóng nó đẩy mình mà mình vẫn đi, thấy mình lì ghê!
 ban long: Chú Lưới bảo năm nay bơi ngược sóng. Tôi tập rồi. Tập một buổi thì tôi về lại… chỗ xuất phát.
 loi long: Tôi bơi bốn chục sải mà vẫn nhìn thấy cái dép của mình. Cái dép ở trên bờ.
 

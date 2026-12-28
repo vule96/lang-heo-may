@@ -361,7 +361,7 @@ def dau_lan(w=62, h=46):
 VT["dau_lan"] = dau_lan()
 
 
-def lua_trai(f, w=66, h=74):
+def lua_trai(f, w=66, h=74, chay=True):
     b = Be(w, h)
     base = h - 7
     bau(b, w / 2 - 0.5, base, 28, 6, "#5c4a50", "#3c2c34", "#746068", "#4a3a42")
@@ -370,6 +370,10 @@ def lua_trai(f, w=66, h=74):
         for i in range(24):
             b.R(int(w / 2 + s * (20 - i * 1.4)) - 2, base - 2 - i, 5, 3, "#6d3c2c")
             b.R(int(w / 2 + s * (20 - i * 1.4)) - 1, base - 2 - i, 3, 1, "#b87846")
+    if not chay:  # wet wood: a thread of smoke is all
+        for i in range(26):
+            b.R(int(w / 2 + 3 * np.sin(i / 4.0)), base - 28 - i, 2, 1, "#c8ccd8")
+        return b.a
     lua_(b, w / 2, base + 1, 34, 58, f, True)
     r = np.random.default_rng(20 + f)
     for _ in range(9):
@@ -379,6 +383,7 @@ def lua_trai(f, w=66, h=74):
 
 for f_ in range(3):
     VT[f"lua_trai{f_}"] = lua_trai(f_)
+VT["dong_cui"] = lua_trai(0, chay=False)
 
 
 def cui_ghe(w=54, h=18):

@@ -152,6 +152,11 @@ func (s *State) After(days int, id string) {
 func (s *State) Write(key, text string) {
 	s.Diary = append(s.Diary, Entry{s.Day, key, text})
 	s.Count["su:"+key] = s.Day + 1
+	if q := s.Fair(); q != nil && q.Mishap != "" {
+		if how, ok := strings.CutPrefix(key, q.Mishap+"."); ok {
+			q.How = how
+		}
+	}
 }
 
 // Fits checks conditions; a dash in front turns one round. The words are listed in data/bat_ngo/troi_dat.txt.
@@ -212,8 +217,16 @@ func (s *State) Fits(words ...string) bool {
 				what, _, _ := strings.Cut(e.ID, ".")
 				return (e.ID == arg || what == arg) && s.Day-e.Day <= YearDays
 			})
+		case "cach": // it was written so many days ago, or a week more
+			id, m := pair()
+			yes = slices.ContainsFunc(s.Diary, func(e Entry) bool {
+				what, _, _ := strings.Cut(e.ID, ".")
+				return (e.ID == id || what == id) && s.Day-e.Day >= m && s.Day-e.Day <= m+7
+			})
 		case "moi_xong": // a public work of the last days
 			yes = s.Recent("lang:"+arg, 5)
+		case "co_vo":
+			yes = s.Wife != nil
 		case "vo_la":
 			yes = s.Wife != nil && s.Wife.ID == arg
 		case "con_tuoi": // there is a child of so many days
@@ -325,6 +338,7 @@ var deeds = map[string]func(s *State, r *rand.Rand, a args) string{
 		}
 		return ""
 	},
+	"them_co": func(s *State, r *rand.Rand, a args) string { s.Fodder += a.n(0); return "" },
 	"chuot": func(s *State, r *rand.Rand, a args) string {
 		n := s.Fodder * a.n(0) / 100
 		s.Fodder -= n

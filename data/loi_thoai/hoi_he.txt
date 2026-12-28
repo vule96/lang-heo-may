@@ -21,6 +21,10 @@
 0: Khoan… Cái gì đây? Ai bỏ cái này vô nồi? …Cả làng đang ôm bụng kìa cháu ơi.
 0: Mặt ai cũng xanh như tàu lá… Bà Gừng! Bà Gừng đâu rồi! Đem gừng ra đây!
 
+@*canh_lac
+0: Ngon! Mà… năm nay nồi này đâu có hẹn món đó. Thôi, để chú vớt ra ăn riêng. Ăn thiệt chớ không bỏ.
+0: Lạc đề rồi cháu ơi. Nồi canh nó khựng lại một cái, cháu thấy không? Không sao, khuấy thêm chút là nó quen.
+
 @*boc_thich
 0: Ôi, đúng thứ {toi} đang thích! Ai bỏ vậy? {Ban} hả? {Toi} nhớ hoài đó nghe!
 0: Của {ban} hả? {Toi} giữ kỹ, không đem đổi với ai đâu!
@@ -158,3 +162,101 @@ lua_trai2: Ấm. Ta đi tìm chữ ấy lâu rồi. Dưới suối không có.
 giao_thua1: Các người đếm từng năm một. Ta trôi qua chúng mà chẳng đếm. Từ khi có người, ta đếm.
 giao_thua2: Chuông điểm rồi. Một năm của ta vừa có tên.
 nho: Ta chờ. Chờ thì ta quen. Nhưng chờ một người có hẹn thì khác, lần đầu ta biết.
+
+# ---------------------------------------------------------------- Đố chuyện làng: mấy chuyện không hề có thật (đáp án đúng lấy trong sổ)
+
+@*chuyen_bia
+0: Ông Hào mời cả làng ăn cỗ
+0: Gà trống nhà chú Cồ đẻ trứng
+0: Giếng làng phun ra nước chè
+0: Cây đa bỏ đi một đêm
+0: Trâu ông Nghé đọc báo
+0: Mưa bánh bao giữa trưa
+0: Ông Đấu thua cờ một con vịt
+0: Bốn đứa nhỏ xin đi học thêm
+0: Chú Tỉnh dậy sớm ba ngày liền
+0: Chị Mõ nói thầm suốt một buổi
+
+# ---------------------------------------------------------------- Đêm cuối năm: treo điều ước (thẻ là mã.cách, chuyện tới sáng hôm sau nằm ở data/bat_ngo/uoc.txt)
+
+@*uoc
+mua: Ước mưa vừa đủ, ruộng xanh hết vụ
+vat: Ước đàn vật ăn khỏe, ngủ ngon
+tien: Ước đồng ra ít hơn đồng vào
+khoe: Ước cả nhà khỏe mạnh quanh năm
+khach: Ước nhà mình hay có người ghé chơi
+@*uoc_nghe
+0: Đừng nói ra nhé, nói ra là mất thiêng. Ông không nhìn đâu. … Chữ cháu hơi to.
+0: Ông treo điều ước bốn chục năm nay, năm nào cũng một câu. Năm nào cũng được. Nên ông không dám đổi.
+0: Gió nó đọc trước, rồi mới tới trời. Còn bà nhà ông thì đọc trước cả gió.
+
+# ---------------------------------------------------------------- Đêm cuối năm: kể một chuyện của năm cũ
+
+@*ke_nho
+0: Hôm nằm mơ thấy ông nội khen luống rau
+0: Hôm nấu cơm khê mà vẫn ăn sạch nồi
+0: Hôm con gà đi lạc vào gầm giường
+0: Hôm lội xuống mương tìm chiếc dép
+@*ke_nghe
+0: Hồi nghe chuyện đó {toi} tưởng người ta đồn. Nghe {ban} kể thì {toi} tin thiệt.
+0: Ủa, bữa đó {toi} cũng có ở đó mà! … Hay là không ta. Kể hay quá {toi} tưởng có mình trong đó.
+0: Kể lại khúc giữa đi! {Toi} lo bóc khoai, lỡ mất khúc giữa rồi.
+0: Sang năm {ban} nhớ kể lại chuyện này nghe. Thêm chút nữa cũng được, đừng thêm nhiều.
+
+# ---------------------------------------------------------------- Pháo hoa: quả cuối cùng vẽ hình gì (thẻ là tên hình trong assets/hinh.json, viết = thay cho gạch chéo và dấu chấm)
+
+@*hinh_phao
+u=tim: Vẽ một trái tim
+a=bo=dom=trai0: Vẽ một con bò
+a=meo=muop=trai0: Vẽ một con mèo
+h=roi_chep: Vẽ con cá chép
+h=teu=len: Vẽ chú Tễu giơ hai tay
+
+# ---------------------------------------------------------------- Khách ghé hội (lời chào của họ ở data/hoi/khach.txt)
+# *chu_chop: chọn kiểu, lúc chụp xong, lúc đem ảnh tới ở lần gặp sau. *anh_hung: ném, bắt; lần sau thì đổi lại anh ấy tung.
+# *<ai>_nhat, *<ai>_khac: người ấy nói sau khi thi xong, mình về nhất hay không.
+
+@*chu_chop_moi
+0: Lại đây đứng, chú chụp cho một kiểu. Cháu muốn đứng sao?
+0: Trời đang đẹp, mặt cháu cũng đang đẹp. Hai cái này ít khi trùng nhau lắm. Đứng sao đây?
+@*chu_chop_kieu
+tuoi: Cười hết cỡ
+nghiem: Làm mặt nghiêm như ông Hào
+chung: Kéo mấy người gần đó vào chụp chung
+@*chu_chop_xong
+tuoi ~cuoi: Được rồi! Cháu cười mà hai con mắt đi đâu mất tiêu. Hội sau chú đem ảnh tới, coi có tìm ra không.
+nghiem ~cuoi: Nghiêm lắm! Có điều đằng sau có con vịt đi ngang. Thôi, coi mặt con vịt cũng nghiêm. Hội sau chú đem ảnh tới.
+chung ~cuoi: Chín người mà chú đếm được mười chín cái tay. Để về rửa ra coi lại. Hội sau chú đem ảnh tới!
+@*chu_chop_ve
+tuoi ~cuoi: Ảnh cháu cười đây. Chú rửa ba lần, lần nào cũng thấy mình cười theo. Cầm lấy, treo chỗ nào hay buồn á.
+nghiem ~cuoi: Ảnh cháu làm mặt nghiêm đây. Mặt thì nghiêm, mà cái nón thì không. Cầm lấy.
+chung ~cuoi: Ảnh chụp chung đây. Có một người chú hỏi khắp nơi không ai biết là ai. Mà người đó cười tươi nhất. Cầm lấy.
+@*anh_hung_moi
+0: Ném cho anh cái gì đi! Cái gì cũng được! Lâu rồi không có ai ném cho anh hết!
+@*anh_hung_nem
+dep: Ném chiếc dép
+cao: Ném quả cam thật cao, cao hơn cả mái đình
+lua: Giả vờ ném
+@*anh_hung_bat
+dep ~cuoi: Bắt được! Dép trái! Anh có chiếc phải của người khác ở làng bên, để hôm nào anh ghép cho thành đôi!
+cao ~cuoi: … … … Bắt được! Nó đi lâu quá, anh tưởng nó lấy chồng luôn rồi! Có dính chút mây nè!
+lua ~ngai: Bắt được! … Ủa, em chưa ném hả? Hèn chi nhẹ. Mà không sao, cái này anh cũng hứng luôn.
+@*anh_hung_tung
+0: Bữa nay đổi lại nha: anh tung, em hứng! Nhìn cho kỹ! Nó rớt bên nào?
+@*anh_hung_huong
+trai: Bước sang trái
+yen: Đứng yên
+phai: Bước sang phải
+@*anh_hung_ket
+trung ~cuoi: BẮT ĐƯỢC! Trời ơi em bắt được! Cầm lấy, trái bóng này chị Tung khâu. Từ nay bên đây cũng có một người biết hứng!
+truot ~cuoi: Trúng đầu rồi! Mà trúng đầu cũng là trúng! Hội sau mình thử lại, anh tung mềm hơn!
+@*ba_nghiem_nhat
+0 ~vui: Mười chín năm tôi mới viết tờ này lần thứ ba. Cầm về treo. Treo cho ngay ngắn.
+@*ba_nghiem_khac
+0: Chưa được. Nhưng lúc nghe điểm cậu vẫn đứng thẳng. Cái đó thì tôi có cộng.
+0: Năm sau tôi không hứa quay lại. Nhưng nếu quay lại, tôi sẽ nhìn chỗ này trước tiên.
+@*vo_ngua_nhat
+0 ~cuoi: Cuối cùng con Đuổi Theo cũng có cái để đuổi theo! Cầm cái khăn này đi. Mười một làng rồi tôi chưa phải tháo nó ra.
+@*vo_ngua_khac
+0 ~vui: Khá lắm. Tôi nghe tiếng vó sát bên cạnh được nửa vòng. Nửa vòng ấy là khúc vui nhất cả năm nay của tôi.
+0: Ngựa của cậu có sức. Nó còn đợi cậu tin nó đấy. Mùa sau tôi lại vòng qua.

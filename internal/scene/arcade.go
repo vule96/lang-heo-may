@@ -104,9 +104,15 @@ func (a *arcade) frame(g *Game) {
 
 // arrows is a row of keys to press one after the other.
 type arrows struct {
-	l    []Btn
-	bad  int // frames left of the shake after a wrong key
-	good int
+	l      []Btn
+	bad    int // frames left of the shake after a wrong key
+	good   int
+	turned bool // every arrow means its opposite
+}
+
+// opposite is the way back.
+func opposite(k Btn) Btn {
+	return map[Btn]Btn{BLeft: BRight, BRight: BLeft, BUp: BDown, BDown: BUp}[k]
 }
 
 var ways = [4]Btn{BLeft, BRight, BUp, BDown}
@@ -205,7 +211,22 @@ func (q *arrows) row(p *Pen, x, y, n int) {
 			}
 		}
 		p.Plate(x+i*32, y, 28, 28, map[bool]gfx.Color{true: gfx.RGB(0xf0a83c), false: plateRim}[i == 0], face, plateDk)
-		p.arrow(q.l[i], x+i*32+14, y+14, c)
+		k := q.l[i]
+		if q.turned {
+			k = opposite(k)
+		}
+		p.arrow(k, x+i*32+14, y+14, c)
+	}
+}
+
+// veil shows how many keys are left, and not which.
+func (q *arrows) veil(p *Pen, x, y int) {
+	if q.bad > 0 {
+		x += q.bad % 4 / 2 * 3
+	}
+	for i := range q.l {
+		p.Plate(x+i*32, y, 28, 28, plateRim, [2]gfx.Color{gold, fill}[b2i(i > 0)], plateDk)
+		p.Large("?", x+i*32+14, y+7, sub, shd, gfx.Center)
 	}
 }
 

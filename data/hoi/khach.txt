@@ -1,0 +1,54 @@
+# Khách chỉ ghé vào ngày hội. Người thì ở data/dan_lang.json ("khach": true), lời thì ở đây.
+#
+#   @mã | các hội người ấy có thể tới | điều kiện | nút chỉnh của trò chơi
+#
+#   ban ai: người làng nhắc trước mấy hôm.   loi hội|*: lần đầu gặp.   lai hội|*: từ lần gặp thứ hai.   luat hội: thêm vào luật.
+#   nút: qua=... là vật kỷ niệm người ấy tặng khi mình về nhất.
+#   Mỗi người có một việc riêng với mình (internal/scene/guest.go), câu của việc ấy ở data/loi_thoai/hoi_he.txt.
+
+@chu_chop | nam_moi nau_an hoi_boi dua_thuyen phao_hoa hoi_mua trung_thu nem_tuyet lua_trai | |
+ban phi: Bưu trạm có giấy báo: hội này có thợ ảnh dạo ghé làng. Hành lý ghi “hai mươi ký, đừng lắc”. Tôi đi bộ dắt xe về.
+ban ba_ngan: Sắp có thợ ảnh tới hội đấy. Cô thử mười hai đôi bông tai từ sáng. Giờ hai cái tai không ai chịu ai.
+ban chu_keo: Nghe tin thợ ảnh ghé là cả làng kéo tới cắt tóc. Chú cắt từ sáng, tóc trên sàn đủ đan một con chó.
+loi *: ~cuoi Đứng yên! … Thôi được, động đậy cũng được, mà động đậy cho đẹp. Chú là Chớp, thợ ảnh dạo.
+loi *: Chú đi khắp nơi mà ảnh chú bao giờ cũng thiếu một người. Thiếu chú.
+loi *: Người ta hay hỏi: chụp vậy có đẹp không? Chú nói: có thật. Đẹp hay không thì mười năm nữa coi lại.
+lai *: ~cuoi A, cái mặt này chú nhớ! Nó nằm trong túi chú suốt từ hội trước tới giờ!
+lai *: Làng nào chú cũng chụp cái cổng. Cổng làng cháu là cái duy nhất có người thò đầu ra ở cả hai phía.
+lai *: Hôm trước chú rửa ảnh, có một tấm chụp hụt, chỉ thấy cái chân của ai đang nhảy. Tấm đó chú thích nhất.
+
+@ba_nghiem | nau_an thi_bo thi_cuu | | nghiem=12 qua=giay_khen
+ban ong_thuan: Hội này trên tỉnh cử người về chấm. Bà Nghiêm. Ông gặp một lần rồi. Bà ấy chấm cả cách ông cúi chào.
+ban ba_sua: Giám khảo tỉnh sắp về hội làng mình. Bà lau cái bàn ba lượt rồi. Phô mai thì không lau được, bà nhìn nó nghiêm hơn mọi hôm.
+ban chu_co: Có bà giám khảo trên tỉnh về đó. Nghe đâu bả nhìn con gà một cái là con gà tự đứng thẳng. Để chú học cái nhìn đó.
+loi *: Nghiêm. Họ là vậy, tên cũng là vậy. Tôi chấm hội mười chín năm, cho điểm mười hai lần. Hai lần, cậu nghe rõ rồi chứ.
+loi *: Người ta bảo tôi khó. Tôi không khó. Cái thước nó thẳng, tôi chỉ cầm thôi.
+luat nau_an: Bà Nghiêm chấm kỹ: món hạng thường bị trừ thêm điểm.
+luat thi_bo: Bà Nghiêm chấm kỹ: con nào hôm nay chưa chải lông, chưa vuốt ve thì bị trừ thêm điểm.
+luat thi_cuu: Bà Nghiêm chấm kỹ: con nào hôm nay chưa chải lông, chưa vuốt ve thì bị trừ thêm điểm.
+loi nau_an: Món nào cũng có một chỗ người nấu giấu đi. Tôi ăn để tìm chỗ ấy.
+loi thi_bo: Con vật thì không biết nói dối. Tôi nhìn nó trước, nhìn chủ nó sau.
+loi thi_cuu: Con vật thì không biết nói dối. Tôi nhìn nó trước, nhìn chủ nó sau.
+lai *: Lại là cậu. Tôi có ghi tên cậu trong sổ. Đừng mừng, trong sổ tôi ghi cả người bị trừ điểm.
+lai *: ~ngai Về tỉnh tôi có nhắc tới làng này. Nhắc hai lần. … Tôi không hay nhắc.
+lai *: Lần trước tôi ở lại ăn cơm nhà ông Thuận. Hơi mặn. Tôi ăn ba bát. Để cho chắc.
+
+@vo_ngua | dua_ngua dua_ngua_thu | | doi_thu qua=khan_do
+ban thong: Có người viết thư hỏi tôi: làng này ai cưỡi ngựa giỏi nhất. Ký tên một dấu móng ngựa. Tôi ghi tên cậu rồi.
+ban be_: Nghe nói có cô kỵ sĩ áo đỏ đi khắp nơi tìm người đua! Ngựa cổ chạy nhanh tới nỗi cái bóng theo không kịp!
+ban ong_nghe: Từ từ… hôm nọ có người cưỡi ngựa ngang chuồng ông, chào một tiếng. Ông chào lại thì người ta tới xóm bên rồi.
+loi *: ~cuoi Tôi là Vó. Mười một làng, mười một vòng nguyệt quế. Vòng héo hết rồi, tôi cho ngựa ăn.
+loi *: Tôi không tìm giải. Tôi tìm người chạy phía trước tôi. Lâu lắm rồi tôi chỉ nghe tiếng vó của chính mình.
+loi *: Con này tên là Đuổi Theo. Tôi đặt vậy mà chưa có ai cho nó đuổi.
+lai *: ~cuoi Vẫn ở đây hả! Tôi vòng qua sáu làng rồi lại quay về. Con Đuổi Theo nó tự rẽ, tôi có bảo đâu.
+lai *: Đi một mình thì đường nào cũng ngắn. Có người đua thì đường mới dài ra được.
+
+@anh_hung | nam_moi hoi_boi hoi_mua trung_thu nem_tuyet nem_dia lua_trai | |
+ban mo_: Tin mới! Có người diễn trò sắp ghé hội! Trò gì hả? Trò… bắt đồ! Ném gì bắt nấy! Chị ném cho anh ta cái mõ rồi, giờ chị chờ lấy lại!
+ban nep: Có anh diễn trò ghé quán, em làm rơi ba cái bát, ảnh bắt được cả ba! Trời ơi em muốn ảnh ở lại luôn!
+ban cua: Có chú kia ai ném gì cũng hứng được hết! Em ném con cá, chú hứng! Em ném con cua, chú hứng! Chú la hơi to thôi!
+loi *: ~cuoi Anh là Hứng! Hồi trước có hai người: chị Tung tung, anh hứng. Chị Tung lấy chồng rồi. Giờ anh… đứng đợi.
+loi *: Ai cũng khen người tung. Người hứng thì chỉ được nhớ tới lúc làm rơi. Mà anh chưa làm rơi bao giờ, nên chưa ai nhớ tên.
+loi nem_dia: ~ngac Cái hội gì mà toàn người biết ném vậy trời! Anh đi mười năm mới tới đúng chỗ!
+lai *: ~cuoi Em đây rồi! Cái em ném bữa trước anh vẫn mơ thấy hoài. Trong mơ anh cũng hứng được.
+lai *: Chị Tung gửi thư. Có thằng nhỏ hai tuổi rồi, nó vứt cái muỗng xuống đất suốt ngày. Chị nói: con nhà nòi đó.

@@ -7,6 +7,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -31,7 +32,9 @@ type cast struct {
 	Still int
 	Rise  int // the picture is moved up by this much, out from under the speech board
 	Props []prop
-	Bare  bool // without the stands and decorations of today
+	Bare  bool     // without the stands and decorations of today
+	Gone  []string // without these
+	Unlit bool     // their lamps are out
 }
 
 type piece struct {
@@ -125,7 +128,7 @@ func (g *Game) village(c cast) {
 		if c.Bare {
 			break
 		}
-		if q.Name != "" {
+		if q.Name != "" && !slices.Contains(c.Gone, q.Name) {
 			things = append(things, q.Thing)
 		}
 	}
@@ -305,10 +308,10 @@ func (g *Game) village(c cast) {
 				}
 			}
 			for _, t := range m.Stalls { // the lanterns and fires of a feast
-				if c.Bare {
+				if c.Bare || c.Unlit {
 					break
 				}
-				if q := glow[t.Name]; q[0] > 0 {
+				if q := glow[t.Name]; q[0] > 0 && !slices.Contains(c.Gone, t.Name) {
 					pic := g.DB.Pics["v/"+t.Name]
 					if pic[2] == 0 {
 						pic = g.DB.Pics["v/"+t.Name+"0"]

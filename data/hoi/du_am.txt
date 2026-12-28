@@ -1,0 +1,186 @@
+# Chủ hội nhắc chuyện của lần hội trước, nói ngay lúc mình vừa tới. Trước dấu hai chấm là chuyện gì:
+#   nhat nhi thua: mình thi được hạng nhất, nhì ba, hay chót.   xem: tới mà không thi.   vang: không tới.
+#   hong_x.cách: trục trặc năm ngoái và mình đã làm sao (truc_trac.txt), chuyện này được nhắc trước.
+#   @* là hội nào cũng nói được: {Toi}, {ban} tự đổi theo người nói.
+
+@*
+nhat: ~vui Năm ngoái {ban} về nhất đấy. {Toi} nhớ, vì hôm đó {toi} đoán người khác.
+nhat: Người về nhất năm ngoái tới rồi kìa. Cả làng nhìn {ban} hoài, {ban} có thấy nóng gáy không?
+nhi: ~vui Năm ngoái {ban} thua có một chút xíu. {Toi} tiếc giùm cả tuần. Năm nay thử lại đi.
+nhi: Năm ngoái {ban} suýt nhất. Suýt là một chữ dài lắm, {toi} biết.
+thua: ~cuoi Năm ngoái {ban} đứng chót mà cười to nhất. {Toi} nhớ tiếng cười đó hơn nhớ ai về nhất.
+thua: Năm ngoái thua, năm nay vẫn tới. {Toi} thích kiểu người như vậy.
+xem: Năm ngoái {ban} chỉ đứng xem. Năm nay xuống chơi luôn chứ? Đứng xem mãi mỏi chân lắm.
+vang: ~ngai Năm ngoái không thấy {ban}. {Toi} có để phần, tới tối thì phần đó… thôi, năm nay {ban} tới là được rồi.
+vang: Năm ngoái thiếu {ban}, đếm đi đếm lại cứ hụt một người. Năm nay đủ rồi.
+
+@nam_moi
+nhat: ~vui Năm ngoái cháu gói bánh nhanh nhất. Bà kể với họ hàng dưới bến, chúng nó hỏi cháu đã có ai chưa.
+vang: ~ngai Tết năm ngoái cháu không ra đình. Bà để phần cho cháu một cái bánh, rồi ông nhà bà ăn mất. Bà mắng ông ấy tới giờ.
+hong_neu.dung: ~cuoi Năm ngoái cây nêu đổ, năm nay ông nhà bà chôn sâu gấp đôi. Đổ nữa thì nhổ không lên.
+hong_neu.que: Năm ngoái cô Quẻ bảo đầu nêu chỉ vào nồi bánh là năm no. Đúng thật. Bà mập lên hai ký.
+hong_neu.nam: ~cuoi Tụi nhỏ hỏi bà năm nay cây nêu có nằm nữa không. Chúng nó đem sẵn đệm ra rồi.
+
+@xuong_dong
+nhat: Từ từ… Thửa cháu cấy năm ngoái được mùa nhất đấy. Ông đếm từng bông. Đếm xong thì tới mùa sau.
+hong_trong.go: ~cuoi Năm ngoái gõ mâm gõ thùng, lúa nghe lạ tai hay sao mà lên tốt lắm. Năm nay ông vẫn để sẵn cái mâm.
+hong_trong.va: Cái trống vá năm ngoái còn tốt. Tiếng nó trầm. Trâu nhà ông thích, nó đứng nghe quên nhai.
+hong_trong.vo: Năm ngoái vỗ tay làm nhịp mà cấy xong sớm hơn mọi năm. Ông nghĩ hay là… bỏ trống luôn.
+hong_gio.om: Năm nay ông cho đóng cọc sâu rồi. Ông Thuận vẫn đứng cạnh cái cọc cũ. Ông ấy bảo cho quen.
+hong_gio.bay: ~vui Tấm bạt năm ngoái bay đi, tháng trước có người bên kia núi gửi thư cảm ơn. Họ lợp chuồng trâu rồi.
+hong_gio.chui: Năm ngoái chui dưới bạt nghe kể chuyện cười. Hôm qua ông mới nghĩ ra vì sao nó buồn cười.
+
+@nau_an
+nhat: ~cuoi Món năm ngoái cháu nấu, chú làm lại mười một lần mà không ra! Cháu bỏ cái gì vô vậy? … Thôi đừng nói, để chú tìm!
+hong_tieng.gung: ~cuoi Năm nay chú không ăn cay nữa! … Có pha sẵn ly nước gừng đó, phòng hờ thôi!
+hong_tieng.gat: Năm ngoái cháu đọc giùm chú, có người nói cháu chấm hiền hơn chú. Chú hơi giận. Mà đúng.
+hong_tieng.mo: Năm ngoái chị Mõ chấm thay chú, vợ chú không nói chuyện với chú ba ngày. Năm nay chú ngậm kẹo gừng từ sáng.
+hong_giai.dau: Giải năm nay chú để trên nóc tủ. Con chó vàng nó ngồi dưới ngó lên từ sáng. Ngồi ngoan một cách đáng ngờ.
+hong_giai.mep: Năm nay hộp giải có dán chữ: “Không phải bánh.” Thằng Gụ đọc xong thở dài một cái.
+hong_giai.xo: ~cuoi Năm nay chú Tỉnh xin giữ hộp giải để chuộc lỗi. Chú cho giữ. Có cột dây vô chân bàn.
+hong_cai.khen: Năm ngoái bà Sữa với bà Tơ thi khen nhau, tới giờ vẫn chưa ai chịu nhận mình thắng.
+hong_cai.chia: Bốn mươi bốn điểm năm ngoái, hai bà thêu lên hai cái khăn. Giống hệt. Tới hôm nay hai bà lại cãi cái nào của ai.
+hong_cai.banh: Năm nay chú để riêng một đĩa bánh. Hễ có ai cãi nhau thì cháu ăn giùm chú nghe.
+
+@dua_ngua
+hong_ngua.ngoi: ~vui Con Ớt nhớ cậu đấy. Sáng nay tôi chào nó trước, rồi mới chào mình trong gương.
+hong_ngua.hat: Sáng nay tôi bảo con Ớt là cậu sắp tới hát. Nó ra vạch đứng sẵn từ bảy giờ.
+hong_ngua.trau: Con trâu của ông Nghé có người đặt phiếu rồi. Hai mươi phiếu. Năm nay nó tập chạy, mỗi ngày một vòng, vòng nào cũng hết buổi.
+
+@dua_ngua_thu
+hong_ngua.ngoi: ~vui Con Ớt nhớ cậu đấy. Sáng nay tôi chào nó trước, rồi mới chào mình trong gương.
+hong_ngua.hat: Sáng nay tôi bảo con Ớt là cậu sắp tới hát. Nó ra vạch đứng sẵn từ bảy giờ.
+hong_ngua.trau: Con trâu của ông Nghé có người đặt phiếu rồi. Hai mươi phiếu. Năm nay nó tập chạy, mỗi ngày một vòng, vòng nào cũng hết buổi.
+
+@thi_ga
+nhat: ~cuoi Con gà vô địch năm ngoái của cháu đó hả? Con Đại Tướng nhà cô thấy nó là quay mặt vô vách!
+hong_xong.ruot: Năm nay cô buộc then bằng dây kẽm. Con dê nhìn dây kẽm rồi nhìn cô. Cô không thích cái nhìn đó.
+hong_xong.cam: ~cuoi Con dê năm ngoái biết khép cửa, giờ nó đi đâu cũng khép cửa. Khép luôn cô ở ngoài.
+hong_xong.huyt: Năm ngoái Thông huýt có một tiếng mà ông Cồ nhà cô đứng im. Cô học cả năm nay rồi, chưa huýt được.
+hong_giai.dau: Giải năm nay cô đeo trên cổ luôn. Con chó vàng đi theo cô từ sáng. Nó thương cô quá trời.
+hong_giai.mep: Năm nay hộp giải cô để thằng Gụ giữ. Nó giữ kỹ lắm, không cho ai lại gần, kể cả cô.
+hong_giai.xo: ~cuoi Chú Tỉnh hỏi cô năm nay trong hộp có gì. Cô nói: thuốc xổ. Chú đi vòng đường khác luôn.
+
+@hoi_boi
+nhat: Năm ngoái cháu nhanh nhất. … Yến tập cả năm. Coi chừng.
+hong_thuyen.boi: ~vui Ông Hào hỏi năm nay ai bơi. Ổng tập nói “một xu” trước gương.
+hong_thuyen.day: Dây của ông Chài, ông Hào đem trả rồi. Trả có nửa sợi.
+hong_thuyen.ke: Ông Hào hỏi mượn thuyền từ sáng. Chú cho mượn. Không hỏi.
+hong_giai.dau: Giải năm nay chú treo trên cây. Con chó vàng nằm dưới gốc.
+hong_giai.mep: Gụ giữ hộp giải. Chú đếm bánh rồi.
+hong_giai.xo: Chú Tỉnh năm nay đứng xa cái hộp. Mười bước.
+
+@dua_thuyen
+nhat: ~vui Thuyền cháu năm ngoái về trước cả tiếng trống. Ông kể với mấy ông bạn già, họ bảo ông lú rồi.
+hong_trong.go: ~cuoi Năm ngoái gõ mâm mà chèo hay hơn gõ trống. Ông chở theo cái mâm đây. Đừng nói Bình.
+hong_trong.va: Trống vá bằng tạp dề thợ rèn, gõ lên là cá né sạch. Đua thì tốt, câu thì chịu.
+hong_trong.vo: Năm ngoái vỗ tay làm nhịp, tay ông đỏ ba ngày. Mà ba ngày đó ông vui.
+hong_thuyen.boi: Năm nay ông buộc thuyền ông Hào bằng ba vòng. Ông ấy tháo ra hai.
+hong_thuyen.day: Sợi dây năm ngoái ông Hào treo trong nhà. Có khung. Ông ấy bảo dây tốt thì phải trưng.
+hong_thuyen.ke: ~cuoi Ông Hào đem theo gối. Ông ấy bảo để… đỡ đau lưng. Đỡ đau lưng ở giữa sông.
+
+@mua_roi
+hong_trong.go: ~cuoi Năm ngoái gõ mâm gõ thùng, chú Tễu múa sai hết mà bà con cười nhiều nhất trong hai chục năm!
+hong_trong.va: Trống vá kêu trầm, con rồng của ông nghe xong lặn sâu hơn mọi năm.
+hong_trong.vo: Năm ngoái bà con vỗ tay thay trống. Ông đứng sau mành, tay giật dây mà mắt ông cay. Khói hương đấy.
+hong_den.dom: Hai đứa cháu ông nuôi mấy con đom đóm từ hôm qua, phòng khi tắt đèn. Chúng nó mong tắt lắm.
+hong_den.nen: Mùi quế năm ngoái ám vào con rồng tới giờ. Năm nay ai ngồi gần thì được ngửi.
+hong_den.toi: Năm ngoái tắt đèn ngồi ngắm sao, ông nghĩ ra được ba tích mới. Năm nay ông… để hở cái mái che gió.
+hong_ngu.thung: Cái thúng ấy năm nay ông lót sẵn cái chăn. Có đứa đã nằm thử rồi.
+hong_ngu.nuong: Có bếp nướng sẵn đằng kia. Trẻ con năm nay không đứa nào đi lạc quá mười bước.
+hong_ngu.nghe: Trống năm nay ông mở ra xem trước khi gõ. Có một con mèo.
+
+@thi_bo
+nhat: Con bò năm ngoái của cháu… ông vẫn nhớ. Nó liếm tay ông. Hai lần.
+hong_xong.ruot: ~cuoi Con dê húc cháu năm ngoái… sáng nay nó hỏi thăm. Ông đoán vậy. Nó đứng ngó ra đường.
+hong_xong.cam: Con dê nhà cô Mơ giờ nổi tiếng rồi. Người ta tới xem nó khép cửa.
+hong_xong.huyt: Năm ngoái thằng Thông huýt một tiếng. Bò nhà ông tới giờ vẫn còn… đứng nghiêm mỗi khi nó đi qua.
+hong_cai.khen: Bà nhà ông với bà Tơ năm nay ngồi hai ghế. Ghế kê sát nhau. Sát tới mức như một ghế.
+hong_cai.chia: Bốn mươi bốn điểm… ông xem lại sổ. Năm ngoái đúng là chấm sai. Mà thôi, để vậy.
+hong_cai.banh: Bà nhà ông làm thêm một đĩa bánh. Bà ấy bảo: để phòng khi bà ấy với bà Tơ lại giận.
+
+@phao_hoa
+hong_phao.hong: ~cuoi Lông mày cô Nhiên mọc lại rồi! Năm nay ta chở mười thùng, có hai thùng để cô ấy tập!
+hong_phao.gop: Loại pháo “Coi chừng” năm ngoái, bảy cảng đặt hàng ta rồi. Ta nói phải hỏi thuyền phó.
+hong_phao.den: ~ngai Đèn năm ngoái cậu thả, có một ngọn trôi tới tận chỗ ta neo tàu. Ta vớt lên. Nó đang treo ở buồng lái.
+hong_thuyen.boi: Ông áo gấm kia năm nay lại lên thuyền ngồi rồi. Ta cho người đứng sẵn. Đứng sẵn thôi, chưa cứu.
+hong_thuyen.day: Ta tặng ông áo gấm một cuộn dây tàu thật. Ông ấy hỏi giá trước khi cảm ơn.
+hong_thuyen.ke: Ông áo gấm xin ta cho đi theo tàu một chuyến. Ta bảo tàu này không có chỗ ngồi yên. Ông ấy buồn.
+
+@hoi_hat
+nhat: ~cuoi Giọng em năm ngoái chị còn nhớ. Đi qua làng nào chị cũng kể: ở đó có người làm ruộng hát hay hơn chị.
+hong_den.dom: ~vui Năm ngoái hát dưới ánh đom đóm, chị viết được một bài. Chưa có tên. Đêm nay chị hỏi mấy đứa nhỏ xem.
+hong_den.nen: Chị xin bà Phấn ít nến quế mang theo. Đi tới đâu thắp tới đó, tự nhiên thấy như đang ở làng em.
+hong_den.toi: Từ năm ngoái, chỗ nào chị diễn cũng xin tắt đèn một lúc. Có người hỏi vì sao. Chị bảo: để ngồi với nhau.
+hong_ngu.thung: Hòm áo năm nay chị để ngỏ nắp, lót khăn. Đứa nào buồn ngủ thì vào, đừng trốn.
+hong_ngu.nuong: Anh Trống năm nay mang theo cả bếp than. Bảo là để tìm trẻ lạc. Anh ấy ăn hết nửa rồi.
+hong_ngu.nghe: Trống năm nay anh Trống kê gối bên trong. Tiếng hơi bí. Mà ai cũng bảo để vậy.
+hong_ao.va: ~vui Mười hai mũi của chị Lụa vẫn còn. Chị múa tới đoạn giơ tay là thấy nó trước tiên.
+hong_ao.ba_ba: Áo bà ba chị Mơ cho, chị diễn bốn mươi bảy đêm rồi. Có làng còn tưởng chị là người trong làng họ.
+hong_ao.an_xin: ~cuoi Vai người đi xin ăn giờ là vai chị diễn hay nhất. Có hôm người ta mời chị về nhà ăn cơm thật.
+
+@hoi_mua
+hong_noi.chia: ~cuoi Năm ngoái hai chục cái nồi, năm nay có nhà đem sẵn nồi theo. Phòng xa. Hay là… mong.
+hong_noi.tret: Nồi có sẹo năm ngoái đấy. Ba Nồi không cho ai múc cạnh vết sẹo, bảo chỗ ấy ngon nhất, để dành.
+hong_noi.ruou: ~cuoi Năm nay nồi mới. Mà bà con hỏi ông: sao không mượn nồi bác Nho nữa? Hỏi đông lắm.
+hong_gio.om: Năm ngoái ông bay được ba gang. Đứng đây này. Ba gang. … Cháu đừng cười.
+hong_gio.bay: Tấm bạt năm ngoái có người bên kia núi nhặt được. Họ gửi lại một thúng khoai. Ông mời họ sang rồi, chắc mai tới.
+hong_gio.chui: ~vui Năm ngoái ngồi dưới bạt, ông thấy làng mình nhỏ mà vừa. Năm nay ông vẫn căng bạt thấp thấp, cháu thấy không?
+
+@trung_thu
+nhat: ~vui Năm ngoái con đáp trúng gần hết. Thầy thức mấy đêm tìm câu khó hơn. Tìm được rồi, mà thầy quên lời giải.
+hong_den.dom: Mấy đứa nhỏ năm nay đem lọ không theo. Hỏi để làm gì, chúng bảo: “Lỡ có gió.” Rồi chúng nhìn trời, mong.
+hong_den.nen: Nến quế năm ngoái cháy hết, thầy giữ lại cái chân nến. Đọc sách mà ngửi thấy hội.
+hong_den.toi: Năm ngoái tắt đèn mới thấy trăng. Thầy dạy thơ bốn chục năm, đêm ấy thầy mới thôi giảng.
+hong_ngu.thung: Thằng Cua năm nay đứng cạnh thầy, tay nắm vạt áo thầy. Nó bảo để thầy khỏi lạc.
+hong_ngu.nuong: Có mùi thịt nướng, là chị nó phòng sẵn đấy. Thằng bé chưa đi đâu quá ba bước.
+hong_ngu.nghe: Năm ngoái cả sân im phăng phắc để nghe một đứa trẻ ngáy. Thầy chưa thấy buổi học nào trật tự hơn.
+
+@thi_cuu
+nhat: ~cuoi Lông con cừu nhà cháu năm ngoái, cô may được cái khăn. Đây, cô đang quàng đây. Ấm lắm.
+hong_xong.ruot: Con dê húc cháu năm ngoái hôm nay được buộc nơ. Cô buộc. Cho nó thấy ngại mà hiền lại.
+hong_xong.cam: Có con dê biết khép cửa. Cô may cho nó cái đệm trán, kẻo khép mạnh quá.
+hong_xong.huyt: Năm ngoái Thông huýt một tiếng, kim cô đang khâu cũng dừng. Đường khâu ấy tới giờ vẫn cong.
+hong_cai.khen: Hai bà năm nay đi chung cái khăn choàng. Cô may dài gấp đôi là có ý cả đấy.
+hong_cai.chia: Hai bà nhờ cô thêu số bốn mươi bốn lên hai cái khăn. Cô thêu ngược một cái, cho dễ phân biệt.
+hong_cai.banh: Đĩa bánh đằng kia để dành cho cháu đấy. Hai bà bảo: nó ăn thì mình khỏi cãi.
+
+@nem_tuyet
+nhat: ~cuoi Tuyết năm ngoái em ném trúng anh bảy phát. Anh ghi vào sổ trực: “Bảy vụ hành hung. Hung thủ được tặng giải.”
+hong_gio.om: Năm nay không căng bạt. Ông Thuận buồn lắm. Ông mặc sẵn áo rộng.
+hong_gio.bay: Tấm bạt năm ngoái bay mất, anh đi tìm hai hôm. Thấy nó rồi. Nó đang đẹp, anh để yên.
+hong_gio.chui: Năm ngoái chui dưới bạt nghe kể chuyện, anh quên đi tuần. Không mất gì hết. Anh đang nghĩ về chuyện đó.
+hong_tuyet.dao: Người tuyết năm nay anh gõ thử rồi. Đặc. … Để anh gõ lại lần nữa.
+hong_tuyet.gung: Người tuyết năm nay thơm mùi gừng. Anh hỏi ai trong đó. Không ai trả lời. Mà có tiếng cười.
+hong_tuyet.doi: ~cuoi Hai đội giành nhau người tuyết từ sáng. Anh phải lập biên bản: người tuyết trung lập.
+
+@cau_ca
+hong_ca.go: ~vui Cục dây năm ngoái, giờ mùa đông nào người ta cũng ra bến ngồi gỡ lưới với chú Lưới. Không ai nói gì. Vui.
+hong_ca.cat: Con cáy nhà thằng Cua ở trong cục dây ấy, đẻ thêm mười hai con. Năm nay ông cho đứng cách nhau ba bước.
+hong_ca.keo: ~vui Cái còi đồng năm ngoái, chú Lưới thổi mỗi sáng một tiếng. Cả bến dậy theo. Tới gà cũng nghỉ gáy.
+hong_thuyen.boi: Ông Hào hôm nay mặc áo phao. Trời lạnh thế này mà mặc áo phao, đứng trên bờ.
+hong_thuyen.day: Năm nay ông phát cho ông Hào cuộn dây mới. Ông ấy bảo cho mượn cũng được, tặng thì tốt hơn.
+hong_thuyen.ke: Ông Hào dậy sớm hơn cả ông, ngồi sẵn ngoài thuyền. Bà Ngân gửi cho cái chăn với bình trà.
+
+@nem_dia
+hong_giai.dau: ~cuoi Con chó nằm trên hộp giải năm ngoái, năm nay nó đi thi. Tôi nghĩ nó muốn lấy lại.
+hong_giai.mep: Hộp giải năm nay thằng Gụ canh. Con chó vàng canh thằng Gụ. Tôi canh con chó.
+hong_giai.xo: Chú Tỉnh năm nay xung phong cho chó ăn. Tôi hỏi trong bát có gì, chú bảo: “Không có thuốc.”
+hong_gio.om: Năm ngoái gió bốc bạt, mấy con chó ngồi nhìn người ta bay. Chúng nó kể nhau tới giờ.
+hong_gio.bay: Tấm bạt năm ngoái, chó nhà tôi đuổi theo nửa ngày. Nó mang về một góc. Nhỏ bằng cái đĩa này.
+hong_gio.chui: Năm ngoái ngồi dưới bạt, có mười một con chó chui vào trước mọi người. Chỗ ấm nhất là chỗ của chúng nó.
+
+@lua_trai
+nhat: ~vui Quà năm ngoái cháu bỏ vào đống, người bốc trúng còn giữ tới giờ. Bác không nói là ai đâu.
+hong_lua.rom: ~vui Rơm nhà cháu năm ngoái cứu bác một đêm. Năm nay củi khô từ tháng trước. Bác gác từng khúc.
+hong_lua.so: ~cuoi Ông Hào năm nay đi tay không. Ông ấy bảo hết sổ rồi. Bảo xong còn cười. Bác thấy tận mắt.
+hong_lua.ke: Năm nay có lửa rồi. Mà lát nữa bác dập bớt một lúc. Có người hỏi khi nào thì tới khúc tối.
+hong_ngu.thung: Năm nay bác đặt sẵn cái thúng cạnh lửa, có chăn. Thằng Cua nhìn nó, nhìn bác, rồi giả bộ không buồn ngủ.
+hong_ngu.nuong: Thịt nướng ngay từ đầu rồi. Đếm trẻ con: đủ. Đếm lại: thừa hai đứa. Kệ, ngồi vào.
+hong_ngu.nghe: Năm ngoái cả sân im để nghe một đứa trẻ ngáy. Bác ở rừng ba chục năm, chưa nghe tiếng nào hay như thế.
+
+@giao_thua
+vang: ~ngai Giao thừa năm ngoái thiếu cháu. Lúc chuông điểm ông đếm một vòng, tới chỗ cháu hay đứng thì ông dừng lại.
+hong_neu.dung: ~cuoi Năm ngoái cây nêu cúi chào, năm nay ông cúi chào nó trước cho phải phép.
+hong_neu.que: Cô Quẻ đứng xem cây nêu từ chiều. Ông hỏi điềm gì. Cô ấy bảo: “Điềm là nó đứng.”
+hong_neu.nam: Tụi nhỏ xin cho cây nêu nằm sẵn để ngồi. Ông bảo đợi qua giao thừa đã.

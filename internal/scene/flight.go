@@ -25,15 +25,20 @@ type flight struct {
 	best  int
 	wait  int
 	note  string
+	goal  int     // metres to the flag, 0 = as far as he can
+	sum   bool    // all three throws count
+	gale  float64 // how strong the wind is
 }
 
 const metre = 13. // pixels
 
 func newFlight(g *Game, f *data.Feast, b *sim.Beast, done func(int)) *flight {
-	q := &flight{arcade: newArcade(g, f.Rule, "E, Cách hoặc chuột trái.", done), b: b}
-	q.wind = q.r.IntN(13) - 4
+	q := &flight{arcade: newArcade(g, f.Rule, "E, Cách hoặc chuột trái.", done), b: b, goal: int(f.Knob("moc", 0)), sum: f.Knobs["cach"] == "tong", gale: f.Knob("gio", 1)}
+	q.wind = q.gust()
 	return q
 }
+
+func (q *flight) gust() int { return int(float64(q.r.IntN(13)-4) * q.gale) }
 
 // span is how many frames around the right one still do: a dog that knows the game helps.
 func (q *flight) span() int { return 7 + q.b.Tricks["dia"]/16 + q.b.Hearts()/3 }
@@ -46,10 +51,19 @@ func (q *flight) Update(g *Game) {
 	case q.wait > 0:
 		if q.wait--; q.wait == 0 {
 			if q.round++; q.round == 3 {
-				q.finish(g, 0, map[bool]string{true: fmt.Sprintf("Lần xa nhất %s đớp được: %d mét.", q.b.Name, q.best), false: q.b.Name + " nhặt đĩa dưới cát cả ba lần, mà vẫn vẫy đuôi."}[q.best > 0])
+				word := fmt.Sprintf("Lần xa nhất %s đớp được: %d mét.", q.b.Name, q.best)
+				switch {
+				case q.best == 0:
+					word = q.b.Name + " nhặt đĩa dưới cát cả ba lần, mà vẫn vẫy đuôi."
+				case q.goal > 0:
+					word = fmt.Sprintf("Lần gần cờ nhất được %d điểm.", q.best)
+				case q.sum:
+					word = fmt.Sprintf("Cộng cả ba lần: %d mét.", q.best)
+				}
+				q.finish(g, 0, word)
 				return
 			}
-			q.fly, q.power, q.leap, q.took, q.wind = 0, 0, 0, false, q.r.IntN(13)-4
+			q.fly, q.power, q.leap, q.took, q.wind = 0, 0, 0, false, q.gust()
 		}
 	case q.fly == 0:
 		if g.down(BOk) {
@@ -75,8 +89,17 @@ func (q *flight) Update(g *Game) {
 		}
 		if d := q.fly - (q.last - 14); q.leap == 12 && abs(d) <= q.span() { // at the top of the leap, with the disc before its nose
 			q.took = true
-			q.best = max(q.best, int(q.far))
 			q.wait, q.note = 100, fmt.Sprintf("%s đớp gọn! %d mét.", q.b.Name, int(q.far))
+			switch {
+			case q.goal > 0:
+				n := max(5, 100-5*abs(int(q.far)-q.goal))
+				q.best = max(q.best, n)
+				q.note += fmt.Sprintf(" Cách cờ %d mét.", abs(int(q.far)-q.goal))
+			case q.sum:
+				q.best += int(q.far)
+			default:
+				q.best = max(q.best, int(q.far))
+			}
 			q.b.Warm(4)
 			g.Snd.Play("thich")
 			g.Snd.Play("vo_tay")
@@ -96,7 +119,11 @@ func (q *flight) help(g *Game) Btn {
 	case q.t < 0 || q.wait > 0:
 		return 0
 	case q.fly == 0:
-		if q.power < 52+int(8*hash(q.round+g.S.Day)) {
+		if q.goal > 0 { // let go when the arm points at the flag
+			if q.power == 0 || 26+.5*float64(q.aim)+float64(q.wind)+float64(q.b.Tricks["dia"])/20 < float64(q.goal) && q.power < 60 {
+				return BOk
+			}
+		} else if q.power < 52+int(8*hash(q.round+g.S.Day)) {
 			return BOk
 		}
 	case q.leap == 0 && q.fly >= q.last-26+int(9*hash(q.round*7+g.S.Day)):
@@ -238,8 +265,14 @@ func init() {
 		g.Fade(func() {
 			var q *flight
 			q = newFlight(g, f, b, func(int) {
-				who := []string{"de_nho", "canh", "truc"}
-				g.judge("Ném đĩa", " m", 90, g.marks(q.best, g.portrait(g.S.Of(b), b.Coat, false), who, g.S.Rivals(f, 58, 47, 36)), func(rank int) {
+				who, unit, most, base := []string{"de_nho", "canh", "truc"}, " m", 90, []int{58, 47, 36}
+				switch {
+				case q.goal > 0:
+					unit, most, base = " điểm", 100, []int{82, 66, 45}
+				case q.sum:
+					most, base = 240, []int{146, 118, 90}
+				}
+				g.judge("Ném đĩa", unit, most, g.marks(q.best, g.portrait(g.S.Of(b), b.Coat, false), who, g.S.Rivals(f, base...)), func(rank int) {
 					if rank == 1 {
 						b.Medal = true
 					}

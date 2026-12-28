@@ -4,7 +4,7 @@
 #
 #   sang: kể lúc thức dậy, ở nhà. Có bản đồ: chờ ở đó, mình bước vào là bắt đầu; dòng "tin ..." báo cho mình biết hướng.
 #   điều kiện: mùa, nang, mua, ngay:9, tien:500, cay:6 (số ô đang trồng), vat:3 (số con trong chuồng), nuoi:bo, chuong_trong:1, co_cho,
-#              co_meo, co_kho:20, sau_bao, tanh_mua, quen:tung, tim:thu_:3, lang:cau, xay:guong, dem:cờ, do:go:20, cuoi:man. Dấu - là ngược lại.
+#              co_meo, co_kho:20, sau_bao, tanh_mua, quen:tung, tim:thu_:3, lang:cau, xay:guong, dem:cờ, do:go:20, cuoi:man, co_vo, vua:trom_dem (mới xảy ra trong năm). Dấu - là ngược lại.
 #   nặng: càng cao càng hay gặp; 100 = hễ hợp điều kiện là tới. nghỉ: bao nhiêu ngày mới gặp lại.
 #   Không có tên, không có nặng: chỉ chuyện khác gọi tới (sau <số ngày> <mã>, hen <mã>). <mã>.bo được gọi khi mình đã hẹn mà không tới.
 #   Dòng "so mã.cách ..." ghi vào sổ, về sau dân làng nhắc bằng thẻ mã.cách trong data/loi_thoai/chuyen_la.txt.

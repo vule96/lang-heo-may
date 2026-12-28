@@ -1,0 +1,84 @@
+# Điều ước treo trên cành nêu đêm giao thừa. Sáng mùng một có người trong làng lỡ đọc được, tới giúp cho nó thành thật một chút.
+# Chỉ hội giao thừa có đề "Treo điều ước" mới gọi tới đây (thẻ ở mục *uoc trong data/loi_thoai/hoi_he.txt). Lệnh: xem troi_dat.txt.
+
+@uoc.mua | | sang
+toi
+canh nong_trai 24 25
+gio 610
+ta 22 23.4 phai
+dat buoi 26.4 23 trai
+dat truc 28.2 23.4 trai
+sang
+ke Chưa sáng hẳn mà ngoài ruộng đã có tiếng nước. Trời thì trong veo, không một gợn mây.
+noi buoi cuoi Anh dậy rồi hả! Tụi em… đi ngang thôi! Đi ngang mà vai có gánh nước thôi!
+noi truc ngai Hôm qua gió thổi tờ giấy của ai đó xoay ra ngoài. Em với anh Bưởi không cố ý đọc đâu.
+noi buoi cuoi Năm nay mưa mà lười thì tụi em mưa giùm cho! Ba hôm nữa tụi em còn qua!
+lam cong_mot 3
+tim buoi 50
+tim truc 50
+so uoc.mua Mình ước mưa vừa đủ. Bưởi với Trúc đọc lén, sang tưới ruộng giùm ba hôm.
+
+@uoc.vat | | sang
+toi
+canh nong_trai nha_minh
+gio 620
+ta nha_minh+0,1.4 phai
+dat ong_nghe nha_minh+3,1.6 trai
+dat be_ nha_minh+4.6,2.2 trai
+sang
+noi ong_nghe vui Từ từ rồi mở cửa… Ông để hai chục bó cỏ khô bên hông nhà. Đầu năm, cho bọn nó ăn một bữa thật no.
+noi be_ cuoi Ông nội đọc lén tờ giấy của anh á! Ông đọc chậm quá nên ai cũng thấy hết!
+noi ong_nghe ngai Ông đọc… để xem có sai chính tả không thôi.
+lam them_co 20
+lam vui_dan 20
+tim ong_nghe 50
+tim be_ 40
+so uoc.vat Mình ước đàn vật ăn khỏe. Ông Nghé đọc lén, sáng mùng một chở cỏ khô sang.
+
+@uoc.tien | | sang
+toi
+canh nong_trai nha_minh
+gio 640
+ta nha_minh+0,1.4 phai
+dat ong_hao nha_minh+3,1.6 trai
+sang
+noi ong_hao vui Ông không đọc giấy của cậu. Ông chỉ tình cờ… đọc được.
+noi ong_hao ngai Ước tiền thì phải có chỗ để tiền. Cầm con heo đất này. Bỏ vào thì dễ, lấy ra phải đập. Ông chưa đập con nào.
+ke Con heo đất nặng trịch. Lắc nghe có tiếng. Trong bụng nó có sẵn một ít.
+tien 388
+noi ong_hao gian Ông quên lấy ra thôi! Không phải ông cho!
+tim ong_hao 80
+so uoc.tien Mình ước đồng ra ít hơn đồng vào. Ông Hào đọc lén, đem cho con heo đất “quên” lấy tiền ra.
+
+@uoc.khoe | | sang
+toi
+canh nong_trai nha_minh
+gio 630
+ta nha_minh+0,1.4 phai
+dat ba_gung nha_minh+3,1.6 trai
+sang
+noi ba_gung vui Đầu năm có đứa ước khỏe. Trời thì xa, bà thì gần. Há miệng ra bà coi lưỡi nào.
+ke Bà Gừng coi lưỡi, bắt mạch, gõ đầu gối một cái, rồi dúi vào tay mình hai gói giấy buộc dây gai.
+noi ba_gung cuoi Đắng đấy. Đắng thì mới biết là mình đang khỏe lên. Ai ước ngọt thì qua cô Sim mà ước.
+cho_do thuoc_bo 2
+suc 40
+tim ba_gung 60
+so uoc.khoe Mình ước cả nhà khỏe mạnh. Bà Gừng đọc lén, sáng mùng một mang thuốc bổ tới.
+
+@uoc.khach | | sang
+toi
+canh nong_trai nha_minh
+gio 650
+ta nha_minh+0,1.4 phai
+dat ba_voi nha_minh+2.8,1.4 trai
+dat vai_ nha_minh+4.2,2 trai
+dat nep nha_minh+5.4,1.4 trai
+dat ong_dau nha_minh+6.6,2 trai
+sang
+noi ba_voi cuoi Có ai ở nhà không đó? Bà ghé chơi! Bà đi ngang thôi, đi ngang mà có đem ấm nước!
+noi vai_ cuoi Em cũng đi ngang! Em đem con gà gốm nữa! Nó cũng đi ngang!
+noi nep ngai Tụi em không có hẹn nhau đâu anh. Tự nhiên ai cũng… nhớ ra là lâu quá chưa ghé.
+ke Sáng mùng một, sân nhà mình có mười một đôi dép. Tới trưa mới có người về, mà về rồi còn quay lại lấy dép.
+cho_do banh_troi 2
+lam than 12
+so uoc.khach Mình ước nhà hay có người ghé. Sáng mùng một, trước sân có mười một đôi dép.

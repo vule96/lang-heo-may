@@ -53,7 +53,21 @@ func (w *World) gather() {
 		sit(q.Who, x, y, dirOf(q.Dir))
 		taken = append(taken, Pt{x, y + 18}, Pt{x, y + 34}) // one must be able to walk up to them
 	}
-	m.Places["hoi_giua"] = Spot{f.X, f.Y + 14, Up}
+	mid := Spot{f.X, f.Y + 14, Up}
+	for r := 12.; r < 260 && !m.Free(f.X, f.Y+52); r += 12 { // the middle may be a pond: then scenes play on its shore, where the camera can follow
+		ok := false
+		for _, d := range [4][2]float64{{0, 1}, {-1, .2}, {1, .2}, {0, -1}} {
+			x, y := f.X+d[0]*r, f.Y+14+d[1]*r
+			if ok = m.Free(x, y+38) && m.Free(x, y+54) && m.Free(x-36, y+22) && m.Free(x+36, y+22) && y+120 < float64(m.H*16); ok {
+				mid.X, mid.Y = x, y
+				break
+			}
+		}
+		if ok {
+			break
+		}
+	}
+	m.Places["hoi_giua"] = mid
 	if id := w.S.Company(w.S.Day); f.Pair && id != "" && w.seats[id] == "" { // she waits where he will see her first
 		if p, ok := w.beside(m, f); ok {
 			sit(id, p.X, p.Y, Down)
@@ -192,6 +206,9 @@ func (w *World) guests(f *data.Feast) (l []*Actor) {
 	}
 	key := func(a *Actor) int {
 		n := 0
+		if f.Visitor != nil && a.P.ID == f.Visitor.ID { // he has come a long way: the first place is his
+			return -1
+		}
 		for _, c := range a.P.Home + f.ID {
 			n = (n*31 + int(c)) % 9973
 		}

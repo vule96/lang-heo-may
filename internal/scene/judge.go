@@ -147,7 +147,7 @@ func init() {
 				b := g.S.Bag[k]
 				g.S.TakeAt(k, 1)
 				who := []string{"te", "co_hong", "ba_sua", "thien"}
-				g.judge("Chấm món", "", 100, g.marks(g.S.Taste(b), g.A.Item(g.itemOf(b)), who, g.S.Rivals(f, 72, 58, 44, 15)), done)
+				g.judge("Chấm món", "", 100, g.marks(g.S.Taste(f, b), g.A.Item(g.itemOf(b)), who, g.S.Rivals(f, 72, 58, 44, 15)), done)
 			})
 			if !ok {
 				g.Tell("Trong túi không có món nào tự nấu. Nhà có bếp thì nấu một món rồi hẵng tới, hội mở tới bốn giờ chiều.", func() { done(0) })
@@ -161,17 +161,30 @@ func init() {
 				g.Tell("Hôm nay mình chưa câu được con nào ở bến. Cầm cần ra mép nước thử đi, ông Chài đợi tới ba giờ chiều.", func() { done(0) })
 				return
 			}
-			n := s.Rivals(f, 56, 47, 40, 22)
-			g.Ask(g.DB.People[f.Host], "", fmt.Sprintf("Con dài nhất của cháu hôm nay là %d phân. Chốt chưa?", s.Count["thi_cau"]), []string{"Chốt ạ", "Để cháu câu thêm"}, func(i int) {
+			title, unit, most, word, n := "Đo cá", " cm", 150, "Con dài nhất của cháu hôm nay là %d phân. Chốt chưa?", s.Rivals(f, 56, 47, 40, 22)
+			switch f.Knobs["cach"] {
+			case "nhieu":
+				title, unit, most, word, n = "Đếm loài", " loài", 9, "Cháu câu được %d loài. Chốt chưa?", []int{5, 4, 3, 2}
+			case "tong":
+				title, most, word, n = "Đo cả xâu", 400, "Nối cả xâu của cháu lại được %d phân. Chốt chưa?", s.Rivals(f, 178, 142, 110, 60)
+			case "be": // the smaller the better: a mark for every centimetre under half a metre
+				title, unit, most, word, n = "Đo cá", " điểm", 100, "Con bé nhất của cháu hôm nay là %d phân. Chốt chưa?", s.Rivals(f, 84, 77, 70, 58)
+			}
+			g.Ask(g.DB.People[f.Host], "", fmt.Sprintf(word, s.Count["thi_cau"]), []string{"Chốt ạ", "Để cháu câu thêm"}, func(i int) {
 				if i != 0 {
 					done(0)
 					return
 				}
-				g.judge("Đo cá", " cm", 150, g.marks(s.Count["thi_cau"], g.myHead(), []string{"chu_luoi", "long", "bac_rung", "cua"}, n), done)
+				mine := s.Count["thi_cau"]
+				if f.Knobs["cach"] == "be" {
+					mine = max(0, 100-2*mine)
+				}
+				g.judge(title, unit, most, g.marks(mine, g.myHead(), []string{"chu_luoi", "long", "bac_rung", "cua"}, n), done)
 			})
 		},
-		"canh": soup,
-		"qua":  swap,
+		"ga_dep": show("Chọn gà dự thi", []string{"ga"}, []string{"nhep", "ri", "ba_ngan", "co_mo"}, 70, 60, 50, 40),
+		"canh":   soup,
+		"qua":    swap,
 	})
 }
 
@@ -183,7 +196,7 @@ func show(title string, kinds, who []string, base ...int) contest {
 				done(0)
 				return
 			}
-			g.judge("Chấm "+data.Lower(g.DB.Kinds[b.Kind].Name), "", 100, g.marks(g.S.Show(b), g.portrait(g.S.Of(b), b.Coat, false), who, g.S.Rivals(f, base...)), func(rank int) {
+			g.judge("Chấm "+data.Lower(g.DB.Kinds[b.Kind].Name), "", 100, g.marks(g.S.Show(f, b), g.portrait(g.S.Of(b), b.Coat, false), who, g.S.Rivals(f, base...)), func(rank int) {
 				b.Warm(30)
 				if rank == 1 && !b.Medal {
 					b.Medal = true
@@ -211,7 +224,12 @@ func soup(g *Game, f *data.Feast, done func(int)) {
 		g.Snd.Play("nau")
 		food := map[string]bool{"nong_san": true, "qua": true, "ca": true, "hai": true, "mon": true, "nau": true, "vat_nuoi": true}[it.Kind] && it.Heal >= 0
 		key, all, mood := "vua", 10, "vui"
+		if of := f.Knobs["loai"]; of != "" && !slices.Contains(strings.Split(of, ","), it.Kind) && food {
+			key = "lac"
+		}
 		switch worth := s.Price(b.ID, b.Q); {
+		case key == "lac": // good food, and not what the pot was to be this year
+			all = 5
 		case !food:
 			key, all, mood = "hong", -30, "buon"
 			s.Count["hong_canh"] = s.Day + 1
@@ -232,7 +250,7 @@ func soup(g *Game, f *data.Feast, done func(int)) {
 			} else {
 				s.Heal(80, -30)
 				g.cheer(f.Map)
-				g.Snd.Play(map[string]string{"ngon": "thang_hoi", "vua": "vo_tay"}[key])
+				g.Snd.Play(map[string]string{"ngon": "thang_hoi", "vua": "vo_tay", "lac": "chuong"}[key])
 			}
 			g.Say(g.DB.People["chu_noi"], mood, l[s.Year()%len(l)].Text, nil)
 		})
@@ -259,7 +277,12 @@ func swap(g *Game, f *data.Feast, done func(int)) {
 		r := s.Rand()
 		p := here[r.IntN(len(here))].P // who draws the player's present
 		warm, mood, key := 40, "vui", "vua"
+		own := map[string]bool{"nong_san": true, "mon": true, "nau": true, "vat_nuoi": true, "do_u": true}[it.Kind]
 		switch {
+		case f.Knob("an", 0) > 0 && it.Heal <= 0 || f.Knob("tu_lam", 0) > 0 && !own:
+			warm, mood, key = 5, "ngac", "la"
+		case f.Knobs["an"]+f.Knobs["tu_lam"] != "" && b.Q > 0:
+			warm, mood, key = 60+30*b.Q, "cuoi", "thich"
 		case slices.Contains(p.Likes, b.ID) || s.Price(b.ID, b.Q) >= 200:
 			warm, mood, key = 120, "cuoi", "thich"
 		case slices.Contains(p.Hates, b.ID) || it.Kind == "vat_lieu" || it.Kind == "rac":

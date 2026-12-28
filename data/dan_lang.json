@@ -4037,5 +4037,166 @@
 "hat": "nam",
 "age": "lon"
 }
+},
+{
+"id": "chu_chop",
+"ten": "chú Chớp",
+"gioi": "nam",
+"tuoi": 46,
+"nghe": "thợ ảnh dạo",
+"nha": "",
+"khach": true,
+"sinh": [
+3,
+12
+],
+"toi": "chú",
+"ban": "cháu",
+"thich": [
+"tra_gung",
+"banh_troi"
+],
+"ghet": [
+"than_da"
+],
+"hinh": {
+"ao": "gi_le",
+"c": "#c8953a",
+"c2": "#f4f4fa",
+"toc": "vuot",
+"hair": "hat",
+"rau": "ghi_dong",
+"khanco": "#3a7ac0",
+"dau": "le",
+"dang": "lun",
+"mat": "mot_mi",
+"may": "beo",
+"net": "nhay",
+"vet": [
+"tan_nhang"
+],
+"mui": "to",
+"tai": "to"
+}
+},
+{
+"id": "ba_nghiem",
+"ten": "bà Nghiêm",
+"gioi": "nu",
+"tuoi": 63,
+"nghe": "giám khảo hội tỉnh",
+"nha": "",
+"khach": true,
+"sinh": [
+3,
+25
+],
+"toi": "tôi",
+"ban": "cậu",
+"thich": [
+"tra_gung"
+],
+"ghet": [
+"ruou_nep"
+],
+"hinh": {
+"ao": "ao_dai",
+"c": "#46466e",
+"c2": "#d8b050",
+"toc": "bui_thap",
+"hair": "muoi",
+"kinh": "vuong",
+"khuyen": true,
+"dau": "dai",
+"dang": "gay_cao",
+"mat": "phuong",
+"may": "ngang",
+"net": "nghiem",
+"mieng": "mim",
+"vet": [
+"ranh_mieng"
+],
+"mui": "cao"
+}
+},
+{
+"id": "vo_ngua",
+"ten": "cô Vó",
+"gioi": "nu",
+"tuoi": 27,
+"nghe": "kỵ sĩ rong ruổi",
+"nha": "",
+"khach": true,
+"sinh": [
+0,
+21
+],
+"toi": "tôi",
+"ban": "cậu",
+"thich": [
+"ca_rot"
+],
+"ghet": [
+"muc_nuong"
+],
+"hinh": {
+"ao": "gi_le",
+"c": "#c03c34",
+"c2": "#fff0c8",
+"toc": "duoi",
+"mai": "lech",
+"hair": "hung",
+"khanco": "#f0b43c",
+"skin": "rang",
+"iris": "luc",
+"dau": "nhon",
+"dang": "cao",
+"mat": "to_xech",
+"may": "xech",
+"net": "kenh",
+"vet": [
+"seo"
+],
+"mui": "tet"
+}
+},
+{
+"id": "anh_hung",
+"ten": "anh Hứng",
+"gioi": "nam",
+"tuoi": 36,
+"nghe": "diễn trò, chỉ biết hứng",
+"nha": "",
+"khach": true,
+"sinh": [
+2,
+5
+],
+"toi": "anh",
+"ban": "em",
+"thich": [
+"dua_hau"
+],
+"ghet": [
+"ot"
+],
+"hinh": {
+"ao": "soc",
+"c": "#e0463c",
+"c2": "#fff4d8",
+"toc": "dinh",
+"hair": "den",
+"rau": "quai",
+"dau": "tron",
+"dang": "lun_map",
+"mat": "tron",
+"may": "cong",
+"net": "cuoi_lon",
+"vet": [
+"ma_do"
+],
+"mui": "do",
+"tai": "to"
+}
 }
 ]

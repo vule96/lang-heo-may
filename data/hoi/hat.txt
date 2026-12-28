@@ -1,0 +1,146 @@
+# Bài hát của từng năm ở hội hát, cùng cách viết với de.txt.
+#   nhac: chín mươi sáu dấu, mỗi dấu nửa nhịp: số 0 tới 9 là nốt từ trầm lên bổng (rê mi fa la si), "-" là ngân tiếp. Dấu cách bỏ qua.
+#   1: 2: ...: lời, mỗi dòng hiện một lúc như nhau, hai vế cách nhau bằng " / ". Không có lời cũng được.
+# Lời và nhạc đều tự viết cho làng Heo May.
+
+@hoi_hat.heo_may
+ten: Heo may về
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay có bài mới, đặt đúng tên làng mình.
+mo: Chào làng. Chị viết một bài, đặt tên theo làng em. Viết trên xe bò, nên nhịp nó hơi xóc.
+mo: ~vui Bài này không khó. Khó là hát xong đừng nhớ nhà.
+moi: Em hát bài Heo may về với chị nhé? Chị giữ câu đầu, em giữ câu sau.
+nhac: 3-4-5---6-5-4-3- 5-6-7---6-5-4--- 7-8-7-6-5-6-5--- 4-3-4-5-3------- 5-6-7-6-5-4-3--- 4-3-1-3-0-------
+1: Heo may về ngõ, / rơm vàng còn thơm
+2: Ai phơi áo cũ / gió lùa qua hôm
+3: Đèn ai thắp sớm, / bếp nhà lên khói
+4: Người đi xa ơi, / nghe làng gọi không?
+5: Đường quê một dải / trăng nghiêng về đồng
+6: Về thôi, ngõ nhỏ / vẫn còn chờ mong
+ban trong_: Khuê nó viết bài mới, nhịp lắc như xe bò. Tôi đánh đúng nhịp thì nó bảo sai. Đánh theo ổ gà thì nó khen.
+ban nep: Cô Khuê cho em coi lời bài mới! Có chữ “ngõ”! Em thích chữ “ngõ”! Em chép lại rồi mà chép thiếu dấu ngã.
+loi ong_thuan: Bài có tên làng. Sống tới ngần này mới được nghe làng mình thành bài hát.
+
+@hoi_hat.keo_luoi
+ten: Hò kéo lưới
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay hát hò kéo lưới, cả rạp cùng dô ta.
+mo: ~cuoi Năm nay gánh chị mượn câu hò của làng chài. Mượn thôi, hát xong trả lại, còn nguyên muối!
+mo: Hò thì không ngồi được đâu. Bà con đứng dậy. Ai không biết hát thì “dô ta” giùm.
+moi: Em cầm đầu dây với chị nhé? Hò mà lệch nhịp là lưới nó tuột.
+luat: Hò kéo lưới nhịp mạnh, nốt đi từng đôi. Nốt trôi tới vạch thì bấm đúng mũi tên của nốt.
+nhac: 5-5-7---5-5-3--- 5-5-7-8-7-5----- 8-8-7---5-5-7--- 5-3-1-3-0------- 0-0-3-3-5-5-7-7- 8-7-5-3-5-------
+1: Dô ta, kéo! / Biển cho thì nhận
+2: Dô ta, dô! / Lưới nặng thì chung tay
+3: Cá con thả lại, / cho nó lớn thêm ngày
+4: Cá to chia đều / từ đầu xóm tới cuối xóm
+5: Tay này nắm tay kia, / dây nào mà không chắc
+6: Dô ta, về! / Thuyền no, bếp đỏ lửa
+ban long: Cô Khuê xuống bến chép câu hò kéo lưới. Chép ba buổi, lạnh run, mà cứ đòi kéo thử. Kéo được con cá đuối bằng cái mâm.
+ban chu_luoi: Hội hát năm nay hát hò làng chài. Chú không hát. Chú kéo.
+loi chu_luoi: Hò… dô. …Hết rồi. Phần chú có vậy.
+loi ong_chai: ~cuoi Đúng câu ông nội ông hay hò! Mà trên cạn hò không có gió, nghe nó… khô.
+
+@hoi_hat.ru
+ten: Lời ru của các bà
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay hát lời ru, cô Khuê đi từng nhà xin lại.
+mo: Mấy hôm nay chị đi gõ cửa từng nhà, xin các bà mỗi người một câu ru. Câu nào cũng thiếu nửa sau.
+mo: Các bà bảo hát tới nửa là con ngủ mất rồi, có bao giờ phải hát hết đâu.
+moi: Em hát ru với chị không? Khẽ thôi. Hàng ghế đầu có ba đứa sắp ngủ thật rồi.
+luat: Hát ru chậm và thưa nốt. Nốt trôi tới vạch thì bấm đúng mũi tên của nốt, đừng bấm vội.
+nhac: 5---4---3------- 4---5---6---5--- 7---6---5---4--- 3---4---1------- 3---4---5---3--- 1---3---0-------
+1: Ngủ đi cái cò, / cò đậu ngoài đê
+2: Mẹ đi chợ sớm, / trưa mẹ sẽ về
+3: Ngủ đi con nghé, / cỏ còn non mềm
+4: Trăng treo đầu bếp, / canh cho con đêm
+5: Ngủ đi, ngủ đi, / lúa ngoài đồng cũng ngủ
+6: Mai dậy mình lớn / bằng cái cổng làng
+ban ba_bup: Cô đào hát tới xin bà một câu ru. Bà hát, cô ấy chép, chép nửa chừng thì ngủ gục trên bàn. Vậy là bà hát còn được.
+ban ba_hoa: Bà cho cô Khuê câu ru của mẹ bà. Tới giờ bà mới biết bà không thuộc nửa sau. Phải tự nghĩ ra đấy.
+loi ba_bup: Sáu chục năm bà mới lại nghe câu đó từ miệng người khác. Người hát hay quá, bà không ngủ được.
+loi co_cuc: Bệnh nhân mất ngủ em đều bảo tối nay ra đây. Nhìn kìa, ngủ được bốn người rồi.
+
+@hoi_hat.xam
+ten: Xẩm chợ phiên
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay hát xẩm chợ phiên, có tên từng người.
+mo: ~cuoi Năm nay chị hát xẩm, hát kể chuyện chợ làng em. Ai nghe thấy tên mình thì cấm giận!
+mo: Bài này mỗi năm phải viết lại, vì chợ mỗi năm một khác. Mà ông trả giá thì năm nào cũng ông ấy.
+moi: Em lên hát xẩm với chị nhé? Hát như đang nói, nói như đang cười.
+nhac: 5-7-5-3-5-3-1--- 3-5-3-5-7-5-3--- 7-8-7-5-7-5-3--- 5-3-1-3-1-0----- 5-5-7-5-3-3-5-3- 1-3-5-3-1-0-----
+1: Chợ phiên đông quá là đông, / bà Đong ngồi giữa đếm đồng tiền rơi
+2: Vịt ai xổng khỏi lồng rồi, / chạy ngang hàng bún, ngồi chơi hàng trà
+3: Ông Hào trả giá quả cà, / bớt năm bớt bảy, bớt ra… hai người
+4: Mõ rao một tiếng xa mười, / mái đình rụng ngói, cả làng cười theo
+5: Chiều về gánh nhẹ tênh teo, / còn nguyên quả bí chẳng ai trèo mà mua
+6: Thôi thì bí ở lại chùa, / phiên sau bí lớn, bí đùa lại ta
+ban ba_dong: Cô Khuê viết bài có tên bà trong đó! Bà ngồi giữa chợ đếm đồng rơi! Đồng nào rơi? Để bà ra coi lại coi!
+ban mo_: Hội hát năm nay có câu tả tiếng chị rao đó em! Rao một tiếng làm rụng ngói! … Mà ngói rụng thiệt, hai viên.
+loi ong_hao: ~gian Bớt ra hai người là ý gì? Ý gì? Ông trả giá đàng hoàng!
+loi cu_xam: Xẩm phải hát giữa chợ, có người giẫm lên vạt áo mới đúng. Mà thôi, hôm nay cũng có thằng Gụ giẫm rồi.
+
+@hoi_hat.dong_dao
+ten: Đồng dao của tụi nhỏ
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay bài hát do trẻ con trong làng đặt lời.
+mo: ~cuoi Năm nay lời bài hát là của tụi nhỏ làng em viết. Chị không sửa chữ nào. Chị sửa không nổi.
+mo: Chị hỏi câu này nghĩa là gì. Chúng nó nhìn chị như thể chị mới là người lạ.
+moi: Em hát với tụi nhỏ không? Đừng hỏi nghĩa. Cứ hát rồi nó ra nghĩa.
+nhac: 5-5-3-3-5-5-3--- 5-6-7-6-5-3-5--- 5-5-3-3-5-5-3--- 1-3-5-3-1-0----- 7-7-5-5-7-7-5--- 3-5-3-1-0-------
+1: Cua đi guốc, / ốc đội nồi
+2: Mèo đi học, / chuột ngồi chơi
+3: Trăng rớt xuống / chum tương rồi
+4: Bà múc trăng / nấu nồi xôi
+5: Ăn một miếng, / sáng ba nơi
+6: Ăn hai miếng, / hết chuyện rồi!
+ban gu: Em viết câu mèo đi học đó! Nhép viết câu cua đi guốc! Ri thì… Ri ngồi canh cho tụi em khỏi quên!
+ban thu_: Bọn trẻ viết đồng dao cho hội hát. Em chấm bài mà không biết phê gì. Cuối cùng em phê: “Hát lên xem.”
+loi nhep: ~cuoi Cua đi guốc là em viết! Tại cua có tám chân, phải bốn đôi lận, nên nó nghèo!
+loi thay_nghien: Vô nghĩa. Mà đúng luật cả. Thầy đọc sách bảy mươi năm, chưa viết được câu nào vô nghĩa cho tròn như thế.
+
+@hoi_hat.thuoc | | lan
+ten: Hát thuộc lòng
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay cất hết bản chép: ai lên cũng phải thuộc.
+mo: Cụ Nhị bảo: nhìn chữ mà hát thì là đọc. Nên năm nay chị cất hết bản chép đi rồi.
+mo: ~vui Quên thì cứ ngân. Ngân đủ lâu, người ta tưởng mình cố ý.
+moi: Em hát thuộc lòng với chị không? Quên câu nào thì nhìn chị, chị cũng đang cố nhớ.
+luat: Nốt mờ mất trước khi tới vạch. Nhìn từ xa mà nhớ lấy, tới nơi thì bấm.
+nhat: ~ngac Không sai một chữ! Em học bao giờ thế? Cụ Nhị đang nhìn em như nhìn cây đàn mới kìa.
+thua: Chị cũng quên câu ba. Chị ngân đấy, em có nhận ra không?
+ban cu_nhi: Năm nay cụ bắt cất bản chép đi. Bài hát phải nằm trong người, chứ nằm trên giấy thì mưa một trận là hết hát.
+ban senh: Phải thuộc lòng luôn hả! Cô Phách dạy em mười hai bài, em thuộc nửa đầu của cả mười hai bài đó.
+loi cu_nhi: Tay cụ quên tên người ta suốt, mà chưa quên nốt nào. Lạ thế đấy.
+
+@hoi_hat.sau_bao | vua:bao_quat
+ten: Bài ca sau bão
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Bài năm nay viết sau trận bão vừa rồi.
+mo: Bão qua, gánh chị kẹt lại dọc đường ba hôm. Tới làng em, thấy người ta đang dựng lại từng cái cọc.
+mo: Chị viết bài này ngay tối đó, trên cánh cửa ai để tạm bên đường. Cánh cửa trả lại rồi, bài thì giữ.
+moi: Em hát bài này với chị nhé? Trong bài có người giống em lắm. Chị không nói là ai.
+nhac: 0-1-3---4-3-1--- 3-4-5---6-5-3--- 5-6-7---8-7-6--- 7-6-5-3-5------- 8-7-6-5-6-5-3--- 4-3-1-0-3-------
+1: Đêm qua gió đập cửa nhà, / sáng nay nắng gõ cửa ra xem người
+2: Cây nằm thì đỡ cây thôi, / cọc nghiêng thì cọc lại ngồi cho ngay
+3: Bàn tay lại níu bàn tay, / mái tranh thủng, đã có mây lợp giùm
+4: Hạt rơi trong đất tối um, / hạt nghe có tiếng gà trùm gọi lên
+5: Ai đi qua ruộng còn quên, / ai ngồi nhặt lá, không tên, không lời
+6: Bão ơi, bão mệt thì thôi, / làng tôi còn hát, chưa ngồi khóc đâu
+ban kien: Cô Khuê viết bài về hôm bão. Cánh cửa cô ấy kê viết là cửa nhà bà Vối, tôi đang chờ keo khô. Giờ mặt sau còn nguyên câu hai.
+ban phi: Gánh hát gửi thư báo trước: năm nay có bài về trận bão. Tôi đọc rồi. Đọc xong tôi đạp xe một vòng mới đi phát thư tiếp.
+loi ba_voi: Cái cửa nhà bà đó! Có chữ rồi bà không cho sơn lại nữa. Trộm có vô thì cũng phải đọc cho xong.
+loi lon: Tôi nghe tới câu nhặt lá là tôi biết người ta tả ai rồi. Cả rạp cũng biết.
+
+@hoi_hat.tang | co_vo | tang
+ten: Hát tặng người nhà
+tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay ai hát cũng phải hát tặng một người nhà.
+mo: ~cuoi Năm nay chị đặt luật: lên sân khấu thì phải nói hát tặng ai! Nói to, cho hàng ghế cuối nghe!
+mo: Người lạ thì ai cũng dám hát cho nghe. Hát cho người cơm nước với mình mỗi ngày mới là run.
+moi: Em hát tặng người nhà chứ? Người ta ngồi hàng thứ hai kìa, giả vờ đang nhìn trần.
+nhac: 3-5-6---5-3-5--- 6-7-8---7-6-5--- 6-7-6-5-3-5-3--- 1-3-5---3------- 8-7-6-7-6-5-3--- 5-3-1-3-0-------
+1: Có người dậy trước gà kêu / nhóm lên ngọn lửa bằng nhiều tối qua
+2: Có người đợi ở sau nhà, / đếm xem mấy bận mây sà ruộng xa
+3: Tay mình đầy những phù sa / cầm tay người ấy hóa ra ấm dần
+4: Nói thương thì sợ người gần, / nên mang câu hát để dành đêm nay
+5: Áo người lại vá đường may, / lòng tôi mà rách, người này vá cho
+6: Thôi về, bếp đã đỏ tro, / hai ta một ngọn đèn nhỏ, là quê
+nhat: ~cuoi Hay! Mà em có nhìn xuống hàng ghế thứ hai không? Người ta đỏ mặt từ câu đầu.
+thua: Lạc nhịp hết cả. Mà người hàng ghế thứ hai không nghe ra đâu. Người ta chỉ nghe thấy tên mình.
+ban trong_: Năm nay lên hát là phải nói tặng ai. Tôi định đánh trống tặng mẹ tôi. Bà cụ nặng tai, nên tôi đánh thật to.
+ban co_lua: Hội hát năm nay hát tặng người nhà đấy cháu. Mặc cái áo lành vào. Người ta nhìn cháu cả buổi chứ có nhìn cô Khuê đâu.
+loi chu_noi: Chú hát tặng cô Vung bài Cá kho. Bả nói bài đó chú hát mỗi ngày rồi. Đúng. Mà hôm nay chú hát có trống.
+loi co_vung: ~ngai Ổng hát dở lắm. … Cháu đừng bảo ổng là cô nghe hết cả ba lần.

@@ -82,7 +82,7 @@ func (c *cut) deed(g *Game, cmd, rest string, a []string) bool {
 func (g *Game) checkDeed(cmd, rest string, a []string, m string) (known bool, e string) {
 	switch cmd {
 	case "vat":
-		if _, n := g.place(m, a[1:]); n == 0 {
+		if _, n := g.place(m, a[1:]); n == 0 && (m != "hoi" || !strings.HasPrefix(a[1], "hoi_giua+")) {
 			return true, "no such place in " + m
 		}
 		if a[0] != "$lac" && g.picture(a[0]).W == 0 {

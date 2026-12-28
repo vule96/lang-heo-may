@@ -31,8 +31,14 @@ func (g *Game) festive() bool {
 	}
 	s.Count["hoi:"+f.ID] = s.Day + 1
 	s.Count["di_hoi"]++
+	if q := s.Fair(); q != nil {
+		q.Came = s.Clock()
+	}
 	g.W.Shift() // whoever was still on his way is here now
 	g.Banner(f.Name)
+	if f.Theme != nil {
+		g.under = f.Theme.Name
+	}
 	g.Snd.Play("trong_hoi")
 	g.address(g.DB.People[f.Host], f.Open, nil)
 	return true
@@ -100,6 +106,7 @@ func (g *Game) feasting(a *world.Actor, end func()) bool {
 		})
 	case p.ID == f.Host:
 		g.host(f, p, end)
+	case g.guesting(f, p, end):
 	case f.ID == "nam_moi" && g.luck(p, end):
 	case f.Game == "dua" && p.ID == "co_vung":
 		l := g.feastWords(f, p)
@@ -128,7 +135,7 @@ func (g *Game) host(f *data.Feast, p *data.Person, end func()) {
 		return
 	}
 	run := contests[f.Game]
-	if f.Ask == "" { // the race has its own table
+	if f.Ask == "" || blunt[f.Game] { // the race has its own table
 		end()
 		run(g, f, func(rank int) { g.award(f, rank) })
 		return
@@ -149,6 +156,9 @@ func (g *Game) award(f *data.Feast, rank int) {
 	s := g.S
 	s.Count["thi:"+f.ID] = s.Day + 1
 	s.Count["du_thi"]++
+	if q := s.Fair(); q != nil {
+		q.Rank = rank
+	}
 	k, l, warm := 2, f.Last, 10
 	switch {
 	case rank == 1:
@@ -167,7 +177,10 @@ func (g *Game) award(f *data.Feast, rank int) {
 		g.Cheer()
 		g.cheer(f.Map)
 	}
-	g.Say(p, l.Mood, l.Text, func() { g.prize(f.Prize[k]) })
+	g.Say(p, l.Mood, l.Text, func() {
+		g.prize(f.Prize[k])
+		g.parting(f, rank)
+	})
 }
 
 // prize puts it into the bag and tells about each part.
@@ -330,7 +343,7 @@ func (g *Game) merry() {
 }
 
 // Banner shows a name in large letters for a moment.
-func (g *Game) Banner(s string) { g.banner, g.bannerT = s, 200 }
+func (g *Game) Banner(s string) { g.banner, g.under, g.bannerT = s, "", 200 }
 
 // fireworks open over the village: every shot goes its own way for a while, one after the other.
 func (g *Game) fireworks() {

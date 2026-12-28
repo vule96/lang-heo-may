@@ -9,30 +9,32 @@ import (
 )
 
 // match is a fight of two chickens without spurs: whoever is pushed off the straw has lost. Three opponents wait in a row.
+// Knobs: san=.7 of the room; tron=1.55 times as slippery.
 type match struct {
 	arcade
-	b      *sim.Beast
-	coat   string
-	me, it float64 // how far each stands on the straw
-	charge int
-	rush   int // frames of my own run
-	pow    float64
-	hop    int // jumping back
-	stun   int // frames the other one sees stars
-	ready  int // the other one lowers its head
-	next   int // frames until it does so again
-	charg  int // frames of the other one's run
-	bout   int
-	won    int
-	pause  int
-	msg    string
-	fx     int
+	w, slip float64
+	b       *sim.Beast
+	coat    string
+	me, it  float64 // how far each stands on the straw
+	charge  int
+	rush    int // frames of my own run
+	pow     float64
+	hop     int // jumping back
+	stun    int // frames the other one sees stars
+	ready   int // the other one lowers its head
+	next    int // frames until it does so again
+	charg   int // frames of the other one's run
+	bout    int
+	won     int
+	pause   int
+	msg     string
+	fx      int
 }
 
 const (
-	ringL, ringR = 130., 510.
-	reachR       = 74. // between two that push each other
-	warning      = 34
+	straw   = 190. // from the middle to the edge of the straw
+	reachR  = 74.  // between two that push each other
+	warning = 34
 )
 
 var foes = [3]struct {
@@ -42,7 +44,7 @@ var foes = [3]struct {
 }{{"Lớp Phó", "ri", "nhep", 34, 92}, {"Mào Đỏ", "hoa", "co_mo", 46, 74}, {"Đại Tướng", "ac", "chu_co", 58, 58}}
 
 func newMatch(g *Game, f *data.Feast, b *sim.Beast, done func(int)) *match {
-	q := &match{arcade: newArcade(g, f.Rule, "E, Cách hoặc chuột trái: giữ rồi thả. Né: mũi tên trái, A hoặc chuột phải.", done), b: b, coat: b.Coat}
+	q := &match{arcade: newArcade(g, f.Rule, "E, Cách hoặc chuột trái: giữ rồi thả. Né: mũi tên trái, A hoặc chuột phải.", done), b: b, coat: b.Coat, w: straw * f.Knob("san", 1), slip: f.Knob("tron", 1)}
 	q.start()
 	return q
 }
@@ -61,8 +63,8 @@ func (q *match) Update(g *Game) {
 		q.fx--
 	}
 	if q.pause > 0 {
-		if q.pause--; q.pause == 0 && (q.it > ringR || q.me < ringL) {
-			if q.bout == 2 || q.me < ringL && q.bout > 0 && q.won < q.bout {
+		if q.pause--; q.pause == 0 && (q.it > 320+q.w || q.me < 320-q.w) {
+			if q.bout == 2 || q.me < 320-q.w && q.bout > 0 && q.won < q.bout {
 				q.close(g)
 				return
 			}
@@ -87,7 +89,7 @@ func (q *match) Update(g *Game) {
 				g.Snd.Play("vung")
 				break
 			}
-			q.me -= f.size
+			q.me -= f.size * q.slip
 			q.charge = 0
 			q.fx = 12
 			g.Snd.Play("huc")
@@ -119,9 +121,11 @@ func (q *match) Update(g *Game) {
 			} else if q.ready > 0 && q.pow > 40 { // thrown off balance before it starts
 				q.ready, q.stun = 0, 30
 			}
-			q.it += k
+			q.it += k * q.slip
 			q.fx = 12
 			g.Snd.Play("huc")
+		} else if q.rush == 0 { // on slippery straw it slides on
+			q.me = min(q.it-reachR, q.me+60*(q.slip-1))
 		}
 	case back:
 		q.hop, q.charge = 26, 0
@@ -136,9 +140,9 @@ func (q *match) Update(g *Game) {
 	default:
 		q.me += max(-1.2, min(1.2, q.it-reachR-26-q.me))
 	}
-	if q.it > ringR || q.me < ringL {
+	if q.it > 320+q.w || q.me < 320-q.w {
 		q.pause = 80
-		if q.it > ringR {
+		if q.it > 320+q.w {
 			q.won++
 			q.msg = f.name + " ra khỏi vòng!"
 			g.Snd.Play("vo_tay")
@@ -201,12 +205,13 @@ func (q *match) Draw(g *Game) {
 	for i := range 80 {
 		p.Fill(int(hash(i)*640), 166+int(hash(i+99)*190), 5, 2, gfx.RGB(0x62b848))
 	}
-	p.Oval(320, 262, 232, 62, gfx.RGB(0x8a5a2c), 255)
-	p.Oval(320, 260, 228, 58, gfx.RGB(0xc98f4c), 255)
-	p.Oval(320, 260, 212, 50, gfx.RGB(0xecd096), 255)
+	w := int(q.w)
+	p.Oval(320, 262, w+42, 62, gfx.RGB(0x8a5a2c), 255)
+	p.Oval(320, 260, w+38, 58, gfx.RGB(0xc98f4c), 255)
+	p.Oval(320, 260, w+22, 50, map[bool]gfx.Color{false: gfx.RGB(0xecd096), true: gfx.RGB(0xf8e8a0)}[q.slip > 1], 255)
 	for i := range 90 {
 		a, r := hash(i)*6.28, math.Sqrt(hash(i+200))
-		p.Fill(320+int(200*r*math.Cos(a)), 260+int(46*r*math.Sin(a)), 9, 1, gfx.RGB([2]uint32{0xfff2c8, 0xc89c58}[i%2]))
+		p.Fill(320+int((q.w+10)*r*math.Cos(a)), 260+int(46*r*math.Sin(a)), 9, 1, gfx.RGB([2]uint32{0xfff2c8, 0xc89c58}[i%2]))
 	}
 	f := foes[q.bout]
 	hen := func(coat string, x, y int, face bool, fr int, fat int) {
@@ -227,7 +232,7 @@ func (q *match) Draw(g *Game) {
 	if q.charge > 0 {
 		x += g.T % 2 * (1 + q.charge/20)
 	}
-	if q.me < ringL {
+	if q.me < 320-q.w {
 		y += 14
 	}
 	hen(q.coat, x, y, true, fr, q.charge/6)
@@ -252,7 +257,7 @@ func (q *match) Draw(g *Game) {
 			p.Draw(g.A.S("u/sao"), x-8+int(30*math.Cos(a)), y-104+int(8*math.Sin(a)))
 		}
 	}
-	if q.it > ringR {
+	if q.it > 320+q.w {
 		y += 14
 	}
 	hen(f.coat, x, y, false, fr, 0)

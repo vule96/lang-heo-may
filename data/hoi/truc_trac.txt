@@ -1,0 +1,924 @@
+# Trục trặc giữa hội: hội nào cũng có lúc hỏng một thứ. Mình vào hội được một lát thì chuyện xảy ra; làm sao cho xong là tùy mình.
+# Mỗi chuyện là một cảnh, viết bằng lệnh như trong data/canh (danh sách lệnh ở đầu internal/scene/cut.go).
+#
+#   @hong_mã | các hội có thể gặp | điều kiện như data/bat_ngo/troi_dat.txt | không xảy ra trước giờ này
+#
+#   canh hoi hoi_giua: chỗ đang mở hội. Mọi chỗ đứng tính từ hoi_giua+x,y (x sang phải, y xuống dưới, tính bằng ô).
+#   Dòng "so hong_mã.cách ..." vừa ghi vào sổ, vừa nhớ mình đã làm sao: sang năm chủ hội nhắc lại ở du_am.txt.
+
+@hong_noi | hoi_mua
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat chu_noi hoi_giua+-2.4,1.4 phai
+dat chu_nung hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+rung 12
+tieng dut
+ke Rắc! Một tiếng gọn lỏn. Nồi canh nứt một đường từ miệng xuống tận đáy, nước rỉ ra than, xèo xèo.
+noi chu_noi ngac Trời đất ơi cái nồi! Nồi này nấu cho làng ba chục năm, nó chọn đúng bữa nay!
+noi chu_nung ngai Nồi chú nung đó. Chú có dặn: đang nóng thì đừng dội nước lạnh.
+noi chu_noi ngai Ai dội nước lạnh? … À.
+chon Nhà nào có nồi bưng ra! Chia làm hai chục nồi nhỏ. | Trét đất sét vô, nấu tiếp được không chú Nung? ?suc:15 | Bác Nho ơi, cho mượn cái nồi nấu rượu!
+=1
+toi
+phut 30
+cho 40
+sang
+ke Hai chục cái nồi, hai chục đống lửa. Nhà nào nêm theo ý nhà nấy. Đi một vòng quanh sân là ăn được hai chục bữa.
+noi chu_noi cuoi Nồi bà Đong ngọt, nồi cô Hồng cay, nồi ông Hào thì… trong veo! Làm bếp cả đời, bữa nay chú mới biết làng mình ăn khác nhau dữ vậy!
+tim chu_noi 40
+lam than 8
+so hong_noi.chia Giữa hội mùa, nồi canh nứt đôi. Cả làng bưng nồi nhà ra, nấu hai chục nồi nhỏ.
+=2
+toi
+phut 40
+tieng go
+cho 40
+sang
+ke Mình với chú Nung nhồi đất, trét, hơ lửa, trét nữa. Vết nứt còn đó, mà không rỉ giọt nào.
+noi chu_nung cuoi Giờ cái nồi có sẹo rồi. Nồi có sẹo nấu mới đậm, cháu tin chú đi.
+tim chu_nung 60
+tim chu_noi 30
+lam than 5
+so hong_noi.tret Giữa hội mùa, nồi canh nứt đôi. Mình với chú Nung trét đất sét, nấu tiếp được.
+=3
+an chu_nung
+dat bac_nho hoi_giua+2.4,1.6 trai
+noi bac_nho ngai Nồi này nấu rượu ba đời rồi đấy. Bác cọ kỹ lắm. Cọ ba lần. … Chắc là sạch.
+toi
+phut 25
+cho 40
+sang
+roi hoa
+ke Bát canh nào múc ra cũng thoang thoảng mùi nếp. Ăn hết bát thứ hai thì cả sân bắt đầu hát.
+noi chu_noi cuoi Canh gì mà ăn xong thấy thương hết mọi người! Bác Nho ơi, cái nồi này để lại cho tui!
+tim bac_nho 60
+tim chu_noi 20
+lam than 7
+so hong_noi.ruou Giữa hội mùa, nồi canh nứt đôi. Nấu tạm bằng nồi rượu của bác Nho, ăn xong cả sân hát.
+==
+
+@hong_trong | dua_thuyen xuong_dong mua_roi
+canh hoi hoi_giua
+ta hoi_giua+0,2.2 len
+dat chu_co hoi_giua+-2.2,1.2 phai
+dat binh hoi_giua+2.2,1.6 trai
+quanh
+cho 16
+tieng trong
+cho 24
+tieng trong
+cho 18
+rung 10
+tieng dut
+ke Tùng! Tùng! Bụp. Tiếng thứ ba nghe như ai ngồi lên cái bánh.
+noi chu_co ngac Chú gõ nhẹ mà! Nhẹ y như lúc chú gọi gà!
+noi binh buon Thủng một lỗ bằng quả bưởi. Mất trống là mất nhịp, mất nhịp thì ai biết lúc nào mà bắt đầu.
+chon Mâm, nồi, thùng gỗ, cái gì kêu được thì gõ hết! | Lấy cái tạp dề da của chú Đe, vá liền! ?suc:15 | Khỏi trống. Cả sân vỗ tay làm nhịp.
+=1
+toi
+phut 15
+tieng go
+cho 24
+tieng choang
+cho 24
+sang
+ke Bưởi gõ thùng, Nếp gõ mâm, ông Hào gõ cái hộp tiền của ông, gõ rất khẽ. Nghe như cái chợ đang chạy, mà chạy đúng nhịp.
+noi binh cuoi Hay hơn trống luôn! Để em chép lại coi cái nào gõ lúc nào!
+tim binh 60
+tim buoi 20
+tim nep 20
+lam than 6
+so hong_trong.go Giữa hội, trống thủng. Cả làng gõ mâm, gõ thùng, ông Hào gõ hộp tiền.
+=2
+an binh
+dat chu_de hoi_giua+2.2,1.6 trai
+noi chu_de gian CÁI TẠP DỀ NÀY THEO CHÚ HAI CHỤC NĂM! … Ừ, thôi, đằng nào nó cũng sắp rách. Cầm lấy!
+toi
+phut 30
+tieng go
+cho 40
+sang
+tieng trong
+ke Mặt trống mới có hai vết cháy sém hình tàn lửa. Tiếng nó trầm hơn, nghe như có người thợ rèn ngồi bên trong.
+noi chu_de cuoi NGHE CHƯA! TIẾNG CỦA CHÚ ĐÓ!
+tim chu_de 70
+tim chu_co 20
+lam than 5
+so hong_trong.va Giữa hội, trống thủng. Vá bằng tạp dề của chú Đe, tiếng trống trầm hơn hẳn.
+=3
+tieng vo_tay
+cho 40
+ke Mấy tiếng đầu chệch choạc, người trước người sau. Rồi không ai bảo ai, cả sân thành một bàn tay.
+noi binh ngai Em chưa bao giờ nghe cái trống nào to như vậy.
+noi chu_co cuoi Lần này chú vỗ nhẹ thiệt! Chú thề!
+tim binh 40
+tim chu_co 40
+lam than 9
+so hong_trong.vo Giữa hội, trống thủng. Cả sân vỗ tay làm nhịp thay trống.
+==
+
+@hong_den | trung_thu hoi_hat mua_roi | | 1830
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat vai_ hoi_giua+-2,1.8 phai
+dat thu_ hoi_giua+2.2,1.6 trai
+quanh
+cho 16
+rung 8
+tieng nem
+tat
+gio 2130
+ke Một cơn gió từ đâu chạy ngang, thổi phù một cái. Đèn trên dây, đèn trong tay, tắt sạch, như có ai thổi nến sinh nhật.
+noi vai_ ngac Tối thui! Ai đứng cạnh em vậy? Là người hay là ma?
+noi thu_ ngai Là chị. … Chị cũng đang định hỏi câu đó.
+chon Mấy đứa ra bờ ao, bắt đom đóm bỏ vô lọ! | Mua nến của bà Phấn, thắp lại hết! ?tien:300 | Để tối vậy đi. Tối mới thấy trời.
+=1
+toi
+phut 20
+cho 30
+sang
+roi dom
+ke Bảy đứa trẻ, chín cái lọ. Đom đóm thì không đứa nào đếm được, vì cứ đếm là nó tắt.
+noi vai_ cuoi Đèn của em nó thở nè anh! Coi nè! Nó thở!
+noi thu_ vui Hết hội nhớ mở nắp ra nhé. Đèn này còn phải về nhà.
+tim vai_ 60
+tim thu_ 40
+tim nhep 20
+tim gu 20
+lam than 6
+so hong_den.dom Giữa hội, gió thổi tắt hết đèn. Lũ trẻ bắt đom đóm bỏ lọ, soi được cả sân.
+=2
+an thu_
+dat ba_phan hoi_giua+2.2,1.6 trai
+noi ba_phan cuoi Nến hồi, nến quế, nến sả, bà để dành từ mùa trước. Bà tính nửa tiền thôi. Hôm nay trời cũng giúp bà bán hàng.
+toi
+phut 15
+cho 30
+thap
+gio 1900
+sang
+ke Trăm ngọn nến nhỏ cắm dọc sân. Đi tới đâu thơm tới đó, nên tối nay ai cũng đi rất chậm.
+tim ba_phan 70
+lam than 5
+so hong_den.nen Giữa hội, gió thổi tắt hết đèn. Mua nến của bà Phấn thắp lại, cả sân thơm mùi quế.
+=3
+cho 30
+roi sao
+ke Mắt quen dần. Trước tiên là mái nhà, rồi tới mặt người bên cạnh, rồi tới sao. Nhiều tới mức tụi nhỏ thôi nói chuyện.
+noi vai_ vui Hồi nãy giờ nó ở đâu vậy anh?
+noi thu_ ngai Vẫn ở đó. Tại mình thắp đèn sáng quá thôi.
+tim thu_ 70
+tim vai_ 30
+lam than 7
+so hong_den.toi Giữa hội, gió thổi tắt hết đèn. Không ai thắp lại, cả làng ngồi ngắm sao.
+==
+
+@hong_xong | thi_ga thi_bo thi_cuu
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat be_ hoi_giua+-2.2,1.6 phai
+dat co_mo hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+tieng la_goi
+rung 10
+ke Có tiếng then cửa rơi cạch một cái. Rồi có tiếng chân. Rất nhiều chân.
+vat a/ga.ri.trai1 hoi_giua+-4.6,3
+vat a/vit.trang.trai1 hoi_giua+4.4,3.2
+vat a/cuu_con.trang.trai1 hoi_giua+-1.6,4
+vat a/de.trang.trai1 hoi_giua+2.2,4.2
+noi be_ ngac Sổng hết rồi! Con dê nó mở then bằng miệng! Em thấy tận mắt! Nó còn chờ mấy con kia ra trước nữa!
+noi co_mo ngac Bắt lại! Mà đừng chạy, chạy là tụi nó tưởng chơi rượt bắt!
+chon Tôi rượt! ?suc:35 | Rải cám thành một đường về chuồng. | Gọi Thông! Để anh ấy huýt sáo.
+=1
+toi
+phut 25
+cho 40
+vat_het
+sang
+ke Mình bắt được sáu con. Con dê thì bắt được mình. Hai lần.
+noi be_ cuoi Anh chạy đẹp lắm! Con dê đứng coi luôn mà!
+tim be_ 60
+tim co_mo 30
+lam than 6
+so hong_xong.ruot Giữa hội, con dê mở then cho cả đàn chạy. Mình rượt bắt được sáu con, bị húc hai lần.
+=2
+toi
+phut 15
+cho 30
+vat_het
+sang
+ke Cả đàn vừa đi vừa ăn, thẳng hàng như học trò vào lớp. Con dê đi cuối, ăn phần còn sót, rồi tự khép cửa lại.
+noi co_mo cuoi Trời ơi nó khép cửa luôn! Vậy từ hồi nào tới giờ nó biết khép mà nó không thèm!
+tim co_mo 60
+tim be_ 20
+lam than 5
+so hong_xong.cam Giữa hội, con dê mở then cho cả đàn chạy. Rải cám một đường, chúng tự về, con dê khép cửa.
+=3
+an co_mo
+dat thong hoi_giua+2.4,1.6 trai
+tieng huyt
+cho 40
+vat_het
+ke Thông huýt một tiếng ngắn. Mọi thứ có bốn chân trong sân đều đứng lại. Vài thứ có hai chân cũng đứng lại.
+noi thong vui Tôi có nói gì đâu. Tôi chỉ hỏi: “Đi đâu đấy?”
+noi be_ vui Chú Cồ cũng đứng im luôn kìa anh.
+tim thong 60
+tim be_ 30
+lam than 5
+so hong_xong.huyt Giữa hội, con dê mở then cho cả đàn chạy. Thông huýt một tiếng, cả đàn lẫn chú Cồ đứng im.
+==
+
+@hong_ngu | mua_roi hoi_hat trung_thu lua_trai
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat yen hoi_giua+-2.2,1.6 phai
+dat long hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+noi yen ngac Anh có thấy thằng Cua không? Nó đứng ngay cạnh em mà! Em mới quay qua nói một câu!
+noi long ngac Bến thì tôi chạy ra coi rồi, không có. Dép của nó còn ở đây. Một chiếc.
+chon Đừng la. Đi tìm từng góc, từng gầm bàn. | Nướng thịt đi. Nướng cho thơm vô. | Mọi người im một chút. Nghe thử coi.
+=1
+toi
+phut 25
+cho 30
+sang
+dat cua hoi_giua+0.6,3.4 len
+ke Dưới gầm sạp cuối cùng có một cái thúng, trong thúng có một đứa nhỏ cuộn tròn, tay còn cầm nửa cái bánh.
+noi cua ngai Em trốn tìm mà… Sao không ai tìm hết trơn vậy…
+noi yen gian Ai chơi trốn tìm với em hồi nào! … Trời ơi. Lần sau trốn thì phải nói cho người ta biết là đang trốn chớ!
+tim yen 70
+tim cua 40
+tim long 20
+lam than 5
+so hong_ngu.thung Giữa hội, Cua biến mất. Tìm từng gầm bàn, thấy nó ngủ khì trong một cái thúng.
+=2
+toi
+phut 15
+roi khoi
+cho 30
+dat cua hoi_giua+0.6,3 len
+sang
+ke Mỡ vừa xèo được ba tiếng thì có một cái đầu thò ra từ đống bạt.
+noi cua cuoi Của em hả! Phần của em hả!
+noi long cuoi Lần sau mất ai thì cứ nướng món người đó thích. Tôi ghi lại rồi.
+noi yen ngai Em lo muốn xỉu mà nó hỏi còn thịt không. … Còn không anh?
+tim yen 40
+tim cua 60
+tim long 40
+lam than 5
+so hong_ngu.nuong Giữa hội, Cua biến mất. Nướng thịt lên một lát là nó tự chui ra.
+=3
+cho 50
+ke Cả sân nín thở. Tiếng lửa. Tiếng gió. Rồi từ trong cái trống lớn, có tiếng ngáy, đều đều, rất khẽ.
+dat cua hoi_giua+0.6,3 len
+noi cua ngac Sao im vậy? Hết hội rồi hả?
+noi yen cuoi Nó ngủ trong trống! Người ta đánh trống nãy giờ mà nó ngủ trong trống!
+tim yen 60
+tim cua 40
+tim long 20
+lam than 7
+so hong_ngu.nghe Giữa hội, Cua biến mất. Cả sân im lặng, nghe tiếng ngáy trong cái trống lớn.
+==
+
+@hong_thuyen | dua_thuyen hoi_boi cau_ca phao_hoa
+canh hoi hoi_giua
+ta hoi_giua+-0.6,1.4 xuong
+dat ba_ngan hoi_giua+-2.8,1 phai
+dat ong_chai hoi_giua+2.2,1 trai
+quanh
+dat ong_hao hoi_giua+5.6,5.7 xuong
+vat thuyen_do hoi_giua+5.6,6.4
+cho 16
+nhin hoi_giua+3.4,4
+cho 24
+ke Ngoài kia có chiếc thuyền trôi lững lờ. Trên thuyền có một người ngồi thẳng lưng, mặc áo gấm.
+noi ba_ngan ngac Ông nhà tôi! Ông ấy bảo lên thuyền ngồi cho đỡ chen! Ai tháo dây vậy?!
+noi ong_chai vui Có ai tháo đâu. Ông ấy tự buộc. Ông ấy tiết kiệm, buộc có nửa vòng.
+ke Gió đưa tới một câu, nghe được mỗi khúc cuối: “… ai ra đón thì ông thưởng… một… xu!”
+chon Tôi bơi ra! ?suc:35 | Quăng dây! Ông chụp lấy! | Kệ ông ngồi thêm chút. Coi bộ ông thích đó.
+=1
+tieng tum
+toi
+phut 20
+cho 40
+sang
+vat_het
+an ba_ngan
+an ong_hao
+dat ong_hao hoi_giua+-2.8,1 phai
+ke Mình đẩy thuyền vào tới bến, thở không ra hơi. Ông Hào bước lên bờ, giày khô ráo, không dính một giọt.
+noi ong_hao ngai Đây. Một xu. Ông đã nói là làm. … Thôi, cầm thêm cái này. Đừng nói với ai là ông cho.
+tien 201
+tim ong_hao 80
+tim ong_chai 20
+lam than 5
+so hong_thuyen.boi Giữa hội, ông Hào trôi thuyền ra giữa nước. Mình bơi ra đẩy vào, được thưởng một xu, và hai trăm xu nữa.
+=2
+tieng nem
+cho 30
+ke Lần thứ nhất dây rơi xuống nước. Lần thứ hai trúng nón ông. Lần thứ ba ông chụp được, và không chịu buông cả khi đã lên bờ.
+vat_het
+an ba_ngan
+an ong_hao
+dat ong_hao hoi_giua+-2.8,1 phai
+noi ong_hao vui Sợi dây này còn tốt. Của ai? Không ai nhận thì ông giữ.
+noi ong_chai cuoi Dây của tôi đấy ông Hào. … Thôi, ông giữ đi. Nhớ buộc cho đủ vòng.
+phut 15
+tim ong_hao 40
+tim ong_chai 50
+lam than 4
+so hong_thuyen.day Giữa hội, ông Hào trôi thuyền ra giữa nước. Quăng dây ba lần mới kéo được ông vào.
+=3
+phut 40
+cho 40
+ke Ông Hào ngồi giữa sông nước hơn nửa tiếng. Lúc thuyền tự tấp vào bờ, mặt ông rám đi một chút.
+vat_het
+an ba_ngan
+an ong_hao
+dat ong_hao hoi_giua+-2.8,1 phai
+noi ong_hao ngai Ngoài đó… không ai hỏi vay tiền. Không ai hỏi giá. Nghe được cả tiếng cá đớp.
+noi ong_hao vui Đừng nói với ai là ông thích. Sang năm buộc nửa vòng nữa.
+tim ong_hao 100
+tim ba_ngan 30
+so hong_thuyen.ke Giữa hội, ông Hào trôi thuyền ra giữa nước. Để ông ngồi thêm một lát, ông thích.
+==
+
+@hong_tieng | nau_an
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat chu_noi hoi_giua+-2.2,1.6 phai
+dat te hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+noi te ngai Em có dặn chú món đó cay. Chú nói: “Chú ăn cay từ trong bụng má.” Rồi chú ăn hết một muỗng.
+bong chu_noi mo_hoi
+ke Chú Ba Nồi há miệng. Không có tiếng nào ra. Chú chỉ vào cổ họng, chỉ vào cái đĩa, chỉ lên trời.
+noi te vui Mất tiếng rồi. Mà còn mười hai món chưa chấm.
+chon Pha nước gừng mật ong cho chú. ?suc:10 | Chú gật với lắc thôi, tôi đọc giùm chú! | Mời chị Mõ nói thay. Chị ấy dư tiếng mà.
+=1
+toi
+phut 30
+cho 30
+sang
+noi chu_noi vui … ư… ngon. Trời. Chú nói được rồi. Khàn khàn vậy nghe cũng ra dáng giám khảo đó chớ.
+noi chu_noi cuoi Cái ly nước gừng này chú cho chín điểm! Mà cháu có dự thi nước gừng đâu ta.
+tim chu_noi 80
+tim te 20
+lam than 4
+so hong_tieng.gung Giữa hội thi nấu ăn, chú Ba Nồi ăn cay mất tiếng. Mình pha nước gừng mật ong cho chú.
+=2
+cho 20
+bong chu_noi tim
+ke Chú gật hai cái, ôm ngực, chùi mắt, ngước lên trời, rồi chắp tay. Mình đọc: “Chú nói là… ngon.”
+bong chu_noi gian
+ke Chú lắc đầu lia lịa, viết ra giấy: NGON NHẤT TỪ HỒI CHÚ MẤT TIẾNG TỚI GIỜ.
+noi te cuoi Mười lăm phút. Từ hồi chú mất tiếng tới giờ là mười lăm phút.
+phut 15
+tim chu_noi 50
+tim te 50
+lam than 6
+so hong_tieng.gat Giữa hội thi nấu ăn, chú Ba Nồi ăn cay mất tiếng. Chú gật với lắc, mình đọc thay.
+=3
+an te
+dat mo_ hoi_giua+2.4,1.6 trai
+noi mo_ cuoi ĐỂ CHỊ! MÓN SỐ NĂM! CHÚ NỒI BẢO: MỀM NHƯ TAY NGƯỜI YÊU! ĐỪNG CHO VỢ CHÚ BIẾT!
+bong chu_noi mo_hoi
+rung 8
+ke Từ đầu làng, có tiếng cô Vung đặt cái vá xuống bàn.
+noi mo_ ngai … NHỎ LẠI MỘT CHÚT NHA. MÓN SỐ SÁU.
+phut 15
+tim mo_ 70
+tim chu_noi 10
+lam than 8
+so hong_tieng.mo Giữa hội thi nấu ăn, chú Ba Nồi ăn cay mất tiếng. Chị Mõ nói thay, tới đầu làng còn nghe.
+==
+
+@hong_ao | hoi_hat
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat khue hoi_giua+-2.2,1.6 phai
+dat trong_ hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+tieng dut
+ke Xoạt. Cô Khuê đứng sững, tay này giữ lấy tay kia. Ống tay áo diễn toạc từ vai xuống khuỷu.
+noi khue ngai Mười năm nay chị múa cái áo này. Chắc nó cũng tới tuổi nghỉ.
+noi trong_ ngac Còn một hồi trống nữa là em ra! Hòm áo thì gửi thuyền đi trước rồi!
+chon Cô Lụa ơi! Kim chỉ! | Mặc áo bà ba mà hát. Làng này ai cũng mặc vậy. | Đổi vai đi chị. Vai người đi xin ăn, áo rách mới đúng.
+=1
+an trong_
+dat co_lua hoi_giua+2.4,1.6 trai
+noi co_lua cuoi Đứng yên nhé. Mười hai mũi. Cô vừa khâu vừa nghe trống, tay cô chạy theo nhịp mất rồi.
+toi
+phut 15
+cho 30
+sang
+noi khue cuoi Chỉ màu khác một chút. Để vậy đi chị Lụa. Để em nhớ là vá ở làng nào.
+tim khue 50
+tim co_lua 70
+lam than 4
+so hong_ao.va Giữa hội hát, áo diễn của cô Khuê rách toạc. Cô Lụa khâu mười hai mũi, kịp giờ ra sân khấu.
+=2
+an trong_
+dat co_mo hoi_giua+2.4,1.6 trai
+noi co_mo cuoi Mặc áo cô nè! Cô giặt hôm qua đó! Có dính cọng rơm, gỡ ra là xong!
+toi
+phut 10
+cho 30
+sang
+ke Đèn chiếu lên một cô đào mặc áo bà ba nâu, tay áo hơi dài. Hàng ghế cuối tưởng là người trong làng, nên vỗ tay to gấp đôi.
+noi khue vui Lần đầu chị ra sân khấu mà không ai nhìn áo.
+tim khue 70
+tim co_mo 40
+lam than 7
+so hong_ao.ba_ba Giữa hội hát, áo diễn của cô Khuê rách toạc. Cô mặc áo bà ba của cô Mơ mà hát.
+=3
+noi khue cuoi Vai đó chị chưa hát cho ai nghe bao giờ. Hồi mới vào nghề, thầy bảo chị xinh quá, xin không ai tin.
+toi
+phut 10
+cho 30
+sang
+ke Cô Khuê ngồi bệt xuống sân khấu, chìa cái nón. Hát xong câu thứ ba, có tiếng đồng xu rơi vào nón. Rồi hai. Rồi cả một cơn mưa.
+noi trong_ ngai Có người bỏ vô cái bánh bao cắn dở. Chắc hết tiền.
+tien 88
+ke Cô Khuê đếm ra, chia cho mình tám mươi tám xu, bảo là phần của người nghĩ ra vai.
+tim khue 90
+tim trong_ 40
+lam than 6
+so hong_ao.an_xin Giữa hội hát, áo diễn của cô Khuê rách toạc. Cô đổi sang vai người đi xin ăn, cả rạp ném tiền thật.
+==
+
+@hong_giai | hoi_boi thi_ga nem_dia nau_an
+canh hoi hoi_giua
+ta hoi_giua+0,1.8 len
+dat canh hoi_giua+-2.2,1.4 phai
+dat ba_hoa hoi_giua+2.4,1.4 trai
+quanh
+cho 16
+noi ba_hoa ngac Hộp giải nhất bà để trên bàn đây mà! Bà mới quay đi lấy cái kính!
+noi canh vui Đứng yên hết! Để anh! Hai năm nay anh chờ đúng cái ngày này!
+ke Trên bàn chỉ còn một vệt bột bánh, kéo dài xuống đất, đi vòng qua gốc cây.
+chon Đi theo vệt bột. | Nhìn coi mép ai có dính bột. | Nói to: “Trong hộp là thuốc xổ đó!”
+=1
+toi
+phut 15
+cho 30
+sang
+vat a/cho.vang.trai0 hoi_giua+1.4,3.4
+ke Vệt bột đi qua ba bụi cỏ, một cái rãnh, rồi dừng trước một con chó vàng đang nằm rất ngoan. Nằm ngoan một cách đáng ngờ. Nằm trên cái hộp.
+noi canh ngai Nghi can không chống cự. Nghi can đang vẫy đuôi.
+noi ba_hoa cuoi Nó ăn mất cái bánh kèm theo thôi. Giải còn nguyên đây. Lần sau bà phát giải trước, đeo kính sau.
+tim canh 60
+tim ba_hoa 40
+lam than 4
+so hong_giai.dau Giữa hội, hộp giải thưởng biến mất. Lần theo vệt bột, thấy một con chó vàng nằm đè lên.
+=2
+cho 30
+ke Ba chục người cùng đưa tay lên lau mép. Trong đó có cả anh Canh.
+noi canh ngac Anh… anh ăn bánh hồi nãy thôi! Bánh của anh! Anh mua!
+an ba_hoa
+dat gu hoi_giua+2.4,1.4 trai
+noi gu ngai Em lấy đó. Em tưởng hộp bánh. Mở ra thấy không phải nên em ngồi canh giùm. Canh giùm thật đó.
+noi canh vui Vậy là có hai người canh. Làng mình yên quá trời yên.
+phut 10
+tim gu 60
+tim canh 40
+lam than 4
+so hong_giai.mep Giữa hội, hộp giải thưởng biến mất. Nhìn mép ai dính bột, ra ngay Gụ đang ngồi canh giùm.
+=3
+cho 30
+an ba_hoa
+dat chu_tinh hoi_giua+2.4,1.4 trai
+noi chu_tinh ngac Thuốc gì?! Chú… chú cầm đi cất giùm thôi! Chú sợ mưa ướt!
+ke Trời xanh không một gợn mây.
+noi canh ngai Chú Tỉnh. Hôm nay chú tỉnh thật hả?
+noi chu_tinh ngai Giờ thì tỉnh rồi. … Có thuốc xổ thiệt không cháu?
+phut 5
+tim chu_tinh 50
+tim canh 50
+lam than 5
+so hong_giai.xo Giữa hội, hộp giải thưởng biến mất. Mình dọa trong hộp có thuốc xổ, chú Tỉnh đem trả liền.
+==
+
+@hong_gio | hoi_mua nem_dia xuong_dong nem_tuyet
+canh hoi hoi_giua
+ta hoi_giua+0,2.2 len
+dat kien hoi_giua+-2.2,1.6 phai
+dat ong_thuan hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+rung 20
+tieng nem
+ke Gió nổi lên không báo trước. Mái bạt phồng như cánh buồm, bốn cái cọc nhấc khỏi đất, và ông Thuận nhấc theo một cái.
+noi ong_thuan ngac Giữ ông lại! Ông có nặng đâu!
+noi kien ngac Cả làng ôm cọc! Không thì bạt sang tới làng bên!
+chon Ôm chặt cái cọc gần nhất! ?suc:30 | Cắt dây! Cho nó bay! | Mọi người chui hết vô dưới bạt, ngồi đè lên mép!
+=1
+toi
+phut 15
+cho 30
+sang
+ke Mười hai người ôm bốn cái cọc, chân cày thành rãnh. Gió đi rồi mà không ai dám buông trước.
+noi kien cuoi Buông được rồi. … Một, hai, ba. … Sao chưa ai buông vậy?
+noi ong_thuan cuoi Ông bay được một gang đấy. Đừng kể bà nhà ông. Để ông tự kể, ông kể thành ba gang.
+tim kien 50
+tim ong_thuan 60
+lam than 6
+so hong_gio.om Giữa hội, gió bốc cả mái bạt. Mười hai người ôm bốn cái cọc, ông Thuận bay lên một gang.
+=2
+tieng dut
+cho 30
+ke Tấm bạt bay lên, lật một vòng, rồi trôi về phía đông, chậm rãi như người đi dạo. Cả sân đứng nhìn theo, không ai tiếc.
+noi kien vui Bốn thước vải với ba đêm khâu. … Mà bay đẹp thật.
+noi ong_thuan vui Bên kia núi có làng nào nhặt được thì coi như mình mời họ sang chơi.
+phut 5
+tim kien 30
+tim ong_thuan 40
+lam than 7
+so hong_gio.bay Giữa hội, gió bốc cả mái bạt. Mình cắt dây cho nó bay sang bên kia núi.
+=3
+toi
+phut 25
+cho 40
+gio 1900
+sang
+ke Trong bạt tối om, ấm, có mùi rơm với mùi người. Ai đó kể chuyện cười. Có người cười chậm hơn người ta một phút.
+noi ong_thuan cuoi Gió hết lâu rồi. Mà ngồi thêm chút nữa đi, đang tới khúc hay.
+tim ong_thuan 40
+tim kien 40
+lam than 9
+so hong_gio.chui Giữa hội, gió bốc cả mái bạt. Cả làng chui xuống dưới ngồi đè mép, kể chuyện cười.
+==
+
+@hong_cai | thi_bo thi_cuu nau_an
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat ba_sua hoi_giua+-2.4,1.6 phai
+dat ba_to hoi_giua+2.6,1.6 trai
+quanh
+cho 16
+noi ba_sua gian Bà bảy mươi mốt điểm! Bảy mươi mốt! Bà ấy nhìn nhầm số bảy ra số một!
+noi ba_to gian Bốn chục năm nay năm nào bà cũng nhường bà ấy! Năm nay bà không nhường! Bà mười bảy điểm là mười bảy thật!
+bong ba_sua gian
+bong ba_to gian
+ke Cả sân nín thở. Hai bà ngồi chung ghế từ hồi còn để chỏm, giờ mỗi bà quay một hướng, mà vẫn chung cái ghế.
+chon Hai bà thi lại một ván: ai khen người kia trước thì thua. | Cộng lại chia đôi, hai bà bằng điểm. | Tôi ăn hết đĩa bánh này rồi chấm. Ai cãi thì nhịn.
+=1
+cho 50
+noi ba_sua buon Bà ấy kéo tơ đẹp nhất vùng này. … Chết. Bà thua rồi.
+noi ba_to buon Thì bà ấy ủ phô mai thơm nhất chứ ai. … Bà cũng thua luôn.
+noi ba_sua cuoi Vậy là hòa!
+phut 10
+tim ba_sua 70
+tim ba_to 70
+lam than 6
+so hong_cai.khen Giữa hội, bà Sữa với bà Tơ cãi nhau vì điểm. Thi xem ai khen người kia trước, cả hai cùng thua.
+=2
+cho 20
+ke Bảy mươi mốt với mười bảy, chia đôi được bốn mươi bốn. Hai bà nhìn con số rất lâu.
+noi ba_to ngai Bốn mươi bốn. Đúng số năm bà với bà ấy chơi với nhau.
+noi ba_sua vui Ừ nhỉ. … Sang năm để người ta chấm sai tiếp đi.
+phut 5
+tim ba_sua 50
+tim ba_to 60
+lam than 5
+so hong_cai.chia Giữa hội, bà Sữa với bà Tơ cãi nhau vì điểm. Chia đôi được bốn mươi bốn, đúng số năm hai bà chơi với nhau.
+=3
+toi
+phut 15
+cho 30
+suc 40
+sang
+ke Mình ăn hết đĩa bánh. Hai bà ngồi chờ, chờ một lúc thì quên mất đang giận, quay sang bàn xem mình ăn có no không.
+noi ba_sua vui Ăn từ từ. Bà ấy rót nước cho cháu rồi kìa.
+noi ba_to vui Bà rót hai cốc. Bà kia cũng khát, tôi biết.
+tim ba_sua 40
+tim ba_to 40
+lam than 5
+so hong_cai.banh Giữa hội, bà Sữa với bà Tơ cãi nhau vì điểm. Mình ăn hết đĩa bánh, hai bà quên giận.
+==
+
+@hong_ngua | dua_ngua dua_ngua_thu
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat thong hoi_giua+-2.4,1.6 phai
+dat co_vung hoi_giua+3,1.6 trai
+vat a/ngua.nau.trai0 hoi_giua+1.2,2.6
+quanh
+cho 16
+noi thong ngai Con Ớt không chịu ra vạch. Nó nằm đè lên dây cương từ sáng. Tôi hỏi nó sao vậy, nó nhìn chỗ khác.
+noi co_vung gian Phiếu bán hết rồi! Giờ mà bớt một con là cô phải trả lại cả rổ tiền!
+bong thong mo_hoi
+chon Đưa nó củ cà rốt, ngồi xuống cạnh nó. | Hát cho nó nghe. Dở cũng được. | Nó mệt thì để nó nghỉ. Mượn con trâu của ông Nghé chạy thay!
+=1
+toi
+phut 20
+cho 30
+sang
+tieng hi_ngua
+ke Nó ăn củ cà rốt, gác cằm lên vai mình, thở ra một cái dài. Rồi nó đứng dậy, phủi rơm, tự đi ra vạch.
+noi thong vui Hôm qua không ai chào nó. Bận hội quá, tôi cũng quên. … Lỗi của tôi.
+tim thong 80
+tim co_vung 20
+lam than 4
+so hong_ngua.ngoi Giữa hội đua, con Ớt dỗi không chịu ra vạch. Mình ngồi cạnh nó một lúc, nó tự đi ra.
+=2
+cho 20
+ke Mình hát. Lạc mất hai nốt ở câu đầu, câu sau thì lạc cả câu.
+tieng hi_ngua
+rung 8
+ke Con Ớt đứng phắt dậy, ra vạch, đứng xa mình nhất có thể.
+noi co_vung cuoi Cô không biết là nó thích hay nó sợ. Mà nó ra rồi. Hát nữa đi, có con Khoai cũng đang lười.
+phut 10
+tim co_vung 50
+tim thong 40
+lam than 6
+so hong_ngua.hat Giữa hội đua, con Ớt dỗi không chịu ra vạch. Mình hát một câu, nó chạy ra liền.
+=3
+an co_vung
+vat_het
+dat ong_nghe hoi_giua+3,1.6 trai
+vat a/trau.xam.trai0 hoi_giua+1.2,2.6
+noi ong_nghe vui Từ từ… Con này nó chạy thì chậm. Mà nó chạy là không ai cản được.
+toi
+phut 20
+cho 30
+sang
+ke Con trâu về cuối, chậm hơn con áp chót đúng một bữa cơm. Cả sân đứng dậy hò cho tới lúc nó qua vạch.
+noi ong_nghe cuoi Thấy chưa… Có con nào được hò lâu như nó đâu.
+tim ong_nghe 80
+tim thong 40
+lam than 7
+so hong_ngua.trau Giữa hội đua, con Ớt dỗi không chịu ra vạch. Con trâu của ông Nghé chạy thay, cả sân hò tới lúc nó về.
+==
+
+@hong_tuyet | nem_tuyet
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat nhep hoi_giua+-2.2,1.6 phai
+dat ri hoi_giua+2.4,1.6 trai
+quanh
+cho 16
+rung 6
+ke Con người tuyết bên phải hắt hơi một cái.
+noi nhep ngac Nó hắt hơi kìa!! Người tuyết hắt hơi!!
+noi ri ngai Không phải người tuyết. Thằng Gụ đó. Nó chui vô để hù chị. Giờ nó kẹt. Nó nói em đừng nói.
+chon Xúm lại đào! Nhẹ tay chỗ cái mũi. ?suc:15 | Đổ nước gừng nóng quanh chân cho tan. | Chào người tuyết. Mời nó vô đội luôn.
+=1
+toi
+phut 10
+cho 30
+sang
+dat gu hoi_giua+0.4,3.4 len
+ke Đào tới lớp thứ ba thì thấy một cái khăn, dưới khăn là một cái mặt đỏ như quả cà chua, đang cười.
+noi gu cuoi Em đứng im được nửa tiếng! Có hai con chim đậu lên đầu em! Em với tụi nó thân nhau rồi!
+tim gu 60
+tim nhep 30
+tim ri 30
+lam than 4
+so hong_tuyet.dao Giữa hội ném tuyết, người tuyết hắt hơi. Đào ra thằng Gụ, chim đã đậu lên đầu nó.
+=2
+toi
+phut 15
+roi khoi
+cho 30
+sang
+dat gu hoi_giua+0.4,3.4 len
+ke Tuyết tan từ dưới lên. Đầu tiên thấy đôi ủng, rồi hai cái đầu gối run, rồi nguyên thằng Gụ, thơm mùi gừng.
+noi gu ngai Ấm quá. Đổ thêm chút nữa được không anh? Chừa cái nón lại, em thích cái nón.
+tim gu 50
+tim ri 40
+tim nhep 20
+lam than 4
+so hong_tuyet.gung Giữa hội ném tuyết, người tuyết hắt hơi. Đổ nước gừng quanh chân, thằng Gụ chui ra thơm phức.
+=3
+noi nhep cuoi Dạ thưa ông người tuyết! Ông về đội em nha! Ông đứng đó thôi, khỏi làm gì!
+ke Người tuyết gật đầu. Cả trận nó đỡ được mười một quả bằng mặt, không né quả nào, vì không né được.
+toi
+phut 20
+cho 30
+sang
+dat gu hoi_giua+0.4,3.4 len
+noi gu cuoi Đội em thắng! Tại em hết đó! Mà… có ai kéo em ra không?
+tim gu 70
+tim nhep 50
+tim ri 20
+lam than 6
+so hong_tuyet.doi Giữa hội ném tuyết, người tuyết hắt hơi. Mời nó vào đội, nó đỡ mười một quả bằng mặt.
+==
+
+@hong_lua | lua_trai
+canh hoi hoi_giua
+ta hoi_giua+0,2.6 len
+dat bac_rung hoi_giua+-2.4,1.6 phai
+dat ong_hao hoi_giua+2.6,1.6 trai
+quanh
+cat lua_trai
+vat dong_cui hoi_giua+0,-0.47
+cho 16
+noi bac_rung ngai Củi ướt. Hôm qua có người bảo chất ngoài trời cho đẹp. … Người đó là bác.
+ke Lửa bén lên được một gang, nhìn quanh, rồi nằm xuống lại. Ai cũng xích gần nhau hơn, không phải vì ấm.
+noi ong_hao vui Ông có mang mười hai cuốn sổ nợ cũ. Ông định… ông định ngồi đọc.
+chon Rơm khô nhà tôi, để tôi chạy về vác! ?suc:25 | Ông Hào ơi… sổ nợ cũ thì khô lắm. | Thôi khỏi lửa. Ngồi sát vô, kể chuyện.
+=1
+toi
+phut 30
+vat_het
+bay lua_trai
+cho 40
+sang
+ke Hai bó rơm, một mồi lửa. Củi ướt nổ lốp bốp như pháo, khói một lúc rồi lửa cao tới mái đình.
+noi bac_rung vui Rơm nhà ông Lành ngày trước cũng cứu bác một đêm như thế này. Bác chưa kịp trả.
+tim bac_rung 80
+lam than 6
+so hong_lua.rom Đêm lửa trại, củi ướt không cháy. Mình chạy về vác rơm, lửa cao tới mái đình.
+=2
+bong ong_hao mo_hoi
+noi ong_hao gian Đốt sổ nợ của ông?! Cậu có biết trong này… trong này… Ông Đấu, ba xu. Bà Vối, hai quả cà. Chú Tỉnh, một lời xin lỗi…
+cho 40
+noi ong_hao ngai … Toàn nợ người ta trả không nổi. Mà ông thì… đọc hoài cũng thuộc rồi.
+toi
+phut 15
+vat_het
+bay lua_trai
+cho 30
+sang
+roi dom
+ke Ông Hào tự tay thả từng cuốn vào lửa. Cuốn cuối ông giữ lại một tờ, gấp nhỏ, cất vào túi áo.
+noi bac_rung ngac Lửa này ấm lạ. … Ông Hào ngồi xích vô đây.
+tim ong_hao 150
+tim bac_rung 30
+tim ong_dau 20
+tim ba_voi 20
+tim chu_tinh 20
+lam than 8
+so hong_lua.so Đêm lửa trại, củi ướt không cháy. Ông Hào đốt mười hai cuốn sổ nợ cũ cho cả làng sưởi.
+=3
+toi
+phut 20
+cho 40
+sang
+roi sao
+ke Không có lửa thì không ai thấy mặt ai. Thành ra ai cũng kể thật hơn mọi năm một chút.
+noi ong_hao ngai Hồi bảy tuổi ông nhặt được một xu. Ông mua kẹo cho em gái. … Hết chuyện rồi. Đừng hỏi thêm.
+noi bac_rung vui Chuyện hay nhất tối nay đấy.
+tim ong_hao 80
+tim bac_rung 50
+lam than 8
+so hong_lua.ke Đêm lửa trại, củi ướt không cháy. Cả làng ngồi trong tối kể chuyện, ông Hào kể chuyện một xu.
+==
+
+@hong_ca | cau_ca
+canh hoi hoi_giua
+ta hoi_giua+-0.6,1.4 xuong
+dat chu_luoi hoi_giua+-2.6,1 phai
+dat cua hoi_giua+2.2,1.2 trai
+quanh
+cho 16
+rung 8
+ke Mười bốn cái cần cùng cong xuống một lúc. Mười bốn người cùng la: “Cá của tôi!”
+noi cua ngac Con cá gì mà ăn một lúc mười bốn cái mồi!
+noi chu_luoi vui … Không phải cá. Dây mắc nhau rồi. Một cục.
+chon Gỡ. Từng sợi một. ?suc:15 | Cắt hết, chia dây mới. ?tien:200 | Kéo! Mười bốn người cùng kéo coi ra cái gì!
+=1
+toi
+phut 45
+cho 40
+sang
+ke Chú Lưới gỡ, không nói gì. Được một lúc thì mười bốn người ngồi quanh cục dây, mỗi người gỡ một mối, ai cũng thôi vội.
+noi chu_luoi vui Xong. … Hồi nãy ồn quá. Giờ dễ chịu.
+tim chu_luoi 90
+tim cua 20
+lam than 6
+so hong_ca.go Giữa hội câu, mười bốn sợi dây mắc vào nhau. Ngồi gỡ từng mối với chú Lưới.
+=2
+tieng dut
+phut 10
+cho 20
+ke Mười bốn tiếng phựt. Cục dây chìm xuống, kéo theo mười bốn cái lưỡi câu và một chiếc ủng không ai nhận.
+noi cua cuoi Em xin cục đó được không? Em treo ở nhà làm ổ cho con cáy!
+tim cua 50
+tim chu_luoi 20
+lam than 4
+so hong_ca.cat Giữa hội câu, mười bốn sợi dây mắc vào nhau. Cắt hết, mua dây mới chia cho mọi người.
+=3
+rung 24
+tieng cang
+cho 50
+tieng tum
+vat ruong_cu hoi_giua+0,2.4
+ke Một, hai, ba! Mười bốn người ngã ngửa cùng lúc. Trên bến có một cái hòm gỗ phủ đầy hà, nước chảy ròng ròng.
+noi chu_luoi ngac … Hòm lưới của chú. Rớt hồi hai mươi sáu tuổi.
+noi cua ngac Có gì trong đó vậy chú?!
+ke Trong hòm là một tấm lưới còn nguyên, và một cái còi đồng. Chú Lưới thổi thử. Nó kêu.
+noi chu_luoi cuoi Ừ.
+phut 20
+tim chu_luoi 130
+tim cua 40
+lam than 6
+so hong_ca.keo Giữa hội câu, mười bốn sợi dây mắc vào nhau. Cùng kéo lên, ra cái hòm lưới chú Lưới đánh rơi hồi trẻ.
+==
+
+@hong_phao | phao_hoa
+canh hoi hoi_giua
+ta hoi_giua+-0.6,1.4 xuong
+dat song_ hoi_giua+-2.8,1 phai
+dat nhien hoi_giua+2.2,1.2 trai
+quanh
+cho 16
+tieng xit
+cho 30
+noi song_ ngac Xịt! Ba phát xịt cả ba! Thùng thuốc ngấm nước biển rồi! Ta đi khắp bảy vùng biển mà để ướt mất một thùng pháo!
+noi nhien vui Đưa em coi. … Ướt mặt ngoài thôi. Bên trong còn thở được.
+chon Hong cạnh bếp than, canh từng quả. ?suc:20 | Bổ đôi ra, lấy ruột khô gộp lại. | Không có pháo thì thả đèn. Ai còn đèn lồng đem hết ra!
+=1
+toi
+phut 35
+cho 40
+sang
+noi nhien cuoi Tám mươi hai quả, lật ba lần. Cháy mất một bên lông mày của em. Đẹp không anh?
+noi song_ cuoi Khô cong! Ta phong cô gái này làm thuyền phó!
+tim nhien 90
+tim song_ 50
+lam than 5
+so hong_phao.hong Đêm pháo hoa, thùng pháo ngấm nước. Mình với Nhiên hong từng quả, cô ấy cháy mất một bên lông mày.
+=2
+toi
+phut 25
+tieng go
+cho 40
+sang
+ke Ba chục quả ướt gộp lại được mười quả, quả nào cũng to bằng cái đầu. Nhiên viết lên vỏ: “Coi chừng.”
+noi nhien vui Nổ to gấp ba. Em nghĩ vậy. Em chưa thử bao giờ.
+noi song_ ngac Thuyền viên! Lùi thuyền ra xa thêm nửa dặm!
+tim nhien 70
+tim song_ 60
+lam than 6
+so hong_phao.gop Đêm pháo hoa, thùng pháo ngấm nước. Nhiên gộp ba quả thành một, nổ to gấp ba.
+=3
+toi
+phut 25
+cho 40
+sang
+roi dom
+ke Trong lúc chờ pháo khô, hai trăm ngọn đèn trôi ra khơi. Không có tiếng nổ nào. Lần đầu tiên hội pháo hoa nghe được tiếng sóng.
+noi song_ ngai Đi biển ba mươi năm, đêm nào ta cũng nhìn vào bờ tìm một ngọn đèn. Giờ ta đứng trên bờ mà nhìn đèn đi ra.
+tim song_ 100
+tim nhien 30
+lam than 9
+so hong_phao.den Đêm pháo hoa, thùng pháo ngấm nước. Trong lúc chờ, cả làng thả hai trăm ngọn đèn ra khơi.
+==
+
+@hong_neu | nam_moi giao_thua
+canh hoi hoi_giua
+ta hoi_giua+0,2.4 len
+dat ong_thuan hoi_giua+-2.4,1.6 phai
+dat co_que hoi_giua+2.6,1.6 trai
+quanh
+cho 16
+rung 16
+tieng sut
+cat cay_neu
+vat cay_neu_nam hoi_giua+1.4,4.6 phang
+ke Cây nêu nghiêng qua một bên, nghĩ ngợi một chút, rồi nằm dài xuống sân. Không trúng ai, trừ cái bánh của ông Hào.
+noi ong_thuan ngac Nêu đổ đầu năm! … Cô Quẻ! Cái này là điềm gì?
+noi co_que ngai Để tôi xem. Nêu đổ về hướng đông. Hướng đông là… nhà bà Vối. Quẻ này khó đấy.
+chon Dựng lên liền, coi như nó mới cúi chào. ?suc:25 | Cô Quẻ nói nó là điềm tốt đi. | Cho nó nằm nghỉ. Đứng cả năm rồi.
+=1
+toi
+phut 20
+tieng go
+vat_het
+bay cay_neu
+cho 30
+sang
+ke Tám người dựng, một người hô. Cây nêu đứng lại, hơi lệch, y như người vừa chào xong còn chưa thẳng lưng.
+noi ong_thuan cuoi Năm mới, tới cây nêu cũng cúi chào bà con! Câu này ông phải nói lại ở nhà.
+tim ong_thuan 60
+tim buoi 20
+lam than 6
+so hong_neu.dung Đầu năm cây nêu đổ. Cả làng dựng lại, coi như nó vừa cúi chào.
+=2
+noi co_que gian Quẻ là quẻ, sao mà bảo nó tốt được!
+cho 30
+noi co_que ngai … Mà nhìn kỹ thì đầu nêu chỉ vào nồi bánh. Nghĩa là: năm nay no.
+noi ong_thuan cuoi Đấy! Ông nói cô Quẻ giỏi là giỏi thật!
+phut 5
+tim co_que 70
+tim ong_thuan 30
+lam than 6
+so hong_neu.que Đầu năm cây nêu đổ. Cô Quẻ xem kỹ lại, bảo đầu nêu chỉ vào nồi bánh: năm nay no.
+=3
+ke Không ai dựng nữa. Tụi nhỏ ngồi thành hàng trên thân nêu, chuyền nhau gói mứt. Ghế dài nhất từ trước tới giờ.
+noi ong_thuan vui Đứng canh cả năm rồi, cho nó nằm một bữa. Ông cũng muốn nằm.
+noi co_que vui Cái này thì trong sách không có. Để tôi viết thêm vào.
+phut 5
+tim ong_thuan 40
+tim co_que 40
+lam than 8
+so hong_neu.nam Đầu năm cây nêu đổ. Để nó nằm nghỉ, tụi nhỏ ngồi lên làm ghế.
+==

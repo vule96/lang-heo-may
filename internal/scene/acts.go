@@ -357,7 +357,7 @@ func (g *Game) cart() {
 // herald says that a feast is near, when it begins and where.
 func (g *Game) herald(day int, when string) {
 	if f := g.S.FeastOn(day); f != nil {
-		g.Note(fmt.Sprintf("%s: %s, từ %s ở %s", when, f.Name, hourText(f.From), data.Lower(g.W.Maps[f.Map].Name)), g.A.S(f.Icon))
+		g.Note(fmt.Sprintf("%s: %s, từ %s ở %s", when, feastName(f), hourText(f.From), data.Lower(g.W.Maps[f.Map].Name)), g.A.S(f.Icon))
 	}
 }
 
@@ -581,7 +581,7 @@ func (g *Game) events(d int) []day {
 	se, n := d/sim.DaysInSeason%4, d%sim.DaysInSeason+1
 	var o []day
 	if f := g.S.FeastOn(d); f != nil {
-		o = append(o, day{f.Name, f.Icon, nil})
+		o = append(o, day{feastName(f), f.Icon, nil})
 	}
 	for _, p := range g.DB.Folk {
 		if p.Birth[0] == se && p.Birth[1] == n && g.S.Rel(p.ID).Met {

@@ -251,3 +251,28 @@ func (s *State) free(day int) bool {
 	}
 	return !slices.ContainsFunc(s.db.Couples, func(c data.Couple) bool { return s.Count["hen:"+c.Girl] == day })
 }
+
+// Hold puts the farm on the day of a feast that is the way one wants it: for tests and for the workshop. what is a feast, or
+// feast.theme; the others may be empty. again = the visitor has been here before.
+func (s *State) Hold(what, visitor, mishap string, again bool) *data.Feast {
+	id, _, _ := strings.Cut(what, ".")
+	q := &Fair{Visitor: visitor, Mishap: mishap, Again: again}
+	if s.db.Theme[what] != nil {
+		q.Theme = what
+	}
+	q.Day = YearDays + 4 // for one that is in no calendar
+	for _, f := range s.db.Feasts {
+		if f.ID == id {
+			q.Day = YearDays + f.Season*DaysInSeason + f.Date - 1
+		}
+	}
+	s.Day, s.held = q.Day, nil
+	if s.Fairs == nil {
+		s.Fairs = map[string]*Fair{}
+	}
+	s.Fairs[id] = q
+	if f := s.Feast(); f != nil {
+		s.Min = float64(max(f.From+30, 9*60))
+	}
+	return s.Feast()
+}

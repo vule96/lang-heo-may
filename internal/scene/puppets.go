@@ -5,6 +5,7 @@ import (
 	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"math"
+	"strings"
 )
 
 // puppets is the game behind the bamboo screen: the old man shows a dance, the player makes the clown dance the same.
@@ -19,12 +20,13 @@ type puppets struct {
 	fault int
 	done  int // dances finished
 	dip   int // the clown is under water
+	play  *data.Theme
 }
 
 const dances = 6
 
 func newPuppets(g *Game, f *data.Feast, done func(int)) *puppets {
-	q := &puppets{arcade: newArcade(g, f.Rule, "Xem trước, làm theo sau. Phím mũi tên, WASD, hoặc bấm vào bốn nút dưới cùng.", done)}
+	q := &puppets{arcade: newArcade(g, f.Rule, "Xem trước, làm theo sau. Phím mũi tên, WASD, hoặc bấm vào bốn nút dưới cùng.", done), play: f.Theme}
 	q.next()
 	return q
 }
@@ -154,9 +156,13 @@ func (q *puppets) Draw(g *Game) {
 		x := int(hash(i)*680) + int(10*math.Sin(float64(g.T)/40+float64(i)))
 		p.Fill(x-20, 176+int(hash(i+70)*120), 22, 1, gfx.RGB([2]uint32{0x5c94c4, 0xf0b060}[b2i(i%5 == 0)]))
 	}
-	rx := 640 - g.T%1400 // the dragon swims by
-	if s := g.A.Twice(g.A.S("h/rong")); rx > -200 && q.t > 0 {
-		p.DrawEx(s, rx, 168+int(5*math.Sin(float64(g.T)/16)), true, 255)
+	rx := 640 - g.T%1000 // the dragon swims by
+	pic := "h/rong"
+	if q.play != nil && q.play.Pic != "" {
+		pic = q.play.Pic
+	}
+	if s := g.A.Twice(g.A.S(pic)); rx > -200 && q.t > 0 {
+		p.DrawEx(s, rx, 202-s.H+int(5*math.Sin(float64(g.T)/16)), pic == "h/rong", 255)
 		for i := range 8 {
 			t := (g.T/2 + i*5) % 40
 			p.Oval(rx-t, 186+t*t/40-t/2, 2, 2, gfx.RGB(0xc4ecff), 200)
@@ -194,6 +200,17 @@ func (q *puppets) Draw(g *Game) {
 		if q.mine {
 			p.pads(g)
 		}
+		if q.play != nil && q.done < len(q.play.Verses) { // what the old man sings behind the screen
+			l := strings.Split(q.play.Verses[q.done], " / ")
+			w := 0
+			for _, s := range l {
+				w = max(w, g.A.F.Width(s))
+			}
+			p.Plate(12, 206, w+24, 14+15*len(l), plateRim, fill, plateDk)
+			for i, s := range l {
+				p.T(s, 24, 214+i*15, ink)
+			}
+		}
 		for i := range 3 { // three times under water and the show is over
 			p.DrawEx(g.A.S("u/i_roi"), 14+i*20, 336, false, map[bool]uint32{true: 70, false: 255}[i < q.fault])
 		}
@@ -214,6 +231,14 @@ func riddles(g *Game, f *data.Feast, done func(int)) {
 	s := g.S
 	l := g.DB.Riddles
 	r := s.Rand()
+	switch {
+	case f.Knobs["bo"] == "nguoi":
+		l = g.aboutPeople(r)
+	case f.Knobs["bo"] == "chuyen":
+		l = g.aboutTheYear(r)
+	case f.Knob("nguoc", 0) > 0:
+		l = backwards(l, r)
+	}
 	order := r.Perm(len(l))
 	p := g.DB.People[f.Host]
 	good := 0

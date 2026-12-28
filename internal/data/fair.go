@@ -25,6 +25,7 @@ type Theme struct {
 	Lines, Talk     []Line   // at the feast; and in the days before it. Tag 0 = who
 	Verses          []string // of the play or the song of the year
 	Notes, Pic      string   // its melody; who swims by in the play
+	Prize           [3][]Give
 }
 
 // Visitor is somebody who only comes for the feasts.
@@ -33,8 +34,9 @@ type Visitor struct {
 	Feasts []string
 	When   []string
 	Knobs  map[string]string
-	Lines  []Line // tag 0 = the feast or *, tag 1 = "lai" for whoever has met him before
-	Talk   []Line // what the village says before he comes
+	Lines  []Line            // tag 0 = the feast or *, tag 1 = "lai" for whoever has met him before
+	Talk   []Line            // what the village says before he comes
+	Rule   map[string]string // what he adds to the rules of a feast
 }
 
 // Mishap is something that goes wrong in the middle of a feast: a scene of its name.
@@ -42,6 +44,7 @@ type Mishap struct {
 	ID     string
 	Feasts []string
 	When   []string
+	From   int // not before this minute: some things need the dark
 }
 
 // Echo is what the host remembers of last year. Key: nhat nhi thua xem vang, or mishap.how
@@ -72,6 +75,7 @@ func knobs(s string) map[string]string {
 }
 
 func (d *DB) fairs() error {
+	d.Theme = map[string]*Theme{}
 	files, err := fs.Glob(d.FS, "data/hoi/*.txt")
 	if err != nil {
 		return err
@@ -163,6 +167,15 @@ func (d *DB) readTheme(q *block) error {
 			t.Last = v
 		case "roi":
 			t.After = v
+		case "giai":
+			if len(tag) != 1 || tag < "1" || tag > "3" {
+				return fmt.Errorf("giai 1, 2 or 3: %s", l)
+			}
+			g, err := Gives(text)
+			if err != nil {
+				return err
+			}
+			t.Prize[tag[0]-'1'] = g
 		case "nhac":
 			t.Notes = strings.ReplaceAll(text, " ", "")
 		case "hinh":
@@ -190,12 +203,12 @@ func (d *DB) readTheme(q *block) error {
 }
 
 func (d *DB) readVisitor(q *block) error {
-	v := &Visitor{ID: q.head[0], Feasts: strings.Fields(q.head[1]), When: strings.Fields(q.head[2]), Knobs: knobs(q.head[3])}
+	v := &Visitor{ID: q.head[0], Feasts: strings.Fields(q.head[1]), When: strings.Fields(q.head[2]), Knobs: knobs(q.head[3]), Rule: map[string]string{}}
 	for _, l := range q.l {
 		k, text, ok := strings.Cut(l, ": ")
 		w := strings.Fields(k)
 		if !ok || len(w) != 2 {
-			return fmt.Errorf("loi|lai feast, or ban who: %s", l)
+			return fmt.Errorf("loi|lai|luat feast, or ban who: %s", l)
 		}
 		s := said(text)
 		switch s.Tags = []string{w[1]}; w[0] {
@@ -209,6 +222,8 @@ func (d *DB) readVisitor(q *block) error {
 				return fmt.Errorf("who says that? %s", l)
 			}
 			v.Talk = append(v.Talk, s)
+		case "luat":
+			v.Rule[w[1]] = text
 		default:
 			return fmt.Errorf("what is this? %s", l)
 		}
@@ -224,7 +239,12 @@ func (d *DB) readMishap(q *block) error {
 	}
 	d.Cuts[m.ID] = q.l
 	d.Mishaps = append(d.Mishaps, m)
-	return nil
+	if q.head[3] == "" {
+		return nil
+	}
+	var err error
+	m.From, err = clock(q.head[3])
+	return err
 }
 
 func (d *DB) readEcho(q *block) error {
@@ -259,12 +279,23 @@ func (f *Feast) Edition(t *Theme, v *Visitor, again bool, echo *Line) *Feast {
 		if len(t.Open) > 0 {
 			o.Open = t.Open
 		}
+		if g := t.Knobs["tro"]; g != "" {
+			o.Game = g
+		}
+		for i, l := range t.Prize {
+			if len(l) > 0 {
+				o.Prize[i] = l
+			}
+		}
 		o.Lines = append(t.Lines[:len(t.Lines):len(t.Lines)], o.Lines...)
 		o.Talk = t.Talk
 	}
 	if v != nil {
 		o.Visitor = v
 		maps.Copy(o.Knobs, v.Knobs)
+		if r := v.Rule[f.ID]; r != "" {
+			o.Rule += " " + r
+		}
 		o.Talk = append(v.Talk[:len(v.Talk):len(v.Talk)], o.Talk...)
 		var l []Line
 		for _, own := range [2]bool{true, false} { // what he has to say at this very feast comes first
@@ -322,6 +353,21 @@ func (d *DB) checkFairs(add func(string, ...any)) {
 		}
 	}
 	for _, e := range d.Echoes {
-		feast("du_am", e.Feast)
+		if e.Feast != "*" {
+			feast("du_am", e.Feast)
+		}
+	}
+	for _, m := range d.Mishaps { // whatever has been done about it, the host remembers it a year later
+		for _, l := range d.Cuts[m.ID] {
+			w := strings.Fields(l)
+			if w[0] != "so" {
+				continue
+			}
+			for _, id := range m.Feasts {
+				if !slices.ContainsFunc(d.Echoes, func(e Echo) bool { return e.Feast == id && e.Key == w[1] }) {
+					add("hoi du_am: nothing about %s at %s", w[1], id)
+				}
+			}
+		}
 	}
 }

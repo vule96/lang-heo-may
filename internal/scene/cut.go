@@ -19,6 +19,7 @@ import (
 // the player stands, among the people who are there.
 //
 //	canh map place        the camera looks there              gio 1000       time of day for the light
+//	canh hoi hoi_giua     where today's feast is; every place there is hoi_giua+x,y
 //	ta place dir | ta an  the player stands there | hidden    dat id place dir a villager appears; an id | het removes
 //	di id place [nhanh]   walks there (ta = the player)       di& id place   the same without waiting; trong = and out
 //	quay id dir           bong id sign   nhay id (a hop)      cho 30         frames to wait
@@ -32,6 +33,8 @@ import (
 //	tam_mat               eight people say how the farm has done (hop_lang.txt); cham side shows the mark of one of them
 //	vui_ca_lang           everybody jumps for joy
 //	don_san               the square without today's stands and decorations
+//	cat name ... | bay name ...   takes these decorations of the feast away | puts them back
+//	tat | thap            its lamps go out | are lit again
 //	quanh                 whoever is there today stays there, except where the scene needs the room
 //	phao 300              fireworks for so many frames
 //	hoa_giai 60           the wife forgives                   dat_ten        the baby gets its name    bong_con sign
@@ -76,6 +79,8 @@ type cut struct {
 	told  []string   // the sides of the farm that the meeting has spoken about
 	toldT int        // frames since the last of them
 	bare  bool       // the square is empty
+	gone  []string   // decorations of the feast that have been put away
+	unlit bool       // its lamps are out
 }
 
 type stroll struct {
@@ -174,8 +179,11 @@ func (g *Game) place(m string, a []string) (s world.Spot, n int) {
 
 // where turns the name of a map in a scene into a real one.
 func (g *Game) where(m string) string {
-	if m == data.Hearth {
+	switch f := g.S.Feast(); {
+	case m == data.Hearth:
 		return g.S.House()
+	case m == "hoi" && f != nil:
+		return f.Map
 	}
 	return m
 }
@@ -366,13 +374,19 @@ func (c *cut) run(g *Game, l string) {
 	}
 	switch cmd {
 	case "canh":
-		c.mapID, c.folk, c.walks, c.props, c.bitsT, c.told, c.bare = g.where(a[0]), nil, nil, nil, 0, nil, false
+		c.mapID, c.folk, c.walks, c.props, c.bitsT, c.told, c.bare, c.gone, c.unlit = g.where(a[0]), nil, nil, nil, 0, nil, false, nil, false
 		if s, n := g.place(c.mapID, a[1:]); n > 0 {
 			c.cam = [2]float64{s.X, s.Y}
 			c.want = c.cam
 		}
 	case "don_san":
 		c.bare = true
+	case "cat":
+		c.gone = append(c.gone, a...)
+	case "bay":
+		c.gone = slices.DeleteFunc(c.gone, func(n string) bool { return slices.Contains(a, n) })
+	case "tat", "thap":
+		c.unlit = cmd == "tat"
 	case "nhin": // glide the camera
 		if s, n := g.place(c.mapID, a); n > 0 {
 			c.want = [2]float64{s.X, s.Y}
@@ -396,6 +410,11 @@ func (c *cut) run(g *Game, l string) {
 			return
 		}
 		s, n := g.place(c.mapID, a[1:])
+		if mid, ok := g.W.Maps[c.mapID].Places["hoi_giua"]; ok && strings.HasPrefix(a[1], "hoi_giua") { // some feasts are held on a narrow pier
+			for d := s.X - mid.X; math.Abs(d) > 24 && math.Abs(d) < 56 && !g.W.Maps[c.mapID].Free(s.X, s.Y); d = s.X - mid.X {
+				s.X -= math.Copysign(2, d)
+			}
+		}
 		q := &world.Actor{P: p, Body: world.Body{Map: c.mapID, X: s.X, Y: s.Y, Dir: s.Dir}}
 		if len(a) > n+1 {
 			q.Dir = dirs[a[n+1]]
@@ -625,7 +644,7 @@ func (c *cut) crowd(g *Game, n, rows int, first ...string) {
 }
 
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: rise, Props: c.props, Bare: c.bare, Net: g.bearing(0).net, Stage: true}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: rise, Props: c.props, Bare: c.bare, Gone: c.gone, Unlit: c.unlit, Net: g.bearing(0).net, Stage: true}
 	if c.clock < 0 {
 		q.Clock = g.S.Clock()
 	}
@@ -714,7 +733,11 @@ func (g *Game) CheckCuts() []string {
 				}
 			}
 			spot := func(a []string) {
-				if m == "" {
+				if m == "hoi" { // where it is depends on the feast
+					if !strings.HasPrefix(a[0], "hoi_giua") {
+						e = "only hoi_giua is known there"
+					}
+				} else if m == "" {
 					e = "a place before any canh"
 				} else if _, n := g.place(m, a); n == 0 {
 					e = "no such place in " + m
@@ -732,7 +755,7 @@ func (g *Game) CheckCuts() []string {
 				if m = a[0]; m == data.Hearth {
 					m = "nha_minh3"
 				}
-				if g.W.Maps[m] == nil {
+				if g.W.Maps[m] == nil && m != "hoi" {
 					e = "no map"
 				} else {
 					spot(a[1:])
@@ -788,7 +811,13 @@ func (g *Game) CheckCuts() []string {
 					person()
 					a = a[1:]
 				}
-			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh", "tam_mat", "vui_ca_lang", "don_san":
+			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh", "tam_mat", "vui_ca_lang", "don_san", "tat", "thap":
+			case "cat", "bay":
+				for _, n := range a {
+					if !g.A.Has("v/"+n) && moving[n] == 0 {
+						e = "no such decoration"
+					}
+				}
 			default:
 				if known := false; cmd[0] != '=' {
 					if known, e = g.checkDeed(cmd, rest, a, m); !known {

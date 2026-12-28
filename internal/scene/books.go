@@ -638,7 +638,7 @@ func (g *Game) wake() {
 	}
 	g.herald(s.Day, "Hôm nay")
 	for _, e := range g.events(s.Day) {
-		if f := s.Feast(); f == nil || f.Name != e.Name {
+		if f := s.Feast(); f == nil || feastName(f) != e.Name {
 			g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
 		}
 	}

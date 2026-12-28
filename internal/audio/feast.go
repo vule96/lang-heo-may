@@ -67,6 +67,27 @@ var feasts = map[string]func() *clip{
 		scatter(p, 80, 1.5, func(t, k float64) { p.dust(1+t, .03, 2500+k*5000, 3000, 2, .0008, .02, .22+k*.3) })
 		return p.done(.42, .08)
 	},
+	"phao_nho": func() *clip { // one of many, in time with the drum
+		p := newPad(1.3, 171)
+		p.thud(0, 74, .3, 1)
+		p.dust(0, .5, 700, 220, .7, .002, .3, .8)
+		scatter(p, 26, .8, func(t, k float64) { p.dust(.1+t, .03, 2500+k*5000, 3000, 2, .0008, .02, .2+k*.25) })
+		return p.done(.2, .06)
+	},
+	"xit": func() *clip { // a rocket that thinks better of it
+		p := newPad(.7, 172)
+		p.glide(0, .25, 480, 900, .25, 1, .15)
+		p.dust(0, .5, 3200, 900, 1.4, .01, .3, .5)
+		return p.done(.18, .06)
+	},
+	"tach": func() *clip { // the shutter of an old camera, then the powder
+		p := newPad(.6, 173)
+		p.ring(0, 2100, .02, .5)
+		p.thud(.01, 320, .04, .8)
+		p.dust(.05, .4, 2400, 700, .9, .002, .2, .7)
+		p.ring(.12, 1700, .02, .35)
+		return p.done(.24, .04)
+	},
 	"nem": func() *clip {
 		p := newPad(.26, 96)
 		p.dust(0, .24, 700, 2400, 2.2, .09, .12, 1)

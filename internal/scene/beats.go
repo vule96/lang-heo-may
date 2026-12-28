@@ -6,10 +6,14 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/world"
 	"math"
+	"strings"
 )
 
 // beats is a game of keeping time: signs come along a line, and each wants its key the moment it reaches the mark.
 // boi: a stroke left, a stroke right. thuyen: one key, the drum. hat: four keys, and every right one sings its note.
+// phao: the same keys, and every right one is a rocket.
+// Knobs: loi=3 metres back for a missed beat; lan = the signs fade before they arrive; dua = only clean strokes count;
+// hai_ben = the drum calls left and right.
 type beats struct {
 	arcade
 	kind  string
@@ -26,7 +30,17 @@ type beats struct {
 	home  int
 	who   [4]string
 	step  float64
+	back  float64
+	fade  bool
+	neat  bool
+	sides bool
+	sung  []string // the words of the song
+	bars  int      // eighths of the whole song
+	shots []shot
 }
+
+// shot is a rocket over the sea.
+type shot struct{ x, y, t, c int }
 
 type beat struct {
 	t    int
@@ -56,6 +70,7 @@ func newBeats(g *Game, f *data.Feast, done func(int)) *beats {
 	g.Snd.Music("") // the drum, or the song itself, is all that should be heard
 	y := float64(min(4, g.S.Year()-1))
 	t := 90
+	b.back, b.fade, b.neat, b.sides = f.Knob("loi", 0), f.Knob("lan", 0) > 0, f.Knob("dua", 0) > 0, f.Knob("hai_ben", 0) > 0
 	switch b.kind {
 	case "boi":
 		b.how = "Mũi tên trái, phải, hoặc A và D. Chuột: bấm nửa trái, nửa phải màn hình."
@@ -72,18 +87,35 @@ func newBeats(g *Game, f *data.Feast, done func(int)) *beats {
 		b.v = [4]float64{course / (45 - y), course / (42 - y), 0, course / 50}
 	case "thuyen":
 		b.how = "E, Enter, phím cách hoặc chuột trái."
+		if b.sides {
+			b.how = "Mũi tên trái, phải, hoặc A và D. Chuột: bấm nửa trái, nửa phải màn hình."
+		}
 		b.who = [4]string{"long", "yen", "", "kien"}
 		for i := 0; t < 60*80; i++ {
-			b.l = append(b.l, beat{t: t, k: BOk})
+			k := BOk
+			if b.sides {
+				k = ways[b.r.IntN(2)]
+			}
+			b.l = append(b.l, beat{t: t, k: k})
 			t += 40 - min(13, i/6)
 			if i%12 == 11 { // a breath before the next push
 				t += 26
 			}
 		}
 		b.v = [4]float64{course / (45 - y), course / (43 - y), 0, course / 48}
-	case "hat":
+	case "hat", "phao":
 		b.how = "Phím mũi tên hoặc WASD, đúng hướng của nốt."
-		for i, c := range songs[(g.S.Year()-1)%3] {
+		song := songs[(g.S.Year()-1)%3]
+		if b.kind == "phao" {
+			song = volley
+		}
+		if f.Theme != nil && b.kind == "hat" {
+			if b.sung = f.Theme.Verses; f.Theme.Notes != "" {
+				song = f.Theme.Notes
+			}
+		}
+		b.bars = len(song)
+		for i, c := range song {
 			if c >= '0' && c <= '9' {
 				n := int(c - '0')
 				k := [10]Btn{BLeft, BLeft, BLeft, BDown, BDown, BUp, BUp, BRight, BRight, BRight}[n]
@@ -97,15 +129,18 @@ func newBeats(g *Game, f *data.Feast, done func(int)) *beats {
 	return b
 }
 
+// volley is what the drums play while rockets go up.
+const volley = "0---4---7---4---0-4-7-4-9---5---0---7---4-9-0-7-5---0-4-7-9-5---0-0-7-7-4-4-9---0-4-7-9-0-7-4-9-5---0-4-9-7-9---"
+
 func (b *beats) say(s string) { b.last, b.lastT = s, 34 }
 
 // stroke judges the key of this frame.
 func (b *beats) stroke(g *Game) {
 	hit := g.Hit & (BLeft | BRight | BUp | BDown | BOk)
-	if g.In.Click && b.kind == "boi" {
+	if g.In.Click && (b.kind == "boi" || b.sides) {
 		hit = map[bool]Btn{true: BLeft, false: BRight}[g.In.MX < 320]
 	}
-	if b.kind == "thuyen" {
+	if b.kind == "thuyen" && !b.sides {
 		hit &= BOk
 	} else {
 		hit &^= BOk
@@ -129,6 +164,10 @@ func (b *beats) stroke(g *Game) {
 			b.say("Đẹp!")
 		} else {
 			b.say("Được")
+			if b.neat { // the melon rolls away
+				m = .2
+				b.say("Tuột dưa!")
+			}
 		}
 		b.lit = 9
 		b.sum += m
@@ -136,6 +175,10 @@ func (b *beats) stroke(g *Game) {
 		switch b.kind {
 		case "hat":
 			g.Snd.Play(fmt.Sprint("not", q.note))
+		case "phao":
+			g.Snd.Play("phao_nho")
+			at := map[Btn]int{BLeft: 120, BDown: 250, BUp: 390, BRight: 520}[q.k]
+			b.shots = append(b.shots, shot{at + b.r.IntN(60) - 30, 60 + b.r.IntN(70), 0, b.r.IntN(6)})
 		default:
 			g.Snd.Play("quat")
 		}
@@ -146,8 +189,9 @@ func (b *beats) stroke(g *Game) {
 func (b *beats) miss(g *Game) {
 	b.combo = 0
 	b.push *= .6
+	b.run[2] = max(0, b.run[2]-b.back)
 	b.say("Lỡ nhịp")
-	g.Snd.Play(map[string]string{"boi": "tum", "thuyen": "vanh", "hat": "sai"}[b.kind])
+	g.Snd.Play(map[string]string{"boi": "tum", "thuyen": "vanh", "hat": "sai", "phao": "xit"}[b.kind])
 }
 
 func (b *beats) Update(g *Game) {
@@ -171,9 +215,12 @@ func (b *beats) Update(g *Game) {
 			b.at++
 		}
 	}
-	if b.kind == "hat" {
+	for i := range b.shots {
+		b.shots[i].t++
+	}
+	if b.kind == "hat" || b.kind == "phao" {
 		if (b.t-90)%(2*eighth) == 0 && b.t > 0 {
-			g.Snd.Play("vanh")
+			g.Snd.Play(map[string]string{"hat": "vanh", "phao": "trong"}[b.kind])
 		}
 		if b.t > b.l[len(b.l)-1].t+70 {
 			n := int(100 * b.sum / float64(len(b.l)))
@@ -184,7 +231,11 @@ func (b *beats) Update(g *Game) {
 			case n >= 55:
 				rank = 2
 			}
-			b.finish(g, rank, fmt.Sprintf("Đúng nhịp %d phần trăm. %s", n, map[int]string{1: "Cả rạp đứng dậy vỗ tay!", 2: "Người ta gõ chân theo suốt bài.", 4: "Hàng ghế đầu vẫn vỗ tay, vỗ rất tử tế."}[rank]))
+			word := map[int]string{1: "Cả rạp đứng dậy vỗ tay!", 2: "Người ta gõ chân theo suốt bài.", 4: "Hàng ghế đầu vẫn vỗ tay, vỗ rất tử tế."}[rank]
+			if b.kind == "phao" {
+				word = map[int]string{1: "Trời sáng như giữa trưa!", 2: "Mấy quả xịt cũng được vỗ tay.", 4: "Khói nhiều hơn pháo, mà bọn trẻ vẫn reo."}[rank]
+			}
+			b.finish(g, rank, fmt.Sprintf("Đúng nhịp %d phần trăm. %s", n, word))
 		}
 		return
 	}
@@ -218,10 +269,16 @@ func (b *beats) help(g *Game) Btn {
 }
 
 func (b *beats) Draw(g *Game) {
-	if b.kind == "hat" {
+	switch b.kind {
+	case "hat":
 		b.stage(g)
-	} else {
+	case "phao":
+		b.barge(g)
+	default:
 		b.water(g)
+	}
+	if b.fade { // looking through water, or through fog
+		g.P.Shade(0, 0, 640, 360, map[string]gfx.Color{"boi": gfx.RGB(0x1c5c8c), "thuyen": gfx.RGB(0xe8f0f8)}[b.kind], map[string]uint32{"boi": 60, "thuyen": 110}[b.kind])
 	}
 	b.line(g)
 	b.frame(g)
@@ -239,7 +296,7 @@ func (b *beats) line(g *Game) {
 	for i := len(b.l) - 1; i >= 0; i-- {
 		q := b.l[i]
 		x := markX + (q.t-b.t)*7/2
-		if q.got || x < -20 || x > 660 {
+		if q.got || x < -20 || x > 660 || b.fade && x < markX+150 {
 			continue
 		}
 		c, k := gfx.RGB(0xee4e40), gfx.RGB(0x7a1c34)
@@ -356,7 +413,7 @@ func (b *beats) swimmer(g *Game, i, x, y int, move float64) {
 	for k := range 5 {
 		p.Oval(x-26-k*13, y+4+k%2*3, 9-k, 3, white, uint32(150-k*26))
 	}
-	for a := range 2 { // half a turn apart: from behind over the head, and under water back again
+	for a := range 2 - 2*b2i(b.neat) { // half a turn apart: from behind over the head, and under water back again
 		t := float64(a)*math.Pi - move
 		hx, hy := 38*math.Cos(t), -44*math.Sin(t)
 		if hy > 4 {
@@ -374,6 +431,15 @@ func (b *beats) swimmer(g *Game, i, x, y int, move float64) {
 		}
 	}
 	p.DrawEx(g.A.Twice(crown(s, 23)), x-26, y-42+bob, fl, 255)
+	if b.neat { // the arms are full of melon; the player's slips away when he is a little late, and he catches up with it
+		dx := 13 + int(3*math.Sin(move))
+		if i == 2 && b.last == "Tuột dưa!" && b.lastT > 0 {
+			dx += 2 * min(b.lastT, 34-b.lastT)
+		}
+		p.Draw(g.A.Twice(g.A.S("i/dua_hau")), x+dx, y-24+bob)
+		p.Oval(x+dx+3, y-7+bob, 6, 5, gfx.Mix(skin, gfx.RGB(0x40283c), 170), 255)
+		p.Oval(x+dx+3, y-7+bob, 5, 4, skin, 255)
+	}
 	p.Oval(x, y+5, 27, 5, gfx.RGB(0x7cc8f6), 255)
 	p.Oval(x, y+7, 27, 5, gfx.RGB([2]uint32{0x4ba2e2, 0x5cb4ee}[b2i(i == 2)]), 255)
 }
@@ -420,6 +486,68 @@ func (b *beats) boat(g *Game, i, x, y int, move float64) {
 	}
 }
 
+// barge is the raft out at sea from which the rockets go up.
+func (b *beats) barge(g *Game) {
+	p := &g.P
+	g.Still(gfx.RGB(0x141c40))
+	for y := range 26 {
+		p.Fill(0, y*8, 640, 8, gfx.Mix(gfx.RGB(0x101836), gfx.RGB(0x3c3468), uint32(y*9)))
+	}
+	for i := range 70 {
+		p.Fill(int(hash(i)*640), int(hash(i+90)*180), 1, 1, gfx.RGB([2]uint32{0xfff8d8, 0x9ab0e0}[(g.T/30+i)%7/6]))
+	}
+	glow := uint32(0)
+	for _, s := range b.shots {
+		if s.t < 90 {
+			burst(p, s)
+			glow = max(glow, uint32(max(0, 60-s.t)))
+		}
+	}
+	p.Fill(0, 208, 640, 152, gfx.RGB(0x1c2c58))
+	p.Shade(0, 208, 640, 90, gfx.RGB(0xffc878), glow)
+	for i := range 70 {
+		x := int(hash(i)*700) - 30 + int(8*math.Sin(float64(g.T)/30+float64(i)))
+		p.Fill(x, 212+int(hash(i+40)*84), 24, 1, gfx.RGB([2]uint32{0x4468a0, 0xd89c60}[b2i(i%6 == 0)]))
+	}
+	bob := int(3 * math.Sin(float64(g.T)/26))
+	p.Fill(150, 268+bob, 340, 14, gfx.RGB(0x6d3f22))
+	p.Fill(150, 268+bob, 340, 3, gfx.RGB(0xb87c48))
+	for i, k := range [4]Btn{BLeft, BDown, BUp, BRight} { // four tubes, one for each key
+		x := 200 + i*80
+		p.Fill(x-9, 238+bob, 18, 31, dark)
+		p.Fill(x-7, 239+bob, 14, 30, gfx.RGB([4]uint32{0xc8463c, 0xd89030, 0x3f8a50, 0x3f70b8}[i]))
+		p.arrow(k, x, 254+bob, white)
+	}
+	p.folk(g, "song_", 164, 270+bob, world.Right, 0)
+	p.hero(g, 476, 270+bob, world.Left, [2]int{0, 3}[b2i(b.lit > 0)])
+	for i := range 24 { // heads along the beach
+		s, _ := g.A.Folk(g.A.Row(g.DB.Folk[(i*7+2)%70]), world.Up, 0)
+		p.Draw(s.Sub(0, 0, s.W, 26), i*28-12, 336+i%3*3)
+	}
+}
+
+// burst is one rocket: the way up, then a flower of sparks.
+func burst(p *Pen, s shot) {
+	c := [6][2]uint32{{0xff6a5a, 0xffd0a0}, {0xffd24d, 0xfff8d8}, {0x7cd0ff, 0xe0f4ff}, {0x8ae07c, 0xe8ffd0}, {0xf48eb0, 0xffe0ec}, {0xc89cff, 0xf0e4ff}}[s.c]
+	if s.t < 10 {
+		y := 240 - (240-s.y)*s.t/10
+		for i := range 8 {
+			p.Shade(s.x, y+i*4, 2, 4, gfx.RGB(0xffe9b0), uint32(220-i*26))
+		}
+		return
+	}
+	q := float64(s.t-10) / 80
+	r := 62 * (1 - math.Pow(1-q, 3))
+	a := uint32(255 * (1 - q*q))
+	for i := range 26 {
+		w := float64(i) / 26 * 2 * math.Pi
+		for ring := range 3 {
+			d := r * (1 - float64(ring)*.3)
+			p.Shade(s.x+int(d*math.Cos(w)), s.y+int(d*.9*math.Sin(w)+q*q*26), 3, 3, gfx.RGB(c[ring%2]), a)
+		}
+	}
+}
+
 // stage is the open theatre in the evening: the player in the light, the band behind him, heads in front.
 func (b *beats) stage(g *Game) {
 	p := &g.P
@@ -442,6 +570,12 @@ func (b *beats) stage(g *Game) {
 	p.Oval(320, 238, 90, 16, gfx.RGB(0xffe9a0), 110)
 	for i := range 90 { // the cone of light
 		p.Shade(320-24-i*3/4, 40+i*2, 48+i*3/2, 2, gfx.RGB(0xfff2c0), 26)
+	}
+	if n := len(b.sung); n > 0 && b.t > 0 && b.over == 0 { // the line that is being sung
+		i := max(0, min(n-1, (b.t-90+eighth)*n/(b.bars*eighth)))
+		for k, l := range strings.Split(b.sung[i], " / ") {
+			p.Text(g.A.F, l, 320, 26+k*24, gfx.Style{Col: white, Outline: dark, Al: gfx.Center, Big: true})
+		}
 	}
 	p.folk(g, "trong_", 150, 232, world.Right, 0)
 	p.Draw(g.A.Twice(g.A.S("v/trong_cai")), 176, 156)
@@ -466,7 +600,7 @@ func (b *beats) stage(g *Game) {
 }
 
 func init() {
-	for _, k := range []string{"boi", "thuyen", "hat"} {
+	for _, k := range []string{"boi", "thuyen", "hat", "phao"} {
 		contests[k] = func(g *Game, f *data.Feast, done func(int)) {
 			g.Fade(func() { g.Push(newBeats(g, f, done)) })
 		}

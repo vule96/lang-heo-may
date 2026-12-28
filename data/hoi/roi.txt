@@ -1,0 +1,259 @@
+# Tích rối của từng năm, cùng cách viết với de.txt. Ông Rối diễn sáu điệu, mỗi điệu hát một câu lục bát: "1:" tới "6:", hai vế
+# cách nhau bằng " / ". hinh: con rối bơi ngang sau lưng chú Tễu (tên hình trong assets/hinh.json).
+# Tích có vua: là chuyện thật của làng trong năm, ông Rối kể lại. Ông bảo là kể đúng một nửa.
+
+@mua_roi.cao_vit
+ten: Tích cáo rình đàn vịt
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Cáo rình đàn vịt.
+mo: ~cuoi Tùng tùng tùng! Tối nay có vịt, có cáo, có cây đa! Cáo thì gian, vịt thì ồn, cây đa thì đứng im cho đỡ mệt!
+mo: Bà con thấy cáo thì cứ la lên giùm. Vịt nhà tôi nặng tai, năm nào cũng để cáo tới sát đuôi mới biết.
+hinh: h/roi_cao
+1: Ao làng nước lặng như gương, / vịt con lội xuống theo đường bèo xanh.
+2: Bờ tre thấp thoáng đuôi nhanh, / cáo già nhón bước đi quanh giả vờ.
+3: Vịt kêu quang quác đôi bờ, / Tễu tôi vác gậy phất cờ nhảy ra!
+4: Cáo trèo tót ngọn cây đa, / một chân còn thả la đà đuôi bông.
+5: Rung cây, cáo rớt tòm sông, / vịt vây quanh cáo, đứng trông mà cười.
+6: Cáo xin chừa nhé, vịt ơi, / từ nay cáo đói, cáo xơi khoai lùi.
+ban he_: Năm nay diễn cáo rình vịt! Em giật dây con cáo. Tò giật dây tám con vịt. Tám con mà không cãi lại được con cáo của em!
+ban to_: Em giật tám con vịt một lúc. Anh thử giơ tám ngón tay mà mỗi ngón đi một hướng coi. He nó chỉ có mỗi con cáo.
+loi co_mo: Cáo kìa! Cáo kìa vịt ơi! … Trời, cô la khan cả tiếng. Vịt gỗ mà cô cũng xót.
+loi tre: ~ngac Cáo ở trên cây! Trên cây kìa! Sao ông ấy không nhìn lên!
+
+@mua_roi.cau_ech
+ten: Tích Tễu đi câu ếch
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Tễu đi câu ếch.
+mo: ~cuoi Tùng tùng tùng! Chú Tễu nhà tôi tối nay đi câu ếch. Câu được mấy con thì… thì bà con đếm giùm chú ấy.
+mo: Ai có nón thì giữ cho chặt. Đừng hỏi vì sao. Xem rồi biết.
+hinh: h/roi_ech
+1: Đêm qua mưa xuống trắng đồng, / ếch kêu đầu xóm gọi chồng, gọi con.
+2: Tễu ngồi trên bụi cỏ non, / buông câu một cái, mắt tròn như trăng.
+3: Dây câu giật tít, nặng căng, / kéo lên chiếc dép ai quăng năm nào.
+4: Lại buông, lại giật ào ào, / kéo lên cái nón, giống sao nón mình!
+5: Sờ đầu, đầu trống, lặng thinh, / ếch ngồi ngay trán rung rinh miệng cười.
+6: Cả đêm chẳng được gì tươi, / được câu chuyện dở cho người ta vui.
+ban ong_roi: Năm nay ông diễn tích câu ếch. Ông khoét con ếch bằng gỗ sung, thả xuống ao, có ba con ếch thật tới ngồi cạnh. Làm nghề thế là được rồi.
+ban chu_luoi: Ông Rối hỏi chú cách câu ếch. Để diễn. Chú chỉ rồi. Ổng làm ngược hết. Ổng nói vậy mới vui.
+loi cua: Câu ếch vậy là sai rồi! Phải nhử bằng hoa mướp! Em biết mà! Chú Tễu ơi, hoa mướp!
+loi gia: Ngày trước bà cũng có cái nón bị rớt xuống ao. Vớt lên thấy có con ếch thật. Ông ấy lấy chuyện của bà đấy.
+
+@mua_roi.hoi_vo
+ten: Tích Tễu đi hỏi vợ
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay chú Tễu đi hỏi vợ.
+mo: ~cuoi Tùng tùng tùng! Báo tin mừng cho cả làng: chú Tễu một trăm mười hai tuổi, tối nay đi hỏi vợ!
+mo: Lễ thì có cau, có vịt. Thuyền thì hơi thủng. Bà con chúc chú ấy một tiếng cho chú ấy đỡ run.
+hinh: h/roi_thuyen_hoa
+1: Tễu tôi trăm tuổi còn son, / răng chưa rụng hết, bụng còn hay mơ.
+2: Nghe đồn có gái quay tơ, / nhà bên kia nước, đôi bờ lục bình.
+3: Áo the khăn xếp một mình, / buồng cau cặp vịt rập rình chèo ngang.
+4: Vịt kêu, thuyền lật cái toang, / cau trôi một ngả, chàng sang một bờ.
+5: Cô ra mở cửa, ngẩn ngơ: / con chi ướt sũng đứng chờ ngoài hiên?
+6: Tễu cười: con… của ông tiên, / đi ngang xin bát nước riêng, rồi về.
+ban ba_hoa: Ông Rối tới hỏi bà lễ hỏi vợ ngày xưa có những gì. Bà mừng hụt. Hóa ra hỏi cho con rối.
+ban chi_tam: Chị cho ông Rối mượn miếng the cũ. Tằm nhà chị nhả ra, giờ may áo cho chú rể gỗ. Chú rể gỗ mà cũng cưới trước khối người.
+loi co_que: Tuổi Tễu với tuổi nước thì hợp. Với tuổi thuyền thì không. Tôi đã bảo rồi mà ông Rối không nghe.
+loi ba_dong: ~buon Tội nghiệp chưa. Tới cửa rồi còn không dám nói. Để bà nói giùm cho! Cô ơi! Nó tới hỏi cô đó!
+
+@mua_roi.ca_rong
+ten: Tích cá chép vượt thác
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Cá chép vượt thác.
+mo: Tùng tùng tùng! Thác có ba bậc. Con cá có một mạng. Con cua thì có rất nhiều lời khuyên.
+mo: ~vui Tích này bố tôi dạy tôi, tôi dạy lại cho hai đứa nhỏ. Mỗi đời nhảy thêm được một bậc.
+hinh: h/roi_chep
+1: Trời mưa nước đổ trắng ghềnh, / một con cá chép lênh đênh đòi trèo.
+2: Cua rằng: cậu bé như bèo, / thác cao ba bậc, ai đèo cậu lên?
+3: Nhảy lần thứ nhất, ngã nghiêng, / lần hai rụng vảy, đứng yên, thở đều.
+4: Lần ba mưa ngớt, nắng chiều, / vảy loang loáng nước như nhiều mảnh trăng.
+5: Ầm! Ao tung nước trắng băng, / cá đâu chẳng thấy, thấy rằng có râu!
+6: Rồng bay ngoái lại ao sâu: / cua ơi, ba bậc, còn đâu nữa nào?
+ban to_: Năm nay em với He làm chung một con rồng! Em cầm đầu, He cầm đuôi. Đầu muốn đi trái thì đuôi phải đi trái. He nói đuôi cũng có ý kiến.
+ban thay_nghien: Cá chép vượt thác là tích nhắc người ta học. Mỗi năm có một đứa xem xong về đòi học. Hôm sau thì nó quên. Nhưng có một hôm.
+loi binh: Nhảy ba lần mới được. Em thi chữ đẹp trượt hai lần rồi. Vậy là… còn một.
+loi chu_luoi: Cá chép thì nhảy thật. Rồng thì chú chưa thấy. Chắc nó bay lên trước khi chú thả lưới.
+
+@mua_roi.ba_lan | quen:ong_hao
+ten: Tích ba lần trả giá
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích mới, tên là Ba lần trả giá.
+mo: Tùng tùng tùng! Tích này mới, tôi vừa đẽo xong tháng trước. Có một ông giữ đất, một ông áo gấm, và rất nhiều tiền.
+mo: ~cuoi Nhân vật nào giống ai trong làng thì là… gỗ nó giống. Tôi không có ý gì. Mời ông Hào ngồi hàng đầu!
+hinh: h/roi_ao_gam
+1: Có ông giữ mảnh đất cằn, / sáng ra cuốc đất, tối nằm nghe mưa.
+2: Có người áo gấm đi mua: / ngàn đồng có bán? Thưa, chưa đâu mà.
+3: Lần hai trả tới gấp ba, / ông ngồi ông rót chén trà mời luôn.
+4: Lần ba bạc đổ như tuôn, / ông rằng: đất ấy tôi buôn với trời.
+5: Người đi, đất ở, sao dời, / có người cháu nhỏ về khơi lại mùa.
+6: Hàng đầu áo gấm đang… chua. / Ông ơi, cười cái, kẻo mưa bây giờ!
+ban ong_roi: Tích năm nay ông viết về ông nội cháu đấy. Ông ấy hay ngồi hàng đầu, cười muộn hơn người ta một nhịp. Vậy mà cười lâu nhất.
+ban ba_ngan: Nghe nói rối nước năm nay có ông áo gấm. Cô bảo ông nhà cô mặc áo khác đi xem. Ông ấy chỉ có áo gấm.
+loi ong_hao: ~gian Diễn sai rồi! Lần thứ ba ông trả cao hơn thế nhiều! … À. Ông có nói gì đâu.
+loi ong_thuan: Ông Lành mà ngồi đây thì ông ấy cười to nhất. Cười xong rồi mời ông Hào chén trà. Đúng y như con rối.
+
+@mua_roi.bao | vua:bao_quat
+ten: Tích trận bão
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay ông Rối kể lại trận bão vừa rồi.
+mo: Tùng tùng tùng! Trận bão vừa rồi ai cũng sợ. Sợ xong rồi thì phải đem ra mà cười, cho nó khỏi quay lại.
+mo: Tôi kể đúng một nửa thôi. Nửa kia ai nhận ra mình thì đứng dậy cãi cũng được.
+hinh: h/roi_mai_nha
+1: Đêm kia gió gõ từng nhà, / gõ xong gió bế mái gà đi chơi.
+2: Nồi bay, nón chạy, dép rơi, / ông Hào ôm két, kêu ơi ới trời.
+3: Sáng ra mỗi thứ một nơi, / kẻ đem cọc tới, người mời bát cơm.
+4: Rơm bay ngoài ngõ gom rơm, / cột xiêu dựng lại, áo thơm mùi bùn.
+5: Có người tay rộp, lưng run, / nhặt từng gốc lúa vừa vun lại hàng.
+6: Bão ơi, bận khác ghé ngang / làm ơn nhắn trước, cả làng luộc khoai.
+ban kien: Ông Rối đẽo trận bão thành con rối. Ông hỏi tôi cái mái nhà bay thế nào. Tôi bảo bay ngang. Ông bảo thế thì phải thêm dây.
+ban buoi: Năm nay rối nước có khúc bão đó anh! Có người vác cọc nữa! Em hỏi có phải em không, ông Rối nói vai đó gỗ to nhất!
+loi buoi: ~cuoi Người vác cọc kìa! Em đó! Cái tay to đúng y em luôn!
+loi ong_hao: Hôm bão ông có kêu đâu. Ông chỉ… nói to với cái két.
+
+@mua_roi.tre_lac | vua:tre_lac
+ten: Tích đứa trẻ trong rừng
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay kể chuyện đứa trẻ trong rừng.
+mo: Tùng tùng tùng! Chuyện này xảy ra cách đây chưa đầy năm. Có một con nhím, một đứa nhỏ, và cả làng đi tìm.
+mo: Đứa nhỏ ấy đang ngồi trong đám này. Đừng nhìn. Nó đang giả vờ không phải nó.
+hinh: h/roi_nhim
+1: Nghe đồn có nhím trên đồi / đêm trăng kể chuyện cho người đi qua.
+2: Bé đi một quãng không xa, / quay đầu, cây cối đã là rừng sâu.
+3: Nhà ai đốt đuốc gọi nhau, / gọi tên như thể gọi trâu về chuồng.
+4: Gốc cây, đom đóm thả buông, / bé ngồi nghe nhím kể tuồng khúc ba.
+5: Bé rằng: đâu lạc, đâu mà, / tại con đường nó đi xa mất rồi.
+6: Cả làng mừng nói không lời, / đuốc soi một dải, trăng ngời theo sau.
+ban co_men: Ông Rối diễn chuyện thằng Vại nhà cô đi lạc. Cô nặn giùm ông con nhím bằng đất để ông nhìn mà đẽo. Nặn tới con thứ ba cô mới hết run tay.
+ban binh: Ông Rối diễn chuyện con nhím biết kể chuyện. Chuyện đó em bịa ra đó anh. Giờ cả làng tin là có thật, trừ em.
+loi vai_: ~cuoi Con nhím đó giống lắm! Mà con thật nó kể hay hơn!
+loi co_men: ~ngai Nó ngồi cạnh cô đây rồi mà cô vẫn nắm tay áo nó. Kệ cô.
+loi gia: Đứa nào đi chơi cũng phải nói một tiếng. Một tiếng thôi, là cả làng ngủ ngon.
+
+@mua_roi.trom | vua:trom_dem
+ten: Tích thằng trộm đêm
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Thằng trộm đêm.
+mo: ~cuoi Tùng tùng tùng! Khóa cửa nhà hết chưa bà con? Khóa rồi thì ngồi xuống xem người ta không khóa cửa!
+mo: Trong tích này có một thằng trộm rất xui, một con bò rất tình cảm, và một nồi cơm nguội.
+hinh: h/roi_bo
+1: Nửa đêm có kẻ đi rình, / rình con gà mái, gà khinh quay đầu.
+2: Sang chuồng bò, bước thật sâu, / bò hôn một cái, ướt râu ướt mày.
+3: Vô nhà vướng cái chổi bay, / chổi đè lên trộm, trộm quay lạy chào.
+4: Chủ nhà cầm nến đi vào: / hỏi anh đói bụng? Cơm nào, ngồi đây.
+5: Bát cơm trộm nuốt cay cay, / mai ra gánh nước tới đầy chum người.
+6: Của rơi, nhặt trả tận nơi, / người rơi, làng cũng đem phơi lại lành.
+ban canh: Ông Rối đem chuyện trộm đêm ra diễn. Anh xin ông thêm một anh tuần làng, cao, đẹp trai, có đèn pin. Ông bảo hết gỗ.
+ban ong_roi: Người ta bảo tích trộm thì phải kết bằng còng tay. Ông đẽo cái còng rồi, mà con rối nó không chịu đeo. Nên ông kết bằng bát cơm.
+loi canh: Lúc đó anh ở đâu à? Anh… đi vòng bên kia. Làng tròn mà, đi vòng bên kia cũng là canh.
+loi be_: Con bò hôn thằng trộm! Bò nhà em cũng vậy, ai nó cũng hôn!
+
+@mua_roi.mo | vua:mo_sap
+ten: Tích đốm đèn dưới núi
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay kể chuyện đốm đèn dưới núi.
+mo: Tùng… tùng… Tích năm nay trống đánh chậm một chút. Chuyện dưới mỏ. Kết có hậu, bà con cứ yên tâm mà khóc.
+mo: Mời mấy anh thợ mỏ lên hàng đầu ngồi. Chỗ ấy thoáng.
+hinh: h/roi_den
+1: Núi rùng mình một cái thôi, / đường về của thợ mất rồi lối ra.
+2: Đèn con một đốm như hoa, / ngồi nghe trên ấy gần, xa, đếm hoài.
+3: Trên này chẳng kể vắn dài, / người đào, người gánh, người thay tay truyền.
+4: Đá nghe người gõ liên miên, / đá thương, đá hé một viên cho nhìn.
+5: Tay trong nắm được tay tìm, / kéo nhau ra nắng, lim dim ngó trời.
+6: Trong hang nhớ nhất gì ơi? / Rằng: thưa, nhớ bát mồng tơi ở nhà.
+ban chu_da: Ông Rối xin chú cái đèn thợ mỏ để diễn. Chú đưa đúng cái hôm sập hầm. Treo ở nhà thì chú cứ nhìn nó hoài, đưa rồi thấy nhẹ người.
+ban tung: Rối nước năm nay kể chuyện dưới mỏ. Tôi… chắc sẽ đi xem. Ngồi gần lối ra.
+loi tung: Đốm đèn bé xíu vậy thôi. Mà ở dưới đó nó to bằng mặt trời. Ông Rối đẽo đúng cỡ rồi.
+loi chu_da: ~buon Chú không khóc. Nước ao nó bắn lên.
+
+@mua_roi.thuyen | vua:thuyen_mat
+ten: Tích chiếc thuyền trong mưa
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay kể chuyện chiếc thuyền trong mưa.
+mo: Tùng tùng tùng! Tối nay ao Xóm Trên là biển. Mưa thì hai đứa nhỏ cầm rổ rắc. Bà con hàng đầu mang nón vào.
+mo: Tích này có một ông rất ít lời. Tôi viết cho ông ấy đúng một câu, ông ấy bảo dài.
+hinh: h/roi_thuyen
+1: Mưa giăng kín cửa sông rồi, / thuyền con chưa thấy, ai ngồi cũng trông.
+2: Có thằng cháu đứng bờ sông / gọi khàn cả tiếng, sóng không trả lời.
+3: Cả làng góp củi, góp mồi, / bến mưa lửa đỏ một trời gọi ra.
+4: Ngoài khơi có kẻ đi xa, / lưới ôm vào ngực, thấy hoa trên bờ.
+5: Chèo qua một quãng sương mờ, / nghe ai gọi chú, tưởng mơ, té nhào.
+6: Lên bờ, ướt sũng, chẳng chào, / chỉ rằng: cá tối nay… nào, ai ăn?
+ban chu_luoi: Ông Rối diễn chuyện thuyền chú. Hỏi chú nói gì lúc lên bờ. Chú bảo: không nhớ. Ổng ghi vô luôn.
+ban long: Năm nay ông Rối kể chuyện chiếc thuyền trong mưa. Hôm ấy tôi la tới mất tiếng ba ngày. Ông hỏi la câu gì để hát lại, tôi bảo: la chú ơi. Có vậy thôi.
+loi chu_luoi: …Ừ. Giống.
+loi yen: Nhìn con rối đứng bờ sông gọi, em lại run y như hôm đó. Mà run kiểu khác. Kiểu biết trước là có người về.
+
+@mua_roi.bep | vua:chay_bep
+ten: Tích ngọn lửa đi chơi
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Ngọn lửa đi chơi.
+mo: ~cuoi Tùng tùng tùng! Tối nay có lửa trên nước! Bà con đừng xách gàu lên, lửa này bằng vải đỏ!
+mo: Chú Ba Nồi ngồi đâu rồi? Ngồi xa cái bếp ra. À, ở đây làm gì có bếp. Quen miệng.
+hinh: h/roi_lua
+1: Lửa ngồi trong bếp buồn tênh, / thèm ra ngoài chợ, lênh khênh lên xà.
+2: Ông đầu bếp hét: ối cha! / Ướp chưa xong cá, mà nhà đã thui!
+3: Kẻ bưng gáo tới, người lui, / chuyền tay một chuỗi, nước vui như đùa.
+4: Lửa nghe nước kể chuyện mưa, / thẹn thùng chui lại bếp xưa, âm thầm.
+5: Mái nhà thủng một lỗ rằm, / đêm ngồi ăn cháo, trăng nằm trong tô.
+6: Khách khen: quán mới, sao to! / Trăng làm mái lợp, khỏi lo tiền đèn.
+ban co_vung: Ông Rối đem chuyện cháy bếp nhà cô ra diễn. Ông xin phép đàng hoàng. Cô chỉ xin một điều: con rối ông Nồi phải gầy đi hai phân.
+ban chu_noi: Có con rối giống chú đó! Đội mũ trắng, hét ối cha! Chú có hét vậy đâu. Chú hét to hơn.
+loi chu_noi: ~cuoi Khúc cá chưa ướp xong là thật đó! Tới giờ chú còn tiếc con cá đó!
+loi co_vung: Cái lỗ trên mái ấy, vá xong rồi mà thỉnh thoảng cô vẫn ngước lên tìm trăng.
+
+@mua_roi.cay | vua:cay_khong_lo
+ten: Tích cái cây chọc trời
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Cái cây chọc trời.
+mo: ~cuoi Tùng tùng tùng! Tôi phải tháo nóc thủy đình một góc để cho cái cây nó lên! Mưa thì bà con chịu khó!
+mo: Chuyện này ai cũng bảo tôi bịa. Bịa gì mà bịa. Ra ruộng cháu ông Lành mà hỏi!
+hinh: h/roi_cay
+1: Hạt gieo bằng hạt vừng thôi, / sáng ra cây đã chọc trời, gãi mây.
+2: Mây cười nhột, nước rơi đầy, / vịt kêu: ai tắm giữa ngày thế kia?
+3: Sao đêm vướng lá, đi lìa, / rớt vô chum nước, bên rìa chín ngôi.
+4: Tễu trèo lên ngọn ngồi coi, / thấy làng bé tẹo bằng nồi bánh chưng.
+5: Cao thì cao, cũng biết dừng, / cúi cho lũ trẻ trèo lưng hái quà.
+6: Chiều về hạt rụng sau nhà, / nhỏ như hạt cũ. Ai mà biết đâu.
+ban to_: Năm nay có cái cây cao tới nóc luôn! Phải ba người kéo dây! Em, He, với con chó nhà anh Thông!
+ban ve_: Cái cây khổng lồ lên cả rối nước rồi ạ? Em xin ông Rối tả giùm có con bọ nào trên ngọn không. Ông bảo có một con, đội nón.
+loi bac_nho: Trồng cây cả đời mà bác chưa thấy cây nào như cây của cháu. Bác ghen với cả con rối.
+loi tre: Em cũng trèo cây đó rồi! Trèo tới cành thứ nhất! Cành thứ nhất cao lắm!
+
+@mua_roi.cau | lang:cau
+ten: Tích cây cầu
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Cây cầu.
+mo: Tùng tùng tùng! Ngày chưa có cầu, hai bên sông nói chuyện với nhau toàn nghe nhầm. Tôi chép lại nguyên văn.
+mo: ~cuoi Bà con bãi Dâu qua đủ chưa? Đủ rồi thì diễn. Ngày trước muốn xem phải chèo thuyền, tới nơi là hết.
+hinh: h/roi_cau
+1: Sông nằm giữa xóm với nương, / đôi bên nhìn ngó, không đường sang chơi.
+2: Bên này kêu ới, cô ơi! / Bên kia nghe lộn thành mời ăn khoai.
+3: Khoai thì chín, nước còn dài, / thả trôi một củ, cá nhai mất rồi.
+4: Có người gom gỗ, gom lời, / mỗi nhà một cọc, đóng rời thành chung.
+5: Cầu xong trẻ chạy đùng đùng, / con bò đi trước, nó rung cả cầu.
+6: Hai bên giờ có gì đâu, / cách nhau đúng một miếng trầu, sang thôi.
+ban ba_dau: Rối nước năm nay diễn chuyện cây cầu, có cả bên bãi Dâu tụi cô. Hồi đó cô kêu một tiếng bên này, bên kia trả lời một tiếng, mà hai tiếng không dính gì tới nhau.
+ban chu_xoan: Ông Rối nhờ chú đẽo cây cầu nhỏ cho rối đi. Cầu thật cả làng làm năm ngày. Cầu rối mình chú làm nửa tháng. Nhỏ thì khó giấu lỗi.
+loi anh_phu: Con bò đi trước là bò nhà tôi thật. Nó qua xong đứng giữa cầu ngắm sông. Cả đám cưới phải đợi.
+loi ba_dau: Miếng trầu ấy giờ cô têm mỗi ngày. Têm hai miếng. Một miếng để sẵn.
+
+@mua_roi.ho_ly | vua:ho_ly
+ten: Tích người áo trắng
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Người áo trắng.
+mo: Tùng… tùng… Tối nay xin bà con tắt bớt đèn. Tích này không sáng quá được.
+mo: Ai trong rừng về khuya mà thấy gì thì cứ để trong bụng. Tôi cũng để trong bụng, mà bụng tôi nó thích hát.
+hinh: h/roi_cao_trang
+1: Rừng khuya một vệt trắng bay, / đi không động lá, đứng đầy ánh trăng.
+2: Nửa đêm gõ cửa hỏi rằng: / nhà ai có lửa, cho hàng xóm xin?
+3: Tễu đưa lửa, mắt đi tìm, / cái đuôi trăng trắng, im lìm, như bông.
+4: Tễu rằng: lạnh lắm, vô trong, / bếp không hề hỏi đuôi, lông nhà nào.
+5: Sáng ra chẳng thấy ai chào, / một chùm lá đỏ cài vào then tre.
+6: Rừng ơi, có lạnh thì nghe: / cửa tôi không chốt, cứ về ngồi chơi.
+ban ong_roi: Tích năm nay… có người tả cho ông trong mơ. Cháu đừng hỏi ai. Ông thấy cháu cũng đang giấu cái mặt đấy.
+ban ba_bup: Con cáo trắng thì hồi bằng con bà có thấy. Không ai tin. Bà già rồi, giờ nói gì người ta cũng gật, mà bà lại thôi không nói nữa.
+loi de_nho: ~ngac Cái dáng đi đó… Ông Rối đẽo giống quá. Ông đã thấy ở đâu vậy?
+loi tre: Bạn áo trắng là người tốt mà! Sao bạn ấy không ở lại ăn cơm!
+
+@mua_roi.cuoi | co_vo
+ten: Tích rước dâu dưới nước
+tin: Tối mười ba mùa hạ, thủy đình Xóm Trên diễn rối nước, từ bốn giờ chiều. Năm nay diễn tích Rước dâu dưới nước.
+mo: ~cuoi Tùng tùng tùng! Làng mình đám cưới nào chú Tễu cũng đi, đi xong về nhà bỏ cơm. Thôi, tôi cho chú ấy đi rước dâu giùm!
+mo: Đôi nào mới cưới thì ngồi sát vào. Hàng ghế này tôi kê hẹp là có ý cả đấy.
+hinh: h/roi_thuyen_hoa
+1: Ao nay mở hội rước dâu, / cá bơi hai dãy, cua hầu cầm ô.
+2: Kèn vang một khúc xô bồ, / vịt theo phụ họa, ngỗng vồ cái khăn.
+3: Khăn bay, chú rể lăn xăn, / nhảy theo vớt được, mặt nhăn như cà.
+4: Cô dâu cười ngất: thôi mà, / mất khăn thì hái nhành hoa em cài.
+5: Thuyền hoa chỉ chở được hai, / thành ra cả họ bơi ngoài, kêu vang.
+6: Tễu tôi đứng ngó mà than: / trăm mười hai tuổi, ai sang hỏi mình?
+ban co_phach: Ông Rối sang hỏi điệu múa rước dâu. Tôi dạy ông, ông dạy lại con rối. Con rối học nhanh hơn ông.
+ban ong_roi: Dự đám cưới nhà cháu xong, ông về đẽo ngay cô dâu với chú rể. Chú rể ông đẽo cái mặt ngơ ngơ. Không phải tả cháu đâu. Tả chung.
+loi lon: ~cuoi Chú rể kia mặt ngơ y như hôm nọ ấy! Ai thì tôi không nói. Người ta đang ngồi gần đây.
+loi ong_lac: Đám cưới dưới nước thì ta dự rồi. Khách ướt hết, mà không ai về sớm.

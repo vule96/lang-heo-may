@@ -9,19 +9,22 @@ import (
 )
 
 // snowing is the great battle of the fifth of winter: grown-ups below, children above, walls of snow between them.
+// Knobs: doi_phe = he fights for the children, against slow men with big balls; gio = the wind carries them off; tuong = the
+// walls slide to and fro.
 type snowing struct {
 	arcade
-	x      float64
-	walk   float64
-	dir    world.Dir
-	hold   int
-	hit    int // frames he shakes the snow off
-	l      []ball
-	kids   [4]fighter
-	mates  [2]fighter
-	mine   int
-	theirs int
-	puffs  []puff
+	swap, wind, slide bool
+	x                 float64
+	walk              float64
+	dir               world.Dir
+	hold              int
+	hit               int // frames he shakes the snow off
+	l                 []ball
+	kids              [4]fighter
+	mates             [2]fighter
+	mine              int
+	theirs            int
+	puffs             []puff
 }
 
 type ball struct {
@@ -50,19 +53,47 @@ const (
 	below  = 292.
 )
 
-var walls = [3][2]float64{{96, 208}, {264, 376}, {432, 544}}
+// wall is where one of the three walls stands now.
+func (q *snowing) wall(i int) (l, r float64) {
+	l = 96 + float64(i)*168
+	if q.slide {
+		l += 74 * math.Sin(float64(q.t)/70+float64(i)*.5)
+	}
+	return l, l + 112
+}
+
+// blow is how far the wind carries a ball sideways in a frame.
+func (q *snowing) blow() float64 {
+	if !q.wind {
+		return 0
+	}
+	return 1.5 * math.Sin(float64(q.t)/170) * (1 + .3*math.Sin(float64(q.t)/41))
+}
 
 func newSnowing(g *Game, f *data.Feast, done func(int)) *snowing {
 	q := &snowing{arcade: newArcade(g, f.Rule, "Đi: trái, phải. Ném: E, Cách hoặc chuột trái. Nặn lâu thì được cục to.", done), x: 320}
-	for i, id := range [4]string{"nhep", "ri", "gu", "de_nho"} {
+	q.swap, q.wind, q.slide = f.Knob("doi_phe", 0) > 0, f.Knob("gio", 0) > 0, f.Knob("tuong", 0) > 0
+	them, us := [4]string{"nhep", "ri", "gu", "de_nho"}, [2]string{"kien", "buoi"}
+	if q.swap {
+		them, us = [4]string{"chu_de", "kien", "chu_da", "buoi"}, [2]string{"nhep", "ri"}
+	}
+	for i, id := range them {
 		q.kids[i] = fighter{id: id, x: 100 + float64(i)*145, next: 60 + i*37}
 		q.kids[i].to = q.kids[i].x
 	}
-	for i, id := range [2]string{"kien", "buoi"} {
+	for i, id := range us {
 		q.mates[i] = fighter{id: id, x: 160 + float64(i)*320, next: 90 + i*50}
 		q.mates[i].to = q.mates[i].x
 	}
 	return q
+}
+
+// sides are the names of the player's side and of the other one.
+func (q *snowing) sides() (us, them string) {
+	if q.swap {
+		return "Trẻ con", "Người lớn"
+	}
+	return "Người lớn", "Trẻ con"
 }
 
 func (q *snowing) toss(g *Game, x float64, up, big bool) {
@@ -105,7 +136,8 @@ func (q *snowing) Update(g *Game) {
 		case q.mine == q.theirs:
 			rank = 2
 		}
-		q.finish(g, rank, fmt.Sprintf("Phe người lớn %d, phe trẻ con %d.", q.mine, q.theirs))
+		us, them := q.sides()
+		q.finish(g, rank, fmt.Sprintf("Phe %s %d, phe %s %d.", data.Lower(us), q.mine, data.Lower(them), q.theirs))
 		return
 	}
 	if q.hit > 0 {
@@ -143,11 +175,10 @@ func (q *snowing) Update(g *Game) {
 	y := min(4, g.S.Year()-1)
 	for i := range q.kids {
 		k := &q.kids[i]
-		k.step(q, 1.5+.1*float64(y))
+		k.step(q, (1.5+.1*float64(y))*(1-.35*b2f(q.swap)))
 		if k.next--; k.next <= 0 && k.hit == 0 {
-			k.next = 78 - 6*y + q.r.IntN(70)
-			x := k.x
-			q.toss(g, x, false, false)
+			k.next = 78 - 6*y + q.r.IntN(70) + 50*b2i(q.swap)
+			q.toss(g, k.x, false, q.swap)
 			k.to = q.x + q.r.Float64()*160 - 80 // they run to where he stands
 			if q.r.IntN(3) == 0 {
 				k.to = q.mates[q.r.IntN(2)].x
@@ -178,6 +209,7 @@ func (q *snowing) fly(g *Game, b *ball) bool {
 		r = 26
 	}
 	old := b.y
+	b.x += q.blow()
 	if b.up {
 		b.y -= b.v
 	} else {
@@ -189,8 +221,8 @@ func (q *snowing) fly(g *Game, b *ball) bool {
 		return true
 	}
 	if (old-206)*(b.y-206) <= 0 { // the walls
-		for _, w := range walls {
-			if b.x > w[0] && b.x < w[1] {
+		for i := range 3 {
+			if l, r := q.wall(i); b.x > l && b.x < r {
 				return gone()
 			}
 		}
@@ -207,13 +239,13 @@ func (q *snowing) fly(g *Game, b *ball) bool {
 	if !b.up && b.y > below-34 {
 		if q.hit == 0 && math.Abs(q.x-b.x) < r {
 			q.hit, q.hold = 50, 0
-			q.theirs++
+			q.theirs += 1 + b2i(b.big)
 			return gone()
 		}
 		for i := range q.mates {
 			if k := &q.mates[i]; k.hit == 0 && math.Abs(k.x-b.x) < r {
 				k.hit = 60
-				q.theirs++
+				q.theirs += 1 + b2i(b.big)
 				return gone()
 			}
 		}
@@ -236,8 +268,9 @@ func (q *snowing) help(g *Game) Btn {
 	best, d := q.kids[0].x, 1e9
 	for _, k := range q.kids {
 		free := true
-		for _, w := range walls {
-			free = free && (k.x < w[0]-4 || k.x > w[1]+4)
+		for i := range 3 {
+			l, r := q.wall(i)
+			free = free && (k.x < l-4 || k.x > r+4)
 		}
 		if m := math.Abs(k.x - q.x); free && k.hit == 0 && m < d {
 			best, d = k.x, m
@@ -287,8 +320,9 @@ func (q *snowing) Draw(g *Game) {
 	for i := range q.kids {
 		man(&q.kids[i], above, false)
 	}
-	for _, w := range walls {
-		for x := w[0]; x < w[1]; x += 56 {
+	for i := range 3 {
+		l, r := q.wall(i)
+		for x := l; x < r; x += 56 {
 			p.Shade(int(x)+3, 212, 54, 6, night, 40)
 			p.Draw(g.A.S("v/thanh_tuyet"), int(x), 188)
 		}
@@ -328,11 +362,20 @@ func (q *snowing) Draw(g *Game) {
 		}
 	}
 	p.Plate(14, 8, 150, 32, plateRim, fill, plateDk)
-	p.T("Người lớn", 26, 19, sub)
+	us, them := q.sides()
+	p.T(us, 26, 19, sub)
 	p.Large(fmt.Sprint(q.mine), 150, 15, green, shd, gfx.Right)
 	p.Plate(476, 8, 150, 32, plateRim, fill, plateDk)
-	p.T("Trẻ con", 488, 19, sub)
+	p.T(them, 488, 19, sub)
 	p.Large(fmt.Sprint(q.theirs), 612, 15, red, shd, gfx.Right)
+	if q.wind { // a flag shows where it blows
+		w := q.blow() * 26
+		p.Fill(319, 44, 3, 40, gfx.RGB(0x6d3f22))
+		for i := range int(math.Abs(w)) + 4 {
+			x := 320 + int(math.Copysign(float64(i), w))
+			p.Fill(x, 46+int(2*math.Sin(float64(i)/5-float64(g.T)/6)), 1, 14-i/5, gfx.RGB(0xd8443c))
+		}
+	}
 	left := max(0, battle-max(0, q.t))
 	p.Fill(210, 18, 220, 10, dark)
 	p.Fill(212, 20, 216*left/battle, 6, gfx.RGB(0x58c84c))

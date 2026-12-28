@@ -116,9 +116,11 @@ type Game struct {
 	lastTalk int
 	banner   string // the name of a feast, in large letters
 	bannerT  int
-	rang     int // the minute at which the temple bell was last heard
-	rumoured int // the day, plus one, on which something going on has been told
-	asked    int // what a villager has already asked for in this talk: 1 a favour, 2 a hand at his work
+	under    string // a second line, smaller
+	flash    int    // of a camera
+	rang     int    // the minute at which the temple bell was last heard
+	rumoured int    // the day, plus one, on which something going on has been told
+	asked    int    // what a villager has already asked for in this talk: 1 a favour, 2 a hand at his work
 }
 
 type note struct {
@@ -240,6 +242,9 @@ func (g *Game) Update(in Input) {
 			return
 		}
 	}
+	if g.flash > 0 {
+		g.flash--
+	}
 	if g.bannerT > 0 {
 		g.bannerT--
 	}
@@ -271,7 +276,14 @@ func (g *Game) Draw() {
 		s.Draw(g)
 	}
 	if g.bannerT > 0 {
-		g.P.BigLeaf(320, 34-max(0, max(g.bannerT-188, 12-g.bannerT))*7, g.banner)
+		y := 34 - max(0, max(g.bannerT-188, 12-g.bannerT))*7
+		if g.under != "" {
+			g.P.Leaf(320, y+32, g.under)
+		}
+		g.P.BigLeaf(320, y, g.banner)
+	}
+	if g.flash > 0 {
+		g.UI.Shade(0, 0, g.UI.W, g.UI.H, white, uint32(min(255, g.flash*g.flash/5)))
 	}
 	y := 66
 	for _, m := range g.msg {

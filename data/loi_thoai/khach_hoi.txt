@@ -1,0 +1,25 @@
+# Khách chỉ ghé ngày hội: lời khi nhận quà. Lời chào và việc riêng của họ ở data/hoi/khach.txt và hoi_he.txt.
+
+@chu_chop
+thich ~cuoi: Cái này chú khoan ăn! Để chú chụp nó đã! … Rồi, giờ thì ăn.
+ghet: Đen thui vậy thì chụp lên phim nó ra… đen thui. Cháu giữ lại giùm chú.
+qua ~cuoi: Đi rong mà có người cho đồ là quý lắm. Cảm ơn cháu.
+sinh_nhat ~ngai: Sinh nhật chú? Chú chụp sinh nhật cho cả tỉnh, mà lần đầu có người nhớ sinh nhật của chú.
+
+@ba_nghiem
+thich ~vui: Trà gừng. Độ nóng: đúng. Độ ngọt: đúng. Người pha: … đúng.
+ghet ~gian: Tôi đang chấm thi. Rượu thì để dành cho người chấm xong rồi.
+qua: Tôi không nhận quà trước khi chấm. … Chấm xong rồi à. Vậy thì để đó.
+sinh_nhat ~ngai: Cậu tra sổ ở đâu ra ngày ấy? … Thôi. Cảm ơn. Cả năm tôi được đúng một lần thế này.
+
+@vo_ngua
+thich ~cuoi: Cà rốt! Cho tôi hay cho nó? … Nó giật mất rồi. Thôi, vậy là cho nó.
+ghet: Mùi này bám yên ba ngày, con Đuổi Theo nó không cho tôi lên lưng mất.
+qua ~vui: Hành lý của tôi chỉ có một cái yên. Cái này tôi buộc vào yên.
+sinh_nhat ~ngai: Ngày này năm nào tôi cũng đang ở giữa hai làng. Lần đầu có người gọi tên tôi trong ngày ấy.
+
+@anh_hung
+thich ~cuoi: Dưa hấu! Ném đây! Đừng đưa! Phải ném!
+ghet ~ngac: Ớt hả?! Anh hứng được, mà bụng anh hứng không được!
+qua ~cuoi: Cho anh hả? Khoan, lùi ra ba bước rồi hẵng đưa!
+sinh_nhat ~cuoi: Hồi nhỏ sinh nhật anh, má tung bánh cho anh hứng. Em làm anh nhớ má quá!

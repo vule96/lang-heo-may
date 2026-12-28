@@ -73,7 +73,8 @@ func TestWords(t *testing.T) {
 				t.Errorf("%s: %d lines long: %s", p.ID, n, l.Text)
 			}
 		}
-		if has["gap"] != 1 && p.Kind != "than" || has["thich"] == 0 || has["ghet"] == 0 || len(p.Lines) < 7 {
+		passing := p.Guest && len(p.Plans) == 0 && has["gap"] == 0 // comes for a feast only: the rest of what he says is in data/hoi
+		if !passing && (has["gap"] != 1 && p.Kind != "than" || len(p.Lines) < 7) || has["thich"] == 0 || has["ghet"] == 0 {
 			t.Errorf("%s has too little to say: %v", p.ID, has)
 		}
 	}
@@ -180,6 +181,11 @@ func TestCutsEnd(t *testing.T) {
 			s.Count["nha"], s.Count["mo_dau"] = 3, 1
 			s.Wife = &sim.Wife{ID: "man", Day: 20, Mood: 80}
 			s.Kids = []*sim.Kid{{Name: "Na", Girl: true, Mum: "man", Born: 40}}
+			for _, m := range g.DB.Mishaps {
+				if m.ID == name {
+					s.Hold(m.Feasts[i%len(m.Feasts)], "", name, false)
+				}
+			}
 			g.Farm(s)
 			g.Reset(newPlay())
 			v := who[name]
@@ -757,7 +763,7 @@ func TestTwoHorses(t *testing.T) {
 			}
 		}
 		morning("nang")
-		g.placed(a, stable[1], 4)
+		g.placed(a, stable[1], 4, func() {})
 		through()
 		l := s.Expecting("ngua")
 		if l == nil || l.Mom != "Mây" || len(l.Pups) != 1 {

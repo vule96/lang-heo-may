@@ -16,6 +16,7 @@
 package main
 
 import (
+	"cmp"
 	"encoding/binary"
 	"fmt"
 	"heomay"
@@ -154,6 +155,12 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	s.Day = num(m, "day", s.Day)
 	at := num(m, "at", 900)
 	s.Min = float64(at/100*60 + at%100)
+	if m["hoi_nam"] != "" { // a feast as it can be: hoi_nam=thi_bo.sua ghe=ba_nghiem hong=hong_xong lai=1
+		s.Hold(m["hoi_nam"], m["ghe"], m["hong"], m["lai"] != "")
+		if m["at"] != "" {
+			s.Min = float64(at/100*60 + at%100)
+		}
+	}
 	if m["w"] != "" {
 		s.Weather = m["w"]
 	}
@@ -335,12 +342,21 @@ func stage(db *data.DB, art *scene.Art, name string, small int) []*gfx.Image {
 	if a := strings.Split(name, ":"); len(a) == 3 {
 		name, id, re = a[0], a[1], a[2]
 	}
+	feast := ""
+	for _, q := range db.Mishaps { // hong_den or hong_den:hoi_hat
+		if n, f, _ := strings.Cut(name, ":"); n == q.ID {
+			name, feast = n, cmp.Or(f, q.Feasts[0])
+		}
+	}
 	dir, _ := os.MkdirTemp("", "xuong")
 	defer os.RemoveAll(dir)
 	g := scene.NewGame(db, art, scene.Mute{}, dir)
 	g.Set.Words = 2
 	s := sim.New(db, "Vũ", "Heo May", 7)
 	s.Day, s.Min, s.Count["mo_dau"], s.Count["nha"] = day, float64(at), 1, 3
+	if feast != "" {
+		s.Hold(feast, "", name, false)
+	}
 	s.Wife = &sim.Wife{ID: id, Day: 1, Mood: 85}
 	s.Kids = []*sim.Kid{{Name: "Thóc", Mum: id, Born: -100}}
 	for _, p := range db.Folk {
