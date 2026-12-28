@@ -432,7 +432,7 @@ func (f *Farmer) spring() {
 	if id == "" {
 		id = f.present(g.DB.People["nang_nguon"])
 	}
-	if id == "" || !f.Travel("rung", "suoi") || !f.Hold(id) {
+	if id == "" || !f.Travel("rung", "suoi") || !f.Hold(id) || g.W.Someone(17) != nil {
 		return
 	}
 	f.Press(scene.BOk)

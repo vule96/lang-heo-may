@@ -1208,10 +1208,7 @@ func (p *play) hud(g *Game) {
 		b.Draw(g.A.S("m/thang"), 320-w/2+7, 9)
 		b.T(t, 320-w/2+26, 14, ink)
 	}
-	b.Green(532, 6, 102, 28)
-	b.Draw(g.A.S("i/xu"), 539, 15)
-	b.Large(Xu(s.Money), 610, 13, ink, shd, gfx.Right)
-	b.T("xu", 615, 19, sub)
+	g.coins()
 	if s.Count["xem_tv"] == s.Day+1 {
 		w := map[string]string{"nang": "Mai nắng", "mua": "Mai mưa", "bao": "Mai bão", "tuyet": "Mai tuyết", "bao_tuyet": "Mai bão tuyết"}[s.Tomorrow]
 		ww := g.A.F.Width(w) + 34

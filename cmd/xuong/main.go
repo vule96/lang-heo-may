@@ -5,6 +5,7 @@
 //	          suc=0 moi=90                                                                   strength left, tiredness
 //	          tien=5000 xay=nha2+nha_kinh tho=guong bac=cuoc:3 ren=riu:2 dem=nha:1 ham=mo_thac:30 cat=tu   what the farm has come to
 //	          nuoi=ga:5+bo:2+cho:1 non=bo:1 ra=1 tim=6 may=may_xot:1 ong=3 tam=2 trung=6   animals, young ones, all let out, their hearts
+//	          om=1 doi=1 hon=3                                                               ill, hungry, days without a stroke
 //	          di=phai:60+len:20                                                              walk before the picture is taken
 //	          luu=dir o=2                                                                    keep that farm as save 2
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
@@ -210,6 +211,7 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 					b.Age = k.Grow / 2
 				}
 				b.Pts, b.Out, b.Wait = num(m, "tim", 5)*100, m["ra"] != "", i%2
+				b.Sick, b.Hungry, b.Alone = num(m, "om", 0), num(m, "doi", 0), num(m, "hon", 0)
 			}
 		}
 	}

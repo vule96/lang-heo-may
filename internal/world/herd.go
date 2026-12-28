@@ -42,6 +42,12 @@ type Animal struct {
 	late   int
 	inside bool // the errand ends in the barn
 	hand   int  // frames it is moved by the scene and not by itself
+	leap   int  // frames left of its hops
+	fright int  // frames it goes on trembling
+	still  int  // frames it stands for whoever strokes or milks it
+	huff   bool // has shown its back already
+	met    int  // the day, plus one, on which it last ran to its master
+	hurry  int  // frames it has been running to him, or standing at the trough
 }
 
 const yard = "nong_trai"
@@ -197,6 +203,13 @@ func (w *World) fits(a *Animal, x, y float64) bool {
 	if a.Swim {
 		return m.GroundAt(int(x)-9, int(y)-8) == 'w' && m.GroundAt(int(x)+9, int(y)-8) == 'w' && m.GroundAt(int(x), int(y)+6) == 'w'
 	}
+	half := float64(a.K.Size) * 1.6
+	if a.Young {
+		half *= .7
+	}
+	if !m.Outdoor && (x < 14+half || x > float64(m.W*16)-14-half) { // its head would be in the wall
+		return false
+	}
 	return m.Free(x, y) && (!big(a.K) || m.Free(x-8, y) && m.Free(x+8, y))
 }
 
@@ -349,6 +362,11 @@ func (w *World) stepHerd() {
 		if a.BubT > 0 {
 			a.BubT--
 		}
+		a.fright, a.still = max(0, a.fright-1), max(0, a.still-1)
+		if a.leap > 0 {
+			a.leap--
+			a.Z = map[bool]float64{true: 3, false: 6}[big(a.K)] * math.Abs(math.Sin(float64(a.leap)*math.Pi/14))
+		}
 		a.Go = false
 		if a.hand > 0 {
 			a.hand--
@@ -397,6 +415,9 @@ func (w *World) errand(a *Animal) {
 func (w *World) amble(a *Animal) {
 	if a.B != nil && a.B.Nest > 0 { // stays on her eggs, whoever has stroked her
 		a.way, a.Pose = nil, Lying
+		return
+	}
+	if len(a.way) == 0 && w.moody(a) {
 		return
 	}
 	if len(a.way) > 0 {
@@ -519,6 +540,9 @@ func (w *World) heelAt(a *Animal) {
 // heel follows the player some steps behind; when he rests, so does it.
 func (w *World) heel(a *Animal, back int) {
 	if a.Map != w.Me.Map { // waits at the door
+		return
+	}
+	if w.anxious(a) {
 		return
 	}
 	p := w.step(back)
@@ -748,11 +772,18 @@ func (w *World) Follow(a *Animal) {
 	}
 }
 
-// Tell puts a sign over an animal's head.
-func (a *Animal) Tell(sign string) { a.Bubble, a.BubT = sign, 90 }
+// Tell puts a sign over an animal's head; one that is glad hops twice.
+func (a *Animal) Tell(sign string) {
+	a.Bubble, a.BubT = sign, 90
+	if sign == "tim" {
+		a.leap = 28
+	}
+}
 
 // Rest makes an animal take a pose and keep it for a while.
-func (a *Animal) Rest(pose, frames int) { a.way, a.Pose, a.wait = nil, pose, frames }
+func (a *Animal) Rest(pose, frames int) {
+	a.way, a.Pose, a.wait, a.still = nil, pose, frames, frames
+}
 
 // Home puts an animal where it belongs now: a bird on her eggs, a horse in its stable.
 func (w *World) Home(a *Animal) { w.settle(a) }

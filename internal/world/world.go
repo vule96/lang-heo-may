@@ -370,6 +370,7 @@ type World struct {
 	turn   int
 	days   [][]data.Stop     // where everybody goes today
 	push   int               // frames the player has been pushing against somebody
+	Weak   bool              // he can hardly stand, and his dog sees it
 	seats  map[string]string // where people stand at today's feast
 
 	Herd   []*Animal
@@ -771,8 +772,9 @@ func (w *World) walk(a *Actor) {
 	if len(a.path) == 0 {
 		return
 	}
-	if a.Map == w.Me.Map && a.stuck < 40 { // wait a moment for the player to step aside, then squeeze past
-		if x, y := w.Me.X-a.X-DX[a.Dir]*8, w.Me.Y-a.Y-DY[a.Dir]*6; math.Abs(x) < 9 && math.Abs(y) < 7 {
+	if a.Map == w.Me.Map { // wait a moment for the player to step aside, then squeeze past, unless this is the very place to get to
+		on := func(p Pt) bool { return math.Abs(p.X-w.Me.X) < 9 && math.Abs(p.Y-w.Me.Y) < 7 }
+		if on(Pt{a.X + DX[a.Dir]*8, a.Y + DY[a.Dir]*6}) && (a.stuck < 40 || a.next == nil && on(a.path[len(a.path)-1])) {
 			a.stuck++
 			return
 		}

@@ -245,7 +245,11 @@ func (p *play) weigh(g *Game) {
 			g.Note(g.pickText("*"+key), g.A.S("u/b_mo_hoi"))
 		}
 	}
-	p.worn = n
+	p.worn, g.W.Weak = n, n == spent
+	if d := g.S.Pet("cho"); n == spent && t%420 == 200 && d != nil && d.Out && g.W.Of(d).Map == g.W.Me.Map { // his dog whimpers
+		g.Snd.Play("gau_con")
+		g.W.Of(d).Tell("so")
+	}
 	switch {
 	case n == spent && t%240 == 0 || n == weary && t%520 == 0 && p.still > 20:
 		g.Snd.Play("tho")

@@ -20,6 +20,7 @@ type Beast struct {
 	Since   int            `json:",omitempty"` // minute it was let out
 	Ate     bool           `json:",omitempty"` // grass, today
 	Petted  bool           `json:",omitempty"` // today
+	Alone   int            `json:",omitempty"` // days since it was last stroked
 	Brushed bool           `json:",omitempty"`
 	Talked  bool           `json:",omitempty"`
 	Lessons int            `json:",omitempty"` // today
@@ -540,6 +541,9 @@ func (s *State) tend() {
 				s.tell(true, 0, "Đêm qua %s mất rồi. Nó ốm lâu quá mà không có thuốc.", b.Name)
 				continue
 			}
+		}
+		if b.Alone++; b.Petted {
+			b.Alone = 0
 		}
 		b.Petted, b.Brushed, b.Talked, b.Ate, b.Since, b.Lessons = false, false, false, false, 0, 0
 		if b.Kind == "ngua" { // finds its way home by itself

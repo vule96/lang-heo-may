@@ -261,9 +261,9 @@ func (s *shop) Draw(g *Game) {
 	p.Large(fmt.Sprint(s.n), X+34, 312, ink, shd, gfx.Center)
 	left := g.S.Money - q.Cost*s.n
 	p.T("Tổng "+Xu(q.Cost*s.n)+" xu", X+80, 310, ink)
-	c, word := green, "Còn lại "+Xu(left)+" xu"
+	c, word := green, "Còn lại "+Xu(left)
 	if left < 0 {
-		c, word = red, "Thiếu "+Xu(-left)+" xu"
+		c, word = red, "Thiếu "+Xu(-left)
 	}
 	p.T(word, X+80, 324, c)
 	p.Shade(568, 312, 54, 32, night, 76)
