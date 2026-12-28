@@ -1,6 +1,14 @@
 # Làng Heo May
 
-Game nông trại cho Windows. Go + Ebitengine, đóng thành một file .exe, chạy không cần mạng.
+Game nông trại cho Windows, tiếng Việt: thừa hưởng nông trại bỏ hoang, trồng trọt, chăn nuôi, đào mỏ, câu cá, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Go + Ebitengine, đóng thành một file .exe, chạy không cần mạng.
+
+![Màn hình đầu, đua thuyền, thi gà, chó canh đêm, họp làng, cả làng đi ngang qua](docs/gioi-thieu.jpg)
+
+## Tải về
+
+**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (64-bit). Giải nén rồi bấm đúp `Lang Heo May.exe`. App chưa ký số nên lần đầu Windows có thể chặn: bấm "Thêm thông tin" rồi "Vẫn chạy".
+
+Nhờ Claude làm tiếp thì mở thư mục này và bảo nó đọc `CLAUDE.md` trước: file đó ghi những gì đã chốt, cách kiểm tra, các bẫy đã gặp và việc còn lại.
 
 ## Chơi
 
@@ -85,3 +93,11 @@ go run ./cmd/xuong choi ngay=360 seed=2 tho=1 anh=/tmp/loi                chụp
 go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
 go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg)
 ```
+
+## Ra bản mới
+
+Đổi số phiên bản ở `internal/scene/title.go`, rồi đẩy một tag trùng số đó, ví dụ `v1.1`. GitHub Actions tự chạy bài thử, đóng game và đăng ở trang Releases.
+
+## Giấy phép
+
+Mã của dự án theo [MIT](LICENSE). Hình, chữ, nhạc và lời thoại đều tự làm. Thư viện dùng lại (Ebitengine, Oto, purego, hideconsole, Go) giữ giấy phép riêng, toàn văn ở [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).

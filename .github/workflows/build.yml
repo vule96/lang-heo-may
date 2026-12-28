@@ -1,0 +1,39 @@
+# Đẩy lên một tag như v1.1 thì máy của GitHub chạy bài thử, đóng game rồi đăng ở trang Releases.
+# Bấm Run workflow trong tab Actions thì chỉ đóng game, lấy ở mục Artifacts của lượt chạy.
+name: Build app
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write # để đăng bản phát hành
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+      - name: Tag phải khớp số phiên bản trên màn hình đầu
+        if: github.ref_type == 'tag'
+        run: grep -qF "\"bản ${GITHUB_REF_NAME#v}\"" internal/scene/title.go
+      - run: go test -timeout 30m ./internal/...
+      - name: Đóng gói
+        run: |
+          mkdir dist
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "dist/Lang Heo May.exe" ./cmd/heomay
+          cp LICENSE THIRD-PARTY-LICENSES.txt dist/
+          cd dist && zip -9 Lang-Heo-May-Windows.zip "Lang Heo May.exe" LICENSE THIRD-PARTY-LICENSES.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lang-heo-may-windows
+          path: dist/Lang-Heo-May-Windows.zip
+          if-no-files-found: error
+      - name: Đăng bản phát hành
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --title "Làng Heo May ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/Lang-Heo-May-Windows.zip --clobber

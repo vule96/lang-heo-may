@@ -1,0 +1,3 @@
+# Luôn xuống dòng kiểu LF, kể cả khi lấy mã về trên Windows: file trong data/ được nhúng vào game, .sh hỏng nếu bị đổi sang CRLF
+* text=auto eol=lf
+*.gz binary
