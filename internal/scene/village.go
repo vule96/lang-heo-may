@@ -35,6 +35,7 @@ type cast struct {
 	Bare  bool     // without the stands and decorations of today
 	Gone  []string // without these
 	Unlit bool     // their lamps are out
+	Wares []string // on the player's own stand
 }
 
 type piece struct {
@@ -121,7 +122,7 @@ func (g *Game) village(c cast) {
 	g.drawHerd(m, cx, cy, add)
 	g.swarmFX(m, cx, cy, add)
 	if !c.Bare {
-		g.boothFX(m, cx, cy, add)
+		g.boothFX(m, cx, cy, c.Wares, add)
 	}
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"

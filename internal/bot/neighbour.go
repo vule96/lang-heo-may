@@ -15,7 +15,7 @@ func (f *Farmer) neighbour() {
 		return
 	}
 	f.court()
-	if s.Weekday() == 5 {
+	if !f.lamplight() {
 		f.market()
 	}
 	if s.Day%4 == 1 {
@@ -272,14 +272,14 @@ func (f *Farmer) give() {
 	if s.Public != nil {
 		return
 	}
-	for _, p := range g.DB.Publics {
+	for _, p := range s.Works() {
 		if s.Stands(p.ID) {
 			continue
 		}
 		if s.Money < s.Lacks(p, "tien")+9000 || s.Stock("go") < s.Lacks(p, "go") || s.Stock("da") < s.Lacks(p, "da") {
 			return
 		}
-		at := map[string][2]string{"cau": {"xom_nghe", "cau_gay"}, "dinh": {"lang_giua", "nha_khach"}, "ben": {"ben_thuyen", "ra_dao"}}[p.ID]
+		at := map[string][2]string{"cau": {"xom_nghe", "cau_gay"}, "dinh": {"lang_giua", "nha_khach"}, "ben": {"ben_thuyen", "ra_dao"}, "cho": {"lang_giua", "bai_cho"}}[p.ID]
 		if !f.Travel(at[0], at[1]) {
 			return
 		}
@@ -350,24 +350,48 @@ func (f *Farmer) hire() {
 	}
 }
 
-// market sells a morning long over a counter.
+// market looks at what the neighbours have brought, then sells for as long as people come.
 func (f *Farmer) market() {
 	g := f.G
 	s := g.S
-	if !g.W.Market() || s.Clock() > 10*60 || !f.Travel("lang_giua", "sap_minh") {
+	from, to := s.MarketHours()
+	if !g.W.Market() || s.Count["cho_ngay"] == s.Day+1 || s.Clock() > to-120 || !f.Travel("lang_giua", "sap_minh") {
 		return
 	}
-	for i := 0; i < 400 && s.Clock() < 7*60+5; i++ {
+	for i := 0; i < 1200 && s.Clock() < from+5; i++ { // by lamplight he may be hours early
 		f.Wait(30)
+		f.Hush(nil)
 	}
-	f.Press(scene.BOk)
-	f.Hush(func(p []string) int { return 0 })
-	n, had := 0, s.Money
+	if s.Day/7%2 == 0 {
+		f.stands()
+	}
+	if !f.Travel("lang_giua", "sap_minh") {
+		return
+	}
+	for try := 0; try < 3 && s.Count["cho_ngay"] != s.Day+1; try++ { // somebody may step in between
+		f.Press(scene.BOk)
+		f.Hush(func(p []string) int { return 0 })
+		f.Quiet()
+	}
+	if s.Count["cho_ngay"] != s.Day+1 {
+		if g.S.Clock() < to-60 && f.wares() {
+			f.fail("the stand does not open")
+		}
+		return
+	}
+	n, asked, sold := 0, 0, s.Count["ban_cho"]
+	had, worth := s.Money, f.worth()
 	for ; n < 20000 && g.Look().Screen != "play"; n++ {
 		if g.Look().Screen == "talk" {
 			f.Hush(func(p []string) int {
-				if len(p) == 5 {
+				asked++
+				switch {
+				case len(p) == 5: // four prices, or four dishes
 					return 1 + s.Day/7%2
+				case len(p) == 3 && strings.Contains(p[0], "xu ("): // two fair prices
+					return 1
+				case len(p) == 3:
+					return s.Day / 7 % 3
 				}
 				return 0
 			})
@@ -380,8 +404,54 @@ func (f *Farmer) market() {
 	}
 	f.Quiet()
 	f.Hush(nil)
-	if s.Count["cho_ngay"] == s.Day+1 && s.Money == had {
+	if s.Count["ban_cho"] == sold && asked > 5 { // two or three may well find it too dear
 		f.fail("nothing sold on a market day")
+	}
+	f.Stall[0]++
+	f.Stall[1] += s.Money - had
+	f.Stall[2] += worth - f.worth()
+}
+
+// worth is what the bin would pay for all there is in the bag.
+func (f *Farmer) worth() (n int) {
+	for _, b := range f.G.S.Bag {
+		if b.N > 0 {
+			n += b.N * f.G.S.Price(b.ID, b.Q)
+		}
+	}
+	return n
+}
+
+// wares tells whether there is anything in the bag to lay out.
+func (f *Farmer) wares() bool {
+	return slices.ContainsFunc(f.G.S.Bag, func(b sim.Stack) bool {
+		return b.N > 0 && f.G.DB.TradeOf(b.ID) != "" && f.G.S.Price(b.ID, b.Q) >= 20
+	})
+}
+
+// stands goes from one neighbour's stand to the next: a word, then his goods or whatever else he does there.
+func (f *Farmer) stands() {
+	g := f.G
+	for _, b := range slices.Clone(g.W.Booths) {
+		a := g.W.ByID[b.Who]
+		if a == nil || g.W.AtStand(a) == nil || g.S.StandOf(b.Who) == nil || !f.Approach(b.Who) {
+			continue
+		}
+		f.Press(scene.BOk)
+		f.Hush(func(p []string) int { return 0 })
+		if g.Look().Screen != "shop" {
+			continue
+		}
+		if id := g.Look().Picks[0]; g.S.Money > 3000 && g.S.Room(id, 0) > 0 {
+			f.buy(id)
+		}
+		for i := 0; i < 5 && g.Look().Screen == "shop"; i++ {
+			f.Press(scene.BBack)
+		}
+		f.Hush(nil)
+		if g.Look().Screen != "play" {
+			f.fail("the stand of %s does not let him go", b.Who)
+		}
 	}
 }
 

@@ -70,7 +70,11 @@ func (w *World) bazaar(m *Map) {
 		x, y := int(Gate.X), int(Gate.Y)
 		m.Stalls = append(m.Stalls, Stall{Thing{"cong_cho", x - 56, y - 92, false}, Box{x - 47, y - 6, 8, 6}}, Stall{Box: Box{x + 39, y - 6, 8, 6}})
 	}
+	m.Places["cho_cu"] = narrow[3].At // where the market has been from times of old, for a scene
 	for _, b := range plan {
+		if b.Spot == "sap_minh" { // like the others he stands beside his goods, and they come up in front of them
+			m.Places["dung_ban"], m.Places["khach_cho"] = Spot{float64(b.X) - 34, float64(b.Y) + 3, Down}, Spot{float64(b.X) + 15, float64(b.Y) + 17, Up}
+		}
 		if m.Places[b.Spot] = b.At; !open && (b.Mat || !w.S.Widened()) {
 			continue
 		}
@@ -102,8 +106,6 @@ func (w *World) bazaar(m *Map) {
 		}
 		w.Booths = append(w.Booths, b)
 	}
-	own := m.Places["sap_minh"]
-	m.Places["khach_cho"] = Spot{own.X, own.Y + 35, Up}
 	if !open {
 		return
 	}

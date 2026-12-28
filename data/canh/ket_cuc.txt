@@ -128,27 +128,48 @@ noi phi cuoi Tôi mòn mười hai đôi dép! Tôi tự hào!
 noi ong_hao buon Ông biết đếm tiền từ năm chín tuổi…
 cho 40
 noi ong_hao cuoi … Được. Từ nay vùng này có hai người biết làm ăn. Ông đứng thứ hai. Ông nói một lần này thôi đấy!
+neu_hop lang:cho > co_bai
 noi ong_thuan cuoi Chợ phiên sáng thứ Bảy họp bao nhiêu đời nay mà chưa có tên. Làng bàn rồi. Từ nay gọi là chợ {trai}.
+toi_nhan mung
+nhan co_bai
+noi ong_thuan cuoi Bảng ngoài cổng chợ thì cô Lim sơn lại hoài, hàng đổi là tên đổi. Còn cái tên ghi trong sổ làng thì bàn xong rồi: từ nay là chợ {trai}.
+nhan mung
 tieng vo_tay
 vui_ca_lang
 cho 60
 toi
-canh lang_giua sap_minh+0,1
+neu_hop lang:cho > bai_moi
+canh lang_giua cho_cu+0,1
 don_san
 gio 730
-vat sap_rau sap_minh+-5,1
-vat sap_banh sap_minh+0,1
-vat sap_ca sap_minh+5,1
-vat p/ghe sap_minh+2,1.4
-ta sap_minh+-1.6,3 len
-dat mo_ sap_minh+3.4,3.6 trai
-dat ba_dong sap_minh+0.4,2.8 trai
-dat co_sim sap_minh+5,0.4 xuong
-dat co_que sap_minh+-5,0.4 xuong
-dat cua sap_minh+1.8,4.8 len
-dat ong_hao sap_minh+-4.4,3.6 phai
-dat nhep sap_minh+-3,5 len
-dat phi sap_minh+7.4,3 trai
+vat sap_rau cho_cu+-5,1
+vat sap_banh cho_cu+0,1
+vat sap_ca cho_cu+5,1
+vat p/ghe cho_cu+2,1.4
+ta cho_cu+-1.6,3 len
+dat mo_ cho_cu+3.4,3.6 trai
+dat ba_dong cho_cu+0.4,2.8 trai
+dat co_sim cho_cu+-2.1,1.2 xuong
+dat co_que cho_cu+-7.1,1.2 xuong
+dat cua cho_cu+1.8,4.8 len
+dat ong_hao cho_cu+-4.4,3.6 phai
+dat nhep cho_cu+-3,5 len
+dat phi cho_cu+7.4,3 trai
+toi_nhan hop
+nhan bai_moi
+canh lang_giua sap_minh+1,1
+gio 730
+vat p/ghe sap_minh+2.6,1.2
+ta dung_ban phai
+dat mo_ sap_minh+4.6,3 trai
+dat ba_dong sap_minh+.6,2.4 phai
+dat co_sim sap_minh+8.2,1 trai
+dat co_que sap_minh+-7.4,1 phai
+dat cua sap_minh+3,3.8 len
+dat ong_hao sap_minh+-4.6,2.6 phai
+dat nhep sap_minh+-2.6,3.6 len
+dat phi sap_minh+7,2.8 trai
+nhan hop
 sang
 cho 30
 noi mo_ cuoi CHỢ {trai} HỌP RỒI BÀ CON ƠI!

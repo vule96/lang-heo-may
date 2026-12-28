@@ -103,7 +103,7 @@ func (g *Game) Peek(what string) {
 	case "assembly":
 		g.assembly("hop_lang", func() {})
 	case "market":
-		q := g.W.Maps["lang_giua"].Places["sap_minh"]
+		q := g.W.Maps["lang_giua"].Places["dung_ban"]
 		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", q.X, q.Y
 		g.Push(newStall(g))
 	case "race": // race:2 = he rides in the third lane, race:-1 = he watches

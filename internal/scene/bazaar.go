@@ -540,8 +540,8 @@ func (g *Game) evening() bool {
 
 // ---------------------------------------------------------------- pictures
 
-// boothFX lays the goods on the stands, and paints the name on the board over the gate.
-func (g *Game) boothFX(m *world.Map, cx, cy int, add func(int, func())) {
+// boothFX lays the goods on the stands, own on that of the player, and paints the name on the board over the gate.
+func (g *Game) boothFX(m *world.Map, cx, cy int, own []string, add func(int, func())) {
 	if m.ID != "lang_giua" {
 		return
 	}
@@ -549,11 +549,14 @@ func (g *Game) boothFX(m *world.Map, cx, cy int, add func(int, func())) {
 	for i := range g.W.Booths {
 		b := &g.W.Booths[i]
 		p := g.W.ByID[b.Who]
-		if b.Who == "" || p == nil || g.W.AtStand(p) == nil {
+		mine := b.Spot == "sap_minh"
+		if !mine && (p == nil || g.W.AtStand(p) == nil) {
 			continue
 		}
 		var l []string
-		if t := s.StandOf(b.Who); t != nil && t.Job == "" {
+		if t := s.StandOf(b.Who); mine {
+			l = own
+		} else if t != nil && t.Job == "" {
 			l = s.Wares(t)
 		} else if t != nil {
 			l = map[string][]string{"thu": {"thu", "thu", "thu"}, "toc": {"keo_xen"}, "ve": {"tranh_hoa", "giay_khen"}}[t.Job]

@@ -573,6 +573,7 @@ func play(db *data.DB, art *scene.Art, args []string) {
 	for _, q := range db.Leaves {
 		fmt.Printf(" %s %d/%d", q.ID, g.S.Filled(q), q.Goal)
 	}
+	fmt.Printf("\n  own stand: %d market days, %d coins for goods worth %d; the market leans to %q", f.Stall[0], f.Stall[1], f.Stall[2], g.S.Lean())
 	fmt.Printf("\n  market %d, dug %d, broke %d, ate %d\n", g.S.Count["ban_cho"], g.S.Count["dao"], g.S.Count["dap"], g.S.Count["eat"])
 	for _, e := range g.S.Diary {
 		fmt.Printf("  day %d %s: %s\n", e.Day, e.ID, e.Text)

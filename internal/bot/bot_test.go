@@ -310,9 +310,9 @@ func TestNeighbour(t *testing.T) {
 	}
 	g.W.Morning()
 	for range 100 {
-		for i := range s.Chest { // the wood pile never ends
-			if b := &s.Chest[i]; b.ID == "go" || b.ID == "da" {
-				b.N = 99
+		for _, id := range []string{"go", "da"} { // the wood pile never ends
+			if n := s.Stock(id); n < 800 {
+				s.Store(s.Chest, id, 800-n, 0)
 			}
 		}
 		f.Day()

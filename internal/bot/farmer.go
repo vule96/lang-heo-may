@@ -19,6 +19,7 @@ type Farmer struct {
 	Worker   bool           // also mines, fishes, forages, cooks and builds
 	Breeder  bool           // his animals have young
 	Girl     string         // whom he courts; "" = nobody
+	Stall    [3]int         // mornings at the market, coins taken there, and what the bin would have paid
 }
 
 func NewFarmer(b *Bot, beds int) *Farmer {
@@ -61,7 +62,9 @@ func (f *Farmer) Day() {
 	if f.Worker && g.S.Clock() < 15*60 {
 		f.labour()
 		f.Travel("nong_trai", "")
-		f.ship()
+		if !f.lamplight() {
+			f.ship()
+		}
 	}
 	if g.S.Clock() < 15*60 {
 		f.town()
@@ -78,13 +81,26 @@ func (f *Farmer) Day() {
 	} else if g.S.Clock() < 20*60 {
 		f.clear(25)
 	}
-	f.ship()
+	if !f.lamplight() {
+		f.ship()
+	}
 	if f.Worker {
 		f.bell(false)
 		f.feast()
 		f.dusk()
+		if f.lamplight() {
+			f.market()
+			f.Travel("nong_trai", "")
+			f.ship()
+		}
 	}
 	f.sleep()
+}
+
+// lamplight tells whether tonight's market comes first: then the day's goods stay in the bag.
+func (f *Farmer) lamplight() bool {
+	from, _ := f.G.S.MarketHours()
+	return f.Worker && f.G.W.Market() && from > 12*60
 }
 
 func (f *Farmer) harvest() {

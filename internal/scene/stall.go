@@ -137,7 +137,7 @@ func (g *Game) market() {
 			}
 			s.Count[map[bool]string{false: "cho_ngay", true: "cho_dem_ngay"}[late]] = s.Day + 1
 			g.Fade(func() {
-				q := g.W.Maps["lang_giua"].Places["sap_minh"]
+				q := g.W.Maps["lang_giua"].Places["dung_ban"]
 				g.W.Me.X, g.W.Me.Y, g.W.Me.Dir = q.X, q.Y, world.Down
 				st := newStall(g)
 				g.Push(st)
@@ -551,9 +551,16 @@ func (q *stall) close(g *Game) {
 }
 
 func (q *stall) Draw(g *Game) {
-	me := g.W.Me
-	me.Go, me.Dir = false, world.Down
-	c := cast{Map: "lang_giua", X: me.X, Y: me.Y + 24, Folk: g.W.Here("lang_giua"), Me: &me, Clock: -1}
+	me, post := g.W.Me, g.W.Maps["lang_giua"].Places["khach_cho"]
+	if me.Go, me.Dir = false, world.Down; q.stage == 1 {
+		me.Dir = world.Right
+	}
+	c := cast{Map: "lang_giua", X: post.X - 15, Y: post.Y - 2, Folk: g.W.Here("lang_giua"), Me: &me, Clock: -1}
+	for _, st := range q.shown {
+		if g.S.Has(st.ID) > 0 && len(c.Wares) < 4 && !slices.Contains(c.Wares, st.ID) {
+			c.Wares = append(c.Wares, st.ID)
+		}
+	}
 	if q.buyer != nil {
 		c.Folk = append(slices.DeleteFunc(slices.Clone(c.Folk), func(a *world.Actor) bool { return a.P == q.buyer.P }), q.buyer)
 		if q.buyer.BubT > 0 {
@@ -561,13 +568,6 @@ func (q *stall) Draw(g *Game) {
 		}
 	}
 	g.village(c)
-	x, y := int(me.X-g.cam[0]), int(me.Y-g.cam[1])
-	for i, st := range q.shown[:min(4, len(q.shown))] { // on the counter
-		if g.S.Has(st.ID) > 0 {
-			ic := g.A.Item(g.itemOf(st))
-			g.View.Draw(ic, x-28+i*13, y-22)
-		}
-	}
 	if q.air.Knob("suong", 0) > 0 {
 		g.View.Shade(0, 0, g.View.W, g.View.H, gfx.RGB(0xf0f4f8), 168)
 	}

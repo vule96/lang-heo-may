@@ -3,7 +3,7 @@
 @cho_chat
 canh lang_giua sap_minh+0,1.8
 gio 1130
-ta sap_minh+0,.2 xuong
+ta dung_ban xuong
 dat co_vung sap_minh+1.2,2.6 len
 dat thien sap_minh+2.7,3 len
 dat phi sap_minh+4.2,2.7 len
