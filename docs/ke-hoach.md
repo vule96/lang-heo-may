@@ -166,16 +166,30 @@ Sáu câu:
 
 ### 4. Ghe buôn từ nhiều miền
 
-- **Bây giờ:** thuyền trưởng Sóng ghé bến mỗi mùa ba đợt (từ ngày 5, 15, 25) nhưng chưa bán gì, chỉ nói chuyện, đặt hàng và bắn pháo hoa ngày hội. Lái buôn Xa tới mỗi Chủ nhật.
-- **Mở rộng:**
-  - **Nhiều miền,** không dừng ở biển và núi. Mỗi miền một người, một giọng, một kiểu làm ăn, một thứ hàng riêng.
-  - **Gửi hàng đi rồi chờ hồi âm:** gửi một món theo ghe, vài tuần sau có thứ quay về. Có khi là tiền, có khi là thư, một công thức, một hạt giống lạ, một người đi tìm chỗ đã làm ra món ấy.
-  - **Nơi xa hiện dần qua thư và lời kể,** mình không tới nhưng biết nó thế nào, và chuyện ở đó đi tiếp theo thứ mình gửi.
-  - **Ghe không đều như đồng hồ:** có chuyến trễ, có chuyến chở nhầm, có người theo ghe xuống rồi ở lại hết mùa.
-- **Dẫn dắt (đề xuất):** chỉ có sau khi góp dựng Bến tàu lớn. Ông Chài kể có ghe lạ hỏi đường ngoài cửa sông. Lần đầu ghe chỉ ghé xin nước, thấy bến sâu mới hẹn chuyến sau. Đường núi thì lái buôn Xa dắt về.
-- **Dùng lại:** `data/cua_hang.json`, độ thân, `data/lich.txt`, máy hẹn ngày của chuyện bất ngờ (`sau`, `hen`).
-- **Phải làm mới:** các nhân vật (mặt mũi không giống ai), hình ghe, món riêng từng miền, luật hồi âm.
-- **Coi chừng:** món gửi đi phải luôn có hồi âm, để người chơi không thấy mất trắng.
+**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao.** Đang làm.
+
+Trước bản này: thuyền trưởng Sóng ghé bến mỗi mùa ba đợt nhưng không bán gì, lái buôn Xa tới mỗi Chủ nhật. Góp xong Bến tàu lớn thì ngoài chuyến đò ra đảo, bến vẫn vắng.
+
+- **Mỗi miền một kiểu làm ăn,** không chỉ khác món hàng. Đợt đầu năm miền: ba miền theo ghe, một miền treo hàng ven đường núi, một con tàu nói thứ tiếng không ai hiểu. Có nơi không lấy tiền, có nơi phải nhìn cách treo hàng mới biết bán gì, có nơi đấu giá thứ chưa ai được mở ra xem, có nơi bán mà không có người bán. Kiểu nào cũng có cách làm giỏi dần lên.
+- **Gửi một món theo ghe rồi chờ hồi âm.** Mỗi chuyến gửi được một món. Vài tuần sau có thư về, lúc nào cũng có thứ gì kèm theo, tính ra không bao giờ thua giá món đã gửi. Nơi nhận khác nhau thì cùng một món nhận được hồi âm khác nhau.
+- **Nơi xa có chuyện của nó.** Mình không tới được, chỉ biết qua thư và lời người theo ghe. Thứ mình gửi, câu mình trả lời đẩy chuyện ở đó đi tiếp. Chuyện miền này có chỗ dính với miền kia, ghép lại được hay không là do mình để ý.
+- **Chuyện của mình cũng đi xa.** Người theo ghe nghe chuyện ở nông trại rồi kể lại ở nơi khác. Tới lúc nó quay về bến thì đã thành chuyện khác hẳn.
+- **Ghe không đều như đồng hồ:** hẹn mùng chín có khi mười một mới tới, có chuyến kẹt gió ở lại, có chuyến chở nhầm hàng của miền khác, có hôm hai ghe đụng nhau ở bến.
+- **Có người theo ghe xuống rồi ở lại hết mùa,** mỗi người vì một chuyện của mình.
+- **Dính với chợ:** ghe tới trúng thứ Bảy thì người buôn ra chợ bày sạp.
+
+Sáu câu:
+
+1. Làng có bến, có chợ thì có ghe thương hồ ghé, có người treo hàng trên cây sào, có cái kệ ven đèo bỏ tiền vào ống tre. Chuyện có thật ở nhiều vùng.
+2. Ông Chài thấy ánh đèn ghe lạ ngoài cửa sông, vì bến mới đủ sâu. Miền sau tìm tới vì nghe miền trước kể, hay vì một lá thư cũ của ông nội. Đường núi thì lái buôn Xa mách.
+3. Ghe đầu tiên chỉ ghé xin nước, đo thử bến rồi hẹn. Về sau hai hôm trước khi ghe tới, bảng tin và người ở bến đã nói.
+4. Không ra bến thì ghe vẫn tới rồi đi. Không gửi gì cũng không sao.
+5. Người ở lại thành người làng một mùa; thứ mang từ xa về nằm lại trong vườn, trong nhà, ngoài bãi; người làng và cả người dưng nhắc lại.
+6. Dùng lại cửa hàng, thư buổi sáng, bảng tin, cách viết cảnh, sổ ghi chuyện. Không thêm bảng mới.
+
+**Chỗ ở:** `data/ghe/*.txt`, `sim/voyage.go`, `scene/voyage.go`. Thêm một miền là thêm một đoạn trong `mien.txt` và một người; thêm một lá hồi âm là thêm vài dòng.
+**Chừa chỗ nối:** làng nghề, học nghề (bản 2.0); người đi xa gửi thư về; mùa nước nổi (bản 3.0) thì ghe vào tận đầu làng.
+**Coi chừng:** hồi âm không được thành máy in tiền; mỗi miền mở ra cách nhau ít nhất một mùa trăng để khỏi dồn. Chuyện của từng miền giữ kín, không kể trong chat hay lời giới thiệu.
 
 ### Bốn ý nuôi nhau
 

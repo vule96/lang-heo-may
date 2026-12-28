@@ -50,7 +50,7 @@ func (f *film) meet(id string, n int) {
 func feasts(f *film) {
 	g := f.G
 	s := neighbourly(f)
-	game := func(id, words string, out, in int) {
+	game := func(id, words string, x, y, out, in int) {
 		f.Cut()
 		g.Peek("contest:" + id)
 		play := func(n int) {
@@ -61,9 +61,7 @@ func feasts(f *film) {
 		}
 		play(out)
 		f.Roll()
-		if words != "" {
-			f.Hang(320, 334, words)
-		}
+		f.Hang(x, y, words)
 		f.only(in, func() { play(in) })
 	}
 	come := func(q *data.Feast, clock, talks int) { // walks in, and hears who opens it
@@ -88,10 +86,10 @@ func feasts(f *film) {
 	f.Wait(220)
 	s.Day = day
 	come(q, 830, 2)
-	game(q.ID, "Từ năm hai, mỗi năm một đề", 200, 330)
+	game(q.ID, "Từ năm hai, mỗi năm một đề", 170, 36, 200, 330)
 	q = s.Hold("hoi_boi.nguoc", "", "", false)
 	come(q, 930, 1)
-	game(q.ID, "Đổi đề là đổi luật chơi", 260, 330)
+	game(q.ID, "Đổi đề là đổi luật chơi", 130, 82, 260, 330)
 	q = s.Hold("nam_moi", "chu_chop", "", false)
 	f.Cut()
 	s.Count["hoi:"+q.ID] = s.Day + 1
@@ -106,9 +104,9 @@ func feasts(f *film) {
 	f.Wait(60)
 	s.Fairs["xuong_dong"] = &sim.Fair{Day: day, Rank: 1, Came: 500}
 	q = s.Hold("xuong_dong", "", "", false)
-	come(q, 830, 1)
-	f.Label("Năm sau người ta còn nhắc")
-	f.watch(1)
+	come(q, 830, 0)
+	f.Hang(490, 150, "Năm sau người ta còn nhắc")
+	f.watch(2)
 	f.Wait(40)
 }
 

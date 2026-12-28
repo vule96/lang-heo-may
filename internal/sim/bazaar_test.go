@@ -16,7 +16,7 @@ func TestMarketsOfTenYears(t *testing.T) {
 		for _, p := range s.db.Folk {
 			s.Rel(p.ID).Met = !p.Guest
 		}
-		last, names := map[string]int{}, map[string]bool{}
+		last, names, late := map[string]int{}, map[string]bool{}, 0
 		for s.Day < 10*YearDays {
 			switch s.Day {
 			case 90:
@@ -76,7 +76,17 @@ func TestMarketsOfTenYears(t *testing.T) {
 					names[q.ID] = true
 				}
 			}
+			if s.Min = NightFrom; s.Late() { // two in five stay up for it
+				late++
+				if seed%5 < 2 {
+					s.Count["quen_xong:ong_khuya"] = s.Day + 1
+				}
+			}
+			s.Min = Morning
 			s.Sleep(false)
+		}
+		if late == 0 || seed%5 < 2 && late > 1 || late > 9 {
+			t.Errorf("seed %d: they have come %d times", seed, late)
 		}
 		if len(names) < 7 {
 			t.Errorf("seed %d: only %d names over the gate: %v", seed, len(names), names)
@@ -91,8 +101,6 @@ func TestMarketsOfTenYears(t *testing.T) {
 	for _, a := range db.Airs {
 		if n := seen["phien:"+a.ID]; n == 0 {
 			t.Errorf("no market is ever %s", a.ID)
-		} else if a.Knob("khuya", 0) > 0 && n > 5 {
-			t.Errorf("%s comes more than once in a game", a.ID)
 		}
 	}
 	for _, q := range db.Stands {
