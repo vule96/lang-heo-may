@@ -320,6 +320,7 @@ func (s *State) reap(t *Tile) (st Stack, ok bool) {
 		st = Stack{t.Crop, 3, s.quality(t)}
 		t.Ripe = false
 		s.Count["pick"] += st.N
+		s.Count["gat:"+st.ID] += st.N
 		return st, true
 	}
 	c := s.db.Crops[t.Crop]
@@ -328,6 +329,7 @@ func (s *State) reap(t *Tile) (st Stack, ok bool) {
 	}
 	st = Stack{t.Crop, 1, s.quality(t)}
 	s.Count["pick"]++
+	s.Count["gat:"+st.ID]++
 	if c.Again > 0 {
 		t.Ripe, t.Age = false, c.Days-c.Again
 	} else {
@@ -339,6 +341,9 @@ func (s *State) reap(t *Tile) (st Stack, ok bool) {
 // quality rises with compost and with never missing a watering.
 func (s *State) quality(t *Tile) int {
 	p := int(t.Fert) * 22
+	if s.boon("cay") {
+		p += 14
+	}
 	if t.Age > 0 {
 		p += 25 * min(t.Care, t.Age) / t.Age
 	}

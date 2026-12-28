@@ -39,6 +39,7 @@ func (f *Farmer) Day() {
 	}
 	f.Travel("nong_trai", "")
 	f.Hush(nil)
+	f.claim()
 	f.spouse()
 	f.harvest()
 	f.water()

@@ -146,7 +146,10 @@ func (d *DB) story() error {
 	if err := d.feasts(); err != nil {
 		return err
 	}
-	return d.omens()
+	if err := d.omens(); err != nil {
+		return err
+	}
+	return d.meet()
 }
 
 func (d *DB) favours() error {

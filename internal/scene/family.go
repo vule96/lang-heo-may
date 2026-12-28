@@ -106,6 +106,10 @@ func (g *Game) daybreak(l []string) {
 		o := g.DB.Omen[arg]
 		s.Begin(o)
 		g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }); next() })
+	case "ghe_tham":
+		g.CutWith(what, g.advice(), next)
+	case "hop_lang_muon":
+		g.assembly(what, next)
 	case "lo_hen":
 		p := g.DB.People[arg]
 		g.Say(p, "buon", g.dateText(p, "nho"), next)

@@ -5,6 +5,7 @@ import (
 	"heomay/internal/scene"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"slices"
 )
 
 // feast spends a great day with the village: he joins in whatever there is, meets the girl he has asked, talks to a few.
@@ -12,7 +13,7 @@ func (f *Farmer) feast() {
 	g := f.G
 	s := g.S
 	q := s.Feast()
-	if q == nil || s.Count["hoi:"+q.ID] == s.Day+1 && (s.Played(q) || q.Game == "") || s.Clock() > q.To-70 || s.Clock() < q.From-100 || s.Tired > 60 {
+	if q == nil || s.Count["hoi:"+q.ID] == s.Day+1 && (s.Played(q) || q.Game == "") || s.Clock() > q.To-70 || s.Clock() < q.From-100 || s.Tired > 60 && !s.Meets() {
 		return
 	}
 	f.pack(q)
@@ -58,6 +59,30 @@ func (f *Farmer) feast() {
 			f.fail("no bell at midnight")
 		}
 	}
+}
+
+// claim opens the book of finds whenever one of its pages has a present to give.
+func (f *Farmer) claim() {
+	g := f.G
+	due := func(l *data.Leaf) bool { return g.S.Due(l) > 0 }
+	if !slices.ContainsFunc(g.DB.Leaves, due) {
+		return
+	}
+	f.Press(scene.BFolk)
+	f.Press(scene.BPrev)
+	f.Press(scene.BPrev)
+	for i := 0; i < 30 && slices.ContainsFunc(g.DB.Leaves, due); i++ {
+		q := g.Look()
+		if q.Screen != "album" {
+			f.fail("the book of finds does not open")
+			return
+		}
+		f.Press(map[bool]scene.Btn{true: scene.BOk, false: scene.BRight}[q.Picks[q.Cur] != ""])
+	}
+	if slices.ContainsFunc(g.DB.Leaves, due) {
+		f.fail("a page of the book keeps its present")
+	}
+	f.Press(scene.BBack)
 }
 
 // pack puts into the bag what the contest of the day asks for.

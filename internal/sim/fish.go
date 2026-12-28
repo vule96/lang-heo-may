@@ -22,6 +22,9 @@ func (s *State) Bite(place string, far int) Catch {
 		far = min(3, far+1)
 	}
 	junk := 16 - 2*tier - far
+	if s.boon("ca") {
+		junk /= 3
+	}
 	if r.IntN(100) < junk {
 		l := []string{"rong_reu", "rong_reu", "giay_cu", "vo_so"}
 		if place != "bien" {

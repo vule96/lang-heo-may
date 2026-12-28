@@ -26,6 +26,7 @@ type cast struct {
 	Look  int // what the player wears
 	Rise  int // the picture is moved up by this much, out from under the speech board
 	Props []prop
+	Bare  bool // without the stands and decorations of today
 }
 
 type piece struct {
@@ -98,6 +99,9 @@ func (g *Game) village(c cast) {
 	things := m.Things
 	things = append(things[:len(things):len(things)], g.roomThings(m)...)
 	for _, q := range m.Stalls {
+		if c.Bare {
+			break
+		}
 		if q.Name != "" {
 			things = append(things, q.Thing)
 		}
@@ -270,6 +274,9 @@ func (g *Game) village(c cast) {
 				}
 			}
 			for _, t := range m.Stalls { // the lanterns and fires of a feast
+				if c.Bare {
+					break
+				}
 				if q := glow[t.Name]; q[0] > 0 {
 					pic := g.DB.Pics["v/"+t.Name]
 					if pic[2] == 0 {

@@ -21,6 +21,14 @@ func (g *Game) festive() bool {
 	if f == nil || g.W.Me.Map != f.Map || s.Count["hoi:"+f.ID] == s.Day+1 {
 		return false
 	}
+	if f.ID == "giao_thua" && s.Meets() { // first the village sits down in the hall
+		g.Snd.Play("trong_hoi")
+		g.assembly(map[bool]string{true: "hop_lang", false: "hop_lang_lai"}[s.Count["hop_lang"] == 0], func() {
+			s.Min = max(s.Min, 19*60+30)
+			g.Fade(func() { g.W.Shift() })
+		})
+		return true
+	}
 	s.Count["hoi:"+f.ID] = s.Day + 1
 	s.Count["di_hoi"]++
 	g.W.Shift() // whoever was still on his way is here now

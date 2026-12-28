@@ -1,0 +1,9 @@
+# Bảy trang của sổ sưu tầm: mã | tên | hình | quà nửa trang | quà đủ trang | tài lẻ có được khi đủ trang
+# Tài lẻ là cờ loc:<mã>, dùng ở internal/sim.
+cay | Cây trồng | i/bi_do | tien:1500 phan_u:20 | tien:5000 hat_hoa_lam:4 | Mát tay: nông sản hái lên đẹp hơn.
+ca | Cá | i/ca_thu | tien:1500 cam_ca:30 | tien:5000 ngoc_trai:4 | Quen nước: ít câu phải rong rêu hơn hẳn.
+khoang | Khoáng sản | i/kim_cuong | tien:1500 quang_vang:5 | tien:5000 huyen_thiet:4 | Mắt đá: đập đá thỉnh thoảng được gấp đôi.
+mon | Món ăn | i/ca_kho | tien:1500 gia_vi:20 | tien:5000 sam_vien:2 | Khéo tay: món tự nấu ăn vào khỏe thêm một phần tư.
+con_trung | Côn trùng | i/buom_phuong | tien:1500 mat_ong:5 | tien:5000 da_trang:1 | Có tiếng: người ta trả gấp đôi cho côn trùng của mình.
+hai_luom | Đồ hái lượm | i/nam_do | tien:1500 thuoc_bo:3 | tien:5000 linh_chi:3 | Quen rừng: sáng nào cũng có thêm đồ để nhặt.
+chuyen | Chuyện đã gặp | i/ban_do_cu | tien:1500 ruou_nep:2 | tien:5000 da_sao:1 | Người có chuyện để kể: chuyện trò với ai cũng mau thân hơn.

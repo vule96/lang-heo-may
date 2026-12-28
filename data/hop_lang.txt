@@ -1,0 +1,73 @@
+# Buổi họp làng tối cuối đông năm thứ ba (từ năm thứ tư, cuối năm nào làng cũng họp lại).
+#
+#   @mã | tên | hình | người nói          một trong tám mặt được chấm, mỗi mặt 0 tới 100 (cách tính: internal/sim/verdict.go)
+#   khen: / khuyen: ...                   lời ông Thuận khi ghé thăm cuối năm thứ nhất, thứ hai; "khuyen" còn hiện trong sổ
+#   0: / 35: / 75: ~tâm_trạng lời         điều người ấy nói ở đình khi điểm từ mức đó trở lên
+#
+#   !mã | tên | hình | khi nào | gợi ý    một trong chín kết cục; cảnh ket_<mã> nằm ở data/canh/ket_cuc.txt
+
+@ruong | Ruộng vườn | i/cai_thao | bac_nho
+khen: Ruộng cháu xanh tới tận bờ rào. Ông đứng ngó mà quên cả đường về.
+khuyen: Trồng thêm nhiều loại cây khác nhau. Mùa nào cũng có cái để hái.
+0: ~buon Bác đi ngang ruộng cháu, thấy cỏ nhiều hơn rau. Bác không dám nói, sợ cháu buồn.
+35: Ruộng cháu xanh rồi. Còn thưa. Nhưng xanh.
+75: ~cuoi Bác trồng cây bốn chục năm, giờ bác qua ruộng cháu học lỏm. Ở đây không ai nghe nhé!
+
+@tien | Tiền gửi bán | i/xu | chu_tram
+khen: Chiều nào xe của Bưởi đi ngang cũng kêu cót két vì nặng. Nghe sướng tai lắm.
+khuyen: Gửi bán đều tay hơn. Đồ chế biến với đồ đẹp thì được giá.
+0: Theo sổ bưu trạm, {may_nam} nay cháu gửi… chú đếm được trên đầu ngón tay. Có ba bản, bản nào cũng ít.
+35: Hàng đều, giấy tờ đủ. Chú cho là đạt.
+75: ~cuoi Xe bưu trạm phải thay trục hai lần vì hàng nhà cháu! Chú làm đơn xin thêm được một con ngựa!
+
+@vat | Vật nuôi | a/bo_con.vang.trai0 | ong_nghe
+khen: Đàn vật nhà cháu nghe tiếng chân là chạy ra. Vật nó không biết nói dối.
+khuyen: Nuôi thêm vài con, vuốt ve, chải lông mỗi ngày cho chúng nó quen hơi.
+0: ~buon Chuồng nhà cháu… vắng. Chuồng vắng thì sáng ra không có ai gọi mình dậy.
+35: Đàn vật nhà cháu… béo. Béo là được rồi.
+75: ~cuoi Con nào thấy cháu cũng chạy ra. Ông nhìn mắt chúng là ông biết… biết hết.
+
+@tinh | Tình làng | u/tim | mo_
+khen: Ông đi từ đầu làng tới cuối làng, nhà nào cũng hỏi thăm cháu. Đi mất cả buổi.
+khuyen: Ghé nhà này nhà kia nói một câu, mang cho họ món họ thích.
+0: ~buon Chị nhắc tên em, nhiều người còn hỏi lại chị: ai cơ?
+35: Ra đường ai cũng chào em. Chào xong còn đứng lại nói thêm một câu. Vậy là quen rồi đó.
+75: ~cuoi TIN NÓNG: ĐI ĐÂU CŨNG NGHE NHẮC TÊN {ten}! … Chị xin lỗi bà con. Chị vui quá.
+
+@nha | Gia đình | u/n_nha | ba_dong
+khen: Chiều qua ông đi ngang, thấy nhà cháu có khói bếp. Cái nhà ấy bỏ không mấy năm, giờ mới lại có khói.
+khuyen: Nới cái nhà cho rộng, rồi tính chuyện có người ở cùng.
+0: ~buon Nhà thì nhỏ, bếp thì nguội, đi về có một mình. Bà nhìn mà xót.
+35: Nhà cửa ra dáng rồi đó con. Giờ thiếu mỗi tiếng người cằn nhằn thôi.
+75: ~cuoi Chiều nào đi ngang cũng nghe trong nhà có tiếng cười. Ông Lành mà nghe được chắc ngồi dậy luôn!
+
+@hoi | Lễ hội | u/i_banhchung | ong_roi
+khen: Hội nào cũng thấy cháu. Có người chơi hết mình thì hội mới ra hội.
+khuyen: Hội làng thì gác cuốc mà đi. Thua cũng được, đông mới vui.
+0: ~buon Hội nào cũng chừa cho cháu một chỗ. Chỗ ấy… thường trống. Trống đánh nghe cũng hụt.
+35: Có hội là có mặt cháu. Thua nhiều hơn thắng, mà vỗ tay to nhất.
+75: ~cuoi Giải thưởng của làng giờ nằm gần hết bên nhà cháu! Sang năm phải mua thêm cờ!
+
+@suu_tam | Sưu tầm | i/buom_phuong | thay_nghien
+khen: Thầy Nghiên khoe với ông cuốn sổ sưu tầm của cháu suốt buổi trà. Trà nguội hết.
+khuyen: Câu cá, bắt côn trùng, xuống mỏ, nấu món mới, nhặt đồ lạ.
+0: Cuốn sổ sưu tầm ấy, trang còn trắng lắm con. Giấy trắng cũng đẹp, nhưng thầy thích giấy có chữ.
+35: Đã đầy được một nửa. Học trò của thầy tranh nhau mượn xem.
+75: ~cuoi Có những con cá trong sổ của trò mà thầy mới thấy trong sách. Có con, sách còn vẽ sai.
+
+@gop | Góp công | i/go | chu_xoan
+khen: Việc chung của làng có tay cháu. Người ta nhớ lâu lắm, dù người ta không nói.
+khuyen: Xem bảng tin giúp người ta. Cầu, đình, bến tàu đang chờ gỗ, chờ đá.
+0: Cầu gãy vẫn gãy. Làng chưa trách ai. Chú chỉ nói vậy.
+35: Có việc chung là có tay cháu. Chú có đếm.
+75: ~cuoi Cầu, đình, bến tàu. Chú chỉ là người đóng đinh thôi. Đinh với gỗ là của cháu.
+
+!nguoi_cua_lang | Người của làng | u/n_dinh | Cả tám mặt đều tốt | Đừng để mặt nào thua xa mặt nào.
+!vua_cho | Vua chợ | i/xu | Gửi bán nhiều nhất vùng | Chiều nào cũng có hàng trong thùng.
+!mai_nha | Mái nhà đông vui | u/n_nha | Có vợ có con, vật nuôi thân thiết | Nhà rộng, bếp ấm, chuồng đông.
+!ban_cua_lang | Bạn của cả làng | u/tim | Thân với hơn bốn mươi người | Mỗi người từ năm tim trở lên.
+!tay_san | Tay săn của lạ | i/buom_phuong | Sổ sưu tầm gần đầy | Bảy trang, trang nào cũng phải dày.
+!dung_lai | Người dựng lại làng | i/go | Sửa xong mọi công trình chung | Cầu, đình, bến tàu, và việc trên bảng tin.
+!giu_suoi | Người giữ suối | i/chuong_bac | Nàng Nguồn và nhóm tí hon quý mến | Trong rừng cũng có người chấm điểm.
+!them_nam | Thêm một năm | u/nang | Chưa đạt, làng gia hạn | Làng này không vội.
+!chia_tay | Đành chia tay | i/la_dong | Bỏ bê hoàn toàn | Ruộng vẫn ở đó.

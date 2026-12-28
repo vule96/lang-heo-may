@@ -5,6 +5,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -14,6 +15,7 @@ import (
 //	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
 //	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
+//	album:2 (the third leaf)  album:2:5 (a thing on it)  years  finale:vua_cho  assembly
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -55,9 +57,16 @@ func (g *Game) Peek(what string) {
 	case "talk":
 		a := strings.SplitN(arg, ":", 3)
 		g.Say(g.DB.People[a[0]], a[1], a[2], nil)
-	case "cut": // cut:dam_cuoi:man:phi
+	case "cut": // cut:dam_cuoi:man:phi, cut:ket_vua_cho:man: (an ending is told in the hall)
 		a := append(strings.Split(arg, ":"), "", "")
-		g.CutWith(a[0], map[string]string{"em": a[1], "re": a[2]}, nil)
+		v := g.advice()
+		v["em"], v["re"], v["ket"], v["may_nam"] = a[1], a[2], "them_nam", "ba năm"
+		if end, ok := strings.CutPrefix(a[0], "ket_"); ok {
+			l := g.DB.Cuts["hop_lang"]
+			a[0], v["ket"] = "@"+a[0], end
+			g.DB.Cuts[a[0]] = append(slices.Clone(l[:slices.Index(l, "sang")+1]), "chen ket_$ket")
+		}
+		g.CutWith(a[0], v, nil)
 	case "notices":
 		g.Push(&notices{})
 	case "giving":
@@ -66,6 +75,23 @@ func (g *Game) Peek(what string) {
 		g.Push(&household{})
 	case "promises":
 		g.Push(&promises{})
+	case "album":
+		q := &album{top: true}
+		leaf, cur, one := strings.Cut(arg, ":")
+		q.leaf, _ = strconv.Atoi(leaf)
+		if one {
+			q.cur, _ = strconv.Atoi(cur)
+			q.top = false
+		}
+		g.Push(q)
+	case "years":
+		g.Push(&years{})
+	case "finale":
+		g.S.Count["hop_lang"] = g.S.Year()
+		g.S.Count["ket:"+arg]++
+		g.Push(&finale{end: g.DB.End(arg), t: 200, then: func() {}})
+	case "assembly":
+		g.assembly("hop_lang", func() {})
 	case "market":
 		q := g.W.Maps["lang_giua"].Places["sap_minh"]
 		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", q.X, q.Y
@@ -231,6 +257,14 @@ func (g *Game) Look() Glance {
 		return q
 	case *exchange:
 		return Glance{Screen: "exchange", Cur: t.cur, Ready: true}
+	case *finale:
+		return Glance{Screen: "finale", Ready: t.t > 70}
+	case *album: // every leaf a present waits on is a thing to pick
+		q := Glance{Screen: "album", Cur: t.leaf, Ready: t.top}
+		for _, f := range g.DB.Leaves {
+			q.Picks = append(q.Picks, map[bool]string{true: f.ID}[g.S.Due(f) > 0])
+		}
+		return q
 	case sport: // Help knows what to press
 		return Glance{Screen: "contest"}
 	}

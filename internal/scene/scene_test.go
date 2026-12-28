@@ -160,7 +160,7 @@ func TestCutsEnd(t *testing.T) {
 			g.Reset(newPlay())
 			v := who[name]
 			if v == nil {
-				v = map[string]string{"em": "suong", "re": "kien"}
+				v = map[string]string{"em": "suong", "re": "kien", "ket": "them_nam"}
 			}
 			done := false
 			g.CutWith(name, v, func() { done = true })

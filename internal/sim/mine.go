@@ -279,6 +279,9 @@ func (f *Floor) strike(s *State, tool string, power, x, y int) Work {
 			return Work{Sound: "bua", Hit: true}
 		}
 		give := Stack{c.Item, c.N, 0}
+		if s.boon("khoang") && s.Rand2(s.Count["dap"]).IntN(100) < 18 {
+			give.N *= 2
+		}
 		*c = Cell{K: Earth}
 		s.Count["dap"]++
 		return Work{Sound: "vo_bua", Hit: true, Give: []Stack{give}}

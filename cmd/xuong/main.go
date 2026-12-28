@@ -63,10 +63,14 @@ func main() {
 	}
 	if os.Args[1] == "canh" { // canh out.png scene... : every scene in three pictures, three scenes to a line
 		var l []*gfx.Image
-		for _, n := range os.Args[3:] {
-			l = append(l, stage(db, art, n)...)
+		small, names := 2, os.Args[3:]
+		if names[0] == "to" { // canh out.png to scene...: two large pictures to a line
+			small, names = 1, names[1:]
 		}
-		save(os.Args[2], grid(l, 6))
+		for _, n := range names {
+			l = append(l, stage(db, art, n, small)...)
+		}
+		save(os.Args[2], grid(l, small*(small+1)))
 		return
 	}
 	if os.Args[1] == "choi" {
@@ -298,7 +302,7 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 
 // stage plays a scene and photographs it at its first, middle and last words; bao_quat#3 = with the third answer, and six
 // pictures of it.
-func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
+func stage(db *data.DB, art *scene.Art, name string, small int) []*gfx.Image {
 	id, re := "man", "phi"
 	day, at, answer, count := 40, 1000, 0, 3
 	if n, k, ok := strings.Cut(name, "#"); ok {
@@ -368,10 +372,10 @@ func stage(db *data.DB, art *scene.Art, name string) []*gfx.Image {
 	var o []*gfx.Image
 	for i := range count {
 		k := i * (len(all) - 1) / (count - 1)
-		h := gfx.New(320, 180)
-		for y := range 180 {
-			for x := range 320 {
-				h.Pix[y*320+x] = all[k].Pix[y*2*all[k].W+x*2]
+		h := gfx.New(640/small, 360/small)
+		for y := range h.H {
+			for x := range h.W {
+				h.Pix[y*h.W+x] = all[k].Pix[y*small*all[k].W+x*small]
 			}
 		}
 		o = append(o, h)

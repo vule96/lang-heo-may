@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // cut plays a little scene written in data/canh/*.txt, one command a line. A place is two numbers in tiles or the name of
@@ -27,7 +28,10 @@ import (
 //	tim id 50             warmer by half a heart              co flag 1      dem flag 1 (adds)
 //	cho_do item 3         tien 500       hoc dish             neu flag nhan  jump to label when set; nhan name; toi_nhan name
 //	quen id id ...        they have met now                   duyen girl 50  she and the other man come closer
-//	hang 6                the village stands in rows          chen scene     another scene goes in here
+//	hang 6 [4 id id ...]  the village stands in rows          chen scene     another scene goes in here
+//	tam_mat               eight people say how the farm has done (hop_lang.txt); cham side shows the mark of one of them
+//	vui_ca_lang           everybody jumps for joy
+//	don_san               the square without today's stands and decorations
 //	quanh                 whoever is there today stays there, except where the scene needs the room
 //	phao 300              fireworks for so many frames
 //	hoa_giai 60           the wife forgives                   dat_ten        the baby gets its name    bong_con sign
@@ -69,6 +73,9 @@ type cut struct {
 	props []prop
 	lost  *sim.Beast // the animal that has run away, for as long as the scene talks about it
 	last  string     // the last line said, for whoever skips up to a question
+	told  []string   // the sides of the farm that the meeting has spoken about
+	toldT int        // frames since the last of them
+	bare  bool       // the square is empty
 }
 
 type stroll struct {
@@ -81,7 +88,7 @@ type stroll struct {
 
 // loadCut finds a scene by name and puts the couple of the day into it.
 func (g *Game) loadCut(name string, vars map[string]string) []string {
-	r := strings.NewReplacer("$em", vars["em"], "$re", vars["re"])
+	r := strings.NewReplacer("$em", vars["em"], "$re", vars["re"], "$ket", vars["ket"])
 	o := slices.Clone(g.DB.Cuts[name])
 	for i := range o {
 		o[i] = r.Replace(o[i])
@@ -236,6 +243,7 @@ func (c *cut) animate() (hold bool) {
 	if c.shake > 0 {
 		c.shake--
 	}
+	c.toldT++
 	if c.bitsT > 0 {
 		c.bitsT--
 	}
@@ -283,7 +291,8 @@ func (c *cut) animate() (hold bool) {
 // fill puts the names of the scene into a sentence, and what this wife says at such a moment.
 func (c *cut) fill(g *Game, s string) string {
 	em, re := g.DB.People[c.vars["em"]], g.DB.People[c.vars["re"]]
-	if em != nil && strings.Contains(s, "{") {
+	gaps := strings.Contains(s, "{")
+	if em != nil && gaps {
 		for _, l := range g.DB.Texts["*vo_"+em.ID] {
 			s = strings.ReplaceAll(s, "{"+l.Tags[0]+"}", l.Text)
 		}
@@ -298,6 +307,14 @@ func (c *cut) fill(g *Game, s string) string {
 	s = c.fillOmen(g, s)
 	if k := g.kid(c.vars["con"]); k != nil {
 		s = strings.NewReplacer("{con}", k.Name, "{trai_gai}", map[bool]string{true: "Con gái", false: "Con trai"}[k.Girl]).Replace(s)
+	}
+	for k, v := range c.vars {
+		s = strings.ReplaceAll(s, "{"+k+"}", v)
+	}
+	if gaps { // a sentence may begin with the name of a vegetable
+		r := []rune(s)
+		r[0] = unicode.ToUpper(r[0])
+		s = string(r)
 	}
 	return s
 }
@@ -326,11 +343,13 @@ func (c *cut) run(g *Game, l string) {
 	}
 	switch cmd {
 	case "canh":
-		c.mapID, c.folk, c.walks, c.props, c.bitsT = g.where(a[0]), nil, nil, nil, 0
+		c.mapID, c.folk, c.walks, c.props, c.bitsT, c.told, c.bare = g.where(a[0]), nil, nil, nil, 0, nil, false
 		if s, n := g.place(c.mapID, a[1:]); n > 0 {
 			c.cam = [2]float64{s.X, s.Y}
 			c.want = c.cam
 		}
+	case "don_san":
+		c.bare = true
 	case "nhin": // glide the camera
 		if s, n := g.place(c.mapID, a); n > 0 {
 			c.want = [2]float64{s.X, s.Y}
@@ -371,7 +390,20 @@ func (c *cut) run(g *Game, l string) {
 			q.P = &p
 		}
 	case "hang":
-		c.crowd(g, num(0))
+		if num(1) > 0 {
+			c.crowd(g, num(0), num(1), a[2:]...)
+		} else {
+			c.crowd(g, num(0), 3, "nhep", "ri", "man", "ba_bup", "ba_hoa")
+		}
+	case "tam_mat":
+		c.cmds = slices.Insert(c.cmds, c.pc, g.opinions()...)
+	case "cham":
+		c.told, c.toldT = append(c.told, a[0]), 0
+		g.Snd.Play("vanh")
+	case "vui_ca_lang":
+		for i, q := range c.folk {
+			q.Hop = 30 + i*7%50
+		}
 	case "quanh":
 		on := slices.Clone(c.folk)
 		for _, a := range g.W.Here(c.mapID) {
@@ -528,10 +560,10 @@ func (c *cut) skip(l string) {
 	}
 }
 
-// crowd fills both sides of the hall with n people a row on each side: the children in front, then those who like the player best.
-func (c *cut) crowd(g *Game, n int) {
+// crowd fills both sides of the hall with n people a row on each side: the first ones in front, then those who like the player best.
+func (c *cut) crowd(g *Game, n, rows int, first ...string) {
 	var l []*data.Person
-	for _, id := range []string{"nhep", "ri", "man", "ba_bup", "ba_hoa"} {
+	for _, id := range first {
 		l = append(l, g.DB.People[id])
 	}
 	rest := slices.Clone(g.DB.Folk)
@@ -543,7 +575,7 @@ func (c *cut) crowd(g *Game, n int) {
 	}
 	m := g.W.Maps[c.mapID]
 	mid, _ := g.place(c.mapID, []string{"khach"})
-	for row := 0; row < 3; row++ {
+	for row := range rows {
 		for i := 0; i < n*2; i++ {
 			side := float64(i%2*2 - 1)
 			x, y := mid.X+side*(40+float64(i/2)*24+float64(row%2)*10), mid.Y+18+float64(row)*26
@@ -560,7 +592,7 @@ func (c *cut) crowd(g *Game, n int) {
 }
 
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28, Props: c.props}
+	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: 28, Props: c.props, Bare: c.bare}
 	if c.clock < 0 {
 		q.Clock = g.S.Clock()
 	}
@@ -576,6 +608,9 @@ func (c *cut) Draw(g *Game) {
 	}
 	for _, y := range [2]int{0, 342} { // cinema bars
 		g.UI.Fill(0, y, 640, 18, gfx.RGB(0x1c1424))
+	}
+	if len(c.told) > 0 {
+		g.tally(c)
 	}
 	k := "Esc"
 	if g.In.Pad {
@@ -630,9 +665,12 @@ func (c *cut) shower(g *Game) {
 // CheckCuts walks every scene and reports commands that cannot work: for the tests.
 func (g *Game) CheckCuts() []string {
 	var bad []string
-	vars := map[string]string{"em": "man", "re": "phi"}
+	vars := map[string]string{"em": "man", "re": "phi", "ket": "them_nam"}
 	for name := range g.DB.Cuts {
 		m, fork := "", "" // the map, and the one on which the question is asked
+		if strings.HasPrefix(name, "ket_") { // it follows the meeting
+			m = "dinh_lang"
+		}
 		for i, l := range g.loadCut(name, vars) {
 			cmd, rest, _ := strings.Cut(l, " ")
 			a := strings.Fields(rest)
@@ -717,7 +755,7 @@ func (g *Game) CheckCuts() []string {
 					person()
 					a = a[1:]
 				}
-			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh":
+			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh", "tam_mat", "vui_ca_lang", "don_san":
 			default:
 				if known := false; cmd[0] != '=' {
 					if known, e = g.checkDeed(cmd, rest, a, m); !known {

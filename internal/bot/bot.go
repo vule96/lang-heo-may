@@ -93,6 +93,12 @@ func (b *Bot) Hush(pick func([]string) int) {
 			b.Press(scene.BBack)
 			continue
 		}
+		if q.Screen == "finale" { // reads how the three years have turned out
+			b.Wait(80)
+			b.Press(scene.BOk)
+			b.Quiet()
+			continue
+		}
 		if q.Screen == "litter" || q.Screen == "naming" { // the first will do
 			b.Press(scene.BOk)
 			continue

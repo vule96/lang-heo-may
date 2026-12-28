@@ -8,8 +8,8 @@ import (
 	"strings"
 )
 
-// The book has four pages, turned with the same buttons as everything else: people, animals, the family, things promised.
-var bookPages = [4]string{"Người làng", "Vật nuôi", "Gia đình", "Việc nhận"}
+// The pages of the book, turned with the same buttons as everything else.
+var bookPages = [6]string{"Người làng", "Vật nuôi", "Gia đình", "Việc nhận", "Sưu tầm", "Ba năm"}
 
 // bookTabs draws the tabs of the book and makes the others clickable.
 func (g *Game) bookTabs(h *hits, on int) {
@@ -52,6 +52,10 @@ func (g *Game) turnPage(h hits, on int) bool {
 		g.Push(&household{})
 	case 3:
 		g.Push(&promises{})
+	case 4:
+		g.Push(&album{top: true})
+	case 5:
+		g.Push(&years{})
 	}
 	return true
 }

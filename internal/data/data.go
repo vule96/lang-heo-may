@@ -26,6 +26,9 @@ type Item struct {
 	Of    string `json:"cua"` // the crop of a seed bag, the tree of a sapling
 }
 
+// Mineral tells whether it belongs on the page of ores, gems and old things.
+func (i *Item) Mineral() bool { return i.Kind == "quang" || i.Kind == "da_quy" || i.Kind == "do_co" }
+
 // Gear is what one keeps and works with: it does not stack and nobody buys it.
 func (i *Item) Gear() bool { return i.Kind == "dung_cu" || i.Kind == "do_nghe" }
 
@@ -271,6 +274,9 @@ type DB struct {
 	OmenL   []*Omen
 	Omen    map[string]*Omen
 	Caches  []Cache
+	Sides   []*Side
+	Ends    []*End
+	Leaves  []*Leaf
 
 	Pics map[string][4]int // where every picture lies in the atlas: x, y, width, height
 }
@@ -520,6 +526,7 @@ func (d *DB) check() error {
 	d.checkStory(add)
 	d.checkFeasts(add)
 	d.checkOmens(add)
+	d.checkMeet(add)
 	for id, m := range d.Maps {
 		if len(m.Ground) != m.H || len(m.Block) != m.H*2 {
 			add("map %s: wrong size", id)

@@ -178,6 +178,7 @@ func (s *State) Attach(db *data.DB) {
 			}
 		}
 	}
+	s.recall()
 	s.Version = Version
 }
 
@@ -236,7 +237,12 @@ func (s *State) Room(id string, q int) int {
 }
 
 // Add puts things in the bag and returns how many did not fit.
-func (s *State) Add(id string, n, q int) int { return put(s.db, s.Bag, id, n, q) }
+func (s *State) Add(id string, n, q int) int {
+	if i := s.db.Items[id]; i != nil && i.Mineral() {
+		s.Count["dao:"+id] = 1
+	}
+	return put(s.db, s.Bag, id, n, q)
+}
 
 // Store puts things in the chest, the fridge or the rack and returns how many did not fit.
 func (s *State) Store(l []Stack, id string, n, q int) int { return put(s.db, l, id, n, q) }
@@ -376,7 +382,11 @@ func (s *State) Price(id string, q int) int {
 	if i == nil {
 		return 0
 	}
-	return i.Price * [4]int{100, 125, 150, 200}[q] / 100 * s.trend(id) / 100
+	p := i.Price * [4]int{100, 125, 150, 200}[q] / 100 * s.trend(id) / 100
+	if s.boon("con_trung") && s.db.Bugs[id] != nil {
+		p *= 2
+	}
+	return p
 }
 
 // Spend uses strength. When none is left the work goes into tiredness instead. False = too worn out to lift a tool.
@@ -396,7 +406,11 @@ func (s *State) Eat(k int) bool {
 	if s.Bag[k].N == 0 || i == nil || !i.Eat() {
 		return false
 	}
-	s.Heal(i.Heal, i.Tire)
+	n := i.Heal
+	if s.boon("mon") && s.db.Dish[i.ID] != nil {
+		n = n * 5 / 4
+	}
+	s.Heal(n, i.Tire)
 	if i.ID == "sao_mai" {
 		s.StamMax = min(200, s.StamMax+10)
 		s.Stam = s.StamMax
@@ -625,7 +639,11 @@ func (s *State) Greet(p *data.Person) (first bool) {
 	r.Met = true
 	if !r.Talked {
 		r.Talked = true
-		s.Warm(p.ID, 10)
+		n := 10
+		if s.boon("chuyen") { // he has something to tell
+			n = 15
+		}
+		s.Warm(p.ID, n)
 		s.Count["talk"]++
 		if first {
 			s.Count["met"]++
@@ -716,6 +734,7 @@ func (s *State) Sleep(faint bool) {
 	s.pin(r)
 	s.dawn(r)
 	s.omens(r)
+	s.visit()
 	for id, r := range s.Rels {
 		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day%3 == 0 {
 			r.Pts-- // friendships cool slowly

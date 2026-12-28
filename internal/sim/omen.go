@@ -88,7 +88,7 @@ func (s *State) omens(r *rand.Rand) {
 	var ws []int
 	sum := 0
 	for _, o := range s.db.OmenL {
-		last := s.Count["gap:"+o.ID]
+		last := s.Count["chuyen_ngay:"+o.ID]
 		if o.Weight == 0 || last > 0 && s.Day-last < o.Gap || !s.Fits(o.When...) {
 			continue
 		}
@@ -137,9 +137,9 @@ func (s *State) Begin(o *data.Omen) {
 	if s.Omen == o.ID {
 		s.Omen, s.Tries = "", 0
 	}
-	s.Count["gap:"+o.ID] = s.Day
+	s.Count["chuyen_ngay:"+o.ID] = s.Day
 	if o.Weight > 0 {
-		s.Count["gap_chuyen:"+o.ID]++
+		s.Count["chuyen_lan:"+o.ID]++
 	}
 }
 
@@ -207,6 +207,10 @@ func (s *State) Fits(words ...string) bool {
 			yes = s.Has(id) >= m
 		case "dem":
 			yes = s.Count[arg] > 0
+		case "vo_la":
+			yes = s.Wife != nil && s.Wife.ID == arg
+		case "con_tuoi": // there is a child of so many days
+			yes = slices.ContainsFunc(s.Kids, func(k *Kid) bool { return s.Age(k) >= n })
 		default:
 			yes = s.holds([]string{q})
 		}

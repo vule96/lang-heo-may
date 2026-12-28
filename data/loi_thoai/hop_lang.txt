@@ -1,0 +1,100 @@
+# Dân làng nhắc lại buổi họp cuối năm trong mười hai ngày sau đó. Thẻ ket.<kết cục> lấy từ dòng "so" trong data/canh/ket_cuc.txt.
+
+@ong_thuan
+ket.nguoi_cua_lang ~cuoi: Sáng nay ông giở sổ làng xem lại tên cháu. Xem xong gấp lại. Rồi lại giở ra.
+ket.them_nam: Thêm một năm là dài lắm đấy. Đủ trồng bốn mùa rau, đủ làm quen hết mấy con chó trong làng.
+ket.o_lai ~cuoi: Sáng nay ông ngó qua ruộng cháu, thấy có luống mới cuốc. Cuốc hơi vẹo. Vẹo là được rồi.
+
+@ba_hoa
+ket.nguoi_cua_lang ~cuoi: Mực trang ấy khô rồi. Bà có rắc tí phấn thông cho nó thơm.
+ket.giu_suoi: Giữ sổ cả đời, lần đầu bà ghi lời của một khu rừng. Bà không biết phải xin chữ ký ai.
+ket.them_nam: Bà để dành cho cháu nguyên một quyển giấy trắng. Một năm viết được nhiều lắm.
+
+@ba_dong
+ket.vua_cho ~cuoi: Chợ mang tên con, bà cũng được thơm lây. Nè, cân hộ bà. Tay người có tên chợ cân chắc đúng hơn.
+ket.mai_nha ~cuoi: Bé con nhà con vẽ con bò to hơn cái nhà hả? Đem cho bà treo ngoài tiệm, để ai vô cũng phải hỏi.
+
+@ong_hao
+ket.vua_cho ~buon: Ông không có ghen. Ông chỉ đếm lại cho chắc. Đếm bảy lần rồi, vẫn là cậu nhất.
+ket.nguoi_cua_lang: Hừ. Người làng rồi thì đóng quỹ làng đúng ngày. Ông nhắc trước.
+ket.them_nam ~gian: Một năm! Ông đếm từng ngày đấy! … Mà cậu có thiếu hạt giống không?
+ket.o_lai: Ông đòi bán đất là ông nói cho có. Cậu đi rồi thì ông cãi nhau với ai?
+
+@man
+ket.o_lai ~cuoi: Anh ở lại thiệt rồi! Em để dành cho anh cái đồng hồ báo thức nè. Nó reo dữ lắm nha!
+ket.vua_cho ~cuoi: Khách ngoài tỉnh hỏi em đường tới chợ {trai}! Em chỉ mà nở cả mũi luôn á!
+ket.them_nam: Thêm một năm nữa là thêm một năm anh mua hạt ở tiệm em. Em tính rồi, lời!
+
+@mo_
+ket.nguoi_cua_lang ~cuoi: TIN CŨ MÀ CHỊ VẪN RAO! {ten} LÀ NGƯỜI LÀNG MÌNH RỒI!
+ket.ban_cua_lang: Hôm đi hỏi từng nhà chị khản cả tiếng. Nhà nào cũng giữ chị lại kể chuyện em, không cho về.
+ket.tay_san: Người tỉnh khác tới xem phòng trưng bày của em. Chị phải rao "đi nhẹ, nói khẽ". Khó rao nhỏ lắm em ạ.
+
+@ong_nghe
+ket.mai_nha ~cuoi: Con bò trong tranh của cháu nhỏ… sừng vẽ đúng lắm. Trẻ con nhìn vật kỹ hơn người lớn.
+
+@be_
+ket.mai_nha ~cuoi: Con bò trong tranh là con nào vậy anh? Em đoán hết cả chuồng rồi mà chưa ra!
+
+@ba_bup
+ket.mai_nha ~cuoi: Nhà có trẻ con là nhà có người nhớ hộ mình. Bà biết rõ lắm. … Bà vừa nói gì nhỉ?
+
+@ba_voi
+ket.ban_cua_lang ~cuoi: Đôi đũa của cháu bà khắc dấu rồi. Đừng có sang nhà khác ăn mãi, bà ghen đấy.
+
+@buoi
+ket.ban_cua_lang ~ngai: Cái hàng rào em sửa rồi đó anh. Giờ nó chịu được em ngồi. Em thử hai lần rồi.
+ket.vua_cho ~cuoi: Thùng hàng nhà anh nặng nhất mà em thích khiêng nhất! Vai em to ra rồi nè!
+ket.o_lai ~cuoi: Anh ở lại là em vui lắm! Hôm đó em định khóc mà chưa kịp khóc!
+
+@chu_xoan
+ket.dung_lai: Tấm biển có chỗ chú khắc hụt tay. Không ai thấy đâu. Chú thì thấy. Kệ, để vậy.
+
+@vai_
+ket.dung_lai ~cuoi: Em đọc được hết tấm biển rồi! Chữ "với" dễ nhất! Có ba chữ à!
+
+@cu_xam
+ket.dung_lai ~cuoi: Cụ có bài mới: chuyện cái cầu gãy. Câu cuối còn thiếu vần. Tên cháu có vần với "cầu" không?
+
+@ong_dang
+ket.dung_lai: Hôm qua có ba chuyến đò ra thăm đèn. Bốn mươi năm ông mới phải đi mua thêm chén.
+
+@thay_nghien
+ket.tay_san ~cuoi: Đám trẻ giờ làm bài nào cũng đòi ngồi cạnh cái tủ kính. Thầy phải chia phiên.
+
+@thu_
+ket.tay_san ~cuoi: Sổ khách tham quan kín ba trang rồi ạ. Có người viết: "Hóa ra con bọ sau nhà tôi đẹp thế."
+
+@ve_
+ket.tay_san ~ngac: Em ngồi trước cái tủ côn trùng cả buổi sáng! Cả buổi! Chị Ngoạn phải đem cơm vô!
+
+@gu
+ket.tay_san: Cái ngăn trống á, em bỏ vô một viên bi. Thầy Nghiên bảo cứ để đó.
+
+@bac_rung
+ket.giu_suoi: Đêm họp làng về, đàn hươu ra tận bìa rừng đứng nhìn. Bác chào. Nó gật. Hay là bác buồn ngủ.
+
+@thoc
+ket.giu_suoi ~cuoi: Bạn to canh suối, tụi tớ canh bạn to! Chia phiên rồi! Kê canh ban ngày, vì ban ngày nó ngủ!
+
+@com_
+ket.giu_suoi: Tớ ghi vào sổ nhà nấm: "Nhận thêm một người. Cỡ to."
+
+@chu_tram
+ket.vua_cho ~cuoi: Thư ngoài tỉnh gửi về ghi địa chỉ là "chợ {trai}". Không ghi tên làng. Mà vẫn tới nơi.
+
+@phi
+ket.vua_cho: Đôi dép thứ mười ba đây. Cậu xem, đế còn mới. Tuần sau là hết mới.
+
+@bac_nho
+ket.them_nam ~cuoi: Cây xoài nhà bác năm nay ra được ba chùm hoa. Rụng hai. Còn một. Bác không vội.
+
+@ong_tu
+ket.nguoi_cua_lang ~cuoi: Sáng mùng một ông thắp thêm một nén cho ông Lành. Khói bay thẳng lắm.
+ket.o_lai: Người ở lại thì đền có thêm người tới. Ông quét rộng ra thêm một vòng rồi.
+
+@co_que
+ket.o_lai: Quẻ hôm trước ra chữ "Quay đầu". Cô không dám nói. Giờ thì nói được rồi.
+
+@thien
+ket.o_lai: Dậy sớm không khó đâu. Khó là ngủ sớm. Cậu nhìn tôi mà xem… thôi, đừng nhìn tôi.

@@ -38,6 +38,9 @@ func (s *State) scatter() {
 		if s.Count["chuong_bac"] > 0 && (id == "rung" || id == "nui") { // the fox's bell
 			n = n * 3 / 2
 		}
+		if s.boon("hai_luom") {
+			n += (n + 3) / 4
+		}
 		for i := 0; i < n; i++ {
 			q := pick(r, l, 0)
 			thing, ground := q[:len(q)-2], q[len(q)-1]

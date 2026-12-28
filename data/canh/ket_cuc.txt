@@ -1,0 +1,366 @@
+# Buổi họp làng tối cuối đông và chín kết cục. "tam_mat" là chỗ tám người lần lượt nói, theo điểm từng mặt (data/hop_lang.txt).
+# Cuối cảnh hop_lang* là cảnh ket_<kết cục> ($ket), rồi tới bảng tổng kết. {may_nam} là số năm đã qua: ba năm, bốn năm...
+
+@ghe_tham
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_thuan 17.4 14.4 trai
+sang
+noi ong_thuan vui Mai là ba mươi rồi. Năm nào giờ này ông cũng đi một vòng, xem mỗi nhà một chút.
+noi ong_thuan cuoi {khen}
+noi ong_thuan vui Còn chỗ này ông nhắc khéo thôi. {khuyen1}
+noi ong_thuan vui {khuyen2}
+noi ong_thuan cuoi {con_lai} Mai tối ra sân đình canh nồi bánh với bà con nhé.
+
+@nhac_hop
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_thuan 17.4 14.4 trai
+dat ba_hoa 19.2 14.8 trai
+sang
+noi ong_thuan vui Tối mai là đủ ba năm. Sáu giờ, cháu ra sân đình. Họp làng trước, canh nồi bánh sau.
+noi ba_hoa vui Bà mở trang mới rồi. Cháu cứ tới, đừng mặc đồ đẹp quá, người ta tưởng đi hỏi vợ.
+noi ong_thuan ngai Có gì thì ông cũng… Thôi, mai hẵng hay. Ngủ sớm đi.
+
+@hop_lang
+toi
+nhac
+canh dinh_lang 13 9.4
+gio 1800
+ta 13 11.6 len
+dat ong_thuan 13 6.9 xuong
+dat ba_hoa 11.2 7.1 phai
+dat ong_hao 15.6 7.4 xuong
+hang 7 4 bac_nho ba_dong thay_nghien chu_xoan chu_tram mo_ ong_nghe ong_roi man nep nhep ri
+sang
+ke Tối ba mươi, trước giờ canh nồi bánh, cả làng ngồi kín đình.
+noi ong_thuan vui Bà con ngồi xuống. … Nhép, ngồi xuống con.
+noi ong_thuan vui Lệ làng mình: người nhà về làm đất thì được ba năm. Hôm nay hết ba năm. Bà con nói đi, nói thật. Bà Hòa ghi.
+noi ba_hoa vui Bà mài mực từ chiều. Ai trước?
+nhac hoi_dem
+tam_mat
+nhac
+neu_hop dem:pick > dong_ho
+toi_nhan xong
+nhan dong_ho
+noi man cuoi Khoan khoan! Ông Hào! Ba năm trước ông nói đất này mọc nổi cây củ cải nào thì ông ăn luôn cái đồng hồ!
+bong ong_hao mo_hoi
+noi ong_hao ngai Ông… có nói thế à?
+noi ba_hoa vui Có. Trang bốn mươi hai, dòng bảy.
+vat banh_dong_ho 13 10
+nhay nep
+noi nep cuoi Dạ em với Tẻ chuẩn bị rồi nè ông! Bánh quy, hình cái đồng hồ! Kim chỉ ba giờ, đúng giờ ăn xế!
+cho 30
+tieng an
+vat_het
+noi ong_hao vui … Hừ. Giòn. Lại còn đúng giờ.
+nhan xong
+noi ong_thuan vui Thôi, ông nghe đủ rồi.
+chen ket_$ket
+
+@hop_lang_lai
+toi
+nhac
+canh dinh_lang 13 9.4
+gio 1800
+ta 13 11.6 len
+dat ong_thuan 13 6.9 xuong
+dat ba_hoa 11.2 7.1 phai
+dat ong_hao 15.6 7.4 xuong
+hang 7 4 bac_nho ba_dong thay_nghien chu_xoan chu_tram mo_ ong_nghe ong_roi man nep nhep ri
+sang
+ke Lại một tối ba mươi. Cả làng lại ngồi kín đình.
+noi ong_thuan cuoi Lệ thì chỉ có ba năm. Mà bà con bảo họp vui quá, năm nào cũng nên họp. Vậy họp.
+noi ba_hoa vui Bà ghi sang quyển thứ hai rồi đấy.
+nhac hoi_dem
+tam_mat
+nhac
+noi ong_thuan vui Ông nghe đủ rồi.
+chen ket_$ket
+
+@hop_lang_muon
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_thuan 17.4 14.4 trai
+dat ba_hoa 19.2 14.8 trai
+sang
+noi ong_thuan buon Tối qua cả làng ngồi đợi cháu ở đình. Đợi tới lúc nồi bánh sôi lần thứ hai.
+noi ba_hoa vui Không có cháu thì vẫn họp. Ai nói gì bà ghi đủ cả đây, bà đọc lại cho nghe.
+tam_mat
+noi ong_thuan vui Bà con nói thế. Còn ông thì nói thế này.
+chen ket_$ket
+
+@ket_nguoi_cua_lang
+nhac ket
+noi ong_thuan cuoi Ông làm trưởng làng ba chục năm, lần đầu thấy bà con đồng ý với nhau về một chuyện.
+noi ong_tu vui Hồi mới về, ai cũng gọi là "cháu ông Lành". Gọi vậy mãi cũng không phải.
+noi ba_hoa vui Đây là trang của ông Lành trong sổ làng. Dưới cùng bà chừa một dòng, chừa {may_nam} nay.
+noi ba_hoa cuoi "{ten}, nông trại {trai}. Người làng Heo May." … Mực còn ướt, đừng ai khép sổ vội.
+tieng vo_tay
+vui_ca_lang
+cho 60
+ke Cả đình đứng dậy. Người vỗ tay, người dậm chân, chị Mõ gõ mõ, anh Trống không mang trống thì vỗ vào lưng ông bên cạnh.
+noi ong_hao ngai Tôi vỗ tay cho ấm thôi.
+noi ong_thuan ngai Ông Lành mà ngồi đây, chắc lại giả bộ lau kính.
+toi
+canh nong_trai 24 23
+gio 1900
+ta 22.4 22.8 xuong
+sang
+cho 40
+ke Khuya, đi ngang ruộng nhà mình, tự nhiên đứng lại. {may_nam} trước, chỗ này cỏ ngang đầu gối.
+ke Lá thư của ông vẫn nằm trong túi áo. "Ruộng vẫn ở đó. Lúc nào muốn về thì về."
+roi dom
+cho 40
+ke Về rồi, ông ạ.
+so ket.nguoi_cua_lang Họp làng cuối năm. Tên mình được ghi vào sổ làng Heo May.
+
+@ket_vua_cho
+nhac ket
+noi chu_tram vui Theo sổ: {may_nam}, nông trại {trai} gửi đi nhiều hàng hơn cả làng gửi trong mười năm trước đó. Có dấu đỏ.
+noi phi cuoi Tôi mòn mười hai đôi dép! Tôi tự hào!
+noi ong_hao buon Ông biết đếm tiền từ năm chín tuổi…
+cho 40
+noi ong_hao cuoi … Được. Từ nay vùng này có hai người biết làm ăn. Ông đứng thứ hai. Ông nói một lần này thôi đấy!
+noi ong_thuan cuoi Chợ phiên sáng thứ Bảy họp bao nhiêu đời nay mà chưa có tên. Làng bàn rồi. Từ nay gọi là chợ {trai}.
+tieng vo_tay
+vui_ca_lang
+cho 60
+toi
+canh lang_giua sap_minh+0,1
+don_san
+gio 730
+vat sap_rau sap_minh+-5,1
+vat sap_banh sap_minh+0,1
+vat sap_ca sap_minh+5,1
+vat p/ghe sap_minh+2,1.4
+ta sap_minh+-1.6,3 len
+dat mo_ sap_minh+3.4,3.6 trai
+dat ba_dong sap_minh+0.4,2.8 trai
+dat co_sim sap_minh+5,0.4 xuong
+dat co_que sap_minh+-5,0.4 xuong
+dat cua sap_minh+1.8,4.8 len
+dat ong_hao sap_minh+-4.4,3.6 phai
+dat nhep sap_minh+-3,5 len
+dat phi sap_minh+7.4,3 trai
+sang
+cho 30
+noi mo_ cuoi CHỢ {trai} HỌP RỒI BÀ CON ƠI!
+ke Sáng hôm ấy, bên sạp của mình có ai đặt sẵn một cái ghế trống.
+noi ba_dong vui Ghế của ông Lành. Ổng hay ra ngồi đây, bán ế, ngồi cười. Để đó con. Hôm nay ổng bán hết hàng rồi.
+so ket.vua_cho Họp làng cuối năm. Chợ phiên từ nay mang tên nông trại {trai}.
+
+@ket_mai_nha
+nhac ket
+noi ba_dong cuoi Thôi khỏi bàn! Người ta về đây lấy vợ, sinh con, nuôi bò. Có đuổi cũng không đi, mà đi thì ai cho!
+noi $em ngai {hop1}
+noi $em cuoi {hop2}
+noi ong_nghe cuoi Nhà nào mà… bò cũng đòi ngủ gần cửa sổ… thì nhà ấy ấm.
+noi ong_thuan cuoi Vậy ông ghi: nhà {ten}, đông vui. Không cần thêm chữ nào nữa.
+tieng vo_tay
+vui_ca_lang
+cho 60
+toi
+canh nha 11 6
+gio 2130
+ta 10.2 4.4 len
+dat $em 11.8 4.4 len
+neu_hop con_tuoi:120 > biet_ve
+vat khung_trong 11 1.9
+sang
+cho 30
+ke Về tới nhà, bếp còn đỏ. Trong nôi có tiếng cựa mình. Trên vách, bên cạnh ảnh ông nội, có ai treo thêm một cái khung còn trống.
+ke Góc khung viết bút chì, nhỏ xíu: "Để dành cho cả nhà."
+toi_nhan het_canh
+nhan biet_ve
+vat tranh_con 11 1.9
+sang
+cho 30
+ke Về tới nhà, bếp còn đỏ. Trên vách, bên cạnh ảnh ông nội, có ai dán thêm một tờ giấy vẽ màu.
+ke Một cái nhà. Mấy người đứng trước nhà. Và một con bò to hơn cái nhà.
+noi $em cuoi {tranh}
+nhan het_canh
+so ket.mai_nha Họp làng cuối năm. Cả làng gọi nhà mình là mái nhà đông vui.
+
+@ket_ban_cua_lang
+nhac ket
+noi mo_ vui Chị đi từng nhà hỏi: "Có ai muốn {ten} đi không?" Cả làng chỉ có con Mập nhà bà Đong lắc đầu. Mà nó lắc vì ngứa tai.
+noi ba_voi cuoi Bữa cơm nhà nào cũng dọn dư một đôi đũa, phòng khi cháu ghé. Bà đếm rồi. Bốn mươi mấy đôi.
+noi chu_luoi vui Ừ.
+noi ong_thuan cuoi Chú Lưới còn nói rồi thì ông không có gì thêm.
+tieng vo_tay
+vui_ca_lang
+cho 60
+toi
+canh nong_trai 18 16.4
+gio 1630
+ta 15 15 phai
+dat ba_dong 17 14.6 trai
+dat man 18.6 15.4 trai
+dat ong_dau 20 14.8 trai
+dat ong_nghe 21.4 15.8 trai
+dat nep 16.6 17.4 len
+dat te 18.2 17.8 len
+dat ba_voi 19.8 17.2 len
+dat ong_chai 22.4 17.2 trai
+dat long 23.6 15.2 trai
+dat canh 13.4 17 phai
+dat vai_ 14.8 18 len
+dat buoi 25.4 16.4 trai
+dat ong_tu 12.2 15.4 phai
+dat chu_tinh 24.6 18 trai
+sang
+cho 30
+ke Chiều mùng một, người ta kéo tới nhà mình chơi. Ai cũng xách theo một cái ghế, vì nhà mình chỉ có hai cái.
+noi buoi cuoi Anh ơi hết chỗ rồi! Em ngồi lên hàng rào được không?
+tieng vo_riu
+rung 12
+noi buoi ngai … Dạ thôi, em đứng.
+ke Tối, khách về hết, ghế thì để quên lại gần một nửa. Chắc mai họ sang lấy. Chắc họ lại ngồi thêm một lúc.
+so ket.ban_cua_lang Họp làng cuối năm. Hơn bốn mươi nhà dọn dư một đôi đũa cho mình.
+
+@ket_tay_san
+nhac ket
+noi thay_nghien vui Cuốn sổ trò đưa, thầy đọc ba đêm. Có chỗ thầy phải lấy bút đỏ ra chữa. Chữa sách, không phải chữa sổ.
+noi ve_ ngac Có bốn mươi mấy con em tưởng ở vùng này không có! Em đi khắp nơi tìm, hóa ra nó ở sau nhà!
+noi thu_ cuoi Thư viện dọn riêng một phòng rồi ạ. Có tủ kính. Chị Ngoạn với anh Tùng tranh nhau lau.
+noi ong_thuan cuoi Vậy phòng ấy để tên {ten} nhé.
+tieng vo_tay
+vui_ca_lang
+cho 60
+toi
+canh thu_vien 12 7
+gio 900
+vat tu_kinh 12.6 6.2
+vat tu_kinh 16.4 6.2
+ta 11 8.4 len
+dat thay_nghien 13.4 7.6 trai
+dat ve_ 17.6 8 len
+dat gu 14.6 9 len
+dat co_ngoan 9.4 7.6 phai
+sang
+cho 30
+noi gu ngac Sao còn một cái ngăn trống vậy thầy?
+noi thay_nghien vui Để dành cho cái trò ấy chưa tìm ra.
+ke Trên cửa phòng có tấm bảng nhỏ: "Những thứ vẫn ở ngay đây, chỉ là lâu rồi không ai cúi xuống nhìn."
+so ket.tay_san Họp làng cuối năm. Thư viện mở một phòng trưng bày mang tên mình.
+
+@ket_dung_lai
+nhac ket
+noi chu_xoan ngai Chú không biết nói. Chú mang cái này tới.
+vat bien_lang 13 10
+tieng qua
+cho 40
+ke Chú Xoan mở tấm vải. Một tấm biển gỗ lim: "Cầu Bãi Dâu, đình làng, bến tàu. {ten} với bà con Heo May dựng lại."
+noi kien cuoi Chú ấy khắc ba hôm, không cho tôi đụng vào. Chú bảo chữ "với" là chữ khó nhất.
+noi cu_xam vui Mắt cụ nghỉ rồi, nhưng qua cầu nào chắc, cầu nào lung lay, chân cụ biết. Cầu này chắc.
+noi ong_dang cuoi Bốn mươi năm ông thắp đèn cho tàu đi qua. Giờ mới có đò chở người ra thăm cái đèn.
+noi ong_thuan cuoi Tấm biển này treo ở đình. Treo thấp thôi, cho trẻ con đọc được.
+tieng vo_tay
+vui_ca_lang
+cho 60
+toi
+canh dinh_lang 13 8
+gio 800
+vat bien_lang 13 4.4
+ta 12 7.4 len
+dat chu_xoan 14 7.4 len
+dat vai_ 13 5.8 len
+sang
+cho 30
+ke Sáng mùng một, người ta qua cầu đi chợ, ra bến đón đò, vào đình thắp hương. Chẳng ai dừng lại nhìn cái cầu.
+noi vai_ cuoi "Cầu… Bãi… Dâu…" Em đọc được ba chữ rồi nè!
+noi chu_xoan vui Không ai để ý cái cầu. Vậy là tốt. Cầu tốt là cầu không ai để ý tới.
+so ket.dung_lai Họp làng cuối năm. Tấm biển khắc tên mình với bà con treo ở đình làng.
+
+@ket_giu_suoi
+nhac ky_la
+noi bac_rung vui … Rừng có nói chuyện với bác.
+cho 40
+noi bac_rung vui Rừng bảo người này ở lại được.
+noi ong_thuan ngac Vậy… ghi vào sổ thế nào, bà Hòa?
+noi ba_hoa vui "Rừng đồng ý." Bà ghi rồi.
+toi
+canh rung bo_suoi+-3,0
+gio 2330
+ta bo_suoi+-2.6,1 trai
+dat nang_nguon bo_suoi+-4.8,0.6 phai
+dat thoc bo_suoi+-1.4,2.4 trai
+dat ke bo_suoi+0,2.6 trai
+dat me bo_suoi+-3.4,2.8 len
+dat do_ bo_suoi+0.4,1 trai
+dat com_ bo_suoi+-5,2.6 phai
+dat tam_ bo_suoi+-0.8,-0.4 trai
+dat mam_ bo_suoi+-6.2,1.8 phai
+dat trau_ bo_suoi+-2.4,3.4 len
+dat rom_ bo_suoi+1.4,2 trai
+sang
+roi dom
+cho 40
+nhac ket
+neu_hop vo_la:nang_nguon > vo_suoi
+noi nang_nguon cuoi Bảy trăm năm nay người ta tới đây để xin. Người là kẻ đầu tiên tới đây để cho.
+noi nang_nguon ngai Nước này chảy qua ruộng người, vào chum nhà ai cũng có ta. Từ nay người giữ con suối này với ta.
+toi_nhan cui_chao
+nhan vo_suoi
+noi nang_nguon cuoi Bảy trăm năm người ta tới đây để xin. Anh là người đầu tiên tới để cho. Em nhớ mãi chuyện đó.
+noi nang_nguon ngai Giờ em về làng rồi, con suối vẫn cần người trông. Mỗi tối mình ra đây một lát, anh nhé.
+nhan cui_chao
+ke Chín cái nón nhỏ cùng cúi chào. Một cái rớt xuống nước. Chủ nó nhảy theo vớt.
+nhay mam_
+tieng vung_nuoc
+noi thoc cuoi Bạn to ở lại! Bạn to ở lại luôn!
+so ket.giu_suoi Họp làng cuối năm. Rừng đồng ý cho mình ở lại, giữ con suối.
+
+@ket_them_nam
+noi ong_thuan vui Có chỗ khen. Có chỗ… đang định khen.
+noi ong_hao gian Vậy là chưa đạt! Lệ là lệ! Bán!
+noi ba_dong gian Ông ngồi xuống!
+nhac ket
+noi bac_nho vui Trồng cây xoài thì năm năm mới bói quả. Có ai bắt nó năm thứ ba phải có xoài đâu, ông Hào.
+noi ong_thuan cuoi Phải đấy. Làng cho cháu thêm một năm.
+noi ong_tu vui Hết năm ấy thì sao, ông Thuận?
+noi ong_thuan cuoi Thì lại họp. Đằng nào tối ba mươi cũng phải ngồi canh nồi bánh.
+tieng vo_tay
+vui_ca_lang
+cho 60
+ke Ông Hào lẩm bẩm gì đó. Có vẻ là một phép tính. Có vẻ ông tính ra là cũng được.
+so ket.them_nam Họp làng cuối năm. Làng cho mình thêm một năm nữa.
+
+@ket_chia_tay
+noi ong_thuan buon …
+ke Cả đình im lặng. Nghe được cả tiếng nồi bánh sôi ngoài sân.
+noi ong_thuan buon Ruộng cháu cỏ lại ngang đầu gối rồi. {may_nam}, bà con đi ngang chỉ thấy cửa đóng. Ông không trách. Ông chỉ hỏi: cháu có muốn ở lại không?
+chon Cháu xin ở lại. Cho cháu thêm một năm. | Cháu không hợp với ruộng. Cháu đi.
+=1
+nhac ket
+noi man buon Cho ảnh ở lại đi ông! Ảnh… ảnh chỉ là chưa quen dậy sớm thôi!
+noi ong_hao gian {may_nam} mà chưa quen!
+noi ong_thuan vui Muốn là được rồi. Cái khó nhất là muốn. Mai mùng một, cháu ra ruộng. Ông ra cùng.
+so ket.o_lai Họp làng cuối năm. Ruộng bỏ hoang, mình xin ở lại, làng cho thêm một năm.
+co ra_di 0
+=2
+noi ong_thuan buon Ừ. Đất không giữ người. Người phải tự ở.
+toi
+canh nong_trai 34 15.6
+gio 620
+ta 36 15.4 trai
+dat ong_thuan 32.6 15.2 phai
+dat ba_dong 31 15.8 phai
+dat man 29.6 16.2 phai
+dat buoi 22 15.4 phai
+sang
+nhac ket
+di buoi 34.4 15.6 nhanh
+noi buoi buon Anh đi thiệt hả? … Em có gói củ cải nè. Củ cải ruộng anh đó. Có mấy cây em tưới giùm.
+di ta 47 15.4
+ke Xe lăn bánh. Qua khúc quanh cuối làng, ngoái lại vẫn thấy có người đứng vẫy.
+ke Trong túi còn lá thư cũ. Dòng chữ của ông vẫn y như vậy: "Ruộng vẫn ở đó. Lúc nào muốn về thì về."
+co ra_di 1
+==

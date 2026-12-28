@@ -10,7 +10,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"unicode"
 )
 
 // prop is a picture that a scene has put on the stage; x, y = the middle of its foot.
@@ -156,9 +155,7 @@ func (c *cut) fillOmen(g *Game, s string) string {
 			l = append(l, "{"+k+"}", b.Name)
 		}
 	}
-	r := []rune(strings.NewReplacer(l...).Replace(s))
-	r[0] = unicode.ToUpper(r[0]) // a sentence may begin with the name of a vegetable
-	return string(r)
+	return strings.NewReplacer(l...).Replace(s)
 }
 
 // dateOf writes a day of the farm as "12 mùa thu".

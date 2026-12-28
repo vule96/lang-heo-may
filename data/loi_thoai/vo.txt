@@ -24,6 +24,9 @@ qua vo ~cuoi: Cho em nữa hả? Vợ chồng rồi mà cứ như đang cua em v
 ghet vo ~gian: …Anh lấy em bao lâu rồi mà còn đưa em cái này?
 
 @*vo_man
+hop1: Cho con nói! Hồi ảnh mới về, nhà ảnh có đúng một cái bát, một đôi đũa. Con dòm qua cửa sổ thấy hết trơn!
+hop2: Giờ rửa chén mỏi tay luôn nè bà con! Con khoe đó, hổng phải than đâu!
+tranh: Nó vẽ đó! Em hỏi sao con bò bự vậy, nó nói tại con bò đứng gần!
 vao_nha: Từ nay cái ván kêu cót két này cũng là của em nha. Em thấy nó ghẹo em rồi đó!
 tin_vui: Anh ơi… sáng nay em ngửi mùi bánh mà em ói. Em! Ngửi bánh mà ói! Cô Cúc nói… là mình sắp có em bé.
 be_bong: Á á á! Bánh trên bếp! Con! Bánh! Con! Thả xuống!
@@ -62,6 +65,9 @@ qua vo ~cuoi: Cảm ơn anh. Mà anh về nhà là đủ rồi, không cần qu�
 ghet vo ~buon: …Thôi để em phơi ngoài hiên vậy. Xa bếp chè một chút.
 
 @*vo_suong
+hop1: Cháu xin nói một câu ạ. Ngày anh ấy mới về, trong nhà có đúng một cái chén. Cháu mang chè sang, hai người uống chung.
+hop2: Bây giờ chạn nhà cháu có sáu cái. Sáng nào cháu cũng đếm lại cho vui.
+tranh: Con vẽ đấy anh. Em hỏi sao con bò to thế, con bảo tại nó đứng gần.
 vao_nha: Anh vào trước hay em vào trước? …Vậy mình cùng vào. Cửa này vừa hai người mà.
 tin_vui: Anh ngồi xuống đã. Uống ngụm nước đã. …Bác sĩ Thiện bảo từ giờ em phải pha chè nhạt đi. Vì em uống cho hai người.
 be_bong: Anh… anh cẩn thận, em chóng mặt… mà đừng thả vội.
@@ -100,6 +106,9 @@ qua vo ~cuoi: Cho em hả? Để em cất chung với cái búa. Chỗ đó là 
 ghet vo ~gian: Trời đất, sống chung nhà mà đưa em cái này? Đập ra bây giờ!
 
 @*vo_nhien
+hop1: Để con nói! Nói thẳng luôn! Hồi ảnh mới về, cái bếp nhà ảnh lạnh tanh, kiến làm ổ trong đó!
+hop2: Từ bữa con về, bếp chưa tắt lửa ngày nào! Ai hổng tin thì tới sờ thử! Phỏng ráng chịu!
+tranh: Nó vẽ đó! Con bò mà nó vẽ cái chân như cái búa! Con em, khỏi cãi!
 vao_nha: Bếp đâu? Lửa đâu? Để em nhóm. Nhà mà có lửa là thành nhà mình rồi đó!
 tin_vui: Em nói thẳng nha. Em có bầu. …Rồi đó. Nói xong rồi. Sao anh hổng nói gì hết vậy!
 be_bong: Ê ê ê! Để em xuống! Hổng ấy để em bế anh! Em bế nổi đó!
@@ -138,6 +147,9 @@ qua vo ~cuoi: Cho em ạ? Em cảm ơn. Em để lên ngăn trống nhé.
 ghet vo ~buon: Dạ… em cảm ơn. Em để… xa xa một chút được không ạ?
 
 @*vo_thu_
+hop1: Dạ… em có viết sẵn ra giấy. "Ngày anh ấy mới về, trong nhà có một cái bát, một đôi đũa, và không có quyển sách nào."
+hop2: "Bây giờ có bốn cái bát, còn sách thì… để cả trong chuồng gà." Hết ạ.
+tranh: Con vẽ đấy ạ. Em hỏi sao con bò lại to hơn cái nhà, con bảo vì nó quan trọng hơn.
 vao_nha: Từ cổng vào tới cửa là hai mươi mốt bước. Em sẽ nhớ con số này lâu lắm.
 tin_vui: Em viết ra giấy rồi mà… run quá, anh đọc giúp em với. "Nhà mình sắp có người thứ ba." Em viết đúng chính tả không ạ?
 be_bong: A! Kính! Kính em rơi rồi! Anh… anh xoay thêm một vòng nữa cũng được ạ.
@@ -176,6 +188,9 @@ qua vo ~cuoi: Cho em hả! Mai em bắt lại cho anh con cá bự gấp ba!
 ghet vo ~gian: Eo! Anh tính cho em say sóng trên bờ hả!
 
 @*vo_yen
+hop1: Để con nói nghen! Hồi trước con nghĩ ai mà ở trên bờ được mấy năm chắc buồn chết!
+hop2: Vậy mà giờ bữa nào con chèo về cũng muốn chèo cho lẹ! Có người đợi cơm, có đứa nhỏ đợi ngủ! Hết!
+tranh: Nó vẽ đó! Em hỏi sao con bò bự hơn cái nhà, nó nói bữa hổm nó chui dưới bụng con bò, nó thấy vậy!
 vao_nha: Nhà gì mà đứng im ru. Để em treo quả chuông lên, cho nó có tiếng sóng.
 tin_vui: Anh! Hổng phải em say sóng đâu! Em có bao giờ say sóng đâu mà! Cô Cúc nói… trên thuyền mình sắp có thêm thủy thủ!
 be_bong: Úi! Sóng cấp mấy vậy trời! Nữa đi! Khoan, thôi, em ói bây giờ!
@@ -214,6 +229,9 @@ qua vo ~cuoi: Cho em à. Vô cớ thế này thì phải ngờ. …Đùa thôi. 
 ghet vo: Ừm. Em sẽ tìm cho nó một chỗ. Một chỗ thật xa.
 
 @*vo_cham
+hop1: Em xin nói ba câu. Ngày anh ấy mới về, sào phơi nhà anh ấy có đúng một cái áo. Màu cháo lòng.
+hop2: Bây giờ sào phơi không đủ chỗ. … Thành bốn câu rồi. Em xin lỗi.
+tranh: Con vẽ đấy. Con bò to hơn cái nhà. Đúng chứ sao. Con vẽ cái nó thấy, không vẽ cái người ta bảo.
 vao_nha: Tường nhà màu này… Được. Em chịu được. Mai em sơn lại.
 tin_vui: Em nhuộm một cái áo rất nhỏ. Anh đoán xem cho ai. …Không, không phải cho con mèo.
 be_bong: Được rồi, được rồi. Bốn phút là đủ. Anh mà ngã thì cả ba ngã đấy.
@@ -252,6 +270,9 @@ qua vo ~cuoi: Giờ không cần thả xuống suối nữa. Đưa thẳng tay e
 ghet vo ~ngac: Cái này… dưới suối em còn bốn mươi cái, anh có biết không?
 
 @*vo_nang_nguon
+hop1: Bảy trăm năm em nghe tiếng người từ dưới nước. Nghe xa lắm. Lúc nào cũng có ai đó đang xin điều gì.
+hop2: Giờ em ở trong một cái nhà. Có người hỏi em ăn cơm chưa. Em không còn ước gì nữa đâu ạ.
+tranh: Con vẽ đấy. Con bảo con bò to vì nó đứng gần. Em sống bảy trăm năm mà chưa nghĩ ra điều ấy.
 vao_nha: Đây là cửa à? Phải đẩy hay kéo? …Kéo. Được rồi. Bảy trăm năm mới mở một cái cửa.
 tin_vui: Anh à. Nước trong em đang hát bằng một giọng lạ. Bà Gừng bắt mạch xong cười móm mém. Bà bảo… là con.
 be_bong: Ôi! Đây là bay à? Hồi làm thần em cũng chưa được bay!
