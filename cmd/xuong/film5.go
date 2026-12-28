@@ -252,7 +252,7 @@ func stage5(f *film) {
 	f.Label("Rồi cả làng đi ngang qua")
 	f.Wait(950)
 	f.Cut()
-	f.Wait(1150)
+	f.Wait(1400)
 	f.Roll()
 	f.Wait(520)
 }
