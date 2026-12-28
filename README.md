@@ -142,7 +142,7 @@ Máy của GitHub chạy bài thử, đóng bộ cài rồi đăng `Lang-Heo-May
 | `cmd/xuong` | xưởng: chụp ảnh, quay phim, cho máy tự chơi, không cần cửa sổ |
 | `art/` | mã Python vẽ ra `assets/` |
 | `tools/` | chơi thử bản Windows trong Wine, đo số thứ mới mỗi năm |
-| `docs/` | ảnh giới thiệu, lời giới thiệu bản mới |
+| `docs/` | ảnh giới thiệu, lời giới thiệu bản mới, [kế hoạch các bản sau](docs/ke-hoach.md) |
 
 Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, từ 1 tới 2 mili giây.
 

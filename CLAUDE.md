@@ -2,12 +2,13 @@
 
 Game nông trại 2D cho Windows, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài. Bản hiện tại: **1.0.1**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu.
 
-Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `THIETKE.txt` khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
+Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
 ## Chủ dự án đã chốt
 
 - Trao đổi bằng tiếng Việt, ngắn gọn, gọi là "anh". Commit message viết bằng tiếng Anh.
 - **Không tự làm tính năng mới khi chưa chốt.** Thiết kế trước, anh duyệt, rồi mới viết code. Sửa lỗi thì làm luôn.
+- Muốn chơi lâu hơn ba năm: thêm nhiều năm, kèm nhiều nhân vật, hoạt động, chuyện bất ngờ để không lặp.
 - Không force-push.
 - Tên, nhân vật, bản đồ, lời thoại, hình, nhạc đều tự nghĩ, không lấy của Harvest Moon hay game nào khác. Mượn ý về lối chơi thì được.
 - Không dùng lại giao diện của Chiếu Hết và Giáp Chiến (bàn học gỗ, giấy vở, bảng gỗ chữ sứ, thú bông lông xù).
@@ -106,48 +107,18 @@ Trước khi nhận một ý, trả lời được cả sáu câu:
 
 Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và nói với anh. Không bật bảng báo "tính năng mới", không cho nhiều thứ mới mở ra cùng một lúc.
 
-## Ý học từ game khác: anh đã chọn
-
-Chiều 28/12/2026 anh chọn **mọi ý cỡ vừa và nhỏ** trong danh sách "học từ các game khác", trừ ý đầu tiên (effort lớn), với điều kiện phải tự nhiên như mục trên.
-
-**Danh sách gốc nằm trong chat cũ, chưa có trong file này.** Anh sẽ dán vào chat mới. Việc đầu tiên là chép nguyên văn vào mục này rồi commit. Chưa thấy danh sách thì hỏi anh, đừng đoán.
-
-Ba ý phụ đã ghi lại từ sáng cùng ngày, đối chiếu với danh sách của anh rồi mới dùng. Cách dẫn dắt kèm theo mới là gợi ý, anh chưa duyệt:
-
-- **Lai màu lông vật nuôi.** Hiện con non hai phần ba theo màu mẹ, còn lại ra một màu bất kỳ trong các màu đang có; trứng nở màu ngẫu nhiên; chưa có màu nào phải lai mới có (`internal/sim/herd.go`). Gợi ý: một sáng có con bê màu chưa ai thấy bao giờ, ông Nghé qua xem rồi đoán già đoán non; từ đó mình mới biết chuyện này có thể xảy ra và để ý chọn con giống.
-- **Chợ phiên lên cấp.** Hiện chợ thứ Bảy có ba sạp cố định và sạp của mình. Gợi ý: mình bán đều thì khách đồn nhau tới, có người xin dọn thêm sạp, sân chật, cô bác than, rồi làng mới bàn nới chợ.
-- **Ghe buôn từ miền biển và miền núi.** Gợi ý: chỉ có sau khi bến được dựng lại; trước đó vài hôm ông Chài kể thấy ghe lạ ngoài cửa sông; ghe đi theo mùa, lỡ chuyến này thì chờ chuyến sau.
-
-Cách làm:
-
-1. Mỗi ý viết nửa trang thiết kế: chuyện diễn ra thế nào, sáu câu trả lời ở trên, dùng lại phần nào của game, đổi gì trong file lưu, effort nên dùng.
-2. Anh duyệt từng ý. Ý nhỏ làm trước, ý vừa sau; xong hẳn một ý mới sang ý khác.
-3. Làm trước hay ghép vào bản 1.2 thì hỏi anh.
-
-## Vì sao cần nội dung mới
-
-Sau ba năm game chơi được vô hạn nhưng gần như chỉ còn lặp. Máy chơi 6 năm (hạt giống 2, thói quen cũ, trồng 4 loại cây) gặp số thứ mới mỗi năm: 79, 6, 2, 5, 0, 1. Đo lại bằng `python3 tools/thu_moi.py 6 2`.
-
-- Thiếu nhất là **thoại**: mỗi người chỉ chừng 16 câu riêng.
-- Lễ hội năm nào cũng y hệt.
-- Chuyện bất ngờ còn dư: sau 6 năm máy mới gặp 19 trên 34.
-
 ## Việc tiếp theo
 
-Chủ dự án đã đồng ý các ý và thứ tự dưới đây (28/12/2026), nhưng **chưa có thiết kế nào được duyệt**, đừng viết code trước.
+Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết trong đó là đề xuất, **chưa thiết kế nào được duyệt, đừng viết code trước**.
 
-1. **Anh chơi thử bản 1.0.1**, ghi lại lúc chán, chỗ kẹt, nhân vật nhạt.
-2. **Bản 1.1:** sửa theo góp ý.
-3. **Thiết kế trên giấy** (effort High), anh duyệt: các ý ở mục "Ý học từ game khác" và gói 1 dưới đây. Hai phần này làm cái nào trước thì hỏi anh.
-4. **Bản 1.2, "mỗi năm một khác":**
-   - Thêm nhiều thoại cho những người đang có, trước khi thêm người mới.
-   - *Năm có tính nết:* đầu năm cụ già xem trời, ra năm hạn, năm lụt hay năm được mùa; giá, thời tiết, chuyện xảy ra lệch theo.
-   - *Hương ước:* cuối năm làng bỏ phiếu một lệ mới, áp dụng cả năm sau (cấm chặt rừng, họp chợ hai phiên).
-   - *Hội đổi đề:* rối nước, hội hát, đề thi khác nhau theo năm.
-   - *Bia đá cổ:* mỗi năm tìm được một mảnh, ghép dần thành chuyện của ông nội.
-   - Đạt khi năm 4 đến 6 vẫn có nhiều thứ mới, đo bằng `tools/thu_moi.py`.
-5. **Bản 2.0, chương hai, năm 4 đến 6:** con lớn, có người cưới, người dọn đi; học nghề với nghệ nhân (gốm, nhuộm chàm, đan lát, rối nước); làng bên làm đối thủ kéo co, đua thuyền.
-6. **Bản 3.0, năm 7 đến 10:** mùa nước nổi (vài năm một lần ruộng ngập mười ngày, đi xuồng); gia phả, con nối nghiệp chơi tiếp đời sau.
+1. **Đưa lên GitHub** nếu chưa: nhánh `main` và tag `v1.0.1`. Xem lượt chạy ở tab Actions có lỗi không, trang Releases đã có `Lang-Heo-May-Windows.zip` chưa.
+2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: lai màu lông, hội đổi theo năm, chợ phiên lên cấp, ghe buôn từ miền biển và miền núi. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
+3. **Bản 1.1:** anh chơi thử 1.0.1 rồi góp ý thì sửa, xen vào lúc nào cũng được.
+4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
+5. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
+6. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
+
+Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay ý đó, kèm ngày duyệt. Xong ý nào thì đánh dấu ý ấy.
 
 Ý phụ đã nêu, chưa chốt: tách `data/` ra ngoài .exe để sửa bằng Notepad.
 
