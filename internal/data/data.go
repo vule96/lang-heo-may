@@ -314,6 +314,7 @@ type DB struct {
 	Leaves   []*Leaf
 
 	Pics map[string][4]int // where every picture lies in the atlas: x, y, width, height
+	Sill map[string]int    // how far from its left edge the door of a building is
 }
 
 func read(f fs.FS, name string, v any) error {

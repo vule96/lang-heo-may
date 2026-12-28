@@ -474,42 +474,36 @@ func (g *Game) player(c cast, cx, cy int, shadow func(x, y, rx, ry int)) {
 	}
 }
 
-// water glints: dashes that come and go on rivers, lakes and the sea.
+// water lets the waves shine. The ground pictures draw them in four families, and every pixel of a wave tells its family in
+// the last bits of its blue, which are never set like that anywhere else (art/nen.py, art/ve_dat.py).
 func (g *Game) water(m *world.Map, cx, cy int) {
 	v := g.View
-	ice, frozen := m.Areas["bang"]
-	frozen = frozen && g.S.Season() == 3
-	for ty := max(0, cy/16); ty <= min(m.H-1, (cy+v.H)/16); ty++ {
+	for ty := max(0, cy>>4); ty <= min(m.H-1, (cy+v.H)>>4); ty++ {
 		row := m.Ground[ty]
-		for tx := max(0, cx/16); tx <= min(m.W-1, (cx+v.W)/16); tx++ {
-			k := row[tx]
-			if k != 'w' && k != 'n' || frozen && float64(tx) >= ice[0] && float64(tx) < ice[0]+ice[2] && float64(ty) >= ice[1] && float64(ty) < ice[1]+ice[3] {
+		for tx := max(0, cx>>4); tx <= min(m.W-1, (cx+v.W)>>4); tx++ {
+			if row[tx] != 'w' && row[tx] != 'n' {
 				continue
 			}
-			h := (tx*7 + ty*13) % 11
-			if h > 6 {
-				continue
-			}
-			p := (g.T/14 + h*3) % 20
-			if p > 11 {
-				continue
-			}
-			x, y, w := tx*16+h-cx+p/3, ty*16+(h*5)%13-cy, 5
-			if p < 2 || p > 9 {
-				w = 3
-			}
-			c := gfx.RGB(0xa8dcff)
-			if h == 3 {
-				c = gfx.RGB(0x3f8fd4)
-			}
-			if gx := (x + cx + w) / 16; gx < m.W && (row[gx] == k) {
-				v.Fill(x, y+1, 1, 1, c)
-				v.Fill(x+1, y, w-2, 1, c)
-				v.Fill(x+w-1, y+1, 1, 1, c)
+			drift := (tx/5*7 + ty/4*3 + g.T/9) % 24
+			for y := max(0, ty*16-cy); y < min(v.H, ty*16+16-cy); y++ {
+				line := v.Pix[y*v.W : y*v.W+v.W]
+				for x := max(0, tx*16-cx); x < min(v.W, tx*16+16-cx); x++ {
+					b := line[x] >> 16 & 255
+					fam := int(b&7 ^ b>>5)
+					if fam == 0 {
+						continue
+					}
+					if a := glint[(drift+fam*6)%24]; a > 0 {
+						line[x] = gfx.Mix(line[x], 0xffffffff, a)
+					}
+				}
 			}
 		}
 	}
 }
+
+// glint is how brightly a family of waves shines through its two seconds.
+var glint = [24]uint32{40, 90, 150, 200, 220, 200, 150, 90, 40}
 
 // ditch is the channel from the water wheel along the head of the field.
 func (g *Game) ditch(cx, cy int) {
@@ -536,31 +530,56 @@ func (g *Game) ditch(cx, cy int) {
 	}
 }
 
-// fall is a curtain of running water with foam at its foot.
+// fall is running water: strands at three speeds, a bright lip, and foam that boils and drifts at its foot.
 func (g *Game) fall(f [4]int, cx, cy int) {
 	v, x0, y0, w, h := g.View, f[0]-cx, f[1]-cy, f[2], f[3]
-	cs := [4]gfx.Color{gfx.RGB(0x5cb4ee), gfx.RGB(0x8fd0f8), gfx.RGB(0xc8ecff), gfx.RGB(0x4ba2e2)}
+	cs := [5]gfx.Color{gfx.RGB(0x3c9cd0), gfx.RGB(0x5cbce4), gfx.RGB(0x8cd8f0), gfx.RGB(0xc8f0fa), gfx.RGB(0xffffff)}
 	for i := 0; i < w; i++ {
-		for j := 0; j < h; j++ {
-			k := (j - g.T*2 + int(hash(i/3)*97)) & 31
-			c := cs[0]
+		r := hash(i/3 + 11)
+		speed, long := 2+int(r*3), 26+int(hash(i/3+77)*22)
+		edge := min(i, w-1-i)
+		top := int(3 * hash(i/4+5)) // the lip is not a ruler
+		if edge < 4 {
+			top += 4 - edge
+		}
+		for j := top; j < h; j++ {
+			k := (j*2 - g.T*speed + int(hash(i/3)*997)) % long
+			if k < 0 {
+				k += long
+			}
+			t := 1
 			switch {
-			case k < 9:
-				c = cs[1]
-			case k < 13:
-				c = cs[2]
-			case i%7 == 0:
-				c = cs[3]
+			case k < 3:
+				t = 4
+			case k < 8:
+				t = 3
+			case k < 15:
+				t = 2
+			case k > long-6 || i%6 == 0:
+				t = 0
 			}
-			if i < 2 || i > w-3 {
-				c = cs[2]
+			if j-top < 3 {
+				t = 3 + (i+g.T/6)%2
 			}
-			v.Set(x0+i, y0+j, c)
+			if edge < 2 {
+				t = max(t, 2)
+			}
+			v.Set(x0+i, y0+j, cs[t])
 		}
 	}
-	for i := 0; i < w/4+2; i++ {
-		r := 3 + int(2*math.Sin(float64(g.T)/7+float64(i*3)))
-		v.Oval(x0-2+i*4, y0+h, r+1, r, white, 200)
+	for i := 0; i < w+20; i += 3 { // foam
+		a := float64(g.T)/11 + float64(i)*.7
+		x, y := x0-10+i, y0+h-3+int(3*math.Sin(a)*math.Sin(float64(i)*.31))
+		n := 3 + int(2.4*math.Abs(math.Sin(a*.6+float64(i))))
+		v.Oval(x, y+2, n+2, n, cs[2], 200)
+		v.Oval(x, y, n, n-1, cs[4], 235)
+	}
+	for i := 0; i < 9; i++ { // drops thrown up, and mist
+		q := (g.T + i*23) % 60
+		x := x0 + int(hash(i*7+g.T/60)*float64(w))
+		y := y0 + h - 4 - int(14*math.Sin(float64(q)/60*math.Pi))
+		v.Fill(x+q/12*(i%3-1), y, 1, 1, cs[4])
+		v.Oval(x0+w/2+int(float64(w/2)*math.Sin(float64(i)*2.1+float64(g.T)/90)), y0+h+3-q/6, 9, 4, cs[4], uint32(46-q*46/60))
 	}
 }
 

@@ -15,7 +15,7 @@ def can_giua(a, cx):
     n = max(l, r)
     o = np.zeros((a.shape[0], 2 * n, 4), np.uint8)
     o[:, n - l : n - l + w] = a
-    return o, n
+    return o, int(n)
 
 
 def can_trai(a, cx, n):
@@ -88,21 +88,20 @@ def dinh_lang(m):
         for x, y, q in dong([(a, c, 0) for a, c in pts], 14):
             X = int(x) if not s_ else 251 - int(x)
             b.R(X - 1, int(y) - 1, 3, 3, "#58ac84" if int(x) % 6 < 4 else "#ffd24d")
-        X = 98 if not s_ else 251 - 98
-        b.B(X - 4, y0 - 19, 9, 8, "#58ac84")
-        b.R(X - 2, y0 - 17, 2, 2, "#ffffff")
-        b.R(X + 1 if not s_ else X - 3, y0 - 13, 3, 1, "#ee4e40")
+        rong = spr("....##....\n..#y#yy#..\n.#yggg##..\n.#gggwkg##\n#ygggggggo\n#yggggg##.\n.#gg#rr#..\n..##.##...", {"#": INK1, "g": "#58ac84", "y": "#ffd24d", "w": "#ffffff", "k": INK1, "r": "#ee4e40", "o": "#ffb050"})
+        b.dan(flip(rong) if s_ else rong, 95 if not s_ else 251 - 105, y0 - 21)
     q = np.hypot(b.xx - 125.5, b.yy - (y0 - 14)) <= 6
     b.put(nb(q) | q, "#8a5a1c")
     b.put(q, "#ffd24d")
     b.put(np.hypot(b.xx - 124, b.yy - (y0 - 16)) <= 2.4, "#fff2a8")
-    for s_ in (-1, 1):  # the corners curl
-        for i in range(15):
-            x, y = cx + s_ * (112 + i * 0.75), y1 - 13 - (i / 14) ** 2 * 11
-            b.R(int(x) - 2, int(y) - 2, 5, 6, INK1)
-        for i in range(15):
-            x, y = cx + s_ * (112 + i * 0.75), y1 - 13 - (i / 14) ** 2 * 11
-            b.R(int(x) - 1, int(y) - 1, 3, 4, ba if i % 4 else hi)
+    for s_ in (-1, 1):  # the corners run out into horns
+        for w_, c in ((3.4, INK1), (2.2, ba), (0.8, hi)):
+            for i in range(60):
+                t_ = i / 59
+                x, y = cx + s_ * (104 + 17 * t_), y1 - 9 - 13 * t_**1.9
+                k_ = max(0.5, w_ * (1 - 0.55 * t_))
+                q = np.hypot(b.xx - x, b.yy - y) <= k_
+                b.put(q, c)
     for x in (62, 100, 144, 182):
         den_long(b, x, wy + 10)
     return b.xong(126)
@@ -384,8 +383,8 @@ def cua_mo(m):
 
 def nha_kinh(m, vo=False):
     """The greenhouse: white iron, a pitched glass roof, plants pressing against the panes."""
-    b = Nha(136, 118, m, 87)
-    G = 108
+    b = Nha(136, 104, m, 87)
+    G = 96
     cx = 68
     k = "#5c7484"
     w = b.o(12, G - 54, 112, 50)
@@ -406,19 +405,19 @@ def nha_kinh(m, vo=False):
         b.R(12, y + 1, 112, 1, "#a8c4d0")
     f = b.o(11, G - 55, 114, 52)
     b.put(f & ~b.o(12, G - 54, 112, 50), k)
-    r = b.da_giac((36, G - 96), (100, G - 96), (130, G - 52), (6, G - 52))
+    r = b.da_giac((36, G - 86), (100, G - 86), (130, G - 52), (6, G - 52))
     b.put(r, "#a4def0")
     b.put(r & (((b.xx - cx) * 1.0 + b.yy * 1.4) % 47 < 7), "#e0f8fc")
     for i in range(-5, 6):
-        for j in range(44):
-            x = int(cx + i * (6.4 + j / 44 * 6.0))
-            b.R(x, G - 96 + j, 2 if i else 3, 1, "#f8fcff")
-    for y in (G - 96, G - 82, G - 67):
+        for j in range(34):
+            x = int(cx + i * (6.4 + j / 34 * 6.0))
+            b.R(x, G - 86 + j, 2 if i else 3, 1, "#f8fcff")
+    for y in (G - 86, G - 70):
         b.put(r & (b.yy >= y) & (b.yy < y + 2), "#f8fcff")
     b.muc(r, k)
     b.B(4, G - 54, 128, 5, "#f8fcff", k)
-    b.B(34, G - 100, 68, 6, "#f8fcff", k)
-    for i, (x, y) in enumerate(((22, G - 76), (92, G - 86), (30, G - 48), (100, G - 44), (60, G - 92)) if vo else ()):
+    b.B(34, G - 90, 68, 6, "#f8fcff", k)
+    for i, (x, y) in enumerate(((26, G - 74), (92, G - 80), (30, G - 48), (100, G - 44), (60, G - 84)) if vo else ()):
         a = canh_vo[:, ::-1] if i % 2 else canh_vo
         b.dan(a, x, y)
     b.B(cx - 12, G - 42, 25, 40, "#dcf4fa", k)
@@ -629,8 +628,8 @@ NHA_MOI["chuong_bo_lon"] = lambda m: chuong_bo(m, True)
 
 def chuong_ngua(m):
     """The stable: half doors, one horse looking out, a horseshoe, saddle on the rail."""
-    b = Nha(124, 116, m, 99)
-    G = 108
+    b = Nha(124, 100, m, 99)
+    G = 92
     cx = 62
 
     def mo():
@@ -646,8 +645,8 @@ def chuong_ngua(m):
         ngua = spr("....##....\n...#mb#...\n..#mbbb#..\n..#mbbkb#.\n.#mmbbbb#.\n.#mbbbbbb#\n.#mbb#bwn#\n.#mbb#.##.\n.#mbb#....", {"#": INK1, "b": "#b87848", "m": "#5c3430", "k": INK1, "w": "#f4dcc0", "n": "#7c4c3c"})
         b.dan(ngua, 21, G - 31)
 
-    khoi(b, 10, 104, G, 46, 42, "go", "nau", "vay", mau=("#e8b888", "#c89058", "#8f5c38"), cot_="#fff0dc", mo=mo, chan=False)
-    q = (np.hypot(b.xx - cx, b.yy - (G - 58)) <= 9) & ~((np.hypot(b.xx - cx, b.yy - (G - 57)) <= 5.4) | ((np.abs(b.xx - cx) < 5) & (b.yy > G - 57)))
+    khoi(b, 10, 104, G, 44, 34, "go", "nau", "vay", mau=("#e8b888", "#c89058", "#8f5c38"), cot_="#fff0dc", mo=mo, chan=False)
+    q = (np.hypot(b.xx - cx, b.yy - (G - 55)) <= 9) & ~((np.hypot(b.xx - cx, b.yy - (G - 54)) <= 5.4) | ((np.abs(b.xx - cx) < 5) & (b.yy > G - 54)))
     b.muc(q)
     b.put(q, "#b8c4d4")
     b.put(q & (b.xx < cx - 4), "#e8f0f8")
@@ -683,7 +682,7 @@ def do_trai(m):
         b.B(u, y - 2, 4, 4, "#fffaf0", "#8a6a5c")
         b.B(u, y + 2, 4, 4, "#fffaf0", "#8a6a5c")
     b.R(x - 6, y + 1, 13, 2, "#fffaf0")
-    D["p/chuong_cho"], _ = b.xong(24)
+    D["v/chuong_cho"], _ = b.xong(24)
     b = Nha(30, 40, m, 2)  # letter box: a bird house on a post, its flag
     b.B(13, 16, 5, 23, GO[1], "#6b3a2c")
     b.R(14, 17, 1, 21, GO[0])

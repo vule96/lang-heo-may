@@ -5,18 +5,18 @@ import (
 	"heomay/internal/sim"
 )
 
-// lot is a piece of ground outside the farm where a house goes up during the game. The spot is its doorstep, which has the
-// name of the building everywhere: in the map, in the list of works and as the room behind the door.
-type lot struct {
-	m, id      string
-	w, h, door int // of the picture; door = middle of the doorway from its left edge
-}
+// lots are the pieces of ground outside the farm where a house goes up during the game: the map and the building. The spot
+// is its doorstep, which has the name of the building everywhere: in the map, in the list of works and as the room behind the door.
+var lots = [][2]string{{"lang_giua", "nha_khach"}, {"nui", "nghi_nui"}, {"ben_thuyen", "nghi_bien"}, {"doi_che", "nghi_che"}}
 
-var lots = []lot{
-	{"lang_giua", "nha_khach", 116, 86, 58},
-	{"nui", "nghi_nui", 96, 86, 40},
-	{"ben_thuyen", "nghi_bien", 96, 88, 48},
-	{"doi_che", "nghi_che", 96, 86, 48},
+// house puts a building on its doorstep: the picture, the walls to both sides of the door, the door.
+func (w *World) house(m *Map, pic, room string) {
+	q, size, sill := m.Places[room], w.DB.Pics["n/"+pic], w.DB.Sill[pic]
+	x, y := int(q.X), int(q.Y)
+	left, deep := x-sill, max(46, min(size[3]-26, 78))
+	m.Stalls = append(m.Stalls, Stall{Thing{"@" + pic, left, y - size[3], false}, Box{left + 5, y - deep, sill - 13, deep - 5}},
+		Stall{Box: Box{x + 8, y - deep, size[2] - sill - 13, deep - 5}}, Stall{Box: Box{x - 8, y - deep, 16, deep - 18}})
+	m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, room, "cua", false})
 }
 
 // Stands tells whether such a house has been built: the guest house comes with the village hall.
@@ -39,15 +39,9 @@ func (w *World) raiseTown() {
 	}
 	w.stalls()
 	for _, l := range lots {
-		m := w.Maps[l.m]
-		q := m.Places[l.id]
-		x, y := int(q.X), int(q.Y)
-		if !w.Stands(l.id) {
-			continue
+		if w.Stands(l[1]) {
+			w.house(w.Maps[l[0]], l[1], l[1])
 		}
-		left := x - l.door
-		m.Stalls = append(m.Stalls, Stall{Thing{"@" + l.id, left, y - l.h, false}, Box{left + 4, y - 46, l.door - 12, 41}}, Stall{Box: Box{x + 8, y - 46, l.w - l.door - 12, 41}}, Stall{Box: Box{x - 8, y - 46, 16, 28}})
-		m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, l.id, "cua", false})
 	}
 	m := w.Maps["xom_nghe"]
 	name := "cau_gay"

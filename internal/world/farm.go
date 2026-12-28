@@ -81,19 +81,14 @@ func (w *World) raise() {
 	built := func(id string) bool { return s.Count["xay:"+id] > 0 }
 	wall := func(b Box) { m.Stalls = append(m.Stalls, Stall{Box: b}) }
 	if s.Count["nha"] > 0 { // the kitchen wing beside the old house
-		wall(Box{284, 152, 32, 38})
+		wall(Box{278, 130, 48, 60})
 	}
 	if built("nha_kinh") {
-		q := m.Places["nha_kinh"]
-		x, y := int(q.X), int(q.Y)
-		name := "@nha_kinh"
+		name := "nha_kinh"
 		if s.Count["kinh_vo"] > 0 {
-			name = "@nha_kinh_vo"
+			name = "nha_kinh_vo"
 		}
-		m.Stalls = append(m.Stalls, Stall{Thing{name, x - 56, y - 96, false}, Box{x - 52, y - 46, 44, 41}})
-		wall(Box{x + 8, y - 46, 44, 41})
-		wall(Box{x - 8, y - 46, 16, 28})
-		m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, "nha_kinh", "cua", false})
+		w.house(m, name, "nha_kinh")
 	}
 	if built("guong") {
 		q := m.Places["guong"]
@@ -118,20 +113,14 @@ func (w *World) raise() {
 			m.Stalls = append(m.Stalls, q.Stall)
 		}
 	}
-	for id, b := range map[string][3]int{"chuong_ga_lon": {624, 176, 52}, "chuong_bo_lon": {841, 188, 80}} { // wider than what stood here before
+	for id, b := range map[string][2]int{"chuong_ga_lon": {624, 176}, "chuong_bo_lon": {841, 188}} { // wider than what stood here before
 		if built(id) {
-			x, foot, half := b[0], b[1], b[2]
-			wall(Box{x - half, foot - 40, half - 8, 38})
-			wall(Box{x + 8, foot - 40, half - 8, 38})
-			wall(Box{x - 8, foot - 40, 16, 22})
+			x, foot, half := b[0], b[1], w.DB.Pics["n/"+id][2]/2-6
+			wall(Box{x - half, foot - 60, half - 8, 58})
+			wall(Box{x + 8, foot - 60, half - 8, 58})
 		}
 	}
 	if built("chuong_ngua") {
-		q := m.Places["chuong_ngua"]
-		x, y := int(q.X), int(q.Y)
-		m.Stalls = append(m.Stalls, Stall{Thing{"@chuong_ngua", x - 43, y - 92, false}, Box{x - 38, y - 46, 30, 40}})
-		wall(Box{x + 8, y - 46, 32, 40})
-		wall(Box{x - 8, y - 46, 16, 28})
-		m.Doors = append(m.Doors, Door{x - 8, y - 16, 16, 9, "chuong_ngua", "cua", false})
+		w.house(m, "chuong_ngua", "chuong_ngua")
 	}
 }

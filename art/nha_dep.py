@@ -25,7 +25,7 @@ def khoi(b, x, w, G, h, rh, wall, pal, kieu="ong", mau=None, cot_="#b8703c", loe
 @nha_
 def tap_hoa(m):
     """Bà Đong's shop: wide open front under a striped awning, a gable with a round window, crates and jars."""
-    b = Nha(150, 132, m, 3)
+    b = Nha(153, 132, m, 3)
     G = 122
 
     def mo():
@@ -58,7 +58,7 @@ def tap_hoa(m):
 @nha_
 def quan_ba_noi(m):
     """The tavern: two storeys, red lanterns, three pots smoking on the side stove."""
-    b = Nha(168, 162, m, 5)
+    b = Nha(171, 162, m, 5)
     G = 152
     ong_khoi2(b, 140, 48, 40)
     tuong2(b, "voi", 34, G - 96, 104, 44, "trang", "#a84c38", False, 8)  # upper floor
@@ -136,8 +136,9 @@ def thu_vien(m):
     b.R(91, G - 82, 1, 7, INK1)
     b.R(91, G - 76, 5, 1, INK1)
     mai_hoi(b, 62, 122, G - 92, G - 120, 14, "xanh", "vay")
-    b.R(91, G - 142, 2, 10, "#c98a50")
-    b.R(86, G - 139, 12, 1, "#c98a50")
+    b.R(91, G - 141, 2, 9, "#c98a50")  # a quill for a weather vane
+    long_ = spr("......##\n....##w#\n..##ww#.\n.#wwb#..\n#wbb#...\n##b#....\n.##.....", {"#": INK1, "w": "#fffaf0", "b": "#8cc4f0"})
+    b.dan(long_, 88, G - 146)
     bang(b, 80, G - 60, "sach", 24, 21)
     leo(b, [(76, G - 2), (74, G - 22), (80, G - 40), (92, G - 44), (106, G - 38), (110, G - 18)], ("#ff8cac", "#ffc4d4", "#ffffff"), 4.4, day=0.5, seed=3)
     bac_them(b, 78, G - 2, 28)
@@ -745,7 +746,7 @@ def nha_che(m):
 @nha_
 def nha_rung(m):
     """The ranger's cabin: whole logs, a roof the moss has taken, antlers of driftwood, firewood to the eaves."""
-    b = Nha(136, 122, m, 47)
+    b = Nha(139, 122, m, 47)
     G = 112
     ong_khoi2(b, 96, 12, 40, "da")
 

@@ -24,6 +24,9 @@ import pixfont as pf
 from ca_lang import spec
 from bien_dang import bien_dang
 from chan_dung import bust
+import bo_nha
+import nha_lon
+import ve_dat
 from ve_dat import luu_png
 
 OUT = "../assets"
@@ -41,6 +44,15 @@ def lam_tron(a):
 for n, a in VT.items():
     A["v/" + n] = a
 for n, (a, cx, sn) in NHA.items():
+    if n in ve_dat.NHA4:
+        q = ve_dat.NHA4[n]
+        A["n/" + n] = q[0]
+        for m in (1, 2, 3):
+            if q[m].shape != q[0].shape or not np.array_equal(q[m], q[0]):
+                A[f"n/{n}.{m}"] = q[m]
+        continue
+    if n == "cay_da":
+        continue
     A["n/" + n] = a
     A["n/" + n + ".3"] = tuyet_mai(a, *sn) if sn else tang_tuyet(a, 5)
 for n, a in ND.items():
@@ -56,7 +68,8 @@ for n, a in do_moi.THAM.items():
 for n, a in do_moi.CHUONG.items():
     A["p/" + n] = a
 for n, a in do_moi.CONG.items():
-    A["v/" + n] = a
+    if n + ".0" not in VT:
+        A["v/" + n] = a
 for n, a in lang_moi.BE.items():
     A["a/" + n] = a
 for n, a in hoi.HOI.items():
@@ -67,8 +80,14 @@ A.update(thu.xuat())
 A["v/mu_rom"] = nguoi.mu_rom()
 for lv in range(4):  # the player's house by size and roof
     for i, roof in enumerate(nha_minh.ROOFS):
-        a = nha_minh.doi_mai(nha_minh.nha_cap(lv), roof)
-        A[f"n/nha_minh{lv + 1}.{i}"], A[f"n/nha_minh{lv + 1}.{i}.3"] = a, nha_minh.tuyet(a, roof)
+        for m in range(4):
+            A[f"n/nha_minh{lv + 1}.{i}" + (f".{m}" if m else "")] = nha_lon.nha_minh(lv, roof, m)[0]
+for i, roof in enumerate(nha_minh.ROOFS):  # a sample of each roof
+    b = bo_nha.Nha(22, 22, 0, 1)
+    bo_nha.lop(b, b.o(0, 0, 22, 22), roof, b.xx, b.yy, "ong")
+    A[f"n/mau_mai.{i}"] = b.a
+CUA = {n: int(NHA[n][1]) for n in ve_dat.NHA4 if NHA[n][1] is not None}  # where the doors are, from the left edge
+json.dump(CUA, open(f"{OUT}/cua_nha.json", "w"), separators=(",", ":"))
 MUA_CAY = json.load(open("../data/cay_trong.json")) if os.path.exists("../data/cay_trong.json") else []
 SEASON = {c["id"]: c["mua"][0] for c in MUA_CAY}
 for n, (u, r) in CAY.items():

@@ -21,6 +21,15 @@ DOI = dict(
     h_v=("#ffd84c", "#ffe04c", "#f0a040", "#eef4fe"),
     h_h=("#f890b8", "#ff7c68", "#e87848", "#eef4fe"),
     h_x=("#8cacf4", "#b48cf0", "#c89058", "#eef4fe"),
+    # fields of flowers: head and its shade
+    hf_a=("#ff7cac", "#ff6858", "#f0a03c", "#f3f7ff"),
+    hf_A=("#d84c84", "#cc3c40", "#c46c28", "#d3dff1"),
+    hf_b=("#ffd860", "#ffc428", "#e87c40", "#f2f6ff"),
+    hf_B=("#e0a030", "#dc8c18", "#b44c2c", "#d2def0"),
+    hf_c=("#b890f4", "#9484f4", "#cc74a8", "#f1f5ff"),
+    hf_C=("#8860c8", "#6454c4", "#984878", "#d1ddef"),
+    hf_d=("#fff8f4", "#fff0f8", "#ffdca4", "#f0f4ff"),
+    hf_D=("#e4c8d0", "#e8bcd4", "#dca464", "#d0dcee"),
     # earth
     da_l=("#f2d69a", "#f4d892", "#ecca90", "#f0eef2"),
     da_b=("#e4c07c", "#e6c274", "#dab272", "#dedde6"),
@@ -46,7 +55,7 @@ DOI = dict(
     ct_b=("#f6e0a8", "#f8e2a4", "#eed8a4", "#efeef0"),
     ct_d=("#e6c884", "#e8ca80", "#dcbe82", "#d6d8e0"),
     ct_s=("#c8a460", "#caa65c", "#bc9a60", "#b4b8c8"),
-    # fresh water from the bank to the middle; nl_* are nearly the same and take turns in shining (scene/village.go)
+    # fresh water from the bank to the middle
     nu_f=("#d4f6f2", "#d8f8f0", "#d8f0ea", "#f0faff"),
     nu_1=("#8ce0dc", "#84e4dc", "#8cd4d0", "#b8dcec"),
     nu_2=("#60c8d8", "#58cce0", "#60b8c8", "#94c4e0"),
@@ -59,8 +68,6 @@ DOI = dict(
     bi_4=("#3484cc", "#2c88d8", "#3678b8", "#4a84bc"),
 )
 MAU = {k: v[0] for k, v in DOI.items()}
-LAP = ("#50b8d8", "#58b0d0", "#50b0d8", "#48b8d0")  # four waves that shine in turn, on fresh water
-LAP2 = ("#40a6e6", "#48a6de", "#489ee6", "#40a6de")  # and on the sea
 MUA_NEN = [{}, {}, {}, {}]
 for k_, v_4 in DOI.items():
     for i_ in (1, 2, 3):
@@ -164,6 +171,33 @@ def co_cao(p, m, seed=1, luong=11):
     dro = sh(m, 0, 3, False) & ~m
     p.fill(dro, MAU["co_s"])
     p.fill(nb(m) & ~m & ~dro, MAU["ca_d"])
+    return m
+
+
+def dong_hoa(p, m, mau="abcd", seed=1, bang_=3):
+    """A field of flowers in rows, so many rows of each colour."""
+    h, w = m.shape
+    m = ran(m, seed, 3, 0.8)
+    p.fill(m, MAU["ca_d"])
+    rai_net(p, m, seed, 9, [(3, "ca_b", ((0, 0), (0, 1))), (2, "ca_l", ((0, 0),)), (2, "ca_o", ((0, 0), (1, 1)))])
+    r = rng(seed)
+    ys = np.nonzero(m.any(1))[0]
+    j = 0
+    for y in range(ys[0] + 4, ys[-1] - 1, 7):
+        k = mau[(j // bang_) % len(mau)]
+        x = int(r.integers(1, 5)) + (j % 2) * 3
+        while x < w - 5:
+            Y = y + int(r.integers(-1, 2))
+            if 1 < Y < h - 4 and m[Y - 1, x] and m[min(h - 1, Y + 3), x + 3]:
+                p.a[Y + 3 : Y + 5, x + 1] = C(MAU["ca_o"])
+                p.a[Y : Y + 3, x : x + 4] = C(MAU["hf_" + k])
+                p.a[Y + 3, x + 1 : x + 3] = C(MAU["hf_" + k.upper()])
+                p.a[Y + 2, x] = p.a[Y + 2, x + 3] = C(MAU["hf_" + k.upper()])
+                p.a[Y + 1, x + 1] = C(MAU["hf_d" if k != "d" else "hf_b"])
+            x += int(r.integers(5, 8))
+        j += 1
+    p.fill(m & ~sh(m, 0, -2), MAU["ca_o"])
+    p.fill(nb(m) & ~m, MAU["ca_d"])
     return m
 
 
@@ -322,7 +356,7 @@ def san_gach(p, m, o=12, vong=None, seed=1):
         p.fill(zg, MAU["ga_l"])
         # petals of a lotus, sixteen of them
         a16 = np.abs(((an * 8 / math.pi) % 1) - 0.5) * 2
-        pe = m & (rr > R * 0.72) & (rr < R - 9) & (a16 < np.sqrt(np.clip(1 - ((rr - R * 0.72) / (R * 0.28 - 9)) ** 1.6, 0, 1)))
+        pe = m & (rr > R * 0.72) & (rr < R - 9) & (a16 < np.sqrt(np.clip(1 - np.clip((rr - R * 0.72) / (R * 0.28 - 9), 0, 1) ** 1.6, 0, 1)))
         p.fill(pe, MAU["ga_l"])
         p.fill(pe & (a16 < 0.16), MAU["ga_b"])
         # a star in the middle, as on the old bronze drums
@@ -442,27 +476,32 @@ def vien(p, m, seed=1, k="xam", cach=11, lon=(7, 13), hut=0.0, khi=None):
 
 
 # ---------------------------------------------------------------- water
-def nuoc(p, m, seed=1, sau=26, bo=True, lap=LAP):
+def song_nuoc(m, fam, seed, buoc=6, dai_=(3, 7), xa_=(6, 17), min_=2.0):
+    """Wavelets in staggered rows. fam gets the number, 1 to 4, of the family each belongs to: they shine in turn (scene/village.go)."""
+    h, w = m.shape
+    r = rng(seed)
+    d = xa(m, 40)
+    for j in range(3, h - 5, buoc):
+        i = int(r.integers(0, 14))
+        while i < w - dai_[1] - 4:
+            n = int(r.integers(*dai_))
+            if d[j, i] > min_ and d[j, i + n + 1] > min_:
+                q = int(r.integers(0, 4))
+                fam[j + 1, i] = fam[j + 1, i + n] = q + 1
+                fam[j, i + 1 : i + n] = q + 1
+                if n > 4:
+                    fam[j + 3, i + 2 : i + 4] = (q + 2) % 4 + 1
+            i += n + int(r.integers(*xa_))
+
+
+def nuoc(p, m, seed=1, sau=26, bo=True, fam=None):
     """Ponds and streams: pale at the rim, deeper inside, waves lying in rows; a bank of earth at the far side."""
     h, w = m.shape
     yy, xx = np.mgrid[0:h, 0:w]
     d = xa(m, 90) + (noise(h, w, 26, seed, 2) - 0.5) * 9
     dai(p, m, d / sau, ("nu_1", "nu_2", "nu_3"), (0.30, 0.72), 0.13)
-    r = rng(seed + 1)
-    # small wavelets in staggered rows; each belongs to one of four families
-    for j in range(2, h - 4, 6):
-        i = int(r.integers(0, 14))
-        while i < w - 9:
-            n = int(r.integers(3, 7))
-            if m[j, i] and m[j, i + n + 1] and m[min(h - 1, j + 2), i] and m[max(0, j - 3), i]:
-                q = int(r.integers(0, 4))
-                c = C(lap[q])
-                p.a[j + 1, i] = c
-                p.a[j, i + 1 : i + n] = c
-                p.a[j + 1, i + n] = c
-                if n > 4 and m[j + 3, i + 3]:
-                    p.a[j + 3, i + 2 : i + 4] = C(lap[(q + 2) % 4])
-            i += n + int(r.integers(6, 17))
+    if fam is not None:
+        song_nuoc(m, fam, seed + 1)
     f = m & ~(sh(m, 0, -1) & sh(m, 1, 0) & sh(m, -1, 0) & sh(m, 0, 1))
     p.fill(f, MAU["nu_f"])
     f2 = m & ~(sh(m, 0, -2) & sh(m, 2, 0) & sh(m, -2, 0)) & (noise(h, w, 9, seed + 2, 1) > 0.45)

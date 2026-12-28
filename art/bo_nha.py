@@ -26,6 +26,11 @@ class Nha(Be):
         s.mai = np.zeros((h, w), bool)
         s.yy, s.xx = np.mgrid[0:h, 0:w]
 
+    def dan(s, q, x, y):
+        h, w = q.shape[:2]
+        if x < s.w and y < s.h and x + w > 0 and y + h > 0:
+            super().dan(q, x, y)
+
     def da_giac(s, *pts):
         q = np.zeros((s.h, s.w), np.uint8)
         cv2.fillPoly(q, [np.array(pts, np.int32)], 1)
@@ -51,13 +56,13 @@ class Nha(Be):
     def xong(s, cx):
         """Snow in winter, then the finished picture and its door."""
         if s.a[0, :, 3].any() or s.a[:, 0, 3].any() or s.a[:, -1, 3].any():
-            print("cut off:", sys._getframe(1).f_code.co_name)
+            print("cut off:", sys._getframe(1).f_code.co_name, *[k for k, v in (("top", s.a[0, :, 3]), ("left", s.a[:, 0, 3]), ("right", s.a[:, -1, 3])) if v.any()])
         if s.mua == 3:
             s.tuyet()
         z = s.a[..., 3] > 0
         xs, y0 = np.nonzero(z.any(0))[0], np.nonzero(z.any(1))[0][0]
         x0, x1 = xs[0], xs[-1] + 1
-        return s.a[y0:, x0:x1].copy(), cx - x0
+        return s.a[y0:, x0:x1].copy(), int(cx - x0)
 
     def tuyet(s):
         k = s.mai & (s.a[..., 3] > 0)

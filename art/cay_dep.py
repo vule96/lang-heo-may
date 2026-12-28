@@ -76,7 +76,8 @@ def cay_tron(kind, m, seed=1, w=54, h=62, cao=0.36, tw=8, day=1.0, qua=None, bet
     H = h * (1 - cao) + 6
     than(a, cx, H * 0.72, h - 1, tw)
     cy = H / 2
-    rx, ry = w / 2 - 6, H / 2 - 5
+    rx, ry = w / 2 - 8.5, H / 2 - 8
+    cy += 1
     P_ = []
     n = int(15 * day * (w * H) / (54 * 46))
     for ring, k in ((1.0, 0.62), (0.62, 0.42), (0.2, 0.2)):
@@ -185,11 +186,11 @@ def cay_lieu(m, seed=1, w=72, h=78):
     for i in range(13):
         an = i / 13 * 2 * math.pi
         chum_la(a, pal, cx + 20 * math.cos(an), 20 + 10 * math.sin(an), 11, seed + i * 9, 0.2 - 0.3 * math.sin(an))
-    for i in range(25):  # hanging switches
-        x = 3 + i * (w - 6) / 24
+    for i in range(46):  # hanging switches
+        x = 3 + i * (w - 6) / 45
         u = abs(x - cx) / (w / 2)
-        y0 = 13 + 16 * u**2
-        n = int(30 + 14 * u + r.integers(-6, 7))
+        y0 = 12 + 10 * u**2
+        n = int(26 + 20 * u + r.integers(-7, 8))
         for j in range(n):
             y = int(y0 + j)
             X = int(x + 1.6 * math.sin(j * 0.18 + i) * (j / n) + (x - cx) * 0.05 * j / n)
@@ -285,6 +286,57 @@ def bui_chuoi(m, seed=1, w=64, h=70):
     return tang_tuyet(a, 2, 5) if m == 3 else a
 
 
+def cay_da_moi(m, w=176, h=150, seed=3):
+    """The old banyan: a crown as wide as a yard, many trunks grown together, roots let down like curtains."""
+    a = np.zeros((h, w, 4), np.uint8)
+    pal = LA5["dam"][m if m != 2 else 0]
+    cx = w / 2 - 0.5
+    r = rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    t = np.clip((yy - h * 0.48) / (h * 0.52), 0, 1)
+    g = np.zeros((h, w), bool)
+    for dx, q, s_ in ((0, 13, 1), (-20, 7, -0.5), (19, 8, 0.6), (-38, 3.4, -0.3), (39, 3.8, 0.3), (-54, 2.4, 0.2), (55, 2.6, -0.2)):
+        g |= (np.abs(xx - cx - dx - s_ * 9 * np.sin(t * 2.2)) < q * (1 + 0.95 * np.clip(t - 0.72, 0, 1) * 2.6)) & (yy > h * 0.42) & (yy < h - 3 - abs(dx) * 0.09)
+    put(a, g, "#b08054")
+    k = noise(h, w, 5, seed, 1) * 0.6 + RAND[(xx + 1.6 * np.sin(yy / 9)).astype(int) * 7 % 4099] * 0.6
+    ld = np.zeros((h, w))  # light from the left on every trunk
+    for y in range(h):
+        x0 = None
+        for x in range(w):
+            if g[y, x]:
+                x0 = x if x0 is None else x0
+                ld[y, x] = x - x0
+            else:
+                x0 = None
+    rd = ld[:, ::-1] * 0
+    put(a, g & (k < 0.42), "#8f6242")
+    put(a, g & (k > 0.84), "#cc9c6c")
+    put(a, g & (ld < 2), "#dcb488")
+    rr_ = g & ~(sh(g, -1, 0) & sh(g, -2, 0) & sh(g, -3, 0))
+    put(a, rr_, "#7a5038")
+    put(a, g & (yy < h * 0.64) & ((xx + yy) % 2 == 0), "#7a5038")
+    put(a, g & (yy < h * 0.58), "#6c4632")
+    put(a, nb(g) & ~g, "#42282a")
+    for _ in range(44):  # aerial roots
+        x, y, n = int(r.integers(14, w - 14)), int(h * 0.50), int(r.integers(8, 34))
+        a[y : y + n, x] = (*C("#8a6a48"), 255)
+        if r.random() < 0.4:
+            a[y : y + n - 3, x + 1] = (*C("#b89468"), 255)
+    P_ = []
+    H = h * 0.70
+    for ring, n in ((1.0, 24), (0.74, 18), (0.46, 12), (0.18, 6)):
+        for i in range(n):
+            an = (i + r.random() * 0.6) / n * 2 * math.pi
+            sy = math.sin(an)
+            P_.append((cx + (w / 2 - 15) * ring * math.cos(an), H / 2 + 2 + (H / 2 - 13) * ring * sy * (1 if sy < 0 else 0.86)))
+    P_.sort(key=lambda p: p[1])
+    for i, (x, y) in enumerate(P_):
+        chum_la(a, pal, x, y, 13.5 * (0.9 + 0.25 * r.random()), seed * 13 + i * 7, 0.34 - 0.74 * y / H - 0.16 * (x - cx) / (w / 2))
+    z = a[..., 3] > 0
+    put(a, nb(z) & ~z & (yy < H + 6), pal[4])
+    return a
+
+
 def lap_cay():
     for m in range(4):
         for i, sd in enumerate((1, 12, 15)):
@@ -298,6 +350,7 @@ def lap_cay():
         CAY_MOI[f"cay_dai.{m}"] = cay_tron("trang", m, 13, 58, 58, 0.36)
         CAY_MOI[f"cay_khe.{m}"] = cay_tron("xanh", m, 21, 60, 62, 0.34, 8, 1.0, ("#ffd24d", (1, 2), 9))
         CAY_MOI[f"cay_hong.{m}"] = cay_tron("dam", m, 23, 58, 62, 0.34, 8, 1.0, ("#ff8a3c", (2,), 11))
+        CAY_MOI[f"cay_da.{m}"] = cay_da_moi(m) if m != 3 else tang_tuyet(cay_da_moi(3), 3, 2)
         CAY_MOI[f"cay_lieu.{m}"] = cay_lieu(m)
         CAY_MOI[f"cay_cau.{m}"] = cay_cau(m)
         CAY_MOI[f"cay_chuoi.{m}"] = bui_chuoi(m)
