@@ -262,8 +262,10 @@ func (b *Bot) Order(shop, spot string, answer int, want func(name string) bool) 
 	if !b.Travel(shop, spot) {
 		return false
 	}
-	b.Press(scene.BOk)
-	b.Hush(func([]string) int { return answer })
+	for i := 0; i < 2 && g.Look().Screen != "bench"; i++ { // the first time they may ask for a favour instead
+		b.Press(scene.BOk)
+		b.Hush(func([]string) int { return answer })
+	}
 	if g.Look().Screen != "bench" {
 		b.Hush(nil)
 		return false

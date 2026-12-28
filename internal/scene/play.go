@@ -7,6 +7,7 @@ import (
 	"heomay/internal/sim"
 	"heomay/internal/world"
 	"math"
+	"slices"
 	"strings"
 )
 
@@ -456,6 +457,9 @@ func (p *play) look(g *Game, m *world.Map) hint {
 			}
 		}
 	}
+	if _, _, far, _ := g.shore(m, 2); far > 0 && st.ID == "can_cau" {
+		return hint{key: BOk, text: "Quăng câu", x: x, y: y - 20, do: func() { p.use(g) }}
+	}
 	return card
 }
 
@@ -838,6 +842,35 @@ func (p *play) click(g *Game, m *world.Map) {
 			return
 		}
 	}
+	switch p.hand(g).ID {
+	case "coi", "dia": // they need no target: a click on himself will do
+		if math.Abs(x-b.X) < 10 && y < b.Y+4 && y > b.Y-34 {
+			p.use(g)
+			return
+		}
+	case "vot":
+		for _, q := range g.bugs.l {
+			if bx, by := q.x, q.y-q.z*.4; math.Hypot(bx-x, by-y) < 16 {
+				hit := func() { face(bx, by); p.use(g) }
+				if math.Hypot(bx-b.X, by-b.Y) < 34 {
+					p.way = nil
+					hit()
+				} else {
+					walk(bx, by+14, hit)
+				}
+				return
+			}
+		}
+	}
+	if d := m.DoorSeen(x, y); d != nil {
+		cx, cy := float64(d.X+d.W/2), float64(d.Y+d.H/2)
+		walk(cx, cy, func() {
+			if m.DoorAt(b.X, b.Y) == d {
+				p.door(g, d)
+			}
+		})
+		return
+	}
 	for _, sp := range spots[m.ID] {
 		if q, ok := m.Places[sp.at]; ok && math.Hypot(q.X+world.DX[q.Dir]*12-x, q.Y+world.DY[q.Dir]*14-y) < 22 {
 			sp, q := sp, q
@@ -914,7 +947,14 @@ func (p *play) click(g *Game, m *world.Map) {
 			}
 		}
 	}
-	if m.GroundAt(int(x), int(y)) == 'w' {
+	if m.Water(int(x), int(y)) != "" {
+		was := b.Dir
+		if face(x, y); p.hand(g).ID == "can_cau" && p.look(g, m).text == "Quăng câu" { // already on the bank
+			p.way = nil
+			try()
+			return
+		}
+		b.Dir = was
 		walk(x, y, func() { face(x, y); try() })
 		return
 	}
@@ -1142,8 +1182,12 @@ func (p *play) hud(g *Game) {
 	}
 	// the eight things at hand
 	x0, y0 := 320-8*26/2, 321
-	if mx, my := g.board(g.W.Me.X, g.W.Me.Y); my > 312 && mx > x0-24 && mx < 640-x0+24 {
-		y0 = 4 // never over one's own feet
+	under := func(x, y float64) bool {
+		mx, my := g.board(x, y)
+		return my > 312 && mx > x0-24 && mx < 640-x0+24
+	}
+	if under(g.W.Me.X, g.W.Me.Y) || slices.ContainsFunc(g.W.Maps[g.W.Me.Map].Doors, func(d world.Door) bool { return under(float64(d.X+d.W/2), float64(d.Y+d.H/2)) }) {
+		y0 = 4 // never over one's own feet, nor over the way out
 	}
 	b.Board(x0-9, y0, 8*26+17, 37)
 	p.hits.add(6, 6, 152, 46, 20)

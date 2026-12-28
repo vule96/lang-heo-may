@@ -6,7 +6,9 @@ import (
 	"heomay/internal/audio"
 	"heomay/internal/data"
 	"heomay/internal/sim"
+	"heomay/internal/world"
 	"io/fs"
+	"math"
 	"strings"
 	"testing"
 )
@@ -245,6 +247,166 @@ func TestScreens(t *testing.T) {
 			for c := range g.A.F.Lost {
 				t.Errorf("%s: no letter %q", n, c)
 			}
+		}
+	}
+}
+
+// Who plays with the mouse alone clicks on the picture of a door, not on the step before it: every door of every map must answer.
+func TestDoorsByMouse(t *testing.T) {
+	g := load(t)
+	for id, m := range world.New(g.DB, sim.New(g.DB, "Vũ", "Heo May", 3)).Maps {
+		for i, d := range m.Doors {
+			for _, at := range [][2]int{{d.W / 2, d.H / 2}, {d.W / 2, -10}, {2, -18}} {
+				if d.Edge && at[1] < 0 {
+					continue
+				}
+				s := sim.New(g.DB, "Vũ", "Heo May", 3)
+				s.Day, s.Min, s.Count["mo_dau"] = 12, 600, 1
+				g.Farm(s)
+				g.Peek("play")
+				b := &g.W.Me
+				x, y := float64(d.X+at[0]), float64(d.Y+at[1])
+				cx, cy := float64(d.X+d.W/2), float64(d.Y+d.H/2)
+				b.Map = id
+				for away := 60.0; away > 12 && (away == 60 || !m.Free(b.X, b.Y)); away -= 4 { // some steps inside, where nothing stands
+					switch {
+					case !d.Edge:
+						b.X, b.Y = cx, cy+away
+					case d.H > d.W:
+						b.X, b.Y = cx+math.Copysign(away, float64(m.W*8)-cx), cy
+					default:
+						b.X, b.Y = cx, cy+math.Copysign(away, float64(m.H*8)-cy)
+					}
+				}
+				if d.To == "mo_ho" { // out on the ice
+					s.Day = 300
+				}
+				if g.W.Real(d.To) == "" { // not built yet
+					continue
+				}
+				for _, a := range g.W.Folk {
+					a.Away = true
+				}
+				for range 90 {
+					g.Update(Input{})
+				}
+				g.Draw()
+				k := float64(g.Scale) / float64(g.ViewZ)
+				g.Update(Input{Click: true, Held: BOk, MX: int((x - g.cam[0]) / k), MY: int((y - g.cam[1]) / k)})
+				n := 0
+				for ; n < 240 && b.Map == id && g.Top() == g.stack[0]; n++ {
+					g.Update(Input{})
+				}
+				if n == 240 {
+					t.Errorf("%s: door %d to %s stays unopened when clicked at %v: %v %v way %v cam %v k %v", id, i, d.To, at, b.X, b.Y, g.Top().(*play).way, g.cam, k)
+				}
+			}
+		}
+	}
+}
+
+// A click on anybody in a shop, also behind the counter, must end in a talk or in the shop's list.
+func TestShopsByMouse(t *testing.T) {
+	g := load(t)
+	for id, sh := range g.DB.Shops {
+		for _, day := range []int{12, 15} { // each rests on another day
+			s := sim.New(g.DB, "Vũ", "Heo May", 3)
+			s.Day, s.Min, s.Count["mo_dau"] = day, 600, 1
+			g.Farm(s)
+			if g.W.Maps[id] == nil || !s.Open(sh) {
+				continue
+			}
+			enter := func() {
+				g.Farm(s)
+				g.Peek("play")
+				g.W.Place(id, "cua")
+				for range 60 {
+					g.Update(Input{})
+				}
+				g.Draw()
+			}
+			enter()
+			for i := range g.W.Here(id) {
+				enter()
+				a, k := g.W.Here(id)[i], float64(g.Scale)/float64(g.ViewZ)
+				g.Update(Input{Click: true, Held: BOk, MX: int((a.X - g.cam[0]) / k), MY: int((a.Y - 14 - g.cam[1]) / k)})
+				n := 0
+				for ; n < 400 && g.Top() == g.stack[0]; n++ {
+					g.Update(Input{})
+				}
+				if n == 400 {
+					t.Errorf("%s: a click on %s at %v %v ends at %v %v without a word", id, a.P.ID, a.X, a.Y, g.W.Me.X, g.W.Me.Y)
+				}
+			}
+		}
+	}
+}
+
+// The rod and the net work with the mouse alone: a click on water casts, a click on an insect strikes at it.
+func TestRodAndNetByMouse(t *testing.T) {
+	g := load(t)
+	start := func(id, tool string, x, y float64) *play {
+		s := sim.New(g.DB, "Vũ", "Heo May", 3)
+		s.Day, s.Min, s.Count["mo_dau"] = 12, 600, 1
+		s.Add(tool, 1, 0)
+		g.Farm(s)
+		g.Peek("play")
+		p := g.stack[0].(*play)
+		p.slot = 6
+		if p.hand(g).ID != tool {
+			t.Fatalf("%s is not in the seventh place of the bag", tool)
+		}
+		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = id, x, y
+		for _, a := range g.W.Folk {
+			a.Away = true
+		}
+		for range 60 {
+			g.Update(Input{})
+		}
+		g.Draw()
+		return p
+	}
+	click := func(x, y float64) {
+		k := float64(g.Scale) / float64(g.ViewZ)
+		g.Update(Input{Click: true, Held: BOk, MX: int((x - g.cam[0]) / k), MY: int((y - g.cam[1]) / k)})
+	}
+	waters := map[string]string{"ben_thuyen": "tu_lang_giua", "nui": "tu_lang_giua", "rung": "tu_xom_tren", "nong_trai": "nha_minh"} // where one comes in
+	maps := world.New(g.DB, sim.New(g.DB, "Vũ", "Heo May", 3)).Maps
+	for id, gate := range waters {
+		m, n, ok := maps[id], 0, 0
+		in := m.Places[gate]
+		for y := 100; y < m.H*16-100 && n < 10; y += 24 {
+			for x := 200; x < m.W*16-200 && n < 10; x += 40 {
+				if m.Water(x, y) == "" || !m.Free(float64(x), float64(y-60)) || m.Path(world.Pt{X: in.X, Y: in.Y}, world.Pt{X: float64(x), Y: float64(y - 60)}) == nil {
+					continue
+				}
+				n++
+				p := start(id, "can_cau", float64(x), float64(y-60))
+				click(float64(x), float64(y))
+				for i := 0; i < 200 && p.rod == nil; i++ {
+					g.Update(Input{})
+				}
+				if p.rod != nil {
+					ok++
+				}
+			}
+		}
+		if n == 0 || ok < n {
+			t.Errorf("%s: %d of %d clicks on water cast a line", id, ok, n)
+		}
+	}
+	for _, off := range [][2]float64{{20, 0}, {-90, 30}, {0, 80}} {
+		p := start("nui", "vot", maps["nui"].Places["mo"].X, maps["nui"].Places["mo"].Y)
+		x, y := g.W.Me.X+off[0], g.W.Me.Y+off[1]
+		g.bugs.l = []*bug{{b: g.DB.BugL[0], x: x, y: y}}
+		click(x, y)
+		struck := false
+		for range 200 {
+			g.Update(Input{})
+			struck = struck || p.act > 0 && p.tool == "vot"
+		}
+		if !struck {
+			t.Errorf("a click on an insect %v away does not swing the net", off)
 		}
 	}
 }

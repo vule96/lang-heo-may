@@ -174,6 +174,7 @@ func toward(dx, dy, near float64) (k scene.Btn) {
 func (b *Bot) Go(x, y float64) bool {
 	w := b.G.W
 	at := w.Me.Map
+	told := 0
 	for try := 0; try < 6; try++ {
 		path := w.Way(x, y)
 		if path == nil {
@@ -193,7 +194,7 @@ func (b *Bot) Go(x, y float64) bool {
 				b.do(scene.Input{Held: k})
 				if b.G.Look().Screen != "play" { // a locked door says so, or somebody tells him the news on the way
 					b.Hush(nil)
-					if math.Hypot(w.Me.X-x, w.Me.Y-y) > 40 && b.G.W.Me.Map == at {
+					if told++; b.G.W.Me.Map == at && (told < 2 || math.Hypot(w.Me.X-x, w.Me.Y-y) > 40) { // a locked door says it twice
 						break nodes
 					}
 					return false

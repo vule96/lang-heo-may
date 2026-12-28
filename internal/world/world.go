@@ -165,6 +165,21 @@ func (m *Map) DoorAt(x, y float64) *Door {
 	return nil
 }
 
+// DoorSeen finds the door whose picture is at a point: its leaves stand above the step, and at the border of a map only a strip shows.
+func (m *Map) DoorSeen(x, y float64) *Door {
+	for i := range m.Doors {
+		d := &m.Doors[i]
+		up := 28
+		if d.Edge {
+			up = 6
+		}
+		if (Box{d.X - 6, d.Y - up, d.W + 12, d.H + up + 12}).has(int(x), int(y)) {
+			return d
+		}
+	}
+	return nil
+}
+
 type Pt struct{ X, Y float64 }
 
 type node struct {
@@ -179,7 +194,10 @@ func (q *queue) Push(v any)        { *q = append(*q, v.(node)) }
 func (q *queue) Pop() any          { o := *q; v := o[len(o)-1]; *q = o[:len(o)-1]; return v }
 
 // Path walks from a to b over free cells, on roads when there are any. nil = no way.
-func (m *Map) Path(a, b Pt) []Pt {
+func (m *Map) Path(a, b Pt) []Pt { return m.path(a, b, false) }
+
+// path may stop short: when b is water or a wall and the free cell next to it lies on the wrong side, take the next best that can be reached.
+func (m *Map) path(a, b Pt, short bool) []Pt {
 	cell := func(p Pt) int {
 		return min(m.CH-1, max(0, int(p.Y)>>3))*m.CW + min(m.CW-2, max(0, (int(p.X)-4)>>3))
 	}
@@ -243,7 +261,10 @@ func (m *Map) Path(a, b Pt) []Pt {
 			}
 		}
 	}
-	if cost[g] == 0 {
+	if cost[g] == 0 && short && !ok(cell(b)) {
+		g = m.near(cell(b), func(i int) bool { return cost[i] > 0 })
+	}
+	if g < 0 || cost[g] == 0 {
 		return nil
 	}
 	pt := func(i int) Pt { return Pt{float64(i%m.CW)*8 + 8, float64(i/m.CW)*8 + 6} }
@@ -274,31 +295,29 @@ func (w *World) Way(x, y float64) []Pt {
 			m.folk = append(m.folk, Pt{a.X, a.Y})
 		}
 	}
-	p := m.Path(Pt{w.Me.X, w.Me.Y}, Pt{x, y})
+	p := m.path(Pt{w.Me.X, w.Me.Y}, Pt{x, y}, true)
 	m.folk = m.folk[:0]
 	if p == nil { // they fill the whole passage: walk up to them and squeeze past
-		p = m.Path(Pt{w.Me.X, w.Me.Y}, Pt{x, y})
+		p = m.path(Pt{w.Me.X, w.Me.Y}, Pt{x, y}, true)
 	}
 	return p
 }
 
-// near finds the closest free cell when the wanted one is taken.
+// near finds the closest free cell when the wanted one is taken; of two as close, the one in front, for people stand behind counters.
 func (m *Map) near(i int, ok func(int) bool) int {
 	if ok(i) {
 		return i
 	}
 	x, y := i%m.CW, i/m.CW
-	for r := 1; r < 6; r++ {
-		for dy := r; dy >= -r; dy-- {
-			for dx := -r; dx <= r; dx++ {
-				a, b := x+dx, y+dy
-				if (abs(dx) == r || abs(dy) == r) && a >= 0 && b >= 0 && a < m.CW-1 && b < m.CH && ok(b*m.CW+a) {
-					return b*m.CW + a
-				}
+	best, bd := -1, 1<<30
+	for dy := 5; dy >= -5; dy-- {
+		for dx := -5; dx <= 5; dx++ {
+			if a, b, d := x+dx, y+dy, dx*dx+dy*dy; d < bd && a >= 0 && b >= 0 && a < m.CW-1 && b < m.CH && ok(b*m.CW+a) {
+				best, bd = b*m.CW+a, d
 			}
 		}
 	}
-	return -1
+	return best
 }
 
 func abs(v int) int {
