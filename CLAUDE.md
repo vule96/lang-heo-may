@@ -19,6 +19,7 @@ Game nông trại 2D cho Windows, tiếng Việt, lối chơi theo Harvest Moon:
 - **Bản sau phải mở được file lưu của mọi bản trước.**
 - Chơi được bằng bàn phím, chuột, tay cầm. Chỉ cách chơi ít chữ, ngay trong mấy ngày đầu.
 - Giao game bằng `.zip` có bộ cài bên trong, y như Chiếu Hết và Giáp Chiến: app của anh không tải thẳng `.exe` được. Mỗi gói lớn kèm một video ngắn có tiếng.
+- **Thứ mới phải tới một cách tự nhiên**, không gượng ép: tự nó xảy ra, hoặc có người, có chuyện dẫn tới, như những gì game đang làm. Cách kiểm ở mục "Đưa ý mới vào cho tự nhiên".
 - **Hỏi trước khi chạy thử trên máy Windows của anh.** Cái gì chưa thử được thì nói thẳng.
 - Code theo tinh thần [ponytail](https://github.com/dietrichgebert/ponytail): ít nhất mà đủ, rõ ràng, chạy nhanh; nội dung để trong `data/`. Chú thích trong code viết tiếng Anh, chỉ nói vì sao; giữ một kiểu.
 
@@ -78,10 +79,50 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 ## Chưa kiểm được
 
 - Chưa ai chơi thử trên Windows thật: độ mượt, tay cầm thật, nghe nhạc bằng tai, bộ cài. Mới thử bằng Wine và máy tự chơi.
+- Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
 - Workflow trên GitHub chưa chạy lần nào.
 - **Lỗi nhỏ còn lại:** chơi bằng chuột vẫn phải bấm Esc để đóng bảng và mở Cài đặt.
 - Độ vui, nhịp chơi, chỗ gây chán: chưa có người thật nào đánh giá.
+
+## Đưa ý mới vào cho tự nhiên
+
+Game đang dẫn dắt bằng mấy cách này, ý mới cứ theo đó mà làm:
+
+- **Thấy dấu trước, gặp sau.** Dòng `tin` trong `data/bat_ngo` chỉ gợi hướng, không nói ra là gì: "Phía sân đình có tiếng rao lạ, vừa to vừa ngọt."
+- **Người làng đem tới, vì việc của chính họ.** Thông có lứa chó con đang tìm nhà nên mới hỏi mình nhận không; dựng xong chuồng ngựa thì anh ấy mới nhắc tới ngựa con (`keeper` trong `scene/pets.go`).
+- **Mở ra nhờ việc mình đã làm.** Dựng lại cầu, đình, bến thì có vùng mới, rồi mới có người mới về làng (`khi` trong `data/dan_lang.json`).
+- **Đúng lúc đúng chỗ.** Mùa, trời, độ thân, thứ đang có trong nhà: điều kiện liệt kê ở đầu `data/bat_ngo/troi_dat.txt`.
+- **Có hậu quả tới sau** (`sau 6 gia_tang.het`), và **làng nhớ, nhắc lại** (`data/loi_thoai/chuyen_la.txt`, `chuyen_lang.txt`).
+
+Trước khi nhận một ý, trả lời được cả sáu câu:
+
+1. Một làng quê như Heo May có chuyện đó thật không?
+2. Ai đem nó tới, và vì sao lại là lúc này?
+3. Trước đó mình nghe hay thấy dấu hiệu gì?
+4. Bỏ qua có được không? Game không bắt ai phải theo.
+5. Xong rồi làng khác đi chỗ nào, ai nhắc lại?
+6. Dùng lại được bảng tin, chợ phiên, sổ, lễ hội đang có không? Cần bảng mới, nút mới thì phải có lý do.
+
+Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và nói với anh. Không bật bảng báo "tính năng mới", không cho nhiều thứ mới mở ra cùng một lúc.
+
+## Ý học từ game khác: anh đã chọn
+
+Chiều 28/12/2026 anh chọn **mọi ý cỡ vừa và nhỏ** trong danh sách "học từ các game khác", trừ ý đầu tiên (effort lớn), với điều kiện phải tự nhiên như mục trên.
+
+**Danh sách gốc nằm trong chat cũ, chưa có trong file này.** Anh sẽ dán vào chat mới. Việc đầu tiên là chép nguyên văn vào mục này rồi commit. Chưa thấy danh sách thì hỏi anh, đừng đoán.
+
+Ba ý phụ đã ghi lại từ sáng cùng ngày, đối chiếu với danh sách của anh rồi mới dùng. Cách dẫn dắt kèm theo mới là gợi ý, anh chưa duyệt:
+
+- **Lai màu lông vật nuôi.** Hiện con non hai phần ba theo màu mẹ, còn lại ra một màu bất kỳ trong các màu đang có; trứng nở màu ngẫu nhiên; chưa có màu nào phải lai mới có (`internal/sim/herd.go`). Gợi ý: một sáng có con bê màu chưa ai thấy bao giờ, ông Nghé qua xem rồi đoán già đoán non; từ đó mình mới biết chuyện này có thể xảy ra và để ý chọn con giống.
+- **Chợ phiên lên cấp.** Hiện chợ thứ Bảy có ba sạp cố định và sạp của mình. Gợi ý: mình bán đều thì khách đồn nhau tới, có người xin dọn thêm sạp, sân chật, cô bác than, rồi làng mới bàn nới chợ.
+- **Ghe buôn từ miền biển và miền núi.** Gợi ý: chỉ có sau khi bến được dựng lại; trước đó vài hôm ông Chài kể thấy ghe lạ ngoài cửa sông; ghe đi theo mùa, lỡ chuyến này thì chờ chuyến sau.
+
+Cách làm:
+
+1. Mỗi ý viết nửa trang thiết kế: chuyện diễn ra thế nào, sáu câu trả lời ở trên, dùng lại phần nào của game, đổi gì trong file lưu, effort nên dùng.
+2. Anh duyệt từng ý. Ý nhỏ làm trước, ý vừa sau; xong hẳn một ý mới sang ý khác.
+3. Làm trước hay ghép vào bản 1.2 thì hỏi anh.
 
 ## Vì sao cần nội dung mới
 
@@ -97,7 +138,7 @@ Chủ dự án đã đồng ý các ý và thứ tự dưới đây (28/12/2026)
 
 1. **Anh chơi thử bản 1.0.1**, ghi lại lúc chán, chỗ kẹt, nhân vật nhạt.
 2. **Bản 1.1:** sửa theo góp ý.
-3. **Thiết kế gói 1 trên giấy** (effort High), anh duyệt.
+3. **Thiết kế trên giấy** (effort High), anh duyệt: các ý ở mục "Ý học từ game khác" và gói 1 dưới đây. Hai phần này làm cái nào trước thì hỏi anh.
 4. **Bản 1.2, "mỗi năm một khác":**
    - Thêm nhiều thoại cho những người đang có, trước khi thêm người mới.
    - *Năm có tính nết:* đầu năm cụ già xem trời, ra năm hạn, năm lụt hay năm được mùa; giá, thời tiết, chuyện xảy ra lệch theo.
@@ -108,7 +149,7 @@ Chủ dự án đã đồng ý các ý và thứ tự dưới đây (28/12/2026)
 5. **Bản 2.0, chương hai, năm 4 đến 6:** con lớn, có người cưới, người dọn đi; học nghề với nghệ nhân (gốm, nhuộm chàm, đan lát, rối nước); làng bên làm đối thủ kéo co, đua thuyền.
 6. **Bản 3.0, năm 7 đến 10:** mùa nước nổi (vài năm một lần ruộng ngập mười ngày, đi xuồng); gia phả, con nối nghiệp chơi tiếp đời sau.
 
-Ý phụ đã nêu, chưa chốt: ghe buôn từ miền biển và miền núi, chợ phiên lên cấp, lai màu lông vật nuôi, tách `data/` ra ngoài .exe để sửa bằng Notepad.
+Ý phụ đã nêu, chưa chốt: tách `data/` ra ngoài .exe để sửa bằng Notepad.
 
 ## Bản đã giao
 
