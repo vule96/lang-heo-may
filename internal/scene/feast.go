@@ -177,6 +177,13 @@ func (g *Game) award(f *data.Feast, rank int) {
 		g.Cheer()
 		g.cheer(f.Map)
 	}
+	if n := int(f.Knob("tang", 0)); n > 0 && s.AtHome() { // she only heard her own name, in tune or not
+		s.Please(n)
+		if a := g.W.ByID[s.Wife.ID]; a != nil {
+			feels(a, "ngai", 300)
+			a.Bubble, a.BubT = "tim", 160
+		}
+	}
 	g.Say(p, l.Mood, l.Text, func() {
 		g.prize(f.Prize[k])
 		g.parting(f, rank)

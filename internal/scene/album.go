@@ -59,9 +59,7 @@ func (q *album) Update(g *Game) {
 			q.cur, q.top = q.cur+cols, true
 		}
 	case g.rep(BDown):
-		if q.cur+cols < n {
-			q.cur += cols
-		}
+		q.cur = lower(q.cur, cols, n)
 	}
 	if leaf != q.leaf || cur != q.cur || top != q.top {
 		g.Snd.Play("chon")

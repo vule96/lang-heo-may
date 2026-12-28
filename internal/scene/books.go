@@ -298,7 +298,7 @@ func (f *folk) Update(g *Game) {
 	case g.rep(BUp):
 		d = -folkCols
 	case g.rep(BDown):
-		d = folkCols
+		d = lower(f.cur, folkCols, len(g.DB.Folk)) - f.cur
 	}
 	if n := f.cur + d; d != 0 && n >= 0 && n < len(g.DB.Folk) {
 		f.cur = n

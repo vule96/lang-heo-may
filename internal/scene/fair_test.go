@@ -93,6 +93,34 @@ func TestFairs(t *testing.T) {
 	}
 }
 
+// What stands about for a feast leaves the well, the notice board and every door as they are on other days.
+func TestFeastsLeaveTheWay(t *testing.T) {
+	g := load(t)
+	var what []string
+	for _, l := range [][]*data.Feast{g.DB.Feasts, g.DB.Specials} {
+		for _, f := range l {
+			what = append(what, f.ID)
+		}
+	}
+	for _, q := range g.DB.ThemeL {
+		what = append(what, q.ID)
+	}
+	for _, id := range what {
+		f := fairground(g, id, "", "", false)
+		m := g.W.Maps[f.Map]
+		for _, a := range spots[f.Map] {
+			if q := m.Places[a.at]; a.at != "sap_minh" && (!m.Free(q.X, q.Y) || g.W.Way(q.X, q.Y) == nil) {
+				t.Errorf("%s stands before %s", id, a.at)
+			}
+		}
+		for _, d := range m.Doors {
+			if g.W.Way(float64(d.X+d.W/2), float64(d.Y+d.H/2)) == nil {
+				t.Errorf("%s bars the way to %s", id, d.To)
+			}
+		}
+	}
+}
+
 // Everybody who comes for a feast has his say there, at the first time and at the next.
 func TestVisitors(t *testing.T) {
 	g := load(t)

@@ -310,8 +310,8 @@ func (l *lift) Update(g *Game) {
 		l.cur = min(len(l.stops)-1, l.cur+1)
 	case g.rep(BUp) && l.cur >= liftCols:
 		l.cur -= liftCols
-	case g.rep(BDown) && l.cur+liftCols < len(l.stops):
-		l.cur += liftCols
+	case g.rep(BDown):
+		l.cur = lower(l.cur, liftCols, len(l.stops))
 	}
 	if old != l.cur {
 		g.Snd.Play("chon")

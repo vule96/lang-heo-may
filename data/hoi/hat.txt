@@ -125,7 +125,7 @@ ban phi: Gánh hát gửi thư báo trước: năm nay có bài về trận bão
 loi ba_voi: Cái cửa nhà bà đó! Có chữ rồi bà không cho sơn lại nữa. Trộm có vô thì cũng phải đọc cho xong.
 loi lon: Tôi nghe tới câu nhặt lá là tôi biết người ta tả ai rồi. Cả rạp cũng biết.
 
-@hoi_hat.tang | co_vo | tang
+@hoi_hat.tang | co_vo | tang=15
 ten: Hát tặng người nhà
 tin: Mùng ba mùa thu, gánh Sao Khuê mở hội hát ở rạp, từ bốn giờ chiều. Năm nay ai hát cũng phải hát tặng một người nhà.
 mo: ~cuoi Năm nay chị đặt luật: lên sân khấu thì phải nói hát tặng ai! Nói to, cho hàng ghế cuối nghe!

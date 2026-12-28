@@ -178,6 +178,9 @@ func (b *Bot) Go(x, y float64) bool {
 	w := b.G.W
 	at := w.Me.Map
 	told := 0
+	if b.G.Look().Rod != "" { // the button was meant for somebody who has just walked on, and there was water behind him
+		b.Press(scene.BBack)
+	}
 	for try := 0; try < 6; try++ {
 		path := w.Way(x, y)
 		if path == nil {

@@ -310,3 +310,128 @@ cay_khong_lo.an: một nồi canh nấu bằng một quả bí, cả làng ăn b
 dich_cum.chao: dịch cúm đã lui. Phòng khám cảm ơn hai mươi sáu bát cháo gừng.
 don_hang.xong: thuyền trưởng Sóng khen nông sản làng Heo May. Tiếng khen nghe rõ từ bến vào tới đình.
 kho_bau.tang: cô Ngoạn vừa treo bảng tên cho cái trống đồng ở đình làng: "Ông Lành cất, cháu ông đào."
+
+# ---------------------------------------------------------------- Trục trặc giữa hội (data/hoi/truc_trac.txt) và điều ước đầu năm (data/bat_ngo/uoc.txt)
+
+@co_vung
+hong_noi.chia ~cuoi: Hai chục cái nồi, nhà nào nêm nấy. Nồi nhà ông Hào có đúng ba cọng hành. Cô đếm rồi.
+hong_tieng.mo ~gian: “Mềm như tay người yêu” hả? Cô nghe hết rồi nha. Ông Nồi rửa bát một mình từ hôm đó.
+
+@chu_nung
+hong_noi.tret ~cuoi: Cái nồi vá chạy ngon lành! Có người tới đặt chú nung nồi mới, dặn chừa sẵn vết sẹo cho giống.
+
+@bac_nho
+hong_noi.ruou ~cuoi: Nồi rượu nhà bác giờ nấu mẻ nào cũng phảng phất mùi canh. Bác nếm hoài, thành ra… hết mẻ.
+
+@binh
+hong_trong.go ~cuoi: Em chép lại rồi: thùng gỗ là bùm, mâm là xoèng, hộp tiền ông Hào là… tách. Khẽ thôi, ông xót.
+hong_trong.vo ~vui: Em tập vỗ tay mấy hôm nay. Tay đỏ lè. Mà em nghe được tiếng trống trong tay mình rồi.
+
+@chu_de
+hong_trong.va ~cuoi: CÓ AI ĐÁNH TRỐNG LÀ CHÚ BIẾT LIỀN! TIẾNG CÁI TẠP DỀ CỦA CHÚ MÀ!
+
+@vai_
+hong_den.dom: Em thả hết đom đóm rồi. Có một con không chịu đi. Nó ngủ trong dép em.
+tre_lac.tim ~cuoi: Con nhím hỏi thăm anh đó. Nó nói anh đi rừng ồn quá trời.
+
+@ba_phan
+hong_den.nen ~cuoi: Trăm ngọn nến một buổi! Ông nhà bà đếm mấy thùng sáp, rồi đếm lại, rồi ngồi cười một mình.
+
+@thu_
+hong_den.toi ~ngai: Hôm tắt đèn ấy, em nhớ tên được mười hai ngôi sao. Ngôi thứ mười ba thì em mải nhìn chỗ khác.
+
+@be_
+hong_xong.ruot ~cuoi: Con dê nó kể cho mấy con kia nghe rồi hay sao á anh. Con nào thấy anh cũng cúi đầu lấy đà.
+hong_xong.cam ~ngac: Con dê biết khép cửa thật mà! Hôm qua nó khép cửa nhốt em trong chuồng luôn!
+
+@chu_co
+hong_xong.huyt: Chú đứng im là để… làm gương cho mấy con gà. Chú có giật mình đâu.
+
+@cua
+hong_ngu.thung: Em có ngủ đâu. Em nhắm mắt nghe thôi. Nghe tới lúc tối thui.
+hong_ngu.nghe ~cuoi: Nằm trong trống ấm lắm! Có ai gõ một cái là em mơ thấy sấm!
+hong_ca.cat ~cuoi: Con cáy ở trong cục dây rồi nha! Nó không biết đường ra, mà nó cũng không thèm ra!
+
+@yen
+hong_ngu.nuong ~cuoi: Từ bữa đó, muốn kêu thằng Cua về nhà là em nướng con khô mực. Nhanh hơn kêu tên.
+
+@ba_ngan
+hong_thuyen.boi: Ông ấy về nhà bảo: “Mất hai trăm lẻ một xu.” Rồi cười một mình cả buổi tối. Cô lo quá.
+hong_thuyen.ke ~ngai: Ông nhà cô hỏi mua thuyền nhỏ. Cô hỏi để buôn à. Ông bảo: “Để ngồi.”
+
+@ong_chai
+hong_thuyen.day ~cuoi: Ông Hào giữ luôn sợi dây của ông rồi. Hôm qua đi ngang thấy ông ấy đang tập buộc cho đủ vòng.
+
+@te
+hong_tieng.gung: Chú Nồi giờ gọi nước gừng của anh là “thuốc giám khảo”. Chú uống cả lúc không mất tiếng.
+hong_tieng.gat ~cuoi: Hôm anh đọc giùm chú Nồi, em cũng gật với lắc theo. Mỏi cổ. Mà vui.
+
+@co_lua
+hong_ao.va ~vui: Mười hai mũi hôm ấy là mười hai mũi đẹp nhất đời cô. Mà cô khâu trong lúc run.
+
+@co_mo
+hong_ao.ba_ba ~cuoi: Cái áo cô mặc cho gà ăn đó! Giờ nó đi hát khắp tỉnh! Cô mặc áo khác, mấy con gà không nhận ra!
+
+@gu
+hong_giai.mep ~ngai: Em canh giùm thật mà. Em có mở ra coi có một lần. Một lần rưỡi.
+hong_tuyet.dao ~cuoi: Hai con chim đậu trên đầu em bữa đó, em đặt tên rồi! Tuyết với Rơi!
+hong_tuyet.doi ~cuoi: Đỡ mười một quả bằng mặt! Mặt em giờ không sợ gì hết!
+
+@canh
+hong_giai.dau: Con chó vàng khai hết rồi. Nó khai bằng cách ngủ. Anh ghi vào sổ: “Nghi can ngủ ngon.”
+
+@chu_tinh
+hong_giai.xo: Trong hộp có thuốc xổ thiệt không cháu? Mấy hôm nay chú không dám mở cái hộp nào hết.
+
+@ong_thuan
+hong_gio.om ~cuoi: Ông bay được một gang. Ông kể với bà nhà ông là ba gang. Bà ấy ghi vào sổ là nửa gang.
+hong_gio.chui ~vui: Bữa ngồi dưới bạt, ông nghe có người thở, có người cười, có người gãi lưng. Làng mình đủ cả.
+hong_neu.dung: Cây nêu giờ đứng thẳng rồi. Mà ông thấy nó hơi nghiêng về phía nhà ông. Chắc nó quen chào.
+
+@kien
+hong_gio.bay ~vui: Tấm bạt bay mất rồi, tôi đang khâu tấm mới. Khâu xong tôi viết địa chỉ làng mình vào góc.
+
+@ba_sua
+hong_cai.khen ~cuoi: Bà với bà Tơ hôm nay lại thi. Thi xem ai xin lỗi trước. Tới giờ vẫn chưa ai chịu thắng.
+hong_cai.chia ~vui: Bốn mươi bốn. Bà nói con số đó với ông nhà bà, ông ấy nghĩ một lúc rồi bảo: “Lâu thế à.”
+
+@ba_to
+hong_cai.banh: Cháu ăn hết đĩa bánh hôm đó mà không đau bụng chứ? Bà với bà Sữa lo tới sáng. Lo chung một nhà cho tiện.
+
+@thong
+hong_ngua.ngoi: Con Ớt giờ sáng nào cũng đứng đợi. Tôi biết là nó không đợi tôi.
+hong_ngua.hat: Hôm qua tôi hát thử câu cậu hát. Con Ớt nhìn tôi rất lâu. Rồi nó đi chỗ khác.
+
+@ong_nghe
+hong_ngua.trau ~cuoi: Con trâu về cuối mà từ hôm ấy nó đi đứng… oai lắm. Mấy con bò phải nhường đường.
+
+@bac_rung
+hong_lua.rom ~vui: Hai bó rơm của cháu, bác trả bằng củi. Để sau nhà cháu rồi đấy. Không phải trả, là… cho qua lại.
+hong_lua.ke: Đêm không lửa ấy, chuyện một xu của ông Hào, bác nghĩ mãi. Cả đời đi rừng không nghe tiếng nào khẽ thế.
+
+@ong_hao
+hong_lua.so ~ngai: Mười hai cuốn sổ, hai mươi mốt năm. Cháy có một lúc. … Ông ngủ ngon, cậu ạ. Lạ thật.
+uoc.tien ~gian: Con heo đất dùng được không? Đừng cảm ơn. Ông quên lấy tiền ra thôi. Quên thôi đấy.
+
+@chu_luoi
+hong_ca.keo ~vui: Cái còi. Kêu tốt. … Hồi đó chú thổi nó gọi Lộng về ăn cơm.
+hong_ca.go: Gỡ dây với cháu. Được. Bữa nào rối thì ra.
+
+@nhien
+hong_phao.hong: Lông mày bên này mọc lại được phân nửa rồi. Em kẻ thêm bằng than. Nhìn gần có ra không anh?
+hong_phao.gop ~cuoi: Thuyền trưởng Sóng xin em công thức. Em viết đúng ba chữ: “Đứng xa ra.”
+
+@co_que
+hong_neu.que: Hôm nay có ba người tới xin cô xem lại quẻ cho tốt hơn. Tại cháu hết đấy. … Mà cô xem lại rồi, tốt thật.
+
+@ba_hoa
+hong_neu.nam ~cuoi: Bà ghi: “Mùng một, cây nêu nằm nghỉ. Ngồi được mười bốn đứa.” Dòng đầu của cả năm mà bà cười mãi.
+
+@buoi
+uoc.mua ~cuoi: Tụi em tưới ruộng anh chứ có tưới… À. Không. Tụi em không có tưới gì hết trơn á!
+
+@ba_gung
+uoc.khoe: Thuốc bà đưa uống hết chưa? Chưa hết thì đừng có ước gì thêm.
+
+@ba_voi
+uoc.khach ~cuoi: Bữa mùng một bà về rồi còn quay lại lấy dép. Lấy xong ngồi thêm tiếng nữa. Nhà cháu ngồi mát.

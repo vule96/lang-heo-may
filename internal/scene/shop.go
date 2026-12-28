@@ -122,8 +122,8 @@ func (s *shop) Update(g *Game) {
 			s.cur++
 		case g.rep(BUp) && s.cur > 1:
 			s.cur -= 2
-		case g.rep(BDown) && s.cur+2 < len(s.goods):
-			s.cur += 2
+		case g.rep(BDown):
+			s.cur = lower(s.cur, 2, len(s.goods))
 		case g.hit(BOk) && len(s.goods) > 0:
 			s.count = true
 			g.Snd.Play("dong_y")

@@ -143,8 +143,8 @@ func (l *litter) Update(g *Game) {
 		l.cur++
 	case g.rep(BUp) && l.cur >= cols:
 		l.cur -= cols
-	case g.rep(BDown) && l.cur+cols < n:
-		l.cur += cols
+	case g.rep(BDown):
+		l.cur = lower(l.cur, cols, n)
 	case g.hit(BOk):
 		g.Snd.Play("dong_y")
 		g.Pop()
@@ -458,8 +458,8 @@ func (q *stock) Update(g *Game) {
 			q.cur++
 		case g.rep(BUp) && q.cur >= stockCols:
 			q.cur -= stockCols
-		case g.rep(BDown) && q.cur+stockCols < len(all):
-			q.cur += stockCols
+		case g.rep(BDown):
+			q.cur = lower(q.cur, stockCols, len(all))
 		case g.hit(BOk):
 			q.act = 0
 		}

@@ -139,8 +139,8 @@ func (b *bench) Update(g *Game) {
 		b.cur++
 	case (g.rep(BUp) || in.Wheel > 0) && b.cur > 1:
 		b.cur -= 2
-	case (g.rep(BDown) || in.Wheel < 0) && b.cur+2 < len(b.all):
-		b.cur += 2
+	case g.rep(BDown) || in.Wheel < 0:
+		b.cur = lower(b.cur, 2, len(b.all))
 	}
 	if old != b.cur {
 		g.Snd.Play("chon")

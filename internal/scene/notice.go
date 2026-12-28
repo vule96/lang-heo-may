@@ -50,7 +50,7 @@ func (n *notices) Update(g *Game) {
 	case g.rep(BUp):
 		n.cur -= 2
 	case g.rep(BDown):
-		n.cur += 2
+		n.cur = lower(n.cur, 2, len(s.Board))
 	case g.hit(BOk):
 		take()
 	}

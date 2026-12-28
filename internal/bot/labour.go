@@ -31,8 +31,9 @@ func (b *Bot) Cast(hold int) bool {
 	for i := 0; i < 6000; i++ {
 		switch q := b.G.Look(); q.Rod {
 		case "":
-			b.Hush(nil)
-			return b.G.S.Count["cau"] > before
+			if b.Hush(nil); b.G.Look().Rod == "" { // it may only have been a word from somebody
+				return b.G.S.Count["cau"] > before
+			}
 		case "can":
 			b.Press(scene.BOk)
 		case "keo":

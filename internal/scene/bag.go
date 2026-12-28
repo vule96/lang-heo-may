@@ -127,9 +127,7 @@ func (b *bag) move(g *Game) {
 			b.cur -= c
 		}
 	case g.rep(BDown):
-		if i+c < n {
-			b.cur += c
-		}
+		b.cur += lower(i, c, n) - i
 	}
 	if b.cur >= 100 && (o == nil || b.cur-100 >= len(*o)) {
 		b.cur = 0

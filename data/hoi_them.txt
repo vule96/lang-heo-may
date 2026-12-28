@@ -39,7 +39,7 @@ cho senh 3.8,-1 xuong
 bay trong_cai -4.2,-1.6
 bay day_den 0,-6.4
 bay co_hoi -8,-4
-bay co_hoi 8,-4
+bay co_hoi 9.4,-4
 giai 1 tien:2500 ruou_nep:2
 giai 2 tien:900 tra_gung:2
 giai 3 banh_troi:1
@@ -102,8 +102,8 @@ dung vong 4 11.5
 cho ba_voi -2.4,-.6 xuong
 cho chu_noi 2.2,-.8 xuong
 bay noi_to 0,.4
-bay ban_dai -5.6,-2.6
-bay ban_dai 5.6,-2.6
+bay ban_dai -3.4,-2.6
+bay ban_dai 3.4,-2.6
 gio 60
 tin: Bão qua rồi, nhà nào cũng còn nguyên người. Bà Vối rủ cả làng ăn chung một bữa ở sân đình, từ mười giờ sáng.
 mo: ~cuoi Bà bán nước mấy chục năm, hôm nay bà không bán. Bà đãi! Nhà ai tốc mái thì ngồi gần nồi cho ấm!
@@ -151,8 +151,8 @@ cho chu_noi -1.2,-1.8 xuong
 cho co_vung 1,-1.8 xuong
 bay ban_dai 0,-.4
 bay noi_banh 4,-2.6
-bay co_hoi -6,-4
-bay co_hoi 6,-4
+bay co_hoi -8,-4
+bay co_hoi 9.4,-4
 bay day_den 0,-6.4
 giai 1 tien:2500 gia_vi:10
 giai 2 tien:900

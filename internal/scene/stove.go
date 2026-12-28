@@ -335,8 +335,8 @@ func (t *trial) Update(g *Game) {
 			t.cur++
 		case g.rep(BUp) && t.cur >= trialCols:
 			t.cur -= trialCols
-		case g.rep(BDown) && t.cur+trialCols < n:
-			t.cur += trialCols
+		case g.rep(BDown) && t.cur < n:
+			t.cur = lower(t.cur, trialCols, n)
 		}
 		if n == 0 && t.cur < 200 {
 			t.cur = 200

@@ -13,7 +13,7 @@ Sau ba năm game vẫn chơi tiếp được mãi, nhưng gần như chỉ còn 
 - **Lễ hội** gần như y hệt năm trước. Hiện chỉ có hội hát xoay ba bài theo năm, câu đố rút trong 24 câu, và đối thủ giỏi dần lên. Lời mở hội, cảnh rối nước, đề thi thì không đổi.
 - **Chuyện bất ngờ** thì còn dư: sáu năm máy mới gặp 19 trên 34. Chưa cần viết thêm nhiều, cần cho gặp đều hơn.
 
-**Đích:** năm 4 đến 6, rồi năm 7 đến 10, năm nào cũng có ít nhất 15 thứ mới theo `tools/thu_moi.py`, cộng với một chuyện lớn cả làng nhắc tới. Công cụ này mới đếm sáu sổ (gặt, câu, đào, nấu, gặp, chuyện); thêm loại nội dung nào thì thêm sổ của loại đó vào.
+**Đích:** năm 4 đến 6, rồi năm 7 đến 10, năm nào cũng có ít nhất 15 thứ mới theo `tools/thu_moi.py`, cộng với một chuyện lớn cả làng nhắc tới. Công cụ này đếm sáu sổ (gặt, câu, đào, nấu, gặp, chuyện) và đề, khách, trục trặc của hội; thêm loại nội dung nào thì thêm sổ của loại đó vào.
 
 ## Sáu nguyên tắc cho cả kế hoạch
 
@@ -109,14 +109,16 @@ Màu lông nằm trong dòng giống của cả làng. Thư ông Nghé trong mù
 
 ### 2. Hội mỗi năm một khác
 
-**Thiết kế ngày 28/12/2026, Claude tự quyết theo lời anh giao.** Đang làm.
+**Thiết kế ngày 28/12/2026, Claude tự quyết theo lời anh giao. Xong 29/12/2026.**
+
+Đợt đầu có 47 đề, 15 tích rối, 8 bài hát, 4 người khách, 17 chuyện trục trặc, 7 hội tự phát. Sáu nông trại, mỗi nông trại mười năm: 1.230 kỳ hội, 925 kỳ có đề, 181 kỳ có khách, 173 kỳ có trục trặc (`TestFairsOfTenYears`). Muốn nở thêm thì chỉ thêm đoạn vào `data/hoi/*.txt`, đầu mỗi file ghi cách viết.
 
 Năm đầu hội diễn ra như cũ để người chơi làm quen. Từ năm hai, trước mỗi hội sáu ngày người lo hội chốt xem năm nay làm gì, và làng bắt đầu bàn tán. Một kỳ hội ghép từ bốn thứ:
 
 - **Đề:** hội nào cũng có vài đề, đổi luật chơi thật chứ không chỉ đổi lời: gói bánh bịt mắt, cấy lùi, bơi ngược sóng, thi bò mẹ bò con, nấu theo món được giao, câu nhiều loài nhất. Không trùng năm ngoái, đề chưa gặp thì tới trước. Có đề chỉ mở khi trong làng hay trong nông trại có chuyện hợp với nó.
 - **Khách:** chừng ba hội thì một hội có người lạ, đi vì việc của họ: gánh hát lưu diễn, người chụp ảnh dạo, tay đua đi tìm đối thủ, giám khảo khó tính. Khách nhớ mình, lần sau tới nói chuyện lần trước.
 - **Trục trặc:** chừng năm hội một lần, không bao giờ hai hội liền nhau. Hỏng giữa chừng, mình xắn tay vào hay đứng xem đều được, cách nào làng cũng nhớ.
-- **Dư âm:** năm sau người ta nhắc: ai thắng, ai còn cay, chuyện hỏng hôm đó giờ sửa ra sao.
+- **Dư âm:** năm sau người ta nhắc: ai thắng, ai còn cay, chuyện hỏng hôm đó giờ sửa ra sao. Trong mười hai ngày sau hội, người trong cuộc còn kể lại (`data/loi_thoai/chuyen_la.txt`).
 
 **Hội kể chuyện thật:** tích rối nước và bài hát lấy từ chuyện vừa xảy ra trong làng, kể thành lời theo từng điệu múa, từng câu hát. Năm nào làng yên thì diễn tích xưa.
 

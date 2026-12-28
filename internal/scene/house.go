@@ -192,8 +192,8 @@ func (a *attic) Update(g *Game) {
 		a.cur++
 	case (g.rep(BUp) || in.Wheel > 0) && a.cur >= atticCols:
 		a.cur -= atticCols
-	case (g.rep(BDown) || in.Wheel < 0) && a.cur+atticCols < n:
-		a.cur += atticCols
+	case g.rep(BDown) || in.Wheel < 0:
+		a.cur = lower(a.cur, atticCols, n)
 	}
 	if old != a.cur {
 		g.Snd.Play("chon")

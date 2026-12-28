@@ -16,7 +16,7 @@ import (
 //
 // Knobs, and where they are read: nho lop chung lui ho vit (cakes.go), co khong re me_con hien sua long (sim/feast.go),
 // loai cach an tu_lam (judge.go), bun tho la dai (race.go), san tron (cocks.go), loi lan dua hai_ben (beats.go),
-// bo nguoc (puppets.go), doi_phe gio tuong (snow.go), cach moc gio (flight.go).
+// bo nguoc (puppets.go), doi_phe gio tuong (snow.go), cach moc gio (flight.go), tang (feast.go: the wife's good mood).
 
 func init() {
 	contests["uoc"] = wishing

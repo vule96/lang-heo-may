@@ -14,7 +14,7 @@ import (
 //
 //	play  swoon  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
-//	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
+//	guest:chu_chop:lai  flash  notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
 //	album:2 (the third leaf)  album:2:5 (a thing on it)  years  finale:vua_cho  assembly  parade
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
@@ -70,6 +70,11 @@ func (g *Game) Peek(what string) {
 			g.DB.Cuts[a[0]] = append(slices.Clone(l[:slices.Index(l, "sang")+1]), "chen ket_$ket")
 		}
 		g.CutWith(a[0], v, nil)
+	case "guest": // guest:chu_chop, guest:chu_chop:lai = he has been here before
+		id, again, _ := strings.Cut(arg, ":")
+		visitors[id](g, g.DB.People[id], again != "", nil)
+	case "flash":
+		g.flash = 34
 	case "notices":
 		g.Push(&notices{})
 	case "giving":

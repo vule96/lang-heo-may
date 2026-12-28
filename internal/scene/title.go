@@ -123,8 +123,8 @@ func (t *title) choose(g *Game, n, c int, ok func(int), back func()) {
 	switch {
 	case g.rep(BUp) && t.cur >= c:
 		t.cur -= c
-	case g.rep(BDown) && t.cur+c < n:
-		t.cur += c
+	case g.rep(BDown):
+		t.cur = lower(t.cur, c, n)
 	case g.rep(BLeft) && c > 1 && t.cur%c > 0:
 		t.cur--
 	case g.rep(BRight) && c > 1 && t.cur+1 < n:

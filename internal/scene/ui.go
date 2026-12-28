@@ -444,3 +444,14 @@ func (h hits) at(x, y int) int {
 	}
 	return -1
 }
+
+// lower is where the cursor goes on Down over n things in rows of c: to the last one when there is a shorter row below.
+func lower(cur, c, n int) int {
+	if cur+c < n {
+		return cur + c
+	}
+	if cur/c < (n-1)/c {
+		return n - 1
+	}
+	return cur
+}
