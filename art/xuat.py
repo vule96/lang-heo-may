@@ -13,6 +13,7 @@ import nha_minh
 import lang_moi
 import hoi
 import roi
+import cho
 import bat_ngo
 import ket_cuc
 import thu

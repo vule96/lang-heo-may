@@ -288,6 +288,14 @@ type DB struct {
 	Specials []*Feast // that the village holds once, when it has a reason
 	Theme    map[string]*Theme
 	ThemeL   []*Theme
+	Trades   []*Trade // the Saturday market
+	Stands   []*Stand
+	Airs     []*Air
+	Needs    []*Need
+	Regulars []*Regular
+	Strays   []*Stray
+	Nom      []*Person // of the village over the fields
+	Swaps    []string  // what people offer when nobody has money
 	Visitors []*Visitor
 	Mishaps  []*Mishap
 	Echoes   []Echo
@@ -364,6 +372,9 @@ func Load(f fs.FS) (*DB, error) {
 	}
 	for _, p := range strangers {
 		d.People[p.ID] = p
+		if strings.HasPrefix(p.ID, "nom_") {
+			d.Nom = append(d.Nom, p)
+		}
 	}
 	for _, s := range d.ShopL {
 		d.Shops[s.ID] = s
@@ -547,6 +558,7 @@ func (d *DB) check() error {
 	d.checkStory(add)
 	d.checkFeasts(add)
 	d.checkFairs(add)
+	d.checkBazaar(add)
 	d.checkOmens(add)
 	d.checkMeet(add)
 	for id, m := range d.Maps {

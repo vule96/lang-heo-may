@@ -1,0 +1,70 @@
+# Có bí mật, anh đừng mở: để dành mua từng lá ở sạp chú Trạm.
+#
+# Thư không người nhận, bán ở sạp chú Trạm. Mỗi lá chỉ bán một lần, theo thứ tự trong file; lá nào chưa hợp điều kiện thì để lại.
+#
+#   @số | điều kiện (như data/bat_ngo/troi_dat.txt)
+#   thu: chữ trong thư.   tram: chú Trạm nói thêm.   giu: lá này chú đòi lại, trả tiền.   nho: ghi một dấu vào sổ để chuyện khác dùng (Count).   so: ghi vào sổ.
+
+@1 |
+thu: “Gửi anh Ba ở Xóm Nghề. Em trả anh cái xẻng. Em mượn chín năm rồi. Cái cán thay hai lần, cái lưỡi thay một lần. Nhưng đúng là cái xẻng đó.”
+tram: Kèm theo thư có cái xẻng thật. Mười một năm nay chú dùng nó chặn cửa.
+
+@2 |
+thu: “Kính gửi cửa hàng giày. Tôi mua một đôi, về nhà mới thấy cả hai chiếc đều là chân trái. Xin đổi giúp một chiếc. Chiếc nào cũng được.”
+tram: Cửa hàng ấy đóng cửa rồi. Chú nghi là vì vậy.
+
+@3 |
+thu: “Mẹ ơi, con tới nơi rồi. Ở đây người ta có cái thang tự chạy. Con đi lên đi xuống cả buổi chiều. Con chưa tìm được việc, nhưng con đi thang giỏi rồi.”
+tram: Địa chỉ ghi là “nhà có cây khế”. Làng nào cũng có nhà có cây khế.
+
+@4 |
+thu: “Gửi bạn cùng bàn hồi lớp ba. Cục tẩy hình con cá là tớ lấy. Tớ xin lỗi. Nó còn nguyên. Tớ không dám tẩy cái gì bằng nó hết.”
+tram: Cục tẩy vẫn ở trong phong bì. Mùi dâu. Cháu ngửi thử đi.
+
+@5 | quen:co_lua quen:chu_keo
+thu: “Gửi cô Lụa. Tháng này tôi đặt may ba cái áo. Tôi đâu cần áo. (Không ký tên. Trong thư có dính một sợi tóc cắt rất đều.)”
+tram: Chữ nghiêng, tóc vụn, mùi sáp vuốt tóc. Theo quy định chú không được đoán. Chú đoán xong lâu rồi.
+nho: thu_keo
+
+@6 |
+thu: “Kính gửi trưởng bưu trạm. Đây là thư khiếu nại về việc thư khiếu nại lần trước của tôi không có ai trả lời.”
+tram: À. … Lá này chú tìm mười hai năm. Cháu đọc xong đừng nói với ai là nó nằm trong kho của chú.
+
+@7 | quen:ong_chai
+thu: “Gửi tôi của mười năm sau. Đã mua được chiếc thuyền lớn chưa? Chưa thì thôi, miễn còn ngồi nhìn thuyền mà thấy thích là được. Chài.”
+tram: Ông ấy gửi cho chính ông ấy, mà quên ghi địa chỉ của chính ông ấy.
+
+@8 | -dem:quen_xong:xe_phao
+thu: “Gửi Pháo. Bàn cờ tôi để nguyên trên chõng. Không ai được đụng vào. Con gà nhảy lên tôi cũng đuổi. Tới lượt anh. Xe.”
+tram: Người nhận từ chối nhận. Bên lề có ghi thêm một chữ, chắc của người từ chối: “Nhớ”. Rồi gạch đi.
+
+@9 |
+thu: “Gửi người nhặt được thư này. Tôi không có ai để gửi, mà lỡ mua tem rồi. Cho tôi hỏi thăm: anh, hay chị, dạo này có khỏe không?”
+tram: Loại này khó xử nhất. Không có người nhận, mà ai đọc cũng là người nhận.
+
+@10 | ngay:90
+thu: “Gửi ông Lành, nông trại đầu làng Heo May. Mấy hạt dưa ông cho, tôi gieo trên cát. Ai cũng cười. Ông dặn cứ gieo. Năm nay nó ra quả rồi, bằng nắm tay thôi, mà ngọt. Có dịp mời ông ra Cù Lao Gió coi. Người trồng dưa trên cát.”
+tram: … Lá này tới sau khi ông cháu mất ba hôm. Chú không nỡ đóng dấu trả lại. Mười lăm xu đây, chú trả cháu. Thư này có người nhận rồi.
+giu: tien
+nho: thu_cu_lao
+so: Trong thùng thư cũ của chú Trạm có một lá gửi ông nội, từ người trồng dưa trên cát ở Cù Lao Gió.
+
+@11 |
+thu: “Em về rồi. Em đứng trước cửa một lúc, thấy trong nhà đèn sáng, có tiếng cười, em mừng cho anh. Em đi đây. Cái ô em để ngoài hiên, mai mưa đó.”
+tram: Không tên người gửi, không tên người nhận. Chỉ có dấu bưu trạm của chú hồi mới vào nghề. Chú nhớ hôm sau mưa thật.
+
+@12 |
+thu: “Kính gửi nhà vua. Con được chín tuổi. Con viết để hỏi: làm vua có phải ăn rau không ạ?”
+tram: Nước mình hết vua lâu rồi. Chú tính viết trả lời thay: “Có. Ăn nhiều hơn người thường.”
+
+@13 | ngay:120
+thu: “Con gái. Ba đóng dấu lá thư này ba lần vì tay ba run. Ba không giỏi nói. Ở bưu trạm mọi thứ vẫn đúng giờ, chỉ có ba là hay ra cửa sớm. Trạm.”
+tram: Khoan. … Lá này không bán. Sao nó lại ở trong thùng này được. Chú xin lại. Đây, tiền của cháu.
+giu: tien
+nho: thu_tram
+
+@14 | dem:thu_tram
+thu: “Gửi ba. Con nhận được thư có ba cái dấu rồi. Mùa tới con về. Ba đừng ra cửa sớm quá, trời lạnh. Con gái ba.”
+tram: Thư này không phải thư cũ. Nó tới hôm qua. Chú… để nhầm vào thùng, để có cớ cho cháu đọc. Chú vui quá mà chú không biết nói với ai.
+giu: tien
+so: Chú Trạm nhận được thư con gái. Chú để nhầm vào thùng thư bán, để có người đọc cùng.

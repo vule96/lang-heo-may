@@ -8,6 +8,7 @@
 //	          om=1 doi=1 hon=3                                                               ill, hungry, days without a stroke
 //	          di=phai:60+len:20                                                              walk before the picture is taken
 //	          luu=dir o=2                                                                    keep that farm as save 2
+//	          phien=cho_dem sap=nep+gu can=bo_om quen=khuy                                   a market day of that kind, who sells, who needs, who comes
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
 //	xuong choi ngay=360 luong=6 seed=1 [tho=1] [giong=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; giong = his animals have young; luu = keep the farm as save o
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
@@ -155,6 +156,10 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	s.Day = num(m, "day", s.Day)
 	at := num(m, "at", 900)
 	s.Min = float64(at/100*60 + at%100)
+	if v, ok := m["phien"]; ok { // a market day as it can be: phien=cho_dem sap=nep+gu can=mat_men quen=khuy
+		l := func(k string) []string { return strings.FieldsFunc(m[k], func(r rune) bool { return r == '+' }) }
+		s.SetMarket(v, l("sap"), l("can"), l("quen"))
+	}
 	if m["hoi_nam"] != "" { // a feast as it can be: hoi_nam=thi_bo.sua ghe=ba_nghiem hong=hong_xong lai=1
 		s.Hold(m["hoi_nam"], m["ghe"], m["hong"], m["lai"] != "")
 		if m["at"] != "" {

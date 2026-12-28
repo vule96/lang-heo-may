@@ -93,7 +93,7 @@ func (p *play) Update(g *Game) {
 			return
 		}
 	}
-	if p.rod == nil && p.hold == 0 && p.act == 0 && p.disc == nil && (g.festive() || g.hitch() || g.midnight() || g.rumour()) { // not while he fights a fish
+	if p.rod == nil && p.hold == 0 && p.act == 0 && p.disc == nil && (g.festive() || g.hitch() || g.midnight() || g.marketday() || g.rumour()) { // not while he fights a fish
 		return
 	}
 	g.merry()

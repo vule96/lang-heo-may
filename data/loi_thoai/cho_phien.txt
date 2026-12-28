@@ -1,0 +1,68 @@
+# Chợ phiên: những câu dùng chung cho mọi người ở chợ. {mon} là món hàng, {ai} là người, {that} là món thật. Dùng ở internal/scene/stall.go và bazaar.go.
+
+@*cho_dung_tre
+0: Hôm nay anh hông bày hàng hả? Vậy em đi coi sạp bọ!
+0: Em đi hai vòng rồi! Còn một vòng nữa là em thuộc hết giá luôn!
+
+@*cho_dung_lon
+0: Hôm nay {ban} không bày hàng à? {Toi} đi một vòng đã, lát {toi} quay lại.
+0: Chợ này đi hoài không chán. {Toi} ra đây xem người ta là chính.
+0: {Toi} đang so giá. So xong rồi thì {toi} mua chỗ đầu tiên.
+
+@*cho_dung_gia
+0: {Toi} đi chợ từ hồi chợ có đúng một cái sạp. Giờ đi mỏi cả chân.
+0: {Ban} không bán hàng sao? {Toi} đứng đợi được. {Toi} đứng quen rồi.
+
+@*cho_khong_co
+0: Không có hả. Thôi, {toi} đi hỏi chỗ khác.
+0: Hết rồi à. Chắc {toi} tới trễ. Lần nào {toi} cũng tới trễ.
+0: Vậy để tuần sau. Tuần sau {toi} tới sớm hơn.
+
+@*cho_chan
+0: Lại {mon} hả? Nãy giờ ai cũng xách {mon} đi ngang. Bớt chút đi, {toi} mua giúp cho.
+0: Cả chợ ăn {mon} rồi. Bán cho {toi} rẻ rẻ thôi.
+
+@*cho_doi_xin
+0: Đổi hàng cho nhau nhé.
+
+@*cho_rui
+0: Trời ơi, đúng cái {ban} đang có: {mon}! Xui quá trời xui! Bán cho {toi}, {toi} mua cái xui đó về… thả sông!
+0: {Mon} đó của {ban} hả? Nhìn là biết xui rồi! {Toi} mua! Tám mươi tám xu, số đẹp, để nó đi luôn!
+
+@*keo_that
+0: Chuyện {ai} cần {mon} hả? Thật. Chính miệng người ta nói, lúc dao còn kề cổ. Cháu cứ để dành sẵn đi.
+0: {Ai} cần {mon}: thật trăm phần trăm. Nói dối thì tai nó giật, mà chú đang cạo ngay chỗ tai.
+
+@*keo_sai
+0: Người ta đồn {ai} cần {mon} phải không? Nghe vậy mà không phải vậy. Người ta cần {that}. Chú nghe rõ, hai tai, một dao.
+0: {Ai} mà cần {mon}? Đồn bậy rồi! {That} kìa! Đi từ đầu làng tới cuối làng là lời nói nó đổi giống luôn!
+
+@*keo_het
+0: Tuần này không có tin gì phải gỡ. Chú kể chuyện hồi chú cắt nhầm lông mày ông Đấu nghe không? … Thôi, ổng đang đi ngang.
+0: Hết tin rồi. Mặt cháu thì chú cạo xong từ nãy, chú cứ cạo thêm cho có chuyện để nói.
+
+@*chan_dung
+0: Bức vẽ có đủ mắt mũi miệng, không cái nào giống mình. Mà nhìn vào lại biết ngay là mình đang mệt.
+0: Họa vẽ mình đứng giữa ruộng, nhỏ bằng hạt gạo. “Người thì nhỏ, mà cái bóng thì dài,” cậu ấy nói.
+0: Bức vẽ chỉ có hai bàn tay. Đất trong kẽ móng, vết phồng ở ngón cái. Không ai hỏi mà cả chợ đều đoán ra tay ai.
+0: Họa vẽ xong, nhìn lại, xé đi, trả tiền. “Cậu đang vui mà tôi vẽ thành buồn. Lỗi tại tôi.”
+0: Trong tranh mình có tám ngón tay. “Hai ngón kia đang bận,” Họa giải thích.
+0: Mình trong tranh cười rất to. Ngoài đời mình không nhớ là đã cười. Họa bảo: “Lúc con chó của ai đó đi ngang.”
+0: Họa vẽ mình lúc còn nhỏ. Cậu ấy chưa thấy mình lúc nhỏ bao giờ. Vậy mà giống.
+0: Bức vẽ để trắng gần hết, chỉ có cái nón ở góc. “Cậu vừa đứng dậy,” Họa nói. “Tôi vẽ chỗ cậu vừa ngồi.”
+
+@*cho_ma_ke
+0: Người ta đi không nghe tiếng chân. Đồng tiền đặt xuống lạnh như nước giếng.
+0: Không ai trả giá. Không ai nói cười. Chỉ có tiếng đòn gánh kẽo kẹt, đi mãi mà không xa hơn.
+0: Người khách cầm món hàng bằng cả hai tay, đưa lên ngửi, đứng rất lâu.
+
+@*rao
+tre: “Ai mua hông! Hông mua em ăn hết đó!”
+tre: “Hàng ngon như trộm! Rẻ như cho! Ai mua em kể chuyện con trâu biết bay!”
+lon: “Đồ nhà trồng, đồng tiền liền khúc ruột! Mua một lần, nhớ một tuần!”
+lon: “Ghé coi! Coi không mất tiền! Mất là mất cái lưỡi thôi!”
+gia: “Của nhà làm, lành như đất, thật như đếm!”
+gia: “Mềm, thơm, không cần răng! Ai còn răng thì càng tốt!”
+
+@*la_kho
+0: Thọc tay vào túi áo, định đếm lại tiền đêm qua. Trong túi là một nắm lá khô.

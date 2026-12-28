@@ -1,0 +1,181 @@
+# Có bí mật ở cuối file, anh đừng đọc hết: để dành gặp trong game.
+#
+# Mỗi phiên chợ một nét. Chừng một nửa số phiên là phiên thường, không có trong file này.
+#
+#   @mã | điều kiện (như data/bat_ngo/troi_dat.txt; tet = phiên cuối mùa đông, dau_nam = phiên đầu mùa xuân) | nút chỉnh | nặng
+#
+#   nút: khach=số khách   thich=nhóm,nhóm (nhom.txt)   gia=nhân giá các nhóm ấy   nhan=nhân giá mọi thứ   voi (không trả giá qua lại)
+#        can (chỉ được hai giá thấp)   suong (sương che mặt khách)   doi (đổi hàng, không tiền)   may (phiên lấy may)   dem (họp buổi tối)
+#        nit (khách là trẻ con)   rao (chọn câu rao)   e (chợ ế, hàng xóm chia nhau)   hat (có người hát rong)   nom (khách làng Nồm qua)
+#   ten: hiện khi bước vào chợ.   tin: bảng tin và ti vi báo từ thứ Sáu.   ban ai: người ấy nói từ thứ Tư tới thứ Sáu.
+#   mo ai: người ấy nói khi mình tới chợ.   hoi: khách hỏi mua, {mon} là món, {gia} là giá.   chiu, che: khách chịu giá, chê giá.   tan: lời kể lúc dọn hàng.
+
+@dong_nghet | ngay:40 | khach=12 voi nhan=1.08 | 3
+ten: Phiên đông nghẹt
+tin: Thứ Bảy này chợ đông: mấy làng quanh đây cùng nghỉ một ngày. Ai bán hàng xin đứng sát vào, chừa lối cho người đi.
+ban ba_dong: Tuần này chợ đông đó con. Bà cất cái ghế trước tiệm vô rồi. Bữa trước đông quá, ghế đi theo người ta luôn.
+ban canh: Thứ Bảy đông người. Anh sẽ đứng giữa chợ giơ tay lên. Ai lạc thì tới chỗ cái tay.
+mo canh: Đi bên phải! Bên phải! … Bên phải của anh! Thôi, ai đi đâu thì đi, miễn đừng dừng!
+hoi: {Mon}! Bao nhiêu? Nói lẹ đi, phía sau có người đẩy tôi!
+hoi: Lấy {mon}! Đưa tay ra đây, khỏi gói! Bao nhiêu tất cả?
+chiu: Được! Tiền đây! Khỏi thối… à không, thối đi!
+che: Đắt! Mà không có thì giờ cãi! Để lần sau tôi cãi!
+tan: Chợ tan mà tai còn ù ù. Trên mặt đất có bảy chiếc dép, không chiếc nào thành đôi.
+
+@e | ngay:30 -tet -dau_nam | khach=4 e nhan=.92 | 3
+ten: Phiên ế
+tin: Thứ Bảy này nhà nào cũng bận ngoài đồng. Chợ vẫn họp, ai rảnh thì ghé cho người bán đỡ buồn.
+ban co_que: Quẻ tuần này nói chợ vắng. Cô xem cho chắc thôi, chứ nhìn ngoài đồng là biết rồi.
+ban ba_voi: Tuần này bán ế là cái chắc. Mà cháu cứ ra. Chợ ế mới có dịp nói chuyện với người bán bên cạnh.
+mo co_sim: ~cuoi Nãy giờ có đúng con mèo đi ngang. Cô chào nó hai lần. Vô đây cháu, ngồi cho có hàng xóm!
+hoi: Chợ vắng quá ha. Thôi, bán cho tôi {mon} đi. Mua cho vui cửa vui nhà.
+hoi: Đi ra đi vô ba lượt, ngại quá. Lấy {mon} vậy. Bao nhiêu?
+chiu: Ừ, lấy. Để cả hai mình khỏi buồn.
+che: Chợ ế mà bán giá đó thì ế thêm chứ sao!
+tan: Bán được có mấy món. Dọn hàng xong, chủ sạp bên cạnh đẩy sang một gói: “Ế thì chia nhau ăn, để lâu nó buồn.”
+
+@can_dung | ngay:35 quen:canh | khach=10 can | 2
+ten: Phiên cân đúng
+tin: Thứ Bảy này anh Canh đem cân của làng ra kiểm từng sạp. Ai nói thách xin để dành tuần sau.
+ban canh: Có người than cân ngoài chợ nặng nhẹ thất thường. Anh kiểm hết. Cái cân của anh Canh đúng tới từng con kiến.
+ban ong_hao: Tuần này kiểm cân. Tốt. Cân của ông đúng. Tay ông hơi nặng thôi.
+mo canh: Hôm nay ai cũng bán đúng giá, cân đúng lạng! Anh đứng đây! Anh nhìn hết đấy!
+hoi: Hôm nay khỏi trả giá ha, khỏe ghê! {Mon}, em nói giá đi!
+hoi: Cân có dấu của anh Canh rồi. Lấy {mon}, bao nhiêu tôi đưa bấy nhiêu.
+chiu: Đúng giá! Mua bán vậy mới nhẹ đầu!
+che: Ơ, đúng cân mà giá thì chưa đúng nha.
+tan: Kiểm xong hết chợ, chỉ có một cái cân sai: cái của anh Canh. Có con kiến nằm trong đó.
+
+@suong_mu | thu ngay:30 | suong khach=8 | 3
+ten: Phiên trong sương
+tin: Sáng thứ Bảy trời sẽ đầy sương. Chợ vẫn họp. Đi chợ xin lên tiếng cho người ta biết mà tránh.
+ban bac_rung: Thứ Bảy sương dày. Trong sương thì đừng nhìn, nghe thôi. Mà ngoài chợ thì nghe cũng nhầm.
+ban ba_bup: Sương mù đi chợ vui lắm cháu. Hồi trẻ bà mua nhầm của ông nhà bà ba lần. Lần thứ tư thì cưới luôn.
+mo mo_: Chị Mõ đây! Chị đang ở đâu thì chị cũng không biết! Ai thấy cái mõ thì đưa chị!
+hoi: … Có ai ở đó không? Bán {mon} phải không? Tôi ngửi thấy mà.
+hoi: Ai bán {mon} đó, lên tiếng cái coi! À, đây rồi. … Không, đây là cái cột.
+chiu: Ủa, hóa ra là {ban}! Nãy giờ nói chuyện mà không biết!
+che: Không thấy mặt mà nghe giá thấy rõ quá trời.
+tan: Gần trưa sương tan. Ai cũng đứng khác chỗ mình tưởng. Có người mua cả buổi ở đúng một sạp mà cứ nghĩ là năm.
+
+@doi_hang | ngay:45 | doi khach=8 | 3
+ten: Phiên đổi hàng
+tin: Thứ Bảy này theo lệ xưa: chợ đổi hàng. Tiền để ở nhà, có gì thì mang ra đổi nấy.
+ban ba_hoa: Lệ xưa, mỗi năm vài phiên không ai dùng tiền. Sổ làng có ghi: năm nọ có người đổi một con vịt, lấy về được một người vợ. Con vịt là của hồi môn.
+ban ong_hao: Phiên đổi hàng. Không dùng tiền. … Ông không hiểu. Vậy thì mang cái gì về?
+mo ong_thuan: Hôm nay tiền không có giá! Ai cất tiền vào túi đi! Ông Hào, ông cũng cất vào… À, ông đang giữ, không phải đang đưa.
+hoi: Tôi thích {mon} của {ban}. Đổi lấy {do} được không?
+hoi: Nhà tôi thừa {do}, mà lại thiếu {mon}. Hai nhà đổi nhau là vừa.
+chiu: Đổi rồi nha! Ai tiếc trước là người đó thua!
+che: Thôi vậy. Để tôi hỏi sạp khác. Chắc cũng có người thương nó.
+tan: Phiên này không ai lời, không ai lỗ. Mà ai về nhà cũng khoe là mình lời.
+
+@lay_may | dau_nam | may khach=11 | 100
+ten: Phiên lấy may
+tin: Phiên đầu năm là phiên lấy may: mua thì không trả giá, bán thì bán cả cái xui. Đồ cũ, đồ hỏng cứ mang ra.
+ban ba_hoa: Phiên đầu năm đừng trả giá với ai. Trả giá là đẩy cái may ra. Còn trong nhà có cái gì xui xui thì đem bán. Có người mua đấy.
+ban chu_tinh: Phiên đầu năm người ta mua cả giày cũ của chú! Mua cái xui đi để nhà chú còn cái hên! Chú hỏi: vậy cái xui đi đâu? Họ nói: đi đường.
+ban ba_dong: Đầu năm bà mua một món gì nhỏ thôi, mà mua cho trọn, không trả giá. Cả năm tiệm nó êm.
+mo ong_tu: ~cuoi Mua may, bán rủi! Ai có đôi giày thủng thì đem ra đây! Giày thủng thì cái xui nó mới có chỗ chui ra!
+hoi: Đầu năm lấy may! {Mon}, {ban} nói bao nhiêu tôi đưa bấy nhiêu!
+hoi: Cho tôi {mon}. Không trả giá đâu nha. Đừng thấy vậy mà nói thách, mất may cả hai!
+chiu: Lấy! Năm nay hai nhà mình cùng khá!
+che: ~ngac Trời đất, giá đó thì cái may nó cũng bỏ chạy! Thôi, tôi không nói gì hết. Tôi đi. Đi nhẹ thôi.
+tan: Cái xui của cả làng bán hết trong một buổi sáng. Không ai biết người mua mang nó đi đâu. Chắc là về làng Nồm.
+
+@cho_tet | tet | khach=12 thich=hoa,an,rau gia=1.25 | 100
+ten: Chợ Tết
+tin: Phiên cuối năm: chợ Tết! Hoa, quả, bánh mứt được giá. Ai còn thiếu gì cho đêm Ba mươi thì đây là lần cuối.
+ban ba_dong: Chợ Tết đó con! Hoa, trái cây, bánh mứt, có bao nhiêu đem ra bấy nhiêu! Ngày đó người ta mua bằng mắt chứ không mua bằng bụng.
+ban nep: Phiên này là chợ Tết đó anh! Em thích nhất! Ai cũng vội mà ai cũng cười! Em làm vỡ đồ cũng không ai la!
+ban ong_hao: Chợ Tết thứ gì cũng đắt. Ông mua từ rằm. Rằm tháng trước. Của năm ngoái.
+mo mo_: Chợ Tết! Chợ Tết! Ai chưa mua thì mua! Ai mua rồi thì mua nữa! Còn mấy ngày thôi!
+hoi: Tết nhất tới nơi rồi! {Mon}, bao nhiêu? Nhà còn thiếu đúng món này!
+hoi: Lựa cho tôi {mon} đẹp đẹp, để chưng. Chưng xong mới ăn.
+chiu: Gói lại giùm! Gói cho đỏ đỏ vô!
+che: Đắt! … Mà Tết. … Mà đắt quá! Thôi, để tôi đi một vòng rồi quay lại khóc.
+tan: Chợ tan, sân đầy lá gói với cánh hoa. Không ai quét. Để vậy coi cho có Tết.
+
+@con_nit | ngay:35 -dong | nit khach=9 | 2
+ten: Phiên con nít
+tin: Thứ Bảy này người lớn họp ở đình. Đi chợ hôm ấy toàn là con nít, được giao cầm tiền thật.
+ban thu_: Thứ Bảy em cho lớp đi chợ thay bài tập toán. Mỗi đứa được sáu mươi xu. Đứa nào về mà còn dư tiền là em cho điểm mười. Đứa nào hết tiền mà no thì em cũng cho mười.
+ban gu: Tuần này tụi em đi chợ một mình đó anh! Có tiền thật luôn! Em để tiền trong dép. Để vậy đi hơi cấn mà chắc ăn!
+mo be_: Hôm nay tụi em là người lớn nha anh! Anh phải gọi em là “bác”! … Thôi, gọi “anh” cũng được!
+hoi: Bác ơi, cái {mon} này… nó có ngon không? Con có {xu} xu. Có đủ mua ngon không?
+hoi: Con được giao mua đồ ăn. Con mua {mon}. Nó cũng là đồ ăn. Phải không?
+chiu: ~cuoi Con mua được rồi! Con tự mua được! Má ơi con…! À quên, má ở đình.
+che: Con chỉ có {xu} xu thôi. Cái này… để con về lớn thêm chút nữa rồi con ra mua.
+tan: Trưa về, đứa nào cũng ôm một bọc. Không đứa nào mua được món nhà dặn. Mà bữa trưa hôm ấy nhà nào cũng vui.
+
+@thi_rao | ngay:40 quen:mo_ | rao khach=9 | 2
+ten: Phiên thi rao
+tin: Thứ Bảy này chị Mõ mở cuộc thi rao hàng. Ai rao hay thì khách kéo lại. Ai rao dở thì khách cũng kéo lại, để cười.
+ban mo_: Tuần này thi rao em ơi! Rao mà như đọc thơ thì kéo được người già! Rao mà như la làng thì kéo được con nít! Em tập đi, đừng tập trong nhà!
+ban ong_dau: Tuần này chợ thi rao. Ông đánh cờ ở nhà mà vẫn nghe hết giá cả. Có ván ông đi nhầm quân vì tiếng rao bán cải.
+mo mo_: ~cuoi Tới lượt em! Hít vô! Rao đi! Đừng ngó chị, ngó người mua á!
+hoi: Nghe rao mà tôi bỏ dở nồi cơm chạy ra đây! {Mon} đó hả? Bao nhiêu?
+hoi: Rao kiểu đó mà không mua thì tối ngủ nó cứ văng vẳng. Lấy {mon}!
+chiu: Mua luôn! Mai mốt rao tiếp nha, rao nhỏ thôi!
+che: Rao thì hay mà giá thì chói tai quá!
+tan: Chấm thi thì hòa. Chị Mõ bảo làng này ai cũng to mồm như nhau, chị xin rút khỏi ban giám khảo.
+
+@gio_bac | dong ngay:60 | khach=7 thich=an,vat gia=1.3 | 3
+ten: Phiên gió bấc
+tin: Thứ Bảy này rét. Ai bán đồ nóng thì xin mời, người mua đang run.
+ban ba_to: Thứ Bảy rét lắm. Cháu có gì nóng thì đem ra chợ. Người ta lạnh thì trả giá không nổi, răng nó đánh vào nhau.
+ban te: Trời này chỉ có bán đồ nóng. Em nấu canh trong quán, khách đứng ngoài hơ tay vào hơi. Hơi thì em không tính tiền.
+mo ba_voi: Vô đây đứng sát vô, cháu. Chợ mùa đông là chợ của mấy cái nồi. Ai có nồi là có bạn.
+hoi: Lạ-lạ-lạnh quá. Bán t-tôi {mon}. Bao nh-nhiêu cũng… à không, bao nhiêu?
+hoi: {Mon} đó còn ấm không? Lấy cho tôi, tôi ăn tay trước, miệng sau.
+chiu: Ấm rồi. Ấm tay, ấm bụng. Túi thì hơi lạnh. Mà được.
+che: Giá đó nghe lạnh cả sống lưng. Mà lưng tôi lạnh sẵn rồi!
+tan: Dọn hàng xong, chủ các sạp đứng quanh một cái nồi, không ai muốn về trước.
+
+@hat_rong | lang:dinh quen:cu_xam | hat khach=8 nhan=1.05 | 2
+ten: Phiên có người hát rong
+tin: Thứ Bảy này cụ Xẩm ra chợ ngồi hát. Ai mua gì thì mua khẽ thôi.
+ban senh: Cụ đòi ra chợ hát như hồi trẻ! Con phải dắt cụ, con phải cầm nón, con phải đếm tiền! Cụ hát, có mỗi việc hát!
+ban co_phach: Cụ Xẩm muốn ra chợ hát một buổi. Cụ nói hát ở đình người ta ngồi nghe, hát ở chợ người ta đứng nghe. Người đứng mới là người thật lòng.
+mo cu_xam: Chợ này đông hơn chợ hồi trước của cụ. Cụ nghe tiếng chân thì biết. Có đứa nào mang giày mới, tiếng nó kêu oai lắm.
+hoi: Suỵt. Nghe nốt câu này đã. … Rồi. {Mon} bao nhiêu?
+hoi: Đứng nghe hát quên mất mình đi mua gì. Thôi, lấy {mon} vậy.
+chiu: Vừa được nghe hát vừa mua được đồ. Hôm nay lời.
+che: Đang nghe câu hát hay mà nghe trúng cái giá… Thôi, để tôi nghe lại câu hát.
+tan: Cụ Xẩm đếm tiền trong nón bằng tay, rồi bảo Sênh đem trả lại một đồng: “Đồng này của đứa nhỏ, cụ sờ là biết. Nó để dành mua kẹo.”
+
+@nom_sang | ngay:50 | nom khach=9 | 3
+ten: Phiên làng Nồm sang
+tin: Thứ Bảy này người làng Nồm rủ nhau sang chợ làng mình. Ai cũng cười thật tươi vào. Đừng để họ thấy mình dọn từ hôm qua.
+ban ba_hoa: Người làng Nồm sang chợ mình đó cháu. Hai làng cách nhau có một cánh đồng với một cây đa, mà cãi nhau từ đời cụ của bà. Cãi chuyện gì thì không ai còn nhớ.
+ban ong_thuan: Dân làng Nồm sắp qua chợ. Họ sẽ nói chợ bên họ to hơn. Cháu cứ gật. Rồi bán cho họ thật đắt.
+ban buoi: Tụi làng Nồm qua đó anh! Năm ngoái kéo co tụi nó thắng em đúng một gang tay! Em nhớ hoài cái gang tay đó!
+mo ong_thuan: Kia, họ tới rồi. Ưỡn ngực lên. … Đừng ưỡn quá. Ông ưỡn quá, đau lưng rồi.
+hoi: Chợ bên này cũng được. Chợ Nồm bên tôi thì to hơn. {Mon} này bao nhiêu? Bên tôi rẻ hơn đấy, nói vậy cho biết.
+hoi: Ở làng Nồm cái này người ta cho không. … Mà bữa nay người ta hết rồi. Bán cho tôi {mon}.
+chiu: Thôi mua. Mua để về nói cho bên kia biết là đắt.
+che: Biết ngay mà! Bên này cái gì cũng đắt, chỉ có nụ cười là rẻ!
+tan: Người làng Nồm về hết. Họ chê từ đầu buổi tới cuối buổi, mà giỏ ai cũng đầy.
+
+@cho_dem | -xuan -dong ngay:70 | dem khach=10 thich=an,ca,hoa gia=1.2 | 3
+ten: Chợ đêm
+tin: Trời đang đẹp, tối thứ Bảy này chợ họp ban đêm, từ sáu giờ tới mười giờ. Sáng hôm ấy không có chợ.
+ban ba_phan: Tối thứ Bảy họp chợ đêm. Bà lo đèn nến. Người ta xấu đẹp gì dưới ánh nến cũng coi được, nên đi chợ đêm hay thành đôi lắm.
+ban long: Thứ Bảy chợ họp ban đêm. Tôi đi biển về là kịp. Cá tôi còn ướt mà đèn đã lên, nhìn sướng mắt.
+ban nep: Chợ đêm đó anh! Bán đồ ăn là hết liền! Đi trong tối ai cũng thấy đói mà không ai thấy mình ăn nhiều!
+mo ba_phan: ~vui Cháu tới rồi à. Coi kìa, đèn thắp lên, cái chợ quen mà như chợ ở đâu.
+hoi: Đi dạo thôi, không tính mua. … Mà {mon} đó bao nhiêu?
+hoi: Dưới đèn nhìn {mon} ngon quá. Mai sáng ra có còn ngon vậy không?
+chiu: Lấy hết! Tối rồi, tiền nhìn cũng nhẹ hơn ban ngày!
+che: Trời tối mà cái giá nó sáng quá!
+tan: Mười giờ, người ta tắt từng ngọn đèn. Chợ tối tới đâu, tiếng dế trở lại tới đó.
+
+# ---------------------------------------------------------------- Dưới đây là chuyện giữ kín.
+
+@cho_khuya | dong ngay:190 -tet | khuya khach=6 | 2
+ten: …
+ban ba_gung: Cuối tuần này trời đêm có sương muối. Đêm như vậy nghe tiếng đòn gánh ngoài sân đình thì thôi, đừng mở cửa. … Mà nếu là cháu thì mở cũng được.
+hoi: … {Mon} này… cũng của ruộng đó sao.
+hoi: Lâu lắm… mới thấy lại {mon}.
+hoi: Cho xin {mon}. Tiền… có đây.
+chiu: … Cảm ơn. Ấm tay quá.

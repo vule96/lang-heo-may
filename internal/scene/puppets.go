@@ -236,6 +236,8 @@ func riddles(g *Game, f *data.Feast, done func(int)) {
 		l = g.aboutPeople(r)
 	case f.Knobs["bo"] == "chuyen":
 		l = g.aboutTheYear(r)
+	case f.Knobs["bo"] == "gia":
+		l = g.aboutPrices(r)
 	case f.Knob("nguoc", 0) > 0:
 		l = backwards(l, r)
 	}

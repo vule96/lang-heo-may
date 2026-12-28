@@ -1,0 +1,202 @@
+# Sạp của người làng ở chợ phiên. Ai có cớ thì ra bán: cớ ở phần điều kiện và trong lời họ nói, không theo cấp chợ.
+# Ba sạp cô Quẻ, cô Sim, Cua phiên nào cũng có (data/cua_hang.json). Các sạp dưới đây thay nhau ra, mỗi phiên vài sạp, ưu tiên nhóm chợ đang nghiêng về.
+#
+#   @mã người | nhóm hàng (nhom.txt) | điều kiện (như data/bat_ngo/troi_dat.txt) | việc riêng, không có thì là bán hàng
+#   ten: tên sạp.   do: hàng có thể bày, mỗi phiên bày bốn món.   chao: câu mời khách.
+#   ban ai: nói trong mấy ngày trước phiên đầu tiên của sạp.   dau: chủ sạp nói lần đầu mình ghé.   loi: chủ sạp nói các lần sau.
+#   việc riêng: thu (thư không người nhận), toc (cạo mặt nghe chuyện), ve (vẽ chân dung), làm ở internal/scene/bazaar.go.
+
+@nep | an | ngay:30 quen:nep
+ten: Xôi Nếp
+do: xoi_dau_xanh xoi_bap banh_ran com_nam banh_troi xoi_la_sen
+chao: Xôi nóng đây anh! Em gói bằng lá, lá thì khỏi sợ vỡ!
+chao: Anh ăn đi! Một gói là em trả được nửa cái tô rồi đó!
+ban te: Thứ Bảy này con Nếp ra chợ bán xôi. Anh mua giùm nó một gói. Không phải vì xôi. Vì mười bảy cái tô nó làm vỡ.
+ban chu_noi: ~cuoi Con Nếp vỡ mười bảy cái tô rồi! Chú nói thôi, ra chợ bán xôi mà trừ dần! Tính ra tới năm sáu mươi tuổi là nó huề!
+dau ~cuoi: Anh ơi! Sạp của em đó! Chú Ba Nồi cho em bán xôi trừ tiền tô vỡ. Còn mười bảy cái. À, mười tám. Sáng nay dọn hàng em lỡ tay.
+loi: Em gói bằng lá hết trơn. Chị Tẻ nói em bán cái gì vỡ được là em phá sản.
+loi ~vui: Trừ xong ba cái tô rồi đó anh! … Mà hôm qua em làm vỡ thêm hai. Tính ra cũng tiến được một cái!
+loi: Bán xôi ngoài này thích hơn bưng bê. Đất mềm, rớt cái gì cũng không kêu.
+
+@chu_tinh | an | ngay:45 quen:chu_tinh
+ten: Rượu chai cuối
+do: ruou_nep ruou_man ruou_sim ruou_dao dau_phong
+chao: Chai cuối cùng đời chú đây! Mua lẹ đi, không thôi chú… uống mất!
+chao: Cháu ngửi thử không? Ngửi thôi, chú cũng đang ngửi thôi đây.
+ban canh: Anh bắt chú Tỉnh đem hết rượu trong nhà ra chợ bán. Bán xong là bỏ. Chú ấy hứa rồi. Hứa lần thứ mười một.
+ban ba_gung: Thằng Tỉnh ra chợ bán rượu. Bà đứng canh hai buổi, để coi nó bán hay nó uống.
+dau: Chú bỏ rượu rồi cháu! Bán hết chỗ này là hết! Chai cuối cùng! … Phía sau còn sáu chai cuối cùng nữa.
+loi: Sáng nay bán được bốn chai. Uống có một. Chú tiến bộ dữ lắm.
+loi ~ngai: Bán đi rồi mới thấy: người ta mua rượu về nhà uống có vợ có con ngồi cạnh. Hóa ra nó là đồ để ngồi chung.
+loi: Có ông khách hỏi rượu này ngon không. Chú nói ngon. Ổng hỏi sao biết. Chú nín luôn.
+
+@gu | rung | ngay:18 quen:gu -dong
+ten: Tiệm bọ
+do: bo_canh_cung de_men chau_chau vo_so oc_sen canh_cam
+chao: Bọ tươi đây! Con nào cũng còn sống! Con nào hết sống tụi em không bán!
+chao: Anh lựa đi! Con dế này biết đếm tới ba! Nó gáy ba tiếng rồi thôi!
+ban nhep: Thứ Bảy này tụi em mở tiệm! Tiệm gì thì bí mật! Bí mật đó đang bò trong hộp!
+ban ong_dau: Bọn trẻ làm mất con xe đen của ông. Ông nói không sao. Chúng nó bảo sẽ đền. Ông đang chờ xem chúng nó đền bằng cái gì.
+dau ~cuoi: Tiệm của em với Nhép, Ri! Tụi em làm mất con cờ của ông Đấu. Phải bán hai mươi con bọ mới đủ tiền đặt anh Kiên đẽo lại con khác!
+loi: Hôm qua Ri ngồi giữ hàng. Nó giữ xong thì thả ra hết. Nó nói tụi nhỏ nhớ nhà.
+loi ~cuoi: Đủ tiền đền con cờ rồi anh! Mà ông Đấu nói ông đánh thiếu một con xe quen tay rồi, khỏi cần. Nên tụi em bán luôn cho vui!
+loi: Khách nào mua dế mà không biết nuôi là Nhép không bán. Nó bắt trả lời ba câu hỏi. Tới giờ mới có hai người đậu.
+
+@kim | quy | ngay:55 quen:kim
+ten: Đồ thừa nhà gạch
+do: tien_co ma_nao ruou_nep hoang_ngoc hoa_thach thach_anh manh_gom
+chao: Hàng nhà tôi, hàng xịn. Anh hỏi khẽ thôi.
+chao: Cái này để trong tủ nhà tôi mười năm không ai ngó. Giờ anh ngó là nó quý rồi đấy.
+ban ba_ngan: Thằng Kim nhà cô dạo này siêng dọn tủ lắm. Cô mừng. Mà lạ, tủ càng dọn càng vơi.
+ban ong_hao: Lạ. Trong kho nhà ông thiếu mất hai món. Ông đếm ba lần rồi. Chắc ông đếm nhầm. Ông đếm nhầm bao giờ đâu.
+dau: Suỵt. … Tôi bán đồ thừa nhà tôi. Cha tôi chưa biết. Tôi muốn mua một món quà bằng tiền của tôi. Tiền tôi. Chưa bao giờ có.
+loi ~ngac: Sáng nay cha tôi đi ngang. Ông ấy mua của tôi một đồng tiền cổ. Tiền cổ của ông ấy! Trả giá xuống còn một nửa nữa!
+loi: Đứng bán cả buổi, mỏi chân. Mà lạ, tối về ngủ ngon. Ở nhà tôi có ngủ ngon bao giờ đâu.
+loi ~ngai: Quà đó hả? Tôi mua cho mẹ một đôi bông tai. Mẹ có bốn mươi đôi rồi. Mẹ đeo đôi này cả tuần nay.
+
+@chu_tram | quy | ngay:50 quen:chu_tram | thu
+ten: Thư không người nhận
+chao: Thư quá hạn mười năm, không ai nhận, không trả về được. Mười lăm xu một lá. Có biên lai.
+chao: Đọc xong giữ hay đốt là tùy cháu. Chú chỉ xin đừng gấp máy bay. Gấp máy bay là mất tư cách lá thư.
+ban phi: Chú Trạm dọn kho, ra một thùng thư không ai nhận. Theo quy định thì phải đốt. Chú ấy ngồi nhìn cái thùng hai ngày rồi.
+ban chu_tram: Quy định số chín: thư quá mười năm thì hủy. Chú tra tiếp, không thấy ghi là không được đem ra chợ. Vậy là được.
+dau: Đây là thư không người nhận. Địa chỉ sai, người dọn đi, hoặc người gửi không dám ghi tên. Đốt thì phí. Có người đọc thì lá thư mới xong việc.
+loi: Bán thư mà chú thấy như đi phát. Chỉ khác là phát trễ hai mươi năm.
+loi ~ngai: Có lá chú giữ lại không bán. Không phải thư quan trọng. Chữ giống chữ con gái chú hồi lớp một.
+
+@chu_keo | an | ngay:40 quen:chu_keo | toc
+ten: Cạo mặt nghe chuyện
+chao: Ngồi xuống đây! Hai mươi xu một lượt cạo, chuyện thì chú kể không lấy tiền!
+chao: Đầu nào rồi cũng tới tay chú. Mà đầu nào tới tay chú thì chuyện cũng tới tai chú.
+ban mo_: Chú Kéo sắp khiêng ghế ra chợ đó em! Tin làng này qua tay chị là tin sống, qua tay chú ấy là tin chín!
+ban co_lua: Ông Kéo đem ghế cắt tóc ra chợ ngồi. Cháu muốn biết tin nào thật tin nào bịa thì ra đó cạo mặt.
+dau ~cuoi: Trong tiệm chật quá, chuyện nó dội vào tường. Ra đây thoáng, nghe được cả bốn phía! Ngồi đi, hai mươi xu, chú vừa cạo vừa nói cho nghe tin nào thật!
+loi: Người ta nói dối đủ chỗ, trừ lúc có con dao cạo kề cổ. Nên chuyện chú nghe toàn chuyện thật.
+
+@co_men | quy | ngay:35 quen:co_men
+ten: Gốm méo
+do: chum_sanh manh_gom dat_set ga_gom_con
+chao: Cái này méo bên trái, để tay phải cầm. Cái kia méo bên phải, để dành cho người thuận tay trái.
+chao: Đồ tròn thì ngoài lò có. Ra đây cô chỉ bán đồ méo thôi, nửa giá.
+ban chu_nung: Bà Men nhà chú đem đồ méo ra chợ bán! Chú tính đập đi! Bà ấy nói: “Ông cũng méo mà tôi có đập đâu!”
+ban binh: Mẹ em sắp ra chợ bán đồ gốm méo. Trong đó có tám cái là do em. Còn lại là… cũng do em.
+dau: Hai mươi năm nay ông Nung cứ méo là đập. Cô nhặt giấu dưới gầm giường. Giờ gầm giường đầy, cô phải nằm đất. Thôi thì đem bán.
+loi ~vui: Khách bảo cái chén méo uống ngon hơn chén tròn. Vì mỗi lần cầm lên phải nhìn xem mình đang cầm thế nào.
+loi: Có người mua đủ sáu cái chén, sáu kiểu méo. Bảo nhà có sáu người, giờ khỏi tranh nhau nữa, ai nhìn cũng biết chén của ai.
+
+@ba_phan | hoa | ngay:32 quen:ba_phan
+ten: Nến mùi người nhà
+do: mat_ong mat_cuc mat_van_tho van_tho cuc_hoa_mi
+chao: Ngửi thử đi cháu. Cái này mùi mưa trên áo ông nhà bà. Cái này mùi bếp chiều Ba mươi.
+chao: Nến thì không bán mùi giá rẻ. Bà bán mật còn lại sau khi lấy sáp, lành lắm.
+ban ong_mat: Bà Phấn lấy sáp ong của ông làm nến, thừa mật để đầy nhà. Bà ấy bước một bước là dính một bước. Phải đem ra chợ bớt thôi.
+ban ba_phan: Mật thừa bà để chật cái chạn rồi. Thứ Bảy bà đem ra chợ. Bà gói cho khách bằng giấy, giấy cũng thơm.
+dau: Bà làm nến, sáp thì dùng, mật thì thừa. Đem ra bán để có lối mà đi trong bếp. Cháu ngửi cái nến này coi, đoán được mùi ai không?
+loi ~cuoi: Có cô khách mua cây nến mùi rơm phơi. Đứng ngửi rồi khóc. Bà hỏi sao. Cô ấy nói không sao, chỉ là lâu quá không về nhà.
+loi: Ông Mật nói bà bán mật rẻ quá, ong nó giận. Bà nói ong nào giận thì lại đây bà xin lỗi.
+
+@chi_sa | hoa | lang:cau quen:chi_sa -dong
+ten: Hoa bãi sông
+do: huong_duong van_tho cuc_hoa_mi hat_huong_duong hat_van_tho hat_cuc_hoa_mi
+chao: Hoa mới cắt sáng nay, cuống còn ướt nước sông. Em lấy mấy cành?
+chao: Hướng dương để trong xe nó cứ quay mặt vào nhau. Chị phải để riêng từng cành.
+ban nu_: Bà Sa sắp ra chợ bán hoa! Em được đi theo! Em được cầm hoa! Em không được bứt!
+ban anh_phu: Hoa bên bãi năm nay nở quá tay. Chị Sa nói để héo thì thương, nên chở qua chợ bên này. Anh đẩy xe giùm. Anh… rảnh mà.
+dau: Hồi chưa có cầu, hoa bên bãi nở cho mình chị với con sông coi. Giờ chở qua đây được rồi. Cầu em dựng đấy, nên cành đầu tiên chị không lấy tiền. À, mà em phải đứng yên cho chị cài lên mũ.
+loi: Anh Phù đẩy xe hoa giùm chị. Sáng nào ảnh cũng nói tiện đường. Đường nhà ảnh thì ở hướng ngược lại.
+loi ~vui: Bé Nụ đứng cạnh, ai mua một cành là nó tặng thêm một cành. Chị lỗ. Mà chưa hôm nào chị bán vui thế.
+
+@ba_dau | an | lang:cau quen:ba_dau
+ten: Mạch nha bà Dâu
+do: mach_nha la_dau duong mut_dau
+chao: Mạch nha kéo sợi đây cháu! Há miệng, ngửa cổ, đứng yên!
+chao: Đứa nào đang thay răng thì ăn vừa vừa. Mới sáng nay có đứa để lại một cái răng trong đó.
+ban ba_dau: Cả đời bà nấu mạch nha cho trẻ con bên bãi. Bên ấy giờ được ba đứa. Bên này nghe đâu cả bầy. Bà tính đem nồi sang.
+ban cua: Nghe nói bên kia sông có bà kéo kẹo dài bằng cái thuyền! Em chờ từ hôm qua rồi! Em chờ có đói nha!
+dau ~cuoi: Trẻ con bên bãi có ba đứa, kéo một mẻ kẹo ăn cả tuần. Sang đây có một buổi mà hết ba nồi! Bà kéo mỏi tay mà bà cứ cười hoài!
+loi: Kẹo của bà không cắt bằng dao được. Phải kéo cho dài, dài tới lúc nó tự đứt. Dỗ con nít cũng y vậy.
+loi: Ông Kiên… à, cậu Kiên thợ mộc, ngày nào cũng tới mua một xiên. Mua xong hỏi bà cái cuốn cho cậu ấy xin lại cái que. Que đẹp.
+
+@chi_san | ca | lang:ben quen:chi_san
+ten: Muối Đảo Dừa
+do: gia_vi rong_bien san_ho nuoc_mam vo_so
+chao: Muối phơi ba nắng. Nếm thử một hạt. Một hạt thôi, chị không đùa đâu.
+chao: Em cứ lựa đi. Chị quay mặt ra biển một chút. … Ừ, biển hướng kia.
+ban ong_dang: Con San nó sắp vào đất liền bán muối. Lần cuối nó đứng giữa đông người là đám cưới… của người khác. Cháu ghé nói chuyện với nó giùm ông.
+ban chi_san: Chị tính vô chợ một buổi. Ở đảo quen rồi, nghe hơn mười người nói cùng lúc là chị muốn lặn xuống. Mà ở chợ thì lặn đi đâu.
+dau: Ừ, em đó hả. May quá có người quen. Nãy giờ có ba mươi mốt người đi ngang, chị đếm từng người. Đếm thì đỡ sợ hơn.
+loi: Muối của chị người ta khen mặn “có hậu”. Chị không biết hậu là gì. Chị chỉ biết phơi thêm một nắng nữa.
+loi ~vui: Hôm nay chị không đếm người nữa. Chị đếm số người cười. Mười chín.
+
+@ba_sua | vat | ngay:28 quen:ba_sua
+ten: Phô mai bà Sữa
+do: pho_mai sua_bo pho_mai_de sua_chua trung
+chao: Đừng nhăn mũi! Nó phải có mùi! Không mùi là đậu phụ rồi!
+chao: Nếm miếng này. Từ từ. Đợi. … Đó. Giờ mới tới cái ngon.
+ban ong_nghe: Bà nhà ông làm phô mai nhiều quá… trong nhà không còn chỗ để cái nón. Bà ấy định đem ra chợ. Ông mừng. Từ từ mà mừng.
+ban be_: Bà nội em bán phô mai ngoài chợ thứ Bảy này đó! Con bò nhà em hồi hộp quá, nó bỏ ăn sáng! Có một bữa thôi, trưa nó ăn bù!
+dau: Bà ủ một cục, định ăn cả năm. Rồi quên, ủ cục nữa. Rồi quên nữa. Giờ trong nhà có bốn mươi cục. Thôi thì cả làng ăn giúp bà với.
+loi ~cuoi: Hồi đầu người ta ngửi rồi chạy. Giờ người ta ngửi rồi đứng lại. Bà có làm gì đâu, bà vẫn làm y vậy.
+loi: Ông Nghé mua của bà một miếng. Bà bảo ở nhà có mà ông mua làm gì. Ông ấy nói ở nhà không được bà gói cho.
+
+@ong_roi | quy | ngay:30 quen:ong_roi
+ten: Đồ chơi ông Rối
+do: to_he chong_chong trong_boi dieu_giay
+chao: Con này biết quay đầu. Con kia biết gật. Con này thì… chưa biết gì, cháu dạy nó.
+chao: Đồ chơi thì người lớn cũng mua được. Ông không hỏi mua cho ai đâu.
+ban to_: Ông nội sắp bán đồ chơi ngoài chợ! Em với He phải thử hết trước! Thử hết là việc nặng lắm đó anh!
+ban ong_roi: Đẽo rối thì phải đẽo hỏng một trăm bàn tay mới được một bàn tay. Chín mươi chín cái kia ông gọt thành chong chóng. Thứ Bảy đem bán.
+dau: Người ta hỏi sao ông bán rẻ. Rối thì ông giữ nghề, không bán. Còn cái này làm từ chỗ hỏng của con rối, lãi hay lỗ thì cũng là cười.
+loi ~cuoi: Thằng Tò với thằng He đứng phụ bán. Khách tới là hai đứa nó chơi cho khách coi. Chơi tới lúc hỏng, rồi ông bán cái khác.
+loi: Có ông già mua cái trống bỏi, bảo mua cho cháu. Đi được mười bước thì ông nghe tiếng trống kêu. Cháu ông ấy ở tận tỉnh cơ mà.
+
+@co_lua | quy | ngay:65 quen:co_lua -ha
+ten: Vải đầu khúc
+do: khan_len lua len_cuon
+chao: Vải thừa của áo đẹp thì vẫn là vải đẹp. Cháu sờ đi, tay sạch chưa?
+chao: Khăn này đan bằng bảy loại len thừa. Bảy người mặc áo, một người quàng khăn.
+ban ba_to: Con Lụa nó nhặt vải thừa, len thừa, đan khăn. Thứ Bảy đem bán. Nó nói cả làng cộng lại thì vừa đủ ấm một người.
+ban cham: Chị Lụa gom hết vải đầu khúc của em rồi. Trong đó có miếng em nhuộm hỏng, xanh không ra xanh. Chị ấy bảo miếng đó đẹp nhất.
+dau: Mỗi cái áo cô may cho làng thừa ra một miếng. Cô để dành hai mươi năm. Cháu nhìn cái khăn này: đây là áo cưới, đây là áo tang, đây là áo đi học ngày đầu tiên.
+loi: Hôm nọ có người tìm đúng miếng vải áo ngày xưa của mình trong cái khăn. Người ấy mua luôn, quàng về, giữa trưa nắng.
+loi: Đứng bán ở chợ cô mới thấy áo mình may đi lại ra sao. Cái nào chật nách cô nhớ mặt hết rồi.
+
+@ba_gung | rung | ngay:30 quen:ba_gung
+ten: Thuốc bà Gừng
+do: ngai_cuu sa la_voi dau_gio linh_chi cu_mai
+chao: Khoan mua. Thè lưỡi ra bà coi trước đã.
+chao: Không bệnh thì đi chỗ khác chơi. Có bệnh mà giấu thì đứng lại đây.
+ban thien: Bà Gừng sắp ra chợ ngồi. Bà ấy bảo: “Bệnh không tới tìm thầy thì thầy đi tìm bệnh.” Tôi thấy đúng. Tôi cũng hơi lo cho người đi chợ.
+ban ba_gung: Trong làng có mười ba đứa trốn thuốc bà. Chợ thì đứa nào cũng phải đi. Bà ra ngồi ngay đầu lối.
+dau: Đứng yên. … Mạch được. Lưỡi được. Ngủ hơi trễ. Bà không bán gì cho cháu cả, cháu không cần. Mua bó sả về đuổi muỗi thì được.
+loi ~vui: Sáng nay bắt được bốn đứa trốn thuốc. Có một đứa chạy vòng quanh chợ hai vòng. Chạy được vậy là khỏi bệnh rồi, bà tha.
+loi: Thằng Thiện tới sạp bà, hỏi mua ngải cứu. Bác sĩ mà mua lá của bà. Bà gói cho nó gói to nhất.
+
+@hoa_si | quy | ngay:45 quen:hoa_si | ve
+ten: Chân dung năm mươi xu
+chao: Ngồi xuống. Đừng cười. Đừng nghiêm. Đừng nghĩ gì. … Cậu đang nghĩ.
+chao: Năm mươi xu một bức. Giống thì tôi không hứa. Thật thì tôi hứa.
+ban co_vung: Cậu Họa nợ cô bốn tháng tiền trọ. Cô nói hết tường treo tranh rồi. Cậu ấy bảo sẽ ra chợ vẽ thuê. Cô mà thấy cậu ấy dậy trước tám giờ là cô xóa nợ một tháng.
+ban hoa_si: Tôi sắp ra chợ vẽ chân dung. Năm mươi xu một người. Lần đầu tôi vẽ thứ người ta đặt chứ không phải thứ tôi mất ngủ vì nó.
+dau: Tôi vẽ cả ngàn bức, mới biết người ta không cần giống. Người ta cần được nhìn mười phút liền không ai giục. Ngồi đi. Năm mươi xu.
+loi ~vui: Tôi dậy trước tám giờ. Cô Vung xóa cho một tháng thật. Hóa ra mặt trời mọc hướng ấy.
+
+@de_nho | rung | thu quen:de_nho
+ten: Đồ núi của Dẻ
+do: hat_de nam_huong sim_rung cu_mai nam_do nho_rung
+chao: Hàng trên núi, em tự hái, tự cõng, tự té. Mua đi anh.
+chao: Hạt dẻ này rụng sáng nay. Em nhặt trước con sóc có nửa phút.
+ban de_nho: Dây leo núi của em nối ba khúc rồi. Khúc giữa là dây phơi đồ. Em tính ra chợ bán hạt dẻ, mua sợi mới.
+ban bac_rung: Con Dẻ nó xin bác hai cái gùi. Nó xuống chợ bán hàng. Bác đưa ba cái. Cái thứ ba đựng cơm trưa cho nó.
+dau: Ủa anh! Mua giùm em đi! Đủ ba trăm xu là em có sợi dây mới. Sợi cũ đứt khúc nào em buộc khúc đó, giờ nó toàn là nút, leo tiện lắm mà bác Rừng la.
+loi ~cuoi: Mua được dây mới rồi! Em đem dây cũ về treo võng. Nằm võng mà cứ như đang leo núi, thích ghê.
+loi: Con sóc đi theo em xuống tận chợ. Nó đứng dưới gầm sạp. Khách mua hạt dẻ là nó nhìn khách.
+
+@chi_thoang | an | dem:quen_xong:chi_thoang
+ten: Cháo chị Thoảng
+do: chao_hanh chao_ca bun_ca mien_luon canh_chua
+chao: Ngồi đi em! Khoan ăn! Ngửi đã! Ngửi rồi mới ăn!
+chao: Tô này hơi thiếu hành. Chị biết vì chị ngửi được! Chị ngửi được em ơi!
+dau ~cuoi: Chỗ này là chỗ chị đứng với hai cái thúng không, em nhớ không? Giờ hai cái thúng đó đựng bát!
+loi: Người làng Nồm qua đây ăn cháo rồi hỏi sao chị không bán bên đó. Chị nói bên này có người cho chị ngửi nhờ mấy tháng trời, đi sao đành.
+loi ~vui: Sáng nào nhóm bếp chị cũng ngửi khói trước tiên. Người ta sợ khói cay mắt. Chị thì mừng muốn khóc, mà khóc thiệt, tại khói.

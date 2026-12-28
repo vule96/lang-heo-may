@@ -47,13 +47,12 @@ func (s *State) Mark(side string) int {
 		}
 		n = min(100, n/len(s.db.Leaves)*10/8) // four fifths of the book are as good as all of it
 	case "gop":
-		up := 0
+		up, all := 0, 0
 		for _, p := range s.db.Publics {
-			if s.Stands(p.ID) {
-				up++
-			}
+			all += b2i(!p.Extra)
+			up += b2i(s.Stands(p.ID))
 		}
-		n = part(up, len(s.db.Publics), 60) + part(s.Count["giup"], 30, 25) + part(s.Count["lam_thue_tong"], 8, 15)
+		n = part(up, all, 60) + part(s.Count["giup"], 30, 25) + part(s.Count["lam_thue_tong"], 8, 15)
 	}
 	return n
 }
@@ -90,7 +89,7 @@ func (s *State) Verdict() *data.End {
 		low = min(low, m[q.ID])
 	}
 	avg := sum / len(s.db.Sides)
-	built := !slices.ContainsFunc(s.db.Publics, func(p *data.Public) bool { return !s.Stands(p.ID) })
+	built := !slices.ContainsFunc(s.db.Publics, func(p *data.Public) bool { return !s.Stands(p.ID) && !p.Extra })
 	// how far beyond what the title asks for; below zero = not deserved
 	worth := map[string]int{
 		"nguoi_cua_lang": min(avg-72, low-50) + 60, // the best of all, where it is deserved

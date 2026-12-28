@@ -128,6 +128,19 @@ func (g *Game) enough(o []data.Riddle, r *rand.Rand) []data.Riddle {
 	return o
 }
 
+// aboutPrices asks what the bin pays for things of the farm.
+func (g *Game) aboutPrices(r *rand.Rand) (o []data.Riddle) {
+	for _, id := range g.DB.Swaps {
+		i := g.DB.Items[id]
+		if i.Price < 25 || i.Kind == "nau" || g.S.Count["ship:"+id] == 0 && r.IntN(3) > 0 {
+			continue
+		}
+		near := func(k float64) string { return Xu(round5(int(float64(i.Price)*k))) + " xu" }
+		o = append(o, data.Riddle{Text: fmt.Sprintf("Nhìn cho kỹ, cầm cho lâu: %s này, bỏ thùng gửi thì được bao nhiêu?", data.Lower(i.Name)), Answers: []string{Xu(i.Price) + " xu", near(1.5 + r.Float64()*.4), near(.45 + r.Float64()*.2)}})
+	}
+	return o
+}
+
 // aboutTheYear asks for what has really happened.
 func (g *Game) aboutTheYear(r *rand.Rand) (o []data.Riddle) {
 	s := g.S

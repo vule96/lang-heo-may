@@ -29,6 +29,9 @@ func TestFairsOfTenYears(t *testing.T) {
 				s.Count["lang:cau"] = s.Day
 				s.Wife = &Wife{ID: "man", Day: s.Day, Mood: 90}
 			}
+			if s.Day == 222 {
+				s.Count["lang:cho"] = s.Day
+			}
 			f := s.Feast()
 			if f == nil {
 				s.Sleep(false)

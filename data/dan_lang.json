@@ -57,7 +57,8 @@
 "thich": [
 "tra_kho",
 "dau_phong",
-"ruou_nep"
+"ruou_nep",
+"khan_len"
 ],
 "ghet": [
 "ot",
@@ -190,7 +191,8 @@
 "thich": [
 "khoai_lang",
 "tra_kho",
-"trung"
+"trung",
+"khan_len"
 ],
 "ghet": [
 "ruou_nep",
@@ -475,7 +477,8 @@
 "thich": [
 "bo_canh_cung",
 "banh_ran",
-"dua_hau"
+"dua_hau",
+"dieu_giay"
 ],
 "ghet": [
 "ot",
@@ -515,7 +518,8 @@
 "thich": [
 "bap",
 "trung",
-"cuc_hoa_mi"
+"cuc_hoa_mi",
+"ga_gom_con"
 ],
 "ghet": [
 "quang_dong",
@@ -592,7 +596,8 @@
 "thich": [
 "banh_ran",
 "dau_tay",
-"vo_so"
+"vo_so",
+"chong_chong"
 ],
 "ghet": [
 "gung",
@@ -631,7 +636,8 @@
 "thich": [
 "banh_ran",
 "dua_hau",
-"bo_canh_cung"
+"bo_canh_cung",
+"to_he"
 ],
 "ghet": [
 "gung",
@@ -759,7 +765,8 @@
 "thich": [
 "sua_bo",
 "khoai_nuong",
-"bap"
+"bap",
+"mach_nha"
 ],
 "ghet": [
 "rau_muong",
@@ -1036,7 +1043,8 @@
 "thich": [
 "cuc_hoa_mi",
 "bi_do",
-"tra_kho"
+"tra_kho",
+"ga_gom_con"
 ],
 "ghet": [
 "ruou_nep",
@@ -1200,7 +1208,8 @@
 "thich": [
 "cuc_hoa_mi",
 "mat_ong",
-"dau_tay"
+"dau_tay",
+"khan_len"
 ],
 "ghet": [
 "nam_do",
@@ -1374,7 +1383,8 @@
 "thich": [
 "vo_so",
 "dua_hau",
-"banh_ran"
+"banh_ran",
+"trong_boi"
 ],
 "ghet": [
 "gung",
@@ -1937,7 +1947,8 @@
 "thich": [
 "dat_set",
 "vo_so",
-"banh_ran"
+"banh_ran",
+"dieu_giay"
 ],
 "ghet": [
 "ca_kho",
@@ -1974,7 +1985,8 @@
 "thich": [
 "khoai_nuong",
 "banh_ran",
-"khoai_lang"
+"khoai_lang",
+"to_he"
 ],
 "ghet": [
 "ot",
@@ -2222,7 +2234,8 @@
 "thich": [
 "nam_huong",
 "hat_de",
-"ca_nuong"
+"ca_nuong",
+"khan_len"
 ],
 "ghet": [
 "banh_ran",
@@ -2831,7 +2844,8 @@
 "thich": [
 "banh_ran",
 "dua_thom",
-"hoang_ngoc"
+"hoang_ngoc",
+"mach_nha"
 ],
 "ghet": [
 "khoai_lang",
@@ -3334,7 +3348,8 @@
 "thich": [
 "buom_phuong",
 "banh_ran",
-"dau_tay"
+"dau_tay",
+"chong_chong"
 ],
 "ghet": [
 "gung",
@@ -3470,7 +3485,8 @@
 "thich": [
 "banh_ran",
 "bo_que",
-"trai_vai"
+"trai_vai",
+"to_he"
 ],
 "ghet": [
 "rau_muong",
@@ -4197,6 +4213,403 @@
 ],
 "mui": "do",
 "tai": "to"
+}
+},
+{
+"id": "ba_chat",
+"ten": "bà Chắt",
+"gioi": "nu",
+"tuoi": 76,
+"nghe": "người làng Nồm, đi chợ mua một món",
+"nha": "",
+"khach": true,
+"sinh": [
+1,
+17
+],
+"toi": "bà",
+"ban": "cháu",
+"thich": [
+"trung",
+"khan_len"
+],
+"ghet": [
+"ruou_nep"
+],
+"hinh": {
+"ao": "ba_ba",
+"c": "#8c4a3c",
+"toc": "bui_thap",
+"hair": "bac",
+"khanco": "#e8d8b0",
+"skin": "thuong",
+"dau": "nho",
+"dang": "cong",
+"mat": "mot_mi",
+"may": "noi",
+"net": "diu",
+"mieng": "mom",
+"vet": [
+"nhan3",
+"ma_do"
+],
+"mui": "nho",
+"tai": "to"
+}
+},
+{
+"id": "ong_chat",
+"ten": "ông Chắt",
+"gioi": "nam",
+"tuoi": 79,
+"nghe": "chú rể sáng thứ Bảy",
+"nha": "",
+"khach": true,
+"sinh": [
+2,
+28
+],
+"toi": "tôi",
+"ban": "cậu",
+"thich": [
+"trung",
+"hong_do"
+],
+"ghet": [
+"than_da"
+],
+"hinh": {
+"ao": "so_mi",
+"c": "#c8d4b0",
+"toc": "re",
+"hair": "bac",
+"skin": "nhot",
+"dau": "dai",
+"dang": "gay_cao",
+"mat": "loi",
+"may": "dai",
+"net": "ngo",
+"vet": [
+"nhan3"
+],
+"mui": "dai",
+"cai": "hoa"
+}
+},
+{
+"id": "ong_chuan",
+"ten": "ông Chuẩn",
+"gioi": "nam",
+"tuoi": 55,
+"nghe": "chấm hàng cho chợ tỉnh",
+"nha": "",
+"khach": true,
+"sinh": [
+1,
+9
+],
+"toi": "tôi",
+"ban": "cậu",
+"thich": [
+"tra_kho",
+"khoai_lang"
+],
+"ghet": [
+"mon_hong"
+],
+"hinh": {
+"ao": "gi_le",
+"c": "#5a6a5a",
+"c2": "#ffffff",
+"toc": "hoi",
+"hair": "muoi",
+"kinh": "vuong",
+"rau": "mep",
+"dau": "hop",
+"dang": "thuong",
+"mat": "ti",
+"may": "ngang",
+"net": "soi",
+"mui": "nhon",
+"cai": "but"
+}
+},
+{
+"id": "chi_thoang",
+"ten": "chị Thoảng",
+"gioi": "nu",
+"tuoi": 35,
+"nghe": "gánh hai cái thúng không",
+"nha": "",
+"khach": true,
+"sinh": [
+0,
+12
+],
+"toi": "chị",
+"ban": "em",
+"thich": [
+"chao_hanh",
+"hanh_tim",
+"cuc_hoa_mi"
+],
+"ghet": [
+"rong_reu"
+],
+"hinh": {
+"ao": "yem",
+"c": "#7ab0c0",
+"c2": "#f8e8d0",
+"toc": "tet1",
+"mai": "giua",
+"hair": "nau",
+"hat": "non",
+"skin": "nhot",
+"iris": "xam",
+"dau": "nhon",
+"dang": "om",
+"mat": "cup",
+"may": "bat",
+"net": "mo",
+"mui": "hech"
+}
+},
+{
+"id": "tra_",
+"ten": "cậu Trả",
+"gioi": "nam",
+"tuoi": 12,
+"nghe": "mặc cả thuê cho cả xóm",
+"nha": "",
+"khach": true,
+"sinh": [
+3,
+8
+],
+"toi": "em",
+"ban": "anh",
+"thich": [
+"banh_mi",
+"banh_ran",
+"chong_chong"
+],
+"ghet": [
+"giay_cu"
+],
+"hinh": {
+"ao": "so_mi",
+"c": "#f4f4f8",
+"c2": "#d8504c",
+"toc": "vuot",
+"hair": "den",
+"kinh": "to",
+"dau": "be_gay",
+"dang": "be_lon",
+"mat": "be",
+"may": "xech",
+"net": "tu_tin",
+"mieng": "khenh",
+"cai": "but",
+"mui": "nhon"
+}
+},
+{
+"id": "ong_xe",
+"ten": "ông Xe",
+"gioi": "nam",
+"tuoi": 70,
+"nghe": "chơi cờ một mình hai mươi năm",
+"nha": "",
+"khach": true,
+"sinh": [
+3,
+3
+],
+"toi": "ông",
+"ban": "cháu",
+"thich": [
+"tra_kho",
+"tra_sen"
+],
+"ghet": [
+"dau_phong"
+],
+"hinh": {
+"ao": "the",
+"c": "#2f4a7a",
+"toc": "vuot",
+"hair": "bac",
+"rau": "dai",
+"dau": "vuong",
+"dang": "map",
+"mat": "sau",
+"may": "beo",
+"net": "gian",
+"mui": "khoam",
+"vet": [
+"nhan2"
+]
+}
+},
+{
+"id": "ong_phao",
+"ten": "ông Pháo",
+"gioi": "nam",
+"tuoi": 71,
+"nghe": "tay run, chơi cờ một mình hai mươi năm",
+"nha": "",
+"khach": true,
+"sinh": [
+0,
+30
+],
+"toi": "ông",
+"ban": "cậu",
+"thich": [
+"dau_phong",
+"dau_xanh"
+],
+"ghet": [
+"tra_kho"
+],
+"hinh": {
+"ao": "ca_ro",
+"c": "#b8503c",
+"toc": "re",
+"hair": "muoi",
+"rau": "de",
+"dau": "dai",
+"dang": "gay_cao",
+"mat": "tron",
+"may": "dai",
+"net": "cau",
+"mui": "do",
+"vet": [
+"nhan1",
+"ruoi_to"
+],
+"skin": "ngam",
+"kinh": "nua"
+}
+},
+{
+"id": "co_nhai",
+"ten": "cô Nhài",
+"gioi": "nu",
+"tuoi": 29,
+"nghe": "tuần nào cũng mua hoa trắng",
+"nha": "",
+"khach": true,
+"sinh": [
+2,
+2
+],
+"toi": "tôi",
+"ban": "anh",
+"thich": [
+"thuy_tien",
+"cuc_hoa_mi"
+],
+"ghet": [
+"huong_duong"
+],
+"hinh": {
+"ao": "ao_dai",
+"c": "#e8ecf4",
+"c2": "#a8b8d0",
+"toc": "nam_dai",
+"mai": "giua",
+"hair": "den",
+"iris": "xam",
+"skin": "nhot",
+"dau": "xoan",
+"dang": "cao",
+"mat": "cup",
+"may": "bat",
+"net": "met",
+"vet": [
+"ruoi_mat"
+],
+"mui": "cao"
+}
+},
+{
+"id": "ong_vi",
+"ten": "ông Vị",
+"gioi": "nam",
+"tuoi": 62,
+"nghe": "đi tìm lại một món ăn",
+"nha": "",
+"khach": true,
+"sinh": [
+1,
+24
+],
+"toi": "tôi",
+"ban": "cậu",
+"thich": [
+"com_nam",
+"tra_gung"
+],
+"ghet": [
+"mon_hong"
+],
+"hinh": {
+"ao": "so_mi",
+"c": "#d8a85a",
+"toc": "hoi",
+"hair": "bac",
+"dau": "bu",
+"dang": "beo",
+"mat": "nam",
+"may": "cong",
+"net": "mo",
+"mieng": "mim_cuoi",
+"mui": "cu",
+"rau": "lun"
+}
+},
+{
+"id": "khuy",
+"ten": "bé Khuy",
+"gioi": "nu",
+"tuoi": 8,
+"nghe": "đổi hết thứ này tới thứ khác",
+"nha": "",
+"khach": true,
+"sinh": [
+1,
+2
+],
+"toi": "em",
+"ban": "anh",
+"thich": [
+"mach_nha",
+"dieu_giay",
+"banh_ran"
+],
+"ghet": [
+"gung"
+],
+"hinh": {
+"ao": "yem_jean",
+"c": "#c88a4a",
+"c2": "#ffe07a",
+"toc": "ngo_nu",
+"hair": "nau",
+"skin": "rang",
+"dau": "be",
+"dang": "be",
+"mat": "be",
+"may": "cut",
+"net": "nghich",
+"mieng": "sun",
+"vet": [
+"tan_nhang",
+"bang_ma"
+],
+"mui": "hech",
+"cai": "no"
 }
 }
 ]

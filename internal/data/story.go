@@ -52,7 +52,8 @@ type Public struct {
 	Stone int    `json:"da"`
 	Cost  int    `json:"gia"`
 	Days  int    `json:"ngay"`
-	After string `json:"can"` // the one to be done first
+	After string `json:"can"`  // what has to have happened before anybody thinks of it (sim.Fits)
+	Extra bool   `json:"them"` // nice to have: the village is whole without it
 	Desc  string `json:"mo_ta"`
 	Done  string `json:"xong"`
 }

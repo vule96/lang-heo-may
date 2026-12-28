@@ -1,0 +1,23 @@
+# Chợ phiên: hôm chợ chật không còn chỗ đứng, làng bàn dọn lại bãi chợ cũ. Gọi từ internal/scene/bazaar.go. Lệnh: đầu internal/scene/cut.go.
+
+@cho_chat
+canh lang_giua sap_minh+0,1.8
+gio 1130
+ta sap_minh+0,.2 xuong
+dat co_vung sap_minh+1.2,2.6 len
+dat thien sap_minh+2.7,3 len
+dat phi sap_minh+4.2,2.7 len
+dat ba_dong sap_minh+-3.6,3.4 phai
+dat ong_thuan sap_minh+-6,3 phai
+dat ong_hao sap_minh+-.6,4.4 len
+sang
+noi co_vung ngac Hết rồi hả cháu? Cô đứng đây từ lúc gà gáy mà! Sau lưng cô còn tám người nữa kìa!
+noi phi vui Chín. Tôi đứng khuất sau cái cột nên không ai đếm.
+noi ba_dong gian Trời đất ơi, người ta đứng chật tới trước cửa tiệm bà! Khách vô mua bịch muối mà phải xếp hàng mua cá!
+noi ong_hao ngac Lúc nãy có người giẫm lên chân ông. Đông quá, ông không biết là ai. Nên ông tính cho cả chợ.
+di ong_thuan sap_minh+-2.2,2.7
+noi ong_thuan vui Thôi nào, thôi nào. Chợ mà chật là chợ sống. Hồi ông còn nhỏ, bên kia đường có hẳn một bãi chợ. Có lều, có cổng. Rồi người ta đi hết, lều sập, cây mọc lên.
+noi ong_thuan cuoi Cháu bán hết hàng mà người còn đứng chờ. Vậy là tới lúc dọn cái bãi ấy ra rồi.
+noi ba_dong ngai … Dọn thì dọn. Dọn xa xa ra một chút. Mà đừng xa quá. Bà còn phải đi chợ.
+noi ong_thuan vui Ông cắm cái biển ở đó. Ai có gỗ góp gỗ, có đá góp đá, có đồng nào góp đồng ấy. Đủ là chú Xoan bắt tay vào làm.
+ke Bên kia đường, dưới mấy gốc cây, từ chiều nay có thêm một tấm biển gỗ.

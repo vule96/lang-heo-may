@@ -350,7 +350,7 @@ x: Chà, {mon} này ngó ngon mắt ghê. Bao nhiêu vậy {ban}?
 x: Bán cho {toi} {mon} đi. Tính sao đây?
 x: Tuần này {toi} đang cần {mon}. Giá cả thế nào?
 x: Hàng nhà trồng, nhà nuôi hả? Cho {toi} hỏi giá {mon}.
-x: Từ xa đã thấy cái sạp này rồi. {mon} bán sao {ban}?
+x: Từ xa đã thấy cái sạp này rồi. {Mon} bán sao {ban}?
 @*cho_re
 x ~cuoi: Rẻ vậy? {Toi} lấy liền! Tuần sau {ban} lại ra chợ nha.
 x ~cuoi: Trời, bán vầy lời lóm gì. Cảm ơn {ban} nha.

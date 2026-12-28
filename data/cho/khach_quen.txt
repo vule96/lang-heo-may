@@ -1,0 +1,288 @@
+# Có bí mật, anh đừng mở: để dành gặp từng người ở chợ.
+#
+# Khách quen của chợ phiên: người từ nơi khác tới, phần lớn từ làng Nồm. Mỗi người một chuyện, mỗi lần gặp một đoạn, đoạn sau chỉ tới ở phiên khác.
+#
+#   @mã chuyện | điều kiện (như data/bat_ngo/troi_dat.txt) | việc riêng (internal/scene/bazaar.go), không có thì thôi
+#   Số đứng đầu dòng là đoạn thứ mấy:
+#   ai: người tới (mặc định là mã chuyện).   xin: món họ hỏi, món nào cũng được; #an là cả nhóm; re là món rẻ nhất; - là chỉ nói chuyện.   gia: nhân giá.
+#   den: câu đầu tiên ({mon} là món).   chon: mình nói gì => họ đáp sao (chon x1.1 là đổi giá).   cam: mua xong.   hut: không có món, hoặc không bán. Đoạn ấy sẽ lặp lại ở phiên sau.
+#   cho: họ đưa lại gì.   ke: lời kể sau khi họ đi.   so: ghi vào sổ, chuyện khép lại, cả làng nhắc bằng thẻ khach_quen.<mã> trong data/loi_thoai/chuyen_la.txt.
+
+@ba_chat | ngay:12
+1 xin: trung
+1 gia: 1.6
+1 den: Cháu bán cho bà một quả trứng. Một quả thôi. Không phải một chục đâu.
+1 cam: Gói kỹ giùm bà nghe. Đường về làng Nồm xa, mà trứng thì chỉ có một.
+1 hut: Không có trứng à. Vậy hôm nay luộc củ khoai vậy. Mà khoai thì chia không giống trứng.
+2 xin: trung
+2 gia: 1.6
+2 den ~vui: Vẫn một quả nghe cháu. … Sao không mua hai hả? Hai quả thì mỗi người một quả rồi. Vậy thì còn gì nữa.
+2 cam: Sáng nay ông nhà bà dậy sớm, cạo râu. Thứ Bảy nào ông ấy cũng cạo râu.
+2 hut: Hôm nay không có hả cháu. Thôi, để bà nói với ông ấy là gà nó đi chơi.
+3 xin: trung
+3 gia: 1.6
+3 den: Bà tới trễ. Ra tới cửa thì ông nhà bà hỏi: “Cô là con nhà ai?” Bà nói bà con ông Đồ. Ông ấy bảo: “Con ông Đồ thì xinh lắm. Tôi biết.”
+3 cam ~ngai: Một quả, đúng rồi. Bà phải về trước trưa. Ông ấy hẹn cưới bà lúc trưa.
+3 hut ~buon: Không có trứng à. … Vậy trưa nay bà phải nghĩ cách khác rồi. Bà nghĩ không ra đâu, mà bà vẫn nghĩ.
+4 xin: trung
+4 gia: 1.6
+4 den: Cháu muốn hỏi sao lần nào bà cũng mua có một quả phải không. … Ngày cưới nhà ông ấy nghèo lắm, cả nhà có đúng một quả trứng. Ông ấy bóc ra, chia đôi, lòng đỏ dồn hết qua phần bà.
+4 cam: Giờ ông ấy quên hết rồi. Quên tên con, quên tên bà. Mà cứ sáng thứ Bảy là nhớ: hôm nay cưới vợ. Nên thứ Bảy nào bà cũng phải đi chợ.
+4 hut ~buon: Không có hả cháu. Vậy hôm nay chú rể với cô dâu ăn khoai.
+5 ai: ong_chat
+5 xin: trung
+5 gia: 1
+5 den: Cậu bán cho tôi một quả trứng. Hôm nay tôi cưới vợ. Cô ấy đứng đằng kia kìa, cô mặc áo nâu đó. … Đẹp không?
+5 chon: Đẹp lắm ông ạ. => Tôi biết mà. Tôi biết từ hồi cô ấy còn xách nước ngang nhà tôi.
+5 chon: Ông có cần hai quả không? => Hai quả thì đâu còn phải chia. Một thôi.
+5 chon: Trứng này cháu mừng cưới. => Không được. Đồ cưới thì phải mua. Tôi có tiền. … Tôi có, để tôi tìm.
+5 cam: Cậu đừng nói với cô ấy là nhà tôi chỉ có một quả nhé. Để tôi nói là tôi no rồi.
+5 hut: Không có hả cậu. Vậy cậu nói với cô ấy giùm tôi: tôi đi kiếm, tôi về liền.
+5 ke: Gần trưa, ngoài băng ghế có hai người già ngồi. Quả trứng bóc ra, chia đôi. Lòng đỏ nằm hết về một bên.
+5 cho: ruou_nep:1
+5 so: Tuần nào bà Chắt cũng mua đúng một quả trứng. Hôm nay ông Chắt tự đi mua.
+
+@ong_chuan | ngay:26 | xau
+1 xin: re
+1 gia: 1.5
+1 den: Cậu có món nào xấu không? Méo, lệch, sâu ăn một miếng cũng được. Cái cậu tính bỏ ấy.
+1 cam: Tốt. Cái {mon} này lệch trái hai phân. Tôi trả bằng giá hàng đẹp. Đừng thối lại.
+1 hut: Không bán à. Cũng phải. Xấu thì ai nỡ đem ra.
+2 xin: re
+2 gia: 1.5
+2 den: Vẫn món xấu nhất. Cậu đừng đánh bóng. Tôi thấy cậu đang chùi đấy.
+2 cam: Tôi là Chuẩn, chấm hàng cho chợ tỉnh. Cái gì qua tay tôi cũng phải tròn, phải thẳng, phải đúng cỡ. Sáu ngày một tuần.
+2 hut: Cậu tiếc cái méo này à. … Tôi hiểu. Tôi cũng tiếc.
+3 xin: re
+3 gia: 1.6
+3 den ~buon: Hôm qua tôi loại tám trăm củ khoai vì lệch cỡ. Tám trăm. Tối về tôi ăn không vô. Cậu có gì xấu không?
+3 cam: Tôi bày nó trên bàn, phía đối diện. Ăn cơm một mình mà có nó ngồi cùng thì cũng đỡ. Nó không cần đạt cái gì cả.
+3 hut: Vậy tối nay tôi lại ngồi ăn với cái thước.
+4 xin: re
+4 gia: 1.6
+4 den: Tôi hỏi thật. Cậu ăn củ méo có bao giờ thấy nó dở hơn củ tròn không?
+4 chon: Vào nồi rồi thì củ nào cũng như củ nào. => Như nhau. … Vậy mà tôi đứng giữa hai cái sọt suốt hai mươi năm.
+4 chon: Củ méo ngọt hơn chứ. Nó phải lách qua đá mà lớn. => Lách qua đá mà lớn. … Để tôi ghi lại câu đó. Tôi có đem bút.
+4 chon: Có. Củ méo khó gọt vỏ. => Khó gọt. … Công bằng. Cậu là người đầu tiên không an ủi tôi.
+4 cam: Cảm ơn cậu. Tuần sau chắc tôi không tới. Tôi phải nói chuyện với vài người, về mấy cái sọt.
+4 hut: Thôi. Hôm nay cậu trả lời là đủ rồi.
+5 xin: re
+5 gia: 2
+5 den ~cuoi: Tôi mở sạp rồi! Ở chợ tỉnh! Sạp Hàng Không Đạt! Nửa giá, méo hết, ngày đầu bán sạch! Cậu bán cho tôi một món để treo trước sạp!
+5 cam ~cuoi: Món này không bán lại. Tôi treo lên cao, đề bảng ở dưới: “Mẫu chuẩn”.
+5 hut: Không có hả. Vậy tôi treo cái thước lên. Nó cong rồi.
+5 cho: tien:700
+5 so: Ông Chuẩn thôi loại hàng méo. Ông mở hẳn một sạp cho chúng nó ở chợ tỉnh.
+
+@chi_thoang | ngay:30
+1 xin: -
+1 den: Em ơi, cho chị ngửi nhờ một chút được không? Chị không mua đâu. Chị nói trước để em khỏi mừng hụt.
+1 chon: Chị cứ ngửi thoải mái. => … Không. Không có gì hết. Cảm ơn em nha. Sạp em chắc thơm lắm, chị nhìn mặt người ta là biết.
+1 chon: Đây, món thơm nhất của em. => Thơm lắm hả em? … Ừ. Chị tin em. Chị cầm một chút rồi trả.
+1 chon: Ngửi thì cũng tốn tiền đó chị. => Ừ, vậy chị trả năm xu. … Mà chị không ngửi thấy gì, em thối lại cho chị bốn xu được không?
+1 cam: Chị là Thoảng, ở bên làng Nồm. Hai cái thúng này trống không, em đừng ngó. Hồi trước nó nặng lắm.
+2 xin: nuoc_mam hanh_tim gia_vi dua_hanh ot_ngam
+2 gia: 1.3
+2 den: Lại là chị đây. Em có gì nặng mùi không? Nước mắm, hành, đồ muối. Càng nặng càng tốt. Bữa nay chị mua thật.
+2 cam: Chị mở ra ngửi liền nè. … Người ta đứng xa chị ba bước hết rồi. Mà chị thì vẫn như đang ngửi nước lã.
+2 hut: Không có hả. Vậy để chị ghé hàng cá. Hàng cá mà cũng không nghe gì thì thôi.
+3 xin: gung sa ot nam_huong
+3 gia: 1.3
+3 den: Chị bán cháo mười một năm. Mùa đông năm ngoái sốt một trận, hết sốt thì cái mũi cũng nghỉ luôn. Nấu ăn mà không ngửi được, nó như đi chợ trong sương. Em có gì cay cay không?
+3 cam: Cay xè mắt! Mắt biết cay rồi, mà mũi thì chưa chịu. Thôi, vậy là được một nửa.
+3 hut: Không có à. Không sao. Chị đứng đây một chút, coi người ta ăn.
+4 xin: #hoa
+4 gia: 1.3
+4 den ~ngac: Sáng nay đi ngang nhà ai phơi rơm, chị đứng lại. Đứng lại rồi mới hỏi: sao mình đứng lại? Chân chị nó ngửi được trước chị, em hiểu không! Em có hoa hay mật gì không?
+4 cam: … Ngọt. Hình như là ngọt. Chị không chắc đâu. Em đừng nói gì hết. Cho chị đứng thêm chút nữa.
+4 hut: Không có hoa hả em. Vậy chị quay lại chỗ rơm hồi sáng. Chủ nhà chắc tưởng chị khùng.
+5 xin: chao_hanh chao_ca canh_chua bun_ca pho_nam mien_luon banh_canh_cua canh_nam lau sup_bap
+5 gia: 1.6
+5 den: Em có tô nào nóng không? Cháo, canh, bún, gì cũng được. Miễn là nóng, có khói.
+5 cam ~ngac: … Hành. Hành phi hơi quá lửa. Thiếu tiêu. Nước dùng thì vừa. … Em ơi. Em ơi! Chị ngửi được! Chị ngửi được rồi!
+5 hut: Không có gì nóng hả. Vậy tuần sau chị ghé. Chị có cảm giác… Thôi, chị không nói trước.
+5 ke: Chị Thoảng đứng giữa chợ, ngửi từng sạp một, ngửi cả cái cột, ngửi cả mái tóc bà Vối. Không ai thấy lạ.
+5 cho: chao_hanh:2
+5 so: Chị Thoảng ngửi lại được, nhờ một tô nóng ở sạp mình. Chị nói thứ Bảy sau sẽ gánh nồi cháo qua chợ này.
+
+@tra_ | ngay:22 | mac_ca
+1 xin: *
+1 gia: .6
+1 den: Chào anh. Em là Trả, đi chợ thuê cho cả xóm bên làng Nồm. Bớt được bao nhiêu em hưởng một phần. {Mon} này em trả nửa giá.
+1 chon x1.2: Nửa giá thì tôi bán nửa món. => … Anh bẻ thật hả? Khoan, khoan! Nguyên giá! Nguyên giá thì đừng bẻ!
+1 chon x.8: Hàng nhà trồng, bớt chút thôi. => Bớt chút là được rồi! Xóm em có câu: chút với chút là một bữa cơm.
+1 chon x.55: Ừ, nửa giá cũng được. => Ơ. Anh không cãi hả? Em tập từ nhà ba câu lận. … Thôi, tiền đây. Kỳ quá.
+1 cam: Em ghi vô sổ rồi. Tuần sau em lại tới, em trả giá thấp nữa, anh chuẩn bị đi nha.
+1 hut: Không bán hả? Vậy là em chưa thua. Hòa.
+2 xin: *
+2 gia: .6
+2 den: Bữa trước về em bị lỗ tiền công. Bữa nay em nghiên cứu rồi. {Mon} này có vết xước. Có vết xước thì phải bớt.
+2 chon x1.25: Vết xước đó là chữ ký. Không phải món nào cũng có. => Chữ ký…? … Của ai? … Em mua! Em về bán lại chữ ký!
+2 chon x.8: Xước ngoài vỏ thôi, trong vẫn nguyên. => Vậy em trả tiền phần trong. Phần vỏ anh cho em.
+2 chon x.6: Ờ ha. Vậy em trả bao nhiêu thì trả. => Anh ơi, anh phải cãi chứ! Anh cãi thì em mới giỏi lên được!
+2 cam: Má em nói miệng em là cái máy cày, đi tới đâu đất mềm tới đó. Mà sao đất của anh cứng quá.
+2 hut: Giữ giá ghê. Em nể. Em ghi vô sổ: chỗ này có đá.
+3 xin: *
+3 gia: .7
+3 den: Bà Năm xóm em nhờ mua {mon}, dặn: “Rẻ thì mua, không rẻ thì mua lẹ lên, bà đang chờ nấu.” Anh thấy khó cho em chưa?
+3 chon x1.3: Vậy là em đang vội, còn tôi thì không. => … Em vừa nói ra hả. Trời ơi. Em vừa nói ra. Em phải học cách ngậm miệng.
+3 chon x.9: Thôi, bà Năm chờ thì lấy giá thường. => Anh tốt quá hà. Tốt vậy đi buôn sao được. Mà thôi, bà Năm cảm ơn anh.
+3 chon x1: Em trả bao nhiêu thì bà Năm vui? => Bà Năm vui là khi có mà nấu. … Ờ. Vậy đúng giá đi.
+3 cam: Em tính rồi. Em mà lớn bằng anh là em mua được cả cái chợ này. Nửa giá.
+3 hut: Bà Năm ơi… Bà Năm ăn cơm trắng nha…
+4 xin: *
+4 gia: 1.1
+4 den: Anh dạy em đi. Cả chợ này có mình anh là em cãi không lại. Em trả tiền học luôn: món {mon} này em không mặc cả.
+4 chon: Muốn mua rẻ thì phải biết người bán cần gì. => Cần gì hả…? Anh cần… cần có người tới mua. … Vậy em tới hoài là em trả rồi đó!
+4 chon: Mặc cả giỏi nhất là để người ta vẫn vui khi mình đi. => … Hồi giờ em chỉ canh coi em có vui không. Để em ghi. Ghi chữ to.
+4 chon: Bí quyết là đi chợ lúc đói. Nhìn tội, người ta bớt cho. => Em đói suốt mà có ai bớt đâu! … À, phải nhìn tội nữa. Em nhìn chưa đủ tội.
+4 cam: Em ghi hết rồi. Mà anh ơi, tuần tới nhà em có chuyện. Chuyện lớn. Để bữa đó em nói.
+4 hut: Tiền học mà anh cũng không lấy. Vậy là bài học miễn phí. Khoan, đó có phải bài học không?
+5 xin: *
+5 gia: 1.5
+5 den ~ngai: Chị Hai em cưới. Em được giao đi mua đồ cưới. {Mon}. Anh nói bao nhiêu em đưa bấy nhiêu.
+5 cam ~vui: Đồ cưới thì không trả giá, má em dặn. … Anh ơi. Em đứng đây nãy giờ không mặc cả. Ngứa miệng muốn chết luôn. Mà vui.
+5 hut: Đồ cưới của chị Hai mà… Thôi. Chắc món này nó không hợp đi làm dâu.
+5 ke: Cậu Trả đi được mười bước thì quay lại, đặt thêm một xu lên sạp rồi chạy mất.
+5 cho: banh_com:1
+5 so: Cậu Trả bên làng Nồm, người chưa bao giờ mua đúng giá, hôm nay mua đồ cưới cho chị mà không bớt một xu.
+
+@xe_phao | ngay:34
+1 ai: ong_xe
+1 xin: dau_phong dau_xanh
+1 gia: 1.3
+1 den: Bán cho ông gói đậu. Ông không ăn đâu, răng đâu mà ăn. … Mua thì mua thôi, hỏi làm gì.
+1 cam: Ông để ngoài gốc đa giữa đồng. Ai đi ngang thì lấy. Ông không để cho ai hết.
+1 hut: Không có đậu à. Thôi. Khỏi để. Lão ấy cũng… À, không có lão nào hết.
+2 ai: ong_phao
+2 xin: tra_kho tra_cuc tra_sen tra_hoa
+2 gia: 1.3
+2 den: Có trà không cậu? Không phải mua cho ông. Ông uống trà là mất ngủ. Ông để ngoài gốc đa.
+2 cam: Gốc đa giữa hai làng ấy. Lạ lắm, tuần nào ở đó cũng có sẵn một gói đậu. Ông ăn luôn. Của ai thì kệ của người ta.
+2 hut: Không có trà. … Vậy tuần này dưới gốc đa chỉ có gói đậu thôi à.
+3 ai: ong_xe
+3 xin: dau_phong dau_xanh
+3 gia: 1.3
+3 den ~gian: Hai mươi năm trước lão Pháo đi con pháo qua sông. Ông bảo đi rồi thì không được rút. Lão rút. Vậy thôi. Từ đó không nói chuyện nữa. Bán cho ông gói đậu.
+3 cam: Lão mê đậu lắm. … Ông nói hồi trước. Hồi trước lão mê. Giờ sao ông biết được.
+3 hut: Không có đậu. Kệ. Cho lão nhịn một tuần.
+4 ai: ong_phao
+4 xin: tra_kho tra_cuc tra_sen tra_hoa
+4 gia: 1.3
+4 den: Người ta kể ông rút con pháo phải không? Ông có đi đâu mà rút. Hồi đó tay ông mới bị run, con pháo nó rớt xuống sông. Ông nói với lão Xe. Lão không tin. Bán cho ông gói trà.
+4 cam: Lão Xe phải có trà mới ngủ được. Ai đời uống trà vô mới ngủ. … Cậu đừng kể với lão là ông nhớ chuyện đó.
+4 hut: Không có trà à. Vậy tối nay bên kia đồng có người thức trắng.
+5 ai: ong_xe
+5 xin: -
+5 den: Này cháu. Cháu hay gặp cái lão kia. Lão… có nói gì về ông không?
+5 chon: Ông Pháo bảo hôm đó tay ông ấy run, con pháo rớt thôi. => … Run à. … Sao lão không nói. … Lão có nói. Ông không nghe.
+5 chon: Ông ấy mua trà cho ông, tuần nào cũng mua. => Trà dưới gốc đa…? … Ông cứ tưởng của người đi đường. Hai mươi năm. Người đi đường nào mà rảnh vậy.
+5 chon: Hai ông tự nói với nhau đi ạ. => Cháu nói dễ nhỉ. … Mà ừ. Hai mươi năm nay, ai cũng nói hộ, chỉ có hai ông già là không nói.
+5 cam: Ông đi đây. Ông ra gốc đa. Tuần này ông không để gói đậu rồi về nữa. Ông ngồi đó.
+6 ai: ong_phao
+6 xin: *
+6 gia: 1.4
+6 den ~cuoi: Cậu coi kìa! Lão Xe bê bàn cờ ra giữa chợ! Lão bảo ván cũ còn dang dở! Bán cho tôi món gì ngồi nhấm, ván này dài lắm!
+6 cam ~cuoi: Tôi qua đây. Lão chờ. Hai mươi năm rồi mà lão vẫn đòi đi trước.
+6 hut: Không bán hả. Thôi, tôi ngồi nhấm gói đậu của lão.
+6 ke: Giữa chợ, tay ông Pháo run, quân pháo rơi xuống giữa bàn cờ. Ông Xe nhặt lên, đặt lại chỗ cũ. “Rớt thôi. Tôi thấy rồi. Đi lại đi.”
+6 cho: tien:500
+6 so: Ông Xe với ông Pháo giận nhau hai mươi năm vì một nước cờ. Hôm nay đánh nốt ván cũ, giữa chợ.
+
+@co_nhai | ngay:44
+1 xin: thuy_tien cuc_hoa_mi hoa_che cu_cai hoa_lam
+1 gia: 1.4
+1 den ~buon: Anh có hoa trắng không? Hoa gì cũng được, miễn là trắng. Không có hoa thì củ cải trắng cũng được.
+1 cam: Cảm ơn anh. … Không, tôi không sao. Tôi mang về cho nó.
+1 hut ~buon: Không có gì trắng… Vậy hôm nay nó lại nhìn tôi.
+2 xin: thuy_tien cuc_hoa_mi hoa_che cu_cai hoa_lam
+2 gia: 1.4
+2 den ~buon: Vẫn hoa trắng, hay thứ gì trắng cũng được. Bó tuần trước hết nhanh quá. Tôi vừa đặt xuống, quay đi quay lại đã không còn gì.
+2 cam: Bốn năm rồi tuần nào tôi cũng đi mua. Người ta bảo rồi sẽ quen. Tôi không quen.
+2 hut ~buon: Không có. … Tôi biết nói với nó sao đây.
+3 xin: thuy_tien cuc_hoa_mi hoa_che cu_cai hoa_lam
+3 gia: 1.4
+3 den: Sáng nay lạ lắm. Ai bán hàng cho tôi cũng bớt giá. Có bà nắm tay tôi, bảo ráng mà sống. Tôi nói cảm ơn. Tôi không hiểu.
+3 cam: Anh cũng nhìn tôi kiểu đó. … Mặt tôi nó vậy từ nhỏ. Hồi cưới tôi, ai cũng khóc theo.
+3 hut: Không có à. Anh đừng buồn vậy. Người buồn phải là tôi chứ.
+4 xin: thuy_tien cuc_hoa_mi hoa_che cu_cai hoa_lam
+4 gia: 1.4
+4 den: Nó chỉ chịu màu trắng thôi. Màu khác nó nhìn rồi quay đi. Tôi đổi qua hoa vàng, nó đá đổ cái bình. Bốn năm nay tôi khổ vì nó.
+4 chon: … Nó đá đổ bình? => Đá. Bằng chân sau.
+4 chon: Chị nén đau thương. => Đau thật. Hôm qua nó húc trúng ống chân.
+4 chon: Người ấy… mất lâu chưa chị? => Mất? Chưa mất. Có một lần nó đi lạc, ba hôm thì về. Hôi lắm.
+4 cam: Tuần sau tôi dắt nó theo cho anh coi. Nói không ai tin.
+4 hut: Không có gì trắng. Tuần sau tôi dắt nó tới, anh nói thẳng với nó đi.
+5 xin: *
+5 gia: 3
+5 den: Nó đây. Con Tuyết. … Dê. Chứ anh tưởng ai?
+5 cam: Tôi trả gấp ba. Nó ăn {mon} của anh rồi. Nó ăn luôn cái bảng giá rồi. Nó đang nhìn cái mũ của anh.
+5 hut: Anh nói với nó đi, đừng nói với tôi. Nó đang ăn rồi.
+5 ke: Cả chợ đứng im một lúc. Rồi bà Vối, người đã nắm tay cô Nhài khóc sáng tuần trước, là người đầu tiên bật cười.
+5 so: Cô Nhài mua hoa trắng bốn năm liền, ai cũng thương. Hôm nay mới biết là mua cho con dê.
+
+@ong_vi | ngay:55 | nho_mon
+1 xin: #mon
+1 gia: 1.4
+1 den: Hồi nhỏ má tôi hay nấu một món. Tôi quên tên, quên cả hình. Chỉ nhớ {dau}. Cậu có món gì cho tôi nếm thử không?
+1 cam: Tôi là Vị. Người ta tìm vàng, tìm ngọc, tôi đi tìm một bữa cơm chiều.
+1 hut: Không có món nấu nào à. Không sao, tôi đợi được. Tôi đợi năm mươi năm rồi.
+2 xin: #mon
+2 gia: 1.4
+2 den: Tôi lại tới đây. Để tôi nói lại những gì tôi nhớ: {dau}. Hôm nay cậu nấu gì?
+2 cam: Lần này gần hơn. … Tôi nói vậy cho vui thôi. Tôi cũng không biết gần hay xa.
+2 hut: Không có gì để nếm. Vậy tôi đứng ngửi khói mấy sạp bên. Khói thì không mất tiền.
+3 ai: ong_vi
+3 xin: -
+3 den ~ngai: … Khoan. Khoan đã. Cho tôi ngồi xuống. … Là nó. Đúng là nó. {Mon}. Tên nó là {mon}.
+3 cam: Má tôi hay để phần dưới đáy nồi cho tôi. Bà nói phần đó ngon nhất. Tôi lớn lên mới biết đó là phần cháy. Tới giờ tôi vẫn thấy nó ngon nhất.
+3 ke: Ông Vị ăn thật chậm, tới miếng cuối thì gói lại, bỏ vào túi áo. “Để dành cho hồi nhỏ của tôi,” ông nói.
+3 cho: tien:900
+3 so: Ông Vị tìm ra món mẹ ông nấu hồi nhỏ, ngay ở sạp mình.
+
+@khuy | ngay:16
+1 xin: #rau
+1 gia: 0
+1 den ~cuoi: Anh ơi, đổi hông? Em có cái khuy áo. Khuy xịn, bốn lỗ đàng hoàng! Em đổi lấy {mon} của anh!
+1 cam ~cuoi: Đổi rồi nha! Em đem đi đổi tiếp nè! Anh cất cái khuy cho kỹ, nó biết đường về đó!
+1 hut: Hông đổi hả… Để em đánh bóng cái khuy rồi bữa khác em quay lại.
+2 xin: trung trung_vit
+2 gia: 0
+2 den ~cuoi: Món của anh em đổi được cái còi! Còi em đổi được ba con dế! Giờ đổi dế lấy trứng nha anh!
+2 cam: Em tính rồi: trứng đổi được cái to hơn. Cái to hơn đổi được cái to hơn nữa. Tới chừng nào đủ to thì thôi!
+2 hut: Hông có trứng hả? Mấy con dế nó cũng buồn nè. Anh nghe hông? Nó đang buồn đó.
+2 cho: de_men:3
+3 xin: mat_ong banh_ran mach_nha mut_dau mut_khoai mut_gung banh_quy che_dau_xanh kem dua_hau dau_tay
+3 gia: 0
+3 den ~ngac: Trứng em ấp hông nở! Em đổi cho bà hàng xóm lấy con diều! Diều to hơn em luôn, gió một cái là em đi theo nó! Đổi cho em cái gì ngọt ngọt đi anh!
+3 cam: Ngọt là dễ đổi nhứt. Người lớn cũng thèm ngọt mà hông ai dám nói. Em biết hết.
+3 hut: Hông có gì ngọt hả. Vậy em cầm con diều thêm một tuần. Mong tuần này đừng có gió.
+3 cho: dieu_giay:1
+4 xin: com_nam banh_mi khoai_nuong banh_chung xoi_dau_xanh xoi_bap banh_ran
+4 gia: 0
+4 den: Đồ ngọt em đổi được đôi guốc. Guốc đổi được cái đèn. Đèn em đổi được… một chỗ ngồi trên xe bò đi tỉnh! Giờ em chỉ thiếu cơm ăn đường thôi anh ơi. Em hết đồ để đổi rồi.
+4 chon: Vậy lần này anh cho. Lên tỉnh làm gì thế? => Má em làm trên đó. Tiền xe hai trăm xu, em hông có. Em có cái khuy thôi. Khuy áo của má em đó.
+4 chon: Đổi bằng một câu chuyện cũng được. => Chuyện nè: có con nhỏ kia, má nó đi làm xa. Nó có cái khuy áo của má. Nó đổi hoài đổi hoài, đổi tới được gặp má. Hết chuyện.
+4 cam ~cuoi: Cảm ơn anh! Em gói kỹ rồi! Em ăn một nửa, còn một nửa em để cho má!
+4 hut: Hông sao. Em nhịn được. Em nhịn giỏi lắm.
+4 ke: Con bé ôm gói đồ ăn chạy ra đầu làng. Xe bò đi rồi mà cái tay nhỏ xíu còn vẫy.
+5 xin: -
+5 den ~cuoi: Em về rồi nè anh! Em gặp má rồi! Má khóc, em hông khóc! … Em khóc sau!
+5 chon: Trả em cái khuy đây. => Anh giữ đi! Má may cho em cái áo mới, có năm cái khuy lận! Cái đó cho anh, lỡ anh cần đổi gì thì đổi!
+5 chon: Má em khỏe không? => Khỏe! Má nói tháng tới má về hẳn! Má hỏi ai bán cho em, em nói: hông ai bán hết, người ta đổi!
+5 cam ~cuoi: Cái khuy đó đổi được tới má luôn đó anh! Hổng có cái nào mắc bằng nó đâu!
+5 cho: khuy_ao:1
+5 so: Bé Khuy đem một cái khuy áo đi đổi, đổi mãi, đổi tới được một chuyến lên tỉnh gặp mẹ.
+
+# Người khách cuối cùng của phiên chợ khuya (phien.txt). Điều kiện để trái mùa: không bao giờ tự tới, chỉ phiên ấy gọi.
+@ong_khuya | | khuya
+1 xin: cu_cai khoai_lang khoai_nuong *
+1 gia: 0
+1 den ~cuoi: Còn {mon} không cháu? Ngoài ruộng ấy phải không? … Để ông kể cho nghe. Có con trâu kia đi chợ, giữa đường gặp ông bán muối…
+1 chon: Rồi sao nữa ông? => … Ông cười trước đã. … Khúc sau thì ông quên rồi. Mà khúc sau cũng không quan trọng.
+1 chon: Ông ở gần đây ạ? => Gần. Đi thì một loáng là tới. Về thì hơi lâu hơn.
+1 chon: Ông cầm lấy, cháu không lấy tiền đâu. => Phải lấy chứ. Đất nuôi mình, người ăn trả lại một chút, nó mới nuôi tiếp.
+1 cam: Vẫn ngọt như hồi đó. … Cái gầu ngoài giếng còn rò không? Lấy sợi gai quấn hai vòng là hết. Thôi, khuya rồi. Mai còn ra ruộng.
+1 hut: Không sao. Ông ngửi mùi đất trên tay cháu là đủ rồi.
+1 ke: Ông cụ không đi ra đầu làng. Ông đi về phía nông trại, thong thả, được mấy bước thì sương che mất.
+1 so: Đêm sương muối, ngoài sân đình có chợ. Người khách cuối cùng mua một củ ngoài ruộng mình.

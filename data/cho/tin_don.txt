@@ -1,0 +1,174 @@
+# Tin đồn: phiên tới ai cần gì, vì chuyện gì. Mỗi tuần làng có vài tin; nói chuyện từ thứ Hai tới thứ Sáu thì nghe được.
+# Tới phiên, người ấy ra sạp mình hỏi đúng món đó, có thì trả hơn giá thường. Tin sai cũng có: người ấy vẫn tới, mà cần thứ khác.
+#
+#   @mã | ai cần | món (món nào cũng được)  hoặc  món đồn > món thật | điều kiện (như data/bat_ngo/troi_dat.txt)
+#   ban ai: người ấy đồn. Viết tên món thẳng trong câu.   den: câu hỏi mua ở sạp.   cam: mua được rồi.   hut: mình không có món ấy.
+#   Chú Kéo ngồi cạo mặt ở chợ thì biết tin nào thật (internal/scene/bazaar.go).
+
+@bai_thuoc | co_cuc | gung | thu
+ban thien: Tuần này phòng khám hết gừng. Cả làng cùng ho một lúc, hẹn nhau hay sao ấy. Cúc nói thứ Bảy sẽ ra chợ tìm.
+ban ba_voi: Con Cúc y tá đi hỏi khắp nơi mua gừng đấy cháu. Bà còn đúng một nhánh, bà giấu rồi, bà cũng ho.
+den: Em có gừng không? Có chín người đang ngồi ho theo bè ở phòng khám. Chị nghe sắp ra bài hát rồi.
+cam: Cứu chị rồi! Tối nay cả làng nín ho, chắc yên ắng tới mức ngủ không được.
+hut: Không có gừng hả… Vậy chị về cho họ uống nước nóng, rồi ho tiếp.
+
+@thua_co | thay_nghien | dau_phong | ha
+ban ong_dau: Ông Nghiên cá với ông một ván: ai thua thì đãi đậu phộng cả tuần. Ông thắng rồi. Ông ấy đang đi tìm mua đậu phộng.
+ban ba_hoa: Thầy Nghiên hỏi bà chỗ mua đậu phộng. Người dạy chữ cả đời, thua một ván cờ, đi mua đậu. Mặt vẫn nghiêm.
+den: Thầy cần đậu phộng. Đừng hỏi để làm gì. Người quân tử thua thì trả.
+cam: Được. Con gói cho kín. Để ông ấy khỏi thấy thầy mua nhiều, tưởng thầy tính thua tiếp.
+hut: Không có à. Vậy ông ấy lại có thêm một tuần để nhắc thầy.
+
+@non_len | chi_tam | len_cuu | dong
+ban ba_to: Con Tằm đang đan áo cho cả bầy tằm… bà nghe vậy. Chắc bà nghe nhầm. Mà nó cần lông cừu thật.
+ban cham: Chị Tằm hỏi mua lông cừu cả tuần nay. Chị nói nong tằm lạnh, chị muốn quấn cho nó. Quấn cái nong.
+den: Em có lông cừu không? Tằm chị ngủ đông mà cứ run. Chị biết tằm không run. Mà chị thấy tụi nó run.
+cam: ~vui Ấm rồi! Tối nay chị quấn nong tằm, quấn luôn cái cổ chị.
+hut: Không có hả. Thôi, để chị đắp cho tụi nó cái áo bông của chị. Chị mặc… hai cái áo mỏng.
+
+@gio_ong | ba_ngan | lua_nep xoi_dau_xanh banh_chung | ngay:20
+ban kim: Cuối tuần nhà tôi có giỗ. Mẹ tôi cần nếp với xôi. Năm nào cũng nấu một nồi, cha tôi đếm từng người ăn.
+ban co_vung: Bà Ngân tới hỏi đặt xôi. Cô chưa kịp nói giá, bà ấy nói luôn: giá nào cũng được, miễn đừng nói cho ông Hào biết là giá nào.
+den: Cậu có nếp, có xôi hay bánh chưng gì không? Nhà cô có giỗ. Khẽ thôi, ông ấy đứng ngay sau cái cột kia kìa.
+cam: Đẹp quá. Cô sẽ bảo với ông ấy là người ta cho.
+hut: Không có thì thôi vậy. Năm nay cúng hoa. Các cụ nhà bên ấy cũng thích đẹp.
+
+@day_hoc_ve | thu_ | cuc_hoa_mi huong_duong van_tho | -dong
+ban binh: Thứ Bảy cô Thư đi chợ tìm hoa về cho tụi em vẽ. Hôm trước vẽ củ cải, đứa nào cũng vẽ củ cải biết bay.
+ban gu: Cô Thư cần hoa! Cô nói lớp em vẽ hoa! Em nói em vẽ bọ đậu trên hoa được không! Cô nói… được!
+den: Anh có hoa gì không ạ? Cúc, hướng dương, vạn thọ gì cũng được. Lớp em học vẽ, có mười đứa mà chỉ có một cái bình.
+cam: ~vui Cảm ơn anh! Bức nào đẹp nhất em dán ở cửa. Mà em đoán là em sẽ dán hết.
+hut: Không có hoa ạ… Vậy em cho các em vẽ mùi thơm. Khó hơn, mà chắc vui hơn.
+
+@bo_om | be_ | bi_do | thu
+ban ong_nghe: Con bò cái nhà ông… ăn chậm hơn cả ông. Thằng Bê nghe nói cho ăn bí đỏ thì khỏe. Nó để dành tiền đi mua.
+ban nu_: Anh Bê có con bò biếng ăn! Ảnh nói phải ăn bí đỏ! Em nói vậy cho em ăn với!
+den: ~buon Anh ơi có bí đỏ không anh? Con bò nhà em ba bữa nay không chịu ăn. Em có đem tiền để dành nè. Em đem hết luôn.
+cam: ~vui Trời ơi quả to quá! Để em lăn nó về cho mau! Cảm ơn anh nha!
+hut: ~buon Không có hả anh… Vậy em về ngồi ăn cỏ chung với nó. Có người ăn cùng chắc nó đỡ buồn.
+
+@dam_hoi | co_hong | banh_trung_thu banh_com banh_kem_dau | ngay:30
+ban nhien: Mẹ em kiếm bánh ngọt cho đám hỏi cháu gái ở làng trên. Bánh phải đẹp. Em nói em rèn cho cái bánh bằng sắt, khỏi hư. Mẹ không cười.
+ban chu_de: BÀ HỒNG NHÀ CHÚ ĐI MUA BÁNH ĐÁM HỎI! BÁNH CỐM, BÁNH KEM, BÁNH TRUNG THU GÌ CŨNG ĐƯỢC! BÍ MẬT NHA!
+den: Cháu có bánh nào đẹp đẹp không? Bánh cốm, bánh kem, bánh trung thu đều được. Đám hỏi cháu cô. Ông Đe nói cả làng nghe rồi phải không?
+cam: Khéo quá! Cái này cô đặt giữa mâm. Còn cái ông Đe làm thì cô đặt… dưới gầm bàn.
+hut: Không có hả cháu. Thôi, cô về nặn vậy. Cô nặn không đẹp, mà cô dâu nó hiền, nó sẽ khen.
+
+@cu_kho | ong_tu | cam chuoi trai_hong | ngay:15
+ban ba_hoa: Rằm này đền thiếu quả bày cúng. Ông Từ nhờ người mua cam, chuối, hồng. Ông ấy bảo quả ngọt thì khấn nó trôi.
+ban canh: Ông Từ dặn anh: ai đi chợ thì nhắc mua quả cúng. Cam, chuối hay hồng. Con khỉ trên núi xuống lấy hết của tuần trước rồi.
+den: Cháu có cam, chuối hay hồng không? Lần trước ông bày quả giả bằng sáp của bà Phấn. Con khỉ nó cắn rồi nó ném trả ông.
+cam: Quả đẹp. Lần này ông bày hai đĩa. Một đĩa cúng, một đĩa để sẵn cho con khỉ.
+hut: Không có thì cúng chén trà vậy. Trà thì khỉ nó chê.
+
+@luoi_rach | chu_luoi | ruou_nep khoai_nuong | ngay:20
+ban long: Chú Lưới vá lưới thâu đêm. Chú không than bao giờ. Mà nếu thứ Bảy ai có khoai nướng hay rượu nếp thì chú ấy sẽ… gật đầu.
+ban yen: Chú Lưới cần chút gì nóng bụng để thức vá lưới đó anh. Khoai nướng, rượu nếp. Chú không nói ra đâu, em nghe bụng chú nói.
+den: Khoai nướng. Hay rượu nếp. Có không.
+cam: ~vui Ừ. … Ấm.
+hut: … Ừ. Không sao.
+
+@keo_moi | chu_xoan | mat_ong mat_cuc mat_van_tho | -thu -dong
+ban kien: Thầy tôi thử trộn mật ong vào keo dán gỗ. Hũ keo thì hỏng, mà bốn con kiến thì mừng. Thầy cần thêm mật để thử tiếp.
+ban co_lim: Ông Xoan đòi mua mật để… dán ghế. Cô nói dán bằng mật thì ngồi xuống khỏi đứng dậy. Ông ấy nói vậy mới chắc.
+den: Cháu có mật ong không? Lần này chú tính kỹ rồi: ba phần mật, một phần keo. Hôm qua ngược lại nên mới bị kiến khiêng cái ghế đi.
+cam: Tốt. Có gì chú khắc tên cháu dưới đáy ghế. Nếu kiến nó còn chừa cái đáy.
+hut: Không có à. Thôi, chú quay về dùng đinh. Đinh thì chẳng có gì mới.
+
+@me_ghe | cua | mia dua_hau | ha
+ban yen: Cua nó để dành được bốn mươi xu, định thứ Bảy mua mía hoặc dưa hấu. Anh đừng nói em kể. Nó nói bí mật quốc gia.
+ban chu_luoi: Thằng Cua. Để dành tiền. Dưa hấu. Hoặc mía. … Nó giấu tiền trong lưới của chú.
+den: ~cuoi Em mua dưa hấu! Hay mía! Em có bốn mươi xu! Phần còn thiếu em trả bằng con ốc này được hông? Con ốc này biết nghe tiếng biển đó!
+cam: ~cuoi Yeah! Chị Yến ơi! … À không! Đừng kêu chị Yến! Em ăn hết rồi hẵng kêu!
+hut: Hổng có hả… Vậy em giữ tiền lại. Mà giữ tiền khó hơn giữ cua nhiều.
+
+@vo_kich | cu_xam | tra_sen tra_hoa tra_cuc | lang:dinh
+ban senh: Cụ khản tiếng rồi. Cụ nói phải trà hoa mới hát được. Trà sen, trà cúc, trà hoa chè. Con đun nước lọc rồi thả lá mít vô, cụ biết liền.
+ban co_phach: Cụ Xẩm cần trà hoa để dưỡng giọng. Cụ kén lắm. Hôm trước thằng Sênh pha, cụ uống xong hỏi: “Cháu rửa chân trong này à?”
+den: Cụ ngửi thấy sạp cháu rồi. Có trà sen, trà cúc, trà hoa gì không? Trà lá mít thì thôi nhé.
+cam: Đây rồi. Thơm từ ngoài lá gói. Tối nay cụ hát, cháu nghe câu nào có mùi trà thì là câu ấy.
+hut: Thôi, thế thì cụ hát giọng khàn. Có người lại bảo khàn mới buồn.
+
+@nham_trung | chu_tram | trung > ruou_nep | ngay:25
+ban phi: Chú Trạm dặn thứ Bảy mua trứng. Đúng một chục. Chú ghi vào giấy, đóng dấu, ký tên. Không sai được đâu.
+ban nep: Chú Trạm cần trứng đó anh! Chú nói “một chục quả, có biên nhận”! Em nghe rõ ràng luôn!
+den: Chú tới lấy rượu nếp. … Trứng? Ai nói trứng? À. Mẫu đơn số bốn. Chú viết “nếp” mà thằng Phi nó đọc ra “quả”.
+cam: Rượu nếp. Đúng hàng. Chú về sửa lại cách viết chữ “nếp”. Mười năm nay chắc người ta giao nhầm nhiều lắm.
+hut: Không có rượu nếp. Lỗi tại chữ viết của chú. Chú sẽ tự gửi cho chú một lá thư phê bình.
+
+@nham_hoa | chu_co | hong_do > ot | ha
+ban co_mo: ~cuoi Ông Cồ nhà cô đi hỏi mua hồng đỏ! Lấy nhau hai mươi năm! Lần đầu nha! Cô giả bộ không biết! Con đừng nói gì!
+ban nhep: Ba em mua hoa hồng cho má em! Em với Ri nghe rồi! “Đỏ đỏ, cay cay”! … Ủa, hoa hồng có cay không anh?
+den: Có ớt không? Đỏ, cay, càng cay càng tốt! Chú cho gà chọi ăn cho nó hăng! … Ủa sao bà Mơ nhà chú đứng kia cười hoài vậy?
+cam: Ngon! Con Lửa ăn cái này thì… Khoan. Sao mấy đứa nhỏ nhìn chú như chú vừa làm chuyện gì tày trời vậy?
+hut: Không có ớt à. Ờ. Vậy bán cho chú… bông hoa nào đó cũng được. Tự nhiên chú thấy lạnh gáy.
+
+@nham_khoai | ong_chai | khoai_mon > cua_da ghe_xanh | -dong
+ban cua: Ông Chài cần khoai môn! Em nghe ông nói: “Thứ Bảy phải kiếm cho ra con môn”! … Ủa, con môn là con gì?
+ban ba_bup: Ông Chài hỏi khoai môn phải không cháu? Bà nghe thế. Tai bà thì để ở nhà cũng nghe vậy thôi.
+den: Tôi tìm con cua đá, hay con ghẹ cũng được. … Khoai môn gì? Tôi nói “con ngon”. Kiếm cho ra con ngon!
+cam: Được con ngon rồi. Tối nay tôi nhờ người ta gọi đúng tên nó một lần cho đỡ tức.
+hut: Không có cua, chỉ có khoai môn à. Thôi… Bán cho tôi về ăn, cho cái tin đồn nó khỏi sai.
+
+@nham_ngu | ong_dau | tra_kho > khoai_lang khoai_nuong | ngay:12
+ban ba_dong: Ông nhà bà hết trà khô rồi con. Ổng ngồi nhìn cái ấm không cả buổi sáng. Thứ Bảy chắc ổng ra chợ mua.
+ban man: Ông em nhìn cái ấm trà không. Bà em nói ổng thèm trà. Em thấy… hình như ổng đang tính nước cờ.
+den: Có khoai lang không cháu? Nướng rồi càng tốt. … Trà? Trà ông còn đầy tủ. Ông nhìn cái ấm là để nghĩ: con ấm này mà là con xe thì đi đường nào.
+cam: Khoai thơm. Ông ăn một nửa. Nửa kia ông bày lên bàn cờ, thế con xe.
+hut: Không có khoai. Vậy ông vẫn đói mà bà nhà ông vẫn tưởng ông khát.
+
+@ru_ban | ba_bup | trung khoai_lang | ngay:10
+ban suong: Bà em nói thứ Bảy muốn ra chợ. Bà bảo đi mua trứng với khoai lang. Em biết là bà muốn đi thôi. Lâu rồi bà không xuống đồi.
+ban ong_tu: Bà Búp sắp xuống chợ đấy. Bà ấy nói cần khoai với trứng. Gần tám mươi rồi, đi chợ thì phải có cớ, người ta mới cho đi.
+den: Cháu Lành… à, cháu bán cho bà mấy củ khoai, quả trứng. Bà cũng không cần lắm. Mà đi chợ về tay không, con Sương nó biết bà nói dối.
+cam: ~vui Xách nặng thế này mới ra người đi chợ chứ. Để bà đi thêm một vòng cho người ta thấy.
+hut: Không có à. Thôi, bà mua của cháu một câu chuyện vậy. Kể đi, bà ngồi nghe.
+
+@keo_co | buoi | com_nam khoai_nuong trung_luoc | ngay:25
+ban bac_nho: Thằng Bưởi tập kéo co với cái cây cổ thụ trước nhà. Nó cần đồ ăn chắc bụng. Cây thì không cần gì, cây đang thắng.
+ban tung: Bưởi nó hỏi tôi chỗ nào bán cơm nắm, khoai nướng, trứng luộc. Nó ăn cho sáu người. Tôi bảo ra chợ.
+den: Anh có gì no lâu không? Cơm nắm, khoai nướng, trứng luộc gì cũng được! Em tập kéo co với cái cây! Hôm qua cái rễ nhúc nhích rồi!
+cam: ~cuoi Ngon! Cái này em kéo được tới chiều! Tối em cho cái cây nghỉ!
+hut: Không có hả anh. Vậy để em kéo cái bụng trước đã.
+
+@mua_lanh | bac_rung | mat_ong tra_gung canh_nam | dong
+ban de_nho: Bác Rừng đi tuần gặp người lạc trong tuyết. Bác nhường hết đồ ấm rồi. Bác không nói cho ai biết. Em đang nói cho cả làng biết đây.
+ban thong: Bác Rừng tuần này đi tuần mà không có gì nóng để mang. Tôi hỏi, bác bảo bác có áo. Áo thì có, còn hơi ấm thì đâu.
+den: Có gì để bỏ túi đi đêm không? Mật ong, trà gừng, canh nấm gì cũng được. Rừng mùa này lạnh hơn người ta tưởng.
+cam: Cái này bác không uống ngay. Bác để dành. Người lạc họ cần hơn. … Ừ, bác hứa bác uống một nửa.
+hut: Không sao. Bác đi nhanh hơn một chút thì cũng ấm.
+
+@anh_dep | co_lua | len_cuon lua | ngay:60
+ban chu_keo: Cô Lụa nhận may áo cưới cho người ta, thiếu lụa. Thứ Bảy cô đi chợ mà ngó sạp nào cũng hỏi lụa. Hỏi cả sạp cá.
+ban ba_ngan: Lụa trong làng hết sạch rồi, cô Lụa đang cuống. Cô định may thêm cái áo thứ ba mươi hai mà phải xếp hàng sau cô dâu. Thật là.
+den: Cháu có lụa hay len cuộn không? Còn năm ngày nữa người ta cưới, mà cái áo mới có một tay.
+cam: ~vui Tốt quá! Tối nay cô thức may cho xong tay kia. Cô dâu mặc áo một tay thì cũng lạ, mà lạ quá.
+hut: Không có à. Để cô xem cái rèm nhà bà Ngân màu gì…
+
+@vach_da | tung | than_da khoai_nuong | dong
+ban chu_da: Tuần này dưới mỏ lạnh tới mức cái búa cũng dính tay. Thằng Tùng nói thứ Bảy lên chợ kiếm gì nóng. Than cũng được, khoai cũng được.
+ban phi: Tùng dặn tôi: ai bán than hay khoai nướng thì chỉ cho cậu ấy. Cậu ấy đào than cả ngày mà không được mang về cục nào. Nghe vừa buồn vừa buồn cười.
+den: Cậu có than không? Hay khoai nướng? Tôi đào than cả tuần mà than là của mỏ. Mua của cậu một ít, tôi ngồi sưởi bằng than của người ta đào, cho nó đổi vai.
+cam: ~vui Ấm. Lần đầu tôi thấy than từ phía bên này.
+hut: Không có hả. Thôi, tôi xuống lại dưới. Dưới đó tối nhưng kín gió.
+
+@men_xanh | co_men | rong_bien hoa_lam lam_ngoc | ngay:35
+ban vai_: Mẹ em đi tìm màu xanh! Mẹ nói rong biển, hoa lam, ngọc lam gì cũng được! Em đưa cho mẹ con ếch! Mẹ nói xanh sai rồi!
+ban chu_nung: Bà nhà chú thử men lần thứ bốn mươi mốt. Bà ấy cần thứ gì xanh: rong biển, hoa lam, lam ngọc. Chú hỏi: xanh mặt chú được không. Bà ấy đuổi chú ra sân.
+den: Cháu có thứ gì xanh không? Rong biển, hoa lam, lam ngọc đều được. Cô nghiền ra pha men. Mẻ trước ra màu nâu. Mẻ trước nữa cũng nâu.
+cam: Đúng cái xanh này. Cô thử lần bốn mươi hai. Có lên nâu nữa thì cô gọi nó là xanh mùa thu.
+hut: Không có thứ gì xanh à. Cô về ngồi đợi trời quang vậy.
+
+@nham_rang | ong_nghe | sua_bo > banh_ran bap_nuong | ngay:18
+ban ba_sua: Ông Nghé nhà bà đau răng, không nhai được. Thứ Bảy chắc ông ấy ra chợ tìm sữa, cháo. Tội.
+ban truc: Ông Nghé đau răng mấy hôm rồi anh. Ông không ăn được gì cứng. Ông Nghé mà nói chậm hơn nữa là em ngủ gật mất.
+den: Có bánh rán không cháu… hay bắp nướng. … Ừ. Đau răng. Đau từ thứ Hai. Bà ấy cho ăn cháo… năm ngày rồi. Khẽ thôi.
+cam: ~vui Giòn. … Nhai bên trái. Bên trái đâu có đau.
+hut: Không có à… Vậy… ông về ăn cháo. Ngày thứ sáu.
+
+@lam_lanh | te | banh_ran | ngay:14
+ban nep: Em với chị Tẻ giận nhau! Tại em lỡ tay đổ nước mắm vô nồi chè! Chị không nói chuyện với em ba ngày rồi! Em tính mua bánh rán chuộc lỗi mà em hết tiền!
+ban chu_noi: Hai đứa sinh đôi giận nhau. Quán chú mấy bữa nay im re. Mà con Tẻ thì cứ hỏi ai bán bánh rán. Nó ghét bánh rán mà. Lạ chưa?
+den: Anh có bánh rán không? Em không ăn. Em ghét. … Nếp nó thích. Đừng nói nó là em mua.
+cam: Cảm ơn anh. Em để trên gối nó. Nó hỏi thì em nói mèo tha về.
+hut: Không có thì thôi. Chắc em phải nói chuyện với nó trước vậy. Phiền ghê.

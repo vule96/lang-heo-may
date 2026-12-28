@@ -283,6 +283,9 @@ func (g *Game) Words(p *data.Person) data.Line {
 	if l, ok := g.gossip(p); ok {
 		return l
 	}
+	if l, ok := g.hearsay(p); ok {
+		return l
+	}
 	now, hearts := g.tags(), g.S.Rel(p.ID).Hearts()
 	wife := g.S.AtHome() && g.S.Wife.ID == p.ID
 	now["vo"] = wife

@@ -107,6 +107,9 @@ type State struct {
 	Litters []*Litter           `json:",omitempty"` // of theirs and the player's own
 	Dig     *Treasure           `json:",omitempty"`
 	Fairs   map[string]*Fair    `json:",omitempty"` // the feasts of this year and of the last one
+	Bazaar  *Bazaar             `json:",omitempty"` // the next market
+	Trade   map[string]float64  `json:",omitempty"` // what his own stand has brought lately, by kind of goods
+	Sign    string              `json:",omitempty"` // the kind of goods the board over the market gate speaks of
 	held    map[string]*data.Feast
 	floors  map[string]*Floor
 
@@ -189,6 +192,7 @@ func (s *State) Attach(db *data.DB) {
 	}
 	s.recall()
 	s.fairs()
+	s.bazaar()
 	s.Version = Version
 }
 
@@ -498,7 +502,7 @@ func (s *State) Open(sh *data.Shop) bool {
 	if q := s.Feast(); q != nil && m >= q.From-30 && m < q.To && s.db.People[sh.ID] == nil { // everybody is at the feast; a pedlar has his shop with him
 		return false
 	}
-	if s.Shut(sh.ID) {
+	if from, to := s.MarketHours(); s.Shut(sh.ID) || len(sh.Staff) == 1 && m >= from && m < to && s.StandOf(sh.Staff[0]) != nil && s.Trading(sh.Staff[0]) != "" { // or its only keeper is at the market
 		return false
 	}
 	return !s.Storm() && m >= f(sh.Open[0]) && m < f(sh.Open[1])
@@ -725,6 +729,7 @@ func (s *State) Sleep(faint bool) {
 	r := s.Rand()
 	s.night(r)
 	s.fairs()
+	s.bazaar()
 	s.Min = Morning
 	if s.Wet() {
 		s.Count["uot"] = s.Day // it rained yesterday

@@ -23,3 +23,65 @@ thich ~cuoi: Dưa hấu! Ném đây! Đừng đưa! Phải ném!
 ghet ~ngac: Ớt hả?! Anh hứng được, mà bụng anh hứng không được!
 qua ~cuoi: Cho anh hả? Khoan, lùi ra ba bước rồi hẵng đưa!
 sinh_nhat ~cuoi: Hồi nhỏ sinh nhật anh, má tung bánh cho anh hứng. Em làm anh nhớ má quá!
+
+# ---------------------------------------------------------------- Khách quen của chợ phiên. Chuyện của họ ở data/cho/khach_quen.txt; đây là lời khi nhận quà.
+
+@ba_chat
+thich ~ngai: Cho bà hả? Bà chỉ xin mua một thôi mà. … Vậy bà để dành cho thứ Bảy sau.
+ghet: Rượu thì thôi cháu. Ông nhà bà uống vào là đòi cưới bà ngay giữa đường.
+qua ~vui: Quý hóa quá. Bà mang về khoe với ông ấy. Ông ấy quên, thì bà khoe lại.
+sinh_nhat ~ngai: Bảy mươi mấy năm, giờ mới có người lạ nhớ ngày này. Người quen thì… thôi, bà nhớ giùm ông ấy.
+
+@ong_chat
+thich ~cuoi: Tốt quá! Cái này tôi đem làm sính lễ được!
+ghet: Đen thui thế này mà mang đi hỏi vợ thì người ta đuổi.
+qua: Cảm ơn cậu. Cậu là con nhà ai mà tử tế thế?
+sinh_nhat ~ngai: Hôm nay sinh nhật tôi à? Vậy tôi bao nhiêu tuổi rồi? Hai mươi mốt phải không?
+
+@ong_chuan
+thich ~vui: Đạt. … Tôi nói quen miệng. Ý tôi là: cảm ơn cậu.
+ghet: Không đạt. Mà không đạt kiểu này thì tôi cũng không biết thương nó ở chỗ nào.
+qua: Để tôi đo thử… Thôi. Quà thì không đo.
+sinh_nhat ~ngai: Cậu nhớ ngày này à. Tôi còn quên đánh dấu vào sổ. Sổ tôi chỉ ghi kích cỡ.
+
+@chi_thoang
+thich ~cuoi: Cái này hả! Để chị cất vô thúng! Thúng của chị lâu lắm mới có đồ!
+ghet: Cái này… may mà chị không ngửi được, chắc em biết nên mới dám đưa.
+qua ~vui: Cảm ơn em nha. Chị cầm về, để trên bàn, lâu lâu cúi xuống ngửi thử.
+sinh_nhat ~ngai: Sinh nhật chị mà chị quên luôn đó. Mười một năm nay ngày nào cũng dậy nấu cháo, sinh nhật cũng vậy.
+
+@tra_
+thich ~cuoi: Miễn phí hả anh? Miễn phí thì em không có gì để trả giá hết! Kỳ quá! Mà em lấy!
+ghet: Cho không mà em còn muốn trả lại nữa. Vậy là lỗ.
+qua ~vui: Em ghi sổ: không phải mua. Dòng đầu tiên luôn đó.
+sinh_nhat ~ngac: Ủa, sao anh biết! Em tính bán ngày sinh nhật của em cho thằng bạn, nó trả rẻ quá em không bán!
+
+@ong_xe
+thich ~vui: Trà. … Lâu rồi mới có người đưa tận tay, chứ không phải để dưới gốc cây.
+ghet: Đậu phộng à. Ông không ăn. … Để đó. Ông biết có người ăn.
+qua: Cháu chịu khó quá. Ngồi xuống đây, ông đánh với cháu một ván. À, chợ đông, thôi để bữa khác.
+sinh_nhat ~ngai: Hôm nay à. Hồi trước có người năm nào cũng qua, đánh với ông một ván, cố ý thua.
+
+@ong_phao
+thich ~cuoi: Đậu! Đưa đây! Ông nhai được! Răng ông còn đúng bốn cái, mà bốn cái đó mê đậu!
+ghet: Trà thì ông chịu, uống vô là thức tới sáng. … Mà gói này thơm. Để ông mang ra gốc đa.
+qua ~vui: Tay ông run, cậu đặt giùm vô túi áo. Bên trái. Túi bên phải thủng.
+sinh_nhat ~ngai: Sinh nhật ông. Có một lão năm nào cũng nhớ. Giờ chắc lão cũng nhớ, mà lão không nói.
+
+@co_nhai
+thich ~ngai: Trắng… Cảm ơn anh. Hôm nay nó sẽ mừng lắm.
+ghet ~buon: Vàng quá. Nó mà thấy là nó đá.
+qua: Cho tôi à. Lần đầu có người cho tôi, chứ không phải cho nó.
+sinh_nhat ~buon: Sinh nhật tôi. Tôi vui. … Tôi đang vui thật mà. Mặt tôi nó vậy.
+
+@ong_vi
+thich ~vui: Ngon. Không phải món tôi tìm, mà ngon. Đi tìm một món, ăn được cả trăm món, cũng không lỗ.
+ghet: Cháy hả. … Món má tôi cũng có phần cháy. Mà không cháy tới mức này.
+qua: Cảm ơn cậu. Người cho đồ ăn là người tốt. Người cho đồ khác cũng tốt, mà không no.
+sinh_nhat ~ngai: Hồi nhỏ, sinh nhật tôi, má nấu… Đó. Tới đúng chỗ đó thì tôi quên.
+
+@khuy
+thich ~cuoi: Trời ơi! Cho luôn hả! Hông cần đổi hả! Anh có sao hông đó!
+ghet: Cay! Cái này đem đổi hông ai lấy đâu anh ơi!
+qua ~cuoi: Em giữ được hông? Hay em đem đổi? … Em giữ! Đồ cho thì phải giữ!
+sinh_nhat ~ngai: Sinh nhật em đó. Má dặn: tới ngày này thì ăn một bữa thiệt no, ở xa má cũng no theo.

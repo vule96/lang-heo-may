@@ -43,8 +43,14 @@ func TestWords(t *testing.T) {
 			}
 		}
 	}
+	for _, r := range g.DB.Regulars {
+		known["khach_quen."+r.ID] = true
+	}
+	for _, l := range g.DB.Strays {
+		known["thu_cu."+l.No] = true
+	}
 	text := func(who, s string) {
-		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "").Replace(s))
+		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "", "{Mon}", "", "{that}", "", "{That}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
 			t.Errorf("%s: unknown name in braces: %s", who, s)
 		}

@@ -12,6 +12,7 @@ RAM = ("cay_dam0", "cay_dam1", "cay_dam2", "cay_xanh1", "cay_thong0", "cay_thong
 BUI = ("bui0", "bui1", "bui2")
 HOA = ("co1", "co2", "hoa_dai")
 B = {}
+BAI_CHO = (52.9, 33.4, 23, 12.8)  # the ground over the road that the village clears for its market (cho.py, world/town.go)
 
 
 def ban(f):

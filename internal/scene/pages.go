@@ -366,7 +366,7 @@ func (q *promises) Draw(g *Game) {
 			}
 		}
 	}
-	for _, q := range g.DB.Publics {
+	for _, q := range s.Works() {
 		if s.Public != nil && s.Public.ID == q.ID {
 			row("Làng cùng làm", q.Name+", "+daysLeft(s.Public.End, s.Day)+" là xong.")
 		} else if !s.Stands(q.ID) && s.Lacks(q, "go")+s.Lacks(q, "da")+s.Lacks(q, "tien") < q.Wood+q.Stone+q.Cost {

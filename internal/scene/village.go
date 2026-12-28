@@ -120,6 +120,9 @@ func (g *Game) village(c cast) {
 	g.drawWild(m, cx, cy, add)
 	g.drawHerd(m, cx, cy, add)
 	g.swarmFX(m, cx, cy, add)
+	if !c.Bare {
+		g.boothFX(m, cx, cy, add)
+	}
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"
 	things := m.Things
@@ -311,7 +314,11 @@ func (g *Game) village(c cast) {
 				if c.Bare || c.Unlit {
 					break
 				}
-				if q := glow[t.Name]; q[0] > 0 && !slices.Contains(c.Gone, t.Name) {
+				q := glow[t.Name]
+				if (strings.HasPrefix(t.Name, "leu_") || strings.HasPrefix(t.Name, "sap_") && t.Name != "sap_vai") && g.evening() { // everybody has brought a lamp
+					q = [2]int{44, 30}
+				}
+				if q[0] > 0 && !slices.Contains(c.Gone, t.Name) {
 					pic := g.DB.Pics["v/"+t.Name]
 					if pic[2] == 0 {
 						pic = g.DB.Pics["v/"+t.Name+"0"]

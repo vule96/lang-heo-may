@@ -1,0 +1,76 @@
+# Bảy nhóm hàng của chợ phiên. Mấy phiên gần đây mình bán nhóm nào nhiều thì chợ nghiêng về nhóm ấy: tên chợ, sạp, khách đều đổi theo.
+#
+#   @mã | loại hàng (loai của đồ vật) và mã từng món thuộc nhóm; -mã là chừa món ấy ra
+#   ten: tên nhóm.   cho: tên người ta gọi chợ.   goi: ông Thuận giải thích cái tên lúc treo bảng.   doi: cô Lim nói lúc phải sơn lại bảng.
+#   khach ai: người ấy nói vào ngày chợ, khi chợ đang nghiêng về nhóm.
+
+@rau | nong_san qua
+ten: rau quả
+cho: Chợ Xanh
+goi: Đứng đầu đường ngó xuống, chợ mình xanh từ đầu tới cuối. Mắt ông kém mà ông còn thấy. Gọi là Chợ Xanh.
+doi: Đổi qua Chợ Xanh hả. Được. Cô còn đúng nửa hộp xanh lá. Viết chữ nhỏ lại là vừa.
+khach ba_dong: ~vui Người ta tới chợ mình mua rau, rồi tiện chân ghé tiệm bà mua hạt về trồng. Con bán hàng giùm bà mà con không biết đó.
+khach co_vung: ~cuoi Nghe tiếng Chợ Xanh, cô đi chợ mang ba cái giỏ. Về tới nhà ông Nồi hỏi: “Bà mua hay bà gặt?”
+khach thien: Tôi kê đơn “ăn rau” cho cả làng mười năm không ai nghe. Từ hồi có Chợ Xanh, tự nhiên ai cũng khỏe ra.
+
+@an | mon do_u nau -nuoc_mam
+ten: đồ ăn
+cho: Chợ Thơm
+goi: Sáng thứ Bảy ông mở cửa sổ, chưa thấy chợ đã nghe bụng kêu. Chợ gì mà dắt người ta đi bằng mũi. Gọi là Chợ Thơm.
+doi: Chợ Thơm. Chữ thì cô sơn được. Mùi thì cô chịu, cô vừa sơn vừa đói.
+khach chu_noi: ~cuoi Khách ăn no ngoài chợ rồi mới ghé quán chú! Vậy mà vẫn gọi thêm món! Cái bụng làng này nó có hai ngăn!
+khach anh_phu: Tôi ở bên bãi, gió đưa mùi qua sông. Đang đắp đê mà chân tự đi. Cái xẻng tôi còn cắm ở đó.
+khach co_cuc: Cả buổi sáng có bốn người tới phòng khám, đau bụng hết. Hỏi ra thì đau vì no. Chị ghi vào sổ là “khỏe”.
+
+@ca | ca nuoc_mam vo_so san_ho rong_bien ngoc_trai
+ten: hàng sông biển
+cho: Chợ Vảy Bạc
+goi: Tan chợ, sân dính vảy cá, trăng lên cứ lấp lánh như ai rắc bạc. Quét hoài không hết. Thôi khỏi quét. Gọi là Chợ Vảy Bạc.
+doi: Vảy Bạc hả. Cô có sẵn nhũ bạc. Còn vảy thì cô lấy vảy cá thật dán lên luôn, đỡ phải vẽ.
+khach ong_chai: ~cuoi Người ta mua cá ở chợ của cậu rồi ra bến hỏi tôi: “Cá này ông câu hả?” Tôi gật. Gật thôi chứ tôi có nói gì đâu.
+khach thu_: Mèo trong làng tự dưng siêng đi chợ hẳn. Em đếm được sáu con ngồi thành hàng. Trật tự hơn học trò của em.
+khach ba_ngan: Đi chợ về, vạt áo cô dính một cái vảy, lóng lánh. Cô để nguyên vậy đi ăn giỗ. Có người hỏi cô mua ở đâu.
+
+@vat | vat_nuoi -mat_ong -mat_cuc -mat_hong -mat_huong_duong -mat_thuy_tien -mat_van_tho -mat_hoa_lam -lua -len_cuon
+ten: trứng, sữa, len
+cho: Chợ Be Be
+goi: Chợ gì mà gà cục tác, bò ụm ò, dê be be, người trả giá cũng phải la cho to hơn dê. Mấy đứa nhỏ gọi là Chợ Be Be. Ông thấy đúng.
+doi: Be Be. Có hai chữ mà lặp lại. Cô viết một chữ rồi vẽ mũi tên quay lại được không.
+khach co_mo: ~cuoi Trứng ở chợ nhiều quá! Mấy con gà nhà cô nghe tin, đẻ thi luôn đó!
+khach ba_sua: Người ta hỏi mua phô mai của bà mà cứ gọi là “cái cục trắng trắng”. Thôi, gọi gì thì gọi. Ăn rồi quay lại là được.
+khach be_: Con bò nhà em nghe nói có Chợ Be Be, nó hỏi sao không có Chợ Ụm Bò. Em hứa với nó rồi. Anh coi sao đi.
+
+@hoa | hoa mat_ong mat_cuc mat_hong mat_huong_duong mat_thuy_tien mat_van_tho mat_hoa_lam
+ten: hoa và mật
+cho: Chợ Hương
+goi: Có con bướm bay theo ông từ chợ về tới giường. Vợ ông hỏi ông đi đâu mà thơm vậy. Ông khai là đi chợ, bà ấy không tin. Gọi là Chợ Hương.
+doi: ~vui Chợ Hương. Tên này cô thích. Cô sơn thêm một bông hoa ở góc, không tính tiền.
+khach ong_mat: ~cuoi Ong nhà ông thứ Bảy nào cũng đi chợ. Không mua gì. Nó đi ngửi.
+khach chu_co: Chú mua hoa về cắm. Mấy con gà chọi ngó chú. Chú ngó lại. Không con nào dám cười.
+khach ba_phan: Người ta cầm hoa đi đầy đường, bà tưởng làng có đám cưới. Hỏi ra thì không cưới ai hết. Vậy mà mặt ai cũng như đi cưới.
+
+@rung | hai con_trung -vo_so -san_ho -rong_bien
+ten: đồ rừng
+cho: Chợ Lá
+goi: Hàng gói lá, lót lá, bày trên lá, tính tiền cũng thối lại bằng… à không, tiền thì vẫn tiền. Gọi là Chợ Lá.
+doi: Chợ Lá. Cô khỏi sơn. Cô hái cái lá to to, đục chữ vào là xong. Tuần sau héo thì cô hái lá khác.
+khach bac_rung: Người chợ hỏi bác: rừng còn nấm không. Bác nói còn. Bác không nói chỗ. Để rừng nó tự chọn khách.
+khach de_nho: ~cuoi Dân dưới này đòi mua “đồ rừng thật”. Em đưa cho họ một cục đất. Thật nhất luôn.
+khach ba_gung: Rau rừng, nấm rừng bày đầy ra. Tốt. Bà đi một vòng, nhặt ra ba thứ độc. Còn lại mua được.
+
+@quy | da_quy do_co quang trang_suc ky_vat lua len_cuon -ngoc_trai
+ten: của quý
+cho: Chợ Lấp Lánh
+goi: Mặt trời lên một cái là chợ nó chói. Ông phải đội mũ đi chợ. Người ta đứng trên núi còn thấy. Gọi là Chợ Lấp Lánh.
+doi: Lấp Lánh. Bốn chữ L. Cô mà viết run một chữ là cả làng thấy. Đi ra chỗ khác cho cô viết.
+khach ong_hao: ~ngac Ông đứng coi có một vòng mà ông giữ túi suốt cả vòng. Mà ông giữ túi của ông, chứ có ai lấy đâu.
+khach nhien: Người ta cầm cục quặng lên hỏi “đá gì đẹp vậy”. Đẹp hả? Bỏ vô lò rồi mới biết nó đẹp thiệt hay đẹp giả bộ.
+khach ba_hoa: Đồ cổ ở chợ, bà xem từng món. Có cái bát mẻ, bà nhận ra. Hồi nhỏ chính bà làm mẻ.
+
+@thap_cam |
+ten: đủ thứ
+cho: Chợ Thập Cẩm
+goi: Rau có, cá có, trứng có, đá quý cũng có, bữa nọ còn có một chiếc dép. Ông nghĩ ba đêm không ra tên. Thôi, gọi là Chợ Thập Cẩm cho công bằng.
+doi: Chợ Thập Cẩm. Mỗi chữ cô sơn một màu. Còn màu nào thừa cô quệt nốt vào đấy.
+khach chi_tam: Đi chợ này phải viết giấy trước. Không viết là mua đủ thứ, trừ cái thứ mình cần. Chị viết rồi. Chị để quên tờ giấy ở nhà.
+khach chu_da: Có đủ thứ. Chú đi mua đôi găng. Về tới mỏ tụi nhỏ hỏi găng đâu. Chú đưa ra con cá.

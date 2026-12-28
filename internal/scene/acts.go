@@ -31,7 +31,14 @@ func init() {
 	}, func(g *Game, p *play) { p.fillCan(g) }}
 	board := act{"bang_tin", 12, say("Đọc bảng tin"), func(g *Game, _ *play) { g.Snd.Play("giay"); g.Push(&notices{}) }}
 	works := func(at, id, text string) act { // where the village can build something together
-		return act{at, 22, func(g *Game) string { return map[bool]string{false: text}[g.S.Stands(id)] }, func(g *Game, _ *play) { g.civic(id) }}
+		return act{at, 22, func(g *Game) string {
+			for _, p := range g.S.Works() {
+				if p.ID == id && !g.S.Stands(id) {
+					return text
+				}
+			}
+			return ""
+		}, func(g *Game, _ *play) { g.civic(id) }}
 	}
 	spots = map[string][]act{
 		"nong_trai": {well,
@@ -48,7 +55,7 @@ func init() {
 		"mo_thac":    {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_thac") }}},
 		"mo_ho":      {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_ho") }}},
 		"xom_tren":   {well},
-		"lang_giua":  {well, board, works("nha_khach", "dinh", "Góp sửa đình"), {"sap_minh", 20, func(g *Game) string { return map[bool]string{true: "Bày hàng ra bán"}[g.W.Market()] }, func(g *Game, _ *play) { g.market() }}},
+		"lang_giua":  {well, board, works("nha_khach", "dinh", "Góp sửa đình"), works("bai_cho", "cho", "Góp dựng chợ"), {"sap_minh", 20, func(g *Game) string { return map[bool]string{true: "Bày hàng ra bán"}[g.W.Market() || g.S.Late()] }, func(g *Game, _ *play) { g.market() }}},
 		"xom_nghe":   {board, works("cau_gay", "cau", "Góp dựng cầu")},
 		"ben_thuyen": {works("ra_dao", "ben", "Góp làm bến"), {"ra_dao", 18, func(g *Game) string { return map[bool]string{true: "Ra Đảo Dừa"}[g.S.Stands("ben")] }, func(g *Game, _ *play) { g.ferry("dao_dua", "ben") }}},
 		"dao_dua":    {{"ben", 18, say("Về làng"), func(g *Game, _ *play) { g.ferry("ben_thuyen", "ra_dao") }}},
@@ -161,7 +168,7 @@ func (g *Game) meet(a *world.Actor) {
 	if q := g.DB.Shops[p.ID]; q != nil && (p.Guest || strings.HasPrefix(a.Goal.Spot, "sap")) { // a pedlar carries his shop with him, a neighbour has a stand at the market
 		sh, counter = q, true
 	}
-	if g.nursery(p, end) || p.ID == "thong" && g.second(p, chat, end) {
+	if g.standing(a, end) || g.nursery(p, end) || p.ID == "thong" && g.second(p, chat, end) {
 		return
 	}
 	if sh == nil || !g.S.Open(sh) || !counter || len(sh.Hello) == 0 {

@@ -137,5 +137,14 @@
   {"id": "chuong_bac", "ten": "Chuông bạc", "loai": "ky_vat", "gia": 0, "mo_ta": "Lắc không kêu. Mang vào rừng thì hái được nhiều hơn."},
   {"id": "vong_oc", "ten": "Vòng ốc của Na", "loai": "ky_vat", "gia": 0, "mo_ta": "Áp vào tai nghe tiếng biển."},
   {"id": "den_bao", "ten": "Ngọn đèn bão cũ", "loai": "ky_vat", "gia": 0, "mo_ta": "Bốn mươi năm rồi mà dầu chưa cạn."},
-  {"id": "goi_do", "ten": "Gói đồ nhờ giao", "loai": "ky_vat", "mo_ta": "Buộc dây gai cẩn thận. Đưa tận tay người nhận."}
+  {"id": "goi_do", "ten": "Gói đồ nhờ giao", "loai": "ky_vat", "mo_ta": "Buộc dây gai cẩn thận. Đưa tận tay người nhận."},
+  {"id": "to_he", "ten": "Tò he", "loai": "qua_cho", "gia": 10, "mua": 60, "mo_ta": "Con gà nặn bằng bột nếp. Ông Rối dặn: để chơi, đói quá thì ăn cũng được."},
+  {"id": "chong_chong", "ten": "Chong chóng", "loai": "qua_cho", "gia": 10, "mua": 50, "mo_ta": "Gọt từ bàn tay rối đẽo hỏng. Gió nhẹ là quay."},
+  {"id": "trong_boi", "ten": "Trống bỏi", "loai": "qua_cho", "gia": 15, "mua": 90, "mo_ta": "Lắc một cái kêu hai tiếng. Người lớn chỉ chịu được chừng mười tiếng."},
+  {"id": "dieu_giay", "ten": "Diều giấy", "loai": "qua_cho", "gia": 15, "mua": 120, "mo_ta": "Đuôi dài một sải. Nhà nào có diều, hôm đó trẻ con đứng trước cửa."},
+  {"id": "mach_nha", "ten": "Mạch nha", "loai": "qua_cho", "gia": 15, "mua": 70, "hoi": 10, "mo_ta": "Kẹo mầm lúa của bà Dâu, quấn trên que. Ăn xong nói chuyện hơi dính."},
+  {"id": "khan_len", "ten": "Khăn len bảy màu", "loai": "qua_cho", "gia": 15, "mua": 900, "mo_ta": "Đan bằng len thừa của bảy cái áo. Quàng vào thấy đông người."},
+  {"id": "ga_gom_con", "ten": "Gà gốm nhỏ", "loai": "qua_cho", "gia": 15, "mua": 180, "mo_ta": "Nặn hơi nghiêng, nên nhìn lúc nào cũng như đang nghe ngóng."},
+  {"id": "khuy_ao", "ten": "Khuy áo bốn lỗ", "loai": "ky_vat", "gia": 0, "mo_ta": "Bé Khuy đổi từ cái khuy này mà tới được chỗ mẹ. Không bán, cũng không đổi nữa."},
+  {"id": "xu_am", "ten": "Đồng xu ấm", "loai": "ky_vat", "gia": 0, "mo_ta": "Sáng ra những đồng khác thành lá khô, còn đồng này vẫn ấm, như vừa có ai cầm."}
 ]

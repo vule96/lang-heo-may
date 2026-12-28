@@ -106,6 +106,19 @@ func (g *Game) daybreak(l []string) {
 		o := g.DB.Omen[arg]
 		s.Begin(o)
 		g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }); next() })
+	case "la_kho": // what the late customers have paid with
+		g.Snd.Play("giay")
+		g.Tell(g.pickText("*la_kho"), func() {
+			if s.Count["quen_xong:ong_khuya"] > 0 {
+				g.keepsake("xu_am")
+				g.Tell("Dưới đáy còn sót lại một đồng, vẫn ấm. Mà ngoài ruộng kia, đất đã được tưới đẫm từ bao giờ, luống nào cũng có dấu chân.", func() {
+					s.Do("tuoi")
+					next()
+				})
+				return
+			}
+			next()
+		})
 	case "ghe_tham":
 		g.CutWith(what, g.advice(), next)
 	case "hop_lang_muon":

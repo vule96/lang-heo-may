@@ -182,9 +182,9 @@ func (g *Game) tidings() []string {
 		o = append(o, j.Poster)
 	}
 	if s.Weekday() == 4 || s.Weekday() == 5 {
-		o = append(o, "Chợ phiên sáng thứ Bảy ở sân đình, từ bảy giờ tới trưa. Ai có hàng thì bày ra bán.")
+		o = append(o, g.marketNews())
 	}
-	for _, p := range g.DB.Publics {
+	for _, p := range s.Works() {
 		if !s.Stands(p.ID) {
 			if s.Public != nil && s.Public.ID == p.ID {
 				o = append(o, p.Name+": đang làm, "+daysLeft(s.Public.End, s.Day)+".")
@@ -335,8 +335,8 @@ func (q *giving) Draw(g *Game) {
 	p.Board(x, y, w, 308)
 	p.BigLeaf(320, y-14, q.w.Name)
 	p.Fill(x+16, y+26, 190, 132, gfx.RGB(0xcdeeb0))
-	pic := g.A.S(map[string]string{"cau": "v/cau_moi", "dinh": "n/nha_khach", "ben": "v/thuyen_do"}[q.w.ID])
-	p.Fill(x+16, y+118, 190, 40, gfx.RGB(map[bool]uint32{true: 0x9cd870, false: 0x6cb8ec}[q.w.ID == "dinh"]))
+	pic := g.A.S(map[string]string{"cau": "v/cau_moi", "dinh": "n/nha_khach", "ben": "v/thuyen_do", "cho": "v/cong_cho"}[q.w.ID])
+	p.Fill(x+16, y+118, 190, 40, gfx.RGB(map[bool]uint32{true: 0x9cd870, false: 0x6cb8ec}[q.w.ID == "dinh" || q.w.ID == "cho"]))
 	p.Draw(pic, x+111-pic.W/2, y+144-pic.H)
 	for i, t := range g.A.F.Wrap(q.w.Desc, 276) {
 		p.T(t, x+220, y+30+i*14, ink)

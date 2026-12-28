@@ -176,5 +176,298 @@
    "mui": "khoam",
    "quai": false
   }
+ },
+ {
+  "id": "nguoi_khuya",
+  "ten": "Người đi chợ khuya",
+  "gioi": "nam",
+  "tuoi": 60,
+  "nghe": "không nghe tiếng bước chân",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "tôi",
+  "ban": "cậu",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "ba_ba",
+   "c": "#4a5a6a",
+   "toc": "nam_dai",
+   "hair": "bac",
+   "hat": "non",
+   "skin": "nhot",
+   "dau": "dai",
+   "dang": "om",
+   "mat": "cup",
+   "may": "manh",
+   "net": "mo",
+   "vet": [],
+   "mui": "cham",
+   "quai": false
+  }
+ },
+ {
+  "id": "ong_khuya",
+  "ten": "Ông khách tới muộn",
+  "gioi": "nam",
+  "tuoi": 74,
+  "nghe": "cười trễ một nhịp",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "toi": "ông",
+  "ban": "cháu",
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "yem_jean",
+   "c": "#6a7a5a",
+   "c2": "#e8dcb8",
+   "toc": "re",
+   "hair": "bac",
+   "hat": "rom",
+   "skin": "rang",
+   "dau": "vuong",
+   "dang": "thuong",
+   "mat": "gia",
+   "may": "dai",
+   "net": "tuoi",
+   "mieng": "mim_cuoi",
+   "vet": [
+    "nhan2"
+   ],
+   "mui": "cham",
+   "tai": "to"
+  }
+ },
+ {
+  "id": "nom_ca",
+  "ten": "Ông Cả làng Nồm",
+  "gioi": "nam",
+  "tuoi": 67,
+  "nghe": "làng Nồm, cái gì bên ấy cũng to hơn",
+  "toi": "tôi",
+  "ban": "cậu",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "the",
+   "c": "#7a3a5a",
+   "toc": "ngan_nam",
+   "hair": "bac",
+   "hat": "dong",
+   "hat_args": [
+    "#7a3a5a"
+   ],
+   "rau": "ca_tre",
+   "skin": "thuong",
+   "dau": "map",
+   "dang": "map",
+   "mat": "ti_xech",
+   "may": "xech",
+   "net": "kenh",
+   "mieng": "vang",
+   "vet": [
+    "ma_do"
+   ],
+   "mui": "to"
+  }
+ },
+ {
+  "id": "nom_nam",
+  "ten": "Bà Năm làng Nồm",
+  "gioi": "nu",
+  "tuoi": 64,
+  "nghe": "làng Nồm, đang chờ nấu",
+  "toi": "tôi",
+  "ban": "cậu",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "ba_ba",
+   "c": "#e09a3c",
+   "toc": "bui_cao",
+   "hair": "muoi",
+   "khanco": "#3a8a7a",
+   "skin": "rang",
+   "dau": "vuong",
+   "dang": "beo",
+   "mat": "tron",
+   "may": "beo",
+   "net": "cau",
+   "mieng": "trau",
+   "vet": [
+    "nhan1"
+   ],
+   "mui": "khoam"
+  }
+ },
+ {
+  "id": "nom_tu",
+  "ten": "Bác Tư làng Nồm",
+  "gioi": "nam",
+  "tuoi": 52,
+  "nghe": "làng Nồm, giữ dây kéo co",
+  "toi": "bác",
+  "ban": "cháu",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "yem_jean",
+   "c": "#3a5a8a",
+   "c2": "#f0e4c8",
+   "toc": "xu",
+   "hair": "nau",
+   "rau": "quai",
+   "skin": "ngam",
+   "dau": "hop",
+   "dang": "luc",
+   "mat": "sau",
+   "may": "ram",
+   "net": "cuoi_lon",
+   "vet": [
+    "seo_ma"
+   ],
+   "mui": "cu",
+   "tai": "to"
+  }
+ },
+ {
+  "id": "nom_bay",
+  "ten": "Thím Bảy làng Nồm",
+  "gioi": "nu",
+  "tuoi": 43,
+  "nghe": "làng Nồm, đi chợ để so giá",
+  "toi": "thím",
+  "ban": "cháu",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "yem",
+   "c": "#c8587a",
+   "c2": "#fff0c8",
+   "toc": "xoan_nu",
+   "hair": "hung",
+   "khuyen": true,
+   "skin": "thuong",
+   "dau": "le",
+   "dang": "lun_map",
+   "mat": "to_cup",
+   "may": "manh",
+   "net": "soi",
+   "mieng": "son",
+   "vet": [
+    "ruoi_mieng"
+   ],
+   "mui": "hech"
+  }
+ },
+ {
+  "id": "nom_ut",
+  "ten": "Cậu Út làng Nồm",
+  "gioi": "nam",
+  "tuoi": 20,
+  "nghe": "làng Nồm, chèo đầu thuyền",
+  "toi": "tôi",
+  "ban": "cậu",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "co_tron",
+   "c": "#40a090",
+   "c2": "#ffe07a",
+   "toc": "dinh",
+   "hair": "hung",
+   "khanco": "#e0463c",
+   "skin": "rang",
+   "dau": "nhon",
+   "dang": "cao",
+   "mat": "xech",
+   "may": "xech",
+   "net": "tu_tin",
+   "vet": [
+    "mun"
+   ],
+   "mui": "cao"
+  }
+ },
+ {
+  "id": "nom_ba",
+  "ten": "Cô Ba làng Nồm",
+  "gioi": "nu",
+  "tuoi": 24,
+  "nghe": "làng Nồm, cười là quên trả giá",
+  "toi": "tôi",
+  "ban": "anh",
+  "nha": "",
+  "sinh": [
+   0,
+   0
+  ],
+  "thich": [],
+  "ghet": [],
+  "loai": "la",
+  "khach": true,
+  "hinh": {
+   "ao": "ao_dai",
+   "c": "#f0c050",
+   "c2": "#e86a5c",
+   "toc": "duoi",
+   "mai": "lech",
+   "hair": "den",
+   "iris": "hophach",
+   "skin": "thuong",
+   "dau": "tim",
+   "dang": "om",
+   "mat": "to",
+   "may": "cong",
+   "net": "nhay",
+   "cai": "hoa",
+   "mui": "tet"
+  }
  }
 ]

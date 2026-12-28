@@ -3,6 +3,7 @@ package sim
 import (
 	"heomay/internal/data"
 	"math/rand/v2"
+	"strings"
 )
 
 // Lacks says how much of something a public work still needs: go, da or tien.
@@ -28,6 +29,16 @@ func (s *State) Donate(p *data.Public, what string, n int) int {
 		s.Public = &Job{p.ID, s.Day + p.Days}
 	}
 	return n
+}
+
+// Works are what the village can build together by now, and what it has built.
+func (s *State) Works() (l []*data.Public) {
+	for _, p := range s.db.Publics {
+		if s.Fits(strings.Fields(p.After)...) || s.Stands(p.ID) {
+			l = append(l, p)
+		}
+	}
+	return l
 }
 
 // Stands tells whether a public work is done.

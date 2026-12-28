@@ -58,11 +58,13 @@ type Map struct {
 	CW, CH int
 	block  []bool
 	Things []Thing
+	full   []Thing // as the map has them
 	Doors  []Door
 	Places map[string]Spot
 	Extra  func(x, y int) bool // moving obstacles in pixels: the field, things the player built
 	Stalls []Stall             // put up by hand: market stands, what the carpenters have built
 	Decks  []Box               // planks over water
+	Clear  *Box                // where the trees have been felled
 	folk   []Pt                // people standing still, for a path that leads round them
 }
 
@@ -85,6 +87,7 @@ func open(m *data.Map) *Map {
 	for _, t := range m.Things {
 		q.Things = append(q.Things, Thing{t[0].(string), num(t[1]), num(t[2]), len(t) > 3})
 	}
+	q.full = q.Things
 	for _, d := range m.Doors {
 		q.Doors = append(q.Doors, Door{num(d[0]), num(d[1]), num(d[2]), num(d[3]), d[4].(string), d[5].(string), num(d[6]) == 1})
 	}
@@ -119,6 +122,9 @@ func (m *Map) Solid(x, y int) bool {
 }
 
 func (m *Map) deck(x, y int) bool {
+	if m.Clear != nil && m.Clear.has(x, y) {
+		return true
+	}
 	for _, d := range m.Decks {
 		if d.has(x, y) {
 			return true
@@ -144,6 +150,9 @@ func (m *Map) Free(x, y float64) bool {
 
 // GroundAt is the letter of the ground under a pixel.
 func (m *Map) GroundAt(x, y int) byte {
+	if m.Clear != nil && m.Clear.has(x, y) {
+		return 'p'
+	}
 	if m.deck(x, y) {
 		return 'v'
 	}
@@ -372,6 +381,8 @@ type World struct {
 	push   int               // frames the player has been pushing against somebody
 	Weak   bool              // he can hardly stand, and his dog sees it
 	seats  map[string]string // where people stand at today's feast
+	Booths []Booth           // the stands of today's market
+	stroll map[string][]data.Stop
 
 	Herd   []*Animal
 	Ride   *Animal // the horse under the player
@@ -488,11 +499,14 @@ func (w *World) today(p *data.Person) []data.Stop {
 	if l := w.builders(p.ID); l != nil && w.S.Weekday() != 2 {
 		best = lay(best, l, p.Home)
 	}
-	if l := w.outing(p); l != nil {
-		if best == nil { // a stranger comes for the feast and goes away after it
+	for _, l := range [2][]data.Stop{w.trading(p), w.outing(p)} { // the market first, then a feast somewhere else
+		if l == nil {
+			continue
+		}
+		if best == nil { // a stranger comes for the day and goes away after it
 			road := data.Stop{Map: l[0].Map, Spot: w.road(l[0].Map)}
 			best = []data.Stop{road}
-			l[1].Map, l[1].Spot = road.Map, road.Spot
+			l[len(l)-1].Map, l[len(l)-1].Spot = road.Map, road.Spot
 		}
 		best = lay(best, l, p.Home)
 	}

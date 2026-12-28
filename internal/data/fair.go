@@ -81,52 +81,57 @@ func (d *DB) fairs() error {
 		return err
 	}
 	for _, file := range files {
-		b, err := fs.ReadFile(d.FS, file)
-		if err != nil {
-			return err
-		}
 		read := map[string]func(*block) error{"khach": d.readVisitor, "truc_trac": d.readMishap, "du_am": d.readEcho}[strings.TrimSuffix(path.Base(file), ".txt")]
 		if read == nil {
 			read = d.readTheme // de.txt, roi.txt, hat.txt
 		}
-		var q *block
-		finish := func() error {
-			if q == nil {
-				return nil
-			}
-			if err := read(q); err != nil {
-				return fmt.Errorf("%s:%d: %w", path.Base(file), q.at, err)
-			}
-			return nil
-		}
-		for n, l := range strings.Split(string(b), "\n") {
-			if l = strings.TrimSpace(l); l == "" || l[0] == '#' {
-				continue
-			}
-			if l[0] == '@' {
-				if err := finish(); err != nil {
-					return err
-				}
-				h := strings.Split(l[1:], "|")
-				for i := range h {
-					h[i] = strings.TrimSpace(h[i])
-				}
-				for len(h) < 4 {
-					h = append(h, "")
-				}
-				q = &block{at: n + 1, head: h}
-				continue
-			}
-			if q == nil {
-				return fmt.Errorf("%s:%d: nothing has begun yet", path.Base(file), n+1)
-			}
-			q.l = append(q.l, l)
-		}
-		if err := finish(); err != nil {
+		if err := d.blocks(file, read); err != nil {
 			return err
 		}
 	}
-	return nil
+	return d.bazaar()
+}
+
+// blocks reads a file of head lines, "@one | two | three", each with lines under it.
+func (d *DB) blocks(file string, read func(*block) error) error {
+	b, err := fs.ReadFile(d.FS, file)
+	if err != nil {
+		return err
+	}
+	var q *block
+	finish := func() error {
+		if q == nil {
+			return nil
+		}
+		if err := read(q); err != nil {
+			return fmt.Errorf("%s:%d: %w", file, q.at, err)
+		}
+		return nil
+	}
+	for n, l := range strings.Split(string(b), "\n") {
+		if l = strings.TrimSpace(l); l == "" || l[0] == '#' {
+			continue
+		}
+		if l[0] == '@' {
+			if err := finish(); err != nil {
+				return err
+			}
+			h := strings.Split(l[1:], "|")
+			for i := range h {
+				h[i] = strings.TrimSpace(h[i])
+			}
+			for len(h) < 4 {
+				h = append(h, "")
+			}
+			q = &block{at: n + 1, head: h}
+			continue
+		}
+		if q == nil {
+			return fmt.Errorf("%s:%d: nothing has begun yet", file, n+1)
+		}
+		q.l = append(q.l, l)
+	}
+	return finish()
 }
 
 // block is a head line and what stands under it.

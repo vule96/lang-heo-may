@@ -223,8 +223,8 @@ func (s *State) Fits(words ...string) bool {
 				what, _, _ := strings.Cut(e.ID, ".")
 				return (e.ID == id || what == id) && s.Day-e.Day >= m && s.Day-e.Day <= m+7
 			})
-		case "moi_xong": // a public work of the last days
-			yes = s.Recent("lang:"+arg, 5)
+		case "moi_xong": // a public work of the last weeks: the feast may have to wait for another one to be over
+			yes = s.Recent("lang:"+arg, apart+6)
 		case "co_vo":
 			yes = s.Wife != nil
 		case "vo_la":
@@ -420,7 +420,7 @@ var deeds = map[string]func(s *State, r *rand.Rand, a args) string{
 		return ""
 	},
 	"gop": func(s *State, r *rand.Rand, a args) string { // somebody pays towards what the village is building
-		for _, p := range s.db.Publics {
+		for _, p := range s.Works() {
 			s.Money += a.n(0)
 			if n := s.Donate(p, "tien", a.n(0)); n > 0 {
 				s.Money -= a.n(0) - n

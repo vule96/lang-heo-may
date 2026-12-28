@@ -42,6 +42,8 @@ func siteOf(job string) site {
 		return site{"xom_nghe", []Thing{{"dong_go", 846, 540, false}, {"ngua_go", 838, 624, false}}, [2]Spot{{892, 566, Right}, {892, 600, Right}}}
 	case "dinh":
 		return site{"lang_giua", []Thing{{"nen_mong", 489, 144, true}, {"dong_go", 420, 176, false}, {"ngua_go", 600, 178, false}}, [2]Spot{{514, 214, Up}, {560, 214, Up}}}
+	case "cho":
+		return site{"lang_giua", []Thing{{"dong_go", 1052, 528, false}, {"ngua_go", 906, 530, false}}, [2]Spot{{1030, 552, Right}, {934, 552, Left}}}
 	case "ben":
 		return site{"ben_thuyen", []Thing{{"dong_go", 560, 566, false}}, [2]Spot{{640, 643, Right}, {664, 643, Right}}}
 	case "nghi_nui":

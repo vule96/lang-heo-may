@@ -320,10 +320,4 @@ cham | cuoi | 700 lang_giua:ho_sen2, 930 nha_det:quay, 1200 quan_ba_noi:ban6, 13
 cham | cuoi mua | 930 nha_det:quay, 1200 nha_det:det1, 1900 quan_ba_noi:gac, 2130 quan_ba_noi:trong
 hoa_si | cuoi | 830 quan_ba_noi:gac, 930 lang_giua:ho_sen2, 1300 quan_ba_noi:ban5, 1430 lang_giua:cho_choi2, 1710 rung:bo_suoi, 1930 quan_ba_noi:ve, 2130 quan_ba_noi:trong
 
-# ---- Chợ phiên sáng thứ Bảy: người bán đứng sau sạp, người mua lượn quanh.
-co_que | + t7 -mua | 700 lang_giua:sap1, 1200 -
-co_sim | + t7 -mua | 700 lang_giua:sap2, 1200 -
-cua | + t7 -mua | 700 lang_giua:sap3, 1200 -
-ba_gung co_lim | + t7 -mua | 830 lang_giua:san1, 1010 -
-chi_tam ba_to | + t7 -mua | 900 lang_giua:san5, 1040 -
-ong_dau ba_phan | + t7 -mua | 930 lang_giua:san8, 1100 -
+# ---- Chợ phiên: ai có sạp, ai đi xem hàng thì internal/world/bazaar.go tự xếp theo từng phiên.

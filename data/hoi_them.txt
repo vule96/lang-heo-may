@@ -1,6 +1,6 @@
 # Hội không có trong lịch: làng vừa làm xong một việc lớn, hoặc vừa qua một chuyện khó, thì bốn ngày sau rủ nhau mở hội.
 # Mỗi hội chỉ có một lần. Viết như data/le_hoi.txt, cột thứ hai là điều kiện (như data/bat_ngo/troi_dat.txt) thay cho ngày;
-# moi_xong:cau là công trình ấy mới xong trong năm ngày; cach:sinh_doi:26 là chuyện ấy xảy ra từ 26 ngày trước, muộn lắm là 33.
+# moi_xong:cau là công trình ấy mới xong trong vòng một tháng; cach:sinh_doi:26 là chuyện ấy xảy ra từ 26 ngày trước, muộn lắm là 33.
 
 @hoi_cau | moi_xong:cau | Hội thông cầu | u/i_noi | bai_dau | 497 443 | 900-1500 | ba_dau | qua |
 dung vong 3 11
@@ -209,3 +209,34 @@ loi nhep: Em với thằng Ri cũng sinh đôi nè! Mà không ai làm đầy th
 loi tre: Cho em ôm một con! Con còn lại thằng kia ôm! Đủ luôn!
 loi lon: Tới dự đầy tháng bê mà cũng phải mặc áo đẹp. Bà Sữa đứng ngoài cổng bà xét.
 loi gia: Ngày trước nhà nào có bê sinh đôi là cả xóm sang xin vía. Tôi sang xin đây.
+
+@hoi_cho | moi_xong:cho | Hội mở chợ | v/trong_cai | lang_giua | 1025 676 | 900-1500 | ba_dong | do | bo=gia
+dung vong 4.4 13
+cho ba_dong 0,-1 xuong
+cho ong_thuan -2,-1 xuong
+cho ong_hao 2,-1 xuong
+bay day_den 0,-1.6
+giai 1 tien:3000 khan_len:1
+giai 2 tien:1200
+giai 3 mach_nha:2
+gio 45
+tin: Bãi chợ mới xong! Làng mở hội mừng chợ, từ chín giờ sáng ở bãi chợ bên kia đường. Bà Đong đố giá, ai đoán trúng nhiều thì thắng.
+mo: ~cuoi Hồi nhỏ bà theo má đi chợ ở đúng chỗ này. Má bà bán trầu, chỗ cái lều thứ ba kia. Bà ngồi dưới gầm sạp, ăn vụng hết hai xâu cau.
+mo: ~vui Chợ mở thì phải thử coi ai biết giá! Đi chợ mà không biết giá thì khác gì đi chùa mà quên khấn!
+moi: Bà đố giá năm món, con đoán không? Đoán giá bỏ thùng thôi, đừng đoán giá ông Hào bán.
+luat: Nghe tên món, chọn đúng giá thùng gửi trả. Trúng cả năm câu là về nhất.
+nhat: ~ngac Trúng hết trơn! Con mà mở tiệm là bà dẹp tiệm! … Bà nói chơi thôi nha con.
+nhi: Khá! Con đi chợ là không ai gạt được. Còn bà thì vẫn gạt được chút chút.
+thua: Con đoán kiểu đó thì tới tiệm bà nhiều nhiều vô! Bà thích khách như con lắm!
+roi: Tan hội bà còn ngồi lại đây chút nữa. Chỗ cái lều thứ ba đó, giờ vẫn còn thoảng mùi trầu.
+loi ong_thuan: Cái cổng này ông vẽ kiểu. Vẽ trên lá chuối. Thợ làm giống y, có cả chỗ lá rách.
+loi ong_hao: ~ngai Ông góp cho chợ một cái… lời khuyên. Lời khuyên cũng là góp. Bà Hòa ghi vào sổ rồi.
+loi kien: Tám cái lều, tám cái cân bằng tuyệt đối. Cái thứ chín thì hơi lệch. … Không có cái thứ chín. Tôi mệt quá nên đếm nhầm.
+loi co_lim: Cái bảng cô sơn đỏ rồi, chữ thì chưa. Ông Thuận bảo chợ chưa có tên. Cô để sẵn sáu màu sơn, chờ.
+loi cua: ~cuoi Em được chỗ ở góc! Góc là chỗ xịn nhất! Cá mà nhảy thì chỉ có hai đường để chạy thôi!
+loi co_sim: Chỗ mới có mái, mưa khỏi ướt mứt. Mà mưa thì đâu có chợ. Thôi, có mái nhìn nó sang.
+loi mo_: Bãi này rao vang lắm em! Chị rao một tiếng, nó dội lại ba tiếng! Đỡ tốn hơi hai phần ba!
+loi chu_xoan: Đo hai lần, cưa một lần, dựng một lần. Bà nhà chú hỏi sao lều nào cũng cao bằng nhau. Chú nói: tại chú lùn, với tới đâu làm tới đó.
+loi tre: Tám cái lều là tám chỗ trốn! Tụi em chơi trốn tìm từ sáng, thằng kia trốn kỹ quá giờ kiếm không ra!
+loi lon: Chợ rộng rồi thì đi chợ mỏi chân hơn. Mà mỏi chân kiểu này ai cũng cười.
+loi gia: Cái bãi này hồi xưa đông lắm. Rồi thưa. Rồi hết. Tôi sống đủ lâu để thấy nó đông lại, vậy là lời rồi.

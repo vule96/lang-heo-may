@@ -435,3 +435,63 @@ uoc.khoe: Thuốc bà đưa uống hết chưa? Chưa hết thì đừng có ư�
 
 @ba_voi
 uoc.khach ~cuoi: Bữa mùng một bà về rồi còn quay lại lấy dép. Lấy xong ngồi thêm tiếng nữa. Nhà cháu ngồi mát.
+
+# ---------------------------------------------------------------- Khách quen của chợ phiên (data/cho/khach_quen.txt), thư ở sạp chú Trạm
+
+@ba_voi
+khach_quen.ba_chat ~ngai: Ông Chắt với bà Chắt ngồi ngay ghế cạnh hàng nước của bà. Bà bưng ra hai chén trà. Ông ấy bảo: “Một chén thôi, chúng tôi uống chung.”
+khach_quen.co_nhai ~cuoi: Bà nắm tay người ta khóc một buổi sáng! Hóa ra là con dê! Mà thôi, khóc rồi cũng nhẹ người.
+
+@ba_sua
+khach_quen.ba_chat: Ông nhà bà nghe chuyện quả trứng, sáng nay ông ấy bóc trứng, đẩy lòng đỏ sang bát bà. Bà ghét lòng đỏ bốn chục năm nay. Bà ăn hết.
+
+@co_vung
+khach_quen.ong_chuan ~cuoi: Quán cô giờ chuyên mua khoai méo! Gọt thì lâu, mà khách bảo miếng nào cũng khác miếng nào, ăn không chán!
+
+@thay_nghien
+khach_quen.ong_chuan: Hai mươi năm chấm người ta, tới lúc chấm lại chính mình. Thầy cũng vậy, mà thầy chấm chậm hơn ông ấy.
+
+@co_hong
+khach_quen.chi_thoang ~vui: Chị Thoảng đứng trước cửa lò rèn, ngửi. Cô hỏi ngửi gì. Chị ấy bảo: “Mồ hôi ông nhà chị. Thơm lắm.” Thơm cái gì mà thơm.
+
+@bac_nho
+khach_quen.chi_thoang ~cuoi: Chị cháo bên Nồm ghé vườn bác, ngửi từng quả. Quả nào chín tới, chị ấy chỉ trúng phóc! Bác tính thuê luôn đấy!
+
+@man
+khach_quen.tra_: Cậu nhóc Trả ghé tiệm bà em, mua đúng giá, không nói tiếng nào. Bà em sợ quá, tưởng tiền giả, đếm lại ba lần.
+
+@ong_hao
+khach_quen.tra_ ~ngai: Thằng nhỏ mặc cả bên Nồm ấy. Ông với nó cãi nhau một buổi về giá một cái chổi. Lâu lắm rồi ông mới gặp người hiểu ông.
+
+@ong_dau
+khach_quen.xe_phao: Ván cờ ngoài chợ ông coi từ đầu tới cuối. Hai lão đánh dở lắm. Hai mươi năm không ai đánh cùng mà. Mà ông coi, ông không nhắc nước nào.
+
+@ong_nghe
+khach_quen.xe_phao: Giận nhau… hai mươi năm. Ông làm gì cũng chậm… mà giận thì ông không để lâu vậy đâu.
+
+@mo_
+khach_quen.co_nhai ~cuoi: Tin mới tin mới! Người mua hoa trắng không có ai mất hết! Con dê khỏe lắm! Nó vừa ăn mất cái dùi mõ của chị!
+
+@chu_noi
+khach_quen.ong_vi: Ông Vị ăn hết thực đơn quán chú từ hồi xuân, món nào cũng gật mà không phải. Ra là nằm ở sạp của cháu! Chú không ghen. Chú hơi ghen.
+
+@ba_bup
+khach_quen.ong_vi ~ngai: Miếng cháy đáy nồi, má nào cũng để dành cho con. Má bà cũng vậy. Bà tưởng có mình bà được ăn miếng ngon nhất.
+
+@nep
+khach_quen.khuy ~buon: Con bé Khuy đổi cái khuy áo tới được chỗ má nó hả anh? Em khóc từ sáng tới giờ. Em khóc vô tô phở của khách luôn.
+
+@chu_tram
+khach_quen.khuy: Con bé ấy ghé bưu trạm hỏi: gửi một người đi thì bao nhiêu tem. Chú tra mãi không có quy định. Giờ thì không cần nữa rồi.
+thu_cu.10: Lá thư ở Cù Lao Gió, cháu cất kỹ chưa? Bến lớn rồi thì ghe ngoài ấy thế nào cũng ghé. Thư chậm mười năm, mà chậm cũng là tới.
+thu_cu.14 ~vui: Sáng nay chú đóng dấu lệch ba lá liền. Con gái chú sắp về. Quy định thì không cho lệch, mà hôm nay chú cho.
+
+@ba_dong
+khach_quen.ong_khuya ~ngai: Sáng nay bà ra sớm, thấy cái ghế ông Lành hay ngồi ngoài sân đình ướt sương hết trơn. Mà chỗ ngồi thì khô queo. Bà để nguyên, bà không lau.
+
+@ba_gung
+khach_quen.ong_khuya: Cháu ra đó rồi phải không. Khỏi kể. Nhìn mặt là bà biết. Người ta về coi ruộng một chút thôi, có hại ai đâu.
+
+@phi
+khach_quen.khuy: Tôi đưa thư mười năm, đường nào cũng thuộc. Vậy mà chưa bao giờ nghĩ có đứa đi được tới nơi bằng một cái khuy.
+

@@ -35,7 +35,7 @@ func (w *World) raiseTown() {
 	s := w.S
 	for _, id := range []string{"lang_giua", "nui", "ben_thuyen", "doi_che", "xom_nghe", "xom_tren"} {
 		m := w.Maps[id]
-		m.Stalls, m.Decks, m.Doors = nil, nil, m.Doors[:len(m.Map.Doors)]
+		m.Stalls, m.Decks, m.Doors, m.Clear = nil, nil, m.Doors[:len(m.Map.Doors)], nil
 	}
 	w.stalls()
 	for _, l := range lots {
@@ -70,6 +70,10 @@ func (w *World) raiseTown() {
 	sign("xom_nghe", "cau", 872, 612)
 	sign("lang_giua", "dinh", 556, 178)
 	sign("ben_thuyen", "ben", 664, 612)
+	if s.Seen("cho_chat") {
+		sign("lang_giua", "cho", 1016, 522)
+	}
+	w.Maps["lang_giua"].Places["bai_cho"] = Spot{1024, 532, Down}
 	if s.Stands("ben") {
 		w.Maps["ben_thuyen"].Stalls = append(w.Maps["ben_thuyen"].Stalls, Stall{Thing: Thing{"thuyen_do", 704, 604, false}})
 	}
@@ -105,15 +109,6 @@ func (w *World) scaffold(q site) {
 	m.Places["xay1"], m.Places["xay2"] = q.at[0], q.at[1]
 }
 
-// The market morning of the player: Saturdays from seven to noon.
-const MarketFrom, MarketTo = 7 * 60, 12 * 60
-
-// Market tells whether today is a market day: a feast in the square leaves no room for it.
-func (w *World) Market() bool {
-	f := w.S.Feast()
-	return w.S.Weekday() == 5 && !w.S.Storm() && !w.S.Wet() && (f == nil || f.Map != "lang_giua")
-}
-
 // stalls puts up what stands in the square today only.
 func (w *World) stalls() {
 	m := w.Maps["lang_giua"]
@@ -122,13 +117,7 @@ func (w *World) stalls() {
 		x, y := int(s.X)-46, int(s.Y)+4
 		m.Stalls = append(m.Stalls, Stall{Thing{"sap_vai", x - 29, y - 54, false}, Box{x - 28, y - 14, 56, 14}})
 	}
-	if w.Market() { // three stands of the neighbours, and an empty one for whoever has something to sell
-		s := m.Places["sap_minh"]
-		for i, name := range [4]string{"sap_rau", "sap_banh", "sap_trong", "sap_ca"} {
-			x, y := int(s.X)-136+i*68, int(s.Y)+9
-			m.Stalls = append(m.Stalls, Stall{Thing{name, x - 29, y - 54, false}, Box{x - 28, y - 7, 56, 7}})
-		}
-	}
+	w.bazaar(m)
 }
 
 // Real turns the name of the player's house or barn in a door or a timetable into the one that stands there by now.
