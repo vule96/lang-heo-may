@@ -460,6 +460,9 @@ func (b *Bot) Greet(id string) bool {
 		return false
 	}
 	b.Press(scene.BOk)
+	if b.G.Look().Screen == "play" { // he has just walked on
+		return false
+	}
 	b.Hush(func(p []string) int {
 		if len(p) == 3 {
 			return 1
