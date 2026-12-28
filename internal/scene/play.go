@@ -93,7 +93,7 @@ func (p *play) Update(g *Game) {
 			return
 		}
 	}
-	if p.rod == nil && p.hold == 0 && p.act == 0 && p.disc == nil && (g.festive() || g.hitch() || g.midnight() || g.marketday() || g.rumour()) { // not while he fights a fish
+	if p.rod == nil && p.hold == 0 && p.act == 0 && p.disc == nil && (g.festive() || g.hitch() || g.midnight() || g.marketday() || g.carrying() || g.rumour()) { // not while he fights a fish
 		return
 	}
 	g.merry()
@@ -1038,7 +1038,14 @@ func (p *play) Draw(g *Game) {
 		c.Pose = b.pose
 	}
 	c.Off = [2]int{b.dx, b.dy}
+	late := me.Map == "lang_giua" && g.S.Late()
+	if late {
+		c.Folk = append(c.Folk, g.shades()...)
+	}
 	g.village(c)
+	if late {
+		g.wisps()
+	}
 	g.aura(b, int(me.X-g.cam[0]), int(me.Y-g.cam[1]), still)
 	if g.worn() == spent {
 		g.gloom(.3 + .1*math.Sin(float64(g.T)/14))

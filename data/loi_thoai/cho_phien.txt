@@ -51,6 +51,13 @@
 0: Họa vẽ mình lúc còn nhỏ. Cậu ấy chưa thấy mình lúc nhỏ bao giờ. Vậy mà giống.
 0: Bức vẽ để trắng gần hết, chỉ có cái nón ở góc. “Cậu vừa đứng dậy,” Họa nói. “Tôi vẽ chỗ cậu vừa ngồi.”
 
+# Đêm chợ khuya: ai còn thức ngoài đường thì nghe (gan), ai sắp đi ngủ thì nghe xa xa (xa).
+@*ganh_gan
+0: Có tiếng đòn gánh kẽo kẹt đi qua ngoài ngõ. Một người. Rồi thêm một người nữa. Không ai nói câu nào. Họ đi về phía chợ.
+
+@*ganh_xa
+0: Gió đưa về tiếng đòn gánh kẽo kẹt, còn xa lắm, phía ngoài chợ. Chắc phải gần nửa đêm mới tới nơi.
+
 @*cho_ma_ke
 0: Người ta đi không nghe tiếng chân. Đồng tiền đặt xuống lạnh như nước giếng.
 0: Không ai trả giá. Không ai nói cười. Chỉ có tiếng đòn gánh kẽo kẹt, đi mãi mà không xa hơn.

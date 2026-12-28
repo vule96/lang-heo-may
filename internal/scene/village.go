@@ -245,7 +245,7 @@ func (g *Game) village(c cast) {
 			}
 			s, fl := g.A.Folk(g.A.Row(p.P), p.Dir, f)
 			body := uint32(255)
-			if a := ghosts[p.P.ID]; a > 0 {
+			if a, ok := g.sheer(p); ok {
 				body = a
 			} else {
 				shadow(int(at.X), int(at.Y), map[bool]int{true: 6, false: 8}[small], 2)
@@ -333,8 +333,8 @@ func (g *Game) village(c cast) {
 				}
 			}
 			for _, p := range c.Folk {
-				if ghosts[p.P.ID] > 0 {
-					l.add(v, int(p.X)-cx, int(p.Y)-20-cy, 36, pw*.8)
+				if a, ok := g.sheer(p); ok {
+					l.add(v, int(p.X)-cx, int(p.Y)-20-cy, 36, pw*.8*min(1, float64(a)/170))
 				}
 			}
 			if c.Me != nil {
@@ -368,7 +368,17 @@ var glow = map[string][2]int{"day_den": {74, 20}, "den_sao": {42, 16}, "mam_co":
 	"thuyen_ma": {96, 60}, "cao_trang": {30, 14}, "cao_bay": {30, 10}, "da_troi": {40, 22}}
 
 // ghosts cast no shadow, shine a little, and one can see through some of them.
-var ghosts = map[string]uint32{"co_trang": 255, "ma_lai": 170}
+var ghosts = map[string]uint32{"co_trang": 255, "ma_lai": 170, "nguoi_khuya": 170, "ong_khuya": 225}
+
+// sheer is how much of a ghost there is to be seen. Those between the late stands thin out before one gets there.
+func (g *Game) sheer(p *world.Actor) (uint32, bool) {
+	a, ok := ghosts[p.P.ID]
+	if ok && p.Goal.Spot == "suong" {
+		d := math.Hypot(p.X-g.W.Me.X, p.Y-g.W.Me.Y)
+		a = uint32(float64(a) * max(0, min(1, (d-34)/60)))
+	}
+	return a, ok
+}
 
 // gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.
 func gone(n string) bool {

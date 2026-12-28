@@ -80,7 +80,11 @@ func init() {
 	spots["nong_trai"] = append(spots["nong_trai"], ring("chuong_ga"), ring("chuong_bo"), atGate)
 	home := []act{
 		{"giuong", 22, say("Đi ngủ"), func(g *Game, _ *play) {
-			g.Ask(nil, "", "Ngủ tới sáng mai chứ?", []string{"Ngủ thôi", "Chưa buồn ngủ"}, func(i int) {
+			ask := "Ngủ tới sáng mai chứ?"
+			if g.S.Tonight() && g.S.Clock() >= 18*60 {
+				ask = g.pickText("*ganh_xa") + " " + ask
+			}
+			g.Ask(nil, "", ask, []string{"Ngủ thôi", "Chưa buồn ngủ"}, func(i int) {
 				if i == 0 {
 					g.Push(newSleep(g))
 				}

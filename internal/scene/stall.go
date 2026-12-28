@@ -78,7 +78,7 @@ func newStall(g *Game) *stall {
 	}
 	n := int(q.air.Knob("khach", sim.MarketBase)) + b2i(s.Widened())
 	if q.air.Knob("khuya", 0) > 0 {
-		for range n - 1 {
+		for range max(1, min(n-1, (to-10-s.Clock())/15-1)) { // the last one has to come before the night is over
 			q.who = append(q.who, caller{p: g.DB.People["nguoi_khuya"]})
 		}
 		q.who = append(q.who, caller{p: g.DB.People["ong_khuya"], tale: g.DB.Regular("ong_khuya")})
@@ -113,7 +113,7 @@ func (g *Game) market() {
 	from, to := s.MarketHours()
 	late := s.Late()
 	switch m := s.Clock(); {
-	case s.Count["cho_ngay"] == s.Day+1 && !late || s.Count["cho_dem_ngay"] == s.Day+1:
+	case s.Count["cho_ngay"] == s.Day+1 && !late:
 		g.Tell("Hàng dọn rồi. Thứ Bảy tuần sau lại có chợ.", nil)
 	case m < from || m >= to-30:
 		g.Tell(fmt.Sprintf("Chợ họp từ %s tới %s.", hour(from), hour(to)), nil)
@@ -556,13 +556,16 @@ func (q *stall) Draw(g *Game) {
 		me.Dir = world.Right
 	}
 	c := cast{Map: "lang_giua", X: post.X - 15, Y: post.Y - 2, Folk: g.W.Here("lang_giua"), Me: &me, Clock: -1}
+	if q.air.Knob("khuya", 0) > 0 {
+		c.Folk = append(c.Folk, g.shades()...)
+	}
 	for _, st := range q.shown {
 		if g.S.Has(st.ID) > 0 && len(c.Wares) < 4 && !slices.Contains(c.Wares, st.ID) {
 			c.Wares = append(c.Wares, st.ID)
 		}
 	}
 	if q.buyer != nil {
-		c.Folk = append(slices.DeleteFunc(slices.Clone(c.Folk), func(a *world.Actor) bool { return a.P == q.buyer.P }), q.buyer)
+		c.Folk = append(slices.DeleteFunc(slices.Clone(c.Folk), func(a *world.Actor) bool { return a.P == q.buyer.P && a.Goal.Spot != "suong" }), q.buyer)
 		if q.buyer.BubT > 0 {
 			q.buyer.BubT--
 		}
@@ -570,6 +573,9 @@ func (q *stall) Draw(g *Game) {
 	g.village(c)
 	if q.air.Knob("suong", 0) > 0 {
 		g.View.Shade(0, 0, g.View.W, g.View.H, gfx.RGB(0xf0f4f8), 168)
+	}
+	if q.air.Knob("khuya", 0) > 0 {
+		g.wisps()
 	}
 	p := &g.P
 	p.Plate(6, 6, 196, 40, plateRim, fill, plateDk)

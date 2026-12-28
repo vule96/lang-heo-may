@@ -6,6 +6,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"math"
 	"math/rand/v2"
 	"slices"
 	"strings"
@@ -403,9 +404,52 @@ func (g *Game) shareOut(a *data.Air, then func()) {
 	then()
 }
 
+// ---- the market nobody has announced
+
+// carrying: whoever is still out of doors that night hears them go by.
+func (g *Game) carrying() bool {
+	s := g.S
+	if s.Clock() < sim.NightFrom-40 || !s.Tonight() || s.Count["nghe_ganh"] == s.Day+1 || !g.W.Maps[g.W.Me.Map].Outdoor || g.W.Me.Map == "lang_giua" {
+		return false
+	}
+	s.Count["nghe_ganh"] = s.Day + 1
+	g.Tell(g.pickText("*ganh_gan"), nil)
+	return true
+}
+
+// shades are the people one sees between the stands at that hour, till one comes nearer.
+func (g *Game) shades() (l []*world.Actor) {
+	p := g.DB.People["nguoi_khuya"]
+	m := g.W.Maps["lang_giua"]
+	for i, b := range g.W.Booths {
+		if b.Spot == "sap_minh" || b.Mat {
+			continue
+		}
+		for k, q := range [2]world.Spot{b.At, {X: float64(b.X + 12 - i%3*12), Y: float64(b.Y) + 17, Dir: world.Up}} {
+			if (k == 0 || i%2 == 0) && m.Free(q.X, q.Y) {
+				a := &world.Actor{P: p, Body: world.Body{Map: "lang_giua", X: q.X, Y: q.Y, Dir: q.Dir}}
+				a.Goal.Spot = "suong"
+				l = append(l, a)
+			}
+		}
+	}
+	return l
+}
+
+// wisps is the mist that comes with them.
+func (g *Game) wisps() {
+	v := g.View
+	v.Shade(0, 0, v.W, v.H, gfx.RGB(0xb8c8ec), 26)
+	for i := range 9 {
+		t := float64(g.T)/260 + float64(i)*2.3
+		x, y := (i*97+g.T/(5+i%3))%(v.W+240)-120, v.H*(i+1)/10+int(6*math.Sin(t))
+		v.Oval(x, y, 70+i%4*16, 7+i%3*3, gfx.RGB(0xdce6fa), 20)
+	}
+}
+
 // midnightOver: they are gone from one moment to the next.
 func (g *Game) midnightOver(sold int) {
-	g.Tell("Quay đi cất cái đòn gánh, quay lại thì sân vắng hoe. Không sạp, không người. Chỉ có sương.", func() {
+	g.Tell("Quay đi cất cái đòn gánh, quay lại thì chợ vắng hoe. Không hàng, không người. Chỉ có sương.", func() {
 		if sold > 0 {
 			g.S.Morn = append(g.S.Morn, "la_kho")
 			g.S.Count["la_kho_sang"] = g.S.Day + 1
@@ -578,7 +622,8 @@ func (g *Game) boothFX(m *world.Map, cx, cy int, own []string, add func(int, fun
 			}
 		})
 	}
-	if t := g.DB.Trade(s.Sign); t != nil && s.Widened() {
+	behind := g.W.Me.Map == m.ID && math.Abs(g.W.Me.X-world.Gate.X) < 52 && g.W.Me.Y < world.Gate.Y-4 && g.W.Me.Y > world.Gate.Y-82 // one looks through the board
+	if t := g.DB.Trade(s.Sign); t != nil && s.Widened() && !behind {
 		x, y := int(world.Gate.X)-cx, int(world.Gate.Y)-92-cy
 		add(int(world.Gate.Y)+1, func() {
 			g.View.Text(g.A.F, t.Market, x, y+41, gfx.Style{Col: gfx.RGB(0xffe9a8), Shadow: gfx.RGB(0x5a2420), Al: gfx.Center})

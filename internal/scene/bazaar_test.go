@@ -333,3 +333,42 @@ func TestMarketWords(t *testing.T) {
 		check("thu "+q.No, g.DB.People["chu_tram"], data.Line{Text: q.Word})
 	}
 }
+
+// The market nobody has announced can be heard of, is there for whoever stays up, and comes back when he has slept through it.
+func TestLateMarket(t *testing.T) {
+	g := load(t)
+	for _, wide := range []bool{false, true} {
+		marketplace(g, wide, "cho_khuya", nil, nil, nil)
+		s := g.S
+		s.Min = 21 * 60
+		if s.Late() || !s.Tonight() || s.Air() != nil {
+			t.Fatal("it is there too early")
+		}
+		g.W.Me.Map = "nong_trai"
+		g.W.Me.X, g.W.Me.Y = 400, 300
+		s.Min = 22*60 + 10
+		g.Update(Input{})
+		if g.Look().Screen != "play" {
+			t.Fatal("heard too early", g.Look())
+		}
+		s.Min = 22*60 + 30
+		g.Update(Input{})
+		if g.Look().Screen != "talk" || !through(g) {
+			t.Fatal("nothing heard")
+		}
+		for _, at := range []int{23*60 + 1, 24*60 + 40, 25*60 + 10} { // early, late, nearly too late: the last customer always comes
+			q := g.W.Maps["lang_giua"].Places["sap_minh"]
+			g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", q.X, q.Y+14
+			s.Min, s.Count["cho_dem_ngay"], s.Count["quen_xong:ong_khuya"], s.Count["khach_quen:ong_khuya"], s.Bazaar.Done = float64(at), 0, 0, 0, nil
+			s.Add("cu_cai", 6, 0)
+			if !s.Late() || len(g.shades()) < 3 {
+				t.Fatal("nobody there")
+			}
+			g.Draw()
+			sellAll(t, g, func([]string) int { return 0 })
+			if s.Count["quen_xong:ong_khuya"] == 0 || s.Late() || s.Clock() > sim.NightTo+15 {
+				t.Errorf("wide %v, from %d: over at %d, %v", wide, at, s.Clock(), s.Late())
+			}
+		}
+	}
+}

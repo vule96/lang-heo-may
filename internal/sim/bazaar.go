@@ -68,10 +68,15 @@ func (s *State) MarketHours() (from, to int) {
 	return 7 * 60, 12 * 60
 }
 
-// Late tells whether the market nobody has announced is going on in the square.
-func (s *State) Late() bool {
-	return s.Bazaar != nil && s.Bazaar.Day == s.Day && s.Air().Knob("khuya", 0) > 0 && s.Clock() < NightTo && !s.Storm()
+// Tonight tells whether the market nobody has announced will gather before the morning.
+func (s *State) Tonight() bool {
+	b := s.Bazaar
+	return b != nil && b.Day == s.Day && s.Clock() < NightTo && !s.Storm() && s.Count["cho_dem_ngay"] != s.Day+1 &&
+		slices.ContainsFunc(s.db.Airs, func(a *data.Air) bool { return a.ID == b.Air && a.Knob("khuya", 0) > 0 })
 }
+
+// Late tells whether it is going on: until he has sold there himself.
+func (s *State) Late() bool { return s.Tonight() && s.Clock() >= NightFrom }
 
 // Widened tells whether the village has built the market ground.
 func (s *State) Widened() bool { return s.Stands("cho") }
@@ -235,7 +240,8 @@ func (s *State) air(r *rand.Rand, day int) string {
 		case a.Weight >= 100: // those of the turn of the year are always held
 			s.Count["phien:"+a.ID] = day + 1
 			return a.ID
-		case last > 0 && (a.Knob("khuya", 0) > 0 || day-last < 60):
+		case a.Knob("khuya", 0) > 0 && (s.Count["quen_xong:ong_khuya"] > 0 || last > 0 && day-last < 100): // once, unless he has slept through it
+		case last > 0 && day-last < 60:
 		default:
 			w[i] = a.Weight * (1 + 3*b2i(last == 0))
 		}

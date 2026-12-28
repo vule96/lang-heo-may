@@ -174,7 +174,7 @@ tan: Mười giờ, người ta tắt từng ngọn đèn. Chợ tối tới đ�
 
 @cho_khuya | dong ngay:190 -tet | khuya khach=6 | 2
 ten: …
-ban ba_gung: Cuối tuần này trời đêm có sương muối. Đêm như vậy nghe tiếng đòn gánh ngoài sân đình thì thôi, đừng mở cửa. … Mà nếu là cháu thì mở cũng được.
+ban ba_gung: Cuối tuần này trời đêm có sương muối. Đêm như vậy nghe tiếng đòn gánh phía ngoài chợ thì thôi, đừng mở cửa. … Mà nếu là cháu thì mở cũng được.
 hoi: … {Mon} này… cũng của ruộng đó sao.
 hoi: Lâu lắm… mới thấy lại {mon}.
 hoi: Cho xin {mon}. Tiền… có đây.
