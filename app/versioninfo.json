@@ -1,0 +1,7 @@
+{
+  "FixedFileInfo": { "FileFlagsMask": "3f", "FileFlags": "00", "FileOS": "040004", "FileType": "01", "FileSubType": "00" },
+  "StringFileInfo": { "FileDescription": "Làng Heo May", "InternalName": "LangHeoMay", "OriginalFilename": "Lang Heo May.exe", "ProductName": "Làng Heo May", "LegalCopyright": "Vu Le" },
+  "VarFileInfo": { "Translation": { "LangID": "042A", "CharsetID": "04B0" } },
+  "IconPath": "../cmd/heomay/heomay.ico",
+  "ManifestPath": "app.manifest"
+}

@@ -10,6 +10,9 @@ import (
 	"math/rand/v2"
 )
 
+// Version of the game: shown on the first screen, and taken from here by app/build.sh and by the release workflow.
+const Version = "1.0.1"
+
 // title is the first screen: the farm in the season of the last save, the name of the village on a leaf.
 type title struct {
 	cur  int
@@ -247,7 +250,7 @@ func (t *title) Draw(g *Game) {
 			p.TC(s, 320, y+8+i*27, ink)
 			t.hits.add(X, y+i*27, w, 25, i)
 		}
-		p.Text(g.A.F, "bản 1.0", 634, 348, gfx.Style{Col: white, Shadow: dark, Al: gfx.Right})
+		p.Text(g.A.F, "bản "+Version, 634, 348, gfx.Style{Col: white, Shadow: dark, Al: gfx.Right})
 	case 1, 2:
 		p.Shade(0, 0, 640, 360, night, 90)
 		p.Board(20, 34, 600, 300)
