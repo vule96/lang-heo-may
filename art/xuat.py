@@ -308,15 +308,15 @@ def dan_net():
 
 
 def di():
-    """Everybody on foot: three directions, standing and two steps; then what they feel, and the player."""
+    """Everybody from three sides: standing, two steps, on a stool; then what they feel, and the player."""
     L = json.load(open("../data/dan_lang.json"))
     fw, fh = nguoi.FW, nguoi.FH
-    n = 9
+    n = 12
     cols = 4
     ai = [(p["id"], spec(p)) for p in L] + bien_dang(L, spec)
     im = np.zeros((((len(ai) + cols - 1) // cols) * fh, cols * n * fw, 4), np.uint8)
     for i, (_, s) in enumerate(ai):
-        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(3)]):
+        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in (0, 1, 2, 9)]):
             im[(i // cols) * fh : (i // cols + 1) * fh, ((i % cols) * n + j) * fw : ((i % cols) * n + j + 1) * fw] = (
                 nguoi.frame(s, d, f)
             )
@@ -324,7 +324,9 @@ def di():
     print("nguoi", im.shape, os.path.getsize(f"{OUT}/nguoi.png") // 1024, "KB")
     net(ai)
     toi()
-    json.dump(dict(w=fw, h=fh, cot=cols, ds=[i for i, _ in ai]), open(f"{OUT}/nguoi.json", "w"))
+    da = [int(nguoi.SKIN[s.get("skin", "sang")][0][1:], 16) for _, s in ai]
+    ngoi = [0 if s.get("hat") == "nam" else nguoi.dang(s)["L"] - nguoi.GHE for _, s in ai]  # how much lower a head is when they sit
+    json.dump(dict(w=fw, h=fh, cot=cols, ds=[i for i, _ in ai], da=da, ngoi=ngoi), open(f"{OUT}/nguoi.json", "w"))
 
 
 def dan():

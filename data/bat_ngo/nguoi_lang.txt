@@ -666,12 +666,12 @@ so ban_thao.rao Nhặt được bản thảo của Thư. Chị Mõ đọc to mư
 @ban_thao.tiep | | thu_vien 900-1700
 tin Trước cửa thư viện có một hàng người dài. Làng mình có bao giờ xếp hàng ở thư viện đâu?
 canh thu_vien khach
-ta khach+-0.4,2.4 len
+ta khach+1,2.4 len
 dat thu_ quay xuong
-dat co_vung khach+-0.4,0.4 len
-dat bac_nho khach+1.2,0.8 len
-dat chu_de khach+2.6,1.4 len
-dat ba_voi khach+3.8,2.2 len
+dat co_vung khach+0.7,0.4 len
+dat bac_nho khach+2.1,0.8 len
+dat chu_de khach+3.4,1.4 len
+dat ba_voi khach+4.6,2.2 len
 noi co_vung cuoi Trang bốn mươi tám đâu cô giáo?! Bà cụ để đèn trước hiên rồi sao nữa?!
 noi chu_de vui Tôi không hay đọc. Mà tôi muốn biết ông khách có quay lại không.
 noi thu_ ngai Cả nhà… Em chưa viết tới đó. … Để tối nay em viết.

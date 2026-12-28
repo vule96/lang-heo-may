@@ -182,7 +182,7 @@ func (q *flight) Draw(g *Game) {
 		f = 1
 	}
 	s := g.A.Twice(g.A.S(fmt.Sprintf("a/cho.%s.trai%d", q.b.Coat, f)))
-	X := 80 + int(dx*metre-cam) + 34*b2i(q.fly == 0)
+	X := 80 + int(max(52, dx*metre)-cam) // it waits a step before its master
 	p.Oval(X, 298, 22, 4, night, 60)
 	p.DrawEx(s, X-s.W/2, 300-s.H-int(up), true, 255)
 	d := g.A.Twice(g.A.S("p/dia_bay"))

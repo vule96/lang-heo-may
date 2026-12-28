@@ -339,7 +339,12 @@ func (b *Bot) Work(tx, ty int, id string) bool {
 	if !b.Hold(id) {
 		return false
 	}
-	if !b.Reach(tx, ty) {
+	there := b.Reach(tx, ty)
+	for i := 0; i < 4 && b.G.W.Someone(34) != nil && b.G.W.Me.Map == "nong_trai"; i++ { // a hired hand is busy at the very place
+		b.Wait(60)
+		there = b.Reach(tx, ty)
+	}
+	if !there {
 		if b.G.W.Me.Map == "nong_trai" && b.G.S.At(tx, ty).Crop != "" {
 			b.fail("cannot get to the crop at %d, %d", tx, ty)
 		}

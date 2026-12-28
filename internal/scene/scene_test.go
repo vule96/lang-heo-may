@@ -129,9 +129,30 @@ func TestWords(t *testing.T) {
 	fmt.Println(lines, "lines of talk")
 }
 
-// Every scene must come to its end with every answer, played through as well as skipped, and leave nobody on the stack.
+// unseen says where the speaker of a scene stands if he cannot be seen: beside the picture, behind the board or his portrait.
+func unseen(g *Game) string {
+	q, talks := g.Top().(*talk)
+	if !talks || q.who == nil || len(g.stack) < 2 {
+		return ""
+	}
+	c, ok := g.stack[len(g.stack)-2].(*cut)
+	if !ok || c.actor(q.who.ID) == nil {
+		return ""
+	}
+	c.cam = c.want
+	g.Draw()
+	a := c.actor(q.who.ID)
+	if x, y := g.board(a.X, a.Y-14); x < 8 || x < 150 && y > 76 || x > 632 || y < 20 || y > 262 {
+		return fmt.Sprintf("%s speaks unseen at %d, %d: %s", a.P.ID, x, y, q.pages[0][0])
+	}
+	return ""
+}
+
+// Every scene must come to its end with every answer, played through as well as skipped, show whoever speaks, and leave
+// nobody on the stack.
 func TestCutsEnd(t *testing.T) {
 	g := load(t)
+	g.Scale = 3 // a screen of 1920x1080
 	who := map[string]map[string]string{}
 	for _, q := range g.DB.Tales {
 		who[q.ID] = map[string]string{"em": q.Who, "re": q.Suitor}
@@ -167,7 +188,13 @@ func TestCutsEnd(t *testing.T) {
 			}
 			done := false
 			g.CutWith(name, v, func() { done = true })
+			var top Scene
 			for n := 0; !done && n < 30000; n++ {
+				if top != g.Top() && !skip {
+					if top = g.Top(); unseen(g) != "" {
+						t.Errorf("%s: %s", name, unseen(g))
+					}
+				}
 				in := Input{}
 				q := g.Look()
 				switch {

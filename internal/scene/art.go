@@ -34,6 +34,8 @@ type Art struct {
 		O   [][6]int // two for each row of the sheet, front and side: where it is, how large, and its place in the frame
 	}
 	rows map[string]int // people in wedding clothes and children stand below the villagers: name -> row
+	Skin []gfx.Color    // of each row
+	sink []int          // how much lower they are when they sit
 }
 
 func (a *Art) png(name string) (*gfx.Image, error) {
@@ -54,6 +56,8 @@ func LoadArt(f fs.FS) (*Art, error) {
 	var folk struct {
 		W, H, Cot int
 		DS        []string
+		DA        []uint32
+		Ngoi      []int
 	}
 	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places, "net": &a.net} {
 		b, err := fs.ReadFile(f, "assets/"+n+".json")
@@ -67,9 +71,10 @@ func LoadArt(f fs.FS) (*Art, error) {
 	for n, r := range at {
 		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
 	}
-	a.fw, a.fh, a.cols, a.rows = folk.W, folk.H, folk.Cot, map[string]int{}
+	a.fw, a.fh, a.cols, a.rows, a.sink = folk.W, folk.H, folk.Cot, map[string]int{}, folk.Ngoi
 	for i, n := range folk.DS {
 		a.rows[n] = i
+		a.Skin = append(a.Skin, gfx.RGB(folk.DA[i]))
 	}
 	b, err := fs.ReadFile(f, "assets/chu.txt")
 	if err != nil {
@@ -217,13 +222,15 @@ func stand(b *world.Body) int {
 // Row of a person in the sheet, in the clothes he wears now.
 func (a *Art) Row(p *data.Person) int { return a.rows[p.Face()] }
 
+const sitting = 3 // the frame of a villager on a stool
+
 // Folk is a villager's frame; flip mirrors it.
 func (a *Art) Folk(index int, d world.Dir, f int) (s gfx.Sprite, flip bool) {
 	row, col := int(d), 0
 	if d == world.Right {
 		row, flip = 2, true
 	}
-	col = index%a.cols*9 + row*3 + f
+	col = index%a.cols*12 + row*4 + f
 	return gfx.Sprite{Img: a.folk, X: col * a.fw, Y: index / a.cols * a.fh, W: a.fw, H: a.fh}, flip
 }
 
@@ -239,7 +246,13 @@ func (a *Art) Mien(v *gfx.Image, index int, d world.Dir, f int, net string, x, y
 	if flip {
 		X = x + a.fw - o[4] - o[2]
 	}
-	v.DrawEx(gfx.Sprite{Img: a.nets, X: o[0] + k*o[2], Y: o[1], W: o[2], H: o[3]}, X, y+o[5]-b2i(f > 0), flip, al) // the head rises with every step
+	y += o[5]
+	if f == sitting {
+		y += a.sink[index]
+	} else if f > 0 { // the head rises with every step
+		y--
+	}
+	v.DrawEx(gfx.Sprite{Img: a.nets, X: o[0] + k*o[2], Y: o[1], W: o[2], H: o[3]}, X, y, flip, al)
 }
 
 // Head is the head and shoulders of a villager's sprite, whatever his height: 26 wide, h tall.

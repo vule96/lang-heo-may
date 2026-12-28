@@ -242,7 +242,7 @@ func (w *World) crowded(a *Animal, p Pt) bool {
 
 func (w *World) drop(a *Animal) {
 	p, _ := w.somewhere(a)
-	a.X, a.Y, a.Dir, a.wait = p.X, p.Y, Dir(w.rng.IntN(4)), w.rng.IntN(200)
+	a.X, a.Y, a.Dir, a.wait = p.X, p.Y, w.turned(a), w.rng.IntN(200)
 	a.Pose = []int{Standing, Grazing, Lying}[w.rng.IntN(3)]
 }
 
@@ -340,8 +340,16 @@ func (a *Animal) toward(p Pt, sp float64) bool {
 	return false
 }
 
+// turned is a way to look for an animal that has nothing to look at.
+func (w *World) turned(a *Animal) Dir {
+	if a.Swim {
+		return Left + Dir(w.rng.IntN(2))
+	}
+	return Dir(w.rng.IntN(4))
+}
+
 func (a *Animal) face(dx, dy float64) {
-	if math.Abs(dx) > math.Abs(dy)*.8 {
+	if a.Swim || math.Abs(dx) > math.Abs(dy)*.8 { // half of a duck from behind looks like nothing on earth
 		a.Dir = Left
 		if dx > 0 {
 			a.Dir = Right
@@ -406,7 +414,9 @@ func (w *World) errand(a *Animal) {
 		if a.sent = false; a.inside {
 			w.settle(a)
 		} else {
-			a.Swim = a.K.ID == "vit"
+			if a.Swim = a.K.ID == "vit"; a.Swim {
+				a.Dir = w.turned(a)
+			}
 		}
 	}
 }
@@ -464,7 +474,7 @@ func (w *World) amble(a *Animal) {
 	case r < 80:
 		a.Pose, a.wait = Lying, 400+w.rng.IntN(900)
 	default:
-		a.Pose, a.wait, a.Dir = Standing, 50+w.rng.IntN(160), Dir(w.rng.IntN(4))
+		a.Pose, a.wait, a.Dir = Standing, 50+w.rng.IntN(160), w.turned(a)
 	}
 }
 

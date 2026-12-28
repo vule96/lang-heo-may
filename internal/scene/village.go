@@ -42,35 +42,47 @@ type piece struct {
 // near is how large the village is drawn: twice the size of the boards, unless the player has stepped back.
 func (g *Game) near() int { return g.Scale*2 - min(g.Scale, g.Set.Far) }
 
-// village paints a map. Order: ground, water, field, flat things, then everything by its feet, then weather and light.
-func (g *Game) village(c cast) {
-	m, se := g.W.Maps[c.Map], g.S.Season()
-	z := g.near()
-	if c.Stage {
-		z = min(z, (g.Scale*5+1)/3)
+// size is how large a map is drawn: screen pixels for each of its own.
+func (g *Game) size(m *world.Map, stage bool) int {
+	z, step := g.near(), (g.Scale*5+1)/3
+	if stage {
+		z = min(z, step)
 	}
 	switch {
 	case m.ID == world.Cave: // a storey is smaller than the widest view
 		z = max(z, g.Scale*4/3)
-	case !m.Outdoor: // rooms are shown as large as they fit
-		for z = g.Scale * 2; z > g.Scale && (640*g.Scale/z < m.W*16+8 || 360*g.Scale/z < m.H*16+8); z-- {
+	case !m.Outdoor: // rooms are shown as large as they fit; in a hall one had better go nearer than see all of it
+		for z = g.Scale * 2; z > step && (640*g.Scale/z < m.W*16+8 || 360*g.Scale/z < m.H*16+8); z-- {
 		}
 	}
-	if c.Zoom > 0 {
-		z = c.Zoom
-	}
-	g.zoom(z)
-	v := g.View
+	return z
+}
+
+// corner is what the upper left of a picture shows that looks at a point; so much of its lower end is behind the speech board.
+func (g *Game) corner(m *world.Map, x, y float64, rise int) (cx, cy int) {
 	look := func(p float64, size, full, more int) int {
 		if full <= size {
 			return (full - size) / 2
 		}
 		return min(full-size+more, max(0, int(math.Round(p))-size/2))
 	}
-	cx, cy := look(c.X, v.W, m.W*16, 0), look(c.Y-12+float64(c.Rise), v.H, m.H*16, c.Rise) // what lies below the map is behind the speech board
-	if m.H*16 <= v.H {                                                                     // a room that fits is centred, wherever one looks
-		cy += c.Rise
+	cx, cy = look(x, g.View.W, m.W*16, 0), look(y-12+float64(rise), g.View.H, m.H*16, rise)
+	if m.H*16 <= g.View.H { // a room that fits is centred, wherever one looks
+		cy += rise
 	}
+	return cx, cy
+}
+
+// village paints a map. Order: ground, water, field, flat things, then everything by its feet, then weather and light.
+func (g *Game) village(c cast) {
+	m, se := g.W.Maps[c.Map], g.S.Season()
+	z := c.Zoom
+	if z == 0 {
+		z = g.size(m, c.Stage)
+	}
+	g.zoom(z)
+	v := g.View
+	cx, cy := g.corner(m, c.X, c.Y, c.Rise)
 	if c.Shake > 0 {
 		cx, cy = cx+g.T%4/2*2-1, cy+(g.T/2)%3-1
 	}
@@ -214,27 +226,31 @@ func (g *Game) village(c cast) {
 			add(94, func() { g.abed(p, cx, cy) })
 			continue
 		}
-		add(int(p.Y), func() {
+		small := p.P.Tiny() || p.P.Kind == "con"
+		f, at := stand(&p.Body), world.Pt{X: p.X, Y: p.Y}
+		if q, ok := seat(m, &p.Body); ok && !small && p.Hop == 0 && p.Hand == nil {
+			f, at = sitting, q
+		}
+		add(int(at.Y), func() {
 			if strings.HasPrefix(p.P.Pic, "be_bo") {
 				g.crawler(p, cx, cy, shadow)
 				return
 			}
-			s, fl := g.A.Folk(g.A.Row(p.P), p.Dir, stand(&p.Body))
-			small := p.P.Tiny() || p.P.Kind == "con"
+			s, fl := g.A.Folk(g.A.Row(p.P), p.Dir, f)
 			body := uint32(255)
 			if a := ghosts[p.P.ID]; a > 0 {
 				body = a
 			} else {
-				shadow(int(p.X), int(p.Y), map[bool]int{true: 6, false: 8}[small], 2)
+				shadow(int(at.X), int(at.Y), map[bool]int{true: 6, false: 8}[small], 2)
 			}
 			hop := int(6 * math.Abs(math.Sin(float64(p.Hop)*math.Pi/18)))
-			sway := g.sway(p)
-			v.DrawEx(s, int(p.X)-15+sway-cx, int(p.Y)-40-hop-cy, fl, body)
+			X, Y := int(at.X)-15+g.sway(p)-cx, int(at.Y)-40-hop-cy
+			v.DrawEx(s, X, Y, fl, body)
 			if net := g.mien(p); net != "" {
-				g.A.Mien(v, g.A.Row(p.P), p.Dir, stand(&p.Body), net, int(p.X)-15+sway-cx, int(p.Y)-40-hop-cy, body)
+				g.A.Mien(v, g.A.Row(p.P), p.Dir, f, net, X, Y, body)
 			}
 			if m.Outdoor && g.S.Wet() && !small {
-				v.DrawEx(g.A.S("u/o"+string(rune('0'+p.P.Index*7%5))), int(p.X)-15-cx, int(p.Y)-46-(stand(&p.Body)&1)-cy, p.Dir == world.Left, 255)
+				v.DrawEx(g.A.S("u/o"+string(rune('0'+p.P.Index*7%5))), int(at.X)-15-cx, int(at.Y)-46-b2i(f == 1)-cy, p.Dir == world.Left, 255)
 			}
 			if strings.HasPrefix(p.Goal.Spot, "xay") && !p.Go && p.Face == 0 { // a carpenter at work
 				k := g.T / 16 % 2
@@ -245,7 +261,7 @@ func (g *Game) village(c cast) {
 			}
 			if p.BubT > 0 {
 				b := g.A.S("u/b_" + p.Bubble)
-				v.Draw(b, int(p.X)-8-cx, int(p.Y)-58+map[bool]int{true: 13}[small]-cy+int(1.5*math.Sin(float64(g.T)/12)))
+				v.Draw(b, int(at.X)-8-cx, int(at.Y)-58+map[bool]int{true: 13}[small]-cy+int(1.5*math.Sin(float64(g.T)/12)))
 			}
 		})
 	}
@@ -346,6 +362,23 @@ var ghosts = map[string]uint32{"co_trang": 255, "ma_lai": 170}
 // gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.
 func gone(n string) bool {
 	return n == "sen" || n == "lasen" || strings.HasPrefix(n, "vuon_") && n != "vuon_cai_thao" && n != "vuon_bap_cai"
+}
+
+// seat is the stool or bench that somebody has come to rest at, if there is one: where his feet are when he sits on it.
+func seat(m *world.Map, b *world.Body) (p world.Pt, ok bool) {
+	if b.Go {
+		return p, false
+	}
+	for _, q := range m.Things {
+		dx, dy := b.X-float64(q.X), b.Y-float64(q.Y)
+		switch {
+		case q.Name == "ghe" && dx > 0 && dx < 12 && dy > 1 && dy < 13:
+			return world.Pt{X: float64(q.X + 6), Y: float64(q.Y + 11)}, true
+		case q.Name == "ghe_dai" && dx > 1 && dx < 29 && dy > 5 && dy < 24:
+			return world.Pt{X: b.X, Y: float64(q.Y + 11)}, true
+		}
+	}
+	return p, false
 }
 
 // board turns a village pixel into a place on the 640x360 board.

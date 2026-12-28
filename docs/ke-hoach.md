@@ -58,6 +58,15 @@ Anh dặn chiều 28/12/2026: màu lông hiếm có những màu nào thì **kh�
 
 Anh chơi thử bản 1.0.1 rồi góp ý. Bản này xen vào lúc nào cũng được, không phải chờ gói nào.
 
+**Bản 1.1.0** (góp ý tối 28/12/2026, làm xong cùng đêm ở `main`):
+
+- Vẽ lại toàn bộ người: cân đối, cao chừng hai đầu rưỡi, hơn hai mươi vóc dáng, có đẹp có xấu, cao thấp, béo gầy, già trẻ. Ai tới chỗ có ghế thì ngồi xuống ghế.
+- Vẽ lại toàn bộ con vật nuôi.
+- Góc nhìn gần, phím Z lùi ra. Nhà lớn không còn thu nhỏ người lại cho vừa phòng, máy ảnh đi theo mình.
+- Mình đổi nét mặt và dáng theo việc đang xảy ra: mệt, hết sức xanh mặt, lảo đảo rồi mới ngất, buồn ngủ, lạnh, nóng, vui, bực, giật mình, ngượng, đang ăn. Dân làng cũng vậy.
+- Con vật tỏ bằng dáng: ốm nằm run, đói đứng chờ bên máng, sấm nổ thì nép vào nhau, bị bỏ quên thì quay lưng, thân rồi thì chạy ra đón; chó thấy chủ kiệt sức thì ngồi sát bên.
+- Mặc định đi bộ, giữ Shift chạy.
+
 ## Bản 1.2: bốn ý học từ game khác
 
 Anh chọn chiều 28/12/2026. Danh sách gốc, cột cuối là hướng mở rộng anh yêu cầu:

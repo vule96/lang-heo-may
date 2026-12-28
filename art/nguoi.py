@@ -11,6 +11,7 @@ from dau import NET
 FW, FH = 30, 42
 DAT = 40  # the row of the soles
 INK = "#40283c"
+GHE = 6  # rows from the soles up to the seat of a stool
 
 
 def ramp(c):
@@ -181,6 +182,8 @@ def tay_truoc(g, f):
         return [(0, 0), (-2, l * 0.5), (0, l)], [(0, 0), (2, l * 0.5), (0, l)]
     if f in (6, 8):
         return [(0, 0), (-1, l * 0.5), (0, l - 1)], [(0, 0), (1, l * 0.5), (0, l - 1)]
+    if f == 9:  # in his lap
+        return [(0, 0), (-0.4, l * 0.5), (2.4, l - 0.4)], [(0, 0), (0.4, l * 0.5), (-2.4, l - 0.4)]
     if f == 7:
         return a, [(0, 0), (4, -1), (1, -7)]
     return a, [(-u, v) for u, v in a]
@@ -204,6 +207,8 @@ def tay_ngang(g, f):
         return [(0, 0), (-1, l * 0.5), (-3, l - 1)], [(0, 0), (-2, l * 0.5), (-4, l - 1)]
     if f == 7:
         return [(0, 0), (-4, -2), (-3, -8)], [(0, 0), (1, l * 0.5), (0, l)]
+    if f == 9:  # on the knee
+        return [(0, 0), (-0.6, l * 0.5), (-4, l - 0.6)], None
     return [(0, 0), (0.6, l * 0.5), (-0.6, l)], None
 
 
@@ -238,7 +243,7 @@ def canh_tay(t, p, g, M, S, x, y, pts, w, toi=False):
 
 def frame(p, d, f, mood=None):
     if p.get("hat") == "nam":
-        return nho(p, d, f)
+        return nho(p, d, f % 9)
     guong = f == 2 and d != "trai"  # from the front the second step is the mirror of the first
     if guong:
         f = 1
@@ -250,7 +255,7 @@ def frame(p, d, f, mood=None):
     t = Tranh()
     ngang = d == "trai"
     bob = 1 if f in (1, 2, 4) else 0
-    ha = {5: 3, 6: L - 1, 8: L}.get(f, 0)  # how far the trunk sinks
+    ha = {5: 3, 6: L - 1, 8: L, 9: L - GHE}.get(f, 0)  # how far the trunk sinks
     hong = DAT - 1 - L + ha  # first row of the legs
     vai = hong - len(T) - bob * 0  # first row of the trunk
     dy = -bob  # head and trunk rise while a foot is in the air
@@ -341,6 +346,11 @@ def chan(t, p, g, M, S, d, f, hong, hb, vay):
         elif f == 8:
             t.mieng(t.m({y: (15 - F - 6, 14 + B) for y in range(DAT - 3, DAT)}), q)
             giay(t, 15 - F - 8, DAT - 4, 3, gi, False)
+        elif f == 9:  # the thighs along the seat, the shins down before it
+            x, day = 15 - F - 4, min(DAT - 1, hong + L)
+            giay(t, x - 2, day, w + 1, gi, False)
+            t.mieng(t.m({y: (x, x + w - 2) for y in range(hong, day)}), q)
+            t.mieng(t.m({y: (x + (y < hong), 14 + B) for y in range(hong - 1, hong + 3)}), q, 1, 1, False)
         else:
             x = int(round(mid - w / 2))
             t.mieng(t.m({y: (x - 1, x + w - 2) for y in range(hong, y1 + 1)}), toi, 0, 0)
@@ -350,6 +360,16 @@ def chan(t, p, g, M, S, d, f, hong, hb, vay):
         return
     w = max(3, hb - 1)
     xl, xr = 15 - hb, 14 + hb - w + 1
+    if f == 9:
+        day = min(DAT - 1, hong + L)
+        if d == "len":  # his legs are behind the stool
+            t.mieng(t.m({y: (15 - hb, 14 + hb) for y in range(hong - 1, hong + 2)}), q)
+            return
+        for x, s_ in ((xl, -1), (xr, 1)):
+            giay(t, x - (s_ < 0), day, w + 1, gi, False)
+            t.mieng(t.m({y: (x, x + w - 1) for y in range(hong + 1, day)}), q)
+        t.mieng(t.m({y: (15 - hb, 14 + hb) for y in range(hong - 1, hong + 3)}), q, 2, 0, False)  # the lap catches the light
+        return
     if f in (6, 8):
         m = {DAT - 2 + i: (15 - hb - 2 + (i == 0), 14 + hb + 2 - (i == 0)) for i in range(3)}
         t.mieng(t.m(m), q)
@@ -390,6 +410,9 @@ def ao_than(t, p, g, M, S, d, f, than, y0, hong, hb, vay):
             y = hong + i
             k = min(2, (i + 1) // 2) - (i == dai_ - 1) if vay else min(1, (i + 1) // 2)
             duoi[y] = (15 - g["F"][-1] - k + (lac if i > 1 else 0), 14 + g["B"][-1] + k + (lac if i > 1 else 0)) if ngang else (15 - hb - k + (lac if i > 1 else 0), 14 + hb + k + (lac if i > 1 else 0))
+    if f == 9 and (a in DAI or vay):  # over the lap, and down before the shins
+        for i in range(2 if d == "len" else GHE - 1 - (not vay)):
+            duoi[hong + i] = (15 - hb, 14 + hb) if not ngang else (15 - g["F"][-1] - 5, 14 + g["B"][-1]) if i < 3 else (15 - g["F"][-1] - 6, 14 - g["F"][-1] + 1)
     if vay:
         m = t.m({**{y: than[y] for y in sorted(than)[-3:]}, **duoi})
         t.mieng(m, Q, 1, 2)
