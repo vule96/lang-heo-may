@@ -15,12 +15,14 @@ type glyph struct {
 type Font struct {
 	g   map[rune]*glyph
 	big map[rune]*[34]uint64
+
+	Lost map[rune]bool // letters that were asked for and are not there: for the tests
 }
 
 const above = 6 // rows over the top of a capital letter, room for two accents
 
 func ParseFont(b []byte) (*Font, error) {
-	f := &Font{map[rune]*glyph{}, map[rune]*[34]uint64{}}
+	f := &Font{map[rune]*glyph{}, map[rune]*[34]uint64{}, map[rune]bool{}}
 	for _, l := range strings.Split(strings.TrimSpace(string(b)), "\n") {
 		p := strings.Fields(l)
 		if len(p) != 19 {
@@ -69,6 +71,7 @@ func (f *Font) get(c rune) *glyph {
 	if q := f.g[c]; q != nil {
 		return q
 	}
+	f.Lost[c] = true
 	return f.g['?']
 }
 

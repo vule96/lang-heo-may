@@ -142,7 +142,14 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	defer os.RemoveAll(dir)
 	g := scene.NewGame(db, art, scene.Mute{}, dir)
 	s := sim.New(db, "Vũ", "Heo May", uint64(num(m, "seed", 7)))
-	s.Day = num(m, "day", 0)
+	if m["tu"] != "" { // a farm that has been played: tu=dir, in its first slot
+		old, err := sim.Load(db, m["tu"], num(m, "o", 1)-1)
+		if err != nil {
+			log.Fatal(err)
+		}
+		s = old
+	}
+	s.Day = num(m, "day", s.Day)
 	at := num(m, "at", 900)
 	s.Min = float64(at/100*60 + at%100)
 	if m["w"] != "" {

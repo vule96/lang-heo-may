@@ -476,7 +476,7 @@ func (b *bets) Draw(g *Game) {
 		p.T([3]string{"Hơi mệt", "Như mọi khi", "Sung sức"}[h.form+1], 290, y+8, [3]gfx.Color{red, sub, green}[h.form+1])
 		p.T(map[bool]string{true: "Chắc chân", false: "Hay vấp"}[h.sure >= 85], 290, y+22, sub)
 		p.Large(fmt.Sprintf("×%.1f", b.odds[i]), 416, y+11, red, shd, gfx.Right)
-		p.Button(432, y+8, 22, 22, "−", false)
+		p.Button(432, y+8, 22, 22, "-", false)
 		b.hits.add(432, y+8, 22, 22, 5+i)
 		p.Large(fmt.Sprint(b.n[i]), 478, y+12, ink, shd, gfx.Center)
 		p.Button(504, y+8, 22, 22, "+", false)

@@ -184,3 +184,67 @@ func TestCutsEnd(t *testing.T) {
 		}
 	}
 }
+
+// Every board of the game can be drawn on a farm that has a bit of everything, and no letter on it is missing.
+func TestScreens(t *testing.T) {
+	g := load(t)
+	names := strings.Fields(`play title wake bag ship chest rack fridge calendar folk pause keys sleep morning tv stock:0 stock:8 litter:cho litter:meo litter:ngua naming:bo
+		trai_ga:0 trai_ga:1 trai_ga:2 trai_bo:0 trai_bo:1 trai_bo:2 nha_ong nha_det notices giving:cau giving:dinh giving:ben family promises market catch:0 catch:1 catch:2 catch:3
+		race:2 race:-1 bets exchange smith:0 smith:1 carpenter:0 carpenter:1 carpenter:2 cook try served:pho_nam jars attic placing:0 pond records lift:mo_ho years parade`)
+	for id, sh := range g.DB.Shops {
+		if len(sh.Groups) > 0 { // the others sell what they do, not things
+			names = append(names, "shop:"+id)
+		}
+	}
+	for _, f := range g.DB.Feasts {
+		if f.Game != "" && f.Game != "dua" {
+			names = append(names, "contest:"+f.ID)
+		}
+	}
+	for i, f := range g.DB.Leaves {
+		names = append(names, fmt.Sprint("album:", i), fmt.Sprintf("album:%d:0", i), fmt.Sprintf("album:%d:%d", i, len(f.IDs)-1))
+	}
+	for _, e := range g.DB.Ends {
+		names = append(names, "finale:"+e.ID)
+	}
+	for _, n := range names {
+		for _, day := range []int{20, 299} {
+			s := sim.New(g.DB, "Vũ", "Heo May", 3)
+			s.Day, s.Money, s.Min = day, 90000, 600
+			s.Count["mo_dau"], s.Count["nha"], s.Count["sau:mo_ho"] = 1, 3, 40
+			for _, k := range g.DB.KindL {
+				b := s.Join(k.ID, k.CoatL[0], k.Names[0], k.Grow+5)
+				b.Pts = 700
+			}
+			for _, id := range []string{"go", "da", "trung", "pho_nam", "bi_do", "ca_kho", "quang_bac", "can_cau"} {
+				s.Add(id, 20, 0)
+			}
+			for _, p := range g.DB.Folk {
+				s.Rel(p.ID).Met, s.Rel(p.ID).Pts = true, 640
+			}
+			for _, f := range g.DB.Leaves {
+				for i, id := range f.IDs {
+					if i%2 == 0 {
+						s.Count[map[string]string{"cay": "gat:", "ca": "bat:", "khoang": "dao:", "mon": "nau:", "con_trung": "bat:", "hai_luom": "gap:", "chuyen": "chuyen_lan:"}[f.ID]+id] = 3
+					}
+				}
+			}
+			s.Rooms = append(s.Rooms, sim.Placed{ID: g.DB.FurnL[0].ID, X: 90, Y: 120})
+			if day > 100 {
+				s.Wife = &sim.Wife{ID: "man", Day: 90, Mood: 80}
+				s.Kids = []*sim.Kid{{Name: "Na", Girl: true, Mum: "man", Born: 40}}
+			}
+			g.Farm(s)
+			clear(g.A.F.Lost)
+			g.Peek(n)
+			for range 90 {
+				k, _ := g.Help()
+				g.Update(Input{Held: k})
+				g.Draw()
+			}
+			for c := range g.A.F.Lost {
+				t.Errorf("%s: no letter %q", n, c)
+			}
+		}
+	}
+}

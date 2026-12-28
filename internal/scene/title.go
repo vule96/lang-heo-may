@@ -247,7 +247,7 @@ func (t *title) Draw(g *Game) {
 			p.TC(s, 320, y+8+i*27, ink)
 			t.hits.add(X, y+i*27, w, 25, i)
 		}
-		p.Text(g.A.F, "bản 0.4", 634, 348, gfx.Style{Col: white, Shadow: dark, Al: gfx.Right})
+		p.Text(g.A.F, "bản 1.0", 634, 348, gfx.Style{Col: white, Shadow: dark, Al: gfx.Right})
 	case 1, 2:
 		p.Shade(0, 0, 640, 360, night, 90)
 		p.Board(20, 34, 600, 300)
