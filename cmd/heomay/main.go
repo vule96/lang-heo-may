@@ -23,6 +23,8 @@ import (
 
 const boardW, boardH = 640, 360
 
+const title = "Làng Heo May"
+
 type window struct {
 	g        *scene.Game
 	hand     hand
@@ -151,7 +153,7 @@ func run() error {
 		p.Play()
 		defer p.Close()
 	}
-	ebiten.SetWindowTitle("Làng Heo May")
+	ebiten.SetWindowTitle(title)
 	ebiten.SetWindowSize(1280, 720)
 	ebiten.SetWindowSizeLimits(640, 360, -1, -1)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
@@ -165,6 +167,9 @@ func run() error {
 }
 
 func main() {
+	if !alone() {
+		return
+	}
 	if err := run(); err != nil {
 		crash(err)
 		log.Fatal(err)

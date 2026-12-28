@@ -1,9 +1,8 @@
 package scene
 
 import (
+	"heomay/internal/telex"
 	"slices"
-	"strings"
-	"unicode"
 )
 
 // entry is a line where a name is typed.
@@ -53,22 +52,9 @@ func (e *entry) feed(rub bool, in []rune, now int) bool {
 // three letters in an instant, and only one stroke of the three is seen.
 func remade(old, now []rune) int {
 	for k := min(len(old), len(now)); k > 1; k-- {
-		if slices.EqualFunc(old[len(old)-k:], now[:k], func(a, b rune) bool { return bare(a) == bare(b) }) {
+		if slices.EqualFunc(old[len(old)-k:], now[:k], func(a, b rune) bool { return telex.Bare(a) == telex.Bare(b) }) {
 			return k
 		}
 	}
 	return 1
-}
-
-var families = []string{"aàáảãạăằắẳẵặâầấẩẫậ", "eèéẻẽẹêềếểễệ", "iìíỉĩị", "oòóỏõọôồốổỗộơờớởỡợ", "uùúủũụưừứửữự", "yỳýỷỹỵ", "dđ"}
-
-// bare is a letter without its marks.
-func bare(r rune) rune {
-	r = unicode.ToLower(r)
-	for _, f := range families {
-		if strings.ContainsRune(f, r) {
-			return rune(f[0])
-		}
-	}
-	return r
 }

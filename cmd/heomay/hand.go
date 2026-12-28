@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"heomay"
 	"heomay/internal/scene"
+	"heomay/internal/telex"
 	"image"
 	"image/png"
 	"math"
@@ -44,18 +45,30 @@ type hand struct {
 	wheel  float64
 	ids    []ebiten.GamepadID
 	press  []ebiten.Key
-	held   int // frames the left button has been down
+	held   int        // frames the left button has been down
+	hidden telex.Keys // what a Vietnamese typing program keeps from us
+	heard  bool       // listening at the window
 }
 
 func (h *hand) read(w *window) scene.Input {
 	var in scene.Input
 	typing := w.g.Typing()
+	if !h.heard { // there is a window only after the first frame has begun
+		h.heard = true
+		listen(&h.hidden)
+	}
 	h.press = inpututil.AppendPressedKeys(h.press[:0])
 	alt := ebiten.IsKeyPressed(ebiten.KeyAlt)
 	h.full = inpututil.IsKeyJustPressed(ebiten.KeyF11) || alt && inpututil.IsKeyJustPressed(ebiten.KeyEnter)
 	if !alt {
 		for _, k := range h.press {
 			if b, ok := keys[k]; ok && (!typing || plain[k]) {
+				in.Held |= b
+				h.pad = false
+			}
+		}
+		for _, r := range h.hidden.Held() {
+			if b, ok := keys[ebiten.KeyA+ebiten.Key(r-'A')]; ok && !typing {
 				in.Held |= b
 				h.pad = false
 			}
