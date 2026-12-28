@@ -105,6 +105,11 @@ func (q *finale) Update(g *Game) {
 		g.Fade(func() { g.Reset(newTitle(g)) })
 		return
 	}
+	if g.S.Count["dieu_hanh"] == 0 {
+		g.S.Count["dieu_hanh"] = 1
+		g.Push(newParade(g, q.then))
+		return
+	}
 	q.then()
 }
 

@@ -76,6 +76,7 @@
 
 @*meo_ha
 0: cà chua, cà tím, ớt hái được nhiều đợt. Gieo từ đầu mùa thì hái tới cuối mùa.
+0: ăn cho lại sức cũng có chừng. No căng rồi thì ăn nữa chẳng thêm được bao nhiêu, đi ngủ sớm còn hơn.
 0: mùa này có bão. Đài báo bão thì hái hết quả chín, đừng tiếc quả xanh.
 0: dưa hấu, bí đỏ mười lăm ngày. Một mùa chỉ kịp hai lứa, nhớ tính ngày.
 0: dứa mười tám ngày mới có quả đầu, nhưng quả nào cũng đắt.

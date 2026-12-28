@@ -15,7 +15,7 @@ import (
 //	play  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
 //	notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
-//	album:2 (the third leaf)  album:2:5 (a thing on it)  years  finale:vua_cho  assembly
+//	album:2 (the third leaf)  album:2:5 (a thing on it)  years  finale:vua_cho  assembly  parade
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
@@ -90,6 +90,8 @@ func (g *Game) Peek(what string) {
 		g.S.Count["hop_lang"] = g.S.Year()
 		g.S.Count["ket:"+arg]++
 		g.Push(&finale{end: g.DB.End(arg), t: 200, then: func() {}})
+	case "parade":
+		g.Push(newParade(g, func() {}))
 	case "assembly":
 		g.assembly("hop_lang", func() {})
 	case "market":
@@ -259,6 +261,8 @@ func (g *Game) Look() Glance {
 		return Glance{Screen: "exchange", Cur: t.cur, Ready: true}
 	case *finale:
 		return Glance{Screen: "finale", Ready: t.t > 70}
+	case *parade:
+		return Glance{Screen: "parade"}
 	case *album: // every leaf a present waits on is a thing to pick
 		q := Glance{Screen: "album", Cur: t.leaf, Ready: t.top}
 		for _, f := range g.DB.Leaves {

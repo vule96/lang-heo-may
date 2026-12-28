@@ -103,6 +103,11 @@ func (b *Bot) Hush(pick func([]string) int) {
 			b.Quiet()
 			continue
 		}
+		if q.Screen == "parade" { // he has seen them all before
+			b.Lean(scene.BOk, 60)
+			b.Quiet()
+			continue
+		}
 		if q.Screen == "litter" || q.Screen == "naming" { // the first will do
 			b.Press(scene.BOk)
 			continue
