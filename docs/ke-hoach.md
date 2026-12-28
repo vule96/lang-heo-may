@@ -139,17 +139,30 @@ Sáu câu:
 
 ### 3. Chợ phiên lớn theo mình
 
-- **Bây giờ:** thứ Bảy 7:00 tới trưa, ba sạp cố định (cô Quẻ, cô Sim, Cua) và sạp của mình, mỗi buổi tám khách.
-- **Mở rộng:**
-  - **Không chỉ một đường lên cấp.** Mình hay bán gì thì chợ nghiêng về thứ đó, kéo theo sạp, khách, tên gọi khác nhau. Hai người chơi ra hai cái chợ khác nhau.
-  - **Mỗi phiên một nét:** theo mùa, theo trời, theo chuyện trong làng. Có phiên đông nghẹt, có phiên ế, có phiên họp ban đêm, có phiên có người lạ.
-  - **Khách quen có chuyện riêng,** nhớ món mình bán, quay lại, kể tiếp. Có người mua một món vì lý do mình chỉ hiểu ra sau nhiều phiên.
-  - **Tin đồn:** nghe dân làng mấy hôm trước thì đoán được phiên tới ai cần gì. Có tin sai.
-  - Người trong làng mở sạp theo chuyện đời của họ, không phải theo cấp chợ.
-- **Dẫn dắt (đề xuất):** mình bán đều thì khách đồn nhau, hàng hết mà người còn đứng chờ, bà Đong than ồn. Ông Thuận gọi mọi người bàn chuyện nới chợ, ai góp gì thì góp.
-- **Dùng lại:** `scene/stall.go`, `scene/market.go`, cách góp gỗ, đá, tiền ở `data/lang.json`, thẻ lời thoại.
-- **Phải làm mới:** sổ nhớ mình bán gì, khách quen, bộ nét của phiên chợ.
-- **Coi chừng:** đi chợ không được thắng hẳn thùng gửi bán. Đo lại tiền ba năm.
+**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao.** Đang làm.
+
+Trước bản này: thứ Bảy 7:00 tới trưa, ba sạp cố định (cô Quẻ, cô Sim, Cua) và sạp của mình, mỗi buổi tám khách bốc thăm trong làng.
+
+- **Chợ nghiêng theo mình.** Hàng chia bảy nhóm (rau quả, đồ ăn, cá mắm, trứng sữa len, hoa và mật, đồ rừng, của quý). Sổ chợ nhớ mấy phiên gần đây mình bán nhóm nào nhiều; sạp, khách, và cái tên người ta gọi chợ nghiêng theo nhóm đó. Bán lung tung thì cũng là một kiểu chợ. Đổi hàng thì vài phiên sau chợ đổi theo.
+- **Nới chợ.** Bán đều vài phiên thì hàng hết mà người còn đứng chờ, chật cả lối vào tiệm bà Đong. Ông Thuận chỉ bãi đất dưới mấy gốc cây bên kia đường. Góp gỗ, đá, tiền như dựng cầu, dựng đình; xong thì chợ có dãy lều lợp tranh, có cổng, và một ngày hội mở chợ. Không góp thì chợ vẫn họp ở sân đình như cũ.
+- **Người làng mở sạp theo chuyện đời của họ,** không theo cấp chợ: ai có cớ thì ra bán, hết cớ thì nghỉ, mỗi phiên một nhóm khác. Mấy hôm trước phiên đầu, họ hoặc người nhà đã nói với mình.
+- **Mỗi phiên một nét:** theo mùa, theo trời, theo chuyện vừa xảy ra. Nét nào cũng đổi cách mua bán chứ không chỉ đổi lời. Chừng một nửa số phiên vẫn là phiên thường.
+- **Khách quen có chuyện riêng.** Người từ nơi khác tới, phần lớn từ làng Nồm bên kia đồng. Mỗi lần gặp kể thêm một đoạn, nhớ món mình bán; có người mãi về sau mình mới hiểu vì sao họ mua món ấy.
+- **Tin đồn.** Từ thứ Hai tới thứ Sáu, nói chuyện thì nghe được phiên tới ai cần gì, vì chuyện gì. Mang đúng món thì họ trả hơn giá thường. Có tin sai, và tin sai cũng có lý của nó.
+- **Bán một món hoài thì khách chán,** giá xuống dần trong buổi. Mang nhiều món thì lợi hơn mang nhiều của một món.
+
+Sáu câu:
+
+1. Chợ quê nào cũng vậy: chợ nổi tiếng vì một thứ hàng, có người ra bán vì nhà có việc, có khách tuần nào cũng gặp.
+2. Bà Đong than chật, ông Thuận chỉ đất; người mở sạp tự nói cớ của mình; khách quen đi vì việc của họ.
+3. Tin đồn, bảng tin, ti vi báo trước phiên có gì lạ. Người sắp mở sạp nói trước mấy hôm.
+4. Không bán ở chợ thì chợ vẫn họp, thùng gửi vẫn chạy.
+5. Chợ có tên mới, bãi đất trống thành dãy lều; người làng gọi chợ bằng tên ấy; khách quen xong chuyện thì ở lại trong chuyện của làng.
+6. Dùng lại sạp hàng, màn bán hàng, bảng góp của, lời thoại, cách viết cảnh. Không thêm bảng mới nào.
+
+**Chỗ ở:** `data/cho/*.txt`, `sim/bazaar.go`, `scene/bazaar.go`. Thêm một sạp, một nét phiên, một tin đồn, một người khách là thêm vài dòng.
+**Chừa chỗ nối:** làng Nồm là làng bên của bản 2.0; người theo ghe (ý 4) ra chợ bán; bản 1.3 đem hương ước vào chợ.
+**Coi chừng:** đi chợ không được thắng hẳn thùng gửi bán. Đo lại tiền ba năm. Chuyện của từng người khách và mấy phiên lạ thì giữ kín, không kể trong chat hay lời giới thiệu.
 
 ### 4. Ghe buôn từ nhiều miền
 
