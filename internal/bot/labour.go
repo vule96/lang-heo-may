@@ -489,9 +489,7 @@ func (f *Farmer) errands() {
 	}
 	if sh := g.DB.Shops["lo_ren"]; f.opens(sh) {
 		if o := s.Order; o != nil && s.Day >= o.Day {
-			for i := 0; i < 2 && s.Order != nil; i++ { // the first word may be about something he wants himself
-				f.Order("lo_ren", "khach", 0, func(string) bool { return false })
-			}
+			f.Order("lo_ren", "khach", 0, func(string) bool { return false })
 			if s.Order != nil && g.W.Me.Map == "lo_ren" && g.W.Someone(17) != nil {
 				f.fail("the smith keeps the finished tool")
 			}
@@ -503,9 +501,7 @@ func (f *Farmer) errands() {
 				}
 				if q := g.DB.Tiers[n+1]; s.Stock(q.Ore) >= q.N && s.Money >= q.Cost+600 {
 					name := g.DB.Tools[t][n+1].Name
-					for i := 0; i < 2 && s.Order == nil; i++ {
-						f.Order("lo_ren", "khach", 0, func(x string) bool { return x == name })
-					}
+					f.Order("lo_ren", "khach", 0, func(x string) bool { return x == name })
 					if g.W.Me.Map == "lo_ren" && s.Order == nil && g.W.Someone(17) != nil {
 						f.fail("the smith does not take the %s", t)
 					}
@@ -521,9 +517,7 @@ func (f *Farmer) errands() {
 		}
 		for _, p := range offers {
 			if s.Stock("go") >= p.Wood && s.Stock("da") >= p.Stone && s.Money >= p.Cost+1500 {
-				for i := 0; i < 2 && s.Job == nil; i++ {
-					f.Order("xuong_moc", "khach", 0, func(x string) bool { return x == p.Name })
-				}
+				f.Order("xuong_moc", "khach", 0, func(x string) bool { return x == p.Name })
 				if g.W.Me.Map == "xuong_moc" && s.Job == nil && g.W.Someone(17) != nil && s.Stock("go") >= p.Wood { // he may have asked for wood himself
 					f.fail("the carpenter does not build %s", p.ID)
 				}
