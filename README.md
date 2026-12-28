@@ -1,16 +1,57 @@
 # Làng Heo May
 
-Game nông trại cho Windows, tiếng Việt: thừa hưởng nông trại bỏ hoang, trồng trọt, chăn nuôi, đào mỏ, câu cá, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Go + Ebitengine, đóng thành một file .exe, chạy không cần mạng.
+Game nông trại cho Windows, tiếng Việt: thừa hưởng nông trại bỏ hoang của ông nội, gây dựng lại, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Một file `.exe`, chạy không cần mạng.
 
-![Màn hình đầu, đua thuyền, thi gà, chó canh đêm, họp làng, cả làng đi ngang qua](docs/gioi-thieu.jpg)
+![Màn hình đầu, nông trại, hầm mỏ, câu cá, hẹn hò, đám cưới, lễ hội, chuyện bất ngờ và họp làng](docs/gioi-thieu.jpg)
 
 ## Tải về
 
-**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (64-bit). Giải nén rồi bấm đúp `Lang Heo May.exe`. App chưa ký số nên lần đầu Windows có thể chặn: bấm "Thêm thông tin" rồi "Vẫn chạy".
+**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (9 MB, Windows 10 và 11, 64-bit). Giải nén rồi bấm đúp `Lang Heo May.exe`, không phải cài gì. Windows có thể cảnh báo vì [app chưa ký số](#app-chưa-ký-số).
 
-Nhờ Claude làm tiếp thì mở thư mục này và bảo nó đọc `CLAUDE.md` trước: file đó ghi những gì đã chốt, cách kiểm tra, các bẫy đã gặp và việc còn lại.
+Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo-may/releases).
 
-## Chơi
+## Trong game có gì
+
+- **Trồng trọt**: 41 loại rau củ, hoa, cây ăn quả theo mùa. Có nhà kính, mương nước và guồng tưới ruộng tự động.
+- **Vật nuôi**: gà, vịt, bò, cừu, dê, trâu, ong, tằm. Nuôi chó hoặc mèo, dạy chó canh trộm; nuôi ngựa từ nhỏ để cưỡi, chở hàng, đi đua.
+- **Hầm mỏ**: hai hầm, một hầm sâu 255 tầng chỉ vào được khi hồ đóng băng. Lấy quặng về lò rèn nâng dụng cụ.
+- **Câu cá, hái lượm, nấu ăn**: 48 loại cá phải giằng co mới lên, 24 loại côn trùng, 74 món ăn.
+- **Hẹn hò, gia đình**: bảy cô gái, mỗi cô một câu chuyện, có người khác cùng theo đuổi. Cưới rồi vợ phụ việc, biết vui biết giận, con lớn dần.
+- **Lễ hội**: 20 hội mỗi năm, 18 hội có trò chơi hoặc thi đấu: gói bánh chưng, đua thuyền, đua ngựa, thi gà, ném tuyết.
+- **Chuyện bất ngờ**: 34 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng. Xử lý cách nào thì về sau làng nhớ cách đó.
+- **Ba năm**: làng chấm tám mặt, có chín kết cục. Sổ sưu tầm bảy trang, trang nào đầy cũng có quà.
+
+### Bốn mùa
+
+![Làng vào xuân, hạ, thu, đông](docs/bon-mua.jpg)
+
+### Người trong làng
+
+97 nhân vật, ai cũng có mặt mũi, tính tình, sinh nhật và món thích riêng. Hàng trên là bảy cô gái có thể cưới.
+
+![Mận, Sương, Nhiên, Thư, Yến, Chàm, Nàng Nguồn và bảy người lớn tuổi trong làng](docs/dan-lang.jpg)
+
+## Cách chơi
+
+### Mấy ngày đầu
+
+1. **Dọn đất**: liềm cắt cỏ, búa đập đá nhỏ, rìu chặt cành. Đá to và gốc cây để sau, khi dụng cụ đã nâng bậc.
+2. **Gieo hạt**: trong túi có sẵn hai gói hạt củ cải. Cuốc đất, đứng giữa rồi gieo, mỗi gói được 9 ô.
+3. **Tưới mỗi ngày**, trừ hôm mưa. Củ cải năm ngày là hái được.
+4. **Bán**: bỏ nông sản vào thùng gỗ cạnh giếng, 17:00 có người tới lấy và trả tiền.
+5. **Mua thêm hạt** ở tạp hóa bà Đong, mở 9:00 tới 17:00, nghỉ Chủ nhật.
+6. **Xem tivi** mỗi sáng để biết thời tiết ngày mai.
+7. **Đi ngủ** trước nửa đêm. Game lưu lúc ngủ.
+
+Mẹo nhỏ:
+
+- Đồng hồ dừng khi ở trong nhà, cứ thong thả nấu ăn, xem sổ.
+- Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Cố quá sẽ ngất.
+- Trò chuyện mỗi ngày và tặng món người ta thích thì tim tăng. Món thích ghi trong sổ (phím J).
+- Bấm M xem lịch để biết sinh nhật và lễ hội sắp tới.
+- Giữ nút lâu khi dụng cụ đã nâng bậc thì làm được cả vùng rộng.
+
+### Phím
 
 | Việc | Bàn phím | Chuột | Tay cầm |
 | --- | --- | --- | --- |
@@ -24,19 +65,46 @@ Nhờ Claude làm tiếp thì mở thư mục này và bảo nó đọc `CLAUDE.
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter | | |
 
-Game lưu khi đi ngủ, vào `%AppData%\LangHeoMay` (10 ô). Game sập thì trong đó có file `loi.txt` ghi lý do.
+Tốc độ đồng hồ, tốc độ chữ, âm lượng và toàn màn hình chỉnh trong Cài đặt (Esc).
 
-## Dựng
+### File lưu
 
-Cần Go 1.27 trở lên.
+Có 10 ô, nằm ở `%AppData%\LangHeoMay`. Bản mới luôn mở được file lưu của bản cũ. Muốn chép nông trại sang máy khác thì chép cả thư mục này. Game sập thì trong đó có file `loi.txt` ghi lý do.
 
+## App chưa ký số
+
+SmartScreen của Windows có thể chặn lần đầu. Bấm "More info" ("Thêm thông tin") rồi "Run anyway" ("Vẫn chạy"). Muốn hết cảnh báo thì cần chứng chỉ ký của Microsoft.
+
+## Chạy từ mã nguồn
+
+Nhờ Claude làm tiếp thì mở thư mục này và bảo nó đọc `CLAUDE.md` trước: file đó ghi những gì đã chốt, cách kiểm tra, các bẫy đã gặp và việc còn lại.
+
+Cần [Go](https://go.dev/dl/) 1.24 trở lên. Trên Windows không cần cài gì thêm.
+
+```bash
+go run ./cmd/heomay         # chạy thử
+go test ./...               # máy tự chơi, diễn thử mọi cảnh, mở mọi file lưu cũ; chừng 4 phút
 ```
-go run ./cmd/heomay                                                    chạy thử
-go test ./...                                                          kiểm tra
-go build -trimpath -ldflags "-s -w -H windowsgui" ./cmd/heomay         ra heomay.exe
+
+Đóng thành `.exe`, làm được cả trên Mac và Linux:
+
+```bash
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "Lang Heo May.exe" ./cmd/heomay
 ```
 
-## Bên trong
+Trên PowerShell của Windows thì bỏ hai chữ `GOOS=windows GOARCH=amd64` ở đầu.
+
+## Ra bản mới bằng GitHub Actions
+
+Đổi số phiên bản ở `internal/scene/title.go`, rồi đẩy lên một tag cùng số:
+
+```bash
+git tag v1.0 && git push origin v1.0
+```
+
+Máy của GitHub chạy bài thử, đóng game rồi đăng `Lang-Heo-May-Windows.zip` lên trang Releases. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy.
+
+## Cấu trúc
 
 | Thư mục | Việc |
 | --- | --- |
@@ -52,6 +120,8 @@ go build -trimpath -ldflags "-s -w -H windowsgui" ./cmd/heomay         ra heomay
 | `cmd/heomay` | cửa sổ, bàn phím, chuột, tay cầm, loa |
 | `cmd/xuong` | xưởng: chụp ảnh, quay phim, cho máy tự chơi, không cần cửa sổ |
 | `art/` | mã Python vẽ ra `assets/` |
+| `tools/` | chơi thử bản Windows trong Wine, đo số thứ mới mỗi năm |
+| `docs/` | ảnh giới thiệu |
 
 Một khung hình: `Game.Update` nhận nút bấm, đổi `sim.State`; `Game.Draw` vẽ hai lớp (làng, bảng) bằng CPU, từ 1 tới 2 mili giây.
 
@@ -94,10 +164,13 @@ go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe th
 go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg)
 ```
 
-## Ra bản mới
-
-Đổi số phiên bản ở `internal/scene/title.go`, rồi đẩy một tag trùng số đó, ví dụ `v1.1`. GitHub Actions tự chạy bài thử, đóng game và đăng ở trang Releases.
-
 ## Giấy phép
 
-Mã của dự án theo [MIT](LICENSE). Hình, chữ, nhạc và lời thoại đều tự làm. Thư viện dùng lại (Ebitengine, Oto, purego, hideconsole, Go) giữ giấy phép riêng, toàn văn ở [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
+Mã, hình, chữ, nhạc và lời thoại của dự án theo [MIT](LICENSE). Phần dùng lại của người khác giữ giấy phép riêng:
+
+| Phần dùng lại | Giấy phép |
+| --- | --- |
+| Ebitengine, Oto, purego, hideconsole | Apache 2.0 |
+| Go, golang.org/x/sync, golang.org/x/sys | BSD 3 điều khoản |
+
+Toàn văn từng giấy phép nằm trong [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt), file tải về cũng kèm theo.
