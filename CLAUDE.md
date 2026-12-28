@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài. Bản hiện tại: **1.0.1**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu.
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản hiện tại: **1.0.1**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu.
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -21,7 +21,10 @@ Game nông trại 2D cho Windows, tiếng Việt, lối chơi theo Harvest Moon:
 - Chơi được bằng bàn phím, chuột, tay cầm. Chỉ cách chơi ít chữ, ngay trong mấy ngày đầu.
 - Giao game bằng `.zip` có bộ cài bên trong, y như Chiếu Hết và Giáp Chiến: app của anh không tải thẳng `.exe` được. Mỗi gói lớn kèm một video ngắn có tiếng.
 - **Thứ mới phải tới một cách tự nhiên**, không gượng ép: tự nó xảy ra, hoặc có người, có chuyện dẫn tới, như những gì game đang làm. Cách kiểm ở mục "Đưa ý mới vào cho tự nhiên".
-- **Hỏi trước khi chạy thử trên máy Windows của anh.** Cái gì chưa thử được thì nói thẳng.
+- **Mượn ý thì nghĩ rộng ra, đừng đóng khung.** Nói ít hiểu nhiều: game khác có một màu hiếm thì mình có cả một họ màu hiếm. Ý nào cũng phải mở được thêm và còn điều chưa ai đoán ra. Bốn câu tự hỏi ở `docs/ke-hoach.md`, nguyên tắc 5.
+- **Điều bất ngờ thì giữ kín, kể cả với anh.** Màu lông hiếm có những màu nào, bao nhiêu, làm sao có: không nói ở đâu hết (chat, commit, README, lời giới thiệu, ảnh, video). Cách giữ ở `docs/ke-hoach.md`, mục "Giữ kín với anh".
+- **Game chơi được cả trên Windows và Mac**, bản nào ra cũng có đủ hai file. Anh có MacBook Pro chip M4 để thử bản Mac.
+- **Hỏi trước khi chạy thử trên máy của anh.** Cái gì chưa thử được thì nói thẳng.
 - Code theo tinh thần [ponytail](https://github.com/dietrichgebert/ponytail): ít nhất mà đủ, rõ ràng, chạy nhanh; nội dung để trong `data/`. Chú thích trong code viết tiếng Anh, chỉ nói vì sao; giữ một kiểu.
 
 ## Dùng effort nào cũng vậy
@@ -55,7 +58,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn.
 3. Sửa hình hay bảng: **tự xem ảnh** bằng `cmd/xuong` (`anh`, `luoi`, `canh`). Bài thử không biết hình xấu hay đẹp, cũng không biết con số trên bảng có nghĩa hay không.
 4. Trước khi giao: `sh app/build.sh`, rồi chơi bằng phím và chuột thật trong Wine với `tools/wine.sh`. Một phím Enter ở màn đầu là "Chơi tiếp" khi đã có file lưu.
-5. Sửa `app/`: thử đủ vòng cài, cài đè lúc game đang mở, chơi, gỡ, xem file lưu còn không. NSIS là chương trình 32-bit nên Wine cần `wine32`.
+5. Sửa `app/build.sh`, `app/setup.nsi`: thử đủ vòng cài, cài đè lúc game đang mở, chơi, gỡ, xem file lưu còn không. NSIS là chương trình 32-bit nên Wine cần `wine32`.
 6. File lưu có thêm trường mới thì bỏ một file lưu của bản vừa giao vào `internal/bot/testdata`; `TestOldSaves` tự mở và chơi tiếp 60 ngày.
 7. Cập nhật file này, `docs/ban-moi.md`, và ba tấm ảnh trong `docs/` nếu hình đổi (`art/gioi_thieu.py`). Đẩy lên sau mỗi phần nhỏ, vì chủ dự án làm tiếp ở nhiều chat và nhiều tài khoản khác nhau.
 
@@ -73,6 +76,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Thêm người:** bảng hình và chân dung phải vẽ lại, nhìn cả bảng (`art/ca_lang.py`) để chắc là không giống ai. **Đừng chạy lại `art/doi_mat.py`:** nó ghi đè nét mặt trong `dan_lang.json`.
 - **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài.
 - **`go.mod` có `replace`** trỏ golang.org/x sang GitHub vì nơi làm việc của Claude chặn proxy của Go. Ở đó cần thêm `GOPROXY=direct GOSUMDB=off GOFLAGS=-mod=mod`.
+- **Bản Mac chỉ đóng được trên máy Mac** (`app/mac.sh`) hoặc bằng GitHub Actions, vì phần mở cửa sổ của Ebitengine cần bộ biên dịch của Apple. Trên Linux kiểm được một nửa: `GOOS=darwin GOARCH=arm64 go vet ./internal/...`.
+- **Thứ chỉ có trên Windows** (nghe cửa sổ để đoán phím bộ gõ nuốt, chặn mở hai lần) nằm trong file `*_windows.go`; file `alone_other.go` là phần rỗng cho Mac. Mac tự chặn mở app hai lần.
 - **`cmd/heomay` không chạy bài thử được khi không có màn hình** (Ebitengine đòi mở cửa sổ ngay khi nạp). Thứ gì cần thử thì để trong `internal/`.
 - **Giữ nguyên** thư mục lưu `%AppData%\LangHeoMay` (đổi là mất nông trại), khóa gỡ cài `vn.vule.langheomay` (đổi là hiện hai mục trong Cài đặt Windows), và mutex `LangHeoMay.Running` ghi ở hai chỗ: `cmd/heomay/alone_windows.go`, `app/setup.nsi`.
 - **Số phiên bản** chỉ ở một chỗ: `Version` trong `internal/scene/title.go`. Bộ cài, thông tin tệp exe và workflow đều đọc từ đó.
@@ -82,6 +87,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - Chưa ai chơi thử trên Windows thật: độ mượt, tay cầm thật, nghe nhạc bằng tai, bộ cài. Mới thử bằng Wine và máy tự chơi.
 - Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
+- **Bản Mac chưa đóng, chưa chạy lần nào.** `app/mac.sh` mới diễn tập bằng công cụ giả trên Linux. Lượt GitHub Actions đầu tiên sẽ đóng thật và chụp lại màn hình lúc mở game (`mac-mo-thu` ở mục Artifacts): tải về xem trước khi báo anh.
+- Trên Mac, đang bật OpenKey hay EVKey thì có thể mất phím như UniKey bên Windows, chưa chữa. Bộ gõ có sẵn của Mac thì theo mã nguồn thư viện, phím tới game trước rồi mới tới bộ gõ, nên không sao; chưa thử thật.
 - Workflow trên GitHub chưa chạy lần nào.
 - **Lỗi nhỏ còn lại:** chơi bằng chuột vẫn phải bấm Esc để đóng bảng và mở Cài đặt.
 - Độ vui, nhịp chơi, chỗ gây chán: chưa có người thật nào đánh giá.
@@ -111,8 +118,8 @@ Kẹt câu nào thì đổi cách đưa vào, vẫn kẹt thì bỏ ý đó và 
 
 Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](docs/ke-hoach.md)**: vì sao cần nội dung mới, từng gói, từng ý đang có gì trong game và nên dẫn dắt ra sao. Anh đã đồng ý các ý và thứ tự; chi tiết trong đó là đề xuất, **chưa thiết kế nào được duyệt, đừng viết code trước**.
 
-1. **Đưa lên GitHub** nếu chưa: nhánh `main` và tag `v1.0.1`. Xem lượt chạy ở tab Actions có lỗi không, trang Releases đã có `Lang-Heo-May-Windows.zip` chưa.
-2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: lai màu lông, hội đổi theo năm, chợ phiên lên cấp, ghe buôn từ miền biển và miền núi. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
+1. **Đưa lên GitHub** nếu chưa: nhánh `main` và tag `v1.0.1`. Xem lượt chạy ở tab Actions có lỗi không, trang Releases đã có đủ `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` chưa. Lỗi ở phần Mac thì sửa trước khi làm việc khác.
+2. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026, làm ngay đợt này), theo thứ tự: màu lông hiếm, hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nhiều miền. Mỗi ý: thiết kế nửa trang, anh duyệt, viết code, thử, rồi mới sang ý sau.
 3. **Bản 1.1:** anh chơi thử 1.0.1 rồi góp ý thì sửa, xen vào lúc nào cũng được.
 4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
 5. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
@@ -125,6 +132,6 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 ## Bản đã giao
 
 - 1.0 (28/12/2026): một file .exe trong zip, giao trong chat. Lỗi nặng: không cưới được Thư, chơi bằng chuột không vào nhà được, bật UniKey thì mất phím.
-- 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài. Giao trong chat, chưa có trên trang Releases.
+- 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài. Bản Windows giao trong chat; bản Mac lần đầu có là do GitHub đóng. Chưa có trên trang Releases.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
-- Giữ đúng tên `Lang-Heo-May-Windows.zip`: link tải ở README trỏ thẳng vào tên này.
+- Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

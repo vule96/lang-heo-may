@@ -2,7 +2,7 @@
 
 Viết ngày 28/12/2026. Một năm trong game có 120 ngày.
 
-**Đã chốt với anh:** các ý, thứ tự ba gói, bốn ý học từ game khác, và điều kiện "mọi thứ phải tới tự nhiên".
+**Đã chốt với anh:** các ý, thứ tự ba gói, bốn ý học từ game khác, và ba điều kiện: mọi thứ tới tự nhiên, nghĩ mở rộng chứ không đóng khung, điều bất ngờ thì giữ kín.
 **Chưa chốt:** mọi chi tiết còn lại trong file này (con số, tên người, năm nào ra cái gì) là đề xuất. Mỗi ý phải viết thiết kế, anh duyệt, rồi mới viết code.
 
 ## Vì sao phải làm
@@ -15,20 +15,36 @@ Sau ba năm game vẫn chơi tiếp được mãi, nhưng gần như chỉ còn 
 
 **Đích:** năm 4 đến 6, rồi năm 7 đến 10, năm nào cũng có ít nhất 15 thứ mới theo `tools/thu_moi.py`, cộng với một chuyện lớn cả làng nhắc tới. Công cụ này mới đếm sáu sổ (gặt, câu, đào, nấu, gặp, chuyện); thêm loại nội dung nào thì thêm sổ của loại đó vào.
 
-## Bốn nguyên tắc cho cả kế hoạch
+## Sáu nguyên tắc cho cả kế hoạch
 
 1. **Mở theo chuyện đã xảy ra, không theo số năm.** Bến dựng xong thì ghe mới tới, chợ đông thì mới nới. Ai đã chơi tới năm 5 rồi mới cài bản mới cũng gặp đủ. Số năm trong bảng dưới chỉ là lúc người chơi bình thường sẽ gặp.
 2. **Tới tự nhiên.** Sáu câu phải trả lời được nằm ở `CLAUDE.md`, mục "Đưa ý mới vào cho tự nhiên". Ý nào kẹt thì bỏ, nói với anh.
 3. **Dùng lại cái đang có** trước khi vẽ bảng mới: bảng tin, chợ phiên, sổ, hội, cảnh trong `data/canh`.
 4. **File lưu cũ mở được.** Trường mới mang giá trị 0 phải có nghĩa là "chưa có gì xảy ra".
+5. **Mượn một, nở ra nhiều.** Game khác có một thứ hiếm thì mình có cả một họ, mỗi thứ tới bằng một đường. Đừng chép đúng khuôn rồi đổi tên. Trước khi trình một thiết kế, tự hỏi:
+   - Nở ra được bao nhiêu kiểu? Mới nghĩ được một, hai kiểu thì nghĩ tiếp.
+   - Người chơi năm thứ sáu còn gặp điều chưa từng thấy không?
+   - Nó có chạm vào phần khác của game để tự sinh ra chuyện không ai viết sẵn không?
+   - Thêm một kiểu mới có phải chỉ là thêm vài dòng dữ liệu không?
+6. **Giữ kín điều bất ngờ, kể cả với anh.** Anh cũng là người chơi. Cách giữ ở mục dưới.
+
+## Giữ kín với anh
+
+Anh dặn chiều 28/12/2026: màu lông hiếm có những màu nào thì **không cho anh biết**.
+
+- Không kể tên, số lượng, hình, cách có được: trong chat, trong file này, `CLAUDE.md`, README, commit message, lời giới thiệu bản mới, ảnh và video giới thiệu.
+- Anh duyệt **cách vận hành**, không duyệt danh sách. Báo cáo thì nói "đã xem hết hình, đã thử hết đường, không lỗi".
+- Dữ liệu bí mật để ở file riêng, dòng đầu ghi rõ "có bí mật, anh đừng mở". Hình của chúng cũng tách khỏi bảng hình chung.
+- Claude vẫn phải tự xem từng hình và thử từng đường, vì không ai xem lại giùm được.
+- Các ý khác cũng theo tinh thần này: trình cách làm, còn từng điều bất ngờ cụ thể thì chỉ kể khi anh hỏi.
 
 ## Mười năm nhìn một lượt
 
 | Năm | Chuyện lớn của làng | Thứ mới mình làm được | Gói |
 |---|---|---|---|
 | 1 | Về làng, dọn ruộng, làm quen | như hiện nay | đã có |
-| 2 | Hội bắt đầu đổi đề; con bê đầu tiên khác màu | để ý chọn con giống | 1.2 |
-| 3 | Chợ thứ Bảy chật sân; ghe buôn ghé bến mới; họp làng ba năm | nới chợ, đổi hàng với ghe | 1.2 |
+| 2 | Hội bắt đầu khác năm trước; con vật đầu tiên có màu chưa ai thấy | để ý dòng giống, giúp lo hội | 1.2 |
+| 3 | Chợ thứ Bảy chật sân; ghe buôn ghé bến mới; họp làng ba năm | nới chợ, gửi hàng đi xa | 1.2 |
 | 4 | Làng bầu lệ mới; năm đầu tiên có tính nết; mảnh bia đá đầu tiên | góp ý hương ước, đọc bia | 1.3 |
 | 5 | Mấy đứa trẻ trong làng lớn hẳn; có người cưới, người dọn đi | học nghề với nghệ nhân | 2.0 |
 | 6 | Làng bên sang thách đấu | kéo co, đua thuyền hai làng | 2.0 |
@@ -44,60 +60,87 @@ Anh chơi thử bản 1.0.1 rồi góp ý. Bản này xen vào lúc nào cũng �
 
 ## Bản 1.2: bốn ý học từ game khác
 
-Anh chọn chiều 28/12/2026. Danh sách gốc:
+Anh chọn chiều 28/12/2026. Danh sách gốc, cột cuối là hướng mở rộng anh yêu cầu:
 
-| Game | Họ làm gì | Mình làm | Công sức |
+| Game | Họ làm gì | Ý ban đầu | Mở rộng thành |
 |---|---|---|---|
-| A Wonderful Life | Nhân vật và dân làng già đi qua sáu chương, cha giúp con chọn nghề | "Chương hai" sau năm ba: con lớn, có người cưới, người dọn đi | Lớn, **không làm đợt này**, để ở bản 2.0 |
-| Fields of Mistria | Lai vật nuôi ra màu hiếm | Lai màu lông gà, bò, ngựa | Nhỏ |
-| Stardew Valley | Phim ở rạp xoay vòng hai năm mới lặp | Rối nước, hội hát, đề thi đổi theo năm | Nhỏ |
-| Grand Bazaar | Buôn bán ở chợ là phần chiến thuật chính | Chợ phiên thứ Bảy lên cấp | Vừa |
-| Trio of Towns | Thân với từng thị trấn thì cửa hàng ở đó thêm món | Ghe buôn từ miền biển, miền núi | Vừa |
+| Fields of Mistria | Lai vật nuôi ra màu hiếm | Lai màu lông gà, bò, ngựa | Nhiều họ màu hiếm cho mọi loài, nhiều đường tới, giữ kín |
+| Stardew Valley | Phim ở rạp xoay vòng hai năm mới lặp | Rối nước, hội hát, đề thi đổi theo năm | Cả hai mươi hội đều biến đổi, có hội tự phát, hội kể lại chuyện thật của làng |
+| Grand Bazaar | Buôn bán ở chợ là phần chiến thuật chính | Chợ phiên thứ Bảy lên cấp | Chợ lớn theo hướng mình buôn, mỗi phiên một khác |
+| Trio of Towns | Thân với từng thị trấn thì cửa hàng ở đó thêm món | Ghe buôn từ miền biển, miền núi | Nhiều miền, gửi hàng đi rồi chờ hồi âm |
+| A Wonderful Life | Nhân vật và dân làng già đi qua sáu chương | "Chương hai" sau năm ba | **Không làm đợt này** (công sức lớn), để ở bản 2.0 |
 
-Chỉ mượn ý về lối chơi. Tên, hình, lời, cách diễn ra đều của làng Heo May. Làm lần lượt theo thứ tự dưới đây, xong hẳn một ý mới sang ý khác.
+Chỉ mượn ý về lối chơi. Tên, hình, lời, cách diễn ra đều của làng Heo May.
 
-### 1. Lai màu lông (nhỏ)
+Mở rộng thì tốn công hơn ước lượng ban đầu (hai ý "nhỏ" thành vừa, hai ý "vừa" gần thành lớn). Vì vậy mỗi ý chia hai lớp: **khung** làm trước cho chạy được với một nhóm nội dung đủ phong phú, rồi **nở thêm** bằng dữ liệu ở các bản sau, không phải viết lại code.
 
-- **Bây giờ:** con non hai phần ba theo màu mẹ, còn lại ra màu bất kỳ trong các màu đang có. Trứng nở ra màu ngẫu nhiên, không dính gì tới con đẻ. Chưa có màu nào phải lai mới có. Ngựa chưa sinh sản, chuồng chỉ một con.
-- **Dẫn dắt (đề xuất):** một sáng có con bê màu chưa ai thấy. Ông Nghé qua xem, đi vòng quanh ba lượt, bảo hồi trẻ ông có nghe cụ thân sinh kể. Từ đó mình mới biết màu lông có đường đi của nó. Gà thì cô Mơ là người nhận ra. Không có bảng hướng dẫn, chỉ có lời hai người ấy gợi dần.
-- **Diễn ra:** con non lấy màu từ mẹ và từ những con khác trong chuồng. Vài cặp màu thỉnh thoảng ra màu hiếm. Con màu hiếm được làng tới xem, thi bò, thi gà có thêm lời khen, lái buôn hỏi mua.
-- **Dùng lại:** `internal/sim/herd.go` (`Join`, `AnyCoat`, `brood`), cảnh sáng dậy như chuyện "Bò sinh đôi", sổ sưu tầm.
-- **Phải làm mới:** hình cho mỗi màu hiếm (con lớn, con non, chân dung), màu của con đẻ phải đi theo quả trứng.
-- **Ngựa** khó hơn: phải có chỗ cho con thứ hai. Đề xuất ngựa con ở nhờ trại ông Nghé, Thông trông giúp.
-- **Coi chừng:** màu hiếm bán được giá là thành máy in tiền. Để giá gần như con thường, cái quý là hiếm và được nhắc tới.
+### 1. Màu lông hiếm
 
-### 2. Hội đổi theo năm (nhỏ)
+- **Bây giờ:** gia súc, gia cầm mỗi loài có hai tới bốn màu, năm đầu đã gặp được. Con non hai phần ba theo màu mẹ, còn lại ra màu bất kỳ trong các màu đó. Trứng nở ra màu ngẫu nhiên. Ngựa chưa sinh sản.
+- **Mở rộng:**
+  - Không chỉ gà, bò, ngựa: loài nào cũng có họ màu riêng, chia nhiều bậc hiếm. Có bậc cả đời nông trại may ra gặp một lần.
+  - Lai chỉ là một đường. Nghĩ thêm ít nhất năm đường khác hẳn nhau, đường nào cũng hợp lẽ với làng quê. Có những đường nào thì giữ kín luôn.
+  - Đừng dừng ở màu trơn. Ghép nhiều lớp để hai nông trại khó mà giống nhau.
+- **Dẫn dắt (đề xuất):** không có bảng hướng dẫn. Các cụ kể mỗi người một phách, nửa đúng nửa sai. Con đầu tiên ra đời thì ông Nghé hoặc cô Mơ qua xem, đi vòng quanh ba lượt rồi đoán già đoán non. Làng tự đặt tên cho màu ấy, tin đồn sang chợ, sang hội thi.
+- **Sổ:** chỉ ghi màu đã gặp. Không để ô trống, không báo còn thiếu bao nhiêu.
+- **Dễ mở:** đã thử, thêm một màu là thêm một dòng trong `art/thu.py`, rồi tên và độ hiếm trong `data/vat_nuoi.json`; hình con lớn, con non, ngựa có yên tự vẽ ra theo. Riêng gà con, vịt con hiện chưa đổi theo màu.
+- **Phải làm mới:** sổ gốc gác của từng con, trứng nhớ mẹ, chỗ cho ngựa thứ hai (đề xuất: ngựa con ở nhờ trại ông Nghé).
+- **Coi chừng:** hàm bày bán (`today` trong `scene/market.go`) và hàm chọn màu (`AnyCoat`) đang lấy mọi màu có trong dữ liệu, nên màu hiếm phải có dấu riêng để không lộ ra ở quầy bán. Cũng đừng để nó thành máy in tiền: cái quý là hiếm, đẹp, được nhắc tới.
 
-- **Bây giờ:** hội hát xoay ba bài. Rối nước năm nào cũng chú Tễu và con rồng. Thi nấu ăn không có đề. Lời mở hội không đổi.
-- **Dẫn dắt (đề xuất):** vài ngày trước hội có người lo chuyện đổi đề, vì việc của chính họ. Ông Rối than con rồng mục đuôi nên năm nay phải diễn tích khác, Tò với He đi khoe trước. Chú Ba Nồi chê năm ngoái ai cũng nấu canh cá. Người đi hội so năm nay với năm trước.
-- **Diễn ra:** rối nước ba, bốn tích xoay vòng; thi nấu ăn có đề mỗi năm (món từ khoai, món cho người già, món không lửa); thêm bài hát; mỗi hội có hai, ba bộ lời mở.
-- **Dùng lại:** `data/le_hoi.txt`, `scene/puppets.go`, `scene/judge.go`, bảng `songs` trong `scene/beats.go`.
-- **Phải làm mới:** cho phép ghi lời theo năm trong `le_hoi.txt`, hình con rối mới, luật chấm theo đề.
-- **Coi chừng:** đề phải làm được bằng món người chơi có thể đã biết. Báo đề trước ít nhất ba ngày.
+### 2. Hội mỗi năm một khác
 
-### 3. Chợ phiên lên cấp (vừa)
+- **Bây giờ:** hội hát xoay ba bài. Rối nước năm nào cũng chú Tễu và con rồng. Lời mở hội, luật thi không đổi.
+- **Mở rộng:** cả hai mươi hội đều biến đổi, nhờ ghép bốn thứ lại với nhau:
+  - **Đề:** năm nay thi gì, diễn tích gì, hát bài gì.
+  - **Khách:** ai lạ tới dự, đối thủ nào xuất hiện.
+  - **Trục trặc:** có chuyện hỏng giữa hội, mình giúp hay đứng xem đều được.
+  - **Dư âm:** chuyện hội năm ngoái được nhắc lại, thắng thua có người còn cay.
+  - Vài đề, vài khách, vài trục trặc đã ra hàng chục hội khác nhau cho mỗi ngày hội.
+- **Hội kể chuyện thật:** tích rối và bài hát năm nay lấy từ chuyện vừa xảy ra trong làng, có cả chuyện của chính mình. Bão quật, đám cưới, con bê lạ đều có thể lên sân khấu.
+- **Hội tự phát:** được mùa lớn, cầu mới, đám cưới to thì làng bày thêm một hội không có trong lịch, và có khi không bao giờ lặp lại.
+- **Dẫn dắt (đề xuất):** người lo hội than thở, bàn tán trước đó mấy ngày, vì việc của chính họ. Ông Rối than con rồng mục đuôi, Tò với He đi khoe trước. Đề thi báo trước ít nhất ba ngày và luôn làm được bằng thứ mình có thể có.
+- **Dùng lại:** `data/le_hoi.txt`, `scene/feast.go`, `scene/puppets.go`, `scene/beats.go`, `scene/judge.go`; điều kiện như trong `data/bat_ngo`.
+- **Phải làm mới:** cho `le_hoi.txt` ghi nhiều bộ lời, đề, khách theo điều kiện; máy ghép chuyện thật vào khuôn tích rối, lời hát.
+- **Coi chừng:** hội nào cũng có trục trặc thì hết bất ngờ. Có năm phải yên bình.
+
+### 3. Chợ phiên lớn theo mình
 
 - **Bây giờ:** thứ Bảy 7:00 tới trưa, ba sạp cố định (cô Quẻ, cô Sim, Cua) và sạp của mình, mỗi buổi tám khách.
-- **Dẫn dắt (đề xuất):** mình bán đều thì khách đồn nhau. Tới một hôm có người hỏi mua mà hàng đã hết, có người đứng chờ dưới nắng, bà Đong than chợ ồn quá không ngủ trưa được. Ông Thuận gọi mọi người lại bàn: che thêm mái, kê thêm sạp. Ai góp gì thì góp.
-- **Diễn ra:** chợ đi từ chợ sân đình, tới chợ có mái, tới chợ liên làng. Mỗi cấp thêm khách, thêm sạp của người đang có trong làng (bác Nho bán rượu, bà Phấn bán hương), thêm chuyện mặc cả. Khách quen nhớ món mình bán và quay lại hỏi.
-- **Chiến thuật:** khách mỗi tuần thèm một thứ, nghe được qua lời dân làng mấy hôm trước. Bày đúng thứ thì bán chạy.
-- **Dùng lại:** `scene/stall.go`, `scene/market.go`, cách góp gỗ, đá, tiền như dựng cầu, đình, bến (`data/lang.json`).
-- **Coi chừng:** đừng để đi chợ thắng hẳn thùng gửi bán. Đo lại tiền ba năm.
+- **Mở rộng:**
+  - **Không chỉ một đường lên cấp.** Mình hay bán gì thì chợ nghiêng về thứ đó, kéo theo sạp, khách, tên gọi khác nhau. Hai người chơi ra hai cái chợ khác nhau.
+  - **Mỗi phiên một nét:** theo mùa, theo trời, theo chuyện trong làng. Có phiên đông nghẹt, có phiên ế, có phiên họp ban đêm, có phiên có người lạ.
+  - **Khách quen có chuyện riêng,** nhớ món mình bán, quay lại, kể tiếp. Có người mua một món vì lý do mình chỉ hiểu ra sau nhiều phiên.
+  - **Tin đồn:** nghe dân làng mấy hôm trước thì đoán được phiên tới ai cần gì. Có tin sai.
+  - Người trong làng mở sạp theo chuyện đời của họ, không phải theo cấp chợ.
+- **Dẫn dắt (đề xuất):** mình bán đều thì khách đồn nhau, hàng hết mà người còn đứng chờ, bà Đong than ồn. Ông Thuận gọi mọi người bàn chuyện nới chợ, ai góp gì thì góp.
+- **Dùng lại:** `scene/stall.go`, `scene/market.go`, cách góp gỗ, đá, tiền ở `data/lang.json`, thẻ lời thoại.
+- **Phải làm mới:** sổ nhớ mình bán gì, khách quen, bộ nét của phiên chợ.
+- **Coi chừng:** đi chợ không được thắng hẳn thùng gửi bán. Đo lại tiền ba năm.
 
-### 4. Ghe buôn từ miền biển, miền núi (vừa)
+### 4. Ghe buôn từ nhiều miền
 
 - **Bây giờ:** thuyền trưởng Sóng ghé bến mỗi mùa ba đợt (từ ngày 5, 15, 25) nhưng chưa bán gì, chỉ nói chuyện, đặt hàng và bắn pháo hoa ngày hội. Lái buôn Xa tới mỗi Chủ nhật.
-- **Dẫn dắt (đề xuất):** chỉ có sau khi mình góp dựng Bến tàu lớn. Ông Chài kể có ghe lạ hỏi đường ngoài cửa sông. Lần đầu ghe chỉ ghé xin nước, thấy bến sâu thì hẹn chuyến sau chở hàng tới. Miền núi thì lái buôn Xa dắt về: ông gặp họ dọc đường.
-- **Diễn ra:** mỗi miền một người có tên, có mặt, có tính riêng. Mua bán, đổi hàng, biếu quà thì thân; càng thân thì chuyến sau chở thêm món lạ. Ghe đi theo mùa, lỡ chuyến này thì chờ chuyến sau.
-- **Dùng lại:** `data/cua_hang.json`, độ thân của dân làng, lịch khách trong `data/lich.txt`.
-- **Phải làm mới:** hai nhân vật (mặt mũi không giống ai), hình ghe, vài món chỉ hai miền này có, kèm món nấu từ chúng.
-- **Nối với ý 3:** hàng của ghe làm chợ liên làng có thứ để bán. Vì vậy làm sau chợ.
+- **Mở rộng:**
+  - **Nhiều miền,** không dừng ở biển và núi. Mỗi miền một người, một giọng, một kiểu làm ăn, một thứ hàng riêng.
+  - **Gửi hàng đi rồi chờ hồi âm:** gửi một món theo ghe, vài tuần sau có thứ quay về. Có khi là tiền, có khi là thư, một công thức, một hạt giống lạ, một người đi tìm chỗ đã làm ra món ấy.
+  - **Nơi xa hiện dần qua thư và lời kể,** mình không tới nhưng biết nó thế nào, và chuyện ở đó đi tiếp theo thứ mình gửi.
+  - **Ghe không đều như đồng hồ:** có chuyến trễ, có chuyến chở nhầm, có người theo ghe xuống rồi ở lại hết mùa.
+- **Dẫn dắt (đề xuất):** chỉ có sau khi góp dựng Bến tàu lớn. Ông Chài kể có ghe lạ hỏi đường ngoài cửa sông. Lần đầu ghe chỉ ghé xin nước, thấy bến sâu mới hẹn chuyến sau. Đường núi thì lái buôn Xa dắt về.
+- **Dùng lại:** `data/cua_hang.json`, độ thân, `data/lich.txt`, máy hẹn ngày của chuyện bất ngờ (`sau`, `hen`).
+- **Phải làm mới:** các nhân vật (mặt mũi không giống ai), hình ghe, món riêng từng miền, luật hồi âm.
+- **Coi chừng:** món gửi đi phải luôn có hồi âm, để người chơi không thấy mất trắng.
+
+### Bốn ý nuôi nhau
+
+Con vật lạ lên hội, rồi thành tích rối, tiếng đồn làm chợ đông, chợ đông thì thêm ghe tìm tới. Làm ý nào cũng chừa sẵn chỗ nối với ba ý kia. Đây là chỗ sinh ra những chuyện không ai viết trước.
 
 ## Bản 1.3: phần còn lại của "mỗi năm một khác"
 
+Gói này cũng theo nguyên tắc "mượn một, nở ra nhiều": ghép nhiều nét nhỏ thay vì liệt kê vài kiểu có sẵn.
+
 - **Thoại, làm trước.** Đưa mỗi người lên chừng 30 câu, ưu tiên người hay gặp, và câu biết nhắc chuyện năm ngoái. Đây là phần tốn công nhất gói này.
-- **Năm có tính nết.** Đầu năm một cụ xem trời rồi đoán: năm hạn, năm lắm mưa, năm được mùa, năm rét đậm. Cụ có khi đoán sai. Thời tiết, giá cả, chuyện bất ngờ lệch theo (bảng `sky` trong `sim/state.go`).
-- **Hương ước.** Cuối năm, ngay trong buổi họp làng đã có, mọi người bàn một lệ cho năm sau: chợ họp hai phiên, cấm chặt rừng một mùa, nhà nào cũng trồng một luống hoa. Mình nói một câu, mỗi người bầu theo tính của họ. Lệ áp dụng đúng một năm.
+- **Năm có tính nết.** Mỗi năm ghép vài nét: trời đất, mùa màng, lòng người. Ví dụ năm hạn mà làng đoàn kết khác hẳn năm hạn mà nhà nào cũng giận nhau. Đầu năm một cụ xem trời rồi đoán, có khi đoán sai. Thời tiết, giá cả, chuyện bất ngờ lệch theo (bảng `sky` trong `sim/state.go`).
+- **Hương ước.** Cuối năm, ngay trong buổi họp làng đã có, mọi người bàn một lệ cho năm sau: chợ họp hai phiên, cấm chặt rừng một mùa, nhà nào cũng trồng một luống hoa. Mình nói một câu, mỗi người bầu theo tính của họ. Lệ nào được bàn là do chuyện năm qua mà ra, có lệ hay thì giữ, có lệ hỏng thì năm sau cãi nhau rồi bỏ.
 - **Bia đá cổ.** Cô Ngoạn, khảo cổ, đã có câu nói làng này từng mang tên khác mà cô chưa đọc hết chữ. Mỗi năm tìm được một mảnh, ở những chỗ mình hay đi. Đọc dần ra chuyện ông nội và tên cũ của làng. Chú Tỉnh từng là thợ khắc đá, sẽ là người ghép.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
@@ -128,8 +171,7 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 | Việc | Effort | Giao gì |
 |---|---|---|
 | Thiết kế từng ý | High | nửa trang giấy, anh duyệt |
-| 1.2, ý 1 và 2 | High | gộp hoặc giao từng ý, tùy anh |
-| 1.2, ý 3 và 4 | Extra | bản 1.2, có video ngắn |
+| 1.2, từng ý trong bốn ý | Extra | gộp hoặc giao từng ý, tùy anh; video không lộ điều giữ kín |
 | 1.3 | Extra (thoại: High cũng được) | bản 1.3, có video |
 | 2.0 | Extra, chia ba đợt: người lớn lên, học nghề, làng bên | mỗi đợt một bản chơi được |
 | 3.0 | Extra, chia hai đợt: nước nổi, gia phả và đời sau | mỗi đợt một bản chơi được |
@@ -137,5 +179,5 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 ## Còn chờ anh quyết
 
 1. Bốn ý của bản 1.2 giao từng ý một hay gộp đủ bốn rồi giao?
-2. Con màu hiếm chỉ để ngắm và khoe, hay cho thêm lợi ích nhỏ?
+2. Con màu hiếm chỉ để ngắm và khoe, hay có ích thêm chút? Anh không trả lời thì Claude tự quyết và giữ kín.
 3. Ở bản 2.0, có cho cụ nào trong làng mất không, hay chỉ yếu dần và truyền nghề lại? Đề xuất: không ai mất, giữ game ấm áp.
