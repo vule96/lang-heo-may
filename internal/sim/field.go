@@ -128,6 +128,19 @@ func (s *State) wildField() {
 	}
 }
 
+// Needs is the tool that clears what stands on a tile, "" if nothing is in the way.
+func (t *Tile) Needs() string {
+	switch t.K {
+	case Weed:
+		return "liem"
+	case Branch, Stump, BigStump:
+		return "riu"
+	case Stone, Rock, Boulder:
+		return "bua"
+	}
+	return ""
+}
+
 // strike works one tile with a tool.
 func (p *Plot) strike(s *State, tool string, power, x, y int) Work {
 	t := p.At(x, y)

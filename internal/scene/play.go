@@ -469,8 +469,11 @@ func (p *play) look(g *Game, m *world.Map) hint {
 			}
 			return hint{key: BOk, text: n, x: float64(tx*16 + 8), y: float64(ty*16 - 8), do: func() { p.pick(g, tx, ty) }}
 		}
-		if st.N > 0 && pl.At(tx, ty) != nil {
-			if v := p.verb(g, st); v != "" {
+		if t := pl.At(tx, ty); st.N > 0 && t != nil {
+			if i := p.fitter(g, st, t.Needs()); i >= 0 { // the wrong tool would only cost strength
+				return hint{key: BOk, text: "Lấy " + data.Lower(g.itemOf(g.S.Bag[i]).Name), x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.slot, p.leafT = i, 90; g.Snd.Play("chon") }}
+			}
+			if v := p.verb(g, st); v != "" && !g.idle(t, st.ID) {
 				return hint{key: BOk, text: v, x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }}
 			}
 		}
@@ -479,6 +482,19 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		return hint{key: BOk, text: "Quăng câu", x: x, y: y - 20, do: func() { p.use(g) }}
 	}
 	return card
+}
+
+// idle tells whether a stroke would change nothing on a tile: done already, or not its place. A better tool reaches beyond it.
+func (g *Game) idle(t *sim.Tile, tool string) bool {
+	return g.S.Tools[tool] == 0 && (tool == "cuoc" && t.K != sim.Bare || tool == "binh_tuoi" && (t.K != sim.Tilled || t.Wet))
+}
+
+// fitter finds the tool a tile asks for among the things at hand, when another one is held out to it; -1 = none.
+func (p *play) fitter(g *Game, st *sim.Stack, need string) int {
+	if need == "" || st.ID == need || !slices.Contains([]string{"cuoc", "liem", "riu", "bua"}, st.ID) {
+		return -1
+	}
+	return slices.IndexFunc(g.S.Bag[:8], func(b sim.Stack) bool { return b.N > 0 && b.ID == need })
 }
 
 func (p *play) verb(g *Game, st *sim.Stack) string {
