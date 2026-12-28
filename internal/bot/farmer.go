@@ -486,7 +486,10 @@ func (b *Bot) Approach(id string) bool {
 		m := g.W.Maps[a.Map]
 		x, y, ok := a.X, a.Y+15, false
 		for _, o := range [4][2]float64{{0, 15}, {15, 0}, {-15, 0}, {0, -14}} {
-			if m.Free(a.X+o[0], a.Y+o[1]) {
+			taken := slices.ContainsFunc(g.W.Here(a.Map), func(c *world.Actor) bool {
+				return c != a && math.Abs(c.X-a.X-o[0]) < 10 && math.Abs(c.Y-a.Y-o[1]) < 7
+			})
+			if m.Free(a.X+o[0], a.Y+o[1]) && !taken {
 				x, y, ok = a.X+o[0], a.Y+o[1], true
 				break
 			}

@@ -221,7 +221,12 @@ func (b *Bot) Go(x, y float64) bool {
 			return true
 		}
 	}
-	if b.G.S.Feasting() == nil { // in the crowd of a feast one cannot get everywhere
+	for _, a := range w.Here(at) { // behind a counter, or in the crowd of a feast, one cannot get past people
+		if math.Hypot(a.X-w.Me.X, a.Y-w.Me.Y) < 24 {
+			return false
+		}
+	}
+	if b.G.S.Feasting() == nil {
 		b.fail("stuck on the way to %.0f, %.0f", x, y)
 	}
 	return false
