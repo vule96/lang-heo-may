@@ -18,6 +18,9 @@ func (b *Bot) Cast(hold int) bool {
 	for i := 0; i < max(2, hold); i++ {
 		b.do(scene.Input{Held: scene.BOk})
 	}
+	if b.G.Look().Screen != "play" { // somebody has spoken to him just now: he throws when that is over
+		b.Hush(nil)
+	}
 	for i := 0; i < 40 && b.G.Look().Rod == ""; i++ { // the arm may still be busy with what he has done before
 		b.do(scene.Input{})
 	}
