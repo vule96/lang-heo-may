@@ -76,7 +76,7 @@ func (g *Game) nameKid(k *sim.Kid) {
 		return
 	}
 	sex := map[bool]string{true: "nu", false: "nam"}[k.Girl]
-	n := &naming{pic: g.A.S("a/em_be." + sex), word: "Bé " + map[bool]string{true: "gái", false: "trai"}[k.Girl] + " của mình. Đặt tên cho con nhé.", then: func(s string) { k.Name = s }}
+	n := &naming{pic: g.A.S("p/noi_em_be." + sex), word: "Bé " + map[bool]string{true: "gái", false: "trai"}[k.Girl] + " của mình. Đặt tên cho con nhé.", then: func(s string) { k.Name = s }}
 	for _, l := range g.DB.Texts["*ten_con"] {
 		if l.Tags[0] == sex {
 			n.names = append(n.names, l.Text)

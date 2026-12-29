@@ -2,7 +2,7 @@
 
 @cham_2 | cham 2 | rung | 1700-2130 | -mua
 canh rung suoi+0,1
-ta suoi+6,1.4 trai
+ta suoi+5.6,0.2 trai
 dat cham suoi+0,0.2 len
 cho 30
 ke Một tấm vải dài trôi dọc bờ suối, kéo theo một vệt mực xanh.
@@ -55,7 +55,7 @@ noi cham ngai Miếng bốn mươi hai… hôm nào em pha, anh tới xem nhé. 
 canh rung suoi+0,1
 gio 2010
 nhac dem
-ta suoi+6,2 trai
+ta suoi+6,0.2 trai
 dat cham suoi+0,0.6 len
 cho 40
 ke Rừng tối om. Chỉ có tiếng nước, và Chàm ngồi bên suối với một cái chậu không.
@@ -125,10 +125,10 @@ tim cham 30
 canh nui dinh_nui+-1,0
 gio 1750
 ta dinh_nui+-6,1 phai
-dat cham dinh_nui+0,0.4 xuong
+dat cham dinh_nui+0.6,0.4 xuong
 cho 40
 noi cham vui Từ đây nhìn xuống, làng mình có đủ màu. Mái ngói đỏ, đồi chè xanh, biển kia thì chiều nào cũng khác.
-di ta dinh_nui+-1.8,0.6
+di ta dinh_nui+-0.8,0.6
 quay ta phai
 ke Chàm tháo cái khăn trên cổ, quàng sang cho mình. Vải mát như nước.
 noi cham ngai Nhuộm bằng nồi cuối cùng còn sót lại của hoa lam ấy. Đủ đúng một cái khăn.
@@ -162,7 +162,7 @@ tim cham 20
 # ---- Họa
 @hoa_si_cham_1 | hoa_si>cham 200 | lang_giua | 930-1300 | -mua -vo
 canh lang_giua ho_sen2+0,0
-ta ho_sen2+-7,0.6 phai
+ta ho_sen2+-5.6,2 phai
 dat hoa_si ho_sen2+0,0 len
 dat cham ho_sen2+2.2,0.2 trai
 cho 20

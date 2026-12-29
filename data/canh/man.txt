@@ -128,7 +128,7 @@ tien 300
 canh tap_hoa 9 8
 ta cua+0,-1 len
 dat man xem+0,1.4 xuong
-dat ba_dong quay+0.6,0.4 phai
+dat ba_dong quay+0.6,-0.4 phai
 dat phi khach+0,1 phai
 cho 30
 noi phi vui Thư của trường bánh, lần thứ ba rồi nghe Mận. Họ hỏi có đi hay không để người ta còn xếp chỗ.
@@ -143,7 +143,7 @@ noi ba_dong vui Ông ngoại con hồi trẻ gánh bánh bán khắp mấy làng
 noi ba_dong cuoi Con nướng cháy y như ổng. Chừng nào con hết cháy là bà biết con hơn ổng rồi.
 nhay man
 noi man buon Bà ơi…
-di man quay+1.6,0.4
+di man quay+2.2,0.4
 bong man tim
 ke Mận ôm bà. Phi quay mặt ra cửa, tự nhiên bận rộn với cái túi thư.
 noi ba_dong vui Mai kêu chú Nung qua trét lại lò. Trường trên tỉnh thì viết thư hỏi, học theo thư được không. Già rồi chớ đâu có dốt.

@@ -35,13 +35,13 @@ tieng phao
 cho 100
 
 @cap_hoi_hat
-canh lang_giua 75 58.5
+canh lang_giua 75 57.6
 gio 1830
-ta 74.2 60 len
-dat $em 75.8 60 len
-dat khue 75 57 xuong
-dat cu_nhi 77 57 xuong
-dat trong_ 73 57 xuong
+ta 74.2 58.6 len
+dat $em 75.6 58.6 len
+dat khue 75 56.2 xuong
+dat cu_nhi 77 56.2 xuong
+dat trong_ 73 56.2 xuong
 quanh
 cho 40
 ke Đèn rạp bật lên. Cụ Nhị kéo một tiếng dài, cả bãi im bặt.

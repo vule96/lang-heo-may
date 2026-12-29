@@ -366,7 +366,7 @@ canh lang_giua nha_truong_lang+0,2
 ta nha_truong_lang+-1.6,1.6 phai
 an het
 dat ong_thuan nha_truong_lang+1.4,1.4 trai
-dat cau_mot nha_truong_lang+0,2.6 len
+dat cau_mot nha_truong_lang+0,3.4 len
 gio 730
 cho 20
 sang

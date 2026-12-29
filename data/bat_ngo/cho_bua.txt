@@ -256,9 +256,9 @@ so hang_gia.that Anh Mồm quay lại. Anh ta bán hàng thật rồi, tặng m�
 
 @thung_roi | Thùng hàng rơi giữa đường | xom_tren 700-1800 | nang ngay:9 | 9 140
 tin Trên Xóm Trên, hình như có cái gì to to nằm chắn giữa đường.
-canh xom_tren nga_ba+0,1
-vat thung_roi nga_ba+1.4,1.6
-ta nga_ba+-1.4,1.6 phai
+canh xom_tren nga_ba+-0.6,-1.6
+vat thung_roi nga_ba+-0.4,-2
+ta nga_ba+-2.4,-2 phai
 ten
 gan
 ke Một cái thùng gỗ bung nắp nằm giữa ngã ba, dây buộc còn mới. Vết bánh xe đi thẳng, không quay lại.
@@ -284,8 +284,8 @@ tieng ruong
 anh dep_trai 0,0 1,1 140
 ke Trong thùng là bốn mươi chiếc dép. Toàn chiếc trái.
 anh het
-dat phi nga_ba+6.5,1.1 trai
-di phi nga_ba+2.8,1.8 nhanh
+dat phi nga_ba+9,-2.2 trai
+di phi nga_ba+1.6,-2.2 nhanh
 noi phi ngac DÉP! Đơn xin dép của tôi! Chín tháng rồi! … Khoan. Sao toàn chiếc trái vậy?
 noi phi buon Chú Trạm… chú điền đơn thiếu một ô rồi.
 tim phi 60
@@ -295,7 +295,7 @@ so thung_roi.mo Nhặt được thùng hàng rơi. Bên trong là bốn mươi c
 toi
 phut 120
 cho 20
-dat lai_xa nga_ba+3,1.8 trai
+dat lai_xa nga_ba+1.6,-2.2 trai
 sang
 noi lai_xa ngac Trời! Ông chủ trẻ ngồi đây trông giùm tôi à? Tôi chạy ngược mười dặm, tưởng mất rồi!
 noi lai_xa ngai Đời tôi bán hàng, ít khi phải cảm ơn ai. Để tôi nhớ lại xem nói sao… Cảm ơn.

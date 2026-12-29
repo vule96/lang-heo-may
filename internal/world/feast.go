@@ -6,7 +6,6 @@ import (
 	"math"
 	"slices"
 	"strconv"
-	"strings"
 )
 
 // posts are decorations that stand on poles: only these stop the feet, given as [from, width] in the picture.
@@ -73,11 +72,10 @@ func (w *World) gather() {
 			sit(id, p.X, p.Y, Down)
 		}
 	}
-	var crowns []Box // nobody likes to stand behind a tree
-	for _, t := range m.Things {
-		if strings.HasPrefix(t.Name, "cay") {
-			q := w.DB.Pics["v/"+t.Name+".0"]
-			crowns = append(crowns, Box{t.X + 2, t.Y + 8, q[2] - 4, q[3] - 12})
+	var tall []Box // nobody likes to stand behind a tree, a roof or a notice board
+	for _, t := range append(m.Things[:len(m.Things):len(m.Things)], stalls(m)...) {
+		if q := w.pic(t.Name); !t.Flat && q[2] > 26 && q[3] > 34 && !slices.Contains([]string{"day_den", "co_hoi", "cay_neu"}, t.Name) { // through these one sees well enough
+			tall = append(tall, Box{t.X, t.Y, q[2], q[3]})
 		}
 	}
 	lanes := w.lanes(m, f)
@@ -87,8 +85,8 @@ func (w *World) gather() {
 				return false
 			}
 		}
-		for _, b := range crowns {
-			if b.has(int(x), int(y)) || b.has(int(x), int(y)-20) {
+		for _, b := range tall {
+			if x+8 > float64(b[0]) && x-8 < float64(b[0]+b[2]) && y > float64(b[1]+12) && y < float64(b[1]+b[3]-2) {
 				return false
 			}
 		}
@@ -124,7 +122,18 @@ func (w *World) gather() {
 		}
 		return
 	}
-	for r := f.R[0] * 16; r <= f.R[1]*16; r += 26 {
+	from, to := f.R[0], f.R[1]
+	if f.Shape == "hang" { // rows before a stage; whoever finds no room there stands at the side
+		for row := 0.; row < f.R[1]; row++ {
+			for k := 0.; k < 9; k++ {
+				for _, s := range [2]float64{1, -1} {
+					next(f.X+s*(k*25+24+math.Mod(row, 2)*12), f.Y+f.R[0]*16+row*21, Up)
+				}
+			}
+		}
+		from, to = 5, 15
+	}
+	for r := from * 16; r <= to*16; r += 26 {
 		k := math.Floor(2 * math.Pi * r * .82 / 26)
 		for i := 0.; i < k; i++ {
 			a := (i + math.Mod(r/26, 1)) / k * 2 * math.Pi
@@ -144,6 +153,25 @@ func (w *World) gather() {
 			next(f.X+x, f.Y+y, d)
 		}
 	}
+}
+
+func stalls(m *Map) (o []Thing) {
+	for _, s := range m.Stalls {
+		o = append(o, s.Thing)
+	}
+	return o
+}
+
+// pic is where the picture of a thing outdoors lies in the atlas.
+func (w *World) pic(name string) [4]int {
+	n := "v/" + name
+	if name != "" && name[0] == '@' {
+		n = "n/" + name[1:]
+	}
+	if q := w.DB.Pics[n+".0"]; q[2] > 0 {
+		return q
+	}
+	return w.DB.Pics[n]
 }
 
 // lanes are the ways that must stay open: from every door and every road to the middle of the feast.

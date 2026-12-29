@@ -1,6 +1,6 @@
 # Lễ hội trong năm. Mỗi hội một đoạn:
 # @mã | mùa ngày | tên | hình ở lịch | bản đồ | giữa hội (điểm ảnh) | từ-tới | người chủ trì | trò (trống = không thi) | doi = rủ người đi cùng được
-# dung vong a b: đứng quanh giữa hội, cách từ a tới b ô.  dung bo y n: n hàng dọc bờ, nhìn ra nước.  dung hang n: n hàng nhìn lên sân khấu.
+# dung vong a b: đứng quanh giữa hội, cách từ a tới b ô.  dung bo y n: n hàng dọc bờ, nhìn ra nước.  dung hang y n: n hàng nhìn lên sân khấu, hàng đầu cách giữa hội y ô; ai hết chỗ thì đứng hai bên.
 # cho ai x,y hướng: chỗ riêng, tính bằng ô từ giữa hội.   bay hình x,y [phang]: đồ trang trí; phang = nằm sát đất.
 # giai 1|2|3 tien:n đồ:n ...: thưởng nhất, nhì ba, và có mặt.   gio n: cuộc thi mất mấy phút.
 # tin mo moi luat nhat nhi thua roi: lời báo trước, mở hội, mời vào thi, luật chơi, khi thắng, khi nhì ba, khi thua, khi hỏi lại. ~nét mặt đứng đầu câu.
@@ -55,7 +55,7 @@ loi gia: Già thêm một tuổi là lời thêm một tuổi. Tính thế mới
 
 @xuong_dong | xuan 8 | Hội xuống đồng | c/lua_nep.4 | xom_tren | 500 340 | 800-1500 | ong_nghe | cay |
 dung vong 3 10
-cho ong_nghe -1.4,-1.4 xuong
+cho ong_nghe -2.6,-1.4 xuong
 cho ong_thuan 1.4,-1.6 xuong
 bay co_hoi -3.4,-2.6
 bay co_hoi 3.8,-2.6
@@ -274,12 +274,12 @@ loi gia: Tiếng trống này… Tim tôi vẫn đập theo như hồi hai mươ
 loi gia: Ngày trước thắng thì được đầu heo. Giờ được tôm hùm. Đời lên rồi.
 
 @mua_roi | ha 13 | Múa rối nước | u/i_roi | xom_tren | 867 690 | 1600-2100 | ong_roi | roi |
-dung vong 7.4 13
+dung hang 5.55 1
 cho ong_roi -2.2,6 len
 cho to_ -7.6,3.4 phai
 cho he_ -8.4,4.2 phai
-bay day_den 0,9.4
-bay trong_cai -9.6,1.4
+bay day_den 0,6.4
+bay trong_cai 6.5,5.5
 giai 1 tien:2000 con_teu:1
 giai 2 tien:800
 giai 3 banh_troi:1
@@ -352,7 +352,7 @@ bay ong_phao -4.6,13
 bay ong_phao 4.4,13
 bay day_den -6,-2.6
 bay day_den 6,-2.6
-bay sap_banh -10,-1.4
+bay sap_banh -8.4,-1.6
 tin: Tối hai bốn mùa hạ, thuyền trưởng Sóng bắn pháo hoa ngoài bến, tám giờ tối bắt đầu. Đi hai người thì vui hơn.
 mo: ~cuoi Hô! Ta chở pháo hoa qua bảy vùng biển, ướt mất một nửa. Nửa còn lại bắn cho làng này xem!
 mo: Tám giờ ta châm lửa. Ai muốn rủ ai thì rủ lẹ đi, pháo không đợi người nhát.
@@ -375,7 +375,7 @@ loi gia: Mắt mờ thì nhìn pháo hoa lại càng đẹp, nó nhòe ra cả t
 loi gia: Năm nào tôi cũng bảo đây là lần cuối đi xem. Mười hai năm rồi đấy.
 
 @hoi_hat | thu 3 | Hội hát | u/b_nhac | lang_giua | 1201 936 | 1600-2100 | khue | hat | doi
-dung vong 3 11
+dung hang 1.4 5
 cho khue 0,-1.6 xuong
 cho trong_ -2,-1.6 xuong
 cho cu_nhi 2,-1.6 xuong
@@ -561,8 +561,8 @@ bay thanh_tuyet -3,-.6
 bay thanh_tuyet 3,-.6
 bay thanh_tuyet -3,2.2
 bay thanh_tuyet 3,2.2
-bay nguoi_tuyet -7,-3.6
-bay nguoi_tuyet 7.4,-3.6
+bay nguoi_tuyet -8.6,-2.4
+bay nguoi_tuyet 9.6,-2.4
 giai 1 tien:1500 khoai_nuong:4 sup_bap:1
 giai 2 tien:600 khoai_nuong:2
 giai 3 khoai_nuong:1
@@ -697,7 +697,7 @@ loi gia: Ấm quá. Ngủ gật thì gọi bà dậy nhé, bà còn đợi bốc
 
 @giao_thua | dong 30 | Giao thừa | u/sao | lang_giua | 780 384 | 1800-2559 | ong_thuan | | doi
 dung vong 4 11.5
-cho ong_thuan 0,-1.8 xuong
+cho ong_thuan 2.4,-1.4 xuong
 bay noi_banh -3.4,-1.8
 bay lua_trai 0,.6
 bay cay_neu -9,-4

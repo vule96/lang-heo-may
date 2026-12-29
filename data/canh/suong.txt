@@ -30,7 +30,7 @@ cho_do tra_kho 2
 canh doi_che san_che+0,1
 ta san_che+-6,2.6 phai
 dat suong san_che+0,0.6 trai
-dat ong_hao san_che+-2,0.6 phai
+dat ong_hao san_che+-2.8,0.9 phai
 cho 30
 noi ong_hao vui Bốn vạn. Cả đời hái chè cô không thấy nổi từng ấy tiền. Tôi còn cho bà cụ ở lại căn nhà, tới… hết mùa.
 noi suong vui Cháu cảm ơn ông. Ông uống thêm chén nữa rồi về kẻo tối.

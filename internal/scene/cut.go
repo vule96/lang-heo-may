@@ -323,15 +323,13 @@ func (c *cut) animate(g *Game) (hold bool) {
 		w.b.Walk += w.sp
 		if math.Abs(dx) > w.sp {
 			w.b.X += math.Copysign(w.sp, dx)
-			w.b.Dir = world.Left
-			if dx > 0 {
-				w.b.Dir = world.Right
+			if math.Abs(dx) > 5 { // the last few pixels do not turn anybody round
+				w.b.Dir = toward(dx, 0)
 			}
 		} else if math.Abs(dy) > w.sp {
 			w.b.Y += math.Copysign(w.sp, dy)
-			w.b.Dir = world.Up
-			if dy > 0 {
-				w.b.Dir = world.Down
+			if math.Abs(dy) > 5 {
+				w.b.Dir = toward(0, dy)
 			}
 		} else {
 			w.b.X, w.b.Y = p.X, p.Y

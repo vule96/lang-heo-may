@@ -581,7 +581,8 @@ def lang_giua():
     d.rung(88, 20.6, 8, 6.6, 4, CAY, 2.6)
     d.rung(28, 58.6, 17, 7.4, 9, CAY, 2.6)
     d.rung(53, 58.6, 16, 3, 4, CAY, 2.8)
-    d.rung(68, 61, 15, 5, 7, CAY, 2.6)
+    d.rung(65.6, 62.4, 3.4, 3.4, 2, CAY, 2.6)  # the green before the stage stays open for whoever comes to listen
+    d.rung(81, 63.4, 2.4, 2.4, 1, CAY, 2.6)
     d.rung(37.6, 48.4, 9, 2.4, 1, CAY, 3)
     d.rung(93, 0, 3, 30, 5, CAY, 2.6)
     d.rung(10, 59, 18, 6, 6, BUI, 3)
@@ -656,13 +657,16 @@ def doi_che():
     d.dat("cay_chuoi", 53.4, 17.4)
     d.hoa("hong", 39.4, 16.4)
     # ---- rows of tea, bending with the hill
-    for y0, y1, x0, x1, ph in ((8.8, 22.6, 2, 27, 0), (28.4, 46.6, 2, 27, 5), (28.4, 46.6, 33, 58, 9)):
+    for y0, y1, x0, x1, ph in ((8.8, 22.6, 2, 27, 0), (28.4, 46.6, 2, 27, 5), (28.4, 46.6, 34.4, 57, 9)):
         y = y0
         while y < y1:
-            at = [4 * round(4 * (y + 0.9 + 0.7 * math.sin(x * 0.24 + ph * 0.2))) for x in range(x0, x1 + 1, 3)]
+            at = [4 * round(4 * (y + 0.9 + 0.7 * math.sin(x * 0.24 + ph * 0.2))) for x in range(int(x0), x1 + 1, 3)]
+            q = x0 + 0.45 * math.sin(y * 0.42 + ph)  # no two rows end on one line
+            if max(at) < (y1 + 0.6) * 16:
+                d.dat("che_dau", q - 0.44, at[0] / 16, (12, 9)), d.dat("che_cuoi", q + 3 * (len(at) - 1) + 0.44, at[-1] / 16, (12, 9))
             for i, (a, b) in enumerate(zip(at, at[1:])):
                 if max(a, b) < (y1 + 0.6) * 16:
-                    d.dat({0: "che", 4: "che_x1", 8: "che_x2", -4: "che_l1", -8: "che_l2"}[b - a], x0 + 3 * i + 1.5, max(a, b) / 16, (46, 9))
+                    d.dat({0: "che", 4: "che_x1", 8: "che_x2", -4: "che_l1", -8: "che_l2"}[b - a], q + 3 * i + 1.5, max(a, b) / 16, (46, 9))
             y += 2.3
     for x, y in ((6, 27.6), (20.4, 27.6), (38, 27.8), (52, 27.8)):
         d.dat("cay_non1", x, y + 0.1)

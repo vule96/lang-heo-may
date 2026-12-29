@@ -45,7 +45,7 @@ phut 90
 canh rung hai2
 gio 1810
 an het
-ta hai2+-2.6,0.8 phai
+ta hai2+-3.4,0.8 phai
 dat thong hai2+-0.8,0.6 phai
 vat a/cho.phu_quoc.trai1 hai2+0.6,1.8
 dat vai_ hai2+2.2,1 trai

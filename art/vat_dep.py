@@ -184,6 +184,26 @@ def che_doc(k):
 for k_, n_ in ((4, "x1"), (8, "x2"), (-4, "l1"), (-8, "l2")):
     bon("che_" + n_, che_doc(k_))
 
+
+def che_dau(trai):
+    """The round end of a row."""
+
+    def f(m):
+        a = che_moi(m)[:, 16:30].copy()
+        h, w = a.shape[:2]
+        x = np.arange(w) if trai else w - 1 - np.arange(w)
+        z = a[..., 3] > 0
+        z &= ((x[None, :] - w) / (w - 0.5)) ** 2 + ((np.arange(h)[:, None] - h * 0.54) / (h * 0.56)) ** 2 < 1
+        a[~z] = 0
+        put(a, z & nb(~z & (np.arange(h)[:, None] >= 0)) & (x[None, :] < w - 1), LA5["dam"][m if m != 2 else 0][4])
+        return a
+
+    return f
+
+
+bon("che_dau", che_dau(True))
+bon("che_cuoi", che_dau(False))
+
 QUA_ = dict(trai_dao="#ff9a8c", trai_man="#e0507c", trai_vai="#f2543f", xoai="#ffc040", trai_hong="#ff7a34", buoi_da_xanh="#d0e878", cam="#ffa034")
 
 

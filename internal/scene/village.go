@@ -108,7 +108,7 @@ func (g *Game) village(c cast) {
 		cx, cy = cx+g.T%4/2*2-1, cy+(g.T/2)%3-1
 	}
 	g.cam = [2]float64{float64(cx), float64(cy)}
-	if cx < 0 || cy < 0 {
+	if cx < 0 || cy < 0 || cx+v.W > m.W*16 || cy+v.H > m.H*16 {
 		v.Clear(gfx.RGB(0x1c1424))
 	}
 	var ps []piece
@@ -156,12 +156,12 @@ func (g *Game) village(c cast) {
 		if c.Bare {
 			break
 		}
-		if q.Name != "" && !slices.Contains(c.Gone, q.Name) {
+		if q.Name != "" {
 			things = append(things, q.Thing)
 		}
 	}
 	for _, t := range things {
-		if se == 3 && gone(t.Name) {
+		if se == 3 && gone(t.Name) || slices.Contains(c.Gone, t.Name) {
 			continue
 		}
 		var s gfx.Sprite

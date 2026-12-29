@@ -256,15 +256,16 @@ tieng vo_tay
 vui_ca_lang
 cho 60
 toi
-canh thu_vien 12 8
+canh thu_vien 10.6 7
 gio 900
-vat tu_kinh 12.6 7.2
-vat tu_kinh 16.4 7.2
-ta 11 9.4 len
-dat thay_nghien 13.4 7.9 trai
-dat ve_ 17.2 9 len
-dat gu 14.6 10 len
-dat co_ngoan 9.4 8.6 phai
+cat ke_sach3
+vat tu_kinh 8.4 4.9
+vat tu_kinh 12.2 4.9
+ta 9.2 7.4 len
+dat thay_nghien 7.2 6.2 phai
+dat ve_ 12 6.3 len
+dat gu 10.6 6.9 len
+dat co_ngoan 14.2 6.3 trai
 sang
 cho 30
 noi gu ngac Sao còn một cái ngăn trống vậy thầy?
@@ -319,7 +320,7 @@ dat do_ bo_suoi+0.4,1 trai
 dat com_ bo_suoi+-5,2.6 phai
 dat tam_ bo_suoi+-0.8,-0.4 trai
 dat mam_ bo_suoi+-6.2,1.8 phai
-dat trau_ bo_suoi+-2.4,3.4 len
+dat trau_ bo_suoi+-3.2,3.4 len
 dat rom_ bo_suoi+1.4,2 trai
 sang
 roi dom

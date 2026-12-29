@@ -88,11 +88,11 @@ noi yen vui Mà lạ ha. Mười hai năm em chỉ thấy biển lấy đi. Bữ
 
 @yen_8 | yen 8 | nha_chai | 700-1500 | -vo
 canh nha_chai 8 7
-ta cua+0,-1 len
+ta cua+-2,-1 len
 dat yen ghe1+-0.6,0 phai
 dat ong_chai quay+0,0 xuong
-dat chu_luoi khach+0.6,0.6 len
-dat long khach+2,1.2 len
+dat chu_luoi khach+0,0.6 len
+dat long khach+2.6,1.6 trai
 cho 20
 ke Trên bàn là một quả chuông tàu nhỏ, xanh rêu. Yến lặn lên sáng nay, từ bãi đá ngầm.
 noi yen buon Ba. Chuông Én Biển nằm trong khe đá, dây buộc rất kỹ. Hổng phải tàu tự chìm. Có người cột nó lại. Ba biết gì mà ba giấu con?
