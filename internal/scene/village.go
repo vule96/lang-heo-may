@@ -512,6 +512,47 @@ func (g *Game) seat(m *world.Map, b *world.Body) (p world.Pt, ok bool) {
 	return p, false
 }
 
+// box is where a thing stands on the map and how large its picture is; a house counts as nothing, it has its door.
+func (g *Game) box(m *world.Map, t world.Thing) (x, y, w, h float64) {
+	s := g.A.S("p/" + t.Name)
+	if m.Outdoor {
+		s = g.A.In(t.Name, g.S.Look())
+	} else if strings.HasPrefix(t.Name, "mang") {
+		s = g.A.S("p/mang_khong")
+	}
+	if s.H > 90 {
+		return
+	}
+	return float64(t.X), float64(t.Y), float64(s.W), float64(s.H)
+}
+
+// thing is what one uses at a spot, if that has a picture of its own.
+func (g *Game) thing(m *world.Map, q world.Spot) (found world.Thing, ok bool) {
+	tx, ty, best := q.X+world.DX[q.Dir]*12, q.Y+world.DY[q.Dir]*14, 1e9
+	look := func(t world.Thing) {
+		x, y, w, h := g.box(m, t)
+		low := y + h + 10
+		if t.Flat && !m.Outdoor { // it hangs on the wall
+			low += 30
+		}
+		if w == 0 || tx < x-4 || tx > x+w+4 || ty < y || ty > low || slices.ContainsFunc([]string{"cay_", "rao", "den_", "cua_so"}, func(p string) bool { return strings.HasPrefix(t.Name, p) }) {
+			return
+		}
+		if d := math.Abs(x+w/2-tx) + math.Abs(y+h-ty); d < best {
+			found, ok, best = t, true, d
+		}
+	}
+	for _, t := range m.Things {
+		look(t)
+	}
+	for _, t := range m.Stalls {
+		if t.Name != "" {
+			look(t.Thing)
+		}
+	}
+	return
+}
+
 // after tells whether lamps burn in the houses.
 func after(clock int) bool { return clock >= 18*60+20 || clock < 5*60+40 }
 

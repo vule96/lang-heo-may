@@ -553,7 +553,7 @@ func (k *keys) Draw(g *Game) {
 		p.T(h, [3]int{92, 236, 440}[i], 60, sub)
 	}
 	p.Fill(86, 72, 468, 1, line)
-	for i, r := range [][3]string{{"Đi lại", "WASD, mũi tên, bấm chuột xuống đất", "Cần trái"}, {"Làm, nói chuyện, chọn", "E, Enter, chuột trái", "A"}, {"Tặng, ăn, xem vật nuôi", "F, chuột phải", "X"}, {"Đổi đồ trên tay", "1–8, Q, R, lăn chuột", "LB, RB"}, {"Chạy", "Giữ Shift", "LT, RT"}, {"Túi đồ", "Tab", "Y"}, {"Lịch và bản đồ", "M", "Back"}, {"Người làng, vật nuôi", "J", "Nhấn cần trái"}, {"Phóng to, thu nhỏ", "Phím + và –, Z", "Lên, xuống trên cần phải"}, {"Cài đặt, quay lại", "Esc", "Start, B"}, {"Toàn màn hình", "F11", ""}} {
+	for i, r := range [][3]string{{"Đi lại", "WASD, mũi tên, bấm chuột xuống đất", "Cần trái"}, {"Làm, nói chuyện, chọn", "E, Enter, chuột trái", "A"}, {"Tặng, ăn, xem vật nuôi", "F, chuột phải", "X"}, {"Đổi đồ trên tay", "1–8, Q, R, lăn chuột", "LB, RB"}, {"Chạy", "Giữ Shift", "LT, RT"}, {"Túi đồ", "Tab, bấm vào ô đang cầm", "Y"}, {"Lịch và bản đồ", "M, bấm vào đồng hồ", "Back"}, {"Người làng, vật nuôi", "J, bấm vào ô tiền", "Nhấn cần trái"}, {"Phóng to, thu nhỏ", "Phím + và –, Z", "Lên, xuống trên cần phải"}, {"Cài đặt, quay lại", "Esc, bấm vào mặt mình, dấu x đỏ", "Start, B"}, {"Toàn màn hình", "F11", ""}} {
 		y := 80 + i*21
 		if i%2 == 1 {
 			p.Fill(86, y-4, 468, 19, gfx.RGB(0xf8ecc8))

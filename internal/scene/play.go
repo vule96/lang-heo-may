@@ -824,6 +824,85 @@ func (g *Game) eat(slot int) bool {
 	return true
 }
 
+// signs are the pictures that stand for a place some steps away from it: the board of a building site, the boat by the jetty.
+var signs = map[string][]string{"nha_khach": {"bien_duong", "nen_mong"}, "bai_cho": {"bien_duong"}, "cau_gay": {"bien_duong"}, "ra_dao": {"bien_duong", "thuyen_do"}, "ben": {"thuyen_do"}}
+
+// spotAt is the thing to use that a click means: the one whose picture is there, else the nearest within a step.
+func (p *play) spotAt(g *Game, m *world.Map, x, y float64) (sp act, q world.Spot, ok bool) {
+	hand := p.hand(g).ID
+	pool := m.Water(int(x), int(y)) != "" && hand != "can_cau" && hand != "binh_tuoi"
+	on := func(t world.Thing) bool {
+		l, u, w, h := g.box(m, t)
+		return w > 0 && x > l-2 && x < l+w+2 && y > u-2 && y < u+h+6
+	}
+	best := 1e9
+	for _, a := range spots[m.ID] {
+		s, there := m.Places[a.at]
+		if !there {
+			continue
+		}
+		dx, dy := x-s.X-world.DX[s.Dir]*12, y-s.Y-world.DY[s.Dir]*14
+		d := math.Hypot(dx, dy)
+		t, seen := g.thing(m, s)
+		sign := func(t world.Thing) bool { return slices.Contains(signs[a.at], t.Name) && on(t) }
+		idle := a.text(g) == ""
+		switch {
+		case seen && on(t) && !(idle && t.Flat): // a bridge that stands is there to be walked on
+			d /= 100
+		case d < 22:
+		case idle:
+			continue
+		case !seen && s.Dir == world.Up && math.Abs(dx) < 22 && dy < 0 && dy > -36, // an opening in the rock
+			d < 110 && pool && (a.at == "ao" || a.at == "suoi"),
+			d < 110 && (slices.ContainsFunc(m.Things, sign) || slices.ContainsFunc(m.Stalls, func(q world.Stall) bool { return sign(q.Thing) })):
+			d += 100
+		default:
+			continue
+		}
+		if idle { // two may share a place: the one that has something to offer
+			d += 1000
+		}
+		if d < best {
+			sp, q, ok, best = a, s, true, d
+		}
+	}
+	return
+}
+
+// target is the tile that a click means and what is on it: a boulder and the crown of a fruit tree are larger than their tile.
+func (p *play) target(g *Game, m *world.Map, x, y float64) (tx, ty int, t *sim.Tile, log *sim.Log) {
+	pl, hand := g.S.Plot(m.ID), p.hand(g).ID
+	tx, ty = int(x)>>4, int(y)>>4
+	over := func(i, j int, w, h float64) bool {
+		return math.Abs(x-float64(i*16+8)) < w && y > float64(j*16)-h && y < float64(j*16+17)
+	}
+	lump := func(k uint8, i, j int) bool {
+		s := map[uint8][2]float64{sim.BigStump: {14, 16}, sim.Rock: {18, 13}, sim.Boulder: {21, 14}}[k]
+		return s[0] > 0 && over(i, j, s[0], s[1])
+	}
+	for j := ty + 3; j >= ty; j-- {
+		for i := tx - 1; i <= tx+1; i++ {
+			if t := pl.At(i, j); t != nil && t.K == sim.Sapling && t.Ripe && over(i, j, 21, 36) {
+				return i, j, t, nil
+			}
+		}
+	}
+	if t, log = pl.At(tx, ty), g.S.LogAt(m.ID, tx, ty); log != nil || t != nil && t.Solid() {
+		return
+	}
+	for j := ty + 1; j >= ty; j-- {
+		for i := tx - 1; i <= tx+1; i++ {
+			if l := g.S.LogAt(m.ID, i, j); l != nil && (lump(l.K, i, j) || i == tx && over(i, j, 9, 8)) {
+				return i, j, pl.At(i, j), l
+			}
+			if q := pl.At(i, j); q != nil && lump(q.K, i, j) && hand == map[bool]string{true: "riu", false: "bua"}[q.K == sim.BigStump] {
+				return i, j, q, nil // with the hoe in his hand he means the ground beside it
+			}
+		}
+	}
+	return
+}
+
 // click: with the mouse alone one can walk, work and talk.
 func (p *play) click(g *Game, m *world.Map) {
 	if i := p.hits.at(g.In.MX, g.In.MY); i >= 0 {
@@ -836,6 +915,12 @@ func (p *play) click(g *Game, m *world.Map) {
 			g.Snd.Play("chon")
 		} else if i == 20 {
 			g.Push(newCalendar(g))
+			g.Snd.Play("mo")
+		} else if i == 21 {
+			g.Push(newPause(g))
+			g.Snd.Play("mo")
+		} else if i == 22 {
+			g.Push(newFolk(g))
 			g.Snd.Play("mo")
 		}
 		return
@@ -875,7 +960,11 @@ func (p *play) click(g *Game, m *world.Map) {
 		return
 	}
 	for _, a := range g.W.Here(m.ID) {
-		if math.Abs(a.X-x) < 12 && y < a.Y+4 && y > a.Y-40 {
+		on := math.Abs(a.X-x) < 12 && y < a.Y+4 && y > a.Y-40
+		if s := g.W.AtStand(a); s != nil { // his goods are as good as he is
+			on = on || math.Abs(float64(s.X)-x) < 30 && y < float64(s.Y)+4 && y > float64(s.Y)-52
+		}
+		if on {
 			if math.Hypot(a.X-b.X, a.Y-b.Y) < 46 {
 				face(a.X, a.Y)
 				g.meet(a)
@@ -933,17 +1022,14 @@ func (p *play) click(g *Game, m *world.Map) {
 		})
 		return
 	}
-	for _, sp := range spots[m.ID] {
-		if q, ok := m.Places[sp.at]; ok && math.Hypot(q.X+world.DX[q.Dir]*12-x, q.Y+world.DY[q.Dir]*14-y) < 22 {
-			sp, q := sp, q
-			walk(q.X, q.Y, func() {
-				b.Dir = q.Dir
-				if sp.text(g) != "" {
-					sp.do(g, p)
-				}
-			})
-			return
-		}
+	if sp, q, ok := p.spotAt(g, m, x, y); ok {
+		walk(q.X, q.Y, func() {
+			b.Dir = q.Dir
+			if sp.text(g) != "" {
+				sp.do(g, p)
+			}
+		})
+		return
 	}
 	if f := g.S.FindAt(m.ID, int(x), int(y)+6); f != nil {
 		walk(float64(f.X), float64(f.Y+9), func() { face(float64(f.X), float64(f.Y-6)); try() })
@@ -957,13 +1043,7 @@ func (p *play) click(g *Game, m *world.Map) {
 			}
 		}
 	}
-	tx, ty := int(x)>>4, int(y)>>4
-	pl, log := g.S.Plot(m.ID), g.S.LogAt(m.ID, tx, ty)
-	if log == nil { // a big stump is taller than its tile
-		log = g.S.LogAt(m.ID, tx, ty+1)
-		ty += map[bool]int{true: 1}[log != nil]
-	}
-	if t := pl.At(tx, ty); t != nil || log != nil || g.inMine() && g.W.Floor.At(tx, ty) != nil {
+	if tx, ty, t, log := p.target(g, m, x, y); t != nil || log != nil || g.inMine() && g.W.Floor.At(tx, ty) != nil {
 		cx, cy := float64(tx*16+8), float64(ty*16+10)
 		act := func() {
 			face(cx, cy)
@@ -990,7 +1070,7 @@ func (p *play) click(g *Game, m *world.Map) {
 				return
 			}
 		}
-		if t != nil && t.Ripe || busy {
+		if t != nil && (t.Ripe || t.Bug) || busy {
 			if d := math.Hypot(cx-b.X, cy-b.Y); d < 24 && d > 6 {
 				act()
 				return
@@ -1286,6 +1366,8 @@ func (p *play) hud(g *Game) {
 	}
 	b.Board(x0-9, y0, 8*26+17, 37)
 	p.hits.add(6, 6, 152, 46, 20)
+	p.hits.add(4, 332, 130, 24, 21)
+	p.hits.add(532, 6, 102, 28, 22)
 	for i := 0; i < 8; i++ {
 		st, x := s.Bag[i], x0+i*26
 		b.Slot(x, y0+6, 25, i == p.slot, false, 0)

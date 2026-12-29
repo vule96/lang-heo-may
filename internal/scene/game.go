@@ -121,6 +121,7 @@ type Game struct {
 	bannerT  int
 	under    string // a second line, smaller
 	flash    int    // of a camera
+	mouse    bool   // the mouse was used last: an open sheet shows where to close it
 	rang     int    // the minute at which the temple bell was last heard
 	rumoured int    // the day, plus one, on which something going on has been told
 	asked    int    // what a villager has already asked for in this talk: 1 a favour, 2 a hand at his work
@@ -137,7 +138,7 @@ func NewGame(db *data.DB, a *Art, snd Sound, dir string) *Game {
 	if b, err := os.ReadFile(filepath.Join(dir, "caidat.json")); err == nil {
 		json.Unmarshal(b, &g.Set)
 	}
-	g.P = Pen{g.UI, a}
+	g.P = Pen{Image: g.UI, A: a}
 	g.applySound()
 	g.Push(newTitle(g))
 	return g
@@ -230,6 +231,11 @@ func (g *Game) Update(in Input) {
 			g.held[i] = 0
 		}
 	}
+	if in.Moved || in.Click {
+		g.mouse = true
+	} else if in.Held != 0 {
+		g.mouse = false
+	}
 	if g.mid != nil || g.fade > 0 {
 		if g.fade < g.fadeTo {
 			g.fade = min(1, g.fade+1./16)
@@ -260,7 +266,65 @@ func (g *Game) Update(in Input) {
 			i--
 		}
 	}
+	if in.Click {
+		if b := g.named(); b != 0 {
+			g.In.Click, g.Hit = false, b
+		} else if x, y, ok := g.shutter(); ok && (g.onShutter(x, y) || g.beside()) {
+			g.In.Click, g.Hit = false, BBack
+		}
+	}
 	g.Top().Update(g)
+}
+
+// named is the button whose key is drawn under the mouse, 0 when there is none. In the village a prompt floats over things
+// that can be clicked on themselves.
+func (g *Game) named() Btn {
+	if _, ok := g.Top().(*play); ok {
+		return 0
+	}
+	for _, k := range g.P.caps {
+		if x, y := g.In.MX-k.x, g.In.MY-k.y; x < -2 || x > k.w+2 || y < -3 || y > 13 {
+			continue
+		}
+		for _, b := range [...]Btn{BOk, BAlt, BBack, BBag, BMap, BFolk, BPrev, BNext} {
+			if g.keyName(b) == k.name {
+				return b
+			}
+		}
+	}
+	return 0
+}
+
+// shutter is where the mouse puts an open sheet away, as Esc does: at the top right of its boards.
+func (g *Game) shutter() (x, y int, ok bool) {
+	switch q := g.Top().(type) {
+	case *litter:
+		if q.none == nil { // one of them has to be taken
+			return
+		}
+	case *bag, *bench, *shop, *calendar, *folk, *household, *stock, *promises, *album, *years, *notices, *giving, *pause, *keys,
+		*chooser, *records, *pond, *attic, *jars, *trial, *lift, *bets, *exchange:
+	default:
+		return
+	}
+	for _, b := range g.P.boards { // of the upper ones the last to the right
+		if r := b[0] + b[2]; !ok || b[1] < y-8 || b[1] < y+8 && r > x {
+			x, y, ok = r, b[1], true
+		}
+	}
+	return min(x-4, 632), max(y+5, 8), ok
+}
+
+func (g *Game) onShutter(x, y int) bool { return abs(g.In.MX-x) < 9 && abs(g.In.MY-y) < 9 }
+
+// beside tells whether the mouse is well outside the open sheet: not between its boards, and not on the title over them.
+func (g *Game) beside() bool {
+	for _, b := range g.P.boards {
+		if x, y := g.In.MX-b[0], g.In.MY-b[1]; x > -12 && x < b[2]+12 && y > -30 && y < b[3]+12 {
+			return false
+		}
+	}
+	return true
 }
 
 // covers marks scenes that hide everything under them.
@@ -276,7 +340,11 @@ func (g *Game) Draw() {
 		}
 	}
 	for _, s := range g.stack[from:] {
+		g.P.boards, g.P.caps = g.P.boards[:0], g.P.caps[:0]
 		s.Draw(g)
+	}
+	if x, y, ok := g.shutter(); ok && g.mouse {
+		g.P.Cross(x, y, g.onShutter(x, y))
 	}
 	if g.bannerT > 0 {
 		y := 34 - max(0, max(g.bannerT-188, 12-g.bannerT))*7

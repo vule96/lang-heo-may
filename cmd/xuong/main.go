@@ -7,6 +7,7 @@
 //	          nuoi=ga:5+bo:2+cho:1 non=bo:1 ra=1 tim=6 may=may_xot:1 ong=3 tam=2 trung=6   animals, young ones, all let out, their hearts
 //	          om=1 doi=1 hon=3                                                               ill, hungry, days without a stroke
 //	          di=phai:60+len:20                                                              walk before the picture is taken
+//	          chuot=320,180                                                                  the mouse has been moved there
 //	          luu=dir o=2                                                                    keep that farm as save 2
 //	          phien=cho_dem sap=nep+gu can=bo_om quen=khuy                                   a market day of that kind, who sells, who needs, who comes
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
@@ -286,7 +287,13 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 	n := num(m, "frames", 30)
 	for i := 0; i < n; i++ {
 		k, _ := g.Help() // a game of a feast is played on by itself
-		g.Update(scene.Input{Held: k})
+		in := scene.Input{Held: k}
+		if x, y, ok := strings.Cut(m["chuot"], ","); ok { // the mouse is there
+			in.Moved = true
+			in.MX, _ = strconv.Atoi(x)
+			in.MY, _ = strconv.Atoi(y)
+		}
+		g.Update(in)
 		g.Draw()
 	}
 	return g.Shot(num(m, "k", 2))

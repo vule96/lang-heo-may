@@ -377,6 +377,110 @@ func TestDoorsByMouse(t *testing.T) {
 	}
 }
 
+// Whatever can be used with the button can be used by clicking on it: on its foot, on its middle and near its top, on the
+// water of the pond, on the sign of a building site, on the boat. First in a young village, then with everything built.
+func TestThingsByMouse(t *testing.T) {
+	g := load(t)
+	old := spots
+	defer func() { spots = old }()
+	more := map[string][][3]float64{ // where else: from the place, 0 = in the young village only, 1 = in the other, 2 = in both
+		"ao": {{0, -40, 2}, {30, -50, 2}}, "suoi": {{0, -40, 2}, {40, -30, 2}}, "xuong": {{0, -40, 2}}, "chuong1": {{18, -18, 2}}, "chuong2": {{18, -18, 2}}, "chuong3": {{18, -18, 2}},
+		"nha_khach": {{0, -10, 0}, {33, 0, 0}}, "cau_gay": {{-15, 50, 0}}, "ra_dao": {{-8, 0, 0}, {55, 10, 1}}, "ben": {{57, 13, 1}},
+	}
+	for built := range 2 {
+		for id, l := range old {
+			for i, sp := range l {
+				s := sim.New(g.DB, "Vũ", "Heo May", 3)
+				s.Day, s.Min, s.Count["mo_dau"], s.Count["ghep_bia"] = 12, 600, 1, 1<<6
+				for _, w := range g.DB.Publics {
+					s.Count["lang:"+w.ID] = built
+				}
+				spots = old
+				g.Farm(s)
+				g.Peek("play")
+				m := g.W.Maps[id]
+				if m == nil {
+					continue
+				}
+				q, ok := m.Places[sp.at]
+				if twice := slices.ContainsFunc(l, func(a act) bool { return a.at == sp.at && a.text(g) != "" }); !ok || twice && sp.text(g) == "" {
+					continue
+				}
+				at := []world.Pt{{X: q.X + world.DX[q.Dir]*12, Y: q.Y + world.DY[q.Dir]*14}}
+				if o, ok := g.thing(m, q); ok {
+					x, y, w, h := g.box(m, o)
+					at = append(at, world.Pt{X: x + w/2, Y: y + h/2}, world.Pt{X: x + w/2, Y: y + h/5})
+				}
+				for _, o := range more[sp.at] {
+					if o[2] == 2 || int(o[2]) == built {
+						at = append(at, world.Pt{X: q.X + o[0], Y: q.Y + o[1]})
+					}
+				}
+				hit := false
+				mine := slices.Clone(l)
+				mine[i].do = func(*Game, *play) { hit = true }
+				if sp.text(g) == "" {
+					mine[i].text = say("x")
+				}
+				spots = map[string][]act{id: mine}
+				for _, c := range at {
+					hit = false
+					g.W.Place(id, sp.at)
+					b := &g.W.Me
+					for _, o := range [][2]float64{{0, 40}, {30, 30}, {-30, 30}, {40, 0}, {-40, 0}, {0, 20}, {20, 8}, {-20, 8}, {0, 0}} {
+						if b.X, b.Y = q.X+o[0], q.Y+o[1]; m.Free(b.X, b.Y) && g.W.Way(q.X, q.Y) != nil {
+							break
+						}
+					}
+					for _, a := range g.W.Folk {
+						a.Away = true
+					}
+					g.W.Herd = nil
+					for range 60 {
+						g.Update(Input{})
+					}
+					if g.Top() != g.stack[0] {
+						t.Fatalf("%s: %+v is in the way", id, g.Look())
+					}
+					g.Draw()
+					k := float64(g.Scale) / float64(g.ViewZ)
+					mx, my := int((c.X-g.cam[0])/k), int((c.Y-g.cam[1])/k)
+					if g.walker().hits.at(mx, my) >= 0 { // under the clock or the tools
+						continue
+					}
+					g.Update(Input{Click: true, Held: BOk, MX: mx, MY: my})
+					for n := 0; n < 240 && !hit; n++ {
+						g.Update(Input{})
+					}
+					if !hit {
+						t.Errorf("built %d, %s: a click at %.0f %.0f from %s ends at %.0f %.0f", built, id, c.X-q.X, c.Y-q.Y, sp.at, b.X-q.X, b.Y-q.Y)
+					}
+				}
+			}
+		}
+	}
+	// the new bridge is there to be crossed, not to be read about
+	spots = old
+	s := sim.New(g.DB, "Vũ", "Heo May", 3)
+	s.Day, s.Min, s.Count["mo_dau"], s.Count["lang:cau"] = 12, 600, 1, 1
+	g.Farm(s)
+	g.Peek("play")
+	g.W.Place("xom_nghe", "cau_gay")
+	b, x := &g.W.Me, g.W.Me.X
+	for range 60 {
+		g.Update(Input{})
+	}
+	g.Draw()
+	k := float64(g.Scale) / float64(g.ViewZ)
+	g.Update(Input{Click: true, Held: BOk, MX: int((x + 90 - g.cam[0]) / k), MY: int((b.Y - g.cam[1]) / k)})
+	for range 240 {
+		g.Update(Input{})
+	}
+	if math.Abs(b.X-x-90) > 12 {
+		t.Errorf("a click on the bridge ends %.0f steps on it instead of 90", b.X-x)
+	}
+}
+
 // A click on anybody in a shop, also behind the counter, must end in a talk or in the shop's list.
 func TestShopsByMouse(t *testing.T) {
 	g := load(t)
@@ -410,6 +514,192 @@ func TestShopsByMouse(t *testing.T) {
 					t.Errorf("%s: a click on %s at %v %v ends at %v %v without a word", id, a.P.ID, a.X, a.Y, g.W.Me.X, g.W.Me.Y)
 				}
 			}
+		}
+	}
+}
+
+// Every sheet can be put away with the mouse alone, by its mark and by a click beside it, and not by a click on its frame. His
+// own face opens the pause, his money the book.
+func TestSheetsByMouse(t *testing.T) {
+	g := load(t)
+	s := sim.New(g.DB, "Vũ", "Heo May", 3)
+	s.Day, s.Min, s.Count["mo_dau"], s.Count["sau:mo_thac"] = 130, 600, 1, 40
+	for _, k := range []string{"ga", "bo"} {
+		s.Join(k, g.DB.Kinds[k].CoatL[0], "Mơ", 99)
+	}
+	click := func(x, y int) {
+		g.Update(Input{Click: true, Moved: true, Held: BOk, MX: x, MY: y})
+		for range 30 { // the village fades in again
+			g.Update(Input{MX: x, MY: y})
+		}
+	}
+	beside := 0
+	for _, what := range []string{"bag", "ship", "chest", "rack", "fridge", "calendar", "folk", "pause", "keys", "shop:tap_hoa", "stock", "notices", "giving:cau", "family",
+		"promises", "album:2", "years", "bets", "exchange", "smith:0", "carpenter:1", "try", "jars", "attic", "pond", "records", "lift:mo_thac", "trai_ga:0", "nha_det:0"} {
+		g.Farm(s)
+		g.Peek(what)
+		g.Update(Input{Moved: true, MX: 320, MY: 180})
+		g.Draw()
+		x, y, ok := g.shutter()
+		if !ok {
+			t.Errorf("%s (%T) has no mark to close it", what, g.Top())
+			continue
+		}
+		if n := g.P.boards[0]; !slices.Contains([]string{"keys", "records", "attic", "lift:mo_thac"}, what) { // these go with any click
+			top := g.Top()
+			g.Update(Input{Click: true, Moved: true, Held: BOk, MX: n[0] + 1, MY: n[1] + n[3]/2})
+			if g.Top() != top {
+				t.Errorf("%s closes with a click on its frame", what)
+				continue
+			}
+			g.Update(Input{})
+		}
+		if click(x, y); g.Top() != g.stack[0] {
+			t.Errorf("%s stays open after a click on its mark at %d %d: %T", what, x, y, g.Top())
+		}
+		g.Peek(what)
+		g.Draw()
+		g.In.MX, g.In.MY = 2, 180
+		if g.beside() {
+			beside++
+			if click(2, 180); g.Top() != g.stack[0] {
+				t.Errorf("%s stays open after a click beside it: %T", what, g.Top())
+			}
+		}
+	}
+	if beside < 10 {
+		t.Errorf("only %d sheets leave room for a click beside them", beside)
+	}
+	g.Farm(s)
+	g.Peek("play")
+	g.Update(Input{})
+	g.Draw()
+	click(30, 345)
+	if _, ok := g.Top().(*pause); !ok {
+		t.Errorf("a click on his face opens %T", g.Top())
+	}
+	g.Peek("play")
+	g.Update(Input{})
+	g.Draw()
+	click(600, 20)
+	if _, ok := g.Top().(*folk); !ok {
+		t.Errorf("a click on his money opens %T", g.Top())
+	}
+	// a key that is drawn somewhere can be clicked on, and so can the word after it
+	key := func(what string, b Btn) {
+		g.Peek(what)
+		g.Update(Input{Moved: true, MX: 320, MY: 180})
+		g.Draw()
+		for _, k := range g.P.caps {
+			if k.name == g.keyName(b) {
+				click(k.x+k.w-4, k.y+6)
+				return
+			}
+		}
+		t.Errorf("%s names no key for %d", what, b)
+	}
+	if key("chest", BPrev); g.Top().(*bag).mode != bagRack {
+		t.Error("the tools are not to be had with the mouse")
+	}
+	key("chest", BNext)
+	if _, ok := g.Top().(*attic); !ok {
+		t.Errorf("the furniture in store is not to be had with the mouse: %T", g.Top())
+	}
+	if key("bag", BBack); g.Top() != g.stack[0] {
+		t.Error("the bag stays open")
+	}
+}
+
+// On a market day a click on the goods of a stand is a word with whoever sells them, before and after the village makes room.
+func TestStandsByMouse(t *testing.T) {
+	g := load(t)
+	n := 0
+	for wide := range 2 {
+		s := sim.New(g.DB, "Vũ", "Heo May", 3)
+		s.Day, s.Min, s.Count["mo_dau"], s.Count["lang:cho"], s.Count["cho_chat"] = 46, 480, 1, wide, 1
+		for !s.Market() {
+			s.Day++
+		}
+		g.Farm(s)
+		for i := range len(g.W.Booths) {
+			g.Farm(s)
+			g.Peek("play")
+			b := g.W.Booths[i]
+			a := g.W.ByID[b.Who]
+			if a == nil || g.W.AtStand(a) == nil {
+				continue
+			}
+			n++
+			g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "lang_giua", float64(b.X), float64(b.Y+26)
+			for _, q := range g.W.Folk {
+				q.Away = q != a
+			}
+			for range 60 {
+				g.Update(Input{})
+			}
+			g.Draw()
+			k := float64(g.Scale) / float64(g.ViewZ)
+			g.Update(Input{Click: true, Held: BOk, MX: int((float64(b.X) + 14 - g.cam[0]) / k), MY: int((float64(b.Y) - 14 - g.cam[1]) / k)})
+			for n := 0; n < 200 && g.Top() == g.stack[0]; n++ {
+				g.Update(Input{})
+			}
+			if g.Top() == g.stack[0] {
+				t.Errorf("%d %s: a click on the goods of %s says nothing, he is at %.0f %.0f from the stand", wide, b.Spot, b.Who, g.W.Me.X-float64(b.X), g.W.Me.Y-float64(b.Y))
+			}
+		}
+	}
+	if n < 6 {
+		t.Errorf("only %d stands to click on", n)
+	}
+}
+
+// What is larger than its tile is meant wherever one clicks on it: the crown of a fruit tree, a boulder, a felled giant.
+func TestFieldByMouse(t *testing.T) {
+	g := load(t)
+	for _, c := range []struct {
+		k      uint8
+		tool   string
+		dx, dy float64 // from the middle of its tile
+	}{{sim.Sapling, "cuoc", 0, 0}, {sim.Sapling, "cuoc", 0, -34}, {sim.Sapling, "cuoc", 16, -26}, {sim.Sapling, "cuoc", -16, -20},
+		{sim.Boulder, "bua", 0, 0}, {sim.Boulder, "bua", 18, 2}, {sim.Boulder, "bua", -18, -2}, {sim.Boulder, "bua", 0, -18},
+		{sim.BigStump, "riu", 0, -20}, {sim.Rock, "bua", 15, 0}, {sim.Bare, "cuoc", 0, 0}, {sim.Tilled, "", 0, 0}} {
+		s := sim.New(g.DB, "Vũ", "Heo May", 3)
+		s.Day, s.Min, s.Count["mo_dau"] = 12, 600, 1
+		for i := range s.Tiles {
+			s.Tiles[i] = sim.Tile{}
+		}
+		pl := s.Plot("nong_trai")
+		tx, ty := pl.X+pl.W/2, pl.Y+pl.H/2
+		q := pl.At(tx, ty)
+		if q.K = c.k; c.k == sim.Sapling {
+			q.Crop, q.Age, q.Ripe = "trai_dao", 99, true
+		}
+		if c.k == sim.Tilled { // caterpillars, and nothing in his hand
+			q.Crop, q.Wet, q.Bug = "cu_cai", true, true
+		}
+		if c.k == sim.Bare { // the ground beside a boulder
+			pl.At(tx+1, ty).K = sim.Boulder
+		}
+		g.Farm(s)
+		g.Peek("play")
+		p := g.stack[0].(*play)
+		p.slot = slices.IndexFunc(s.Bag, func(b sim.Stack) bool { return b.ID == c.tool })
+		g.W.Me.Map, g.W.Me.X, g.W.Me.Y = "nong_trai", float64(tx*16+8), float64(ty*16+60)
+		g.W.Herd = nil
+		for range 60 {
+			g.Update(Input{})
+		}
+		g.Draw()
+		k := float64(g.Scale) / float64(g.ViewZ)
+		g.Update(Input{Click: true, Held: BOk, MX: int((float64(tx*16+8) + c.dx - g.cam[0]) / k), MY: int((float64(ty*16+8) + c.dy - g.cam[1]) / k)})
+		hit := false
+		for n := 0; n < 200 && !hit; n++ {
+			g.Update(Input{})
+			_, _, fx, fy := g.front()
+			hit = c.k == sim.Sapling && !q.Ripe || c.k == sim.Tilled && !q.Bug || p.act > 0 && p.tool == c.tool && fx == tx && fy == ty
+		}
+		if !hit {
+			t.Errorf("%d: a click %v %v from the middle of the tile does nothing with %q: he is at %.0f %.0f", c.k, c.dx, c.dy, c.tool, g.W.Me.X-float64(tx*16+8), g.W.Me.Y-float64(ty*16+8))
 		}
 	}
 }

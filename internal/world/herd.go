@@ -729,7 +729,7 @@ func (w *World) At(x, y float64) *Animal {
 	var best *Animal
 	for _, a := range w.Herd {
 		k := float64(a.K.Size)
-		if a.Map == w.Me.Map && !a.Hid && a != w.Ride && math.Abs(a.X-x) < k*1.6 && y < a.Y+3 && y > a.Y-k*2.6 && (best == nil || a.Y > best.Y) {
+		if a.Map == w.Me.Map && !a.Hid && a != w.Ride && math.Abs(a.X-x) < k*1.8 && y < a.Y+3 && y > a.Y-k*3 && (best == nil || a.Y > best.Y) {
 			best = a
 		}
 	}

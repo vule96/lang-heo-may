@@ -27,10 +27,23 @@ var (
 // Pen draws interface parts on the 640x360 board.
 type Pen struct {
 	*gfx.Image
-	A *Art
+	A      *Art
+	boards [][4]int // those of the screen that has been drawn last,
+	caps   []keyCap // and the keys it names
+}
+
+// keyCap is the picture of a key together with the word after it: a click there is as good as the key.
+type keyCap struct {
+	x, y, w int
+	name    string
 }
 
 func (p *Pen) T(s string, x, y int, c gfx.Color) int {
+	if n := len(p.caps) - 1; n >= 0 {
+		if k := &p.caps[n]; abs(y-k.y) < 5 && x >= k.x+k.w && x < k.x+k.w+9 {
+			k.w = x + p.A.F.Width(s) - k.x
+		}
+	}
 	return p.Text(p.A.F, s, x, y, gfx.Style{Col: c, Shadow: shd})
 }
 func (p *Pen) TR(s string, x, y int, c gfx.Color) int {
@@ -99,6 +112,7 @@ func (a *Art) cane(n, seed int, upright bool) *gfx.Image {
 
 // Board is the bamboo-framed panel.
 func (p *Pen) Board(x, y, w, h int) {
+	p.boards = append(p.boards, [4]int{x, y, w, h})
 	p.Shade(x+3, y+4, w, h, night, 97)
 	p.Fill(x+4, y+4, w-8, h-8, fill)
 	p.Fill(x+5, y+5, w-10, 1, shd)
@@ -302,11 +316,31 @@ func (p *Pen) Star(x, y, q int) {
 // Key draws a key cap and returns its width.
 func (p *Pen) Key(x, y int, t string) int {
 	w := p.A.F.Width(t) + 5
+	p.caps = append(p.caps, keyCap{x, y, w, t})
 	p.Fill(x, y, w, 11, dark)
 	p.Fill(x+1, y+1, w-2, 7, white)
 	p.Fill(x+1, y+8, w-2, 2, gfx.RGB(0xb8b4c0))
 	p.Flat(t, x+3, y+1, dark, gfx.Left)
 	return w
+}
+
+// Cross is the mark that closes a sheet with the mouse; x, y is its middle.
+func (p *Pen) Cross(x, y int, on bool) {
+	rim, face := gfx.RGB(0x8f2f38), gfx.RGB(0xe05a4c)
+	if on {
+		face = gfx.RGB(0xff8a6c)
+	}
+	p.Shade(x-5, y-4, 13, 13, night, 86)
+	for i, w := range [13]int{7, 9, 11, 13, 13, 13, 13, 13, 13, 13, 11, 9, 7} {
+		p.Fill(x-w/2, y-6+i, w, 1, rim)
+		if w > 7 && i > 0 && i < 12 {
+			p.Fill(x-w/2+1, y-6+i, w-2, 1, face)
+		}
+	}
+	for i := -2; i <= 2; i++ {
+		p.Fill(x+i, y+i, 1, 1, white)
+		p.Fill(x+i, y-i, 1, 1, white)
+	}
 }
 
 // Button is a plain clickable label.
