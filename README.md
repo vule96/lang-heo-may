@@ -6,7 +6,7 @@ Game nông trại cho Windows và Mac, tiếng Việt: thừa hưởng nông tr�
 
 ## Tải về
 
-**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (19 MB, Windows 10 và 11, 64-bit)
+**[Tải bản Windows](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Windows.zip)** (20 MB, Windows 10 và 11, 64-bit)
 
 **[Tải bản Mac](https://github.com/vule96/lang-heo-may/releases/latest/download/Lang-Heo-May-Mac.dmg)** (macOS 13 trở lên, cả chip Apple lẫn Intel)
 
