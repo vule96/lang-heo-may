@@ -1,0 +1,1229 @@
+# Chuyện của đất, của lòng người trong từng năm, và chuyện do lệ làng mà ra. Cách viết ở đầu troi_dat.txt và nam.txt.
+
+# ================================================================ đất
+
+@cu_to | Củ cải to bằng thằng Vại | lang_giua 800-1700 | nam:duoc_cu -dong mung:6:26 | 60 90
+tin Ngoài sân đình có đám đông vây quanh một vật gì tròn tròn, trắng trắng, cao ngang ngực.
+canh lang_giua san2
+gio 1000
+ta san2+0,1.6 len
+dat vai_ san2+-0.9,0.4 phai
+dat binh san2+-2.4,0.7 phai
+dat ong_hao san2+2.4,0.4 trai
+vat i/cu_cai*2 san2+0.5,0.5
+noi vai_ cuoi Anh ơi, củ cải này cao bằng em! Em đứng cạnh nó đo rồi! Nó còn thơm hơn em!
+noi binh ngai Nó đòi ngủ chung với củ cải hai đêm nay. Em phải đắp chăn cho cả hai.
+noi ong_hao vui Củ cải to vậy bán được giá lắm. Mà cái đáy nó… sao giống mặt ông thế?
+chon Giống thật! Để làm tượng trước nhà ông đi. | Nấu một nồi to, cả làng ăn. | Cho Vại nuôi nó tới khi nó héo.
+=1
+noi ong_hao ngai Tượng… à? Ông chưa từng có tượng. … Khiêng nhẹ tay. Đặt quay mặt ra đường.
+tim ong_hao 50
+so cu_to.tuong Được mùa củ. Củ cải giống ông Hào được đặt trước cổng nhà ông.
+=2
+noi vai_ buon Ăn bạn em hả? … Vậy em ăn miếng to nhất. Để nó ở trong bụng em.
+lam than 10
+tim vai_ 20
+suc 30
+so cu_to.nau Được mùa củ. Củ cải to bằng Vại thành nồi canh cho cả làng.
+=3
+noi vai_ cuoi Em đặt tên nó là Củ! Sáng em dắt nó đi học! Cô Thư điểm danh nó luôn!
+tim vai_ 60
+tim binh 20
+so cu_to.nuoi Được mùa củ. Vại nuôi một củ cải to bằng mình, đặt tên là Củ.
+==
+
+@lac_bap | Lạc trong ruộng bắp | xom_nghe 900-1700 | nam:duoc_hat -xuan -dong mung:5:26 | 60 90
+tin Chỗ ruộng xóm nghề có tiếng trẻ con cười, cười hoài mà không thấy đứa nào.
+canh xom_nghe 12 22
+gio 1000
+ta 11.9 22.0 trai
+dat co_mo 10.2 21.6 phai
+dat ong_nghe 13.6 21.5 trai
+noi co_mo ngac Cháu ơi! Năm đứa chui vào ruộng bắp chơi trốn tìm từ sáng! Bắp cao quá đầu, vào thì được, ra thì không!
+noi ong_nghe vui Ông có vô tìm… Ông lạc nửa tiếng. Ông tìm thấy ông. Bọn nhỏ thì chưa.
+chon Rải thóc làm dấu rồi đi vào. | Đứng ngoài, nói to: “Có kẹo!” | Thả con gà nó quen vào, nó dắt ra.
+=1
+toi
+phut 60
+sang
+noi co_mo cuoi Đủ năm đứa! … Sáu? Ủa, đứa thứ sáu là ông Đấu! Ông vào đó làm gì?
+lam than 8
+so lac_bap.dau Năm bắp cao quá đầu, bọn trẻ lạc trong ruộng. Mình rải thóc làm dấu vào tìm.
+=2
+cho 40
+ke Ruộng bắp rung lên. Năm đứa nhỏ, hai đứa lớn, một con chó chạy ùa ra. Ai cũng hỏi kẹo đâu.
+noi co_mo cuoi Cháu nợ tám cái kẹo rồi nhé! Con chó nó cũng tính!
+tien -80
+tim co_mo 30
+tim nhep 20
+tim ri 20
+so lac_bap.keo Năm bắp cao quá đầu, bọn trẻ lạc trong ruộng. Mình hô có kẹo, tám đứa chạy ra.
+=3
+noi co_mo cuoi Con Bông nhà cô! Nó đi trước, năm đứa đi sau, y như mẹ con gà! Cô vẽ cái này mới được!
+tim co_mo 40
+tim ri 30
+so lac_bap.ga Năm bắp cao quá đầu, bọn trẻ lạc trong ruộng. Con gà dắt cả năm đứa ra.
+==
+
+@mut_dem | Đêm nấu mứt | xom_nghe 1700-2200 | nam:duoc_qua -xuan -dong mung:5:26 | 60 90
+tin Mùi mứt từ vườn quả bay sang tận đường cái. Đèn bên đó thắp sáng như có hội.
+toi
+canh xom_nghe 49 34.4
+gio 1930
+ta 49 35.6 len
+dat co_sim 47 34.6 phai
+dat bac_nho 51 34.4 trai
+dat buoi 52.4 35 trai
+sang
+noi co_sim ngac Rụng một đêm hai mươi thúng! Không nấu ngay thì sáng mai thành giấm! Cô đang cân đường, cô cân tới lần… cháu đừng hỏi!
+noi buoi cuoi Em gọt vỏ được mười bốn rổ rồi! Em gọt luôn cái rổ!
+chon Cháu ở lại khuấy mứt tới sáng. ?suc:30 | Đem quả đi chia từng nhà. ?suc:15 | Đổ hết cho bác Nho ủ rượu.
+=1
+toi
+phut 180
+sang
+noi co_sim cuoi Bốn mươi hũ! Hay bốn mươi mốt! Cháu đem về ba hũ, à, cô đếm rồi, năm hũ!
+cho_do mat_ong 2
+tim co_sim 60
+lam met 8
+so mut_dem.khuay Năm sai quả, cả xóm thức đêm nấu mứt với cô Sim.
+=2
+toi
+phut 90
+sang
+noi buoi cuoi Nhà nào mình đưa một rổ, họ đưa lại một rổ! Em gánh đi hai chục, gánh về hai chục hai!
+lam than 12
+so mut_dem.chia Năm sai quả, mình với Bưởi gánh quả đi chia từng nhà.
+=3
+noi bac_nho cuoi Nghe cháu nói mà bác muốn khóc! Đem hết chum ra đây!
+noi co_sim gian Hai bác cháu nhà anh… Thôi được. Nhưng phải dán nhãn. Năm ngoái có người lấy nhầm nước chấm đi mời khách!
+tim bac_nho 50
+cho_do ruou_nep 1
+so mut_dem.ruou Năm sai quả, mình xúi bác Nho ủ hết thành rượu.
+==
+
+@ngo_hoa | Cái ngõ bị hoa chặn | xom_tren 700-1600 | nam:duoc_hoa -thu -dong mung:6:26 -mua | 60 90
+tin Xóm trên có cái ngõ không ai đi qua được. Không phải vì cây đổ.
+toi
+anh duong_hoa 0.1,0.8 0.9,0.2 190
+sang
+ten
+ke Chỉ một tuần, hoa dại mọc kín cái ngõ dưới nhà ông Mật. Không ai nỡ giẫm, nên ai cũng đi vòng, mà đi vòng thì xa gấp ba.
+toi
+canh xom_tren 20 25
+gio 900
+ta 20 26 len
+dat ong_mat 16.9 26.4 phai
+dat hoa_si 22.2 26.4 trai
+dat kien 23.8 26.4 trai
+sang
+noi kien ngai Tôi vác ván đi ngang, tới đây thì đứng. Đứng từ hôm qua. … Tôi không giẫm được.
+noi hoa_si vui Đừng ai giẫm. Tôi vẽ được một nửa rồi. Nửa kia đang mọc.
+chon Bắc cầu ván đi trên hoa. ?go:12 | Đào từng bụi dời vào vườn mọi người. ?suc:30 | Đi chân đất, bước thật nhẹ, chào từng bông.
+=1
+tieng go
+cho 30
+noi kien cuoi Cầu bắc qua… hoa. Tôi đóng cầu mười năm, chưa bắc qua cái gì đẹp vậy.
+tim kien 50
+tim hoa_si 20
+so ngo_hoa.cau Năm đầy hoa, có cái ngõ bị hoa chặn. Mình với Kiên bắc cầu đi trên hoa.
+=2
+toi
+phut 90
+sang
+noi ong_mat cuoi Nhà nào cũng có một bụi! Ong nhà ông khỏi phải xếp hàng nữa!
+lam than 9
+so ngo_hoa.doi Năm đầy hoa, mình đào hoa trong ngõ đem trồng cho từng nhà.
+=3
+noi hoa_si cuoi Cậu chào nó thật à? … Ờ, bông này vừa gật. Khoan, để tôi vẽ cái gật đó.
+tim hoa_si 50
+lam met -10
+so ngo_hoa.chao Năm đầy hoa, mình đi chân đất qua ngõ, chào từng bông.
+==
+
+@ca_nhay | Cá nhảy vào thuyền | ben_thuyen 600-1100 | nam:ca_day -dong mung:5:26 -mua | 60 90
+tin Ngoài bến ồn như chợ vỡ. Chú Lưới mà cũng la, thì chắc là chuyện lạ.
+toi
+anh ca_nhay 0,0.7 1,0.3 190
+sang
+ten
+ke Sáng nay cá nổi kín mặt bến. Thuyền đậu yên một chỗ, mà cứ một lúc lại có con phóng lên, rơi cái “bịch” vào khoang.
+toi
+canh ben_thuyen 38 25
+gio 700
+ta 38 26 len
+dat chu_luoi 35.8 25.2 phai
+dat long 40.2 25.2 trai
+dat cua 41.8 25.8 trai
+sang
+noi long ngac Tôi chưa buông lưới! Tôi đang ăn xôi! Nó nhảy vào hộp xôi của tôi!
+noi chu_luoi vui … Hai mươi năm. Chưa thấy. Thuyền chìm nửa rồi. Cháu tính sao.
+chon Giữ một ít, thả hết về. | Gọi cả làng ra xách về, nhà nào cũng có cá. | Phơi khô để dành. Mùa đông có cái ăn. ?suc:25
+=1
+noi chu_luoi vui Ừ. Chú cũng nghĩ vậy. … Nó tới chơi. Mình không nên ăn khách.
+tim chu_luoi 60
+tim cua 20
+so ca_nhay.tha Năm đầy cá, cá nhảy đầy thuyền. Mình với chú Lưới thả gần hết về biển.
+=2
+noi cua cuoi Để em đi gọi! CÁ CHO KHÔNG! CÁ TỰ NHẢY! CÁ CÓ DÍNH XÔI!
+lam than 12
+cho_do cam_ca 6
+so ca_nhay.chia Năm đầy cá, cá nhảy đầy thuyền. Cả làng ra bến xách cá về.
+=3
+toi
+phut 60
+sang
+noi long cuoi Dây phơi dài từ đây tới cây dừa! Mèo cả làng ngồi dưới, thẳng hàng, y như đi lễ!
+tim long 40
+lam gia ca_chep 130 8
+so ca_nhay.phoi Năm đầy cá, mình phơi khô cả một dây dài, mèo ngồi dưới xếp hàng.
+==
+
+@vong_nam | Vòng nấm trong rừng | rung 600-1700 | nam:rung_tot -dong mung:5:26 | 60 90
+tin Bác Rừng sáng nay đứng trước cửa rừng, đặt ngón tay lên môi với từng người đi ngang.
+toi
+canh rung 38 27
+gio 800
+ta 38 28 len
+dat bac_rung 35.8 27.2 phai
+dat de_nho 40.4 27.2 trai
+roi dom
+sang
+noi de_nho ngac Anh nhìn kìa! Nấm mọc thành một vòng tròn, tròn như ai vẽ! Bên trong cỏ rạp hết, như đêm qua có người nhảy múa!
+noi bac_rung vui Suỵt. … Vòng này bác mới thấy một lần, hồi bác bằng tuổi con Dẻ. Người ta nói đừng bước vào. Người ta không nói vì sao.
+chon Bước vào giữa vòng. | Đặt một miếng bánh ở mép vòng rồi đi. | Hái một cây, chỉ một cây.
+=1
+rung 14
+ke Vừa đặt chân vào, tiếng rừng tắt hết. Rồi có tiếng cười, nhỏ xíu, ngay dưới bàn chân, như mình vừa giẫm trúng câu chuyện của ai.
+noi bac_rung cuoi Cháu cười kìa. Cháu có biết là cháu đang cười không?
+lam met -30
+tim bac_rung 30
+so vong_nam.vao Năm rừng rậm, trong rừng mọc một vòng nấm. Mình bước vào giữa, nghe có tiếng cười.
+=2
+toi
+phut 20
+ke Đi được mười bước ngoái lại thì miếng bánh đã mất. Chỗ đó có để lại một thứ.
+cho_do linh_chi 2
+sang
+noi de_nho ngac Em không rời mắt luôn đó! Em chớp có một cái!
+tim de_nho 30
+so vong_nam.banh Năm rừng rậm, trong rừng mọc một vòng nấm. Mình để lại miếng bánh, có ai trả lại nấm linh chi.
+=3
+cho_do nam_do 1
+ke Cái vòng hở một chỗ. Đêm đó nằm mơ thấy có người bé bằng ngón tay đứng canh ở chỗ hở, mặt rất nghiêm.
+noi bac_rung vui Không sao. Mai nó mọc bù. Rừng nó tính sổ kỹ, mà nó hay cho thiếu.
+tim bac_rung 10
+so vong_nam.hai Năm rừng rậm, trong rừng mọc một vòng nấm. Mình hái một cây, vòng hở một chỗ.
+==
+
+@dem_duoc | Đêm đuốc bắt sâu | sang | nam:sau_ray -dong mung:6:25 cay:6 | 60 90
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat co_mo 17.4 14.4 trai
+dat chi_tam 19.2 14.8 trai
+sang
+noi co_mo gian Sâu nó ăn tới giàn mướp nhà cô rồi! Tối nay cả làng đốt đuốc ra ruộng, bắt một lần cho sạch!
+noi chi_tam buon Khoan khoan. Đốt đuốc thì nó cháy. Nó mà cháy thì… chị biết nó phá, nhưng chị nuôi họ hàng nó mà.
+chon Đốt đuốc, bắt một đêm cho xong. ?suc:25 | Mượn đàn vịt của cô Mơ đi một vòng. | Rải lá dâu ngoài bìa ruộng, dụ nó ra đó.
+=1
+lam bat_sau 100
+ke Đêm đó đuốc sáng từ đầu ruộng tới cuối ruộng. Sâu thì hết. Riêng chị Tằm đứng ngoài, cầm cái rổ, lén nhặt được ba con.
+lam than 8
+so dem_duoc.duoc Năm nhiều sâu, cả làng đốt đuốc ra ruộng bắt một đêm.
+=2
+lam bat_sau 80
+noi co_mo cuoi Ba chục con vịt đi hàng một, ăn từ luống đầu tới luống cuối! Con cuối đi không nổi, cô phải bế!
+tim co_mo 40
+so dem_duoc.vit Năm nhiều sâu, ba chục con vịt nhà cô Mơ đi một vòng quanh ruộng mình.
+=3
+lam bat_sau 60
+noi chi_tam cuoi Nó ra thật em ạ! Nó ngồi ăn ngoài bìa, ngay ngắn như khách. Chị cảm ơn em. Nó không biết nói, chị nói giùm.
+tim chi_tam 70
+so dem_duoc.dau Năm nhiều sâu, mình rải lá dâu ngoài bìa ruộng, sâu ra đó ăn hết.
+==
+
+@dat_rung | Núi cựa mình | nui 700-1700 | nam:nui_tro mung:6:27 -mua | 60 90
+tin Đêm qua cửa sổ nhà nào cũng kêu lạch cạch. Trên núi có khói bốc lên, mà không ai đốt gì.
+toi
+anh nui_rung 0.1,0.3 0.8,0.7 190
+sang
+rung 40
+ten
+ke Mặt đất rùng một cái, như con trâu xua ruồi. Vách núi nứt ra một đường, trong đó có thứ gì sáng lên rồi tắt.
+toi
+canh nui 12 27
+gio 900
+ta 12 28 len
+dat chu_da 10 27.2 phai
+dat tung 14.2 27.2 trai
+sang
+noi chu_da vui Nhìn trần. Nhìn chân. Nhìn đường ra. … Xong rồi thì mới được nhìn cái khe.
+noi tung ngac Sâu lắm. Có hơi ấm phả ra. Tôi thả hòn đá xuống, đếm tới chín mới nghe tiếng.
+chon Buộc dây, tôi với Tùng xuống xem. ?suc:35 | Lấp lại. Núi nó đang ngủ. | Đặt ống dẫn hơi ấm đó về phòng khám. ?da:30
+=1
+toi
+anh khe_nut 0.3,0.9 0.7,0.1 170
+phut 90
+ke Xuống tới đáy, tắt đèn, hai bên vách sáng lên. Cả một bầu trời, nằm nghiêng, dưới lòng núi.
+cho_do thach_anh 2
+cho_do quang_bac 3
+anh het
+sang
+noi tung vui Tôi buộc dây với cậu, mà lúc xuống thì quên sợ. Chú Đá mắng tôi rồi. Chú mắng mà chú cười.
+tim tung 60
+so dat_rung.xuong Năm núi trở mình, vách nứt một khe sâu. Mình với Tùng buộc dây xuống xem.
+=2
+noi chu_da vui Nghe được. Đứa nào biết để yên thì đứa đó làm thợ mỏ được. Chú để tấm bảng: “Đang ngủ.”
+tim chu_da 60
+so dat_rung.lap Năm núi trở mình, vách nứt một khe sâu. Mình với chú Đá lấp lại cho núi ngủ.
+=3
+toi
+phut 90
+sang
+noi chu_da cuoi Phòng khám giờ ấm như lò gốm! Bà Gừng cởi áo bông, lần đầu tiên từ năm bà sáu mươi!
+tim ba_gung 40
+tim thien 30
+tim chu_da 20
+so dat_rung.ong Năm núi trở mình. Mình đặt ống dẫn hơi ấm trong núi về phòng khám.
+==
+
+@vang_chay | Con Vàng bỏ nhà | xom_nghe 700-1700 | nam:co_ngot -dong mung:5:26 -mua | 60 90
+tin Ông Nghé đi nhanh. Cả xóm nghề ra đứng xem, chưa ai thấy ông Nghé đi nhanh bao giờ.
+canh xom_nghe 32 38
+gio 900
+ta 32 38.9 len
+dat ong_nghe 29.8 38.2 phai
+dat be_ 34.2 38.2 trai
+noi ong_nghe ngac Con Vàng… nó đi rồi. Hai mươi mốt tuổi. Nó húc bật cái cổng. Nó… chạy.
+noi be_ ngac Em thấy nó chạy về phía đồi chè! Nó còn nhảy! Bò già mà nó nhảy lên như bê con vậy!
+chon Chạy theo đường tắt lên đồi chè. ?suc:25 | Đứng đây đợi. Đói thì nó về. | Rung chuông gọi nó.
+=1
+toi
+canh doi_che 24 25
+ta 24 26 len
+dat ong_nghe 22 25.4 phai
+vat a/bo.vang.trai0 26.4 25
+sang
+ke Con Vàng đứng trên đỉnh đồi, bốn chân ngập trong cỏ, mắt nhắm, nhai rất chậm. Gió thổi, nó không nhúc nhích.
+noi ong_nghe vui Đồng cỏ này… hồi nó còn là bê, mẹ nó dắt nó lên đây. Nó nhớ. … Để nó ăn xong. Rồi mình về.
+tim ong_nghe 70
+lam vui_dan 12
+so vang_chay.doi Năm cỏ ngọt, con bò già Vàng bỏ nhà đi. Mình với ông Nghé tìm thấy nó trên đồng cỏ hồi nhỏ của nó.
+=2
+toi
+phut 120
+sang
+ke Mặt trời ngả thì nó về. Đi thong thả, giữa trán dính một bông hoa. Nó đi ngang ông Nghé, vào chuồng, nằm xuống, thở một cái thật dài.
+noi ong_nghe cuoi Nó đi chơi. Ông lo cả ngày… nó đi chơi.
+tim ong_nghe 50
+so vang_chay.doi_ve Năm cỏ ngọt, con bò già Vàng bỏ nhà đi chơi, chiều tự về, trán dính một bông hoa.
+=3
+tieng chuong
+cho 40
+ke Cả đàn bò nhà ông Nghé chạy về. Cả đàn bò nhà mình chạy tới. Thiếu đúng một con. Con đó đứng trên đồi, ngoái lại, rồi ăn tiếp.
+noi be_ cuoi Nó nghe đó! Nó biết mình gọi! Nó lớn tuổi nhất nên nó không phải nghe lời ai!
+tim be_ 40
+tim ong_nghe 30
+lam vui_dan 8
+so vang_chay.chuong Năm cỏ ngọt, con bò già Vàng bỏ nhà đi. Mình rung chuông, cả đàn về, trừ nó.
+==
+
+# ================================================================ lòng người
+
+@truoc_cua | Cái giỏ trước cửa | sang | nam:hoa_thuan mung:3:27 | 60 40
+toi
+canh nong_trai 17 14.6
+gio 620
+ta 14.4 14.4 phai
+vat i/trung 16 14.5
+sang
+neu_hop dem:gio_lan > lan_sau
+ke Trước cửa có cái giỏ. Trong giỏ có mấy quả trứng còn ấm, một mảnh giấy: “Nhà thừa. Đừng hỏi ai.”
+toi_nhan mo
+nhan lan_sau
+ke Lại có đồ trước cửa. Vẫn mảnh giấy ấy, chữ người khác: “Nhà thừa. Đừng hỏi ai.”
+nhan mo
+dem gio_lan 1
+cho_do trung 3
+chon Để lại vào giỏ một món của nhà mình. | Rình xem ai để. | Cầm giỏ đi trả từng nhà cho tới khi gặp chủ.
+=1
+ke Hôm sau cái giỏ mất. Hôm sau nữa nó nằm trước cửa nhà cô Quẻ, bên trong là món khác. Cái giỏ cứ thế đi hết làng, không về nhà ai.
+lam than 8
+so truoc_cua.chuyen Năm thuận hòa, có cái giỏ đi từ nhà này sang nhà khác, không ai biết của ai.
+=2
+ke Nấp sau chuồng gà tới gà gáy lần hai thì thấy: ông Hào. Rón rén, giày cầm tay. Đặt giỏ xuống, ngó quanh, rồi đứng nhìn cái giỏ một lúc, có vẻ tiếc.
+tim ong_hao 40
+so truoc_cua.rinh Năm thuận hòa, có người lén để đồ trước cửa. Mình rình được là ai, mà mình không nói.
+=3
+phut 90
+ke Đi mười bốn nhà, nhà nào cũng lắc đầu, nhà nào cũng bỏ thêm vào giỏ một thứ. Về tới nhà, xách không nổi.
+cho_do sua_bo 2
+cho_do gao 2
+lam than 6
+so truoc_cua.tra Năm thuận hòa, mình xách cái giỏ đi trả từng nhà, về tới nhà thì giỏ đầy thêm.
+==
+
+@muon_riu | Cái rìu đi vòng quanh làng | lang_giua 800-1700 | nam:hoa_thuan mung:8:26 -mua | 60 90
+tin Chú Xoan đang đi hỏi từng người ở sân đình: có ai thấy cái rìu của chú không.
+canh lang_giua san2
+gio 1000
+ta san2+0,1.4 len
+dat chu_xoan san2+-2.0,0.4 phai
+dat ba_voi san2+2.0,0.4 trai
+noi chu_xoan vui Chú cho bác Nho mượn cái rìu. Bác Nho cho cô Lụa mượn. Cô Lụa cho thằng Phi mượn. Thằng Phi thì không nhớ.
+noi ba_voi cuoi Hôm kia bà thấy nó ở quán chú Nồi, chặt xương. Chiều thì nằm bên lò gốm. Cái rìu ấy đi nhiều hơn bà.
+chon Để cháu đi theo dấu cái rìu. ?suc:15 | Cháu có cái này, chú dùng đỡ. ?go:15 | Kệ nó chú ạ. Đi chán thì nó về.
+=1
+toi
+phut 90
+sang
+noi chu_xoan ngac Đây rồi. … Mà lưỡi ai mài bén vậy? Cán ai quấn vải? Trên cán còn khắc chữ “mượn vui quá”.
+tim chu_xoan 50
+lam than 6
+so muon_riu.tim Năm thuận hòa, cái rìu của chú Xoan cho mượn hết mười một nhà. Mình lần theo tìm về.
+=2
+noi chu_xoan vui Gỗ này… chú đóng cái mới, treo ở gốc đa. Ai cần thì lấy, xong thì treo lại. Rìu của làng.
+tim chu_xoan 40
+lam than 8
+so muon_riu.lang Năm thuận hòa, làng có một cái rìu treo ở gốc đa, ai cần thì lấy.
+=3
+noi ba_voi vui Phải đấy. Đồ cho mượn mà về hết thì buồn lắm. Không còn ai nợ ai câu cảm ơn.
+tim ba_voi 40
+so muon_riu.ke Năm thuận hòa, cái rìu của chú Xoan đi vòng quanh làng. Mình bảo chú kệ nó.
+==
+
+@cai_ro | Vụ cái rổ | lang_giua 800-1700 | nam:hay_gian mung:5:26 -mua | 60 90
+tin Trước tiệm tạp hóa có hai người đứng quay lưng vào nhau. Ở giữa là một cái rổ.
+canh lang_giua tap_hoa+0,3
+gio 1000
+ta tap_hoa+0,4 len
+dat ba_dong tap_hoa+-1.6,2.8 trai
+dat co_vung tap_hoa+1.6,2.8 phai
+vat i/trung tap_hoa+0,2.9
+noi ba_dong gian Con hỏi cổ giùm bà, cái rổ này của ai!
+noi co_vung gian Cháu trả lời giùm cô, rổ này cô mua chợ tỉnh năm kia, đáy có vết cháy!
+noi ba_dong gian Con nói lại với cổ: vết cháy đó là tại bà để gần bếp! Bếp của bà!
+chon Lật đáy lên xem có tên ai. | Cắt đôi, mỗi người một nửa! | Rổ này của cháu.
+=1
+ke Dưới đáy có một dòng chữ mờ: “Của chung. Ai cần thì lấy. Lành.”
+bong ba_dong cham
+bong co_vung cham
+noi co_vung ngai … Ông ấy cho mượn từ đời nào mà cả hai nhà cùng quên.
+noi ba_dong cuoi Vậy là hai đứa mình giành nhau cái rổ của người ta hả? Vô đây uống nước, bà!
+tim ba_dong 40
+tim co_vung 40
+so cai_ro.lat Năm hay giận, bà Đong với cô Vung giành nhau cái rổ. Lật đáy lên mới biết là của ông Lành.
+=2
+noi co_vung ngac Cắt á? Đừng! … Thà cô nhường cả cái.
+noi ba_dong ngac Ai cho cắt! Bà nhường!
+ke Giờ hai người lại giành nhau nhường.
+tim ba_dong 25
+tim co_vung 25
+so cai_ro.cat Năm hay giận, bà Đong với cô Vung giành nhau cái rổ. Mình đòi cắt đôi, hai người giành nhau nhường.
+=3
+noi ba_dong gian Con vô duyên nghe!
+noi co_vung gian Cháu mà cũng…!
+ke Hai người cùng quay sang mắng mình, mắng một câu thì đứng gần nhau thêm một bước. Mắng xong thì hết giận.
+tim ba_dong 20
+tim co_vung 20
+so cai_ro.nhan Năm hay giận, bà Đong với cô Vung giành nhau cái rổ. Mình nhận là của mình, bị mắng một trận, hai người hết giận nhau.
+==
+
+@hang_rao | Hàng rào có cái cửa | xom_tren 800-1700 | nam:hay_gian mung:7:27 -mua | 60 90
+tin Xóm trên mới mọc thêm hàng rào giữa hai nhà xưa nay không có rào.
+toi
+anh hang_rao 0,0.5 1,0.5 180
+sang
+ten
+ke Hai nhà cạnh nhau ba mươi năm, dựng hàng rào trong một buổi chiều. Kiên đóng. Đóng xong, Kiên đứng nhìn, có vẻ như còn thiếu cái gì.
+toi
+canh xom_tren 30 27
+gio 1000
+ta 30 28 len
+dat kien 27.8 26.9 phai
+dat chu_nung 32.2 27.2 trai
+sang
+noi chu_nung buon Chú với chú Đá giận nhau vì thằng Vại lỡ tay… thôi, kể ra thì nhỏ xíu. Mà giận thì to rồi, không biết cất vào đâu.
+noi kien ngai Tôi có chừa một cái cửa. Không ai nhờ. Tôi chưa nói với ai.
+chon Trồng dây leo cho hàng rào có hoa. | Mở cái cửa đó ra, để vậy. | Cháu cầm bát chè qua lại giữa hai nhà.
+=1
+ke Dây leo đâu biết phân biệt. Nó mọc bên này, nở hoa bên kia. Hai nhà cùng tưới, tưới hai bên một gốc, không ai nói với ai.
+tim chu_nung 40
+tim chu_da 40
+so hang_rao.hoa Năm hay giận, hai nhà dựng hàng rào ngăn nhau. Mình trồng dây hoa leo lên đó.
+=2
+noi kien vui Cửa mở, gió đi qua. … Sáng nay tôi thấy cái ấm trà nhà bên này đang ở nhà bên kia.
+tim kien 40
+tim chu_nung 30
+tim chu_da 30
+so hang_rao.cua Năm hay giận, hai nhà dựng hàng rào ngăn nhau. Kiên chừa một cái cửa, mình mở nó ra.
+=3
+phut 40
+noi chu_nung cuoi Chú Đá bảo gì? … “Bát chè ngọt quá”? Ổng chê hả! … À, ổng ăn hết rồi mới chê.
+tim chu_nung 35
+tim chu_da 35
+so hang_rao.che Năm hay giận, hai nhà dựng hàng rào ngăn nhau. Mình bưng chè qua lại tới khi hết giận.
+==
+
+@hat_gieng | Tối hát bên giếng | lang_giua 1830-2130 | nam:hay_hat -mua -dong mung:2:28 | 60 16
+tin Tối nay phía giếng có tiếng đàn, tiếng gõ gàu, với tiếng ai đó hắng giọng rất lâu.
+toi
+canh lang_giua gieng
+gio 1930
+ta gieng+0,1.6 len
+dat nep gieng+-1.4,1.0 phai
+dat truc gieng+2.4,1.0 trai
+dat chu_de gieng+4.6,1.2 trai
+neu_hop dem:hat_lan > lan_sau
+anh hat_dem 0.1,0.6 0.9,0.4 190
+sang
+ten
+ke Không ai rủ ai. Người ra gánh nước đứng lại, người đi ngang ngồi xuống, và thế là có một buổi hát.
+anh het
+noi nep cuoi Anh ngồi đây nè! Em hát câu đầu, anh hát câu sau! Quên lời thì cứ “là là la”!
+toi_nhan hat
+nhan lan_sau
+sang
+ke Lại hát. Bài cũ, mà thêm hai câu mới. Không ai nhận là mình thêm.
+nhan hat
+dem hat_lan 1
+bong nep nhac
+bong truc nhac
+chon Hát theo. | Gõ gàu giữ nhịp. | Ngồi nghe thôi, dựa lưng vào thành giếng.
+=1
+phut 40
+noi chu_de cuoi CHÁU HÁT ĐƯỢC ĐÓ! CHÚ NGHE RÕ LẮM! Chú nghe rõ là hay rồi!
+tim nep 25
+tim chu_de 15
+lam met -18
+so hat_gieng.hat Năm nhiều tiếng hát, tối ngồi bên giếng, mình hát theo.
+=2
+phut 40
+noi truc vui Anh gõ vào thành gàu nghe trong hơn. … Đó. Đó. Giờ thì sáo em có chỗ đứng rồi.
+tim truc 30
+lam met -18
+so hat_gieng.go Năm nhiều tiếng hát, tối ngồi bên giếng, mình gõ gàu giữ nhịp.
+=3
+phut 50
+ke Có câu hát mình không hiểu hết, mà nghe xong thì vai nhẹ đi. Lưng áo ướt một mảng vì tựa vào đá.
+lam met -30
+tim nep 10
+tim truc 10
+so hat_gieng.nghe Năm nhiều tiếng hát, tối ngồi bên giếng nghe người ta hát.
+==
+
+@ho_doi | Hò đối qua sông | xom_nghe 1600-1900 | nam:hay_hat xuan mung:8:27 -mua | 60 90
+tin Chiều nay bờ sông xóm nghề đứng kín người, bên này một nửa, bên kia một nửa.
+toi
+canh xom_nghe 55 20
+gio 1700
+ta 55 20.9 phai
+dat buoi 53 20.4 phai
+dat nhien 53.4 20.9 phai
+dat chu_noi 56.6 22.4 phai
+sang
+ke Bên kia sông có mấy cô làng Nồm đi cắt cỏ, buông một câu hò sang. Bên này im. Ai cũng nhìn ai.
+noi chu_noi vui Người ta hò sang mà mình không đáp là thua cả làng! Ai? Ai đáp? Chú thì chú hò được đúng món ăn!
+chon Đáp một câu thật đàng hoàng. | Đáp một câu chọc cho người ta cười. | Đẩy Bưởi ra. Bưởi có giọng to nhất.
+=1
+cho 30
+ke Câu hò đi qua mặt nước. Bên kia im một lúc, rồi vỗ tay. Có bó cỏ mật thả xuống sông, trôi sang tận chân mình.
+lam than 7
+so ho_doi.dang Năm nhiều tiếng hát, làng mình hò đối với làng Nồm qua sông. Mình đáp một câu đàng hoàng.
+=2
+cho 30
+ke Bên kia cười to tới nỗi có người ngồi thụp xuống. Rồi họ đáp lại, câu đáp còn hay hơn. Hai bên chọc nhau tới lúc không thấy mặt nhau nữa.
+lam than 9
+lam met -10
+so ho_doi.choc Năm nhiều tiếng hát, làng mình hò đối với làng Nồm qua sông. Mình chọc cho bên đó cười lăn.
+=3
+noi buoi ngai Em… em hò gì bây giờ? … “Hò ơi! Tui tên Bưởi! Ai cần vác gì hông!”
+ke Bên kia sông im phăng phắc. Rồi có một giọng con gái hỏi vọng sang: “Vác được mấy người?”
+noi nhien cuoi Trời đất. Có khi vậy mà trúng.
+tim buoi 60
+so ho_doi.buoi Năm nhiều tiếng hát, làng mình hò đối với làng Nồm qua sông. Mình đẩy Bưởi ra hò.
+==
+
+@ke_xua | Chuyện kể dưới gốc đa | lang_giua 1500-1800 | nam:nho_xua -mua mung:3:28 | 60 20
+tin Chiều nay dưới gốc đa kê thêm ghế. Các cụ ngồi trước, trẻ con ngồi sau, có đứa mang theo gối.
+toi
+canh lang_giua goc_da
+gio 1600
+ta goc_da+0.2,1.4 len
+dat ong_dau goc_da+-1.8,0.3 phai
+dat ba_gung goc_da+2.0,0.3 trai
+dat gu goc_da+-3.0,1.4 phai
+sang
+neu_hop dem:ke_4 > nam_
+neu_hop dem:ke_3 > bon
+neu_hop dem:ke_2 > ba
+neu_hop dem:ke_1 > hai
+co ke_1 1
+noi ong_dau vui Hồi đó làng có hai con đường, đường nào cũng nói mình là đường chính. Hai xóm cãi nhau mười năm. Rồi một bữa có con trâu đi ngang, nó đi chính giữa.
+noi ba_gung vui Đi mãi thành đường. Cái đường lát gạch bây giờ là đường của con trâu đấy. Không ai cãi lại nó được.
+so ke_xua.trau Chuyện các cụ kể: đường làng là do một con trâu đi mà thành.
+toi_nhan xong
+nhan hai
+co ke_2 1
+noi ba_gung vui Năm bà mười hai, làng có cái chuông không ai gõ kêu. Thợ giỏi mấy cũng lắc đầu. Có đứa con nít ném hòn sỏi, nó kêu. Từ đó cứ đứa nào nhỏ nhất làng thì được gõ.
+noi gu ngac Vậy em lớn rồi, em hết được gõ rồi hả bà?
+noi ba_gung cuoi Con già rồi.
+so ke_xua.chuong Chuyện các cụ kể: cái chuông chỉ kêu khi đứa nhỏ nhất làng gõ.
+toi_nhan xong
+nhan ba
+co ke_3 1
+noi ong_dau vui Ông Lành hồi mười tám tuổi đánh cuộc bơi qua sông trong đêm ba mươi. Bơi tới giữa dòng thì gặp một người bơi ngược lại, cũng vì đánh cuộc.
+noi ba_gung cuoi Hai ông tướng đứng nước nói chuyện nửa tiếng, lạnh tím người, rồi ai bơi về nhà nấy. Người kia ở làng Nồm. Thân nhau cả đời.
+so ke_xua.boi Chuyện các cụ kể: ông nội bơi qua sông đêm ba mươi, giữa dòng gặp một người cũng đang bơi sang.
+toi_nhan xong
+nhan bon
+co ke_4 1
+noi ba_gung vui Có năm cả làng mơ cùng một giấc mơ. Ai cũng thấy mình đứng ngoài cánh đồng, gió thổi hai phía. Sáng ra không ai dám kể trước.
+noi ong_dau vui Tới lúc có người kể, ai cũng nói: “Tôi cũng thấy.” Trong mơ có một hòn đá to. Không ai nhớ trên đá viết gì.
+so ke_xua.mo Chuyện các cụ kể: có năm cả làng mơ cùng một giấc mơ.
+toi_nhan xong
+nhan nam_
+noi gu vui Hôm nay tới lượt em kể! Ngày xưa có con bọ tên Đô. Hết chuyện.
+noi ong_dau cuoi Hay. Gọn. Lão Nghiên phải học thằng này.
+so ke_xua.do Chuyện Gụ kể dưới gốc đa: ngày xưa có con bọ tên Đô. Hết.
+nhan xong
+phut 40
+lam met -14
+lam than 5
+
+@do_cu | Dọn gác cũ | lang_giua 800-1600 | nam:nho_xua mung:9:26 -mua | 60 90
+tin Nhà nào cũng khiêng đồ cũ ra sân đình phơi. Trông như cả làng dọn đi, mà dọn về ngày xưa.
+canh lang_giua san2
+gio 1000
+ta san2+0,1.6 len
+dat ba_ngan san2+-2.2,0.4 phai
+dat thay_nghien san2+2.2,0.4 trai
+dat co_vung san2+3.6,1.4 trai
+vat i/trong_dong san2+-0.8,0.5
+vat i/tien_co san2+0.6,0.5
+noi thay_nghien vui Phơi cho khỏi mốc thôi con. Mà phơi ra rồi thì ai cũng đứng lại hỏi. Hỏi rồi thì phải kể.
+noi ba_ngan ngai Cái gánh trà đá của… của ai ấy nhỉ. Ai mà lại để trong đồ nhà cô.
+chon Gánh này của cô phải không? Cháu mua một cốc. | Đổi món đồ của cháu lấy một món cũ. ?go:20 | Ngồi nghe từng món kể chuyện.
+=1
+bong ba_ngan le
+noi ba_ngan ngai … Hai xu một cốc. Đá thì không có. Hồi đó cũng có hôm không có đá.
+ke Hôm đó bà Ngân ngồi sau gánh nước tới chiều, tay không đeo gì. Có mười chín người mua.
+tim ba_ngan 70
+so do_cu.tra Năm làng nhắc chuyện cũ, bà Ngân ngồi lại sau gánh trà đá ngày xưa, tay không đeo gì.
+=2
+cho_do manh_gom 2
+noi thay_nghien vui Con lấy cái này. Vỡ rồi, mà vỡ từ đời Lê. Vỡ lâu như thế thì cũng thành một kiểu lành.
+tim thay_nghien 40
+so do_cu.doi Năm làng nhắc chuyện cũ, nhà nào cũng phơi đồ xưa ra sân đình. Mình đổi được một món.
+=3
+phut 90
+noi co_vung cuoi Cháu nghe hết chừng này chuyện mà không ngủ gật! Cháu mà mở quán nước là cô thất nghiệp đấy!
+lam than 10
+so do_cu.nghe Năm làng nhắc chuyện cũ, mình ngồi cả buổi nghe từng món đồ kể chuyện.
+==
+
+@hoi_khong | Hội Không Có Hội Gì Hết | lang_giua 1400-1800 | nam:ham_vui mung:5:26 -mua | 60 90
+tin Trên bảng tin có tờ giấy viết chữ to chữ nhỏ: “CHIỀU NAY CÓ HỘI. HỘI GÌ TỚI RỒI BIẾT.”
+canh lang_giua san2
+gio 1500
+ta san2+0,1.4 len
+dat to_ san2+-2.0,0.4 phai
+dat he_ san2+-3.2,1.2 phai
+dat ong_thuan san2+2.2,0.4 trai
+noi to_ cuoi Chào mừng tới Hội Không Có Hội Gì Hết! Luật thứ nhất: không có luật!
+noi he_ cuoi Luật thứ hai: phải theo luật thứ nhất!
+noi ong_thuan ngai Ông tới vì tưởng có việc làng. Tới nơi, bọn nó đeo cho ông cái huy chương. Huy chương “Người Tới”.
+chon Chơi tới cùng với bọn nhỏ. ?suc:20 | Mở thêm một môn: thi đứng im. | Trao huy chương cho hai người bày ra hội.
+=1
+toi
+phut 90
+sang
+ke Chạy, trốn, bắt nhau, hát, ngã, cười. Tới chiều hỏi ai thắng thì không ai biết. Người lớn về nhà ngủ trước trẻ con.
+tim to_ 40
+tim he_ 40
+lam than 7
+lam met 10
+so hoi_khong.choi Năm ham vui, Tò với He bày ra Hội Không Có Hội Gì Hết. Mình chơi tới cùng.
+=2
+cho 60
+noi ong_thuan cuoi Ông đứng im được một khắc. Hồi trẻ ông gác đình. Bọn trẻ thua hết, có đứa thua từ lúc nghe luật.
+tim ong_thuan 40
+tim to_ 20
+so hoi_khong.im Năm ham vui, Tò với He bày ra Hội Không Có Hội Gì Hết. Mình mở thêm môn thi đứng im, ông Thuận nhất.
+=3
+bong to_ tim
+bong he_ tim
+noi he_ ngai Cho tụi em thật hả? … Tò ơi, tụi mình chưa được cái này bao giờ. Mà tụi mình đâu có làm gì.
+noi to_ cuoi Thì tại không có gì hết nên mới được!
+tim to_ 60
+tim he_ 60
+so hoi_khong.thuong Năm ham vui, Tò với He bày ra Hội Không Có Hội Gì Hết. Mình trao huy chương cho hai đứa.
+==
+
+@thi_ngu | Giải ngủ trưa toàn làng | lang_giua 1100-1430 | nam:ham_vui -xuan mung:6:27 -mua | 60 90
+tin Trưa nay dưới gốc đa trải hai chục cái chiếu. Có người mang theo gối, có người mang theo mẹ để quạt.
+canh lang_giua goc_da
+gio 1200
+ta goc_da+0.5,1.6 len
+dat chu_noi goc_da+-1.8,0.6 phai
+dat ong_nghe goc_da+2.0,0.4 trai
+dat chu_tinh goc_da+3.2,1.4 trai
+noi chu_noi cuoi Giải ngủ trưa toàn làng! Ai ngủ lâu nhất thì thắng! Giải nhất: cái gối! Giải nhì: được ngủ tiếp!
+noi ong_nghe ngai Ông không có thi. Ông… nằm coi thôi.
+chon Thi luôn. Nằm xuống. | Làm giám khảo, đi rón rén. | Lấy cọng rơm ngoáy tai người ta.
+=1
+toi
+phut 120
+sang
+ke Tỉnh dậy thì trời xế. Chung quanh vẫn còn ba người nằm: ông Nghé, chú Tỉnh, và con Vàng, không ai đăng ký cho nó.
+lam met -45
+suc 40
+so thi_ngu.thi Năm ham vui, làng mở giải ngủ trưa. Mình thi, ngủ tới xế chiều.
+=2
+phut 90
+noi chu_noi vui Ai nhất? … Ông Nghé hả? Khoan, ổng mở mắt từ đầu tới cuối mà! Ổng ngủ kiểu đó á?
+tim ong_nghe 40
+tim chu_noi 20
+so thi_ngu.cham Năm ham vui, làng mở giải ngủ trưa. Mình làm giám khảo, ông Nghé ngủ mở mắt mà nhất.
+=3
+noi chu_tinh cuoi Ê! … Hả? Chú đâu có ngủ. Chú đang tập… nằm. Hôm nay chú không uống giọt nào mà ngủ ngon ghê.
+tim chu_tinh 50
+so thi_ngu.pha Năm ham vui, làng mở giải ngủ trưa. Mình đi ngoáy tai phá người ta.
+==
+
+@sua_do | Buổi sửa đồ hỏng | lang_giua 800-1600 | nam:chat_chiu mung:5:26 -mua | 60 90
+tin Sân đình sáng nay toàn tiếng búa nhỏ. Ai cũng ôm một thứ gì gãy.
+canh lang_giua san2
+gio 1000
+ta san2+0,1.4 len
+dat chu_nung san2+-2.0,0.4 phai
+dat co_lim san2+2.0,0.4 trai
+dat ong_hao san2+3.6,1.2 trai
+noi co_lim vui Hôm nay không ai được mua đồ mới. Gãy thì gắn, rách thì vá, xấu thì cô sơn.
+noi ong_hao cuoi Ông có cái ô mười sáu năm! Thay cán bốn lần, thay vải ba lần! Vẫn là cái ô cũ!
+chon Cháu giúp chú Nung trám bát. ?suc:12 | Cháu có đôi giày rách. | Cháu quét sơn với cô Lim.
+=1
+phut 60
+noi chu_nung vui Chỗ nứt chú trám bằng nhũ vàng. Ai cầm bát này cũng sẽ sờ vào chỗ nứt trước. … Người ta là thế.
+tim chu_nung 50
+so sua_do.bat Năm chắt chiu, cả làng ra sân đình sửa đồ hỏng. Mình trám bát với chú Nung.
+=2
+noi ong_hao vui Đưa đây. Ông khâu giày từ hồi chưa có tiền. … Cậu nhìn gì? Ông có đẻ ra đã giàu đâu.
+tim ong_hao 60
+so sua_do.giay Năm chắt chiu, cả làng ra sân đình sửa đồ hỏng. Ông Hào ngồi khâu giày cho mình.
+=3
+phut 60
+noi co_lim cuoi Cháu quét ra ngoài viền rồi. Thôi, để vậy, cô vẽ thêm cánh. Giờ nó là con chuồn chuồn.
+tim co_lim 50
+so sua_do.son Năm chắt chiu, cả làng ra sân đình sửa đồ hỏng. Mình quét sơn với cô Lim.
+==
+
+@tiec_nua | Nửa bữa tiệc | sang | nam:chat_chiu mung:7:27 | 60 90
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_hao 17.4 14.4 trai
+sang
+noi ong_hao ngai Trưa nay ông mời cậu ăn cơm. Ông mời thật. Nhà ông có… nửa con gà.
+chon Cháu tới, mang theo nửa kia. ?tien:120 | Cháu tới ăn chay với ông cũng được. | Hôm nay cháu mắc việc rồi ạ.
+=1
+toi
+phut 90
+sang
+noi ong_hao cuoi Ghép lại thì vừa đủ một con! … Hai chục năm nay ông mời ai cũng nói vậy, cậu là người đầu tiên hiểu.
+tim ong_hao 80
+tim ba_ngan 30
+so tiec_nua.ga Năm chắt chiu, ông Hào mời cơm nửa con gà. Mình mang nửa kia tới.
+=2
+toi
+phut 90
+sang
+noi ong_hao vui Bà Ngân dọn ra bốn món. Ông tưởng ông hoa mắt. Bà ấy giấu trong tủ, đợi có khách.
+tim ong_hao 60
+tim ba_ngan 50
+suc 50
+so tiec_nua.chay Năm chắt chiu, ông Hào mời cơm. Bà Ngân giấu sẵn bốn món trong tủ, đợi có khách.
+=3
+noi ong_hao vui Vậy à. … Ông cũng đỡ tốn. Mà ông lỡ kê thêm cái ghế rồi. Thôi, ghế thì để đó.
+tim ong_hao 5
+so tiec_nua.khong Năm chắt chiu, ông Hào mời cơm mà mình bận. Ông nói cái ghế thì để đó.
+==
+
+@khach_lac | Đoàn khách lạc vào ruộng | sang | nam:dong_khach mung:5:26 -mua cay:4 | 60 90
+toi
+canh nong_trai 22 24
+gio 800
+ta 23.4 23 phai
+dat nep 20.4 23 phai
+dat ong_vi 26.4 22.6 trai
+dat ba_nghiem 28.2 23.2 trai
+sang
+ke Sáng ra, giữa luống rau có mười một người lạ đứng chụp hình với cái bù nhìn. Có người đang bắt tay nó.
+noi ong_vi cuoi Chào bác! Bác đứng im giỏi quá! … Ơ, bác này biết nói. Vậy bác kia là ai?
+noi nep ngai Em chỉ đường cho họ ra đình. Mà em chỉ bằng tay cầm khăn, nên họ đi theo hướng cái khăn.
+chon Bán vé xem ruộng! | Đưa mỗi người cái cuốc. Chơi thử đi! | Dắt họ ra đình, đi đường vòng cho đẹp.
+=1
+tien 660
+noi ong_vi vui Sáu chục một người, có kèm củ cải không? Có hả? Rẻ!
+tim nep 15
+so khach_lac.ve Năm đông khách, có đoàn khách lạc vào ruộng. Mình bán vé cho họ xem ruộng.
+=2
+lam ngot 2
+lam tuoi
+noi ba_nghiem vui Tôi chấm thi hai mươi năm, chưa lần nào tự trồng nổi một cọng hành. … Tay tôi có đất này. Để yên, đừng phủi.
+so khach_lac.cuoc Năm đông khách, có đoàn khách lạc vào ruộng. Mình đưa mỗi người một cái cuốc, họ tưới giùm cả ruộng.
+=3
+phut 60
+lam than 7
+noi nep cuoi Đi tới đâu họ khen tới đó! Khen luôn cái chuồng gà chú Cồ! Chú đứng nghiêm chào người ta!
+so khach_lac.dan Năm đông khách, có đoàn khách lạc vào ruộng. Mình dắt họ đi vòng quanh làng.
+==
+
+@ghe_trong | Cái ghế trống | lang_giua 1500-1800 | nam:dong_khach mung:8:27 -mua | 60 90
+tin Có người lạ ngồi dưới gốc đa từ trưa, không mua gì, không hỏi đường ai.
+canh lang_giua goc_da
+gio 1600
+ta goc_da+0.5,1.6 len
+dat ba_voi goc_da+-1.8,0.4 phai
+dat co_nhai goc_da+1.8,0.4 trai
+noi ba_voi vui Cô này đi xe đò, định ghé tỉnh, lên nhầm chuyến. Hỏi có cần chỉ đường về không, cô ấy bảo khoan đã.
+noi co_nhai vui Ở đây có ai vội không anh? Tôi ngồi đây hai tiếng, đếm thử. Chưa thấy ai.
+chon Mời cô ở lại ăn cơm chiều. | Chỉ cho cô chỗ xem hoàng hôn. | Không ai vội đâu. Cô cứ ngồi.
+=1
+phut 60
+noi co_nhai cuoi Sáu nhà mời tôi ăn cơm. Tôi ăn được ba nhà. Ba nhà kia hẹn sang năm. Vậy là tôi phải quay lại rồi.
+lam than 7
+tim co_nhai 40
+so ghe_trong.com Năm đông khách, có cô khách lên nhầm xe, ngồi lại cả buổi. Mình mời cô ăn cơm chiều.
+=2
+toi
+phut 60
+sang
+noi co_nhai vui Mặt trời ở chỗ tôi nó lặn sau một dãy nhà. Tôi quên là nó lặn xuống… thật.
+tim co_nhai 60
+so ghe_trong.hoang_hon Năm đông khách, có cô khách lên nhầm xe. Mình chỉ cho cô chỗ ngồi xem mặt trời lặn.
+=3
+noi ba_voi cuoi Nghe chưa? Ngồi đi. Bà rót nước. Nước chè thì tính tiền, ngồi thì không.
+tim ba_voi 40
+tim co_nhai 30
+so ghe_trong.ngoi Năm đông khách, có cô khách lên nhầm xe. Cô ngồi dưới gốc đa tới tối, không ai hối.
+==
+
+@quanh_lang | Chạy quanh làng | lang_giua 600-900 | nam:tranh_tai mung:5:26 -mua | 60 90
+tin Sáng sớm có người khởi động ngoài sân đình, đếm nhịp to tới nỗi gà thôi gáy.
+canh lang_giua san2
+gio 700
+ta san2+0,1.4 len
+dat long san2+-2.0,0.4 phai
+dat phi san2+2.0,0.4 trai
+dat buoi san2+3.4,1.2 trai
+noi long cuoi Một vòng quanh làng! Tôi, Phi, Bưởi. Thiếu một người nữa cho đủ bốn. Cậu có dám không?
+noi phi vui Tôi đi bộ mười bốn cây số mỗi ngày. Tôi không chạy. Tôi chỉ đi… nhanh hơn người khác chạy.
+chon Chạy hết sức từ đầu. ?suc:40 | Chạy vừa thôi, giữ sức khúc cuối. ?suc:25 | Đứng ở đích, cầm nước chờ.
+=1
+toi
+phut 40
+sang
+ke Dẫn đầu tới gốc đa. Tới cầu thì hai chân đi hai hướng. Về đích thứ ba, trước một con chó.
+noi long cuoi Cậu chạy kiểu đó mới là chạy! Tôi mà thua thì tôi thua kiểu cậu!
+tim long 50
+lam met 10
+so quanh_lang.het Năm tranh tài, mình chạy đua một vòng quanh làng với Lộng, Phi, Bưởi. Mình về thứ ba.
+=2
+toi
+phut 45
+sang
+ke Khúc cuối, Lộng quay lại nhìn. Quay lại thì trượt chân. Phi vẫn bước đều. Mình với Phi chạm cây cột đình cùng một lúc.
+noi phi vui Hòa. … Lần đầu tiên tôi về đích mà không phải đưa thư cho ai.
+tim phi 50
+tim long 20
+so quanh_lang.suc Năm tranh tài, mình chạy đua một vòng quanh làng. Mình với Phi về cùng một lúc.
+=3
+noi buoi cuoi Em về bét mà được uống nước trước! Tại em khát nhất!
+noi long ngai … Cậu không chạy mà ai cũng nhớ cậu. Vậy là sao?
+tim buoi 30
+tim long 30
+tim phi 30
+so quanh_lang.nuoc Năm tranh tài, mấy người chạy đua quanh làng. Mình đứng ở đích, cầm nước chờ.
+==
+
+@no_bo | Cái nơ trên cổ bò | xom_nghe 800-1700 | nam:tranh_tai mung:7:27 -mua | 60 90
+tin Xóm nghề sáng nay con vật nào cũng đeo thứ gì trên cổ. Con vịt đeo cà vạt.
+canh xom_nghe 22 38
+gio 1000
+ta 22 38.9 len
+dat ba_sua 19.8 38.2 phai
+dat chu_co 24.4 38.2 trai
+vat a/bo.vang.trai0 18 38.4
+vat a/ga.hoa.trai0 26 38.4
+noi ba_sua vui Bò nhà bà đeo nơ hồng. Thì sao? Bà có nói là đẹp nhất xóm đâu. Bà chỉ buộc nơ rồi đứng cạnh nó.
+noi chu_co gian Con Sấm nhà chú đeo cườm! Cườm đỏ! Cháu nói đi, con nào ra dáng hơn?
+chon Con bò. | Con gà. | Con nào cũng đang tìm cách gỡ ra kìa.
+=1
+tim ba_sua 50
+tim chu_co -10
+noi ba_sua cuoi Đấy! Chú nghe chưa! … Thôi, tối sang bà cho miếng phô mai. Người thua được miếng to hơn.
+so no_bo.bo Năm tranh tài, bà Sữa với chú Cồ thi xem con nào đẹp hơn. Mình chọn con bò.
+=2
+tim chu_co 50
+tim ba_sua -10
+noi chu_co cuoi Con Sấm! Nghe người ta khen chưa con! … Nó gáy! Giữa trưa mà nó gáy! Nó hiểu tiếng người!
+so no_bo.ga Năm tranh tài, bà Sữa với chú Cồ thi xem con nào đẹp hơn. Mình chọn con gà.
+=3
+ke Nhìn lại thì đúng vậy. Con bò đang nhai cái nơ. Con gà đã nuốt hai hạt cườm.
+noi chu_co ngai … Nhả ra con. Cha xin lỗi.
+noi ba_sua cuoi Thôi, gỡ hết đi. Để mỗi con vịt đeo cà vạt thôi. Nó thích thật.
+tim ba_sua 35
+tim chu_co 35
+lam vui_dan 5
+so no_bo.go Năm tranh tài, bà Sữa với chú Cồ thi xem con nào đẹp hơn. Mình bảo gỡ hết ra cho nó.
+==
+
+# ================================================================ do lệ làng mà ra
+
+@pham_le | | sang
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+sang
+tieng giay
+ke Dưới khe cửa có mảnh giấy gấp tư, không ký tên: “Lệ thì cả làng giơ tay. Không ai phạt cháu đâu. Chỉ là hôm qua có người thấy.”
+ke Cả buổi sáng, ai chào cũng cười, mà cười hơi lâu.
+lam than -3
+
+@com_ram | Mâm cơm ngày rằm | lang_giua 1030-1330 | le:com_ram mung:15:15 -mua | 95 25
+tin Trưa nay rằm. Dưới gốc đa trải chiếu rồi, nhà nào cũng bưng một món đi ra.
+toi
+canh lang_giua goc_da
+gio 1130
+ta goc_da+0.5,2.0 len
+dat chu_noi goc_da+-1.8,0.6 phai
+dat chi_san goc_da+-3.2,1.4 phai
+dat bac_rung goc_da+2.0,0.6 trai
+dat vai_ goc_da+3.4,1.4 trai
+neu_hop dem:ram_lan > lan_sau
+anh com_ram 0,0.6 1,0.4 180
+sang
+ten
+ke Bữa cơm chung đầu tiên. Ba mươi mấy món, món nào cũng có người đứng sau nhìn xem có ai gắp không.
+anh het
+toi_nhan an
+nhan lan_sau
+sang
+ke Lại tới rằm. Chiếu trải sẵn, chỗ ai nấy ngồi, mà chẳng ai ngồi đúng chỗ tháng trước.
+nhan an
+dem ram_lan 1
+noi chu_noi vui Cháu ngồi đây! Bưng gì tới đó? Bưng cái bụng cũng được!
+chon Góp gạo với rau nhà cháu. ?gao:1 | Cháu đi rót nước, dọn bát cho mọi người. ?suc:15 | Cháu tới ăn thôi ạ.
+=1
+noi chu_noi cuoi Gạo mới! Để chú nấu nồi nữa! Ai no rồi cấm đứng dậy!
+lam than 12
+suc 60
+so com_ram.gop Ngày rằm, cả làng ăn cơm chung dưới gốc đa.
+=2
+noi bac_rung vui Cháu ngồi xuống đi. … Ăn chung thì đừng ai đứng cả bữa. Bác đứng một mình bao nhiêu năm rồi, bác biết.
+tim bac_rung 30
+lam than 10
+suc 50
+so com_ram.don Ngày rằm, cả làng ăn cơm chung dưới gốc đa. Mình rót nước, dọn bát.
+=3
+noi vai_ cuoi Em cũng tới ăn thôi! Mình ngồi cạnh nhau đi! Em chỉ anh món nào ngon!
+tim vai_ 25
+suc 60
+lam than 5
+so com_ram.an Ngày rằm, cả làng ăn cơm chung dưới gốc đa. Vại chỉ cho mình món nào ngon.
+==
+phut 50
+
+@doi_cong | Phiên đổi công | sang | le:doi_cong t3 -dong -mua | 90 14
+toi
+canh nong_trai 22 24
+gio 640
+ta 23.4 23 phai
+dat buoi 26.4 22.6 trai
+dat kim 28.2 23.2 trai
+sang
+neu_hop dem:cong_no > tra
+noi buoi cuoi Hôm nay tới phiên ruộng anh! Em với cậu Kim tới đây! Nhổ, tưới, cuốc, gì cũng được!
+noi kim ngai Tôi mang găng tay. Găng tay của cha tôi đi ăn cưới. Tôi lấy lén.
+lam tuoi
+lam lon_cay 1
+co cong_no 1
+phut 20
+ke Hai người làm một lúc là ướt đẫm cả ruộng, không kịp mời nước. Tuần sau nữa tới phiên mình đi làm cho nhà khác.
+tim buoi 15
+tim kim 20
+so doi_cong.nhan Phiên đổi công: Bưởi với Kim tới tưới ruộng giùm mình.
+toi_nhan xong
+nhan tra
+noi buoi vui Hôm nay tới phiên anh đi nha. Nhà bà Dâu… à nhà bác Nho, dọn vườn. Anh rảnh không?
+chon Đi luôn. ?suc:30 | Hôm nay tôi mệt, tôi gửi đồ ăn tới nhé. ?tien:150 | Để phiên sau.
+=1
+toi
+phut 120
+sang
+noi kim cuoi Anh làm nhanh thật. Tôi cuốc được… tôi đếm rồi, bốn luống. Anh mười một. Lần sau tôi năm.
+co cong_no 0
+tim bac_nho 35
+tim kim 20
+tim buoi 15
+so doi_cong.tra Phiên đổi công: mình với Bưởi, Kim đi dọn vườn cho bác Nho.
+=2
+noi buoi vui Dạ, em nói lại. Mà em nói trước là đồ ăn đó em ăn trước nha.
+co cong_no 0
+tim buoi 10
+so doi_cong.gui Phiên đổi công: mình mệt, gửi đồ ăn thay.
+=3
+noi buoi vui Dạ được. Bác Nho nói vườn nó đợi quen rồi.
+tim bac_nho -10
+==
+nhan xong
+
+@cham_vuon | Ban chấm vườn tới | sang | le:cham_vuon mung:27:29 -dong | 95 25
+toi
+canh nong_trai 22 24
+gio 640
+ta 23.4 23 phai
+dat bac_nho 26.4 22.6 trai
+dat ba_sua 28.2 23.2 trai
+dat ba_ngan 29.8 22.6 trai
+sang
+noi bac_nho vui Chấm vườn đây! Bác cầm bút, bà Sữa cầm thước, bà Ngân cầm… bà Ngân cầm cái quạt.
+lam cham_vuon
+cho 40
+neu_hop dem:vuon_1 > nhat
+neu_hop dem:vuon_2 > nhi
+noi bac_nho ngai Ờm. Vườn cháu rất… tự nhiên. Cỏ có, đá có, cành khô có. Thiếu mỗi con gấu.
+noi ba_sua vui Bà ghi lời khuyên nhé: nhổ cỏ. Hết.
+tim bac_nho 5
+so cham_vuon.ba Ban chấm vườn tới, khen vườn mình “rất tự nhiên”.
+toi_nhan xong
+nhan nhi
+noi ba_ngan vui Được đấy. Gọn. Mà nếu là cô thì cô treo thêm cái chuông gió ở góc kia.
+noi bac_nho vui Hạng nhì. Thiếu có mấy ngọn cỏ. Cỏ nó cũng tới dự mà, bác thông cảm.
+tien 500
+lam than 5
+so cham_vuon.nhi Ban chấm vườn tới, mình được hạng nhì.
+toi_nhan xong
+nhan nhat
+noi ba_sua ngac Bà đo từ luống này sang luống kia, không lệch một đốt tay! Ai dạy cháu thế?
+noi bac_nho cuoi Khỏi bàn! Nhất! Ông Lành mà thấy chắc ông ấy đi vòng vòng khoe cả ngày!
+tien 1500
+lam than 12
+tim bac_nho 20
+so cham_vuon.nhat Ban chấm vườn tới, vườn mình nhất làng.
+nhan xong
+
+@trong_cay | Cây của năm mới | sang | le:trong_cay xuan mung:2:6 -dem:tung_trong | 95 90
+toi
+anh trong_cay 0.1,0.8 0.9,0.3 180
+sang
+ten
+ke Mùng hai, trước mỗi cửa nhà có một người đào hố. Cây giống bé tẹo, cột vào cái cọc còn cao hơn cây.
+toi
+canh nong_trai 17 14.6
+gio 700
+ta 14.4 14.4 phai
+dat ong_thuan 17.4 14.4 trai
+sang
+co tung_trong 1
+noi ong_thuan vui Cây này phần nhà cháu. Trồng đi, rồi đặt cho nó cái tên. Cây có tên thì khó mà quên tưới.
+chon Tên ông nội cháu: Lành. | Tên là Mát. Mai mốt ai ngồi dưới cũng mát. | Cháu để nó tự lớn rồi tự nói tên.
+=1
+bong ong_thuan cham
+noi ong_thuan vui … Ừ. Cây Lành. Vậy là ông ấy lại đứng trước cửa nhà cháu.
+tim ong_thuan 60
+so trong_cay.lanh Tết trồng cây. Cây trước cửa nhà mình tên là Lành.
+=2
+noi ong_thuan cuoi Mát. Hay. Ông đăng ký một chỗ ngồi nhé. Hai chục năm nữa.
+tim ong_thuan 45
+so trong_cay.mat Tết trồng cây. Cây trước cửa nhà mình tên là Mát.
+=3
+noi ong_thuan cuoi Cây mà nói được chắc nó nói: “Tưới đi.” Được. Ông cũng đợi nghe.
+tim ong_thuan 40
+so trong_cay.doi Tết trồng cây. Cây trước cửa nhà mình chưa có tên, đợi nó tự nói.
+==
+
+@khong_cai | Mùng mười | lang_giua 800-1700 | le:khong_cai mung:10:10 -mua | 95 25
+tin Hôm nay mùng mười, cấm cãi. Dưới gốc đa có người đứng rồi.
+canh lang_giua goc_da
+gio 1000
+ta goc_da+0.5,1.8 len
+dat ba_voi goc_da+-2.0,0.4 phai
+dat te goc_da+1.0,0.2 trai
+dat ong_dau goc_da+2.2,0.4 trai
+dat chu_keo goc_da+3.4,1.0 trai
+ke Ba người đứng dưới gốc đa, mặt đỏ, miệng mím chặt. Bà Vối rót nước, đếm: “Chín. Mười. Ai muốn nói gì thì đếm thêm mười nữa.”
+noi te gian Em không cãi. Em đang đứng. Em đứng rất to.
+chon Đứng chung với họ một lúc. | Kể một chuyện cười. | Hỏi từng người giận chuyện gì.
+=1
+cho 60
+ke Bốn người đứng. Lá đa rơi trúng đầu ông Đấu. Không ai cười. Rồi ai cũng cười.
+tim te 25
+tim ong_dau 25
+tim chu_keo 25
+so khong_cai.dung Mùng mười không ai được cãi nhau. Mình đứng chung với mấy người đang giận dưới gốc đa.
+=2
+noi ong_dau cuoi Dở quá. … Mà dở đúng lúc. Ông quên mất ông giận lão Nghiên chuyện gì rồi.
+tim ong_dau 35
+tim te 15
+so khong_cai.cuoi Mùng mười không ai được cãi nhau. Mình kể một chuyện cười dở, mấy người đang giận cười theo.
+=3
+noi chu_keo ngai Chú giận cô Lụa vì cô ấy khen áo chú. Khen thì phải nói trước cho người ta chuẩn bị chứ.
+noi ba_voi vui Thôi, chỗ này không chữa được bằng nước.
+tim chu_keo 40
+so khong_cai.hoi Mùng mười không ai được cãi nhau. Hỏi ra thì chú Kéo giận cô Lụa vì được khen.
+==
+
+@cua_roi | Của rơi ngày quét đường | lang_giua 600-1000 | le:quet_duong mung:15:16 -mua | 60 28
+tin Sáng quét đường nào cũng ra một đống đồ rơi. Hôm nay đống đó để trước bảng tin.
+canh lang_giua bang_tin+0,2
+gio 720
+ta bang_tin+0,3 len
+dat ong_tu bang_tin+-1.8,2.0 phai
+dat nhep bang_tin+1.8,2.0 trai
+noi nhep cuoi Hai cái cúc áo, một chiếc dép, nửa cây bút chì, một cái răng! Răng của ai vậy anh?
+noi ong_tu vui Quét một đoạn đường mà nhặt được cả làng. Cháu nhận ra cái nào của ai không?
+chon Chiếc dép này của Phi. | Cái răng này của Gụ, đang tìm hoài. | Để hết lên bệ đá, ai mất thì tới lấy.
+=1
+tim phi 45
+tim ong_tu 10
+noi ong_tu vui Vậy là thằng Phi đi một chân dép từ hôm kia. Nó có nói gì đâu. Nó nói đường hơi nghiêng.
+so cua_roi.dep Ngày quét đường, nhặt được chiếc dép của Phi. Cậu ấy đi một chân dép từ hôm kia.
+=2
+tim gu 60
+noi nhep ngac Bạn Gụ lục cả cái hộp bí mật để tìm đó! Để em chạy đưa! Em cầm bằng lá!
+so cua_roi.rang Ngày quét đường, nhặt được cái răng sữa Gụ đánh rơi.
+=3
+lam than 6
+ke Tới trưa thì bệ đá trống trơn. Có người lấy lại đồ của mình, để vào đó một thứ khác nhặt được dọc đường.
+so cua_roi.de Ngày quét đường, đồ rơi để hết lên bệ đá. Tới trưa ai cũng lấy lại được.
+==
+
+@sao_day | Trời sau mười giờ | sang | le:tat_den -mua -dong mung:4:26 | 60 90
+toi
+anh sao_bang 0,0.3 1,0.2 190
+sang
+ten
+ke Đêm qua cả làng tắt đèn. Có người ra sân lấy nước, ngó lên, rồi quên luôn mình ra sân làm gì.
+toi
+canh lang_giua san2
+gio 2230
+ta san2+0,1.4 len
+dat binh san2+-2.0,0.4 phai
+dat thu_ san2+2.0,0.4 trai
+tat
+sang
+noi binh ngac Cô ơi, trong sách có một trăm sao. Trên kia… em đếm tới ba trăm thì mỏi cổ.
+noi thu_ vui Cô dạy bài này mười lần mà chưa lần nào thấy đủ. Hóa ra tại mình thắp đèn.
+chon Chỉ cho Bình sao Bắc Đẩu. | Nằm xuống sân mà xem cho đỡ mỏi. | Cùng đặt tên cho một ngôi chưa có tên.
+=1
+tim binh 50
+tim thu_ 20
+so sao_day.dau Làng tắt đèn lúc mười giờ, sao đầy trời. Mình chỉ cho Bình sao Bắc Đẩu.
+=2
+lam met -18
+tim binh 30
+tim thu_ 30
+ke Nằm một lúc thì có thêm người nằm. Sáng hôm sau sân đình có in hình mười bốn cái lưng.
+so sao_day.nam Làng tắt đèn lúc mười giờ, sao đầy trời. Cả bọn nằm ra sân đình xem.
+=3
+noi binh cuoi Đặt là sao Vại! Vì nó nhỏ, mà nó nháy hoài, như đòi ăn!
+tim binh 45
+tim vai_ 25
+so sao_day.ten Làng tắt đèn lúc mười giờ, sao đầy trời. Bình đặt tên một ngôi sao là Vại.
+==
+
+@khach_den | Người đi theo ánh đèn | sang | le:den_ngo -xuan mung:6:26 | 60 90
+toi
+anh day_den 1,0.4 0,0.6 180
+sang
+ten
+ke Khuya qua có người lỡ chuyến xe, đi bộ một mình trên đường đê. Xa xa thấy một hàng đèn, mỗi nhà một ngọn. Ông cứ đi theo.
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat ong_vi 17.4 14.4 trai
+dat canh 19.2 14.8 trai
+sang
+noi canh vui Em ơi, ông này đi hết hàng đèn thì tới nhà em, ngọn cuối cùng. Anh thấy ổng đứng ngắm cái đèn lâu lắm.
+noi ong_vi vui Tôi đi nhiều nơi, chỗ nào có đèn thì có cổng. Ở đây có đèn mà cổng không khóa. Tôi đứng đợi xem có ai đuổi không.
+chon Mời ông vào ăn sáng. ?gao:1 | Chỉ đường ra bến xe cho ông. | Tặng ông luôn cái đèn.
+=1
+tim ong_vi 60
+noi ong_vi cuoi Cơm trắng với muối mè. Tôi ăn khắp nơi, lâu rồi mới có bát cơm hỏi tôi đi đường có mệt không.
+cho_do huong_tram 1
+so khach_den.com Làng thắp đèn trước ngõ. Có ông khách lỡ xe đi theo ánh đèn tới nhà mình, ở lại ăn sáng.
+=2
+tim ong_vi 25
+tim canh 15
+so khach_den.duong Làng thắp đèn trước ngõ. Có ông khách lỡ xe đi theo ánh đèn mà tới được làng.
+=3
+bong ong_vi cham
+noi ong_vi vui Vậy tôi mang ngọn cuối cùng về treo ở ngọn đầu tiên của làng tôi. Ai đi theo thì tới chỗ cậu.
+tim ong_vi 70
+lam than 6
+so khach_den.tang Làng thắp đèn trước ngõ. Mình tặng ông khách lỡ xe ngọn đèn cuối cùng của làng.
+==
+
+@hop_meo | Mèo họp trên mái nhà | sang | le:nuoi_meo mung:6:26 | 60 90
+toi
+anh meo_mai 0,0.4 1,0.3 180
+sang
+ten
+ke Nửa đêm nghe trên mái có tiếng bước chân, rồi tiếng ngồi xuống. Hé cửa nhìn lên: mười chín con mèo ngồi thành vòng, không con nào kêu.
+chon Ngồi yên nghe thử. | Bưng đĩa cá ra. ?tien:30 | Kêu “meo” một tiếng.
+=1
+ke Chúng ngồi như vậy tới lúc trăng lặn. Rồi từng con đứng dậy, vươn vai, đi về nhà mình. Có vẻ cuộc họp tốt đẹp.
+lam met -8
+lam than 5
+so hop_meo.nghe Nhà nào cũng nuôi mèo. Nửa đêm mèo cả làng họp trên mái nhà mình.
+=2
+ke Mười chín cái đầu quay lại cùng lúc. Sáng ra cái đĩa sạch bóng, đặt ngay ngắn trước cửa, bên trong có một con chuột. Quà.
+lam than 7
+so hop_meo.ca Nhà nào cũng nuôi mèo. Nửa đêm mèo cả làng họp trên mái nhà mình. Mình bưng cá ra, chúng để lại quà.
+=3
+ke Im lặng rất lâu. Rồi con già nhất kêu lại một tiếng. Không biết mình vừa hứa chuyện gì.
+so hop_meo.keu Nhà nào cũng nuôi mèo. Nửa đêm mèo họp trên mái, mình kêu “meo”, con già nhất đáp lại.
+==
+
+@sach_tong | Quyển sách của lớp | sang | le:ong_tre dong mung:8:24 | 60 90
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat binh 17.4 14.4 trai
+dat vai_ 18.8 15.0 trai
+dat thu_ 20.4 14.4 trai
+sang
+noi binh cuoi Anh ơi, xu trong ống tre mua được sách, giấy còn dư nên lớp em làm thêm một quyển. Làm tay. Có mỗi một bản.
+noi vai_ cuoi Trang ba là em viết! Em viết chữ “cơm”! Viết kín trang luôn!
+noi thu_ vui Tên sách là “Làng em có gì”. Bọn trẻ bầu nhau, rồi bảo đem tặng anh.
+chon Đọc to trang đầu cho cả bọn nghe. | Xin mỗi đứa ký tên. | Cất kỹ, tối về đọc.
+=1
+ke Trang đầu viết: “Làng em có một cái giếng, một cây đa, và một anh lúc nào cũng dính đất.”
+bong binh tim
+tim binh 40
+tim thu_ 30
+lam cong_thuc
+so sach_tong.doc Ống tre học trò đầy, lớp cô Thư làm một quyển sách tặng mình. Trang đầu có mình.
+=2
+ke Sáu chữ ký, một dấu tay dính mứt, và một hình con bọ mà Gụ bảo là chữ ký của con Đô.
+tim binh 30
+tim vai_ 30
+tim gu 20
+lam cong_thuc
+so sach_tong.ky Ống tre học trò đầy, lớp cô Thư làm một quyển sách tặng mình. Đứa nào cũng ký tên, kể cả con bọ.
+=3
+noi thu_ cuoi Đọc xong anh nhớ trả lời câu hỏi ở trang cuối. Bọn nó đợi đấy.
+ke Trang cuối chỉ có một câu: “Anh có định ở lại luôn không?”
+tim binh 30
+tim thu_ 45
+lam cong_thuc
+so sach_tong.cat Ống tre học trò đầy, lớp cô Thư làm một quyển sách tặng mình. Trang cuối hỏi mình có ở lại luôn không.
+==

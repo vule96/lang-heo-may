@@ -418,6 +418,9 @@ func (g *Game) tags() map[string]bool {
 	m["dau_game"] = s.Day < 8
 	m["giau"] = s.Earned > 60000
 	m["moi_ngat"] = s.Count["faint_day"] > 0 && s.Day-s.Count["faint_day"] < 3
+	for i := 2; i <= 6; i++ { // so many years, or more, since he has come
+		m[fmt.Sprint("nam", i)] = s.Year() >= i
+	}
 	for _, b := range s.Beasts {
 		m["co_"+b.Kind] = true
 	}
@@ -452,6 +455,7 @@ func (g *Game) tags() map[string]bool {
 	for _, q := range s.Motions {
 		m["mom_"+q.ID] = true
 	}
+	m["bia"], m["bia_xong"] = s.Count["ghep_bia"] > 0 && s.Count["bia_xong"] == 0, s.Count["bia_xong"] > 0
 	for i := 2; i <= Chapter; i++ {
 		m[fmt.Sprint("c", i)] = true
 	}

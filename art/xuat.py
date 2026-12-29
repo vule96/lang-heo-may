@@ -33,6 +33,7 @@ import do_go  # furniture to the measure of people
 import dat_cuoc
 import nam_moi
 import le_lang
+import bia
 import hang  # adds its lamps and its cart to it
 
 OUT = "../assets"
@@ -104,6 +105,7 @@ A["c/0"], A["c/1"], A["c/2"] = S["hat"], S["c_mam"], S["c_non"]
 A.update(dat_cuoc.DAT)
 A.update(nam_moi.NAM)
 A.update(le_lang.LE)
+A.update(bia.BIA)
 heo = {("#80d052", "#d0b070"), ("#d2f27c", "#ecd8a0"), ("#42a04a", "#a08450"), ("#256f48", "#6c5438")}
 
 

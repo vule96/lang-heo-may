@@ -1,0 +1,589 @@
+# CÓ BÍ MẬT Ở DƯỚI. Anh Vũ đừng mở, chơi rồi biết.
+#
+# Tấm bia cổ. Chữ trên từng mảnh nằm ở data/bia.txt, hình ở art/bia.py. Mảnh đầu ở nhà mình (6), rồi sáu mảnh nữa tới theo mùa,
+# theo trời, theo người (2 3 4 5 7 8, thứ tự mỗi lần chơi một khác), mảnh to nhất (1) tới sau cùng. Mảnh 9 ở làng Nồm, để dành cho 2.0.
+# Hai lần tìm thấy cách nhau ít nhất 45 ngày (bia_yen:45). Tìm xong hai hôm thì ghép (bia_ghep, mỗi lần một chuyện, theo số mảnh đã có).
+# Lệnh: lam manh 6 (tìm thấy), lam ghep_bia (dựng những mảnh đã có lên khung). {bia} {lung}: chữ đọc được tới giờ, mặt trước, mặt sau.
+
+# ================================================================ mảnh đầu: ở nhà mình
+
+@bia_them | Cái bậc cửa | sang | nam_thu:2 -bia:1 tanh_mua mung:3:28 | 95 12
+toi
+canh nong_trai 17 14.6
+gio 700
+ta 14.4 14.4 phai
+dat phi 17.0 14.4 trai
+sang
+rung 8
+bong phi than
+noi phi ngac Ui da! Cái bậc cửa nhà cậu nó hất chân tôi! Lần thứ ba tuần này rồi đó!
+ke Đêm qua mưa, đất dưới bậc cửa lún một góc. Phiến đá bập bênh, giẫm đầu này thì đầu kia ngóc lên nhìn.
+noi phi vui Cậu nhấc nó lên kê lại đi. Không thì mai mốt tôi đưa thư bằng cách ném.
+chon Nhấc lên kê lại ngay. | Nhờ Phi khiêng một đầu. | Thôi, bậc cửa của ông nội. Để yên đó.
+=1
+toi_nhan len
+=2
+noi phi cuoi Được. Tôi khiêng đầu nhẹ.
+tim phi 15
+toi_nhan len
+=3
+noi phi vui Ừ. Vậy tôi tập bước dài thêm một chút.
+toi_nhan thoi
+==
+nhan len
+toi
+tieng dat_do
+anh them_da 0.3,1 0.6,0.2 170
+sang
+ten
+ke Lật lên thì mặt dưới không phải mặt đá thường. Có chữ. Nét sâu bằng đốt ngón tay, đất nhét đầy, một con giun nằm trong nét sổ như nằm giường.
+anh manh_6 0.5,1 0.5,0.4 150
+ke Cạy đất ra, đọc được một câu: “Không ai được nói gió nhà mình hơn.” Trước câu đó còn chữ nữa, mà đá gãy mất rồi. Sau câu đó cũng vậy.
+toi
+anh het
+sang
+noi phi ngac Gió nhà mình hơn? Gió mà cũng có nhà hả? … Tôi đưa thư sáu năm, chưa đưa lá nào khó hiểu vậy.
+ke Ở cạnh phiến đá, chỗ khuất trong đất, có ai lấy mũi dao khắc thêm mấy chữ nhỏ xíu: “Bên kia còn một. L.”
+noi phi ngai L là Lành hả? Ông cậu biết mà không nói với ai hết. … Để tôi đánh điện cho cô Ngoạn. Chuyện đá thì phải có người biết nghe đá.
+lam manh 6
+so bia_them.lat Dưới bậc cửa nhà mình có phiến đá khắc chữ: “Không ai được nói gió nhà mình hơn.” Ông nội khắc thêm: “Bên kia còn một.”
+sau 2 bia_doc
+nhan thoi
+
+@bia_doc | | sang
+toi
+canh nong_trai 17 14.6
+gio 640
+ta 14.4 14.4 phai
+dat co_ngoan 17.4 14.4 trai
+dat thay_nghien 19.4 14.8 trai
+sang
+noi co_ngoan ngac Đâu? Đá đâu? Chị đi chuyến xe đêm, ngồi ôm cái chổi suốt sáu tiếng! Người ta tưởng chị đi quét thuê!
+toi
+anh manh_6 0.2,0.6 0.8,0.4 180
+sang
+ke Cô Ngoạn quỳ xuống quét. Quét một nét mất một phút. Không ai dám thở mạnh.
+toi
+anh het
+sang
+noi co_ngoan ngai … Đây là lệ làng em ạ. Người ta dựng bia để dặn nhau. Mà cái này mới là một câu ở giữa thôi.
+noi thay_nghien vui Câu thì lạ, nét thì quen. Chữ “gió” có cái móc cong lên như bị thổi. Thầy dạy cả đời, chưa trò nào móc được như thế.
+noi co_ngoan ngac Khoan! Lật lại! Mặt lưng cũng có! Một chữ thôi, đục vội lắm… “GIẬN”.
+noi thay_nghien cuoi Thế là ba mươi năm nay, ai bước ra khỏi nhà này cũng giẫm lên chữ “giận” trước đã. Khéo đến thế là cùng.
+ke Ông nội ghi “bên kia còn một”. Cả buổi sáng ba người đào phía bên kia bậc cửa. Tìm được một chiếc dép.
+noi co_ngoan vui Bia vỡ thì phải có mảnh khác. Nằm quanh đây thôi, dưới chân ai đó, dưới đáy nồi nhà ai đó. Cả làng đi qua mỗi ngày mà không biết.
+noi co_ngoan cuoi Chị ở lại! Cô Thư cho chị mượn cái gác trên thư viện rồi. Thấy chữ là gọi chị, nửa đêm cũng gọi!
+tim co_ngoan 60
+sau 2 bia_ghep
+
+# ================================================================ sáu mảnh, tới theo mùa, theo trời, theo người
+
+@bia_neo | Cái neo của ông Chài | ben_thuyen 600-1130 | bia:1 bia_yen:45 -manh:2 -dong -mua | 90 20
+tin Ngoài bến ông Chài đứng chống nạnh mắng cái neo. Cái neo nằm im nghe.
+toi
+canh ben_thuyen 38 25
+gio 800
+ta 38 26 len
+dat ong_chai 35.8 25.2 phai
+dat yen 40.2 25.2 trai
+dat cua 41.8 25.8 trai
+sang
+neu_hop nam:han > can
+noi yen ngac Đêm qua dây neo đứt, đò trôi ra giữa dòng. Em lặn xuống mò neo lên. Anh sờ thử coi, nó có chữ!
+toi_nhan xem
+nhan can
+noi ong_chai ngai Năm hạn, nước rút tới đáy. Ba mươi năm ông thả cái neo này xuống bùn, giờ mới thấy mặt nó.
+nhan xem
+noi cua cuoi Cái neo nhà em biết viết chữ!
+toi
+anh manh_2 0.1,0.4 0.6,0.5 160
+sang
+ke Hòn đá buộc dây chỗ nào cũng mòn, còn đúng một mặt có chữ: “ở giữa hai ngọn gió,”. Lật lại, một chữ đục vội: “ĐẬP”.
+toi
+anh het
+sang
+noi ong_chai vui Ở giữa hai ngọn gió. … Thì đúng chỗ ông thả neo đấy. Hóa ra nó biết việc của nó.
+noi ong_chai ngai Cho cháu thì được. Mà đò không neo thì nó đi chơi.
+chon Cháu tìm cho ông hòn đá khác. ?da:20 | Cháu ngồi giữ dây, ông đi kiếm neo mới. ?suc:25 | Ông cứ giữ đi ạ. Bao giờ có neo mới hẵng hay.
+=1
+noi ong_chai cuoi Hòn này nặng hơn hòn cũ! Có điều nó chưa biết chữ. Để thằng Cua dạy.
+tim ong_chai 40
+tim cua 20
+so bia_neo.doi Cái neo đò của ông Chài là một mảnh bia: “ở giữa hai ngọn gió”. Mình đổi cho ông hòn đá khác.
+=2
+toi
+phut 90
+sang
+ke Giữ một con đò hóa ra không khó. Chỉ là nó cứ hỏi hoài: đi chưa? Đi chưa? Ông Chài về tới nơi thì hai tay mình in hằn vân dây.
+tim ong_chai 60
+so bia_neo.giu Cái neo đò của ông Chài là một mảnh bia: “ở giữa hai ngọn gió”. Mình ngồi giữ dây cho ông đi kiếm neo mới.
+=3
+ke Chiều hôm đó ông Chài vác hòn đá tới tận nhà mình, vai áo ướt sũng.
+noi ong_chai vui Ông nghĩ rồi. Giữ đò thì hòn nào chẳng giữ được. Giữ chữ thì chỉ có nó.
+tim ong_chai 30
+so bia_neo.vac Cái neo đò của ông Chài là một mảnh bia: “ở giữa hai ngọn gió”. Ông tự vác tới nhà mình.
+==
+lam manh 2
+sau 2 bia_ghep
+
+@bia_co | Ván cờ từ mùa đông năm kia | lang_giua 900-1700 | bia:1 bia_yen:45 -manh:3 -xuan -mua | 90 20
+tin Dưới gốc đa có hai cụ đang nhìn nhau như hai con gà chọi. Ở giữa là một bàn cờ.
+toi
+canh lang_giua goc_da
+gio 1500
+ta goc_da+0.5,1.6 len
+dat ong_dau goc_da+-1.8,0.4 phai
+dat thay_nghien goc_da+2.0,0.4 trai
+sang
+noi ong_dau gian Không nhấc! Ai cũng không được nhấc! Ván này đánh từ mùa đông năm kia! Ông đang thắng!
+noi thay_nghien vui Lão đang thua. … Quân xe của thầy rơi xuống gầm bàn. Thầy cúi nhặt, thầy mới thấy mặt dưới có chữ.
+noi thay_nghien ngai Ba mươi năm thầy ngồi đúng chỗ này dạy người ta đọc. Mà chữ thì nằm ngay dưới đầu gối thầy.
+toi
+anh manh_3 0.9,0.6 0.4,0.4 160
+sang
+ke Ông Đấu kẻ bàn cờ lên lưng phiến đá từ năm hai mươi tuổi. Mặt dưới khắc: “chung một nóc đình.” Còn giữa lòng sông của bàn cờ, nhìn kỹ, có sẵn một chữ: “THEO”.
+toi
+anh het
+sang
+noi ong_dau ngai Ông cứ tưởng ai khắc cho ông. “Theo”. Đánh cờ thì theo là phải rồi.
+chon Cháu nhớ hết thế cờ. Để cháu dọn sang bàn khác. | Thì hai cụ đánh cho xong đi ạ. | Hay là… hòa nhé, hai cụ?
+=1
+toi
+cho 40
+sang
+ke Ba mươi hai quân, dọn sang cái thớt của bà Vối, đúng từng ô. Chỉ có một con tốt đứng sai chỗ.
+noi ong_dau cuoi Sai mà hay! Để nguyên đó! Ông nghĩ hai năm không ra nước ấy!
+tim ong_dau 60
+so bia_co.don Bàn cờ dưới gốc đa là một mảnh bia: “chung một nóc đình”. Mình dọn ván cờ dở sang bàn khác, lỡ đi giùm ông Đấu một nước.
+=2
+toi
+phut 120
+sang
+ke Hai cụ ngồi tới xế chiều, không ai đi nước nào. Rồi một quả đa rơi trúng bàn, đổ mất sáu quân. Cả hai cùng nói: “Tôi nhường.”
+tim ong_dau 35
+tim thay_nghien 35
+so bia_co.doi Bàn cờ dưới gốc đa là một mảnh bia: “chung một nóc đình”. Ván cờ hai năm kết thúc vì một quả đa rơi.
+=3
+noi ong_dau gian Hòa?!
+noi thay_nghien cuoi Hòa. Lão vừa nói trước đấy nhé, cả làng nghe.
+noi ong_dau ngai Ông có nói đâu! … Mà thôi. Lâu lâu cũng phải có một ván hòa. Kẻo người ta tưởng mình ghét nhau.
+tim ong_dau 30
+tim thay_nghien 40
+so bia_co.hoa Bàn cờ dưới gốc đa là một mảnh bia: “chung một nóc đình”. Mình xin hai cụ hòa ván cờ đánh dở hai năm.
+==
+lam manh 3
+sau 2 bia_ghep
+
+@bia_nguong | Con Vàng cúi chào ai | xom_nghe 600-1100 | bia:1 bia_yen:45 -manh:4 -dong -mua | 90 20
+tin Đàn bò nhà ông Nghé tắc ở cửa chuồng. Đầu hàng là con Vàng, nó đứng nhìn cái ngưỡng cửa.
+canh xom_nghe 32 38
+gio 800
+ta 32 38.9 len
+dat ong_nghe 29.8 38.2 phai
+dat be_ 34.2 38.2 trai
+vat a/bo.vang.trai0 36.6 38
+noi ong_nghe ngai Hai mươi mốt năm… sáng nào ra khỏi chuồng nó cũng dừng, cúi đầu xuống cái ngưỡng đá một cái. Ông tưởng nó… lễ phép.
+noi be_ cuoi Nó liếm đó ông! Con thử rồi! Cục đá đó mặn!
+toi
+anh manh_4 0,0.4 0.7,0.5 170
+sang
+ke Chỗ con Vàng liếm suốt hai mươi mốt năm nhẵn như gương. Trong cái nhẵn đó nổi lên một câu: “Heo may về, cấy đồng trên.” Lưng đá có một chữ: “VÂN”.
+toi
+anh het
+sang
+noi be_ ngac “Vân”! Nó tự đặt tên mới cho nó hả ông?
+noi ong_nghe vui Nó tên Vàng. … Mà Vân nghe cũng hay.
+chon Đổi cho nó một tảng đá muối thật. ?tien:200 | Để nó liếm thêm một cái đã. | Hỏi nó xem nó có cho không.
+=1
+ke Con Vàng ngửi tảng đá mới. Nhìn mình. Ngửi lại. Rồi nó liếm cho mình một cái, từ cằm lên tới trán.
+noi ong_nghe cuoi Nó chịu rồi đấy. … Đừng lau vội. Nó nhìn kìa.
+tim ong_nghe 50
+lam vui_dan 5
+so bia_nguong.muoi Ngưỡng chuồng nhà ông Nghé là một mảnh bia: “Heo may về, cấy đồng trên”. Mình đổi cho con Vàng tảng đá muối.
+=2
+ke Nó liếm một cái thật dài, từ chữ đầu tới chữ cuối, như người đọc hết câu. Rồi bước qua, không ngoái lại.
+tim ong_nghe 45
+tim be_ 20
+so bia_nguong.liem Ngưỡng chuồng nhà ông Nghé là một mảnh bia: “Heo may về, cấy đồng trên”. Con Vàng liếm lần cuối rồi bước qua.
+=3
+ke Hỏi xong thì nó nhai. Nhai hết một búi cỏ. Rồi nó đi vòng qua hòn đá, đứng né sang một bên, chừa chỗ cho mình khiêng.
+noi ong_nghe vui Ừ. Nó nghĩ lâu… mà nó nghĩ kỹ.
+tim ong_nghe 60
+so bia_nguong.hoi Ngưỡng chuồng nhà ông Nghé là một mảnh bia: “Heo may về, cấy đồng trên”. Mình hỏi xin con Vàng, nó cho.
+==
+lam manh 4
+sau 2 bia_ghep
+
+@bia_dua | Lá dưa có chữ | lang_giua 800-1700 | bia:1 bia_yen:45 -manh:5 -ha -thu | 90 20
+tin Trước tiệm bà Đong người ta đứng chụm lại, mỗi người cầm một bẹ dưa cải, đọc.
+canh lang_giua tap_hoa+0,3
+gio 1000
+ta tap_hoa+0,4 len
+dat ba_dong tap_hoa+-1.6,2.8 phai
+dat co_sim tap_hoa+1.6,2.8 trai
+dat nep tap_hoa+3.0,3.6 trai
+noi nep cuoi Anh ơi, dưa cải biết nói! Em mua một bẹ, nó viết chữ “đồng”! Của chú Nồi viết chữ “về”!
+noi ba_dong gian Con Sim bán dưa cho bà! Bà bán dưa chớ bà có bán báo đâu!
+noi co_sim ngai Cháu chặn vại dưa bằng hòn đá mẹ chồng để lại, hai chục năm nay rồi. Năm nay cải non, ép mềm, nên nó… in lên.
+toi
+anh manh_5 0.1,0.2 0.6,0.5 170
+sang
+ke Bảy bẹ dưa xếp cạnh nhau thì đọc được cả câu: “Nồm về, cấy đồng dưới.” Câu ấy hơi mặn. Dưới đáy hòn đá còn một chữ nữa: “HẾT”.
+toi
+anh het
+sang
+noi ba_dong ngac “Hết”? Hết gì? Hết dưa hả? Bà còn ba hũ!
+noi co_sim vui Nồm về… Thảo nào năm nào trời nồm dưa nhà mình cũng chua ngon nhất. Hòn đá nó dặn từ trước.
+chon Cháu đổi cho cô hòn đá khác. ?da:12 | Cháu mua hết chỗ dưa có chữ. ?tien:300 | Cháu ăn luôn bẹ này làm chứng.
+=1
+noi co_sim cuoi Hòn này tròn, đẹp. Dưa sang năm chắc nín thinh. Cũng nhớ đấy.
+tim co_sim 50
+so bia_dua.doi Hòn đá chặn vại dưa nhà cô Sim là một mảnh bia: “Nồm về, cấy đồng dưới”. Mình đổi cho cô hòn khác.
+=2
+noi ba_dong cuoi Bán! Bán hết! Dưa có chữ thì bà tính tiền chữ nữa nghe con!
+tim ba_dong 30
+tim co_sim 40
+suc 30
+so bia_dua.mua Hòn đá chặn vại dưa nhà cô Sim là một mảnh bia: “Nồm về, cấy đồng dưới”. Mình mua hết bảy bẹ dưa có chữ.
+=3
+ke Ăn hết chữ “cấy”. Giòn. Cả đám đứng nhìn mình nhai, như đợi xem mình có nói ra câu tiếp theo không.
+noi nep cuoi Anh ơi, chữ đó vị gì?
+tim nep 30
+tim co_sim 30
+suc 15
+so bia_dua.an Hòn đá chặn vại dưa nhà cô Sim là một mảnh bia: “Nồm về, cấy đồng dưới”. Mình ăn mất chữ “cấy”.
+==
+lam manh 5
+sau 2 bia_ghep
+
+@bia_chong | Cái chõng ba đời | lang_giua 900-1700 | bia:1 bia_yen:45 -manh:7 -dong -mua | 90 20
+tin Dưới gốc đa có tiếng “rắc”, rồi tiếng cười. Cười lâu lắm.
+canh lang_giua goc_da
+gio 1500
+ta goc_da+0.5,1.6 len
+dat ba_voi goc_da+-1.8,0.4 phai
+dat buoi goc_da+1.9,0.4 trai
+dat chu_noi goc_da+3.2,1.2 trai
+noi buoi ngai Em mới ngồi có một nửa thôi. Nửa kia em còn đang đứng mà nó gãy rồi.
+noi ba_voi cuoi Chõng này ba đời chủ. Từ đời mẹ bà đã gãy một chân, kê tạm hòn đá. Tạm được năm chục năm.
+toi
+anh manh_7 0,0.7 0.6,0.4 170
+sang
+ke Nước chè nhỏ xuống năm chục năm, hòn đá nâu bóng như quả bồ quân. Lau một cái thì ra chữ: “Giếng chung, đa chung.” Mặt dưới một chữ: “THÌ”.
+toi
+anh het
+sang
+noi ba_voi vui Đa chung. … Ba đời nhà bà bán nước dưới gốc đa, lúc nào cũng áy náy ngồi nhờ đất làng. Hóa ra hòn đá nó cho phép từ đầu.
+noi chu_noi cuoi Vậy là bà bán hàng có giấy phép! Giấy phép bằng đá!
+chon Để cháu đóng cho bà cái chân mới. ?go:20 | Bưởi ơi, em làm cái chân thứ tư một lúc nhé. | Kê tạm cái này đã bà. ?da:10
+=1
+tieng go
+cho 30
+noi ba_voi cuoi Hết cập kênh rồi. … Khổ, ngồi quen nghiêng ba chục năm, giờ ngồi thẳng nó cứ sao sao.
+tim ba_voi 60
+so bia_chong.chan Hòn đá kê chõng của bà Vối là một mảnh bia: “Giếng chung, đa chung”. Mình đóng cho bà cái chân chõng mới.
+=2
+noi buoi cuoi Em đỡ hả? Được luôn! Ngồi tới chừng nào cũng được! … Bà ơi, cho em cốc nước.
+ke Bưởi đỡ cái chõng tới chiều, uống hết mười bốn cốc. Tối Kiên mang cái chân mới tới thì Bưởi bảo thôi để mai.
+tim buoi 50
+tim ba_voi 30
+so bia_chong.buoi Hòn đá kê chõng của bà Vối là một mảnh bia: “Giếng chung, đa chung”. Bưởi ngồi đỡ cái chõng tới tối.
+=3
+noi ba_voi vui Lại kê tạm. … Vậy là chắc rồi đấy. Nhà bà cái gì bảo tạm thì bền lắm.
+tim ba_voi 45
+so bia_chong.ke Hòn đá kê chõng của bà Vối là một mảnh bia: “Giếng chung, đa chung”. Mình kê tạm hòn khác, chắc lại được năm chục năm.
+==
+lam manh 7
+sau 2 bia_ghep
+
+@bia_gach | Viên gạch thứ ba | sang | bia:3 bia_yen:45 -manh:8 | 90 20
+toi
+canh nong_trai 17 14.6
+gio 500
+ta 14.4 14.4 phai
+dat ong_hao 17.2 14.4 trai
+sang
+ke Năm giờ sáng có người gõ cửa. Ông Hào, một mình, ôm cái bọc to, ngó trước ngó sau như đang ăn trộm chính mình.
+noi ong_hao ngai Cậu đừng hỏi. Cậu cầm lấy. … Nặng đấy. Không phải vàng đâu, đừng nhìn ông thế.
+toi
+anh manh_8 0.9,0.3 0.3,0.5 170
+sang
+ke Phiến đá lót sàn, còn dính mạt gỗ. “Giận nhau không quá một mùa gặt.” Lưng đá một chữ: “GHÉP”.
+toi
+anh het
+sang
+noi ong_hao ngai Nó ở dưới sàn nhà ông. Viên thứ ba tính từ cửa. Ông… cất chút đồ dưới đó. Tối nào cũng mở ra đếm, tối nào cũng đọc phải câu đó.
+noi ong_hao buon Lão Lành với ông giận nhau vì một đấu gạo. Mười chín mùa gặt. … Đọc mỗi tối mà ông cứ làm như mình không biết chữ.
+noi ong_hao ngai Sáng nào đi ngang cái khung ngoài kia, ông cũng thấy nó trống một chỗ. Đúng cỡ viên gạch nhà ông.
+chon Cháu sẽ nói là nhặt được ngoài đường. | Ông đem ra đó đi. Cháu đi cùng ông. | Vậy giờ ông cất đồ ở đâu?
+=1
+noi ong_hao vui Ừ. Nói vậy đi. … Lão Lành mà còn, chắc lão cũng nói y như cậu.
+tim ong_hao 70
+so bia_gach.giau Dưới sàn một nhà nọ có mảnh bia: “Giận nhau không quá một mùa gặt”. Mình hứa nói là nhặt được ngoài đường.
+=2
+toi
+phut 40
+sang
+ke Đi ngang mười bốn nhà. Tới nhà thứ mười thì ông Hào thôi không che cái bọc nữa. Tới nhà thứ mười hai thì ông khoe.
+tim ong_hao 80
+lam than 4
+so bia_gach.dem Viên gạch thứ ba nhà ông Hào là một mảnh bia: “Giận nhau không quá một mùa gặt”. Ông tự tay đem ra giữa làng.
+=3
+noi ong_hao gian Cậu hỏi làm gì! … Dưới viên thứ tư.
+bong ong_hao than
+noi ong_hao ngai … Cậu chưa nghe gì hết.
+tim ong_hao 45
+so bia_gach.hoi Viên gạch thứ ba nhà ông Hào là một mảnh bia: “Giận nhau không quá một mùa gặt”. Đồ của ông giờ ở dưới viên thứ tư. Mình chưa nghe gì hết.
+==
+lam manh 8
+sau 2 bia_ghep
+
+# ================================================================ ghép: hai hôm sau mỗi lần tìm thấy
+
+@bia_ghep | | sang
+toi
+canh lang_giua bia
+gio 900
+ta bia+0,0.8 len
+neu_hop bia:7 > bay
+neu_hop bia:6 > sau_
+neu_hop bia:5 > nam_
+neu_hop bia:4 > bon
+neu_hop bia:3 > ba
+neu_hop bia:2 > hai
+dat co_ngoan bia2+0.2,0.3 phai
+dat chu_tinh bia3+-0.2,0.3 trai
+dat ba_voi bia3+1.3,0.9 trai
+sang
+noi co_ngoan vui Muốn giữ thì phải dựng nó lên. Mà phải có người biết đá. Cả làng này, bà Vối bảo có mỗi một người.
+noi chu_tinh ngai Chú… không làm đá nữa. Chú làm nghề khác rồi. Nghề ngồi.
+noi ba_voi vui Nó đục cái bia trước đình đấy cháu. Hai mươi tám tuổi, đục mười một ngày. Cả làng ra đứng coi như coi hát.
+ke Chú Tỉnh không nhìn ai. Chú đặt bàn tay lên phiến đá. Bàn tay run. Một lúc sau thì đỡ run.
+chon Đưa chú cái búa. | Chú coi giùm thôi, không phải làm gì đâu. | Mình tự dựng lấy vậy.
+=1
+noi chu_tinh ngai … Cái khung thôi nhé. Chú đóng cho nó cái khung. Đá mà nằm hoài thì nó tưởng nó là bậc cửa.
+tim chu_tinh 40
+=2
+noi chu_tinh vui Coi thôi hả? … Nằm thế này thì coi sao được. Phải dựng lên mới coi được. Đưa chú cái búa.
+tim chu_tinh 45
+=3
+ke Loay hoay được một lúc thì đằng sau có tiếng thở dài: “Ngược rồi.” Chú Tỉnh xắn tay áo.
+tim chu_tinh 30
+==
+toi
+tieng go
+phut 90
+cho 30
+lam ghep_bia
+sang
+ke Một cái khung gỗ đứng giữa làng, chỗ hai con đường gặp nhau. Chú lấy phấn vẽ hình cả tấm bia lên ván. Mới lấp được một ô.
+noi ba_voi ngai Ba hôm nay cô Quẻ bảo tủ rượu không ai gõ cửa.
+so bia_ghep.mot Chú Tỉnh đóng cái khung gỗ giữa làng, dựng mảnh bia đầu tiên lên. Khung còn trống nhiều chỗ.
+toi_nhan xong
+
+nhan hai
+dat chu_tinh bia3+-0.2,0.3 trai
+dat gu bia2+0.2,0.3 phai
+dat co_ngoan bia2+-1.3,0.9 phai
+sang
+noi chu_tinh vui Xích qua. … Xích nữa. … Đó. Nghe chưa?
+lam ghep_bia
+tieng cang
+ke Mảnh thứ hai vào khung, không lệch một sợi tóc. Hai mảnh chưa chạm nhau, mà nhìn đã biết là bà con.
+noi gu ngac Chú không đo mà sao biết chỗ của nó?
+noi chu_tinh vui Đá nó có vân, như gỗ có thớ. Đi theo vân thì về tới nhà. Người ta cũng vậy đó con, mà người ta hay quên.
+tim chu_tinh 30
+tim gu 20
+so bia_ghep.hai Mảnh bia thứ hai vào khung. Chú Tỉnh không cần đo.
+toi_nhan xong
+
+nhan ba
+dat ba_hoa bia2+0.2,0.3 phai
+dat ong_thuan bia2+-1.3,0.9 phai
+dat chu_tinh bia3+-0.2,0.3 trai
+sang
+lam ghep_bia
+tieng cang
+noi ba_hoa ngai Tối qua bà giở quyển sổ làng cũ nhất ra. Mấy trang đầu không có. Không phải mối ăn. Có người cắt, cắt thẳng lắm.
+noi ong_thuan ngai Ông làm trưởng làng ba chục năm, giờ mới biết sổ làng mình bắt đầu từ trang bốn.
+noi ba_hoa vui Thì giờ mình biết là có cái mình không biết. Vậy cũng là hơn năm ngoái rồi.
+so bia_ghep.ba Mảnh bia thứ ba vào khung. Bà Hòa giở sổ làng ra, thấy ba trang đầu bị cắt mất.
+toi_nhan xong
+
+nhan bon
+dat chu_tinh bia3+-0.2,0.3 trai
+dat co_ngoan bia2+0.2,0.3 phai
+dat chu_da bia3+1.3,0.9 trai
+sang
+lam ghep_bia
+tieng cang
+noi chu_tinh ngac Cháu lại đây, sờ cái cạnh này coi. Đá mà bị đập thì nó mẻ, nó nham nhở. Cái này không.
+noi chu_da ngac Phải. Cái này cắt. Cắt theo thớ, nhích từng chút. Chú làm mỏ ba chục năm, chưa cắt được đường nào ngọt vậy.
+noi co_ngoan ngac Ai lại đi cắt một tấm bia ra làm gì?
+noi chu_tinh ngai Chú không biết. Chú chỉ biết là… người làm gãy tấm bia này, thương nó lắm.
+tim chu_tinh 30
+so bia_ghep.bon Mảnh bia thứ tư vào khung. Chú Tỉnh nói tấm bia không bị đập. Có người cắt nó ra, rất khéo, rất thương.
+toi_nhan xong
+
+nhan nam_
+dat chu_tinh bia3+-0.2,0.3 trai
+dat vai_ bia2+0.2,0.3 phai
+dat ba_voi bia2+-1.3,0.9 phai
+dat nom_ca nga_tu+-1.4,1.6 phai
+sang
+lam ghep_bia
+tieng cang
+ke Bên kia đường có một ông cụ lạ đứng nhìn, không biết từ lúc nào, cái nón cầm trong tay. Thấy người ta ngó sang, ông đội nón lên, đi về phía cánh đồng.
+di& nom_ca nga_tu+-1.4,6
+noi vai_ ngai Ông đó hỏi em đá này ai dựng. Em nói cả làng. Ông cho em cái kẹo. Mà mắt ông ướt hay sao á.
+noi ba_voi ngai Người bên Nồm đấy. Bà nhận ra cái nón. … Bên ấy có bao giờ sang đây mà không chê một câu đâu. Lạ.
+so bia_ghep.nam Mảnh bia thứ năm vào khung. Có ông cụ làng Nồm đứng nhìn rất lâu, không chê câu nào.
+toi_nhan xong
+
+nhan sau_
+dat chu_tinh bia3+-0.2,0.3 trai
+dat co_ngoan bia2+0.2,0.3 phai
+dat thay_nghien bia2+-1.3,0.9 phai
+sang
+lam ghep_bia
+tieng cang
+noi co_ngoan ngac Khoan! Cả nhà vòng ra sau này! Mảnh nào cũng có một chữ ở lưng, chữ nào cũng đục vội. Xếp lại thì… nó thành câu!
+co lung_bia 1
+ke “{lung}”
+noi thay_nghien ngai Đục trong đêm, thiếu đèn. Mà nét nào cũng dứt khoát. Người này biết mình chỉ có một đêm.
+noi co_ngoan vui Còn thiếu chữ đầu. Ai làm cái việc này? Không có chữ đầu thì không biết ai đang nói.
+tieng choang
+bong chu_tinh than
+ke Chú Tỉnh đánh rơi cái búa.
+noi chu_tinh ngai … Chú mệt. Bữa nay tới đây thôi.
+ke Tối đó đèn nhà cô Quẻ sáng khuya. Có người gõ cửa tủ rượu, rồi thôi, rồi lại gõ.
+so bia_ghep.sau Mảnh bia thứ sáu vào khung. Mặt lưng mỗi mảnh có một chữ, ghép lại thành câu, còn thiếu chữ đầu. Chú Tỉnh bỏ về giữa chừng.
+toi_nhan xong
+
+nhan bay
+dat co_que bia3+-0.2,0.3 trai
+dat co_ngoan bia2+0.2,0.3 phai
+dat kien bia2+-1.3,0.9 phai
+dat buoi bia3+1.3,0.9 trai
+sang
+noi co_que buon Ông ấy không tới đâu cháu. Cô gọi, ông ấy ngồi trong nhà nói vọng ra: “Chú Tỉnh đi vắng.”
+ke Không có thợ thì cả làng xúm vào. Kiên đỡ, Bưởi nhấc, Vại chỉ huy. Xong thì lệch. Ai cũng thấy là lệch, không ai biết lệch chỗ nào.
+lam ghep_bia
+noi co_ngoan vui Chỉ còn mảnh đầu, mảnh có tên làng. Không có nó thì đây là bức thư không biết gửi từ đâu.
+ke Sáng hôm sau mảnh đá lệch đã ngay ngắn lại. Đêm qua có ai ra sửa, sửa xong lau sạch dấu tay, để quên cái khăn.
+so bia_ghep.bay Mảnh bia thứ bảy vào khung, không có chú Tỉnh. Lắp lệch, mà đêm có ai ra chỉnh lại.
+nhan xong
+
+# ================================================================ mảnh to nhất, và ngày dựng bia
+
+@bia_dinh | Nét nào cũng thẳng | lang_giua 1700-2300 | bia:7 bia_yen:14 -mua | 95 8
+tin Trời sắp tối mà trước đình còn có người ngồi, quay lưng ra đường, nói chuyện với cái bia làng.
+toi
+canh lang_giua bia_lang
+gio 1900
+ta bia_lang+0.2,0.9 len
+dat chu_tinh bia_lang+-1.4,0.4 phai
+dat co_que bia_lang+2.2,0.9 trai
+sang
+noi co_que buon Hai hôm nay chiều nào ông ấy cũng ngồi đây. Chai rượu để bên cạnh mà không mở. Cô gieo quẻ ba lần, lần nào cũng ra một chữ: “Nói.”
+noi chu_tinh ngai Cháu tới rồi hả. … Ngồi xuống. Chú kể cái này. Kể một lần thôi.
+toi
+anh khac_da 0.8,0.3 0.2,0.8 220
+sang
+ten
+ke Hai chục năm trước làng đặt chú tấm bia mới, hai chữ “Heo May”. Trong kho đình có sẵn một phiến đá to, đẹp, vân thẳng. Chú mừng lắm. Lật lên thì nó có chữ rồi.
+ke Một mặt là tên làng, mà không phải tên làng mình. Mặt kia đúng một chữ, đục vội, sâu. Chữ “TÔI”.
+noi chu_tinh buon Chú úp cái tên kia xuống đất, không nói với ai. Còn chữ “tôi” thì chú mài đi. Mài ba ngày. Để lấy chỗ khắc chữ của chú.
+noi chu_tinh buon Ai cũng khen nét thẳng. Không ai hỏi đá ở đâu ra. Mà tối nào chú cũng nghe có người hỏi. Hỏi bằng đúng cái chữ chú mài mất.
+chon Thì chú khắc lại cho người ta. | Ngồi với chú, không nói gì. | Lật nó lên đi chú. Cháu khiêng một đầu.
+=1
+anh het
+noi chu_tinh ngac Khắc lại… Hai chục năm chú nghĩ cách xin lỗi. Chú không nghĩ ra là chỉ cần khắc lại.
+tim chu_tinh 100
+so bia_dinh.khac Tấm bia trước đình khắc trên lưng mảnh bia cổ. Chú Tỉnh giấu chuyện đó hai chục năm. Mình bảo chú khắc lại chữ đã mài.
+=2
+cho 60
+anh het
+ke Ngồi tới lúc trăng lên khỏi mái đình. Chai rượu vẫn chưa mở. Rồi chú Tỉnh đứng dậy, phủi quần, đi tìm cái đục.
+tim chu_tinh 90
+so bia_dinh.ngoi Tấm bia trước đình khắc trên lưng mảnh bia cổ. Chú Tỉnh giấu chuyện đó hai chục năm. Mình ngồi với chú một tối.
+=3
+anh het
+noi chu_tinh ngai Nặng lắm đó cháu. … Ừ. Chú biết. Chú khiêng nó một mình lâu rồi.
+tim chu_tinh 90
+so bia_dinh.lat Tấm bia trước đình khắc trên lưng mảnh bia cổ. Chú Tỉnh giấu chuyện đó hai chục năm. Mình với chú lật nó lên.
+==
+toi
+rung 16
+tieng dat_do
+anh manh_1 0.5,0.9 0.5,0.4 180
+sang
+ke Rêu tróc ra từng mảng. Dưới đó là mấy chữ to nhất của cả tấm bia: “Làng Kẻ Gió”.
+noi co_que ngac Kẻ Gió. … Cô xem quẻ cho làng này mười mấy năm, mà gọi sai tên nó.
+ke Đêm đó cả làng nghe tiếng đục đá, chậm, đều, tới gần sáng. Không ai đóng cửa sổ.
+lam manh 1
+sau 3 bia_dung
+
+@bia_dung | | sang
+lam ghep_bia
+toi
+anh bia_dung 0,0.7 1,0.5 220
+nhac hoi
+sang
+ten Ngày dựng bia
+ke Sáng đó không nhà nào mở hàng. Người ta đứng quanh chỗ ngã tư. Nhà nào giữ mảnh nào thì đọc mảnh nấy.
+toi
+canh lang_giua bia
+gio 900
+ta bia+0,1.0 len
+dat chu_tinh bia3+-0.2,0.3 trai
+dat ong_chai bia2+0.2,0.3 phai
+dat ong_dau bia2+-1.3,0.9 phai
+dat ong_nghe bia3+1.3,0.9 trai
+dat co_sim bia+-1.5,2.0 len
+dat ba_voi bia+1.6,2.0 len
+dat ong_hao bia+3.0,2.2 len
+dat co_ngoan bia+-3.0,2.2 len
+sang
+noi chu_tinh vui Làng Kẻ Gió,
+noi ong_chai vui ở giữa hai ngọn gió,
+noi ong_dau vui chung một nóc đình.
+noi ong_nghe vui Heo may về… cấy đồng trên.
+noi co_sim vui Nồm về, cấy đồng dưới.
+ke Tới lượt mình. “Không ai được nói gió nhà mình hơn.”
+noi ba_voi vui Giếng chung, đa chung.
+noi ong_hao ngai Giận nhau… không quá một mùa gặt.
+toi
+anh bia_mat 0.5,1 0.6,0.3 200
+sang
+ke Rồi im. Góc dưới bên phải trống một chỗ, nhìn xuyên qua thấy con đường đi ra cánh đồng.
+toi
+anh bia_lung 0.7,0.2 0.3,0.6 200
+sang
+ke Mặt sau, đọc từ phải qua, lối người xưa: “Tôi đập theo vân. Hết giận thì ghép…” Chữ “tôi” còn mới nguyên. Chữ cuối cùng thì không có.
+toi
+anh bia_xua 0.5,0.9 0.5,0.1 260
+sang
+ke Hồi đó hai bên cùng một làng mà giận nhau, ai cũng nói gió nhà mình hơn. Giận tới nỗi đòi đập bia. Có người thợ xin để mình đập.
+ke Ông cắt theo vân đá, chín mảnh, không hỏng chữ nào, chia cho mỗi nhà giữ một mảnh. Rồi người ta quên. Quên giỏi tới mức đem đi chặn dưa.
+toi
+anh het
+an co_sim
+an ong_dau
+dat ong_thuan bia2+-1.3,0.9 phai
+dat ba_bup bia+-1.5,2.0 len
+dat suong bia+-2.9,3.3 phai
+sang
+noi co_ngoan ngac Ghép… ghép gì? Thiếu có một chữ. Mảnh cuối không có ở làng này. Chị tìm hết rồi.
+noi ong_thuan ngai Heo may về đồng trên. Nồm về đồng dưới. … Đồng dưới bây giờ là đất bên Nồm.
+noi ba_bup vui Thằng Lành có bạn bên ấy. Hai đứa mỗi đứa úp một hòn làm bậc cửa. Hẹn nhau, bao giờ hai làng hết giận thì cùng lật.
+bong suong than
+noi suong ngac Bà! Bà nhớ hả bà? Sao bà không nói?
+noi ba_bup cuoi Có ai hỏi bà đâu.
+ke “Bên kia còn một. L.” Hóa ra không phải bên kia bậc cửa.
+noi chu_tinh vui Chú để sẵn chỗ rồi. Vữa chú trộn, chú ủ khăn ướt. Để bao lâu cũng được.
+lam than 25
+tim chu_tinh 60
+tim co_ngoan 60
+co bia_xong 1
+so bia_dung.xong Tấm bia cổ đứng giữa làng, thiếu đúng một góc. Làng mình xưa tên là Kẻ Gió, chung một làng với bên kia cánh đồng.

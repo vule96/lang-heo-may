@@ -304,6 +304,10 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 		s.Laws = append(s.Laws, &sim.Law{ID: id, By: "ong_thuan", Since: s.Year()})
 		s.Count["co_le:"+id] = s.Year()
 	}
+	for _, i := range strings.FieldsFunc(m["bia"], func(r rune) bool { return r == '+' }) { // pieces of the old stone
+		s.Do("manh", i)
+	}
+	s.Do("ghep_bia")
 	if m["rao"] != "" { // it rained in the night
 		s.Count["uot"] = s.Day
 	}

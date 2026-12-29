@@ -460,7 +460,7 @@ func (w *World) today(p *data.Person) []data.Stop {
 	wife := w.S.AtHome() && w.S.Wife.ID == p.ID
 	wed := wife || w.S.Spouse(p.ID) != ""
 	now := map[string]bool{data.SeasonID[w.S.Season()]: true, data.DayKeys[w.S.Weekday()]: true, "mua": w.S.Wet() || w.S.Snow(),
-		"vo": wife, "cuoi": wed && !wife, "o_lai": w.S.Fits("o_lai:" + p.ID)}
+		"vo": wife, "cuoi": wed && !wife, "o_lai": w.S.Fits("o_lai:" + p.ID), "bia": w.S.Count["ghep_bia"] > 0, "bia_do": w.S.Count["ghep_bia"] > 0 && w.S.Count["bia_xong"] == 0}
 	if wife && w.S.Wife.Due > 0 && w.S.Wife.Due-w.S.Day < 20 { // near her time she stays at home
 		now["mua"] = true
 	}
@@ -585,6 +585,7 @@ func (w *World) Morning() {
 	w.raise()
 	w.raiseTown()
 	w.customs()
+	w.stele()
 	w.gather()
 	w.Fit()
 	w.children()

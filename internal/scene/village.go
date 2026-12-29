@@ -238,6 +238,7 @@ func (g *Game) village(c cast) {
 			shadow(t.X+s.W/2, foot-3, s.W*36/100, 5)
 		case !m.Outdoor:
 			shadow(t.X+s.W/2, foot-1, s.W*48/100, 2)
+		case strings.HasPrefix(n, "bia_m"): // a piece of the stone: its frame has a shadow already
 		case s.W > 12 && !grows(n) && !floats(n):
 			shadow(t.X+s.W/2, foot-2, max(4, s.W*46/100), 3)
 		}

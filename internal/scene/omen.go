@@ -143,6 +143,9 @@ func (g *Game) checkDeed(cmd, rest string, a []string, m string) (known bool, e 
 
 // picture finds a picture for the stage: something of the village, or with its full name.
 func (g *Game) picture(n string) gfx.Sprite {
+	if n, ok := strings.CutSuffix(n, "*2"); ok { // twice as large as life
+		return g.A.Twice(g.picture(n))
+	}
 	if strings.Contains(n, "/") {
 		return g.A.S(n)
 	}
@@ -165,6 +168,7 @@ func (c *cut) fillOmen(g *Game, s string) string {
 	if t := g.S.Trends; len(t) > 0 {
 		l = append(l, "{mon_gia}", data.Lower(g.DB.Items[t[len(t)-1].Item].Name))
 	}
+	l = append(l, "{bia}", g.S.Legend(false), "{lung}", g.S.Legend(true))
 	if b := g.S.Bulk; b != nil {
 		l = append(l, "{mon_dat}", data.Lower(g.DB.Items[b.Item].Name), "{so_dat}", fmt.Sprint(b.Left), "{han_dat}", dateOf(b.Till))
 	}
@@ -243,6 +247,10 @@ func (g *Game) lacks(cost []string) string {
 			if g.S.Stam < n {
 				return "Người rã rời thế này thì làm không nổi. Phải chọn cách khác."
 			}
+		case "co_kho": // it lies in the barn, not in the bag
+			if g.S.Fodder < n {
+				return fmt.Sprintf("Cần %d bó cỏ khô, mà trong kho chỉ còn %d.", n, g.S.Fodder)
+			}
 		default:
 			if have := g.S.Stock(k); have < n {
 				return fmt.Sprintf("Cần %d %s, mà trong túi với trong rương chỉ có %d.", n, data.Lower(g.DB.Items[k].Name), have)
@@ -263,6 +271,8 @@ func (g *Game) spend(cost []string) {
 			g.Snd.Play("tien")
 		case "suc":
 			g.S.Heal(-n, n/3)
+		case "co_kho":
+			g.S.Fodder -= n
 		default:
 			g.S.Draw(k, n)
 		}

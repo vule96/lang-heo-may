@@ -2,6 +2,7 @@ package data
 
 import (
 	"fmt"
+	"io/fs"
 	"maps"
 	"slices"
 	"strconv"
@@ -84,6 +85,13 @@ func (d *DB) years() error {
 		d.YearNames[q.head[0]] = q.head[1]
 		return nil
 	}); err != nil {
+		return err
+	}
+	b, err := fs.ReadFile(d.FS, "data/bia.txt")
+	if err == nil {
+		err = d.readStone(string(b))
+	}
+	if err != nil {
 		return err
 	}
 	return d.blocks("data/nam/le.txt", d.readCustom)

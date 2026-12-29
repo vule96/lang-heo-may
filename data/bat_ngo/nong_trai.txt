@@ -142,7 +142,7 @@ tim nu_ 60
 noi nu_ ngai Mai mốt em cũng trồng.
 so sau_la.buom Đám sâu cuốn lá hóa thành một ruộng bướm.
 
-@chuot_kho | Chuột phá kho | sang | co_kho:20 ngay:12 | 9 120
+@chuot_kho | Chuột phá kho | sang | co_kho:20 ngay:12 -le:nuoi_meo | 9 120
 toi
 canh nong_trai chuong_bo+0,1.6
 gio 610
@@ -270,7 +270,7 @@ ke {con_lac} về rồi. Gầy đi một vòng, lông dính đầy gai, và nh�
 lam tim_thay -80
 so vat_lac.tu_ve {con_lac} đi lạc bốn ngày rồi tự về, giận mình lắm.
 
-@trom_dem | Trộm đêm | sang | tien:3000 ngay:16 -dem:cho_canh -dem:mot_on | 9 150
+@trom_dem | Trộm đêm | sang | tien:3000 ngay:16 -dem:cho_canh -dem:mot_on -le:den_ngo | 9 150
 co trom_tien 0
 toi
 canh nha ruong

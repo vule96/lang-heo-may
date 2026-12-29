@@ -25,7 +25,7 @@ import (
 //	quay id dir           bong id sign   nhay id (a hop)      cho 30         frames to wait
 //	noi id mood words     ke words                            chon A | B | C then =1 ... =2 ... == ends the blocks
 //	toi / sang            fade out / in                       nhac tune      tieng sound   rung 20 (shake)
-//	roi hoa|sao|nuoc|dom  petals, stars, drops, fireflies     ao id cuoi     wedding clothes
+//	roi hoa|sao|nuoc|dom|suong_mu   petals, stars, drops, fireflies, mist     ao id cuoi     wedding clothes
 //	tim id 50             warmer by half a heart              co flag 1      dem flag 1 (adds)
 //	cho_do item 3         tien 500       hoc dish             neu flag nhan  jump to label when set; nhan name; toi_nhan name
 //	quen id id ...        they have met now                   duyen girl 50  she and the other man come closer
@@ -118,7 +118,11 @@ type stroll struct {
 
 // loadCut finds a scene by name and puts the couple of the day into it.
 func (g *Game) loadCut(name string, vars map[string]string) []string {
-	r := strings.NewReplacer("$em", vars["em"], "$re", vars["re"], "$ket", vars["ket"])
+	elder := sim.Elders[2]
+	if y := g.S.Vintage(); y != nil && y.Bet > 0 {
+		elder = sim.Elders[y.Bet-1]
+	}
+	r := strings.NewReplacer("$em", vars["em"], "$re", vars["re"], "$ket", vars["ket"], "$cu", elder)
 	o := slices.Clone(g.DB.Cuts[name])
 	for i := range o {
 		o[i] = r.Replace(o[i])
@@ -729,8 +733,13 @@ func (c *cut) shower(g *Game) {
 	v, t := g.View, 260-c.bitsT
 	fade := uint32(min(255, c.bitsT*5))
 	mx, my := c.middle(g)
-	if c.bits == "cau_vong" {
+	switch c.bits {
+	case "cau_vong":
 		c.rainbow(g, fade)
+		return
+	case "suong_mu": // it stays as long as the scene does
+		c.bitsT = max(c.bitsT, 60)
+		g.fog(int(g.cam[0]), int(g.cam[1]), 130)
 		return
 	}
 	for i := range 70 {
@@ -856,7 +865,7 @@ func (g *Game) CheckCuts() []string {
 					e = "no sign"
 				}
 			case "roi":
-				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom", "mua_da", "suong", "chim", "buom", "khoi", "sao_bang", "cau_vong", "het"}, a[0]) {
+				if !slices.Contains([]string{"hoa", "sao", "nuoc", "dom", "mua_da", "suong", "suong_mu", "chim", "buom", "khoi", "sao_bang", "cau_vong", "het"}, a[0]) {
 					e = "nothing like that falls"
 				}
 			case "chen":

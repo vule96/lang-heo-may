@@ -75,7 +75,7 @@ gap: Em đứng im nhé. … Không, đất dưới chân em chẳng có gì. Ch
 0 mua: Mưa là hố của chị thành ao. Hôm qua có con vịt vào ở rồi.
 0: Người xưa cũng để quên chìa khóa, cũng làm vỡ bát. Tự nhiên thấy gần nhau hẳn.
 3: Dưới Mỏ Thác có mảnh gốm nghìn năm. Hoa văn giống hệt men của cô Men. Chị nổi da gà.
-6: Em biết không, làng này từng có tên khác. Chị chưa đọc hết chữ. Đọc xong chị nói em trước.
+6 -bia_xong: Em biết không, làng này từng có tên khác. Chị chưa đọc hết chữ. Đọc xong chị nói em trước.
 thich ~cuoi: Em có biết đây là cái gì không? Không à? Ôi, để chị kể ba tiếng.
 ghet: Cảm ơn em. Chị chỉ nhận đồ trên một trăm tuổi.
 

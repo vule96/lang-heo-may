@@ -1,0 +1,210 @@
+# Có bí mật ở dưới, anh Vũ đừng đọc. Dân làng nói về tấm bia cổ (data/bat_ngo/bia.txt).
+# bia: đang dựng dở, còn thiếu mảnh. bia_xong: đã dựng xong, thiếu một góc. bia_neo.doi và các thẻ kiểu đó: vừa tìm được mảnh ấy.
+
+@phi
+bia_them.lat ~cuoi: Tôi đi khoe khắp làng rồi: hòn đá đó là do tôi vấp mà ra. Ba lần vấp. Không ai vấp giỏi bằng tôi.
+bia: Giờ tới nhà nào tôi cũng cúi nhìn bậc cửa trước, rồi mới gõ. Người ta tưởng tôi lễ phép hơn.
+bia_xong ~vui: Tôi đưa thư cho Heo May, hóa ra là đưa thư cho Kẻ Gió. May mà không ai trả lại vì sai địa chỉ.
+
+@co_ngoan
+bia ~cuoi: Gác thư viện có con thạch sùng, đêm nó kêu đúng lúc chị tìm ra chữ. Chị cho nó đứng tên chung.
+bia: Chị ngủ mơ thấy đá. Dậy thì hai tay đang quét cái gối.
+bia mua: Mưa thì chị ngồi chép lại từng nét. Nét của người thợ này không run. Người ta chỉ run khi còn phân vân.
+bia sang ~vui: Sáng nào chị cũng ra chào nó trước. Rồi mới ăn sáng. Rồi mới nhớ là chưa ăn tối hôm qua.
+bia 3: Em có để ý không, chỗ nào có mảnh bia thì chỗ đó ấm. Bậc cửa, bến đò, gốc đa. Người ta đâu có giấu, người ta đem về sống chung.
+bia_ghep.sau ~ngac: Chị chép câu ở mặt lưng ra giấy, thử hai trăm chữ vào chỗ trống đầu tiên. Chữ nào cũng đúng một nửa.
+bia_xong ~vui: Chị đọc hết chữ rồi. Chị giữ lời, nói em trước… à, cả làng nghe cùng lúc mất rồi.
+bia_xong: Mười hai năm chị đi đào, tìm toàn đồ người ta bỏ lại. Đây là lần đầu tìm được cái người ta gửi lại.
+
+@chu_tinh
+bia ~ngai: Hôm nay chú chưa uống gì hết. Tay cầm búa thì nó không cầm chén được. Có hai tay mà, chú biết. Nhưng mà nó vậy.
+bia: Cháu sờ vân đá đi. Nó chảy từ trên xuống dưới, như nước, mà chậm. Chậm chừng mấy vạn năm.
+bia sang ~vui: Chú ra sớm lau sương cho nó. Đá không sợ lạnh. Chú sợ.
+bia 4: Có người khắc giỏi hơn chú nhiều. Lâu rồi chú mới thấy vui vì thua.
+bia_ghep.mot ~ngai: Cái khung thôi mà. Chú đóng cái khung thôi. … Cháu thấy cái mộng góc bên trái chưa? Khít không?
+bia_dinh.khac: Khắc lại được một chữ. Có một chữ thôi mà chú khắc hết đêm. Chữ "tôi" là chữ khó khắc nhất đó cháu.
+bia_dinh.ngoi: Hôm đó cháu không hỏi câu nào. Hỏi là chú đứng dậy đi về liền. May mà cháu không hỏi.
+bia_dinh.lat ~vui: Hai người khiêng thì nhẹ hơn thiệt. Mà hai chục năm nay chú đâu có nghĩ ra là được phép rủ thêm người.
+bia_xong ~cuoi: Tối ngủ chú nghe im ru. Lạ nhà quá, chú dậy hai lần coi có chuyện gì không.
+bia_xong: Cô Quẻ vẫn khóa tủ rượu. Mà giờ chìa khóa cô đưa chú giữ.
+bia_xong sang: Thằng Gụ xin học khắc đá. Bài đầu tiên chú dạy nó: ngồi nhìn hòn đá, đừng làm gì. Nó ngồi được nửa phút. Giỏi hơn chú hồi đó.
+bia_xong 6: Chữ "Heo May" giờ nằm ở mặt sau. Người từ hướng kia đi tới thì đọc nó trước. Chú thấy vậy là đúng chỗ của chú rồi.
+
+@co_que
+bia ~cuoi: Cô gieo quẻ hỏi mảnh tiếp theo ở đâu. Quẻ bảo "dưới". Dưới cái gì thì nó không nói. Quẻ nào cũng thế, nói một nửa.
+bia_ghep.mot ~vui: Ông Tỉnh xin cô miếng dưa chấm muối, đứng ăn một mình ngoài hiên. Ba hôm rồi. Cô nằm nghe tiếng nhai mà mừng.
+bia_ghep.bay ~buon: Có chuyện gì ông ấy không chịu nói. Cô bói thiên hạ cả đời, mà chồng mình thì cô chịu.
+bia_dinh.khac: Đêm đó cô ngồi trên bậc cửa nghe tiếng đục. Nghe một lúc thì ngủ quên. Mười mấy năm nay cô mới ngủ quên.
+bia_dinh.ngoi: Cảm ơn cháu ngồi với ông ấy. Cô ngồi cạnh bao nhiêu năm, mà cô toàn hỏi. Có lẽ tại cô hỏi.
+bia_xong ~cuoi: Quẻ hôm nay cô xem cho làng Kẻ Gió. Ra toàn quẻ tốt. Hóa ra bấy lâu nay cô gọi nhầm người.
+
+@ong_thuan
+bia_ghep.ba ~ngai: Trưởng làng mà sổ làng thiếu ba trang đầu. Ông thấy như mình đọc truyện từ giữa chừng, ba chục năm rồi.
+bia: Sáng ông đi một vòng, thấy ai cũng nhìn xuống đất. Lâu lắm mới thấy cả làng cùng tìm một thứ.
+bia_xong: Cấm cãi nhau thì ông đặt được. Còn "giận nhau không quá một mùa gặt" thì ông không nghĩ ra nổi. Người xưa làm trưởng làng giỏi hơn ông.
+bia_dung.xong ~ngai: Bên kia cánh đồng… Ông với ông Cả bên Nồm gặp nhau ở chợ tỉnh, mười năm nay chỉ gật đầu. Lần tới chắc ông phải nói gì đó.
+
+@ba_hoa
+bia_ghep.ba: Bà sờ gáy quyển sổ cũ. Ba trang cắt thẳng tắp. Ai cắt mà khéo thế thì phải là người giữ sổ. Bà đang nghĩ tới bà cụ nhà bà.
+bia_xong ~vui: Ba trang đầu bà không chép lại. Bà ghi một dòng: "Xem ngoài ngã tư." Mưa nắng gì cũng đọc được.
+
+@ba_voi
+bia_chong.chan ~cuoi: Chõng thẳng quá, khách ngồi cứ khen, mà bà thì cứ trượt về bên kia. Người nó nghiêng quen rồi.
+bia_chong.buoi ~cuoi: Thằng Bưởi đỡ cái chõng một buổi, uống của bà mười bốn cốc. Bà tính ra thuê thợ rẻ hơn.
+bia_chong.ke: Lại kê tạm. Đời mẹ bà tạm được năm chục năm. Đời bà mà hơn thì bà thắng.
+bia_ghep.mot: Thằng Tỉnh cầm búa lại rồi. Bà thấy từ đằng xa, bà không dám tới gần, sợ nó thấy bà mừng.
+bia_ghep.nam ~ngai: Ông cụ bên Nồm uống của bà một cốc nước, để lại hai xu. Một xu nước, một xu trò chuyện. Mà ông có nói câu nào đâu.
+bia_xong ~vui: Khách tới hỏi đường, bà chỉ: "Cứ đi tới tấm bia thiếu góc." Ai cũng tìm ra. Đủ góc thì chưa chắc.
+
+@ong_chai
+bia_neo.doi ~cuoi: Cái neo mới chưa quen, đêm qua nó để đò quay ba vòng. Sáng ra khách ngồi quay lưng về phía trước hết.
+bia_neo.giu: Cháu giữ đò mà tay hằn cả vân dây. Tay thế là tay người đi biển được rồi đấy.
+bia_neo.vac: Vác hòn đá đi nửa làng, ông mới biết ba mươi năm nay nó nặng thế. Nó có kêu bao giờ đâu.
+bia_xong: Heo may về, nồm về. Ông ngồi đò thì gió nào ông cũng chở. Gió nó có hỏi tên làng đâu.
+
+@cua
+bia_neo.doi ~cuoi: Em dạy cái neo mới viết chữ rồi! Em viết giùm nó: "Neo". Bằng phấn. Xuống nước cái mất luôn!
+bia_xong ~cuoi: Anh ơi, cái lỗ ở góc tấm bia vừa khít cái đầu em! Em thử rồi! Lúc rút ra mới khó!
+
+@yen
+bia_neo.giu ~vui: Lúc lặn mò cái neo, em sờ trúng nét chữ trong bùn. Tối om mà em biết là chữ. Em đứng dưới đó đọc một lúc mới ngoi lên.
+bia_xong: "Ở giữa hai ngọn gió." Mẹ em hay nói câu đó, mỗi lần nhổ neo. Em tưởng mẹ tự nghĩ ra.
+
+@ong_dau
+bia_co.don ~cuoi: Con tốt cháu đặt nhầm, nó cứu ông hai con xe. Ông đang nghĩ có nên nhận là ông đi không.
+bia_co.doi ~gian: Quả đa rơi trúng bàn cờ! Lão Nghiên bảo tại trời. Ông bảo tại lão ngồi đúng dưới quả chín!
+bia_co.hoa ~ngai: Hòa. … Đêm đó ông ngủ ngon. Ông thấy lạ, nên dậy bày cờ đánh với ông một ván. Ông thua.
+bia_xong: "Chung một nóc đình". Ông kẻ bàn cờ lên lưng câu ấy bốn chục năm. Người xưa mà biết chắc cũng xin vào đánh một ván.
+
+@thay_nghien
+bia_co.don: Lão Đấu nhận nước cờ của con là của lão rồi. Thầy biết. Thầy để yên, xem lão chịu được mấy hôm.
+bia: Chữ khắc trên đá, thầy đọc bằng tay. Mắt thầy kém rồi, tay thì chưa. Con thử nhắm mắt đọc một lần đi.
+bia_xong ~vui: Cả đời thầy dạy trò viết cho ngay ngắn. Ông thợ kia viết vội, trong đêm, chữ xiêu, mà trăm năm sau cả làng thuộc.
+
+@ong_nghe
+bia_nguong.muoi: Tảng đá muối mới, con Vàng nó… liếm hai cái rồi thôi. Nó nhìn chỗ ngưỡng cũ. Ông cũng nhìn.
+bia_nguong.liem: Hôm đó nó liếm xong thì bước qua luôn. Hai mươi mốt năm… nó đọc xong rồi.
+bia_nguong.hoi ~cuoi: Từ hôm cháu hỏi xin nó… nó đi đứng oai hẳn. Ông gọi, nó đợi ông nói "xin" thì mới tới.
+bia_xong: Chiều con Vàng nó tự ra ngã tư. Đứng trước tấm bia một lúc. Ông không dắt. Ông… đi theo thôi.
+
+@be_
+bia_nguong.muoi ~vui: Em liếm thử cục đá cũ trước khi người ta khiêng đi rồi. Mặn thật. Mà chữ "vân" mặn nhất.
+bia_nguong.hoi ~cuoi: Con Vàng nghĩ có một búi cỏ là xong. Em xin cô Thư nghỉ học, cô nghĩ ba ngày!
+
+@co_sim
+bia_dua.doi ~ngai: Hòn đá mới nhẹ quá, dưa nổi lềnh bềnh. Cô để thêm quyển sổ nợ lên trên. Sổ nợ thì lúc nào cũng nặng.
+bia_dua.mua ~cuoi: Bảy bẹ dưa có chữ, cháu ăn hết chưa? Cô còn một bẹ in chữ "cấy" bị ngược. Cho cháu đấy.
+bia_dua.an ~cuoi: Cháu ăn mất chữ "cấy" nên giờ ai đọc bảy bẹ dưa cũng thành "Nồm về, đồng dưới". Nghe như đi chơi ấy nhỉ.
+bia_xong ~vui: Mẹ chồng cô dặn: "Hòn này đừng bỏ, bỏ thì dưa khú." Cô hỏi sao, bà bảo mẹ của bà dặn thế. Hóa ra dặn thế này.
+
+@nep
+bia_dua.an ~cuoi: Anh ăn chữ xong có nói được chữ đẹp hơn không? Để em ăn thử bẹ có chữ "hát"!
+bia_xong ~cuoi: Em phổ nhạc câu trên bia rồi! Hát tới câu cuối thì hụt, chỗ đó em ngân. Ai nghe cũng rướn người lên đợi!
+
+@buoi
+bia_chong.buoi ~cuoi: Em làm cái chân chõng một buổi, giờ em hiểu cái chõng luôn rồi. Nó đau lưng lắm anh.
+bia_ghep.bay ~ngai: Bữa đó em nhấc, anh Kiên đỡ, ai cũng nói qua trái, qua phải. Lệch là tại Vại. Mà Vại sáu tuổi nên em nhận là tại em.
+bia_xong: Tụi bên Nồm với tụi mình là một làng hả anh? Vậy hồi kéo co… là em thua người nhà. Đỡ tức ghê.
+
+@ong_hao
+bia_gach.giau ~ngai: Cậu nói với người ta là nhặt ngoài đường thật à? … Bà Ngân hỏi sao sàn nhà có cái lỗ. Ông bảo chuột.
+bia_gach.dem ~cuoi: Hôm đó ông đi qua làng ôm cái bọc, ai cũng chào. Bình thường người ta chào cái áo ông mặc. Hôm đó người ta chào ông.
+bia_gach.hoi ~gian: Viên thứ tư là ông nói đùa! Cậu đừng nhìn cái sàn nhà ông!
+bia_xong: Mười chín mùa gặt. Ông tính lại rồi, lỗ to. Lỗ nhất đời ông. … Cậu đừng để lỗ như thế.
+
+@ba_ngan
+bia_gach.dem ~cuoi: Ông Hào đem hòn đá ra giữa làng, về nhà quên lấp cái lỗ. Cô nhặt được bốn trăm xu tiền lẻ. Cậu giữ kín hộ cô.
+bia_xong ~vui: Ngày nào ông Hào cũng đi vòng ra ngã tư. Bảo đi cho tiêu cơm. Ông ấy có ăn bao nhiêu đâu.
+
+@suong
+bia_dung.xong ~ngai: Bà em nhớ chuyện trăm năm trước rõ hơn chuyện sáng nay. Tối đó em ngồi hỏi bà tới khuya. Bà kể hết, rồi hỏi em tên gì.
+bia_xong: "Heo may về, cấy đồng trên." Đồng trên là đồi chè nhà em đó anh. Hồi đó chỗ này trồng lúa.
+
+@ba_bup
+bia_dung.xong ~cuoi: Có ai hỏi thì bà nói thôi. Cháu còn muốn hỏi gì nữa không? Hỏi nhanh, bà sắp quên rồi đấy.
+bia_xong: Thằng bạn bên kia của thằng Lành, bà quên tên rồi. Bà nhớ nó cười to, đứng bên này sông còn nghe.
+
+@gu
+bia ~cuoi: Em với con Đô đi tìm mảnh bia. Con Đô tìm ra ba hòn sỏi. Nó còn nhỏ, nó tìm mảnh nhỏ.
+bia_ghep.hai: Chú Tỉnh nói đá có vân, đi theo vân là về tới nhà. Em nhìn lòng bàn tay em, nó cũng có vân. Mà nó đi về ba hướng lận.
+bia_xong ~cuoi: Chú Tỉnh dạy em khắc đá! Em khắc được chữ "Đô" rồi! Có cái gạch ngang, em khắc lố qua luôn hòn đá kế bên!
+
+@vai_
+bia_ghep.nam: Ông cụ làng Nồm cho em cái kẹo, em để dành nửa cái. Lỡ ông quay lại, ông chưa ăn thì sao.
+bia_ghep.bay ~cuoi: Em chỉ huy ghép bia đó anh! Em hô "qua trái"! Ai cũng qua trái! Mà trái của em thôi!
+
+@binh
+bia_xong: Cả lớp em chép câu trên bia vào trang đầu vở. Câu cuối bị thiếu nên cô Thư cho mỗi bạn tự viết. Vại viết: "Ăn cơm đi."
+
+@thu_
+bia: Cô Ngoạn ở trên gác thư viện, đêm em nghe tiếng chổi quét, xoẹt, xoẹt. Lúc đầu em tưởng thư viện có ma sạch sẽ.
+bia_xong ~vui: Tụi nhỏ hỏi em gió nhà mình có hơn không. Em bảo ra ngã tư mà đọc. Em thích có câu trả lời đứng sẵn ngoài đường.
+
+@kien
+bia: Cái khung chú Tỉnh đóng, tôi xem kỹ rồi. Không một cây đinh. Hồi học nghề tôi mà đóng được thế thì… thôi, giờ tôi cũng chưa đóng được.
+bia_ghep.bay ~ngai: Chỗ lệch hôm đó là tại tôi. Tôi biết mà không nói. … Đêm ra định sửa thì có người sửa rồi. Tôi về, đi nhẹ.
+
+@chu_da
+bia_ghep.bon: Chú đem miếng đá về cắt thử theo thớ như ông thợ ấy. Vỡ tan. Chú cắt lại. Vỡ tiếp. Giờ chú lót chuồng gà bằng cái sự học đó.
+bia_xong: Đá nó không vỡ vì cái búa. Nó vỡ vì người cầm búa vội. Chú viết câu này lên bảng ở mỏ rồi.
+
+@bac_rung
+bia_xong ~vui: Hai làng, hai gió, một khu rừng. Bác gác rừng bao nhiêu năm, cây bên này thả hạt sang bên kia hoài. Bác có bắt lỗi nó đâu.
+
+@ba_dong
+bia_dua.mua ~cuoi: Từ hôm đó khách mua dưa cứ lật lên coi có chữ không. Không có chữ người ta đòi bớt tiền! Con hại bà rồi!
+bia_xong ~cuoi: Người bên Nồm qua mua đồ, bà tính giá bà con. Giá bà con cũng y giá thường, mà bà nói bằng giọng khác.
+
+@co_vung
+bia_xong ~cuoi: "Giận nhau không quá một mùa gặt." Cô dán câu ấy lên quầy rồi. Khách thiếu nợ đọc xong bảo: vậy qua mùa gặt là huề hả cô?
+
+@mo_
+bia_ghep.mot ~cuoi: Tin sáng nay: ngã tư có cái khung to! Khung trống tám ô rưỡi! Ai có hòn đá nào biết chữ thì đem ra!
+bia_xong ~cuoi: Chị rao: "Làng Kẻ Gió đây!" Rao xong không ai ra. Rao lại "Heo May", ra hết. Chắc phải tập từ từ.
+
+@truc
+bia_xong: Em thổi bài "Hai ngọn gió". Tay trái một ngọn, tay phải một ngọn. Đoạn cuối em để trống một nốt. Không phải em quên đâu.
+
+@ong_tu
+bia_xong: Tám nhà giữ tám mảnh mà không nhà nào biết mình giữ gì. Ông nghĩ mãi: thế mới là giữ thật.
+
+@co_men
+bia_xong ~vui: Cô nặn một miếng gốm đúng cỡ cái góc thiếu, tính lấp tạm cho đẹp. Chú Tỉnh lắc đầu: "Để trống. Người ta còn biết đường mà về."
+
+@nhep
+bia ~cuoi: Em lật hết đá trong làng rồi! Em tìm được chín con cuốn chiếu với một cái răng nữa của Gụ!
+
+@ri
+bia_xong: Em hay ngồi dưới tấm bia. Có hai ngọn gió thật đó anh. Một ngọn bên này tai, một ngọn bên kia tai.
+
+@he_
+bia_xong ~cuoi: Em nặn tấm bia bằng bột gạo, cũng chừa góc cuối. Tò cắn cái góc đó trước khi em kịp chừa.
+
+@to_
+bia_xong ~cuoi: Tụi em chơi trò ghép bia! Mỗi đứa một mảnh, giận nhau thì mỗi đứa cầm về một nhà! Tối phải ghép lại mới được ăn cơm!
+
+@chu_nung
+bia_ghep.hai: Chú trám bát nứt cả đời, tưởng mình giỏi. Xem lão Tỉnh ghép đá mới biết: chú trám chỗ nứt, còn lão nghe chỗ nứt.
+bia_xong ~vui: Lão Đá với chú cãi nhau chuyện tấm bia thuộc nghề đá hay nghề ghép. Cãi tới giờ cơm. Xong đi ăn chung.
+
+@bac_nho
+bia_xong ~cuoi: Đợi tìm được mảnh cuối, bác mở vò rượu to nhất. Bác ghi lên vò rồi: "Để dành cho cái góc."
+
+@chu_keo
+bia_xong ~cuoi: Kiểu tóc mới: "Kẻ Gió"! Rẽ hai bên, giữa để dựng! Ông Thuận cắt rồi, bà Hòa bắt đội mũ!
+
+@hoa_si
+bia_xong: Tôi vẽ tấm bia, để trống góc cuối. Cô Vung hỏi quên à. Tôi bảo chỗ đó là chỗ đẹp nhất trong tranh.
+
+@canh
+bia_xong: Đêm đi tuần qua ngã tư, gió luồn qua cái góc trống, nghe như có người huýt sáo. Anh huýt lại. Quen rồi thì hết sợ.
+bia_dinh.khac: Đêm đó anh đứng canh cho chú Tỉnh đục đá. Đứng xa thôi. Ai đi ngang anh cũng ra dấu: suỵt.
+
+@long
+bia_xong ~cuoi: Vậy là tôi với tụi chèo thuyền bên Nồm là người một làng. Thi thì vẫn phải thắng! Thắng người nhà càng phải thắng cho đẹp!
+
+@cu_xam
+bia_xong: Người ta đọc bia bằng mắt. Cụ đứng bên cạnh nghe gió đi qua cái góc khuyết. Nó đọc đủ cả đấy, có thiếu chữ nào đâu.
+
+@ong_dang
+bia_xong ~vui: Đèn của ông quét một vòng thì qua cả hai làng. Ông thấy từ lâu rồi: đêm nào hai bên cũng tắt đèn cùng một giờ.

@@ -261,6 +261,7 @@ func (w *World) Refresh() {
 	w.raise()
 	w.raiseTown()
 	w.customs()
+	w.stele()
 	w.gather()
 	w.muster()
 }

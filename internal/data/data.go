@@ -306,6 +306,7 @@ type DB struct {
 	Custom    map[string]*Custom
 	CustomL   []*Custom
 	Sets      map[string][]string // of people, of crops
+	Stone     [9]Shard            // the old one (data/bia.txt)
 	Answers   []*Answer
 	Poles     []*Lesson // what hangs over the boat from Xẻo Dừa
 	Chests    []*Chest

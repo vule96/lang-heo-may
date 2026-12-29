@@ -46,6 +46,12 @@ func TestWords(t *testing.T) {
 	for _, r := range g.DB.Regulars {
 		known["khach_quen."+r.ID] = true
 	}
+	for _, q := range g.DB.TraitL {
+		known["nam_"+q.ID], known["nam_ngoai_"+q.ID], known["trat_"+q.ID] = true, true, true
+	}
+	for _, q := range g.DB.CustomL {
+		known["le_"+q.ID], known["bo_"+q.ID], known["mom_"+q.ID] = true, true, true
+	}
 	for _, l := range g.DB.Strays {
 		known["thu_cu."+l.No] = true
 	}
@@ -53,7 +59,7 @@ func TestWords(t *testing.T) {
 		known["hoi_am."+a.ID] = a.Diary != ""
 	}
 	text := func(who, s string) {
-		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "", "{Mon}", "", "{that}", "", "{That}", "", "{hen}", "").Replace(s))
+		q := g.Fill(nil, strings.NewReplacer("{toi}", "", "{ban}", "", "{Toi}", "", "{Ban}", "", "{mon}", "", "{gia}", "", "{thu}", "", "{me}", "", "{chu}", "", "{Ai}", "", "{ai}", "", "{o_dau}", "", "{cho}", "", "{Mon}", "", "{that}", "", "{That}", "", "{hen}", "", "{n1}", "", "{n2}", "", "{n}", "", "{le}", "", "{le_cu}", "", "{nguoi}", "").Replace(s))
 		if strings.ContainsAny(q, "{}") {
 			t.Errorf("%s: unknown name in braces: %s", who, s)
 		}
@@ -85,6 +91,22 @@ func TestWords(t *testing.T) {
 		passing := p.Guest && len(p.Plans) == 0 && has["gap"] == 0 // comes for a feast only: the rest of what he says is in data/hoi
 		if !passing && (has["gap"] != 1 && p.Kind != "than" || len(p.Lines) < 7) || has["thich"] == 0 || has["ghet"] == 0 {
 			t.Errorf("%s has too little to say: %v", p.ID, has)
+		}
+	}
+	for _, q := range g.DB.TraitL {
+		text(q.ID, q.Name+q.Sign+q.Guess.Text)
+	}
+	for k, n := range g.DB.YearNames {
+		if text(k, n); g.A.F.Width(n) > 200 {
+			t.Errorf("%s: the page is too narrow for: %s", k, n)
+		}
+	}
+	for _, q := range g.DB.CustomL {
+		text(q.ID, q.Name+q.Word)
+		for _, l := range append(append(append([]data.Line{}, q.Plea...), q.Good...), q.Bad...) {
+			if text(q.ID, l.Text); len(g.A.F.Wrap(g.Fill(nil, l.Text), 580)) > 3 {
+				t.Errorf("%s: too long: %s", q.ID, l.Text)
+			}
 		}
 	}
 	for k, ls := range g.DB.Texts {
@@ -175,11 +197,15 @@ func TestCutsEnd(t *testing.T) {
 				answers = max(answers, len(o))
 			}
 		}
-		for i := range 2 * answers {
-			skip, answer := i%2 == 1, i/2
+		times := 1
+		if name == "bia_ghep" {
+			times = 8
+		}
+		for i := range 2 * answers * times {
+			skip, answer := i%2 == 1, i/2%answers
 			s := sim.New(g.DB, "Vũ", "Heo May", 3)
-			s.Day, s.Money, s.Stam = 130, 90000, s.StamMax
-			for _, id := range []string{"go", "da", "gung", "quang_dong", "ruou_nep", "com_nam", "thit_heo", "trong_dong"} {
+			s.Day, s.Money, s.Stam, s.Fodder = 130, 90000, s.StamMax, 200
+			for _, id := range []string{"go", "da", "gung", "quang_dong", "ruou_nep", "com_nam", "thit_heo", "trong_dong", "gao"} {
 				s.Add(id, 60, 0)
 			}
 			for _, k := range []string{"ga", "bo", "cuu"} {
@@ -190,6 +216,9 @@ func TestCutsEnd(t *testing.T) {
 			s.Count["nha"], s.Count["mo_dau"] = 3, 1
 			s.Wife = &sim.Wife{ID: "man", Day: 20, Mood: 80}
 			s.Kids = []*sim.Kid{{Name: "Na", Girl: true, Mum: "man", Born: 40}}
+			for n := range i / (2 * answers) { // the old stone: as many pieces as there are stories about putting them up
+				s.Do("manh", fmt.Sprint(8-n))
+			}
 			for _, m := range g.DB.Mishaps {
 				if m.ID == name {
 					s.Hold(m.Feasts[i%len(m.Feasts)], "", name, false)

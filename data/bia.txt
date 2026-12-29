@@ -1,0 +1,14 @@
+# Có bí mật ở dưới. Anh Vũ đừng đọc, chơi rồi biết.
+#
+# Tấm bia cổ vỡ làm chín mảnh. Mỗi dòng: số | chữ ở mặt trước | chữ ở mặt sau. Mảnh nào nằm ở đâu, lộ ra ra sao: data/bat_ngo/bia.txt.
+# Hình: art/bia.py đọc chữ từ đây. Mảnh số 9 không ở làng này, để dành cho bản 2.0.
+
+1 | Làng Kẻ Gió, | Tôi
+2 | ở giữa hai ngọn gió, | đập
+3 | chung một nóc đình. | theo
+4 | Heo may về, cấy đồng trên. | vân.
+5 | Nồm về, cấy đồng dưới. | Hết
+6 | Không ai được nói gió nhà mình hơn. | giận
+7 | Giếng chung, đa chung. | thì
+8 | Giận nhau không quá một mùa gặt. | ghép
+9 | Ai nhớ ra trước thì sang gõ cửa trước. | lại.

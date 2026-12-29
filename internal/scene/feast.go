@@ -185,7 +185,7 @@ func (g *Game) award(f *data.Feast, rank int) {
 		}
 	}
 	g.Say(p, l.Mood, l.Text, func() {
-		g.prize(f.Prize[k])
+		g.prize(s.Purse(f.Prize[k]))
 		g.parting(f, rank)
 	})
 }

@@ -13,7 +13,7 @@ import (
 // The commands of scenes in which the village talks about its years and its customs (data/nam):
 //
 //	doan 1         the first elder says what he makes of the year: 1 the sky, 2 the earth, 3 the people
-//	cuoc 1         the player takes his word
+//	cuoc 1         the player takes his word        loi_cuoc   at the end of the year he comes with the tea; $cu is who he is
 //	quyet_le 1     the custom looked back on: 1 he speaks for keeping it, 2 for dropping it, 0 he only listens; the village decides
 //	noi_le         somebody tells how that custom has done
 //	xin_le 1       the first of two people stands up and asks for something          theo_le 1   the player speaks for it
@@ -88,7 +88,19 @@ func (c *cut) council(g *Game, cmd string, n int) bool {
 		}
 	case "cuoc":
 		if y := s.Vintage(); y != nil {
-			y.Bet = n
+			y.Bet, s.Count["cuoc"] = n, n
+		}
+	case "loi_cuoc": // the elder he has believed brings the tea
+		y := s.Vintage()
+		if y == nil || y.Bet == 0 {
+			break
+		}
+		s.Count["cuoc"] = 0
+		for _, l := range g.DB.Texts["*cuoc_"+map[bool]string{true: "dung", false: "trat"}[y.Is[y.Bet-1] == y.Said[y.Bet-1]]] {
+			if l.Tags[0] == fmt.Sprint(y.Bet) {
+				l.Tags = []string{sim.Elders[y.Bet-1]}
+				more(says(l))
+			}
 		}
 	case "noi_le":
 		if l, well := s.Review(); l != nil {
@@ -172,7 +184,7 @@ func (c *cut) council(g *Game, cmd string, n int) bool {
 
 // checkCouncil is for the tests: known tells whether it is one of these.
 func checkCouncil(cmd string, a []string) (known bool, e string) {
-	most, ok := map[string]int{"doan": 3, "cuoc": 3, "quyet_le": 2, "noi_le": 0, "xin_le": 2, "theo_le": 2, "gio_tay": 0, "chot_le": 0, "bau_vang": 0}[cmd]
+	most, ok := map[string]int{"doan": 3, "cuoc": 3, "quyet_le": 2, "noi_le": 0, "xin_le": 2, "theo_le": 2, "gio_tay": 0, "chot_le": 0, "bau_vang": 0, "loi_cuoc": 0}[cmd]
 	if ok && most > 0 && (len(a) != 1 || a[0] < "0" || a[0] > string(rune('0'+most))) {
 		e = "a number up to " + fmt.Sprint(most)
 	}

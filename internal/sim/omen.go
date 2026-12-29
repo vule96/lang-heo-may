@@ -47,6 +47,7 @@ const (
 	quiet    = 4   // days that are left in peace after an event
 	often    = 24  // of a hundred days that could have one
 	certain  = 100 // a weight that means: whenever it fits
+	sure     = 90  // or, from here on, as soon as the last event has had its days of peace
 	patience = 10  // days a consequence waits for the player to walk by
 )
 
@@ -84,7 +85,7 @@ func (s *State) omens(r *rand.Rand) {
 	if told || s.Omen != "" || s.Day < 8 {
 		return
 	}
-	var l []*data.Omen
+	var l, first []*data.Omen
 	var ws []int
 	sum := 0
 	for _, o := range s.db.OmenL {
@@ -96,13 +97,26 @@ func (s *State) omens(r *rand.Rand) {
 			s.call(o)
 			return
 		}
+		if o.Weight >= sure {
+			first = append(first, o)
+			continue
+		}
 		w := o.Weight
 		if last == 0 { // what has never happened comes sooner
 			w *= 2
 		}
 		l, ws, sum = append(l, o), append(ws, w), sum+w
 	}
-	if sum == 0 || s.Day-s.Count["su_kien"] < quiet || r.IntN(100) >= often*s.Pct("chuyen")/100 {
+	if s.Day-s.Count["su_kien"] < quiet {
+		return
+	}
+	if len(first) > 0 { // the heaviest of those that are bound to come; one of them when there are several
+		slices.SortStableFunc(first, func(a, b *data.Omen) int { return b.Weight - a.Weight })
+		n := slices.IndexFunc(append(first, &data.Omen{}), func(o *data.Omen) bool { return o.Weight < first[0].Weight })
+		s.call(first[r.IntN(n)])
+		return
+	}
+	if sum == 0 || r.IntN(100) >= often*s.Pct("chuyen")/100 {
 		return
 	}
 	k := r.IntN(sum)
@@ -239,6 +253,10 @@ func (s *State) Fits(words ...string) bool {
 			yes = s.Seen(id) && s.Day+1-s.Count["canh:"+id] >= m
 		case "o_lai": // somebody who has come by boat stays for a while
 			yes = s.Count["o_lai:"+arg] > s.Day
+		case "suong":
+			yes = s.Mist()
+		case "mua_dem": // it has rained in the night, and the morning is fine
+			yes = s.Day > 0 && s.Count["mua_dem"] == s.Day
 		case "nam": // nam:han = this year is one of drought
 			yes = s.Vintage().Has(arg)
 		case "nam_ngoai":
@@ -260,7 +278,11 @@ func (s *State) Fits(words ...string) bool {
 		case "tung_le": // or it has once been
 			yes = s.Count["co_le:"+arg] > 0 && s.Count["co_le:"+arg] <= s.Year()
 		case "bia": // so many pieces of the old stone have been found
-			yes = s.Count["bia"] >= n
+			yes = s.Pieces() >= n
+		case "manh": // this one has
+			yes = s.Count["manh:"+arg] > 0
+		case "bia_yen": // and none for so many days
+			yes = s.Count["bia_ngay"] == 0 || s.Day+1-s.Count["bia_ngay"] >= n
 		case "co_vo":
 			yes = s.Wife != nil
 		case "vo_la":
@@ -349,6 +371,32 @@ var deeds = map[string]func(s *State, r *rand.Rand, a args) string{
 		}
 		return ""
 	},
+	"bat_sau": func(s *State, r *rand.Rand, a args) string { // the village picks the caterpillars, so many of a hundred
+		n := 0
+		for i := range s.Tiles {
+			if t := &s.Tiles[i]; t.Bug && r.IntN(100) < a.n(0) {
+				t.Bug = false
+				n++
+			}
+		}
+		if n == 0 {
+			return ""
+		}
+		return "Bắt sâu trên " + number(n) + " gốc cây."
+	},
+	"cham_vuon": func(s *State, r *rand.Rand, a args) string { // the judges walk round: what grows, what lies about
+		wild, crops := 0, 0
+		for i := range s.Tiles {
+			switch t := &s.Tiles[i]; {
+			case t.K == Weed || t.K == Stone || t.K == Branch || t.Dead:
+				wild++
+			case t.K == Sapling || t.K == Tilled && t.Crop != "":
+				crops++
+			}
+		}
+		s.Count["vuon_1"], s.Count["vuon_2"] = b2i(wild <= 25 && crops >= 24), b2i(wild <= 90 && crops >= 9)
+		return ""
+	},
 	// the barns
 	"lac": func(s *State, r *rand.Rand, a args) string {
 		if l := s.strays(); len(l) > 0 {
@@ -412,6 +460,8 @@ var deeds = map[string]func(s *State, r *rand.Rand, a args) string{
 		s.Trends = append(slices.DeleteFunc(s.Trends, func(t Trend) bool { return t.Item == it }), Trend{it, a.n(1), s.Day + a.n(2)})
 		return ""
 	},
+	"manh":     func(s *State, r *rand.Rand, a args) string { s.find(a.n(0)); return "" },
+	"ghep_bia": func(s *State, r *rand.Rand, a args) string { s.mount(); return "" },
 	"dat_hang": func(s *State, r *rand.Rand, a args) string {
 		s.Bulk = &Bulk{s.fashion(r), 12 + 4*r.IntN(5), s.Day + a.n(0), 220}
 		return ""

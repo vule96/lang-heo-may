@@ -89,6 +89,17 @@ func (s *State) Reward(l []data.Give) (money int) {
 	return money
 }
 
+// Purse is a feast's prize with the money it is worth this year.
+func (s *State) Purse(l []data.Give) []data.Give {
+	l = slices.Clone(l)
+	for i := range l {
+		if l[i].ID == "tien" {
+			l[i].N = l[i].N * s.Pct("giai") / 100
+		}
+	}
+	return l
+}
+
 // Show is what the judges make of an animal, of a hundred.
 func (s *State) Show(f *data.Feast, b *Beast) int {
 	n, k := b.Hearts()*7+10, s.Of(b)

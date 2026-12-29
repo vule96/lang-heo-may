@@ -489,3 +489,21 @@ dao_dua: ngoài Đảo Dừa
 0: Đầu tiên là lệ “{le_cu}”. {n2} người bảo bỏ, {n1} người bảo giữ. Bà gạch rồi.
 @*vang_bau
 0: Rồi bầu lệ mới: “{le}”, {n} tay. Cháu không tới nên bà ghi bên cạnh tên cháu: “để sau hỏi”.
+
+# ---------------------------------------------------------------- cuối năm, cụ mà mình theo hôm mùng ba mang trà tới: 1 ông Chài, 2 ông Nghé, 3 bà Vối
+
+@*cuoc_dung
+1 ~cuoi: Đầu năm cháu theo ông, cuối năm ông thắng! Trời năm nay y như lời ông! Ông đem trà tới uống mừng, cháu đun nước đi!
+2 ~cuoi: Ông đoán đất… trúng. Ông cũng bất ngờ. Nên ông đem trà qua. Con Vàng nó cũng đòi qua… nó đi chậm, chiều nó tới.
+3 ~cuoi: Thấy chưa, bà nhìn người không lầm. Nhìn cháu bà cũng không lầm nốt. Trà này bà để dành cho khách quen.
+@*cuoc_trat
+1 ~ngai: Ông đoán trật. Hứa thì ông pha trà. … Trời năm nay nó giỡn với ông. Bốn chục năm nó chưa bỏ cái tật đó.
+2 ~ngai: Ông đoán… trật rồi. Con Vàng đứng ngoài ngõ kìa. Cháu dắt nó đi một vòng đi. Trà thì ông đem đây.
+3 ~ngai: Bà đoán người mà trật. Cả năm bà ngồi nghĩ xem trật chỗ nào. Hóa ra bà quên đoán chính bà. Uống trà đi cháu.
+
+# ---------------------------------------------------------------- tấm bia trước đình
+
+@*bia_lang
+0: “HEO MAY”. Hai chữ sơn đỏ, nét nào cũng thẳng. Đá thì to hơn chữ, như còn chừa chỗ cho cái gì.
+0: “HEO MAY”. Chân bia có rêu. Rêu chỉ mọc ở phía sau, chỗ không ai đọc.
+0: “HEO MAY”. Có ai vừa lau. Mùa nào ghé qua cũng thấy có ai vừa lau.

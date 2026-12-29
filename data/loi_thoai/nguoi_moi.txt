@@ -8,7 +8,15 @@ gap ~cuoi: Cháu là đứa góp gỗ dựng cầu đấy hả? Bà ở bên nà
 0 mua: Mưa thế này năm xưa là nước lên tới bậc cửa. Giờ có thằng Phù đắp đê, bà ngủ ngon.
 0 xuan ~cuoi: Dâu chín rồi! Hái đi! Tay tím miệng tím mới là người Bãi Dâu!
 0 dong: Kẹo mạch nha ăn mùa đông mới đúng điệu. Dính răng thì ngồi im, đỡ nói nhiều.
+0: Cháu bẻ cành dâu thì bẻ xéo. Bẻ ngang là nó nhớ, sang năm nó không thèm đâm chồi chỗ đó.
+0 trua: Trưa bà nằm võng, một chân đưa, một tay khuấy nồi. Ngủ thì cứ ngủ, tay nó tự biết.
+0 thu: Hái lá dâu cuối mùa, lá nó già, nó dai. Tằm chê. Bà đem nấu nước gội đầu, bà không chê.
+0 ha ~vui: Nắng Bãi Dâu nó thẳng, không có cây nào che. Bà đen thế này là nhờ nó, cháu tưởng bà đẻ ra đã đen à?
+2 ~cuoi: Kẹo mạch nha bà kéo sợi, dài từ đây ra tới bến. Thằng Phù chạy theo sợi kẹo, bà tưởng nó đi tập thể dục.
 4 ~cuoi: Bà coi cháu như người bên này sông rồi đấy. Mà giờ thì làm gì còn bên này bên kia nữa.
+4: Ngày trước muốn sang làng phải đi đò, có hôm đợi ba chuyến. Giờ có cầu, bà lại thấy nhớ cái lúc ngồi đợi.
+6: Thằng Phù với con Sa không gọi bà là mẹ, mà bữa nào cũng xới cho bà bát cơm đầu. Gọi gì chẳng được, nhỉ.
+6 dong ~cuoi: Bà để phần cháu hũ mạch nha to. Dính tay thì đừng rửa, mút.
 thich ~cuoi: Ôi giời, quý hóa! Để bà lấy cho nắm kẹo!
 ghet ~buon: Cái này bà ăn vào là đau bụng cả đêm…
 
@@ -20,7 +28,16 @@ gap: Anh là Phù. Đắp đê. Em góp gỗ, anh góp lưng. Cầu này đứng
 0 mua: Mưa lớn thế này thì anh không về nhà. Anh ngồi ngoài đê nghe nước.
 0 chieu ~cuoi: Con Nụ bắt anh làm ngựa. Anh vác được hai tạ, mà nó cưỡi mười vòng là anh gục.
 0 ha: Mùa nước lên. Em đừng câu ở khúc quanh, chỗ đó nước xoáy.
+0: Đất đê phải nện lúc còn ẩm. Khô quá nó rời, ướt quá nó nhão. Người cũng vậy, dỗ phải đúng lúc.
+0 xuan: Xuân nước hiền. Hiền thì càng phải coi chừng. Anh vá đê vào mùa nước hiền.
+0 thu: Nước rút, để lại phù sa. Nó phá thì phá, mà trả nợ sòng phẳng lắm.
+0 dong ~cuoi: Đông đê khô, anh rảnh. Anh rảnh thì vợ anh có việc cho anh ngay.
+0 toi: Đêm anh hay ra đê nằm. Áp tai xuống đất nghe nước đi. Nghe quen thì ngủ ngon hơn ở nhà.
+0 sau_bao ~ngai: Đê đứng vững. Anh thì không. Để anh ngồi một chút.
+2: Em có cái mương nào hay tràn thì gọi anh. Anh nhìn là biết nó muốn đi đâu.
 4: Hồi lụt năm kia, anh giữ khúc đê này bằng lưng. Vai này lệch từ hôm đó. Không sao, vác lệch cũng vẫn vác.
+4 ~vui: Con Nụ hỏi cha đắp đê để làm gì. Anh nói để con đuổi bướm khỏi ướt chân. Nói xong anh thấy đúng thiệt.
+6: Anh không giỏi nói cảm ơn. Bữa trước anh vác hai bao đất đổ vô góc ruộng em. Em thấy đất tốt lên là tại vậy.
 thich ~cuoi: Đúng món! Tối nay thêm bát nữa!
 ghet: Anh không hợp mấy thứ này lắm. Mà em cho thì anh nhận.
 
@@ -32,7 +49,16 @@ gap ~cuoi: Người đâu ra mà đẹp cầu thế này! À, chị khen cái c�
 0 chieu: Chị trồng nguyên luống hoa lam, mọc được đúng ba cây. Giống này khó tính như bà cô chị.
 0 mua: Trời mưa thì chị bó hoa khô. Bó nào xấu thì tặng anh Phù, anh ấy khen tuốt.
 0 xuan: Em trồng hoa quanh nhà chưa? Nhà có ong mà không có hoa thì ong nó dọn đi đấy.
+0: Hoa héo chị không bỏ, chị phơi. Đẹp thì có đẹp một lần, thơm thì thơm được cả mùa đông.
+0 ha ~cuoi: Hướng dương quay theo mặt trời. Bữa trước anh Phù đội cái nón vàng đi ngang, ba bông quay theo anh ấy.
+0 thu: Cuối thu chị nhặt hạt giống. Mỗi hạt chị gói một mảnh giấy, ghi tên. Có gói chị ghi: "không biết, cứ gieo".
+0 dong ~vui: Đông thì đất ngủ. Chị ngồi đan mũ cho cái cuốc. Đừng cười, cán nó lạnh thật mà.
+0 toi: Tối chị mới có thì giờ ngửi hoa của mình. Ban ngày toàn ngửi giùm người ta.
+2: Trồng hoa thì phải chịu được cảnh nó tàn. Không chịu được thì đi trồng đá.
 4 ~ngai: Hồi anh Phù hỏi cưới, anh ấy mang tới… một bao đất. Bảo đất này tốt. Thế mà chị khóc.
+4 ~cuoi: Nụ nó giấu trong túi một con bướm ngủ. Tới tối chị giặt áo mới biết. May con bướm nó dậy trước.
+6: Hồi mới về bãi này chị khóc mỗi khi nước lên. Giờ nước lên chị kê giường, nấu nồi cháo, rồi gọi hàng xóm.
+6 ~ngai: Chị bó sẵn một bó hoa cho em. Em đem tặng ai thì tặng, chị không hỏi. … Tặng ai đấy?
 thich ~cuoi: Trời, hoa gặp hoa! Chị cắm ngay!
 ghet ~buon: Ui… thôi em cất hộ chị với.
 
@@ -43,7 +69,16 @@ gap ~cuoi: Em tên Nụ! Em năm tuổi! Năm tuổi rưỡi! Bố em to hơn an
 0 chieu ~cuoi: Anh cúi xuống đi! Em cài hoa cho! … Đẹp rồi! Không được gỡ!
 0 mua: Mẹ bảo mưa thì bướm ngủ. Em nằm im giả làm bướm nè.
 0 dong ~buon: Bướm đi đâu hết rồi anh? Em để cửa sổ mở mà nó không vô.
+0: Em có năm con bướm. Một con ở vườn anh, một con ở nhà cô Mơ, ba con kia chưa bắt được.
+0 trua: Mẹ bắt em ngủ trưa. Em nhắm một mắt thôi. Mắt kia em canh bướm.
+0 thu: Lá rơi giống bướm quá anh. Em bắt được mười con lá rồi!
+0 ha ~cuoi: Cha cho em ngồi trên vai! Trên đó gió nhiều hơn! Em thấy cái đầu anh có cọng cỏ!
+0 tuyet ~ngac: Trời rụng bướm trắng! Đậu lên tay cái nó… nó thành nước mất tiêu!
+0 toi: Đêm bướm ngủ ở đâu hả anh? Em để cái giày em ngoài hiên cho nó ngủ rồi đó.
+2 ~cuoi: Em vẽ anh nè! Cái này là tay, cái này là cái cuốc, cái này là… em quên rồi.
 4 ~cuoi: Lớn lên em cưới anh! Không thì em cưới con bê của anh Bê!
+4: Anh biết bay không? … Không hả. Không sao. Em cũng chưa.
+6 ~cuoi: Con bướm em quý nhất em đặt tên giống tên anh! Nó cũng tên Bướm nữa, nên nó có hai tên!
 thich ~cuoi: Cho em! Cho em! Cho em!
 ghet: Eo ơi. Anh ăn đi.
 
@@ -55,8 +90,16 @@ gap: Tiếng chân lạ. Nặng gót trái. Người làm ruộng, còn trẻ. �
 0 mua: Nghe mưa đoán được mái nhà nào dột. Nhà ông Hào dột đấy. Ông ấy sẽ không nói đâu.
 0 trua: Con Sênh trốn học đi qua đây ba lần rồi. Nó rón rén. Rón rén là tiếng to nhất trên đời.
 0 thu: Lá đa rơi nghe khác lá tre. Lá đa thở ra, lá tre thì thầm.
+0 toi: Tối tới thì cụ với cháu như nhau. Có điều cụ thuộc đường hơn.
+0 xuan: Xuân nghe được cả tiếng nụ nứt. Khẽ thôi. Như người ta định nói gì rồi thôi.
+0 ha ~cuoi: Ve nó kêu át cả cụ. Cụ hát xong một bài, không ai vỗ tay, chỉ có con ve nó nghỉ một nhịp. Thế là nể rồi.
+0 dong: Tuyết xuống thì cả làng im. Cụ sợ nhất hôm nhiều tuyết. Im quá, cụ tưởng mình điếc nốt.
+0 cn: Hôm nay Chủ nhật. Cụ biết vì không nghe tiếng đe. Chú Đe nghỉ là cả làng nghe thiếu một nhịp tim.
+2: Cháu xách xô nước, tay trái. Vai trái cháu thấp hơn. Cụ nghe bước chân là biết, đổi tay đi.
 4 ~cuoi: Giọng cháu dạo này ấm lên. Có người ngồi ăn cơm cùng thì giọng nó thế.
 4: Ông Lành ngày xưa có tiếng cười to nhất chợ. Cháu cười giống ông, nhưng cháu còn cười dè sẻn quá.
+4: Có người hỏi cụ muốn sáng mắt không. Muốn chứ. Mà sáng rồi thì cụ phải học lại cả làng từ đầu, ngại lắm.
+6: Bài cụ hát cháu nghe hôm nọ, cụ thêm một câu. Câu về cái cuốc. Cháu đừng hỏi, tới lúc thì cháu nghe thấy.
 thich ~cuoi: Khỏi nói, để cụ ngửi. … Chà! Biết ý cụ đấy!
 ghet: Cái này… cụ không cần mắt cũng biết là không ngon.
 
@@ -68,7 +111,15 @@ gap: Cô là Phách, dạy múa, dạy gõ. Sân đình mới lát, gõ chân ng
 0 chieu: Anh Trống gánh hát đánh nhanh nửa nhịp. Cô nhắc mười năm nay. Anh ấy bảo tim anh ấy nó thế.
 0 mua: Mưa trên mái ngói là nhịp ba. Trên mái rơm là nhịp hai. Đấy, học đi.
 0 toi: Tối nào có trăng cô ra sân múa một mình. Không phải buồn đâu. Sàn trống thì mới rộng.
+0 ha: Cái quạt múa mùa hè còn được việc hai lần. Múa xong thì quạt.
+0 thu ~vui: Lá rơi xuống sàn múa, cô không quét. Để bọn trẻ học: rơi mà vẫn đẹp thì khó lắm đấy.
+0 dong: Trời lạnh, gân cốt nó đóng cửa. Phải gõ cửa nhẹ nhẹ, duỗi từng ngón một.
+0 xuan ~cuoi: Xuân này cô dựng điệu "Hoa đào rơi". Thằng Bê đóng vai cái cây. Nó đứng im giỏi nhất lớp.
+2: Cháu đi đường mà vai thẳng, đầu ngay. Chắc hồi nhỏ hay đội cái gì trên đầu.
 4: Hồi trẻ cô múa cho người ta xem. Giờ cô dạy cho người ta múa. Cái sau mỏi hơn mà vui hơn.
+4: Con Sênh nhà cô nó tưởng cô không biết nó trốn. Cô gõ phách to lên một chút, cho nó biết đường mà về.
+6 ~vui: Người ta hỏi sao cô không đi tỉnh mà múa. Ở tỉnh người ta xem cô múa. Ở đây người ta múa với cô.
+6 toi: Trăng này mà không múa thì phí. Cháu đứng đó, vỗ tay. Vỗ lạc nhịp cũng được, cô lượn theo.
 thich ~cuoi: Có gu. Cô thích người có gu.
 ghet: Thứ này lệch nhịp với cô rồi cháu ạ.
 
@@ -79,7 +130,15 @@ gap ~gian: Anh không thấy em đâu đấy nhé. Mẹ em mà hỏi thì em đa
 0 chieu ~cuoi: Em với anh Trúc hòa tấu. Anh ấy sáo, em nhị. Con vịt ngoài ao đi luôn, chắc cảm động quá.
 0 mua: Cụ Xẩm biết hết em trốn chỗ nào. Cụ mù mà em sợ cụ hơn mẹ.
 0 toi: Đêm em mới tập đàn. Ban ngày tập có người khen, ngại lắm.
+0: Cụ Xẩm bảo đàn phải ôm như ôm em bé. Em ôm em bé rồi, em bé khóc. Đàn cũng khóc.
+0 trua ~cuoi: Em nói với mẹ là em đi tìm cảm hứng. Cảm hứng ở quầy bánh rán bà Đong.
+0 thu ~vui: Gió thu thổi qua cần đàn, tự nó kêu một tiếng. Hay hơn em kéo cả buổi. Em ghét gió.
+0 dong: Tay cóng, em đeo găng kéo đàn. Tiếng nó ấm hẳn. Mẹ em không tin.
+0 ha: Ve kêu một nốt mà cả mùa không chán. Em kéo một nốt có một buổi mà mẹ đuổi ra vườn.
+2: Anh cuốc đất có nhịp ghê. Một hai, nghỉ. Một hai, nghỉ. Mẹ em nghe được chắc nhận anh làm học trò.
 4 ~ngai: Bài này em tự nghĩ ra. Tên là "Trốn học". Anh nghe thử, đừng kể mẹ em là hay.
+4: Trốn học mà không có ai đi tìm thì cũng buồn. Nên em trốn chỗ nào dễ tìm thôi.
+6 ~vui: Hôm qua em không trốn. Tự nhiên muốn nghe cụ kể hết câu chuyện. Anh đừng nói ai, mất tiếng em.
 thich ~cuoi: Ơ… sao anh biết? Cảm ơn anh. Em nợ anh một bài.
 ghet ~gian: Thôi thôi thôi.
 
@@ -90,7 +149,16 @@ gap: Ông là Đăng. Tàu bè thấy đèn của ông thì biết đường v�
 0 chieu: Lau kính đèn, châm dầu, xem gió. Nghe thì chán, mà ngoài kia có mấy trăm người trông vào cái chán đó.
 0 mua: Trời mù. Đêm nay ông kéo thêm còi. Ở đất liền nghe thấy thì đừng sợ.
 0 toi: Đêm Én Biển đi, ông có thấy. Bốn lần ánh đèn quét qua thì bốn lần thuyền ấy quay vào. Lần thứ năm chỉ còn sóng.
+0 trua: Giữa trưa đèn tắt, ông mới thấy mình cô đơn. Đêm thì không. Đêm nó quay một vòng lại ghé qua ông.
+0 xuan: Sương biển mùa xuân dày như sữa. Đèn không xuyên qua được, thì ông gõ nồi. Có thuyền về theo tiếng nồi đấy.
+0 ha ~vui: Hè chim hải âu đẻ dưới chân đèn. Nó mắng ông suốt ngày. Ông thuê nhà của nó thì ông nghe mắng thôi.
+0 dong: Đông gió rít qua khe cửa, nghe như có người hát dở. Lâu ông cũng thuộc bài.
+0 sau_bao: Đêm bão ông thức với cái đèn. Sáng ra đếm thuyền ngoài bến, đủ, thì mới đi nằm.
+2: Hai trăm mười bậc, cháu leo tới bậc thứ tám mươi thì nghỉ. Ông cũng nghỉ chỗ đó, đá có vệt mòn.
 4 ~cuoi: Cháu hỏi sao ông không cưới vợ? Ông cưới rồi. Nó cao ba chục thước, sơn đỏ trắng, đêm nào cũng thức.
+4: Có đêm ông viết nhật ký đúng ba chữ: "Không có gì". Ông mong đêm nào cũng được viết ba chữ ấy.
+6: Mai kia ông già quá, leo không nổi, thì ai thắp đèn? … Ông hỏi thế thôi. Cháu có việc của cháu.
+6 ~cuoi: Đêm qua ông nháy đèn về phía nhà cháu hai cái. Là ông chào đấy. Cháu ngủ rồi chứ gì.
 thich: Hừm! Được. Để ông mang lên đỉnh, vừa ăn vừa ngắm.
 ghet: Thôi, để dành cho hải âu.
 
@@ -102,6 +170,15 @@ gap ~cuoi: Lần đầu có người từ bờ sang mà không phải say sóng!
 0 chieu: Thủy triều rút là bãi này lòi ra cả một cái chợ: ốc, cua, sò, dép của ai.
 0 mua: Mưa thì ruộng muối thành canh. Chị ngồi chơi.
 0 dong: Nước lạnh cắt da. Chị vẫn xuống. San hô có nghỉ đông đâu.
+0: Người ta hỏi muối nào ngon. Muối nào có người đứng canh mưa thì muối đó ngon.
+0 xuan: Xuân nước còn lạnh mà san hô đẻ. Cả biển lấm tấm như có ai rắc vừng.
+0 ha ~cuoi: Hè muối kết nhanh, sáng gánh nước, chiều gánh muối. Vai chị đi lại hai vòng mà không cần nghỉ.
+0 thu: Mùa này mực vào bờ. Buổi tối chị chong đèn, nó bu lại xem chị có gì vui. Chị có cái vợt.
+0 toi: Xuống nước ban đêm thì khua tay là nước sáng lên. Chị hay bơi một vòng cho nó sáng, rồi mới lên ngủ.
+0 sau_bao ~buon: Bão đánh gãy nửa vườn san hô. Chị trồng lại. Nó gãy một đêm, chị trồng ba năm. Kệ, chị rảnh.
+2: Em cầm nắm muối này. Nghe nó lạo xạo không? Ướt là nó im. Muối cũng biết giận.
 4: Hồi nhỏ chị học lặn từ mẹ của Yến. Bà ấy dạy: xuống sâu bao nhiêu cũng được, miễn nhớ đường lên.
+4: Chị ở một mình ngoài đảo mà không buồn. Buồn thì chị lặn xuống, dưới đó đông lắm.
+6 ~vui: Hồi mới gặp chị tưởng em sợ nước. Giờ thấy em lội tới ngực mà cười. Mai mốt chị dạy em mở mắt dưới biển.
 thich ~cuoi: Ha! Hợp ý chị! Đỡ lấy, chị cho nắm muối!
 ghet: Eo. Chị thà ăn rong.

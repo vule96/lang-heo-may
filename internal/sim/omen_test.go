@@ -27,6 +27,15 @@ func TestOmensCome(t *testing.T) {
 		if seed%2 == 0 {
 			s.Join("cho", "", "Vện", 60)
 		}
+		s.Count["sau:mo_thac"], s.Count["cuoc"] = 10, 1 // he has been down the mine, and has bet on an elder
+		if seed%4 == 0 {                                // some have found most of the old stone
+			for _, i := range []string{"6", "2", "3", "4", "5", "7"} {
+				s.Do("manh", i)
+			}
+		}
+		for i := range 3 {
+			s.Laws = append(s.Laws, &Law{ID: db.CustomL[(seed+i*5)%len(db.CustomL)].ID})
+		}
 		for range days {
 			for i := range s.Tiles { // whatever the storms and the seasons do, there is something in the field
 				if i%5 == 0 && s.Season() < 3 {
@@ -41,6 +50,7 @@ func TestOmensCome(t *testing.T) {
 			begin := func(id string) {
 				o := db.Omen[id]
 				s.Begin(o)
+				play(s, id)
 				if o.Weight > 0 {
 					met[id]++
 					all++

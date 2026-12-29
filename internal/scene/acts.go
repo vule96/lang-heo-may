@@ -50,13 +50,14 @@ func init() {
 				}
 				return "Xem ao cá"
 			}, func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&pond{}) }}},
-		"nha_kinh":  {well},
-		"nha_chai":  {{"ky_luc", 12, say("Xem kỷ lục cá"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&records{}) }}},
-		"mo_thac":   {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_thac") }}},
-		"mo_ho":     {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_ho") }}},
-		"xom_tren":  {well},
-		"lang_giua": {well, board, works("nha_khach", "dinh", "Góp sửa đình"), works("bai_cho", "cho", "Góp dựng chợ"), {"sap_minh", 20, func(g *Game) string { return map[bool]string{true: "Bày hàng ra bán"}[g.W.Market() || g.S.Late()] }, func(g *Game, _ *play) { g.market() }}},
-		"xom_nghe":  {board, works("cau_gay", "cau", "Góp dựng cầu")},
+		"nha_kinh": {well},
+		"nha_chai": {{"ky_luc", 12, say("Xem kỷ lục cá"), func(g *Game, _ *play) { g.Snd.Play("mo"); g.Push(&records{}) }}},
+		"mo_thac":  {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_thac") }}},
+		"mo_ho":    {{"xuong", 14, say("Xuống hầm"), func(g *Game, _ *play) { g.shaft("mo_ho") }}},
+		"xom_tren": {well},
+		"lang_giua": {well, board, {"bia", 16, func(g *Game) string { return map[bool]string{true: "Đọc bia"}[g.S.Count["ghep_bia"] > 0] }, func(g *Game, _ *play) { g.legend() }}, {"bia_lang", 14, func(g *Game) string { return map[bool]string{true: "Đọc bia"}[!g.S.Mounted(1)] }, func(g *Game, _ *play) { g.Snd.Play("bong"); g.Tell(g.pickText("*bia_lang"), nil) }},
+			works("nha_khach", "dinh", "Góp sửa đình"), works("bai_cho", "cho", "Góp dựng chợ"), {"sap_minh", 20, func(g *Game) string { return map[bool]string{true: "Bày hàng ra bán"}[g.W.Market() || g.S.Late()] }, func(g *Game, _ *play) { g.market() }}},
+		"xom_nghe": {board, works("cau_gay", "cau", "Góp dựng cầu")},
 		"ben_thuyen": {works("ra_dao", "ben", "Góp làm bến"), {"ra_dao", 18, func(g *Game) string { return map[bool]string{true: "Ra Đảo Dừa"}[g.S.Stands("ben")] }, func(g *Game, _ *play) { g.ferry("dao_dua", "ben") }}, {"bai_dua", 24, func(g *Game) string {
 			return map[bool]string{true: "Hái một trái dưa cát"}[g.W.Vines() == 2 && g.S.Count["hai_dua"] != g.S.Day+1]
 		}, func(g *Game, _ *play) { g.melon() }}},

@@ -2754,6 +2754,10 @@ def tua_3(p):
 if __name__ == "__main__":
     import time
 
+    import canh_nam  # the stills of the years and of the old stone
+
+    CANH.update(canh_nam.CANH)
+
     os.makedirs("../assets/phim", exist_ok=True)
     from ve_dat import luu_png
 
