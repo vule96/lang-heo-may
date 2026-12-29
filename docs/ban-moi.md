@@ -20,6 +20,6 @@ Bản 1.4.0: từ nay không năm nào giống năm nào. Cài đè lên bản c
 - Có hai con gái hay hai con trai thì hai đứa không còn giống hệt nhau.
 - Sổ "Người làng" và sổ "Chuyện" không còn tràn xuống dưới khung.
 - Chơi bằng chuột: bấm vào chỗ nào của cái giường, cái giếng, bảng tin, con đò, tảng đá, tán cây ăn quả cũng được, không phải nhắm đúng chân nó nữa.
-- Chỉ dùng chuột cũng đóng được mọi bảng: dấu x đỏ ở góc, hoặc bấm ra ngoài. Bấm vào mặt mình thì mở Cài đặt, bấm vào ô tiền thì mở sổ.
+- Chỉ dùng chuột cũng đóng được mọi bảng: dấu x đỏ ở góc, hoặc bấm ra ngoài. Bấm vào mặt mình thì mở Cài đặt, bấm vào ô tiền thì mở sổ. Phím nào ghi trên bảng cũng bấm chuột vào được, kể cả "Esc: bỏ qua" lúc đang kể chuyện.
 
 Ai đang ở bản 1.2.0 thì có thêm mọi thứ của 1.3.0: cả làng, hang động, trong nhà vẽ lại hết; chuyện kể bằng tranh; bản đồ làng mới. Còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.
