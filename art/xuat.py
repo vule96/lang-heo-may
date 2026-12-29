@@ -3,6 +3,7 @@
 import os
 import sys
 import json
+import cv2
 import unicodedata
 from noi_that import *
 import ca  # these add their icons to VAT
@@ -124,6 +125,26 @@ except Exception as e:
 def u_(n, s, sw=None):
     A["u/" + n] = spr(s, dict(PAL, **(sw or {})))
 
+
+def bieu_tuong(q, h):
+    """A thing of the village as small as a square of the calendar, with a rim of its own."""
+    ys, xs = np.nonzero(q[..., 3])
+    q = q[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1].astype(np.float32)
+    k = h / max(q.shape[:2])
+    al = q[..., 3] / 255
+    size = (round(q.shape[1] * k), round(q.shape[0] * k))
+    c, al = cv2.resize(q[..., :3] * al[..., None], size, interpolation=cv2.INTER_AREA), cv2.resize(al, size, interpolation=cv2.INTER_AREA)
+    c = c / np.maximum(al, 1e-3)[..., None]
+    c = np.clip(c + (c - cv2.GaussianBlur(c, (0, 0), 1)) * 0.8, 0, 255)
+    z = np.pad(al > 0.4, 1)
+    o = np.zeros((*z.shape, 4), np.uint8)
+    o[1:-1, 1:-1, :3], o[..., 3] = c, z * 255
+    o[(cv2.dilate(z.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3))) > 0) & ~z] = (*C("#3c2838"), 255)
+    return o
+
+
+for n_, h_ in (("den_sao", 24), ("nguoi_tuyet", 25), ("lua_trai0", 25), ("trong_cai", 22), ("thuyen_do", 26)):
+    A["u/i_" + n_] = bieu_tuong(A.get("v/" + n_, A.get(f"v/{n_}.0")), h_)
 
 MAY_ = """
 ......####......

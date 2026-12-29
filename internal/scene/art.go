@@ -25,9 +25,10 @@ type Art struct {
 	me     *gfx.Image
 	Lang   [4]*gfx.Image
 	small  *gfx.Image
-	Places map[string][2]int    // labels of the painted village map
-	Films  map[string][3]int    // the painted stills of the scenes (film.go)
-	Soil   [2][3][16]gfx.Sprite // dry or wet, one of three, by which of its neighbours are tilled
+	Places map[string][2]int     // labels of the painted village map
+	Lands  map[string][3]float64 // where every map lies on it: left, top, pixels for a tile
+	Films  map[string][3]int     // the painted stills of the scenes (film.go)
+	Soil   [2][3][16]gfx.Sprite  // dry or wet, one of three, by which of its neighbours are tilled
 	fw, fh int
 	cols   int
 	nets   *gfx.Image // what the villagers feel, to be laid over their faces
@@ -63,7 +64,11 @@ func LoadArt(f fs.FS) (*Art, error) {
 		DA        []uint32
 		Ngoi      []int
 	}
-	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places, "net": &a.net, "phim/phim": &a.Films} {
+	var lang struct {
+		Ten  map[string][2]int
+		Vung map[string][3]float64
+	}
+	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &lang, "net": &a.net, "phim/phim": &a.Films} {
 		b, err := fs.ReadFile(f, "assets/"+n+".json")
 		if err == nil {
 			err = json.Unmarshal(b, v)
@@ -72,6 +77,7 @@ func LoadArt(f fs.FS) (*Art, error) {
 			return nil, fmt.Errorf("%s: %w", n, err)
 		}
 	}
+	a.Places, a.Lands = lang.Ten, lang.Vung
 	for n, r := range at {
 		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
 	}

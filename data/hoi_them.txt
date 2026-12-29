@@ -30,7 +30,7 @@ loi lon: Trước giờ chỉ thấy đèn bên này, giờ mới biết đèn n
 loi gia: Hồi trẻ tôi có quen một người bên này sông. Nước to quá, thôi nhau. … Kia kìa, ông ấy ngồi kia kìa.
 loi gia: Có cầu rồi thì già cũng đi chơi xa được. Xa có hai trăm bước, mà là xa.
 
-@hoi_dinh | moi_xong:dinh | Lễ mở cửa đình | v/trong_cai | lang_giua | 780 384 | 1600-2100 | cu_xam | hat | doi
+@hoi_dinh | moi_xong:dinh | Lễ mở cửa đình | u/i_trong_cai | lang_giua | 780 384 | 1600-2100 | cu_xam | hat | doi
 dung vong 3.4 11.5
 cho cu_xam 0,-1.6 xuong
 cho ong_thuan -2.4,-1.6 xuong
@@ -64,7 +64,7 @@ loi tre: Trong đình nói “A” là nó nói lại “A”! Em nói “cho em
 loi lon: Sửa đình xong thấy người đông hẳn ra. Chắc tại trước giờ ai cũng sợ ngói rơi.
 loi gia: Đám cưới tôi ở đình này. Cái cột kia tôi có vịn. Nó còn nhớ tay tôi.
 
-@hoi_ben | moi_xong:ben | Hội mở bến | v/thuyen_do | ben_thuyen | 592 420 | 1000-1600 | ong_dang | thuyen |
+@hoi_ben | moi_xong:ben | Hội mở bến | u/i_thuyen_do | ben_thuyen | 592 420 | 1000-1600 | ong_dang | thuyen |
 dung bo 404 3
 cho ong_dang 0,.6 xuong
 cho ong_chai -2,1 xuong
@@ -210,7 +210,7 @@ loi tre: Cho em ôm một con! Con còn lại thằng kia ôm! Đủ luôn!
 loi lon: Tới dự đầy tháng bê mà cũng phải mặc áo đẹp. Bà Sữa đứng ngoài cổng bà xét.
 loi gia: Ngày trước nhà nào có bê sinh đôi là cả xóm sang xin vía. Tôi sang xin đây.
 
-@hoi_cho | moi_xong:cho | Hội mở chợ | v/trong_cai | lang_giua | 1025 676 | 900-1500 | ba_dong | do | bo=gia
+@hoi_cho | moi_xong:cho | Hội mở chợ | u/i_trong_cai | lang_giua | 1025 676 | 900-1500 | ba_dong | do | bo=gia
 dung vong 4.4 13
 cho ba_dong 0,-1 xuong
 cho ong_thuan -2,-1 xuong

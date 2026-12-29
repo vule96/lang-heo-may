@@ -172,31 +172,34 @@ func (c *calendar) Draw(g *Game) {
 	p.Board(272, 16, 360, 336)
 	p.Fill(281, 25, 342, 288, gfx.RGB(0x5a352c))
 	p.Draw(g.A.Lang[se].Whole(), 282, 26)
-	for i, n := range c.names {
-		x, y := g.A.Places[n][0], g.A.Places[n][1]
-		w := g.A.F.Width(n) + 8
-		sel := n == c.place
-		tx := min(max(2, x-w/2), 340-w-2)
-		ty := y + 9
-		if n == "Rừng" || n == "Đồi chè" || n == "Hồ Gương" {
-			ty = y - 2
-		}
-		e, f := gfx.RGB(0x1f5a3c), fill
-		if sel {
-			e, f = gfx.RGB(0x8a4a1c), gfx.RGB(0xffe07a)
-		}
-		tx, ty = tx+282, ty+26
-		p.Fill(tx+1, ty, w-2, 15, e)
-		p.Fill(tx, ty+1, w, 13, e)
-		p.Fill(tx+1, ty+1, w-2, 13, f)
-		p.Flat(n, tx+4, ty+5, ink, gfx.Left)
-		c.hits.add(tx-6, y+26-16, w+12, 42, 100+i)
-	}
 	mx, my := c.me(g)
-	p.Draw(g.A.Big("mat_nd", g.A.S("u/mat_nd")), mx-14, my-38+g.T/16%2)
-	for i := range 4 {
-		p.Fill(mx-3+i, my-13+i+g.T/16%2, 7-2*i, 1, dark)
+	for k := range 2 * len(c.names) { // the chosen name last, so that it lies on top
+		i := k % len(c.names)
+		n := c.names[i]
+		if sel := n == c.place; sel != (k >= len(c.names)) {
+			continue
+		}
+		x, y := g.A.Places[n][0]+282, g.A.Places[n][1]+26
+		w := g.A.F.Width(n)
+		tx, ty := min(max(284, x-w/2), 620-w), y+1
+		if n == c.place {
+			p.Fill(tx-4, ty-4, w+8, 14, gfx.RGB(0x8a4a1c))
+			p.Fill(tx-5, ty-3, w+10, 12, gfx.RGB(0x8a4a1c))
+			p.Fill(tx-4, ty-3, w+8, 12, gfx.RGB(0xffe07a))
+			p.Flat(n, tx, ty, ink, gfx.Left)
+		} else {
+			p.Text(g.A.F, n, tx, ty, gfx.Style{Col: gfx.RGB(0xfff8e4), Outline: gfx.RGB(0x3c2838)})
+		}
+		c.hits.add(tx-4, y-14, w+8, 28, 100+i)
 	}
+	hop := g.T / 16 % 2
+	for i := range 5 { // a head on a pin
+		p.Fill(mx-4+i, my-5+i+hop, 9-2*i, 1, dark)
+	}
+	p.Oval(mx, my-14+hop, 11, 11, dark, 255)
+	p.Oval(mx, my-14+hop, 10, 10, gfx.RGB(0xffe07a), 255)
+	q := g.A.S("u/mat_nd")
+	p.Draw(q, mx-q.W/2, my-14-q.H/2+hop)
 	p.BigLeaf(452, 4, "Làng "+"Heo May")
 	if ic := placeIcon[c.place]; ic != "" {
 		p.Draw(g.A.S("u/"+ic), 284, 323)
@@ -234,35 +237,32 @@ func (c *calendar) event(g *Game, q day, n, y int) int {
 	return y + 18
 }
 
-// me is where the little head stands on the painted map.
+// me is where the little head stands on the painted map: where he walks, or at the door of the house he is in.
 func (c *calendar) me(g *Game) (int, int) {
-	at := func(n string) (int, int) { q := g.A.Places[n]; return q[0] + 282, q[1] + 26 }
-	m := g.W.Me.Map
-	for n, id := range placeOf {
-		if id == m && n != "Suối nóng" && n != "Hồ Gương" {
-			return at(n)
+	at := func(m string, x, y float64) (int, int) {
+		l := g.A.Lands[m]
+		return 282 + int(l[0]+x/16*l[2]), 26 + int(l[1]+y/16*l[2])
+	}
+	b := g.W.Me
+	in := b.Map
+	switch {
+	case in == world.Cave:
+		in = g.W.Floor.Mine
+	case strings.HasPrefix(in, "nha_minh"):
+		in = "nha_minh"
+	}
+	if g.A.Lands[in][2] > 0 {
+		return at(in, b.X, b.Y)
+	}
+	for m := range g.A.Lands {
+		for _, d := range g.W.Maps[m].Doors {
+			if d.To == in && !d.Edge {
+				return at(m, float64(d.X+d.W/2), float64(d.Y+d.H))
+			}
 		}
 	}
-	switch m {
-	case "xom_nghe":
-		return at("Lò rèn")
-	case "xom_tren", "nha_ong", "lo_gom", "nha_roi", "nha_mo":
-		return at("Xưởng mộc")
-	case "nui", "mo_ho":
-		return at("Mỏ Thác")
-	case "nha_chai", "nha_luoi":
-		return at("Bến thuyền")
-	case "nha_che":
-		return at("Đồi chè")
-	case "nha_rung", "nha_ti_hon":
-		return at("Rừng")
-	case "vuon_qua", "nha_canh":
-		return at("Trại bò")
-	}
-	if len(m) >= 8 && m[:8] == "nha_minh" || strings.HasPrefix(m, "chuong") {
-		return at("Nông trại")
-	}
-	return at("Đình làng")
+	q := g.A.Places["Đình làng"]
+	return 282 + q[0], 26 + q[1]
 }
 
 // ---------------------------------------------------------------- the book of people

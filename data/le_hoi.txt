@@ -444,7 +444,7 @@ loi lon: Góp một quả bí, ăn lại được cả mâm. Lời quá còn gì
 loi gia: Năm lụt, cả làng cũng nấu chung một nồi thế này. Toàn rau. Mà không ai bỏ ai.
 loi gia: Ăn miếng này là biết đất năm nay tốt.
 
-@trung_thu | thu 15 | Rằm trông trăng | v/den_sao | lang_giua | 780 384 | 1700-2230 | thay_nghien | do | doi
+@trung_thu | thu 15 | Rằm trông trăng | u/i_den_sao | lang_giua | 780 384 | 1700-2230 | thay_nghien | do | doi
 dung vong 4 11.5
 cho thay_nghien 0,-1.8 xuong
 bay mam_co -3,-1.6
@@ -554,7 +554,7 @@ loi lon: Thua ba vòng liền. Mà cười đau cả bụng, cũng đáng tiền
 loi gia: Con Lụi của ông Lành năm cuối cùng về nhất. Ông ấy khóc, cả làng cũng khóc theo.
 loi gia: Ngồi đây vừa thấy ngựa vừa thấy nắng. Còn đòi gì nữa.
 
-@nem_tuyet | dong 5 | Ném tuyết | v/nguoi_tuyet | lang_giua | 780 384 | 900-1500 | canh | tuyet |
+@nem_tuyet | dong 5 | Ném tuyết | u/i_nguoi_tuyet | lang_giua | 780 384 | 900-1500 | canh | tuyet |
 dung vong 5.4 12
 cho canh 0,-2.4 xuong
 bay thanh_tuyet -3,-.6
@@ -664,7 +664,7 @@ loi lon: Con chó nhà tôi nhìn cái đĩa, nhìn tôi, rồi đi về. Nó th
 loi gia: Con vàng nhà tôi già rồi, nằm trên chân tôi xem. Chân tôi ấm, nó cũng ấm.
 loi gia: Chó nó không cần giải. Nó cần mình khen.
 
-@lua_trai | dong 24 | Đêm lửa trại | v/lua_trai0 | lang_giua | 780 384 | 1700-2230 | bac_rung | qua | doi
+@lua_trai | dong 24 | Đêm lửa trại | u/i_lua_trai0 | lang_giua | 780 384 | 1700-2230 | bac_rung | qua | doi
 dung vong 3.6 11
 cho bac_rung 1.6,-2.2 xuong
 bay lua_trai 0,.4
