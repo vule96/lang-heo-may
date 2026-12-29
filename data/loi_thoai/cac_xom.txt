@@ -13,11 +13,17 @@ gap ~gian: HẢ? NÓI TO LÊN! Cháu ông Lành à? Tốt! Cuốc cùn thì tìm
 0 dong ~cuoi: Ai lạnh cứ vô lò mà đứng! Chú thu phí bằng chuyện cười!
 t5: Thứ Năm nghỉ lò. Chú lên mỏ coi thằng Đá có đào được gì ngon không.
 0 c3: Muốn máy đặt trong chuồng thì đem quặng tới! Máy của chú chạy êm như ru! … Chắc vậy! Chú có nghe đâu!
+0 xuan ~cuoi: Đầu năm chú gõ búa khai lò, chín tiếng! Cả làng tưởng pháo! Khỏi tốn tiền mua!
+0 thu: Mùa gặt! Liềm cả làng đem tới mài! Chú mài tới cái thứ bốn mươi thì soi gương được luôn! Thấy xấu quá, mài tiếp!
+0 toi ~vui: Tối tắt lò, nó còn đỏ lom đom. Chú ngồi coi nó tắt. Cô Hồng nói chú nhìn nó còn lâu hơn nhìn cô.
+2: Cháu nghe chú nói gì nãy giờ không? … Không hả? Tốt! Chú cũng không nghe!
 sap_meo: Con {me} leo vô thùng giẻ nằm, chú gõ búa cỡ nào nó cũng không ra! Sắp đẻ rồi đó!
 lua_meo ~cuoi: Con {me} ĐẺ RỒI! … Suỵt. Nói nhỏ thôi, tụi nó đang ngủ. Cháu lấy một đứa về không?
 3: Con Nhiên khó tính y như chú. Được cái tay nghề nó hơn chú rồi. Suỵt, nó nghe thấy là nó lên mặt.
+4 ~vui: Cây đinh đầu tiên con Nhiên rèn hồi sáu tuổi, cong như con giun. Chú đóng nó lên cửa. Mười mấy năm nay cái cửa đó chưa sút lần nào.
 6 ~buon: Cái cuốc ông Lành dùng là món đầu tiên chú tự rèn một mình. Nhìn cháu vác nó đi ngang, chú thấy… bụi bay vô mắt.
 8: Dạo này bữa cơm nào thiếu người là chú lại hỏi "thằng {ten} đâu". Cô Hồng cười chú hoài.
+nam2: NĂM NGOÁI CHÁU VÁC CUỐC MÀ CÁN NÓ VÁC CHÁU! NĂM NAY NGÓ ĐƯỢC RỒI ĐÓ!
 thich ~cuoi: HÀNG NGON! Cháu kiếm đâu ra? Nói nhỏ thôi không thằng Đá nó giành!
 ghet ~gian: Cái gì đây? Chú là thợ rèn, có phải con bướm đâu mà cho cái này?
 
@@ -60,9 +66,16 @@ t2: Thứ Hai trại nghỉ. Cho đàn gà nó đỡ phải nghe cô nói một 
 0 c3 co_ga: Con nào ngồi ổ thì gà con theo dòng con ấy. Nhà cô con nào cháu con nào, cô thuộc hơn ngày giỗ.
 0 gui_ga: Con cháu để lại cho cô, sáng nào cũng đứng riêng một góc ngó ra cổng. Cháu ghé vuốt nó một cái đi.
 0 gui_vit ~cuoi: Vịt cháu gửi, cô thả chung trên ao Xóm Trên rồi. Lúc xuống ao nó đi sau cùng, lúc về ăn nó đi đầu.
+0 trua: Trưa cô nằm với đàn gà một lúc. Có con chui vào nách cô ngủ. Cô nằm im tới chiều, tê hết cả tay.
+0 xuan ~cuoi: Gà con nở ngày nào cũng có đứa mới! Cô đặt tên không kịp, đặt tạm: Một, Hai, Ba… tới Bốn Mươi Hai rồi!
+0 thu: Thóc rụng ngoài đồng, cô thả đàn vịt ra nhặt. Con nào về cũng lệch người. Diều nó no lệch một bên.
+0 toi: Tối đếm gà, đủ thì cô mới ngủ. Thiếu một con thì cả nhà cầm đèn đi. Có hôm nó nằm ngay trong mũ chú Cồ.
+2: Cháu bế nó thế này này. Một tay đỡ bụng, một tay che mắt. Người lúc sợ mà được bế thế thì cũng nín thôi.
 3: Hai đứa sinh đôi nhà cô, con Nhép nói cả ngày, thằng Ri cả ngày không nói. Cộng lại chia đôi là vừa.
+4: Con Bông mười một tuổi rồi. Nó không đẻ nữa. Cô vẫn để ổ cho nó, sáng nào cũng lén bỏ vào một quả. Nó đi ra, mặt vênh lắm.
 6: Chú Cồ trông dữ thế thôi, chứ gà ốm là chú ấy bỏ cơm. Cô phải dỗ cả hai.
 8: Lúc nào ốm thì nhắn cô một tiếng, cô hầm cháo mang sang. Không phải gà nhà cô đâu, cô mua gà nhà khác.
+nam2: Năm ngoái cháu hỏi cô gà ăn gì. Năm nay cháu chỉ lại cô con nào biếng ăn. Cô mừng như có đứa đi học về khoe điểm.
 thich ~cuoi: Cái này cả nhà cô đều mê! Cả con Bông cũng mê!
 ghet: Ôi, đừng để gần chuồng, gà mổ phải thì khổ. Cháu cất đi giùm cô.
 
@@ -99,9 +112,17 @@ gap: Anh mới tới thì phải xếp hàng sau em! Em là Nhép, chị của R
 0 dong: Em đắp người tuyết to hơn anh luôn. Của Ri bé tí, như cục xôi.
 0 mua: Mưa thì em dạy gà con học chữ. Có một con biết chữ "chíp" rồi.
 0 c3 co_ga ~cuoi: Gà nhà anh có con nào biết chữ chưa? Mang qua em dạy, em lấy rẻ.
+0 trua ~gian: Trưa rồi mà Ri còn ngồi nghe cái gì đó! Hỏi nghe gì, nó nói nghe trưa!
+0 xuan ~cuoi: Tết em được mười hai cái lì xì! Ri được mười ba! Tại người ta tưởng nó khóc, người ta đưa thêm!
+0 thu: Em chỉ huy cả lớp quét lá. Em đứng trên ghế, em chỉ. Chỉ mệt lắm chớ bộ.
+0 toi ~ngai: Tối em kiểm tra gầm giường cho Ri. Không có gì. … Em kiểm tra luôn gầm giường em. Cho công bằng.
+0 cn: Chủ nhật em họp hội kín. Hôm nay bàn chuyện con Bông hay đi ra ngoài lúc đang họp.
+2: Anh đi đâu đó? Có xin phép chưa? Em ghi vô sổ rồi. Trang của anh gần hết giấy.
 3 ~cuoi: Cô Thư khen em viết đẹp nhất lớp. Tại em mượn bút của chị Bình.
+4: Có bữa em mệt, em không nói gì. Cả nhà tưởng em bệnh. Bố chạy đi kêu bác sĩ. Từ đó em không dám im nữa.
 6: Ri nó sợ bóng tối. Nên tối em cũng để đèn. Không phải em sợ đâu nha.
 8 ~cuoi: Anh {ten} được vô hội kín của em rồi đó. Có em, Ri, con Bông, giờ thêm anh.
+nam2 ~cuoi: Năm ngoái em ra trước Ri bảy phút. Năm nay vẫn bảy phút! Nó đuổi hoài không kịp!
 thich ~cuoi: Á á á! Của em! Của em hết! Ri được liếm một miếng!
 ghet ~gian: Cái này là đồ người lớn! Em mách mẹ!
 
@@ -115,9 +136,17 @@ gap ~ngac: … … Chị Nhép ơi… có người lạ…
 0 dong: Em đắp người tuyết nhỏ thôi, để nó đỡ bị chị Nhép bắt làm việc.
 0: Anh có hay bị chị mình sai đi lấy nước không ạ?
 0 c3 co_ga: Em nhặt được cái lông gà trắng. Nếu của nhà anh thì… em trả lại ạ.
+0 trua: Trưa cả nhà ngủ. Em ngồi nghe nhà ngủ. Bố ngáy, mẹ thở, chị Nhép nói mớ. Em thích lắm.
+0 xuan ~vui: Gà con nở, em ngồi cạnh. Nó tưởng em là mẹ. Em đi đâu nó đi đó. Lần đầu em có người đi theo sau.
+0 thu: Em nhặt lá, xếp theo từ to tới nhỏ. Anh muốn coi không? Coi thôi, đừng thở mạnh.
+0 toi ~ngai: Dạ… tối em không sợ nữa đâu. Em sợ ít thôi. Bằng cái này nè.
+0 cn: Chủ nhật bố dạy em gáy cho to. Em gáy rồi. Con Sấm nhìn bố, nó lắc đầu.
+2: Anh nói nhỏ, em nghe rõ hơn. Mấy người nói to, em nghe thấy tiếng thôi.
 3: Em kể anh nghe, hôm qua em gáy được giống gà. Có con gà trả lời em luôn.
+4: Hôm nọ chị Nhép ngã, chị không khóc. Tối chị mới khóc, khẽ lắm. Em đưa chị con gà bông của em. Em nói là tự nó đi qua.
 6 ~cuoi: Hôm nay em tự đi học một mình. Chị Nhép đi sau có hai bước thôi.
 8: Anh {ten} ơi, lớn lên em muốn làm ruộng giống anh. Ruộng nó im lặng, em thích.
+nam2 ~vui: Năm ngoái gặp anh em trốn sau lưng chị Nhép. Năm nay em đứng cạnh. Mai mốt chắc em đứng trước được.
 thich ~cuoi: Cho em ạ? Cả cái luôn ạ? Em… em cảm ơn anh!
 ghet ~buon: Dạ… em ăn được ạ… Dạ không, em không ăn được đâu ạ.
 
@@ -144,9 +173,13 @@ lua_ngua: Con {me} đẻ rồi. Con ngựa con đứng được rồi… chân d
 0 gui_bo: Con bò cháu để lại… nó ăn được, ngủ được. Cháu đi ngang thì vuốt nó một cái. Nó nhớ tay.
 0 gui_trau: Con trâu của cháu với con trâu nhà ông… đứng cạnh nhau cả buổi. Chẳng nói gì. Như ông với cháu.
 0 gui_cuu: Cừu cháu gửi… tối nào cũng chen vào giữa. Chỗ đó ấm nhất. Khôn thế.
+0 trua: Trưa nắng… ông với đàn bò đứng dưới một bóng cây. Chật. Mà không con nào… chịu đi.
+0 toi: Tối ông đi một vòng chuồng, sờ mũi từng con. Mũi ướt là khỏe. Ông sờ mũi ông. Cũng… ướt.
+2: Cháu nói xong rồi à. Ông… mới nghe tới khúc giữa.
 3: Con bò già nhất tên Vàng. Hai mươi mốt tuổi. Hết sữa rồi. Thì nó nghỉ hưu… có sao đâu.
 6: Ông nói chậm, nhiều người nghe chưa hết câu đã đi mất. Cháu thì chịu đứng nghe. Được lắm.
 8 ~cuoi: Thằng Bê… nó coi cháu như anh ruột. Ông cũng… ừ. Coi vậy.
+nam2 ~vui: Năm ngoái ông định nói với cháu một câu. Tới giờ ông nghĩ xong rồi: … cháu làm được đấy.
 thich ~cuoi: Ừ… Tốt. Cái này… tốt thật.
 ghet: Cái này… bò nó chê. Ông… cũng chê.
 
@@ -228,10 +261,18 @@ gap ~cuoi: Cháu ông Lành! Ông cháu với bác uống hết ba vò rượu s
 0 mua: Mưa rửa lá cho bác. Khỏi tốn công.
 0 ha: Xoài rụng bịch một cái là cả xóm nghe. Đứa nào chạy tới trước thì được.
 0 dong: Cành khô thế chứ nó đang tính xem xuân này ra bao nhiêu hoa.
+0 trua ~vui: Trưa bác nằm võng dưới giàn, quả lủng lẳng trên mặt. Hôm nào nó rụng trúng mồm là hôm đó bác may.
+0 xuan ~cuoi: Hoa mận trắng cả góc vườn! Bác đứng giữa, bảo cô Sim: em nhìn xem, tuyết đấy! Cô ấy bảo: quét đi!
+0 thu: Hái quả thì hái từ dưới lên. Quả trên ngọn để cho chim. Mình không để nó cũng ăn, nhưng để thì nó biết ơn.
+0 toi: Tối bác đi vòng vườn, vỗ từng gốc. Ngủ ngon nhé. Cô Sim tưởng bác nói với cô ấy.
+2: Cháu bấm thử vỏ quả này xem. Mềm thế là mai ăn được. Mềm hơn chút nữa là bác có rượu.
 t7: Thứ Bảy nghỉ bán. Bác thử rượu. Thử thôi. Thử hơi nhiều.
 3: Thằng Bưởi vác một lúc sáu gốc cây giống. Nó ăn cũng sáu bát. Huề vốn.
+4 ~vui: Bác không con. Bác có một trăm mười hai gốc cây với một thằng Bưởi. Cây thì đứng yên một chỗ, đi đâu về cũng thấy. Thằng Bưởi thì phải đi tìm.
 6: Vò rượu cuối cùng ông Lành với bác chôn, bác chưa đào lên. Đợi cháu có chuyện vui đã.
+6 ~cuoi: Hồi trẻ ông Lành thách bác trèo lên ngọn nhãn hái quả cao nhất. Bác trèo tới nơi, ông ấy ở dưới dỡ mất cái thang. Bác ngồi trên đó tới chiều.
 8: Bác không có nghề gì ngoài chờ. Chờ hoa, chờ quả, chờ rượu. Chờ được người như cháu về cũng đáng.
+nam2: Năm ngoái cháu trồng cây non bé tí. Năm nay nó cao hơn cháu rồi. Cháu đừng buồn, cây nào cũng thế, nó không cố ý.
 thich ~cuoi: Ha, cái này mà đem ủ thì… mà không ủ cũng ngon!
 ghet: Thứ này rơi vào vò là hỏng cả mẻ. Thôi, cảm ơn cháu.
 
@@ -245,9 +286,17 @@ gap: Cô là Sim. Cháu há miệng ra. … Dưa cải cô muối đấy, vừa 
 0 dong ~cuoi: Giữa mùa đông mở hũ mứt mùa hè ra ăn, thấy mình giàu ghê.
 0 mua: Trời mưa cô ngồi rửa hũ. Bốn mươi hai cái, cái nào cũng có tên.
 0 c3 ~cuoi: Sữa dê nóng thả miếng mứt gừng vào. Uống xong là quên mình đang giận ai.
+0 sang: Sáng cô đếm hũ trước khi đun nước. Đủ. Cô đếm lại vì hôm nào đủ ngay từ lần đầu thì cô không tin.
+0 ha ~cuoi: Quả chín không đợi ai! Cô với chú… với bác Nho thay nhau ngủ, mỗi người hai tiếng! Đông thì ngủ bù!
+0 toi: Tối nồi mứt sôi lăn tăn, cô ngồi khuấy, bác Nho ngồi hát. Dở lắm. Mà thiếu tiếng ấy thì mứt nó không đông.
+0 t2: Thứ Hai cô chia dưa vào hũ nhỏ. Bốn mươi mốt lát một hũ. Có người hỏi sao không bốn mươi. Vì bốn mươi thì nó thiếu một.
+2: Cháu nếm cái này. … Nhăn mặt bên trái là chua vừa. Nhăn cả hai bên thì cô phải làm lại.
 3: Cô với bác Nho cãi nhau bằng món ăn. Giận thì cô muối cà thật mặn. Ăn xong là biết tội.
+4 ~vui: Cô với bác Nho không có con. Thằng Bưởi là cháu bác ấy, bốn tuổi thì sang ở. Hôm sang, nó tự khiêng cái giường của nó.
+4: Hũ dưa đầu tiên cô muối hồi mới cưới khú hết. Bác Nho ăn hết sạch, khen ngon. Đau bụng ba ngày. Cô lấy đúng người rồi.
 6: Thằng Bưởi khỏe vậy mà hiền, ai nhờ gì cũng làm. Cháu trả công nó thì trả bằng đồ ăn nhé.
 8 ~cuoi: Kệ nhà cô có một ngăn ghi tên cháu. Bao giờ có vợ thì sang mà bê.
+nam2: Năm ngoái cô ghi trên kệ: ngăn thứ bảy, của cháu nhà ông Lành. Năm nay cô viết lại, ghi mỗi cái tên. Khỏi cần nói của ai.
 thich ~cuoi: Cái này làm mứt được! Muối được! Ngâm được! Cô yêu cháu quá!
 ghet: Cái này thì muối cũng không cứu nổi.
 
@@ -260,9 +309,18 @@ gap ~cuoi: Em chào anh! Em là Bưởi! Năm giờ chiều em qua lấy hàng t
 0 ha ~cuoi: Vác dưa hấu là vui nhất. Vác tới đâu người ta mời tới đó.
 0 dong: Đông ít hàng, tay em nó ngứa. Em vác thằng Bê đi học cho đỡ ngứa.
 0 c3 co_trau ~cuoi: Trâu nhà anh kéo xe khỏe không? Bữa nào cho em kéo thi với nó nha!
+0 trua ~cuoi: Trưa em ăn xong là em khiêng cái bàn ăn đi rửa luôn. Rửa cả bàn cho lẹ!
+0 xuan: Xuân em vác cành đào cho cả làng. Vác riết hoa nó tưởng em là gốc, đậu luôn trên vai em một con chim.
+0 thu ~vui: Thu gặt vui nhất! Em vác lúa, vác luôn mấy đứa nhỏ ngồi trên lúa! Tụi nó nói em là cái xe!
+0 toi: Tối em nằm nghe lưng nó kêu rắc rắc. Cô Sim nói nó đang lớn. Em nói cô Sim vậy bao giờ nó mới thôi.
+0 cn ~ngai: Chủ nhật em không có gì để vác. Em ra đồng vác thử hòn đá. Để xuống chỗ khác. Rồi thấy chỗ cũ đẹp hơn, em vác về.
+2: Bàn tay em to quá, bắt tay ai người ta cũng nhăn. Anh thì không. Anh nhăn trong bụng hả?
 3: Em không thông minh như anh Thiện. Nhưng cái gì kẹt mà em nhấc lên là hết kẹt.
+4 ~vui: Có lần xe bò sập hố, năm người đẩy không lên. Em nhấc. Ông Nghé nói cảm ơn con bò. Em nói dạ không có chi.
 6 ~ngai: Hồi anh chưa về, em có lỡ tay làm sút cái cửa nhà anh. Em lắp lại rồi. Anh thấy nó hơi lỏng không?
+6: Em dốt chữ. Cô Thư kèm em tối thứ Tư. Em viết được tên em rồi, mà cây bút gãy mười một cây.
 8 ~cuoi: Anh cần dời nhà thì nói em. Em nói thật đó. Dời cả cái nhà.
+nam2 ~cuoi: Năm ngoái em vác một lần sáu bao. Năm nay bảy! Sang năm chắc phải kiếm bao to hơn!
 thich ~cuoi: Cho em hết hả? Anh có chắc không? Em ăn là hết thiệt đó!
 ghet ~buon: Bụng em cái gì cũng nhận. Riêng cái này nó không nhận anh ơi.
 
@@ -280,11 +338,18 @@ gap: Chào cháu. Chú là Xoan. Mái nhà ông Lành chú lợp năm kia, lệc
 t4: Thứ Tư chú vào rừng chọn gỗ. Gõ vào thân cây, nó trả lời thì mới chặt.
 0 c3: Nới chuồng gà, chuồng bò, dựng chuồng ngựa, chú nhận cả. Ngựa hay đá cửa, chú đóng bản lề ba lớp.
 0 c3 co_cho: Hôm nào cháu dắt chó sang chơi với con Mực đi. Nó buồn, nó gặm hết cái chân ghế thứ ba rồi.
+0 trua: Trưa chú ngồi gọt cái tăm. Tăm nào cũng thẳng. Cô Lim bảo tăm mà cũng đo.
+0 xuan: Mùa xuân gỗ nó uống nước, đừng chặt. Để nó uống cho đã. Mình khát còn bực, huống chi cái cây.
+0 ha: Nắng làm ván cong. Chú trở ván ngày bốn lần, như trở người ốm.
+0 toi: Tối chú đi ngang nhà người ta, nhìn mái. Nhà nào chú lợp là chú biết trong đó ngủ có yên không.
+2: Cái ghế kêu là tại cái mộng, cái nhà kêu là tại cái móng. Người mà kêu… thì cho người ta ngồi xuống đã.
 sap_cho: Con {me} tha hết dăm bào vô một góc làm ổ. Chú đo thử rồi. Vừa khít một bầy.
 lua_cho ~cuoi: Con {me} đẻ trong thùng dăm bào, đứa nào đứa nấy êm ru. Cháu chọn một đứa đi, chú đóng sẵn cái hộp bồng về.
 3: Thằng Kiên theo chú học nghề bảy năm. Nó bào ván thì thẳng, nói chuyện thì cong.
+4 ~vui: Chú đóng cho cô Lim cái tủ, có ngăn kéo bí mật. Cô ấy tìm ra ngay hôm đầu. Mười năm sau cô ấy mới nói. Trong đó cô ấy để lại cho chú một mẩu giấy.
 6: Cái nôi chú đóng hồi thằng Gụ mới đẻ vẫn còn tốt. Ai cần thì chú cho mượn. Chú nói vậy thôi.
 8 ~cuoi: Cái mái lệch nửa phân ấy, hôm nọ chú trèo lên sửa rồi. Giờ chú mới ngủ ngon.
+nam2: Năm ngoái chú bán cho cháu tấm ván, cháu vác ngang. Va hết ba nhà. Năm nay vác dọc. Tốt.
 thich ~cuoi: Tốt. Rất tốt. Chú khen hai lần là thật lòng đấy.
 ghet: Không có thớ, không có vân. Chú không hợp với thứ này.
 
@@ -319,10 +384,18 @@ gap: À… chào cậu. Tôi là Kiên. Thợ mộc. … Hết rồi.
 0 mua: Mưa thì tôi đóng ghế. Được mười hai cái rồi, chưa biết cho ai ngồi.
 0 dong: Cậu có lạnh không? Dăm bào đốt lên ấm lắm.
 0 c2: Tôi… hôm nào cậu dựng nhà, tôi xuống làm. Cậu cứ ngủ, tôi gõ nhẹ thôi.
+0 sang: Sáng gỗ còn lạnh. Tôi để tay lên một lúc cho nó ấm rồi mới bào.
+0 xuan: Xuân gỗ tươi, bào ra nước. … Nó khóc thì phải. Tôi để nó nghỉ một hôm.
+0 thu ~ngai: Thu… đồi chè ít khách. Tôi có lên. Uống ba chén. Không nói gì. Vui.
+0 toi: Tối tôi đẽo con thú nhỏ. Đẽo xong thì cho thằng Gụ. Nó bày thành một hàng, bảo tụi nó đang họp.
+0 cn: Chủ nhật tôi đi xem cửa nhà người ta. Cái nào kêu thì tôi sửa. Người ta tưởng nó tự hết.
+2: Cái cán cuốc của cậu hơi nứt. Tối tôi quấn dây cho. … Cậu cứ để ngoài hiên.
 t4: Hôm nay theo chú Xoan vào rừng. Tôi vác cây, chú nói chuyện với cây.
 3 ~ngai: Tôi đóng cho Sương cái nong phơi chè. Cô ấy cảm ơn ba lần. Tôi đếm.
+4: Chú Xoan nói tôi nên nói nhiều hơn. Tôi có tập. Tập với cái tủ. Nó nghe hết.
 6: Cậu nói chuyện dễ thật đấy. Chỉ tôi với. … Thôi, để hôm khác.
 8: Tôi không khéo nói. Nhưng cần người khiêng, cần người sửa, cậu cứ gọi tôi đầu tiên.
+nam2 ~vui: Năm ngoái tôi với cậu nói chuyện được… chắc cũng nhiều. Với tôi vậy là nhiều.
 thich ~cuoi: Cái này… tốt quá. Cảm ơn cậu. Thật đấy.
 ghet: Cái này… tôi không biết để làm gì cả. Cậu cầm về đi.
 
@@ -337,9 +410,17 @@ gap ~ngac: Anh là người ở nhà ma hả? Cả lớp em nói nhà ông Lành
 0 c2 ~ngac: Bắt bọ phải đi nhẹ ơi là nhẹ! Anh chạy rầm rầm là nó bay hết trơn! Mà nhớ mua cái vợt của bà Đong nha!
 cn: Chủ nhật em đi rừng với bác Rừng. Bác nói em đi ồn như đàn trâu.
 0 c3 co_cho ~cuoi: Chó nhà anh bắt được đĩa không? Em thấy anh Thông ném một cái, nó bay luôn!
+0 trua: Trưa mẹ bắt ngủ. Em với con Đô nằm thi ai ngủ trước. Nó thắng hoài. Hay là nó thức mà nó giả bộ?
+0 xuan ~vui: Xuân có con ong bầu chui vô cây cột nhà em. Chú Xoan nói đục hỏng cột. Em nói nó cũng là thợ mộc mà.
+0 thu: Con Đô già rồi, nó đi chậm. Em làm cho nó cái xe bằng hộp diêm. Giờ em kéo nó. Hồi trước nó kéo em. Kéo cho vui đó.
+0 toi: Đêm em nghe tiếng "tạch tạch" trong tường. Cha nói mọt. Em gõ lại hai cái. Nó im. Chắc nó nghĩ em cũng là mọt.
+0 t3: Hôm nay kiểm tra tập đọc. Em đọc bài con bọ. Trong sách không có bài con bọ. Cô Thư nói lần sau nhớ nhìn vô sách.
+2 ~cuoi: Anh cho em coi túi anh đi! Có con gì trong đó không? Không có hả. Vậy em cho anh một con nè.
 3: Lớn lên em làm thợ mộc, đóng nhà cho bọ. Có cầu thang luôn.
+4: Cha em ít khen. Bữa trước em đóng cái ghế, cha ngồi lên. Ngồi luôn tới tối. Mẹ nói vậy là khen rồi.
 6: Bí mật nha. Em giấu một cái hộp sau xưởng. Trong đó có răng sữa của em.
 8 ~cuoi: Em cho anh cầm con Đô đó. Thằng He năn nỉ ba ngày em còn chưa cho.
+nam2 ~vui: Năm ngoái em chín tuổi, con Đô một tuổi. Năm nay em lớn thêm một chút, mà nó già thêm nhiều lắm. Không công bằng.
 thich ~cuoi: Oa! Oa! Cho em thật hả? Em khoe cả lớp!
 ghet ~gian: Ọe! Anh cho em ăn cái này là anh theo phe mẹ em rồi!
 
@@ -354,10 +435,18 @@ gap: Chào cậu. Tôi là Tùng, gác Mỏ Thác. Ai vào mỏ thì phải qua 
 0 mua: Mưa thì mỏ ngập tầng một. Tát nước còn mệt hơn đào.
 0 dong: Mùa đông trong mỏ ấm hơn ngoài này. Dơi nó biết, người thì không.
 0 c2: Đồng ở trên, bạc ở giữa, vàng ở dưới. Muốn huyền thiết thì phải chờ Hồ Gương đóng băng.
+0 trua: Trưa dưới hầm không biết là trưa. Bụng tôi reo thì cả tổ nghỉ. Người ta gọi tôi là cái đồng hồ.
+0 xuan: Xuân, nước ngấm xuống, có chỗ vách mọc ra bông hoa trắng bằng muối. Chạm vào là tan. Tôi không chạm.
+0 thu: Tôi đi ngang rừng nhặt lá đỏ, kẹp vào sổ trực. Dưới hầm mở ra coi, thấy mình đang ở trên.
+0 toi ~ngai: Tối tôi đi ngang lò rèn, còn sáng đèn. Tôi đứng ngoài nghe búa một lúc. Đếm được sáu chục nhát. Rồi về.
+2: Cậu mà nghe tôi gõ ba tiếng vào ống thì là "đứng yên". Hai tiếng là "đi được". Một tiếng là tôi lỡ tay.
 cn: Nghỉ, tôi ra cầu phơi nắng. Cả tuần mới gặp mặt trời một bữa cho đàng hoàng.
 3: Tôi nhặt được hòn đá màu như lửa. Định tặng một người, mà người đó hay nạt tôi quá.
+4 ~vui: Hồi mới vào nghề tôi hát dưới hầm cho đỡ sợ. Chú Đá bảo thôi, đá nó cũng biết đau. Giờ tôi hát thầm.
 6: Nhiên nói gì cũng to tiếng, nhưng đèn mỏ của tôi hỏng là cô ấy sửa suốt đêm. Cậu hiểu không?
+6: Có lần sập, tôi kẹt mười một tiếng. Người ta đào từ ngoài vào. Người đầu tiên thò tay qua cái lỗ là tay cầm búa rèn. Tôi nhớ bàn tay đó.
 8: Dưới hầm người ta buộc dây vào nhau mà đi. Nếu phải chọn, tôi buộc dây với cậu.
+nam2: Năm ngoái tôi dẫn cậu xuống tầng đầu, cậu hỏi ba chục câu. Năm nay cậu đi trước, tôi hỏi. Lạ mà vui.
 thich ~cuoi: Cái này thì tôi nhận. Nhận liền. Cảm ơn cậu!
 ghet: Tôi cầm thứ này xuống mỏ người ta cười cho.
 
@@ -370,10 +459,18 @@ gap: Mũ đâu? À, cháu không phải thợ mỏ. Vẫn nên có mũ. Chú là
 0 dong: Hồ Gương đóng băng thì giữa hồ có cái hầm cũ. Ông chú dặn đừng vào. Chú thì dặn: vào thì mang đèn.
 0 c2: Cứ năm tầng có một chỗ thang máy dừng. Tới được rồi thì lần sau khỏi leo. Nhớ lấy số năm.
 0 c2: Nền nứt như chân chim là rỗng ở dưới. Có người bước vào, rơi một mạch bốn tầng. Người đó là chú.
+0 trua: Trưa thợ ăn cơm ngoài cửa mỏ, ngồi quay mặt ra nắng. Tám tiếng trong tối thì mười phút nắng cũng phải nhai cho kỹ.
+0 xuan: Xuân nước mạch lên, vách mỏ toát mồ hôi. Chú gõ thử từng khúc. Nghe tiếng trong thì đi, tiếng đục thì về.
+0 thu ~vui: Thu khô, mỏ dễ thở. Chú cho anh em nghỉ sớm. Nghỉ sớm mười phút. Quy định là quy định.
+0 toi: Tối chú hay ra xem cửa mỏ khóa chưa. Khóa rồi. Chú xem lần nữa.
+2: Cháu nghe tiếng "tách" ở trên đầu thì đừng ngó lên. Chạy trước, ngó sau.
 cn: Chủ nhật chú ngồi ngoài gốc đa. Trần ở đây cao, chú thích.
 3: Chú với lão Đe là bạn nối khố. Lão gọi chú là cục đá, chú gọi lão là cái đe. Có sai đâu.
+4: Trong túi chú lúc nào cũng có một hòn than nhỏ. Của người thợ già cứu chú hồi mười bảy tuổi. Ông ấy bảo: cầm lấy, đừng nóng.
 6: Thằng Tùng làm được việc. Chú đang tập cho nó biết sợ. Thợ mỏ biết sợ mới sống lâu.
+6 ~vui: Người ta tặng huân chương thì chú treo ở mỏ, ngay chỗ hay cộc đầu. Để ai cộc thì còn có cái mà ngắm.
 8: Nghe đồn dưới đáy có thứ kim loại sáng như trăng. Chú thấy rồi, một lần. Chú không đào. Cháu muốn thì phải giỏi hơn chú.
+nam2: Năm ngoái cháu vào mỏ, chú đứng ngoài đếm từng phút. Năm nay chú vẫn đếm. Có điều chú ngồi đếm.
 thich ~cuoi: Chắc tay, thật thà. Đúng gu chú.
 ghet: Mềm quá. Chú cầm sợ hỏng.
 
@@ -410,11 +507,19 @@ gap: Chào cháu. Cô là Men, vẽ men gốm. Đừng sờ cái đĩa ướt �
 0 mua: Mưa thì ngồi vẽ sóng nước. Nhìn ra cửa là có mẫu.
 0 dong: Cô đang tìm màu xanh của trời sau tuyết. Thử bốn mươi mẻ rồi.
 0 c3 co_meo: Con Sứ nhà cô kén bạn lắm. Cháu dắt mèo nhà cháu sang thử xem, biết đâu lại hợp.
+0 sang: Sáng cô pha men, im lặng tuyệt đối. Thằng Vại ngồi cạnh. Nó im được vì nó đang nhai.
+0 xuan ~vui: Cô ép cánh hoa lên đĩa ướt rồi nung. Hoa cháy mất, còn lại cái bóng của hoa. Cô thích cái bóng ấy hơn.
+0 ha: Mồ hôi cô nhỏ một giọt lên đĩa men, nung ra thành một chấm trắng. Khách hỏi là sao gì. Cô bảo sao cô Men.
+0 thu: Trời cao, xanh ngắt. Cô ngồi nhìn mãi, bỏ khét nồi cơm. Chú Nung ăn cơm khét, khen màu đẹp.
+0 toi: Tối cô xem lại đĩa hỏng. Cái nào cô cũng nhớ hôm đó mình nghĩ gì. Toàn nghĩ chuyện con.
+2: Cháu lấy ngón tay quệt vào đây. … Đấy, dấu tay cháu. Cô nung lên. Trăm năm nữa cô Ngoạn nào đó đào được sẽ hỏi là ai.
 sap_meo: Con {me} chiếm cái giỏ lót rơm cô để gói bình. Thôi, bình thì đợi được, nó thì không.
 lua_meo ~cuoi: Con {me} đẻ rồi, cả bầy như mẻ gốm mới ra lò, đứa nào cô cũng muốn vẽ. Cháu nhận một đứa không?
 3: Bà ngoại cô có một màu lam giờ thất truyền rồi. Bà bảo trong đó có thứ ngọc nằm sâu dưới núi.
+4: Con Bình nó lớn trước tuổi. Có hôm cô giả vờ quên mua muối để nó còn được đi chơi một vòng.
 6 ~cuoi: Chú Nung tán cô bằng cái bát méo. Chú bảo "méo cho vừa tay em". Cô biết thừa là chú làm hỏng.
 8: Nhà cô bốn người bốn cái bát. Cô vừa vẽ cái thứ năm. Có hình cái mũ.
+nam2: Năm ngoái mẻ men lam của cô ra màu tro. Năm nay ra màu mưa. Cô đi đúng đường rồi đấy, còn xa thôi.
 thich ~cuoi: Trời ơi, cháu đọc được bụng cô đấy à?
 ghet: Cảm ơn cháu, nhưng cô không hợp với thứ này đâu.
 
@@ -476,9 +581,17 @@ gap: Đi nhẹ thôi cháu. Ong nó không đốt người đi nhẹ. Ông là M
 0 dong: Mùa đông ong cụm thành quả bóng, con ngoài đổi chỗ cho con trong. Không con nào bị rét mãi.
 t2: Thứ Hai không bán. Mật cũng cần ngồi yên.
 0 c3: Muốn mật loại nào thì trồng hoa loại ấy, chừng một luống là ong chịu ở lại. Ong nó thực tế lắm.
+0 trua: Trưa ông đứng yên giữa vườn, ong đậu đầy nón. Bà Phấn gọi ăn cơm, ông không dám gật.
+0 thu: Lấy mật thu thì chừa lại một nửa. Của nó làm mà. Mình chỉ là người hàng xóm có cái thìa.
+0 toi: Tối ghé tai vào thùng, nghe nó quạt cánh. Cả nghìn con quạt cho hũ mật ráo nước. Thế mà mình ăn một thìa xong.
+0 cn ~vui: Chủ nhật ông dắt bà Phấn đi xem hoa. Bà ấy xem hoa, ông xem ong. Hai người cùng đứng một chỗ.
+2: Đừng vẫy tay. Nó không tò mò cháu đâu, nó tò mò cái áo màu của cháu thôi.
 3: Ông bị đốt bốn trăm lần rồi, lưng hết đau luôn. Bà Phấn bảo tại ông già nên mất cảm giác.
+4 ~cuoi: Hồi hỏi cưới bà Phấn, ông run quá, đứng chết trân. Con ong đốt một phát ngay môi, ông há miệng ra nói được. Ông nuôi ong từ hôm đấy.
 6 ~buon: Mất ong chúa là cả tổ hát một bài khác. Buồn lắm. Ông nghe hai lần trong đời.
+6: Ong thợ sống có sáu tuần. Nó không được ăn giọt mật nó làm cho mùa đông. Ông nghĩ tới đấy là ông rửa thìa kỹ hơn.
 8 ~cuoi: Ong nó kén nhà lắm, nhà nào lành nó mới sang. Cháu để ý sau vườn xem, sớm muộn gì cũng có tổ.
+nam2: Năm ngoái ong đi chơi vườn cháu, về nhảy múa chỉ đường. Năm nay con mới đẻ cũng biết đường rồi. Chúng nó kể cho nhau.
 thich ~cuoi: Ngọt. Không phải nói cái này đâu, ông nói cháu ấy.
 ghet: Khói với cay là ong nó giận. Cháu để xa xa giùm ông.
 
@@ -588,11 +701,16 @@ gap: Lành đấy à? Sao dạo này trẻ ra thế? … Không phải à? Ờ, 
 0 c3 ~cuoi: Dê nhà bà nhai mất vạt áo phơi rồi. Áo rách thì vá, chứ ai giận được con dê.
 4 c3 co_de ~cuoi: Xin giống dê à? Cháu chỉ con nào bà cho con nấy. … Cháu vừa chỉ con nào ấy nhỉ?
 0 gui_de: Đàn dê tự dưng đông thêm một con. Cái Sương bảo là của cháu gửi. Bà cứ tưởng bà đếm nhầm.
+0 xuan: Hái búp thì hái một tôm hai lá. Tay bà quên hết mọi thứ rồi, mà cái đó thì nó nhớ hộ bà.
+0 toi: Tối rồi à? Thế thì bà phải về thôi, kẻo mẹ mong. … Nhà bà đây à? Ừ nhỉ. Thế thì khỏi về.
+0 cn ~cuoi: Hôm nay thứ mấy ấy nhỉ? Chủ nhật à. Thế mà bà tưởng hôm qua.
+2: Cháu tên gì? … Tên hay đấy. Cháu tên gì?
 sap_cho: Con {me} dạo này béo ra. Hay là bà cho nó ăn hai lần nhỉ? … À không, nó có chửa.
 lua_cho ~cuoi: Con {me} đẻ bốn đứa. Hay là năm? Cháu đếm giùm bà đi, rồi bế một đứa về cho bà dễ đếm.
 3: Lành này, cậu còn nhớ hôm hai đứa mình trèo cây sung không? … À quên, cháu là thằng cháu.
 6: Bà quên nhiều thứ, nhưng đứa nào tốt với cái Sương thì bà nhớ.
 8 ~cuoi: Ngồi gần đây cho bà nhìn. Ừ. Có cháu hay lên, nhà này bớt vắng.
+nam2 ~vui: Năm nay chè ngọt hơn. Hay là năm ngoái bà quên không nếm? Thôi thì cứ coi như năm nào cũng ngọt nhất.
 thich ~cuoi: Ôi, lâu lắm rồi bà mới có thứ này. Cậu Lành chu đáo quá.
 ghet: Cái này cắn được không? Răng bà còn có bốn cái thôi cháu ơi.
 
@@ -610,11 +728,17 @@ gap: Dân ruộng xuống biển hả? Ông là Chài. Nhìn kỹ dưới chân,
 0 c2: Giữ tay lâu thì quăng xa. Con lớn nằm ngoài xa, con nhỏ quanh chân cầu. Đời nó vậy.
 0 c2 dong: Trong vùng có sáu con cá già, sống từ hồi ông còn bé. Mỗi con ở một chỗ, tính nết mỗi khác. Ông gặp hai con, sẩy cả hai.
 0 c3 co_meo: Con Mắm ngửi thấy mùi mèo lạ trên áo cháu rồi. Nó dỗi ông cả ngày nay.
+0 ha ~cuoi: Hè nắng, cá lặn sâu, câu không ăn thua. Ông ngồi thả câu không mồi. Cá nó không bị phiền, ông cũng không bị phiền.
+0 xuan: Xuân én về bến, đậu đầy dây buộc thuyền. Ông không mở dây. Chuyến sớm trễ nửa tiếng, khách cũng ngồi coi én.
+0 thu: Heo may về là con cá nó nặng thêm. Người đi biển thì nhẹ bớt. Nhớ nhà.
+0 toi: Tối ông treo cái đèn ở mũi đò. Không chở ai. Treo cho cái bến nó đỡ tối thôi.
+2: Cháu bước xuống đò thì bước vô giữa. Đứng mép là nó lắc. Ở đời cũng vậy, mới tới thì đứng giữa cho nó quen mình.
 sap_meo: Con {me} chui vô cuộn lưới của ông nằm, ai đụng vô là nó gầm như sóng. Sắp có bầy rồi đó.
 lua_meo ~cuoi: Con {me} đẻ rồi! Con nào con nấy to bằng con cá ngừ! … Thôi được, bằng con cá cơm. Cháu bắt một đứa về đi.
 3 ~buon: Vợ ông đặt tên con Yến, là con chim bay ra biển rồi bay về. Nó bay ra suốt. May là lần nào cũng về.
 6: Thằng Cua hỏi sao cá không ngủ. Ông nói cá mở mắt mà ngủ. Như ông hồi canh lưới.
 8: Ông đi biển bốn chục năm, nhìn mắt người là biết neo được hay không. Cháu là người neo được.
+nam2 ~vui: Năm ngoái cháu qua bến này còn tái mặt. Năm nay cháu ngủ gật trên đò. Ông chở qua chở lại ba chuyến cho cháu ngủ.
 thich ~cuoi: Ha! Cái này nhắm với gió biển là hết sẩy!
 ghet: Thứ này quăng xuống biển cá nó còn trả lên. Cầm về đi cháu.
 
@@ -627,9 +751,16 @@ gap: Anh có biết bơi không? Không biết thì đứng xa ra, em hay đẩy
 0 dong ~buon: Nước lạnh quá chị không cho xuống. Em ngồi canh, coi biển nó có trốn đi đâu không.
 0 mua: Mưa là cá nó tưởng biển dâng, nó nhảy tưng tưng!
 0 c3 co_ngua ~cuoi: Cho em cưỡi ngựa với! Một vòng thôi! Ngựa có biết bơi không anh?
+0 trua ~cuoi: Trưa cát nóng, em chạy bằng gót! Nhìn em giống con còng chưa!
+0 xuan: Xuân có con sứa dạt vô bờ, trong veo. Em nhìn xuyên qua nó thấy chân em. Em thả nó ra rồi, nó quên chào.
+0 thu ~vui: Em nhặt được khúc gỗ có chữ, chắc từ nước khác trôi qua. Em viết lại một chữ, thả đi. Em viết chữ "Cua".
+0 toi: Tối em nghe biển ngủ. Nó thở ra dài hơn thở vô. Em thở theo, cái em ngủ mất tiêu.
+2: Anh có thấy con ốc này không? Nó đi từ sáng tới giờ mới tới đây. Em đi theo nó cho nó có bạn.
 3: Em có hũ vỏ sò, một trăm lẻ tám cái. Cái đẹp nhất em để dành cho mẹ. Biển nó lớn vậy, chắc mẹ còn đi chưa hết.
+4: Chị Yến hát nho nhỏ mỗi khi vá buồm. Cha nói má cũng hát bài đó. Em không nhớ má hát, mà em nhớ cái bài.
 6: Nhà em có cha, có chị, thiếu mỗi anh trai. Anh rảnh không?
 8 ~cuoi: Em hứa không đẩy anh xuống nước nữa. Trừ mùa hè.
+nam2 ~cuoi: Em cao thêm rồi! Năm ngoái em đứng dưới nước tới cổ, giờ chỗ đó tới ngực! Hay là biển nó thấp xuống ta?
 thich ~cuoi: Của em hả? Nè, em đổi cho anh… con cáy này! Không lấy hả?
 ghet: Ọe. Cho cá cá còn chê.
 
@@ -642,9 +773,16 @@ gap: Ừ. Chú là Lưới. Vá lưới. Tên sao nghề vậy.
 0 ha: Mực nhiều. Chú phơi đầy giàn. Mèo nhiều theo.
 0 dong: Ngồi nhà. Vá. Uống chén rượu. Vá tiếp.
 0 c2: Nuôi cá thì ra xin ông Chài gói cám. Cá no là nó đẻ, ao nhà cậu vài tuần là lao xao.
+0 trua: Trưa. Thuyền nằm, người nằm. Biển nó cũng nằm.
+0 xuan: Cá cơm vào bờ, trắng cả lưới. Nhỏ mà đông. Làng mình cũng vậy.
+0 thu: Gió đổi rồi. Từ mai ra khơi chú mặc thêm một áo.
+0 toi: Tối chú coi trời. Quầng thế kia, mai có gió. … Chú đoán thôi. Đoán ba chục năm.
+2: Nút này là nút chân ếch. Buộc chặt, mà muốn gỡ thì kéo một cái. Người với người buộc được vậy thì khỏe.
 3: Thằng Lộng là cháu, mà chú nuôi từ nhỏ. Nó mê con Yến. Nó tưởng chú không biết.
+4: Thằng Lộng nó khoe hoài. Hồi chú bằng tuổi nó, chú cũng khoe. Biển nó nghe hết, nó cười, rồi nó dạy.
 6: Cháu ít nói. Được. Đứng đây chơi.
 8 ~cuoi: Có hôm biển lặng, chú nghĩ giá có thêm người ngồi cho vui. Thì cháu tới.
+nam2: Năm ngoái cháu say sóng ngay trên bến. Năm nay hết. … Chú để ý mà không nói.
 thich ~cuoi: Được. Chú nhận. Ngồi xuống đây.
 ghet: Cái này… chú không biết để đâu.
 
@@ -656,9 +794,17 @@ gap: Cậu là dân cày mới đó hả? Tôi là Lộng. Kéo lưới nhanh nh
 0 mua ~gian: Sóng có vậy mà chú tôi không cho ra khơi. Coi thường tôi quá.
 0 ha: Hội bơi hè này tôi nhắm giải nhất. Cậu có thi thì ráng giải nhì.
 0 dong: Đông thì tôi luyện nín thở trong lu nước. Đừng kể ai.
+0 trua: Trưa tôi lặn thi với cái bóng của tôi. Nó lên trước tôi có chút xíu.
+0 xuan ~vui: Xuân cá thu về, con nào con nấy bằng bắp đùi. Tôi kéo một mình. Chú Lưới đứng coi, chú gật đúng một cái. Tôi nhớ ngày giờ luôn.
+0 thu: Biển thu lặng, chán òm. Tôi đứng mũi thuyền hét một tiếng cho nó có sóng.
+0 toi ~ngai: Tối tôi tập nói chuyện trước cái chậu nước. Tập nói… chuyện thời tiết thôi. Có gì đâu mà nhìn.
+0 cn: Chủ nhật tôi sơn lại thuyền. Sơn xong thấy nó đẹp quá, thuyền người ta tự nhiên xấu. Tôi sơn luôn cho người ta.
+2: Cậu xách cái thùng đó bằng hai tay hả? Tôi thì một. Thử coi… Ừ, nặng. Hai tay cũng được.
 3: Làm ruộng cũng cực ha. Tôi thử cuốc một luống rồi, gãy lưng. Thôi, coi như hòa.
+4 ~buon: Ông già tôi mất ngoài khơi hồi tôi năm tuổi. Tôi thắng ai cũng vậy thôi. Tôi muốn thắng cái biển kia, một lần.
 6: Nè, hỏi thật. Cậu có để ý Yến không? … Khỏi trả lời. Ai bơi nhanh thì bơi.
 8: Hồi đầu tôi tưởng cậu về ba bữa rồi đi. Tôi nhầm. Tôi ít khi nói chữ đó lắm.
+nam2: Năm ngoái tôi hơn cậu mọi thứ. Năm nay cậu hơn tôi khoản… trồng trọt. Khoản đó tôi không tính.
 thich ~cuoi: Cậu biết chọn đó! Được, hôm nay cậu thắng một điểm.
 ghet: Đồ của con nít. Tôi không cần.
 
@@ -675,9 +821,15 @@ gap: Dừng. … Chân trái. Cháu suýt giẫm tổ chim. Bác là Rừng.
 0 c2: Mỗi sáng rừng bày ra một ít. Chỗ nào lóe sáng thì cúi xuống. Chiều là hết.
 0 c2 mua: Măng, nấm rơm. Chỉ hôm mưa mới có. Mang giỏ to.
 0 c3: Đêm có chó hoang xuống bìa làng. Đừng để gà bò ngoài bãi qua đêm.
+0 toi: Tối rừng có hai mắt sáng nhìn cháu thì đứng yên. Nó sợ hơn cháu. Nó mà không sợ… thì cũng đứng yên.
+0 xuan: Lộc non. Hươu xuống ăn. Bác đứng sau gốc cây tới trưa, kiến bò lên vai. Kệ. Kiến nó cũng cần có đường.
+0 cn: Chủ nhật bọn trẻ vào rừng. Bác dạy chúng nó đi nhẹ. Thằng Gụ đi nhẹ tới mức… bác tưởng cây đổ.
+2: Cháu bẻ một cành thì vuốt lại vỏ cho nó. Người ta tuốt da mình ra, mình cũng muốn được vuốt.
 3 ~buon: Vợ bác mất đã lâu. Có hôm gió qua ngọn thông, nghe như bà ấy gọi về ăn cơm.
+4 ~vui: Con Dẻ hồi mới bế về bé bằng con sóc. Nó nắm râu bác, không buông. Từ hôm đó bác để râu luôn.
 6: Trong cái cây to kia có tiếng cười. Không phải ai cũng nghe được. Cháu nghe được thì đừng làm ồn.
 8 ~cuoi: Rừng quen hơi cháu rồi. Chim không bay nữa.
+nam2: Năm ngoái cháu vào rừng, chim im hết. Giờ cháu vào, nó đang hót gì thì hót tiếp. Thế là được nhận rồi đấy.
 thich ~cuoi: Ừ. Quý.
 ghet: Không.
 
@@ -694,11 +846,18 @@ gap: Đợi chút, đừng nhìn thẳng mắt nó. … Rồi, nó chịu cậu 
 3 c3 co_cho: Ba tim thì dạy nó sủa trộm. Năm tim thì nó lùa được cả đàn. Đừng vội, nó biết cậu vội.
 0 c3 co_ngua ~cuoi: Ngựa con lớn từng ngày. Cậu chải lông cho nó, nó nhớ mùi tay cậu cả đời.
 0 c3 co_meo: Mèo thì khỏi dạy. Nó đang dạy cậu đó.
+0 trua: Trưa cả chó cả người nằm một hàng dưới mái hiên. Thở cùng nhịp. Con nào thở lạc nhịp là tôi.
+0 xuan ~vui: Xuân ngựa thay lông. Tôi chải ra được một bao. Chim tới nhặt về lót tổ. Có một cái tổ toàn lông ngựa ô, sang lắm.
+0 ha: Nóng thì đừng dắt chó đi giữa trưa. Cậu để lòng bàn tay xuống đường thử đi. Chân nó cũng vậy.
+0 thu: Con chó già nhà tôi mùa thu hay ngồi nhìn lá rơi. Tôi hỏi nó nghĩ gì. Nó liếm tay tôi. Chắc nghĩ giống tôi.
+0 toi: Tối tôi huýt một tiếng, cả đàn về. Thiếu một con thì tôi không khóa cửa.
+2: Cậu đi mà hai tay để ngửa. Con vật nó thấy hết. Người giấu tay ra sau là nó không lại gần.
 sap_meo: Con {me} tối nào cũng qua nhà tôi ngủ ké. Bụng nó vậy là ít hôm nữa thôi. Cậu về báo {thu} một tiếng.
 lua_meo ~cuoi: Con {me} đẻ trong rổ quần áo của tôi. Ba hôm nay tôi mặc có một bộ. Cậu nhận một đứa không?
 3: Nói chuyện với người tôi hay bí. Với cậu thì đỡ. Cậu… dễ gần như ngựa già. Tôi khen đó.
 6: Có con chó hoang hay đứng bìa rừng nhìn vô làng. Tôi để cơm ba tháng, nó mới cho tôi thấy cái đuôi.
 8: Chó theo ai thì theo cả đời. Tôi có bạn thì cũng kiểu đó.
+nam2: Năm ngoái mấy con chó sủa cậu ở đầu dốc. Giờ tụi nó ra đứng đợi từ đầu dốc. Tôi không dạy đâu.
 thich ~cuoi: Chia đôi nhé? Nửa này của tôi, nửa này của tụi nó.
 ghet: Chó nó ngửi một cái là quay đi. Tôi tin mũi nó.
 
@@ -713,8 +872,16 @@ gap ~cuoi: Anh ơi tránh ra! … Phù. Em vừa tuột từ trên đó xuống.
 0 dong: Em tính leo thác lúc nó đóng băng. Suỵt. Bác Rừng đang đứng sau lưng anh hả?
 0 c2 ~cuoi: Trên núi có nấm linh chi đó anh! Em thấy đúng hai lần. Lần nào em cũng la to quá, quay lại là hết biết chỗ.
 0 c3 co_de ~cuoi: Dê nhà anh leo núi được không? Cho em mượn đua một bữa!
+0 trua: Trưa em phơi thuốc trên mái nhà. Mái nóng, em nhảy lò cò. Bác Rừng tưởng em tập múa.
+0 xuan ~cuoi: Xuân đá mọc rêu, em trượt từ trên đỉnh xuống tới suối luôn! Rách cái quần, mà đáng!
+0 toi ~vui: Tối trên núi nhìn xuống, đèn làng mình xếp thành hình con vịt. Nhà anh là cái đuôi.
+0 cn: Chủ nhật em tính nghỉ leo. Tới trưa em thấy ngứa chân. Em leo cây.
+2 ~cuoi: Anh nắm tay em coi! Chai không? Bà Gừng nói tay em sắc thành thuốc được, trị bệnh lười!
 3: Em mồ côi từ bé, bác Rừng nhặt được em dưới gốc dẻ. Nên em tên Dẻ. May mà không phải gốc mít.
+4: Bác Rừng không nói thương em bao giờ. Mà sáng nào giày em cũng có thêm một lớp dầu cho khỏi trượt. Giày nó đâu có tự bôi.
 6: Trên vách có bông hoa trắng, mười năm mới nở. Em canh được ba năm rồi.
+6 ~vui: Có hôm em leo tới đỉnh, ngồi nghĩ: cha mẹ em chắc cũng đang ở đâu đó. Em hú một tiếng. Có tiếng vọng lại. Em coi như xong chuyện.
 8: Anh mà lạc trên núi thì cứ hú một tiếng dài. Em nghe là em tới. Em hứa đó.
+nam2 ~cuoi: Năm ngoái anh leo tới lưng chừng là thở. Năm nay anh leo tới đỉnh rồi mới thở! Giỏi dữ!
 thich ~cuoi: Tuyệt vời! Em nhét đầy hai túi leo núi luôn!
 ghet: Eo. Cái này rơi xuống vực chắc dê núi cũng né.
