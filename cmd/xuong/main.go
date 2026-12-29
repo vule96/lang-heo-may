@@ -459,22 +459,30 @@ func stage(db *data.DB, art *scene.Art, name string, small, strip int) []*gfx.Im
 	return o
 }
 
-// demoField shows every crop of the season at every stage.
+// demoField shows every crop of the season in beds of three by three, a stage a bed.
 func demoField(db *data.DB, s *sim.State) {
 	for i := range s.Tiles {
 		s.Tiles[i] = sim.Tile{}
 	}
-	x := 1
+	var l []*data.Crop
 	for _, c := range db.CropL {
-		if !c.Grows(s.Season()) || x > sim.FieldW-3 {
-			continue
+		if c.Grows(s.Season()) {
+			l = append(l, c)
 		}
-		for y := 0; y < 20; y++ {
+	}
+	for y := range 20 {
+		for x := 1; x < sim.FieldW-1; x++ {
+			if x%4 == 0 || y%4 == 3 || len(l) == 0 {
+				continue
+			}
+			c, k := l[(x/4+y/4*3)%len(l)], (x/4*2+y/4*3)%7
 			t := &s.Tiles[(y+1)*sim.FieldW+x]
-			*t = sim.Tile{K: sim.Tilled, Crop: c.ID, Wet: y%2 == 0, Age: c.Days * (y / 2) / 6}
-			t.Ripe = t.Age >= c.Days
+			*t = sim.Tile{K: sim.Tilled, Wet: (x/4+y/4)%3 > 0}
+			if k > 0 {
+				t.Crop, t.Age = c.ID, c.Days*(k-1)/5
+				t.Ripe = t.Age >= c.Days
+			}
 		}
-		x += 2
 	}
 }
 

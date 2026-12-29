@@ -25,8 +25,9 @@ type Art struct {
 	me     *gfx.Image
 	Lang   [4]*gfx.Image
 	small  *gfx.Image
-	Places map[string][2]int // labels of the painted village map
-	Films  map[string][3]int // the painted stills of the scenes (film.go)
+	Places map[string][2]int    // labels of the painted village map
+	Films  map[string][3]int    // the painted stills of the scenes (film.go)
+	Soil   [2][3][16]gfx.Sprite // dry or wet, one of three, by which of its neighbours are tilled
 	fw, fh int
 	cols   int
 	nets   *gfx.Image // what the villagers feel, to be laid over their faces
@@ -73,6 +74,13 @@ func LoadArt(f fs.FS) (*Art, error) {
 	}
 	for n, r := range at {
 		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
+	}
+	for i, n := range [2]string{"dat", "datuot"} {
+		for v := range 3 {
+			for m := range 16 {
+				a.Soil[i][v][m] = a.sp[fmt.Sprintf("c/%s%d.%d", n, v, m)]
+			}
+		}
 	}
 	a.fw, a.fh, a.cols, a.rows, a.sink = folk.W, folk.H, folk.Cot, map[string]int{}, folk.Ngoi
 	for i, n := range folk.DS {

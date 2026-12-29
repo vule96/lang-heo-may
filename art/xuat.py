@@ -29,6 +29,7 @@ import nha_lon
 import ve_dat
 from ve_dat import luu_png
 import do_go  # furniture to the measure of people
+import dat_cuoc
 import hang  # adds its lamps and its cart to it
 
 OUT = "../assets"
@@ -97,7 +98,7 @@ for n, (u, r) in CAY.items():
     A[f"c/{n}.4"] = r
     A["i/hat_" + n] = goi_hat(VAT[n] if n in VAT else r, SEASON.get(n, 0) % 4)
 A["c/0"], A["c/1"], A["c/2"] = S["hat"], S["c_mam"], S["c_non"]
-A["c/dat"], A["c/datuot"] = S["dat"], S["datuot"]
+A.update(dat_cuoc.DAT)
 heo = {("#80d052", "#d0b070"), ("#d2f27c", "#ecd8a0"), ("#42a04a", "#a08450"), ("#256f48", "#6c5438")}
 
 

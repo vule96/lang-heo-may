@@ -740,11 +740,16 @@ func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
 				}
 				add(ty*16+f, func() { v.Oval(tx*16+8-cx, ty*16+f+2-cy, q.W/3, 4, night, 62); mid(q, tx, ty, f+4) })
 			case sim.Tilled:
-				d := "c/dat"
+				wet, m := 0, 0
 				if t.Wet {
-					d = "c/datuot"
+					wet = 1
 				}
-				v.Draw(A.S(d), tx*16-cx, ty*16-cy)
+				for i, d := range [4][2]int{{0, -1}, {1, 0}, {0, 1}, {-1, 0}} { // the furrows run on into the next tile
+					if n := pl.At(tx+d[0], ty+d[1]); n != nil && n.K == sim.Tilled {
+						m |= 1 << i
+					}
+				}
+				v.Draw(A.Soil[wet][h%3][m], tx*16-cx, ty*16-cy)
 				if t.Fert > 0 && t.Crop == "" {
 					for i := 0; i < int(t.Fert)*3; i++ {
 						v.Fill(tx*16+3+(i*5+h)%11-cx, ty*16+3+(i*7)%10-cy, 2, 1, gfx.RGB(0x4a2f24))

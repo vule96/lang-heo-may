@@ -2454,6 +2454,195 @@ def tau_lon(p):
     p.dan(nguoi_("song_", 2, 0, True), 148, 194), p.dan(toi_(2, 0, 0, 1), 180, 195), p.dan(nguoi_("ong_chai", 2, 0, True), 262, 195), p.dan(nguoi_("nom_nam", 2, 1 + p.t // 3, True) if False else nguoi_("ke", 2, 1 + p.t // 3 % 2, True), 236, 197)
 
 
+# ------------------------------------------------------------------ how it begins
+@ve(4, 9)
+def thu_ong(p):
+    """A flat in the city, and a letter with one line."""
+    p.fill(YY >= 0, "#2c3048")
+    for x in range(0, W, 34):
+        p.fill((XX >= x) & (XX < x + 17), "#30344e")
+    p.fill((XX > 126) & (XX < 342) & (YY > 8) & (YY < 118), "#181a2c"), p.fill((XX > 132) & (XX < 336) & (YY > 14) & (YY < 112), "#26345c")
+    g = (XX > 132) & (XX < 336) & (YY > 14) & (YY < 112)
+    p.fill(g & (YY > 60), "#34406c")
+    r = rng(5)
+    for i in range(15):  # houses without end
+        x, w, h = 128 + i * 15 + r.uniform(-4, 4), r.uniform(9, 17), r.uniform(24, 78)
+        m = g & (XX > x) & (XX < x + w) & (YY > 112 - h)
+        p.fill(m, ("#1c2440", "#222b4c", "#182038")[i % 3])
+        for y in range(int(116 - h), 110, 6):
+            for u in range(int(x + 2), int(x + w - 2), 4):
+                if r.random() < 0.42:
+                    p.fill(g & (XX >= u) & (XX < u + 2) & (YY >= y) & (YY < y + 3), ("#ffd880", "#ffe8b0", "#8cc8f0")[int(r.integers(3))])
+    q = rng(60 + p.t)
+    for _ in range(80):  # rain on the pane
+        x, y, l = int(q.integers(132, 336)), int(q.integers(10, 108)), int(q.integers(4, 10))
+        p.fill(g & (np.abs(XX - x + (YY - y) * 0.25) < 0.7) & (YY >= y) & (YY < y + l), "#8ca4d8", 0.6)
+    p.fill(((np.abs(XX - 234) < 3) | (np.abs(YY - 64) < 2)) & g, "#181a2c")
+    p.fill((XX > 120) & (XX < 348) & (YY > 112) & (YY < 121), "#4c4864"), p.fill((XX > 120) & (XX < 348) & (YY > 113) & (YY < 115), "#6c6888")
+    p.sang_(84, 86, 150, "#ffc878", 0.62 + 0.02 * math.sin(p.q), 8)
+    p.fill(YY >= 140, "#5c3c34"), p.fill(YY >= 142, "#8c5c48"), p.fill((YY >= 142) & (YY < 146), "#c08c6c"), p.fill(np.abs(YY - 172) < 0.8, "#74493c")
+    b = Nha(64, 96)  # the lamp
+    b.put((np.abs(b.xx - 30) < 22 - np.clip(34 - b.yy, 0, 40) * 0.42) & (b.yy > 6) & (b.yy < 35), "#3c2424"), b.put((np.abs(b.xx - 30) < 20 - np.clip(34 - b.yy, 0, 40) * 0.42) & (b.yy > 8) & (b.yy < 34), "#ffe49c"), b.R(28, 35, 5, 46, "#3c2424"), b.R(29, 35, 2, 46, "#c8a070"), b.put(np.hypot((b.xx - 30) / 19, (b.yy - 84) / 7) < 1, "#3c2424"), b.put(np.hypot((b.xx - 30) / 17, (b.yy - 83) / 5) < 1, "#a87850")
+    p.dan(b.a, 66, 160)
+    q = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(q, [np.array([(138, 150), (246, 144), (258, 190), (142, 196)])], 1)
+    p.fill(sh(q > 0, 3, 3), "#4c3028", 0.6), p.fill(nb(q > 0), "#4c3028"), p.fill(q > 0, "#fff4d8"), p.fill((q > 0) & (np.abs(YY - 170 + (XX - 200) * 0.05) < 0.8), "#e0cca4")
+    for u in range(70):
+        X, Y = 164 + u, 162 - u * 0.055 + 2.2 * math.sin(u * 0.9) * (1 if u % 13 < 9 else 0.1)
+        if u % 13 < 11:
+            for t in range(2):
+                p.a[int(Y) + t, int(X)] = C("#3c4878")
+    q = np.zeros((H, W), np.uint8)  # its envelope
+    cv2.fillPoly(q, [np.array([(268, 152), (330, 158), (324, 194), (262, 188)])], 1)
+    p.fill(nb(q > 0), "#4c3028"), p.fill(q > 0, "#e8c898"), p.fill((q > 0) & (np.abs((YY - 172) - np.abs(XX - 297) * 0.5 + 9) < 0.9), "#b89060"), p.fill((np.abs(XX - 316) < 5) & (np.abs(YY - 163) < 5), "#c8584c")
+    a = to(toi_(2, 0, 1, 1, True), 2)
+    m = np.zeros((H, W), np.uint8)
+    k = Nha(30, 26)  # a cup gone cold
+    k.B(4, 8, 16, 15, "#e4ecf4", "#3c3450"), k.R(6, 9, 3, 12, "#ffffff"), k.B(20, 11, 6, 8, "#8c94b0", "#3c3450"), k.put(np.hypot((k.xx - 12) / 7, (k.yy - 9) / 2) < 1, "#6c4430")
+    p.dan(k.a, 116, 176)
+    p.mo_(0.5)
+
+
+def xe_do_(t=0):
+    """The country bus."""
+    b = Nha(132, 74)
+    k, c, c2, c3 = "#2c2438", "#4cb4b0", "#8ce0d4", "#2c7c84"
+    b.B(20, 4, 74, 11, "#b07c4c", k)  # what people take along
+    for x, w, h, q in ((22, 18, 10, "#d85c4c"), (42, 14, 7, "#f0c860"), (58, 20, 11, "#8c6cb0"), (80, 12, 8, "#7cb458")):
+        b.B(x, 13 - h, w, h, q, k)
+    b.R(16, 14, 88, 2, k)
+    body = b.da_giac((6, 24), (12, 16), (108, 16), (122, 36), (126, 38), (126, 60), (6, 60))
+    b.put(nb(nb(body)), k), b.put(body, "#fff4dc"), b.put(body & (b.yy > 38), c), b.put(body & (b.yy > 38) & (b.yy < 42), c2), b.put(body & (b.yy > 53), c3)
+    for x in (12, 32, 52, 72):
+        b.B(x, 21, 17, 14, "#8cc8e8", k), b.put((b.xx > x) & (b.xx < x + 16) & (b.yy > 21) & (b.yy < 34) & (b.xx + b.yy - x < 32), "#d4f0fc")
+    b.put(nb(b.da_giac((93, 21), (106, 21), (117, 36), (93, 36))), k), b.put(b.da_giac((93, 21), (106, 21), (117, 36), (93, 36)), "#a8d8f0")
+    b.R(120, 44, 6, 6, "#fff0a0"), b.R(4, 56, 124, 3, "#c8ccd8")
+    for x in (30, 98):
+        b.put(np.hypot(b.xx - x, b.yy - 60) < 12, k), b.put(np.hypot(b.xx - x, b.yy - 60) < 6, "#c8ccd8")
+        for i in range(4):
+            an = t + i * math.pi / 2
+            b.put(np.hypot(b.xx - x - 4 * math.cos(an), b.yy - 60 - 4 * math.sin(an)) < 1.3, "#5c5870")
+    q = toi_(2, 0, 0, 1)[4:22]  # and the only one in it
+    yy, xx = np.nonzero(q[..., 3])
+    for y, x in zip(yy, xx):
+        if 22 <= y + 20 < 34 and 53 <= x + 45 < 68:
+            b.a[y + 20, x + 45] = q[y, x]
+    return b.a
+
+
+@ve(4, 5)
+def xe_do(p):
+    """Out of the city, against the stream."""
+    p.troi(("#6ca8dc", "#94c4e8", "#c8e0e8", "#fce8cc", "#fcd4a4"), 0, 112), p.trang(278, 78, 19, "#fffbe4", "#ffe4a8", False), p.may_(6, 6, 90, ("#e4dce0", "#f8ece0", "#ffffff"), 48, 0.47, 3.2)
+    p.doi(88, "#8cb0b8", 16, 0.016, 4), p.doi(102, "#6c9c8c", 10, 0.024, 8, "#5f8f80")
+    p.fill(YY >= 112, "#8cc460")
+    for j in range(8):  # rice, field behind field
+        y = 113 + j * 3 + j * j * 0.55
+        p.fill((YY >= y) & (YY < y + 1.2), "#5c9c4c")
+        p.fill((YY >= y + 1.2) & (np.sin(XX * (0.9 - j * 0.07) + j * 2) > 0.2) & (YY < y + 3 + j * 0.6), ("#b4e07c", "#a4d470")[j % 2])
+    for x, n, s_ in ((36, "v/cay_dua", 1), (322, "v/cay_cau", 1), (128, "v/cay_tre", 1)):
+        if any(k.startswith(n) for k in _at):
+            p.dan(h_(n), x, 146, toi="#b8d0a0", m=0.14)
+    p.fill(YY >= 150, "#d8a870"), p.fill((YY >= 150) & (YY < 153), "#5c9c4c"), p.fill((YY > 153) & (YY < 156), "#f0c890"), p.fill(YY >= 188, "#7cb854"), p.fill((YY >= 186) & (YY < 188), "#b88450")
+    r = rng(4)
+    for i in range(60):
+        x, y = int((r.integers(0, W) - p.t * 9) % W), int(r.integers(158, 185))
+        p.a[y, x : x + 3] = C(("#c08c58", "#f0c890")[i % 2])
+    z = (0, 1, 0, 1)[p.t]
+    p.fill(np.hypot((XX - 186) / 62, (YY - 184) / 4) < 1, "#8c6440", 0.6), p.dan(xe_do_(p.q / 2), 186, 184 - z)
+    for i in range(9):  # dust
+        x, y, s_ = 116 - i * 11 - p.t * 2, 178 - i * 1.7 - (i * 5 + p.t) % 4, 4 + i * 1.5
+        p.fill(np.hypot(XX - x, (YY - y) * 1.2) < s_, "#f4dcb0", 0.5 - i * 0.045)
+    for i, (x, y) in enumerate(((92, 40), (108, 34), (126, 42), (70, 50))):
+        f = 1 if (p.t + i) % 4 < 2 else -1
+        for q in range(1, 5):
+            for d in (-1, 1):
+                p.fill((np.abs(XX - x - d * q) < 0.8) & (np.abs(YY - y + f * (q // 2)) < 0.8), "#4c5878")
+    co_truoc(p, 194, ("#4c8c44", "#5ca04c", "#74b858"), 7, (4, 11), 120)
+
+
+@ve(6, 12)
+def dau_lang(p):
+    """The gate, the banyan, and nobody else."""
+    p.troi(("#74b4e8", "#9ccdf0", "#cce8f4", "#f4f4e4"), 0, 112), p.may_(4, 2, 84, ("#dce8f0", "#f4f8f8", "#ffffff"), 46, 0.47, 3.2)
+    p.doi(94, "#8cbca8", 12, 0.02, 5), p.doi(108, "#74ac80", 8, 0.026, 9, "#669c74")
+    for x, n in ((156, "n/nha_ba_voi"), (246, "n/nha_ong"), (92, "n/tap_hoa")):
+        p.dan(h_(n), x, 136, toi="#d0e4e0", m=0.36)
+    p.fill(YY >= 126, "#84c45c")
+    m = (np.abs(XX - 180 - 12 * np.sin(YY * 0.05)) < 14 + (YY - 126) * 0.52) & (YY >= 126)
+    p.fill(m, "#e8c48c"), p.fill(m & (np.sin(XX * 0.7 + YY * 1.3) > 0.93), "#c89c68")
+    for i in range(3):  # smoke from a kitchen
+        for q in range(46):
+            X, Y = 250 + i * 3 + 6 * math.sin(q / 9 + p.q + i), 66 - q
+            p.fill(np.hypot(XX - X, YY - Y) < 2 + q * 0.1, "#ffffff", max(0, 0.16 - q * 0.003))
+    p.dan(h_("v/cay_da"), 292, 172), p.dan(h_("n/cong_lang"), 180, 176)
+    for x in (22, 60, 98):
+        p.dan(h_("v/cay_dao0"), x, 168 + (x % 7), 1)
+    r = rng(6)
+    for i in range(46):  # the first blossom comes down
+        x, y = (r.integers(0, W) + int(5 * math.sin(p.q + i)) + p.t * 4) % W, (r.integers(0, H) + p.t * (H // 6)) % H
+        p.fill((np.abs(XX - x) < 1.1) & (np.abs(YY - y) < 0.8), ("#ffb8cc", "#ffe0e8")[i % 2])
+    p.fill(np.hypot((XX - 176) / 17, (YY - 194) / 3) < 1, "#a87c50", 0.6)
+    b = Nha(20, 18)
+    b.B(1, 5, 17, 12, "#a8603c", "#3c2018"), b.R(2, 9, 15, 2, "#e0a060"), b.B(6, 1, 7, 5, "#a8603c", "#3c2018"), b.R(7, 3, 5, 2, "#ffffff"), b.R(8, 9, 3, 3, "#ffe08c")
+    p.dan(b.a, 194, 195), p.dan(toi_(1, 0, 0, 1), 174, 195)
+    co_truoc(p, 196, ("#4c9444", "#5ca84c", "#7cc45c"), 9, (3, 9), 90)
+
+
+@ve(2, 36)
+def nha_hoang(p):
+    """Three years nobody has worked the field; the house is swept."""
+    p.troi(("#94b8cc", "#b0ccd4", "#d4dcd0", "#e8e0c0"), 0, 116), p.may_(9, 10, 90, ("#c0ccd0", "#d4dcd8", "#e8ece4"), 50, 0.46, 3.2)
+    p.doi(102, "#84a48c", 9, 0.022, 6, "#769680"), p.fill(YY >= 118, "#8ca858")
+    p.dan(h_("n/nha_minh1.0"), 110, 150, toi="#a89c7c", m=0.30)
+    r = rng(3)
+    q = np.array(Image.fromarray(h_("v/rao")).rotate(-24, expand=True, resample=0))
+    for x, y, t in ((206, 152, 0), (224, 156, 1), (262, 152, 0), (296, 156, 1), (318, 152, 0)):
+        p.dan(q if t else h_("v/rao"), x, y, toi="#8c8468", m=0.3)
+    p.dan(h_("v/gieng"), 188, 146, toi="#a89c7c", m=0.25)
+    for j in range(5):
+        y = 154 + j * 9
+        for i in range(26):
+            x = i * 15 + (j % 2) * 8 + r.uniform(-5, 5)
+            k = r.random()
+            n = "v/co1" if k < 0.42 else "v/co2" if k < 0.66 else "v/da" if k < 0.76 else "v/gocay" if k < 0.82 else "v/canh" if k < 0.9 else None
+            if n:
+                p.dan(h_(n), x, y)
+    co_truoc(p, 184, ("#5c7c3c", "#7c9c48", "#a4b85c", "#c8c078"), 11, (14, 44), 230, 0.25 if p.t else -0.1)
+    for x, y in ((64, 150), (232, 146), (330, 158), (150, 158)):
+        p.fill(np.hypot(XX - x, YY - y) < 3, "#ffe070"), p.fill(np.hypot(XX - x, YY - y) < 1.2, "#c87c34")
+    p.mo_(0.16)
+
+
+@ve(4, 16)
+def hai_ong_chau(p):
+    """Long ago: a whole afternoon for one seedling."""
+    p.troi(("#f0b468", "#fccc80", "#ffe4a4", "#fff0c4"), 0, 120), p.trang(262, 84, 26, "#fffbe4", "#ffe098", False), tia(p, 262, 84, 300, "#fff8d8", 0.12, 11, 0.02 * p.t, 126)
+    p.doi(110, "#d8a868", 10, 0.02, 4, "#c89858"), p.dan(h_("n/nha_minh1.0"), 74, 146, toi="#ffcc80", m=0.34), p.dan(h_("v/cay_dam0"), 330, 152, toi="#ffc070", m=0.38)
+    p.fill(YY >= 134, "#c89460")
+    for j in range(5):
+        p.fill((YY > 140 + j * 8 + j * j) & (YY < 142 + j * 9 + j * j), "#b07c4c")
+    x, y = 196, 178
+    p.fill(np.hypot((XX - x) / 26, (YY - y) / 7) < 1, "#8c5c38"), p.fill(np.hypot((XX - x) / 22, (YY - y + 1) / 5) < 1, "#a46c44")
+    z = 0.10 * math.sin(p.q)
+    for t in np.linspace(0, 1, 40):
+        p.fill(np.hypot(XX - x - 3 * math.sin(t * 2 + z), YY - y + t * 19) < 1.3, "#5ca44c")
+    for s_ in (-1, 1):
+        an = -0.5 + z
+        u, v = (XX - x - 3 * math.sin(2 + z)) * s_, YY - y + 19
+        p.fill(np.hypot((u - 8) / 8, (v + 3 + u * 0.2) / 4) < 1.12, "#3c7c3c"), p.fill(np.hypot((u - 8) / 8, (v + 3 + u * 0.2) / 4) < 0.96, "#a4e46c")
+    p.sang_(x, y - 18, 30, "#fffcd8", 0.5, 4)
+    a = to(nguoi_("ong_nghe", 2, 0, True), 2)  # one sees his back and his straw hat
+    b = to(np.concatenate([nguoi_("ong_roi", 2, 0, True)[:31], nguoi_("ong_roi", 2, 0, True)[37:]]), 2)
+    c = to(np.concatenate([nguoi_("cua", 2, 0, False)[:33], nguoi_("cua", 2, 0, False)[37:]]), 2)
+    for q, X in ((b, 136), (c, 254)):
+        p.fill(np.hypot((XX - X) / 28, (YY - 188) / 5) < 1, "#8c5c38", 0.6), p.dan(q, X, 190, den="#6c3c34"), p.dan(q, X, 190, 0.34)
+    r = rng(7)
+    for i in range(34):
+        x, y = (r.integers(0, W) + p.t * 3) % W, (r.integers(20, 180) - p.t * 4) % H
+        p.fill(np.hypot(XX - x, YY - y) < 1.1, "#fffbe0", 0.8)
+
+
 if __name__ == "__main__":
     import time
 

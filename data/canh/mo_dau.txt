@@ -2,18 +2,27 @@
 @mo_dau
 toi
 nhac mo_dau
+anh thu_ong 1,1 0.35,1 300
+sang
+ke Cuối đông năm ấy, một lá thư tìm tới căn phòng trọ trên phố. Ông nội đi rồi.
+ke Thư ông để lại chỉ có một dòng: "Ruộng vẫn ở đó. Lúc nào muốn về thì về."
+anh hai_ong_chau 1,0.2 0.4,1 200
+ke Ngày bé, {ten} từng ngồi với ông trọn một buổi chiều, chỉ để chờ một cái mầm nhú lên.
+anh xe_do 0,0.6 1,0.6 320
+ke Người ta đổ ra phố. Chuyến xe này đi ngược lại, trên xe còn mỗi mình.
+anh dau_lang 0.7,0 0.45,1 200
+ten Làng Heo May
+ke Sáng mùng một mùa xuân, {ten} xuống xe ở đầu làng. Đầu làng không có ai.
+toi
 canh nong_trai 26 15
 gio 740
-ke Cuối đông năm ấy ông nội mất. Lá thư ông để lại chỉ có một dòng.
-ke "Ruộng vẫn ở đó. Lúc nào muốn về thì về."
-ke Sáng mùng một mùa xuân, {ten} xuống xe ở đầu làng Heo May.
 ta 37 15.8 trai
 dat ong_thuan 14.6 14.8 phai
 dat ba_dong 12.8 15.6 phai
 dat man 11.2 16.2 phai
-dat buoi 16.6 15.9 phai
+dat buoi 15.4 16.4 phai
 sang
-di& ta 17.8 15.6
+di& ta 18.2 15.4
 nhin 17 14
 cho 90
 bong man hoi
@@ -22,15 +31,13 @@ cho 60
 quay ta trai
 noi ba_dong cuoi Giống quá… Cái trán, cái dáng đi. Đúng là cháu nội ông Lành rồi!
 noi ong_thuan cuoi {ten} phải không cháu? Ông là Thuận, trưởng làng. Bà con đợi cháu từ hôm qua.
-nhin 24 28
-cho 70
+anh nha_hoang 0,0.2 1,1 220
 ke Nông trại {trai}. Cỏ mọc ngang đầu gối. Đá, gốc cây, cành khô nằm ngổn ngang.
-nhin 17 14
-cho 50
+anh het
 noi ong_thuan buon Ông Lành đi rồi, đất bỏ hoang ba năm nay. Riêng cái nhà thì bà con thay nhau quét, vẫn y như cũ.
 dat ong_hao 33 15.2 trai
 nhac
-di ong_hao 20.4 15.4
+di ong_hao 21 15.2
 quay ta phai
 bong ong_hao gian
 noi ong_hao gian Khoan đã! Đất bỏ hoang thì phải bán. Tôi trả giá ba lần rồi, ông Thuận đừng có lờ đi!
