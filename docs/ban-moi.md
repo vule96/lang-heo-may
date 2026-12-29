@@ -9,7 +9,7 @@ Bản 1.4.0: từ nay không năm nào giống năm nào. Cài đè lên bản c
 
 - **Mỗi năm một tính nết,** từ năm thứ hai. Có năm hạn, năm mưa dầm, năm sương mù, năm đầy hoa, năm cả làng ham vui, năm hay giận. Trời đất, giá cả, cá mú, cách người ta đối xử với nhau đổi theo, nhìn mặt đất là biết.
 - **Mùng ba Tết ba cụ ngồi đoán năm** dưới gốc đa. Theo cụ nào thì đánh cuộc một ấm trà. Cuối năm bà Hòa đặt tên cho năm, giở sổ ra xem lại được từng năm (phím J, trang "Sổ làng").
-- **Làng có lệ.** Họp cuối năm, hai người đứng lên xin hai lệ, cả làng giơ tay, đếm ngay trước mặt. Lệ được bầu thì cả năm sau sống theo và thấy ngay trên đường. Năm sau nữa xét lại: giữ hay bỏ.
+- **Làng có lệ.** Từ buổi họp cuối năm thứ ba, hai người đứng lên xin hai lệ, cả làng giơ tay, đếm ngay trước mặt. Lệ được bầu thì cả năm sau sống theo và thấy ngay trên đường. Năm sau nữa xét lại: giữ hay bỏ.
 - **Một tấm bia đá cổ.** Chuyện này để người chơi tự gặp.
 - **Hơn 50 chuyện bất ngờ mới,** theo trời, theo đất, theo lòng người, theo lệ của từng năm. Chuyện lớn kể bằng tranh, chuyện nhỏ diễn ngay trên đường làng.
 - **Hơn một nghìn câu thoại mới.** Ai trong làng cũng có thêm chuyện để nói: chuyện năm ngoái, chuyện năm nay, và chuyện của chính họ.

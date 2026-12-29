@@ -33,7 +33,7 @@ Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo
 - **Chợ phiên**: sáng thứ Bảy bày sạp ra bán, mặc cả từng món. Bán thứ gì nhiều thì chợ nổi tiếng vì thứ ấy: chợ có tên, có thêm sạp của hàng xóm, có khách ở xa tuần nào cũng ghé. Nghe người ta nói chuyện trong tuần thì biết phiên tới ai đang cần gì.
 - **Ghe buôn từ xa**: góp xong bến tàu lớn thì có người từ những nơi chưa ai trong làng thấy tìm tới, mỗi nơi một kiểu làm ăn. Gửi một món theo ghe, vài tuần sau có hồi âm.
 - **Năm nào cũng khác**: từ năm thứ hai, mỗi năm một tính nết: năm hạn, năm mưa dầm, năm được mùa hoa, năm cả làng ham vui, năm hay giận. Trời, giá cả, cá mú, cách người ta đối xử với nhau đổi theo. Mùng ba Tết ba cụ ngồi đoán năm, cuối năm bà Hòa đặt tên cho năm.
-- **Làng có lệ**: họp cuối năm, cả làng giơ tay bầu: thắp đèn trước ngõ, cấm rừng, chợ thêm ngày, mùng mười không ai được cãi nhau. Lệ nào được bầu thì cả năm sau sống theo, năm sau nữa xét lại.
+- **Làng có lệ**: từ cuối năm thứ ba, làng họp thì giơ tay bầu lệ: thắp đèn trước ngõ, cấm rừng, chợ thêm ngày, mùng mười không ai được cãi nhau. Lệ nào được bầu thì cả năm sau sống theo, năm sau nữa xét lại.
 - **Chuyện bất ngờ**: hơn 80 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng, kể như phim ngắn có tranh vẽ. Xử lý cách nào thì về sau làng nhớ cách đó. Có chuyện phải mấy năm mới kể xong.
 - **Người và vật biết vui buồn**: mệt thì mắt sụp, hết sức thì xanh mặt, cố nữa là lảo đảo rồi ngất. Dân làng cười, giận, co ro, ngáp tùy lúc. Bò cừu thân rồi thì chạy ra đón, bị bỏ quên thì quay lưng, sấm nổ thì nép vào nhau.
 - **Ba năm**: làng chấm tám mặt, có chín kết cục. Sổ sưu tầm bảy trang, trang nào đầy cũng có quà.

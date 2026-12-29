@@ -547,6 +547,11 @@ func (f *Farmer) stow() {
 		return
 	}
 	f.Press(scene.BOk)
+	for i := 0; i < 3 && g.Look().Screen == "talk"; i++ { // a child of his has run in between
+		f.Hush(nil)
+		f.Wait(40)
+		f.Press(scene.BOk)
+	}
 	if g.Look().Screen != "bag" {
 		f.fail("the chest does not open")
 		return
