@@ -217,12 +217,72 @@ Máy chơi ba năm, bốn hạt giống: gửi bán 489, 511, 700, 814 nghìn xu
 
 ## Bản 1.4: phần còn lại của "mỗi năm một khác"
 
-Gói này cũng theo nguyên tắc "mượn một, nở ra nhiều": ghép nhiều nét nhỏ thay vì liệt kê vài kiểu có sẵn.
+**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao. Đang làm.** Xong bản này thì dừng, anh xem lại một lượt rồi mới sang 2.0.
 
-- **Thoại, làm trước.** Đưa mỗi người lên chừng 30 câu, ưu tiên người hay gặp, và câu biết nhắc chuyện năm ngoái. Đây là phần tốn công nhất gói này.
-- **Năm có tính nết.** Mỗi năm ghép vài nét: trời đất, mùa màng, lòng người. Ví dụ năm hạn mà làng đoàn kết khác hẳn năm hạn mà nhà nào cũng giận nhau. Đầu năm một cụ xem trời rồi đoán, có khi đoán sai. Thời tiết, giá cả, chuyện bất ngờ lệch theo (bảng `sky` trong `sim/state.go`).
-- **Hương ước.** Cuối năm, ngay trong buổi họp làng đã có, mọi người bàn một lệ cho năm sau: chợ họp hai phiên, cấm chặt rừng một mùa, nhà nào cũng trồng một luống hoa. Mình nói một câu, mỗi người bầu theo tính của họ. Lệ nào được bàn là do chuyện năm qua mà ra, có lệ hay thì giữ, có lệ hỏng thì năm sau cãi nhau rồi bỏ.
-- **Bia đá cổ.** Cô Ngoạn, khảo cổ, đã có câu nói làng này từng mang tên khác mà cô chưa đọc hết chữ. Mỗi năm tìm được một mảnh, ở những chỗ mình hay đi. Đọc dần ra chuyện ông nội và tên cũ của làng. Chú Tỉnh từng là thợ khắc đá, sẽ là người ghép.
+Bốn phần dùng chung một thứ: **mỗi năm có một cái khung riêng** (`State.Years`), và mọi con số của game (mưa, giá, cá cắn, giá mua, người thân nhanh hay chậm...) hỏi cái khung ấy qua đúng một hàm `Pct`. Tính nết của năm và lệ làng cùng vặn những con số đó, nên hai thứ tự chồng lên nhau mà không ai phải viết sẵn: năm hạn gặp lệ chia nước thì khác năm hạn không có lệ.
+
+### 1. Năm có tính nết
+
+Năm đầu như cũ để làm quen. Từ năm hai, mỗi năm ghép ba nét: một của trời, một của đất, một của lòng người. Đợt đầu 8 nét trời, 9 nét đất, 8 nét người: 576 kiểu năm. Không nét nào lặp lại năm liền trước, nét chưa gặp thì tới trước, và năm này là vì năm kia (hết hạn thì dễ mưa dầm).
+
+- **Nét nào cũng đổi cách chơi, và nhìn là thấy:** trời đổi thời tiết và mặt đất, đất đổi thứ gì trúng mùa (trúng thì mau lớn mà rớt giá), lòng người đổi cách làng đối xử với nhau.
+- **Mùng ba Tết ba cụ ngồi đoán năm** bên ấm trà: một cụ nhìn trời, một cụ nắm đất, một cụ nghe miệng người ta. Cứ năm lần thì một lần đoán trật. Mình có thể theo một cụ, đánh cuộc ấm trà. Cả năm người ta nhắc cụ nào đoán trật.
+- **Mỗi năm một chuyện lớn.** Nét trời đem tới một việc khó cho cả làng, còn làng xử ra sao thì tùy lòng người năm đó: cùng một cái giếng cạn, năm thuận thì chia nhau, năm hay giận thì cãi. Kể như phim, mình có phần trong đó.
+- **Cuối năm bà Hòa đặt tên cho năm** và chép vào sổ làng. Tên ghép từ chuyện thật đã xảy ra. Giở sổ ra xem lại được từng năm.
+
+Sáu câu:
+
+1. Người làm ruộng nào cũng gọi năm bằng tên: năm hạn, năm lụt, năm được mùa. Đoán năm ngày Tết là chuyện có thật.
+2. Ba cụ đem tới, vì Tết nào các cụ cũng cãi nhau chuyện này. Bà Hòa đặt tên vì bà giữ sổ.
+3. Lời đoán mùng ba, rồi dấu hiệu trên mặt đất, trong lời người làng, trước chuyện lớn cả tháng.
+4. Bỏ qua được hết: không nghe đoán, không đánh cuộc, chuyện lớn vắng mình thì làng tự lo.
+5. Năm sau người ta nhắc "năm ngoái", sổ làng có thêm một dòng, sản vật và giá cả đổi theo.
+6. Dùng lại chuyện bất ngờ, lời thoại, bảng tin, trang "ba năm" trong sổ. Không thêm bảng mới.
+
+**Chỗ ở:** `data/nam/tinh_net.txt`, `data/nam/ten_nam.txt`, `data/bat_ngo/nam.txt`, `sim/year.go`. Thêm một nét là thêm một đoạn.
+**Coi chừng:** nét xấu không được làm mất trắng công người chơi, nét nào cũng có mặt được. Đo lại tiền ba năm và sáu năm.
+
+### 2. Hương ước
+
+Trong buổi họp cuối năm đã có, trước khi chấm nông trại, làng bàn việc chung. Hai người đứng lên xin hai lệ khác nhau, vì chuyện năm vừa rồi của chính họ. Mình theo ai thì nói một câu, hoặc ngồi nghe. Rồi giơ tay, đếm tay ngay trước mặt.
+
+- **Ai bầu theo tính người nấy:** lệ có lợi hay phiền cho nghề của họ, thân sơ với người xin lệ, tính nết riêng. Ai thân với mình từ năm tim thì nghiêng theo mình, chứ không phải mình nói gì cũng được.
+- **Lệ đổi luật chơi thật** trong cả năm sau, nhìn thấy được trên bản đồ, và người ta theo, than, hay làm lén. Đợt đầu 14 lệ.
+- **Năm sau họp lại xem lệ ra sao.** Lệ hay thì giữ, lệ dở thì cãi nhau rồi bỏ. Cùng lúc tối đa ba lệ. Có lệ bỏ rồi mà dấu của nó còn mãi trong làng.
+
+Sáu câu:
+
+1. Làng nào ngày xưa cũng có hương ước, có lệ cấm rừng, mùa cá đẻ, ngày rằm quét đường.
+2. Người xin lệ là người vừa gặp chuyện: hết cá, mất ngủ, gãy cành đào.
+3. Mấy hôm trước buổi họp họ đã nói cạnh nói khóe, đi vận động từng nhà.
+4. Không họp cũng không sao: làng bầu lấy. Phạm lệ thì bị nhắc, không bị phạt nặng.
+5. Đường làng, sân nhà, giờ giấc đổi theo lệ. Lệ bỏ rồi vẫn có người tiếc.
+6. Dùng lại buổi họp làng, lời thoại, bảng tin. Không thêm bảng mới.
+
+**Chỗ ở:** `data/nam/le.txt`, `sim/rule.go`, cảnh ở `data/canh/ket_cuc.txt`. Thêm một lệ là thêm một đoạn.
+
+### 3. Bia đá cổ
+
+Một tấm bia vỡ, các mảnh nằm ở những chỗ mình đi ngang mỗi ngày. Mảnh nào lộ ra cũng vì một chuyện tự nhiên: nước rút, bão đào, nhà sửa, người ta đem bán. Tìm được thì cô Ngoạn đọc, chú Tỉnh ghép. Cái bia lớn dần lên giữa làng, ai đi qua cũng thấy.
+
+- Không quá một mảnh trong hai tháng, không bắt đi tìm, không có mũi tên chỉ đường.
+- Đọc dần ra một câu chuyện liền mạch. **Nội dung giữ kín với anh**, kể cả bao nhiêu mảnh và mảnh cuối ở đâu. Mảnh cuối chừa cho bản 2.0.
+- Chú Tỉnh có chuyện riêng trong đó.
+
+Sáu câu:
+
+1. Đá cũ kê bậc thềm, lót chuồng, chặn lưới là chuyện làng nào cũng có.
+2. Cô Ngoạn tìm từ lâu, đã nói từ bản 1.0. Mảnh đầu tiên lộ ra ở nhà mình.
+3. Mỗi mảnh có dấu trước: người ta vấp, người ta kể có hòn đá lạ.
+4. Không nhặt thì mảnh nằm đó, lần khác lại gặp.
+5. Bia đứng giữa làng, chuyện cũ thành chuyện người ta kể nhau.
+6. Dùng lại chuyện bất ngờ, sổ ghi chuyện, một chỗ đứng trên bản đồ.
+
+**Chỗ ở:** `data/bat_ngo/bia.txt` (có bí mật, anh đừng mở).
+
+### 4. Thoại
+
+Người ở làng lên chừng 30 câu mỗi người, đúng giọng của họ. Câu gắn với tính nết năm, với lệ, với chuyện năm ngoái, nên năm nào nghe cũng khác. `tools/thu_moi.py` tính thêm các loại mới này.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
