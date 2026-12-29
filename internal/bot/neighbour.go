@@ -369,7 +369,8 @@ func (f *Farmer) market() {
 	if !f.Travel("lang_giua", "sap_minh") {
 		return
 	}
-	for try := 0; try < 3 && s.Count["cho_ngay"] != s.Day+1; try++ { // somebody may step in between
+	for try := 0; try < 3 && s.Count["cho_ngay"] != s.Day+1; try++ { // somebody may step in between, and needs a moment to pass
+		f.Wait(60 * min(try, 1))
 		f.Press(scene.BOk)
 		f.Hush(func(p []string) int { return 0 })
 		f.Quiet()
