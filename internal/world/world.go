@@ -236,6 +236,13 @@ func (m *Map) path(a, b Pt, short bool) []Pt {
 		return !m.moving(l, b) && !m.moving(r, b) && !m.moving(l, t) && !m.moving(r, t)
 	}
 	s, g := m.near(cell(a), ok), m.near(cell(b), ok)
+	if short { // the player cannot step through what he stands against
+		if q := m.near(cell(a), func(i int) bool {
+			return ok(i) && m.open(a, Pt{float64(i%m.CW)*8 + 8, float64(i/m.CW)*8 + 6})
+		}); q >= 0 {
+			s = q
+		}
+	}
 	if s < 0 || g < 0 {
 		return nil
 	}
@@ -310,6 +317,18 @@ func (w *World) Way(x, y float64) []Pt {
 		p = m.path(Pt{w.Me.X, w.Me.Y}, Pt{x, y}, true)
 	}
 	return p
+}
+
+// open tells whether one can walk straight from a to b.
+func (m *Map) open(a, b Pt) bool {
+	n := int(max(math.Abs(b.X-a.X), math.Abs(b.Y-a.Y)))/2 + 1
+	for i := 1; i <= n; i++ {
+		k := float64(i) / float64(n)
+		if !m.Free(a.X+(b.X-a.X)*k, a.Y+(b.Y-a.Y)*k) {
+			return false
+		}
+	}
+	return true
 }
 
 // near finds the closest free cell when the wanted one is taken; of two as close, the one in front, for people stand behind counters.

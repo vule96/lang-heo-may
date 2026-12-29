@@ -45,8 +45,8 @@ func TestRunToPlaces(t *testing.T) {
 					}
 				}
 				to, at, in := g.goal(place)
-				if g.Top() == Scene(c) { // he is there already
-					if g.W.Me.Map != to {
+				if g.Top() == Scene(c) { // he is there already, or the road is not built yet
+					if g.W.Me.Map != to && g.W.Route(g.W.Me.Map, to) != nil {
 						t.Errorf("%v at %v: %s refused", start, min, place)
 					}
 					continue
