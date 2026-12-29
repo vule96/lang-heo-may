@@ -201,23 +201,19 @@ Con vật lạ lên hội, rồi thành tích rối, tiếng đồn làm chợ �
 
 Anh gửi video và ảnh bản GBA ngày xưa anh mê (29/12/2026, 6:14 đến 6:30) và nói: nhà cửa mỗi nhà một kiến trúc, gần nhau mà cân đối, có hàng rào, vườn hoa; chuồng bò, gà, cừu, chó, hòm thư dễ thương; hồ, suối đẹp; hang động ra hang động; nội thất; đi ngủ thì nhảy lên giường; chuyện bất ngờ kể bằng ảnh và góc máy cho tới hết rồi mới điều khiển lại được; "những gì hay ho, đẹp, dễ thương hãy học hỏi và triển khai". Chỉ học cái hay, mọi hình đều tự vẽ.
 
-Làm ở nhánh `lang-dep`, chưa đóng bản. **Đã xong:**
+**Xong 29/12/2026:**
 
-- Đất, đường, nước, đá có vân; sóng lấp lánh, thác nước thật; tuyết nhìn ra tuyết.
+- Đất, đường, nước, đá có vân; sóng lấp lánh, thác nước thật; tuyết nhìn ra tuyết; đất cuốc liền thành luống.
 - Nhà nào ra nhà nấy, rào, cổng, vườn hoa; nông trại vẽ lại hết; mười bản đồ xếp lại, gần nhau hơn.
 - Hang động: tám kiểu hang, hai sảnh lớn sau cửa mỏ.
 - Nội thất mọi phòng, tường cao hơn, đèn và cửa sổ buổi tối.
 - Đi ngủ: ngáp, nhảy lên giường, nảy một cái, kéo chăn; sáng dậy làm ngược lại.
 - Chuyện bất ngờ kể như phim: 67 bức tranh, bức nào cũng cử động (`art/canh_phim.py`), máy quay lia, tiến, lùi, chữ chạy dưới tranh, khép vòng tròn quanh mình khi hết chuyện rồi mới trả lại quyền điều khiển. Tranh đã xem thì nằm trong sổ, mở ra xem lại được. **Đừng gửi mấy bức này cho anh, anh muốn tự gặp.**
+- Cảnh mở đầu kể bằng năm bức tranh. Màn hình đầu là tranh làng nhìn từ trên đồi, theo mùa của nông trại vừa chơi, chưa có nông trại thì là mùa thu.
+- Bản đồ cạnh tờ lịch vẽ thẳng từ mười bản đồ thật (`art/tranh_lang.py`), cái ghim đứng đúng chỗ mình đang đứng.
+- Đã xem từng cảnh trong `data/canh`, từng hội, mọi bản đồ ở bốn mùa và ban đêm. Không ai đứng khuất sau cây hay mái nhà nữa; hội hát, múa rối có hàng khán giả trước sân khấu (`dung hang`).
 
-**Còn lại, theo thứ tự:**
-
-1. Mặt đất đã cuốc: các ô đang rời nhau như viên gạch, vẽ lại cho liền thành luống.
-2. Cảnh mở đầu (`data/canh/mo_dau.txt`) kể bằng tranh như chuyện bất ngờ.
-3. Xem lại từng cảnh trong `data/canh` và từng hội trên bản đồ, căn phòng mới. Chỗ đứng đã sửa bằng `CHO=1 go test ./internal/scene -run TestPlacesOfScenes -v`, nhưng chưa nhìn từng cảnh.
-4. Bản đồ làng vẽ tay (`art/tranh_lang.py`) khớp lại với làng mới; ảnh README (`art/gioi_thieu.py`), tranh bộ cài (`art/bo_cai.py`), thảm trong `do_moi.THAM`.
-5. Xem các bản đồ ở cả bốn mùa và ban đêm (mới xem đủ mùa hạ, làng giữa thì thêm thu và đông).
-6. Cất một file lưu của 1.2.0 vào `internal/bot/testdata`, đổi `Version`, máy chơi ba năm bốn hạt giống, đóng gói, thử trong Wine, quay clip, giao.
+Máy chơi ba năm, bốn hạt giống: gửi bán 489, 511, 700, 814 nghìn xu, không vướng chỗ nào. Cao hơn mốc cũ (417 đến 639) vì nhà gần nhau hơn, đi bộ ít hơn. Muốn ghìm lại thì sửa giá, không kéo nhà ra xa.
 
 ## Bản 1.4: phần còn lại của "mỗi năm một khác"
 

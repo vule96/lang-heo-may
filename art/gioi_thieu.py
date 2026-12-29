@@ -1,7 +1,5 @@
-"""The three pictures of the README: docs/gioi-thieu.jpg, bon-mua.jpg, dan-lang.jpg.
-
-gioi_thieu.py <folder with chang2.mp4 .. chang5.mp4, each made by: go run ./cmd/xuong phim chang2.mp4 chang2>
-Moments are given in seconds: look at the result, a line of talk may be caught half written."""
+"""The three pictures of the README: docs/gioi-thieu.jpg, bon-mua.jpg, dan-lang.jpg. They come straight out of the workshop
+(cmd/xuong): python gioi_thieu.py. None of them may show a surprise."""
 
 import json
 import subprocess
@@ -16,7 +14,7 @@ import pixfont
 
 PAPER, INK, GREEN = (255, 247, 222), (74, 48, 32), (38, 122, 52)
 BAMBOO, DARK = (70, 150, 58), (36, 92, 36)
-FILMS, TMP = sys.argv[1], tempfile.mkdtemp()
+TMP = tempfile.mkdtemp()
 
 
 def write(im, s, x, y, col, k=3):
@@ -43,34 +41,29 @@ def caption(im, mid, y, name, words=""):
         write(im, words, x, y, INK)
 
 
-def film(n, second):
-    out = f"{TMP}/{n}_{second}.png"
-    subprocess.run(["ffmpeg", "-v", "error", "-ss", str(second), "-i", f"{FILMS}/chang{n}.mp4", "-frames:v", "1", out], check=True)
-    return Image.open(out).convert("RGB")
-
-
 def shot(*words):
     out = f"{TMP}/shot.png"
     subprocess.run(["go", "run", "./cmd/xuong", "anh", out, "k=3", *words], cwd="..", check=True, stdout=subprocess.DEVNULL)
     return Image.open(out).convert("RGB")
 
 
+CLEAN = "dem=nha:3+bo_chi_dan:1"
 SCENES = [
-    (lambda: shot("scene=title"), "Làng Heo May", "nông trại ông nội để lại"),
-    (lambda: film(3, 73), "Nông trại", "41 loại cây, nuôi cả đàn"),
-    (lambda: film(2, 37.5), "Hầm mỏ", "hai hầm, sâu tới 255 tầng"),
-    (lambda: film(2, 63), "Câu cá", "48 loại, mưa nắng mỗi khác"),
-    (lambda: film(4, 15), "Hẹn hò", "bảy cô gái, trả lời sao tùy mình"),
-    (lambda: film(4, 51), "Đám cưới", "cả làng tới dự"),
-    (lambda: film(5, 20.5), "Lễ hội", "20 hội mỗi năm"),
-    (lambda: film(5, 82.4), "Bất ngờ", "34 chuyện, có chuyện rất hiếm"),
-    (lambda: film(5, 124), "Ba năm", "cả làng họp, chín kết cục"),
+    (("scene=title",), "Làng Heo May", "nông trại ông nội để lại"),
+    (("map=nong_trai", "x=27", "y=31", "field=1", "day=38", "at=930", CLEAN), "Nông trại", "43 loại cây, bốn mùa"),
+    (("map=nong_trai", "x=53", "y=42", "day=12", "at=1000", "nuoi=bo:3+cuu:2+de:1+ga:3+vit:2+cho:1", "tim=6", "ra=1", "frames=200", CLEAN), "Vật nuôi", "thân thì chạy ra đón"),
+    (("ham=mo_thac:34", "day=20", CLEAN), "Hầm mỏ", "hai hầm, sâu tới 255 tầng"),
+    (("map=quan_ba_noi", "day=40", "at=1900", "x=10", "y=10", "met=1", CLEAN), "Trong làng", "nhà nào cũng vào được"),
+    (("scene=cut:cap_phao_hoa:yen", "day=53", "at=2000", "frames=700"), "Hẹn hò", "bảy cô gái, bảy câu chuyện"),
+    (("scene=cut:dam_cuoi:suong", "day=20", "frames=560"), "Đám cưới", "cả làng tới dự"),
+    (("map=lang_giua", "x=49", "y=24", "day=0", "at=1000", "frames=200", CLEAN), "Lễ hội", "20 hội mỗi năm"),
+    (("scene=assembly", "day=359", "frames=200"), "Ba năm", "cả làng họp, chín kết cục"),
 ]
 W, H = 600, 338
 im = Image.new("RGB", (1920, 3 * (H + 84) + 24), PAPER)
 for i, (get, name, words) in enumerate(SCENES):
     x, y = 30 + i % 3 * 630, 30 + i // 3 * (H + 84)
-    framed(im, get(), x, y, W, H)
+    framed(im, shot(*get), x, y, W, H)
     caption(im, x + W // 2, y + H + 8, name, words)
 im.save("../docs/gioi-thieu.jpg", quality=88)
 

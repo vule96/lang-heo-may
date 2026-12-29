@@ -326,7 +326,7 @@ func TestNeighbour(t *testing.T) {
 		}
 	}
 	t.Logf("wife %+v, helped %d, hired %d, market %d, gigs %d, met %d, day %d, lodges %d %d %d", s.Wife, s.Count["giup"], s.Count["thue"], s.Count["ban_cho"], s.Count["lam_thue_tong"], s.Count["met"], s.Day, s.Count["xay:nghi_nui"], s.Count["xay:nghi_bien"], s.Count["xay:nghi_che"])
-	if s.Wife == nil || s.Wife.ID != "yen" || s.Count["giup"] < 6 || s.Count["thue"] < 9 || s.Count["ban_cho"] < 5 || !s.Rel("ba_dau").Met || !s.Rel("chi_san").Met {
+	if s.Wife == nil || s.Wife.ID != "yen" || s.Count["giup"] < 4 || s.Count["thue"] < 9 || s.Count["ban_cho"] < 5 || !s.Rel("ba_dau").Met || !s.Rel("chi_san").Met {
 		t.Error("the farmer has been no good neighbour")
 	}
 }

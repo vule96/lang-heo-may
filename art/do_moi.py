@@ -1079,14 +1079,33 @@ SIGN = {n: spr(s, PAL) for n, s in BEP.items()}
 
 
 def tham(a, b, c, W=64, H=40):
-    """A rug with a border of squares and a fringe."""
+    """A woven rug: border, a chain of small lozenges, a big one in the middle, fringes at both ends."""
     m = np.zeros((H + 3, W, 4), np.uint8)
-    m[:H] = (*C(b), 255)
-    m[0], m[H - 1], m[:H, 0], m[:H, W - 1] = [(*C(c), 255)] * 4
-    m[2, 2 : W - 2], m[H - 3, 2 : W - 2], m[2 : H - 2, 2], m[2 : H - 2, W - 3] = [(*C(a), 255)] * 4
-    for y in range(8, H - 6, 8):
-        for x in range(8, W - 6, 8):
-            m[y : y + 2, x : x + 2] = (*C(a), 255)
+
+    def R(x, y, w, h, col):
+        m[y : y + h, x : x + w] = (*C(col), 255)
+
+    def F(x, y, w, h, col):
+        R(x, y, w, 1, col), R(x, y + h - 1, w, 1, col), R(x, y, 1, h, col), R(x + w - 1, y, 1, h, col)
+
+    go = "#ffe6a8"
+    R(0, 0, W, H, c), R(1, 1, W - 2, H - 2, b), R(1, 1, W - 2, 1, a)
+    F(3, 3, W - 6, H - 6, go), F(6, 6, W - 12, H - 12, c)
+    for x in range(8, W - 9, 6):
+        R(x, 4, 2, 1, a), R(x, H - 5, 2, 1, a)
+    for y in range(9, H - 9, 6):
+        R(4, y, 1, 2, a), R(W - 5, y, 1, 2, a)
+    for q, k in ((12, c), (10, go), (8, a), (5, b), (2, go)):
+        for j in range(-q, q + 1):
+            w = int((q - abs(j)) * 1.7)
+            if w > 0:
+                R(W // 2 - w, H // 2 + j, 2 * w, 1, k)
+    for x, y in ((11, 11), (W - 14, 11), (11, H - 14), (W - 14, H - 14)):
+        R(x, y + 1, 3, 1, go), R(x + 1, y, 1, 3, go)
+    r = np.random.default_rng(7)
+    for _ in range(90):  # the weave
+        x, y = int(r.integers(2, W - 4)), int(r.integers(2, H - 2))
+        m[y, x : x + 2, :3] = m[y, x : x + 2, :3] * 0.93
     m[H : H + 2, 1 : W - 1 : 2] = (*C("#fff0d0"), 255)
     return m
 

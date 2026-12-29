@@ -1,13 +1,13 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.0.2**, ngày 28/12/2026, đủ năm chặng trong thiết kế đầu, sửa lỗi rè loa của 1.0.1. Nhánh `main` là bản 1.2.0 (hội mỗi năm một khác, chợ lớn theo mình, ghe buôn từ nhiều miền), trước đó là 1.1.0 (người và vật vẽ lại hết, góc nhìn gần, ai cũng biết vui buồn). Hai tag `v1.1.0`, `v1.2.0` nằm sẵn trong thư mục trên máy anh, chờ anh đẩy lên.
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.2.0** (29/12/2026). `main` là bản **1.3.0**, gói làng đẹp: làng, nhà, hang, phòng vẽ lại hết, chuyện bất ngờ và cảnh mở đầu kể như phim. Tag `v1.3.0` chờ anh đẩy lên.
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
 ## Chủ dự án đã chốt
 
 - Trao đổi bằng tiếng Việt, ngắn gọn, gọi là "anh". Commit message viết bằng tiếng Anh.
-- **Từ tối 28/12/2026 anh giao hẳn:** anh chưa chơi bản nào, muốn làm xong hết kế hoạch rồi mới chơi. Làm lần lượt 1.2 → 1.3 → 2.0 → 3.0 theo `docs/ke-hoach.md`, tự quyết thiết kế, không dừng lại xin duyệt. Vẫn viết thiết kế nửa trang vào `docs/ke-hoach.md` trước khi viết code, trả lời đủ sáu câu, ghi rõ chỗ nào mình tự quyết. Không thêm tính năng ngoài kế hoạch. Vì không có người chơi thử, bài thử và máy tự chơi phải kỹ hơn.
+- **Từ tối 28/12/2026 anh giao hẳn:** anh chưa chơi bản nào, muốn làm xong hết kế hoạch rồi mới chơi. Làm lần lượt 1.2 → 1.3 → 1.4 theo `docs/ke-hoach.md`; **xong 1.4 thì dừng, anh xem lại một lượt rồi mới sang 2.0** (anh dặn sáng 29/12/2026), tự quyết thiết kế, không dừng lại xin duyệt. Vẫn viết thiết kế nửa trang vào `docs/ke-hoach.md` trước khi viết code, trả lời đủ sáu câu, ghi rõ chỗ nào mình tự quyết. Không thêm tính năng ngoài kế hoạch. Vì không có người chơi thử, bài thử và máy tự chơi phải kỹ hơn.
 - Muốn chơi lâu hơn ba năm: thêm nhiều năm, kèm nhiều nhân vật, hoạt động, chuyện bất ngờ để không lặp.
 - Không force-push.
 - Tên, nhân vật, bản đồ, lời thoại, hình, nhạc đều tự nghĩ, không lấy của Harvest Moon hay game nào khác. Mượn ý về lối chơi thì được.
@@ -63,7 +63,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 ## Trước khi báo xong
 
 1. `gofmt -l cmd internal`, `go vet ./...`, `GOOS=windows go vet ./cmd/heomay`, `go test ./...` (4 đến 5 phút trên máy 2 nhân).
-2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn.
+2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn. Bản 1.3.0: 489 đến 814 nghìn, vì làng gần lại nên đỡ mất giờ đi bộ.
 3. Sửa hình hay bảng: **tự xem ảnh** bằng `cmd/xuong` (`anh`, `luoi`, `canh`). Bài thử không biết hình xấu hay đẹp, cũng không biết con số trên bảng có nghĩa hay không.
 4. Trước khi giao: `sh app/build.sh`, rồi chơi bằng phím và chuột thật trong Wine với `tools/wine.sh`. Một phím Enter ở màn đầu là "Chơi tiếp" khi đã có file lưu. **Rồi nghe bằng `tools/nghe.sh game.exe`:** nó thu tiếng ra loa, so với nhạc gốc và nói ĐÚNG hay HỎNG.
 5. Sửa `app/build.sh`, `app/setup.nsi`: thử đủ vòng cài, cài đè lúc game đang mở, chơi, gỡ, xem file lưu còn không. NSIS là chương trình 32-bit nên Wine cần `wine32`.
@@ -92,7 +92,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Máy tự chơi mở nhầm bảng rồi đi tiếp** thì kẹt mấy trăm ngày sau đó. `Travel` giờ tự đóng bảng trước khi đi; viết việc mới cho máy thì sau khi bấm nút gọi `Hush` rồi `shut`.
 - **Chữ:** font tự vẽ (`art/lib/pixfont.py`), thiếu ký tự thì hiện "?". `TestScreens` bắt lỗi này.
 - **Thêm người:** bảng hình và chân dung phải vẽ lại, nhìn cả bảng (`art/ca_lang.py`) để chắc là không giống ai. **Đừng chạy lại `art/doi_mat.py`:** nó ghi đè nét mặt trong `dan_lang.json`.
-- **Vẽ lại hình:** trong `art/` chạy `xuat.py`, `ban_do.py`, `phong.py`, `canh_phim.py` theo đúng thứ tự (bản đồ lấy cửa nhà từ `xuat.py`, tranh phim lấy hình từ cả ba), rồi `bo_cai.py` nếu muốn đổi tranh bộ cài. `xuat.py di` chỉ vẽ lại người (8 giây), `hinh` chỉ đồ vật và con vật, `toi` chỉ nhân vật chính. `canh_phim.py ten_tranh` chỉ vẽ một bức. Công cụ `xuong` gói sẵn hình bên trong: vẽ xong phải `go build` lại rồi mới xem.
+- **Vẽ lại hình:** trong `art/` chạy `xuat.py`, `ban_do.py`, `phong.py`, `canh_phim.py`, `tranh_lang.py` theo đúng thứ tự (bản đồ lấy cửa nhà từ `xuat.py`, tranh phim và bản đồ làng lấy hình từ mấy cái trước), rồi `bo_cai.py` nếu muốn đổi tranh bộ cài. Dời nhà trong `ban_do.py` thì chạy lại `tranh_lang.py`, cái ghim trên bản đồ đi theo. `xuat.py di` chỉ vẽ lại người (8 giây), `hinh` chỉ đồ vật và con vật, `toi` chỉ nhân vật chính. `canh_phim.py ten_tranh` chỉ vẽ một bức. Công cụ `xuong` gói sẵn hình bên trong: vẽ xong phải `go build` lại rồi mới xem.
 - **Người trên bản đồ** cao 42 hàng, đế giày ở hàng 40, vẽ từ bảng vóc dáng `DANG` trong `art/nguoi.py` và bảng nét mặt trong `art/dau.py`. Mỗi người 12 khung: ba hướng, mỗi hướng đứng, hai bước, ngồi. Nét mặt lúc vui buồn là những miếng vá nhỏ (`net.png`) đè lên khung đang đứng, nên đổi chỗ cái đầu thì phải đổi cả `sink` (ngồi) hoặc chỗ nhích một hàng (bước).
 - **Ai ngồi, ai đứng** là do chỗ đứng: tới một điểm có ghế (`ghe`) hay băng (`ghe_dai`) thì tự ngồi (`seat` trong `scene/village.go`). Muốn ai ngồi thì đặt ghế ngay điểm đó, không cần ghi gì thêm.
 - **Trong cảnh, máy ảnh tự nhích để thấy người đang nói** (`follow` trong `scene/cut.go`), nhưng phòng nhỏ vừa khung thì không nhích được: đừng đặt người nói sát vách trái, chân dung che mất. `TestCutsEnd` bắt lỗi này.
@@ -111,7 +111,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 ## Chưa kiểm được
 
 - Anh mở 1.0.1 trên Windows thật tối 28/12/2026: cài được, vào được, tiếng rè to; bản 1.0.2 anh nói đã hết rè. Độ mượt, tay cầm thật, bộ gõ thì chưa ai thử. Mới thử bằng Wine và máy tự chơi.
-- Bản 1.1.0 và 1.2.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
+- Bản 1.1.0 tới 1.3.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
 - Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
 - **Bản Mac: chưa ai chơi thử trên máy Mac thật.** GitHub Actions đã đóng xong (28/12/2026), file có đủ chip Apple và Intel. Trên máy Mac của GitHub, game mở được và sau 20 giây vẫn chạy. Ảnh chụp lúc đó (`mac-mo-thu` ở mục Artifacts của lượt chạy) chưa ai xem: nơi làm việc của Claude bị chặn tải Artifacts, nhờ anh mở.
@@ -147,9 +147,9 @@ Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](doc
 1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
 2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong, anh đã chốt kiểu hình người (29/12/2026), chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
 3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong ở `main`; phần màu còn dở, bàn với anh rồi mới làm tiếp), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
-4. **Bản 1.3.0, gói làng đẹp** (góp ý của anh sáng 29/12/2026, làm trước mọi thứ khác): đang làm ở nhánh `lang-dep`. Phần nào xong, phần nào còn thì xem `docs/ke-hoach.md`, mục "Bản 1.3.0".
+4. **Bản 1.3.0, gói làng đẹp** (góp ý của anh sáng 29/12/2026): xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.3.0".
 5. **Bản 1.4:** thoại, năm có tính nết, hương ước, bia đá cổ.
-6. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
+6. **Bản 2.0, chương hai, năm 4 đến 6** (chỉ bắt đầu sau khi anh xem lại 1.4): trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
 7. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
 
 Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay ý đó, kèm ngày duyệt. Xong ý nào thì đánh dấu ý ấy.
@@ -163,5 +163,6 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.0.2 (28/12/2026): vá gấp từ mã 1.0.1 (nhánh `sua-1.0.2`, tag `v1.0.2`): tiếng đúng, nhặt được trứng nằm chồng, hình con vật không che chữ. Anh đã đẩy tag, bản dựng xong ("build thành công").
 - 1.1.0 (không đăng): bản thử giao trong chat đêm 28/12/2026. Có tag nhưng GitHub dựng không xong, vì tag trỏ vào commit mà bài thử `TestWorker` còn hỏng (máy tự chơi đứng kẹt, không phải lỗi game). Bỏ qua, 1.2.0 có đủ mọi thứ của nó.
 - 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
+- 1.3.0 (29/12/2026): gói làng đẹp. Đã thử trong Wine, chờ anh đẩy tag.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

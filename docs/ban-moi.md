@@ -1,4 +1,4 @@
-Bản 1.2.0 làm cho năm sau không giống năm trước: hội đổi đề, chợ lớn lên theo mình, ghe từ xa tìm tới bến. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
+Bản 1.3.0 vẽ lại cả làng, và kể chuyện bằng tranh. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
 
 **Cài đặt**
 
@@ -7,16 +7,20 @@ Bản 1.2.0 làm cho năm sau không giống năm trước: hội đổi đề, 
 
 **Mới trong bản này**
 
-- **Hội mỗi năm một khác.** Từ năm thứ hai, hội nào cũng có thể đổi đề, và đổi đề là đổi luật chơi thật: gói bánh bịt mắt, cấy lùi, bơi ngược sóng. Có năm khách lạ ghé, có năm hỏng giữa chừng. Tích rối nước và bài hát kể đúng chuyện vừa xảy ra trong làng, năm sau người ta còn nhắc.
-- **Hội tự phát.** Dựng xong một công trình, được mùa lớn, qua một cơn hoạn nạn thì làng bày thêm một hội ngoài lịch.
-- **Chợ phiên lớn theo mình.** Bán thứ gì nhiều thì chợ nghiêng về thứ ấy và mang tên ấy. Hàng xóm ra mở sạp, mỗi người một cớ. Khách ở xa tuần nào cũng ghé, kể thêm một đoạn chuyện. Trong tuần để ý nghe thì biết phiên tới ai cần gì, mang đúng món thì họ trả hơn giá.
-- **Bãi chợ mới.** Bán đắt quá thì chợ chật, góp gỗ, đá, tiền là có hai dãy lều với một cái cổng.
-- **Ghe buôn từ nhiều miền.** Góp xong bến tàu lớn thì có người từ nơi xa tìm tới, mỗi miền một kiểu làm ăn. Gửi một món theo ghe, vài tuần sau có hồi âm kèm quà.
-- **Thêm người, thêm đồ.** 119 nhân vật (thêm 22), hai loại cây chỉ người ở xa mới có hạt, năm món bày trong nhà, vài chục món ăn, món chơi mua ở chợ và ở bến.
+- **Làng vẽ lại hết.** Nhà nào một kiểu kiến trúc riêng, có hàng rào, cổng, vườn hoa. Nhà gần nhau hơn, đường sá, hồ sen, suối, thác nước đều làm lại. Đủ bốn mùa, tối đến thì cửa sổ sáng đèn.
+- **Nông trại dễ thương hơn.** Nhà mình, chuồng gà, chuồng bò, chuồng chó, hòm thư, giếng, thùng gửi hàng, chỗ nào cũng có hình mới. Đất cuốc xong thì liền thành luống.
+- **Hang động ra hang động.** Cửa mỏ, sảnh lớn, và tám kiểu hang ở dưới sâu.
+- **Trong nhà đầy đặn.** Phòng nào cũng có đồ đạc của chủ nhà, đèn, thảm, tranh, cửa sổ đổi theo giờ.
+- **Đi ngủ là nhảy lên giường,** kéo chăn; sáng dậy vươn vai rồi mới xuống.
+- **Chuyện bất ngờ kể như phim.** Có tranh vẽ, máy quay lia tới, lại gần, lùi ra, hết chuyện mới trả lại quyền điều khiển. Tranh nào xem rồi thì nằm trong sổ sưu tầm, mở ra xem lại được. Cảnh mở đầu cũng kể bằng tranh.
+- **Bản đồ làng mới** cạnh tờ lịch (phím M): vẽ đủ từng căn nhà theo mùa, cái ghim đi theo đúng chỗ mình đứng.
+- **Màn hình đầu mới,** theo mùa của nông trại vừa chơi.
 
 **Sửa**
 
-- Đang giằng cá thì không còn bị bảng lời thoại chen ngang.
-- Trong các bảng chọn đồ, bấm xuống mà hàng dưới ngắn hơn thì tới món cuối, không đứng yên.
+- Ở lễ hội và trong các cảnh truyện, không còn ai đứng khuất sau cây hay mái nhà. Hội hát, múa rối có hàng khán giả trước sân khấu.
+- Hình ngày hội trên lịch không còn tràn ra khỏi ô.
+- Trứng trong chuồng không còn rơi vào chỗ không nhặt được.
+- Nhân vật đi tới chỗ trong cảnh truyện không còn quay lưng lại vào phút chót.
 
-Lên thẳng từ bản 1.0 thì có thêm mọi thứ của 1.1.0: người và vật vẽ lại hết, góc nhìn gần, mệt thì thấy ngay trên mặt, con non có mẹ có bố. Ai còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.
+Ai đang ở bản 1.1.0 trở về trước thì có thêm mọi thứ của 1.2.0: hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nơi xa. Còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.

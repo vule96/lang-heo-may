@@ -35,7 +35,7 @@ import (
 //	thu_ve 11 scene       a letter comes in so many days, and that scene with it          hom flag = this very day
 //	o_lai id 30           somebody who came by boat lives here for so many days
 //	don_san               the square without today's stands and decorations
-//	cat name ... | bay name ...   takes these decorations of the feast away | puts them back
+//	cat name ... | bay name ...   takes these things away, of the map or of the feast | puts them back
 //	tat | thap            its lamps go out | are lit again
 //	quanh                 whoever is there today stays there, except where the scene needs the room
 //	phao 300              fireworks for so many frames
@@ -863,7 +863,7 @@ func (g *Game) CheckCuts() []string {
 			case "gio", "cho", "tieng", "nhac", "ke", "==", "toi", "sang", "rung", "co", "dem", "tien", "neu", "toi_nhan", "nhan", "hang", "hoa_giai", "dat_ten", "phao", "quanh", "tam_mat", "vui_ca_lang", "don_san", "tat", "thap", "hom":
 			case "cat", "bay":
 				for _, n := range a {
-					if !g.A.Has("v/"+n) && moving[n] == 0 {
+					if !g.A.Has("v/"+n) && !g.A.Has("p/"+n) && moving[n] == 0 {
 						e = "no such decoration"
 					}
 				}

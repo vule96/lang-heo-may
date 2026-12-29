@@ -2,7 +2,7 @@
 
 Game nông trại cho Windows và Mac, tiếng Việt: thừa hưởng nông trại bỏ hoang của ông nội, gây dựng lại, làm quen cả làng, lấy vợ sinh con. Sau ba năm cả làng họp đánh giá, rồi chơi tiếp không giới hạn. Chơi bằng bàn phím, chuột hoặc tay cầm, không cần mạng.
 
-![Màn hình đầu, nông trại, hầm mỏ, câu cá, hẹn hò, đám cưới, lễ hội, chuyện bất ngờ và họp làng](docs/gioi-thieu.jpg)
+![Màn hình đầu, nông trại, vật nuôi, hầm mỏ, quán ăn, hẹn hò, đám cưới, lễ hội và họp làng](docs/gioi-thieu.jpg)
 
 ## Tải về
 
@@ -32,7 +32,7 @@ Mọi phiên bản nằm ở trang [Releases](https://github.com/vule96/lang-heo
 - **Lễ hội**: 20 hội mỗi năm, 18 hội có trò chơi hoặc thi đấu: gói bánh chưng, đua thuyền, đua ngựa, thi gà, ném tuyết. Từ năm thứ hai, hội nào cũng có thể đổi đề, có khách lạ, có chuyện trục trặc, và năm sau làng còn nhắc lại.
 - **Chợ phiên**: sáng thứ Bảy bày sạp ra bán, mặc cả từng món. Bán thứ gì nhiều thì chợ nổi tiếng vì thứ ấy: chợ có tên, có thêm sạp của hàng xóm, có khách ở xa tuần nào cũng ghé. Nghe người ta nói chuyện trong tuần thì biết phiên tới ai đang cần gì.
 - **Ghe buôn từ xa**: góp xong bến tàu lớn thì có người từ những nơi chưa ai trong làng thấy tìm tới, mỗi nơi một kiểu làm ăn. Gửi một món theo ghe, vài tuần sau có hồi âm.
-- **Chuyện bất ngờ**: 34 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng. Xử lý cách nào thì về sau làng nhớ cách đó.
+- **Chuyện bất ngờ**: 34 chuyện, như bão, trộm, trẻ lạc, kho báu, hồ ly trắng, kể như phim ngắn có tranh vẽ. Xử lý cách nào thì về sau làng nhớ cách đó.
 - **Người và vật biết vui buồn**: mệt thì mắt sụp, hết sức thì xanh mặt, cố nữa là lảo đảo rồi ngất. Dân làng cười, giận, co ro, ngáp tùy lúc. Bò cừu thân rồi thì chạy ra đón, bị bỏ quên thì quay lưng, sấm nổ thì nép vào nhau.
 - **Ba năm**: làng chấm tám mặt, có chín kết cục. Sổ sưu tầm bảy trang, trang nào đầy cũng có quà.
 
@@ -140,7 +140,7 @@ Ra `dist/Lang-Heo-May-Mac.dmg`, bên trong là app chạy cả chip Apple lẫn 
 3. Đẩy lên một tag cùng số:
 
 ```bash
-git tag v1.2.0 && git push origin v1.2.0
+git tag v1.3.0 && git push origin v1.3.0
 ```
 
 Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.
@@ -192,9 +192,10 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Ghe buôn**: `ghe/mien.txt` (miền nào, ai tới, bán gì, kiểu làm ăn, cảnh nào diễn khi nào), `hoi_am.txt` (gửi món gì thì nhận lá thư nào, kèm gì), `beo.txt` (câu đố), `hom.txt` (hòm đấu giá), `tieng_la.txt` (một thứ tiếng lạ), `don_xa.txt` (chuyện của mình đi xa rồi quay về); cảnh ở `canh/ghe.txt`, lời lúc họ lên bờ ở `loi_thoai/ghe.txt`. Mấy file này gần như toàn chuyện giữ kín.
 - **Chuyện bất ngờ**: `bat_ngo/*.txt`, mỗi chuyện một dòng đầu (`@mã | tên | bản đồ giờ | điều kiện | nặng nghỉ | hiem`) và một cảnh có câu trả lời để chọn; đầu file `troi_dat.txt` ghi đủ các lệnh. Dòng `so mã.cách …` vừa ghi vào sổ vừa cho dân làng nhắc lại trong mười hai ngày (`loi_thoai/chuyen_la.txt`). Chỗ chôn kho báu: `kho_bau.txt`.
 - **Họp làng và kết cục**: `hop_lang.txt` (tám mặt, ai nói, lời theo điểm, chín kết cục), cảnh ở `canh/ket_cuc.txt`, cách chấm ở `internal/sim/verdict.go`. **Sổ sưu tầm**: `suu_tam.txt` (bảy trang, quà, tài lẻ).
+- **Tranh kể chuyện**: mỗi bức là một hàm trong `art/canh_phim.py`, vẽ ra `assets/phim/`; gọi trong cảnh bằng `anh ten`.
 - **Cảnh truyện mới**: thêm một đoạn `@mã | người số_tim | bản đồ | giờ | điều kiện` vào một file trong `canh/`; `go test ./internal/scene` tự diễn thử tới hết.
 
-Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py`. Ba tấm ảnh của README do `gioi_thieu.py` ghép, cần phim quay bằng `xuong phim` và ffmpeg.
+Vẽ lại hình: `pip install -r art/requirements.txt`, rồi trong `art/` chạy theo thứ tự `xuat.py`, `ban_do.py`, `phong.py`, `canh_phim.py`, `tranh_lang.py` (và `bo_cai.py` nếu muốn đổi tranh bộ cài). Chỉ sửa một món thì chạy `xuat.py hinh`; `ban_do.py`, `phong.py`, `canh_phim.py` nhận thêm tên để vẽ lại đúng thứ ấy. Ba tấm ảnh của README do `gioi_thieu.py` chụp bằng xưởng rồi ghép.
 
 ## Muốn sửa gì thì vào đâu
 
@@ -210,12 +211,12 @@ Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách 
 - **Vui buồn, mệt, ngất**: nét mặt và dáng của mình, nét mặt dân làng ở `scene/mood.go`; lảo đảo rồi ngất, tỉnh lại ở `scene/swoon.go`. Con vật ốm, đói, sợ, hờn, mừng: `world/temper.go`.
 - **Góc nhìn xa gần, máy ảnh, ai ngồi ghế**: `scene/village.go`.
 - **Lễ hội**: phần chung ở `scene/feast.go`, `scene/arcade.go`; từng trò: `cakes.go` (gói bánh, cấy lúa), `cocks.go` (gà), `race.go` (ngựa), `beats.go` (bơi, thuyền, hát), `puppets.go` (rối, câu đố), `snow.go`, `flight.go` (đĩa), `judge.go` (chấm thi). Năm nay hội có đề gì, khách nào, hỏng gì: `sim/fair.go`; lời bàn tán, dư âm, ba trò mới (ước, kể chuyện, vẽ trên trời): `scene/fair.go`; việc riêng của từng người khách: `scene/guest.go`.
-- **Chuyện bất ngờ**: `sim/omen.go` chọn chuyện và nhớ hậu quả, `scene/omen.go` diễn. **Lệnh viết cảnh**: đầu file `scene/cut.go`.
+- **Chuyện bất ngờ**: `sim/omen.go` chọn chuyện và nhớ hậu quả, `scene/omen.go` diễn. **Lệnh viết cảnh**: đầu file `scene/cut.go`; tranh, máy quay, khép mở vòng tròn: đầu file `scene/film.go`.
 - **Họp làng, kết cục**: `sim/verdict.go`. **Sổ sưu tầm**: `album.go` ở cả hai bên.
 - **Phím, chuột, tay cầm**: `cmd/heomay/hand.go`; bấm chuột vào thứ gì trong làng thì làm gì: hàm `click` trong `scene/play.go`. Dòng chỉ dẫn mấy ngày đầu: hàm `task` trong `scene/acts.go`. Màn Cài đặt: `scene/books.go`.
 - **Bộ gõ tiếng Việt đang bật**: `internal/telex`, nghe cửa sổ ở `cmd/heomay/listen_windows.go`; ô gõ tên ở `scene/typing.go`.
 - **Khung tre, màu bảng**: `scene/ui.go`. Ánh sáng theo giờ: `scene/light.go`. **Tiếng**: nhạc cụ `audio/voices.go`, tiếng động `audio/noises.go`, con vật `audio/beasts.go`.
-- **Hình**: mỗi file trong `art/` có dòng đầu nói nó vẽ gì. Người đi lại trong làng: `nguoi.py` (thân, áo quần, tư thế), `dau.py` (đầu, tóc, nét mặt), `nho.py` (người tí hon); chân dung: `guong.py`, `toc.py`, `chan_dung.py`; con vật: `thu.py`; nhà `nha_cua.py`, `lang_nha.py`; phòng `phong.py`; bản đồ `ban_do.py`.
+- **Hình**: mỗi file trong `art/` có dòng đầu nói nó vẽ gì. Người đi lại trong làng: `nguoi.py` (thân, áo quần, tư thế), `dau.py` (đầu, tóc, nét mặt), `nho.py` (người tí hon); chân dung: `guong.py`, `toc.py`, `chan_dung.py`; con vật: `thu.py`; đất, cỏ, đường, nước: `nen.py`, luống cuốc: `dat_cuoc.py`; nhà: `bo_nha.py` (bộ đồ nghề), `nha_lon.py`, `nha_dep.py`; cây, hàng rào, vườn hoa: `vat_dep.py`; hang: `ham.py`, `hang.py`; phòng: `nha_trong.py`, `do_go.py`, `phong.py`; bản đồ: `ban_do.py`; bản đồ làng cạnh tờ lịch: `tranh_lang.py`; tranh kể chuyện và màn hình đầu: `canh_phim.py`.
 
 ## Xưởng
 
@@ -229,6 +230,8 @@ go run ./cmd/xuong anh c.png map=chuong_bo2 nuoi=bo:3+cuu:2 tim=6         có v�
 go run ./cmd/xuong anh d.png vo=man con=130 lang=cau+dinh at=1900         có vợ con, cầu và đình đã dựng
 go run ./cmd/xuong anh e.png tu=thu_muc o=2 scene=years                   mở nông trại đã lưu ở ô số 2 trong thư mục ấy
 go run ./cmd/xuong canh e.png man_4 yen_10                                ba ảnh của mỗi cảnh truyện
+go run ./cmd/xuong dai e.png 60 8 mo_dau@0:0740                           cả cảnh thành một dải ảnh, cứ 60 khung hình một tấm, 8 tấm một hàng
+go run ./cmd/xuong anh e.png map=lang_giua scene=toan day=66 at=2100      cả bản đồ trong một ảnh
 go run ./cmd/xuong canh e.png to "ket_vua_cho@359:1800#1"                 sáu ảnh lớn của một kết cục
 go run ./cmd/xuong choi ngay=360 seed=2 tho=1 anh=/tmp/loi                chụp lại từng chỗ máy tự chơi gặp trục trặc
 go run ./cmd/xuong anh f.png hoi_nam=nau_an.trung ghe=chu_chop met=1      một kỳ hội có đề và khách mình chọn; hong=... là trục trặc
