@@ -2,6 +2,9 @@ package scene
 
 import (
 	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"heomay"
 	"heomay/internal/audio"
 	"heomay/internal/data"
@@ -9,7 +12,11 @@ import (
 	"heomay/internal/world"
 	"io/fs"
 	"math"
+	"os"
+	"path/filepath"
+	"reflect"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -518,6 +525,47 @@ func TestShopsByMouse(t *testing.T) {
 	}
 }
 
+// Every letter in the code and in the data has its picture in the font.
+func TestLetters(t *testing.T) {
+	g := load(t)
+	look := func(where string, n int, s string) {
+		for _, r := range s {
+			if r > ' ' && !g.A.F.Has(string(r)) {
+				t.Errorf("%s:%d: the font has no %q", where, n, r)
+			}
+		}
+	}
+	files, _ := filepath.Glob("*.go")
+	for _, p := range files {
+		if strings.HasSuffix(p, "_test.go") {
+			continue
+		}
+		set := token.NewFileSet()
+		f, err := parser.ParseFile(set, p, nil, 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ast.Inspect(f, func(n ast.Node) bool {
+			if l, ok := n.(*ast.BasicLit); ok && l.Kind == token.STRING {
+				s, _ := strconv.Unquote(l.Value)
+				look(p, set.Position(l.Pos()).Line, s)
+			}
+			return true
+		})
+	}
+	filepath.WalkDir("../../data", func(p string, d fs.DirEntry, _ error) error {
+		if !d.IsDir() {
+			b, _ := os.ReadFile(p)
+			for i, l := range strings.Split(string(b), "\n") {
+				if !strings.HasPrefix(strings.TrimSpace(l), "#") {
+					look(p, i+1, l)
+				}
+			}
+		}
+		return nil
+	})
+}
+
 // Every sheet can be put away with the mouse alone, by its mark and by a click beside it, and not by a click on its frame. His
 // own face opens the pause, his money the book.
 func TestSheetsByMouse(t *testing.T) {
@@ -535,7 +583,7 @@ func TestSheetsByMouse(t *testing.T) {
 	}
 	beside := 0
 	for _, what := range []string{"bag", "ship", "chest", "rack", "fridge", "calendar", "folk", "pause", "keys", "shop:tap_hoa", "stock", "notices", "giving:cau", "family",
-		"promises", "album:2", "years", "bets", "exchange", "smith:0", "carpenter:1", "try", "jars", "attic", "pond", "records", "lift:mo_thac", "trai_ga:0", "nha_det:0"} {
+		"promises", "album:0", "album:1", "album:3", "album:6", "years", "bets", "exchange", "smith:0", "carpenter:1", "try", "jars", "attic", "pond", "records", "lift:mo_thac", "trai_ga:0", "nha_det:0"} {
 		g.Farm(s)
 		g.Peek(what)
 		g.Update(Input{Moved: true, MX: 320, MY: 180})
@@ -544,6 +592,18 @@ func TestSheetsByMouse(t *testing.T) {
 		if !ok {
 			t.Errorf("%s (%T) has no mark to close it", what, g.Top())
 			continue
+		}
+		// what can be chosen lies on the boards, however long the list has grown
+		if l := reflect.ValueOf(g.Top()).Elem().FieldByName("hits"); l.IsValid() {
+			for i := range l.Len() {
+				at := func(n int) int { return int(l.Index(i).Field(n).Int()) }
+				g.In.MX, g.In.MY = at(0)+at(2)/2, at(1)+at(3)-3
+				if !slices.ContainsFunc(g.P.boards, func(b [4]int) bool {
+					return g.In.MX > b[0] && g.In.MX < b[0]+b[2] && g.In.MY > b[1]-24 && g.In.MY < b[1]+b[3]
+				}) {
+					t.Errorf("%s: place %d at %d %d is not on its board", what, at(4), g.In.MX, g.In.MY)
+				}
+			}
 		}
 		if n := g.P.boards[0]; !slices.Contains([]string{"keys", "records", "attic", "lift:mo_thac"}, what) { // these go with any click
 			top := g.Top()

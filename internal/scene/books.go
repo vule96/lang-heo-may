@@ -274,7 +274,7 @@ type folk struct {
 
 func newFolk(g *Game) *folk { return &folk{} }
 
-const folkCols = 12
+const folkCols, folkCell = 13, 28 // ten rows of them fit on the page
 
 func (f *folk) Update(g *Game) {
 	if g.turnPage(f.hits, 0) {
@@ -315,21 +315,21 @@ func (f *folk) Draw(g *Game) {
 	g.bookTabs(&f.hits, 0)
 	met := 0
 	for i, q := range g.DB.Folk {
-		x, y := 26+i%folkCols*30, 50+i/folkCols*31
+		x, y := 26+i%folkCols*folkCell, 50+i/folkCols*folkCell
 		r := g.S.Rel(q.ID)
-		p.Slot(x, y, 29, i == f.cur, !r.Met, 0)
+		p.Slot(x, y, folkCell-1, i == f.cur, !r.Met, 0)
 		h := g.A.Head(i, 25)
 		if r.Met {
 			met++
-			p.Draw(h, x+2, y+3)
+			p.Draw(h, x+1, y+1)
 			if n := r.Hearts(); n > 0 {
-				p.Fill(x+2, y+25, 25, 2, gfx.RGB(0xd8b48c))
-				p.Fill(x+2, y+25, 25*n/10, 2, red)
+				p.Fill(x+1, y+24, 25, 2, gfx.RGB(0xd8b48c))
+				p.Fill(x+1, y+24, 25*n/10, 2, red)
 			}
 		} else {
-			p.DrawTint(h, x+2, y+3, gfx.RGB(0xb89870), 255)
+			p.DrawTint(h, x+1, y+1, gfx.RGB(0xb89870), 255)
 		}
-		f.hits.add(x, y, 30, 31, i)
+		f.hits.add(x, y, folkCell, folkCell, i)
 	}
 	p.T(fmt.Sprintf("Đã quen %d trên %d người", met, len(g.DB.Folk)), 26, 334, sub)
 	p.Board(410, 18, 216, 330)

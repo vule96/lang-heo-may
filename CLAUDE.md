@@ -66,7 +66,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 ## Trước khi báo xong
 
 1. `gofmt -l cmd internal`, `go vet ./...`, `GOOS=windows go vet ./cmd/heomay`, `go test ./...` (4 đến 5 phút trên máy 2 nhân).
-2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn. Bản 1.3.0: 489 đến 814 nghìn, vì làng gần lại nên đỡ mất giờ đi bộ. Bản 1.4.0: 432 đến 602 nghìn, năm tốt năm xấu kéo nhau.
+2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn. Bản 1.3.0: 489 đến 814 nghìn, vì làng gần lại nên đỡ mất giờ đi bộ. Bản 1.4.0: 463 đến 606 nghìn, năm tốt năm xấu kéo nhau.
 3. Sửa hình hay bảng: **tự xem ảnh** bằng `cmd/xuong` (`anh`, `luoi`, `canh`). Bài thử không biết hình xấu hay đẹp, cũng không biết con số trên bảng có nghĩa hay không.
 4. Trước khi giao: `sh app/build.sh`, rồi chơi bằng phím và chuột thật trong Wine với `tools/wine.sh`. Một phím Enter ở màn đầu là "Chơi tiếp" khi đã có file lưu. **Rồi nghe bằng `tools/nghe.sh game.exe`:** nó thu tiếng ra loa, so với nhạc gốc và nói ĐÚNG hay HỎNG.
 5. Sửa `app/build.sh`, `app/setup.nsi`: thử đủ vòng cài, cài đè lúc game đang mở, chơi, gỡ, xem file lưu còn không. NSIS là chương trình 32-bit nên Wine cần `wine32`.

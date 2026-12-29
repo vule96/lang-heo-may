@@ -13,10 +13,13 @@ import (
 type album struct {
 	leaf, cur int
 	top       bool // the arrows choose the leaf, not a thing on it
+	from      int  // the first line of the stories that shows
 	hits      hits
 }
 
 const albumCols, albumCell = 13, 28
+
+const storyRows = 17 // two stories in a row
 
 func (q *album) at(g *Game) *data.Leaf { return g.DB.Leaves[q.leaf] }
 
@@ -33,6 +36,9 @@ func (q *album) Update(g *Game) {
 	leaf, cur, top := q.leaf, q.cur, q.top
 	n, cols := len(q.at(g).IDs), q.cols(g)
 	switch {
+	case g.In.Wheel != 0 && cols == 2:
+		q.from = max(0, min((n+1)/2-storyRows, q.from-2*g.In.Wheel))
+		q.cur, q.top = min(n-1, max(q.from, min(q.from+storyRows-1, q.cur/2))*2+q.cur%2), false
 	case g.In.Click && i >= 700 && i < 800:
 		q.leaf, q.cur, q.top = i-700, 0, true
 	case (g.In.Click || g.In.Moved) && i >= 0 && i < 200:
@@ -153,8 +159,17 @@ func (q *album) things(g *Game, f *data.Leaf) {
 // stories are a list of names; what has not happened yet has none.
 func (q *album) stories(g *Game, f *data.Leaf) {
 	p := &g.P
+	if q.top {
+		q.from = 0
+	} else {
+		q.from = max(q.cur/2-storyRows+1, min(q.from, q.cur/2))
+	}
+	p.Scroll(392, 88, storyRows*12, q.from, storyRows, (len(f.IDs)+1)/2)
 	for i, id := range f.IDs {
-		x, y := 26+i%2*183, 90+i/2*12
+		if i/2 < q.from || i/2 >= q.from+storyRows {
+			continue
+		}
+		x, y := 26+i%2*183, 90+(i/2-q.from)*12
 		o := g.DB.Omen[id]
 		name, c := "?  ?  ?", edge
 		if g.S.Found(f, id) > 0 {
@@ -433,9 +448,9 @@ func (q *years) Update(g *Game) {
 	if !q.meet {
 		most := max(0, g.S.Year()-1-q.rows(g))
 		switch {
-		case g.rep(BUp):
+		case g.rep(BUp) || g.In.Wheel > 0:
 			q.top = max(0, q.top-1)
-		case g.rep(BDown):
+		case g.rep(BDown) || g.In.Wheel < 0:
 			q.top = min(most, q.top+1)
 		}
 	}
@@ -581,11 +596,8 @@ func (q *years) book(g *Game) {
 	y += 8
 	n := q.rows(g)
 	q.top = min(q.top, max(0, s.Year()-1-n))
-	for i := range n { // the last one first
+	for i := range min(n, s.Year()-1-q.top) { // the last one first
 		k := s.Year() - 1 - q.top - i
-		if k < 1 {
-			break
-		}
 		name := g.yearName(k)
 		if name == "" {
 			name = "chưa có tên"
@@ -594,7 +606,5 @@ func (q *years) book(g *Game) {
 		p.T(strings.TrimPrefix(name, "Năm "), 440, y, ink)
 		y += 13
 	}
-	if s.Year()-1 > n {
-		p.T(map[bool]string{true: "▲", false: ""}[q.top > 0]+map[bool]string{true: "▼", false: ""}[q.top < s.Year()-1-n], 600, 330, sub)
-	}
+	p.Scroll(613, y-13*n-2, 13*n-2, q.top, n, s.Year()-1)
 }

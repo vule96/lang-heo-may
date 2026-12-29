@@ -292,7 +292,7 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 - [x] **Thoại:** 79 người ở làng có từ 19 tới 65 câu mỗi người, tổng 2.747 câu (trước đó 1.351), thêm câu nhớ năm ngoái, câu theo tính nết năm, theo lệ, theo từng chuyện vừa xảy ra.
 - [x] **87 chuyện bất ngờ** (trước đó 34), 30 bức tranh mới.
 
-**Đo:** máy chơi sáu năm, số thứ mới mỗi năm 110, 51, 35, 28, 18, 10 (trước khi có bản 1.2 là 79, 6, 2, 5, 0, 1). Năm 6 chưa tới đích 15 là chỗ của gói 2.0; người chơi thật gặp nhiều hơn máy, vì máy không ra đường buổi tối và không đi theo lời đồn. Bốn nông trại ba năm gửi bán 432, 546, 555, 602 nghìn xu, không trục trặc.
+**Đo:** máy chơi sáu năm, số thứ mới mỗi năm 110, 51, 35, 28, 18, 10 (trước khi có bản 1.2 là 79, 6, 2, 5, 0, 1). Năm 6 chưa tới đích 15 là chỗ của gói 2.0; người chơi thật gặp nhiều hơn máy, vì máy không ra đường buổi tối và không đi theo lời đồn. Bốn nông trại ba năm gửi bán 463, 544, 605, 606 nghìn xu, không trục trặc.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
