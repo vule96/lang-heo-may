@@ -296,11 +296,71 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
-- **Người lớn lên.** Trúc, Dẻ, Sênh thành người lớn; Bình, Bê, Gụ, Tò, He, Nhép, Ri lên một lứa; Cua, Vại, Nụ biết đi học. Người đi, người về, người cưới. Ai rời làng cũng có một cảnh chia tay và thư gửi về, không ai biến mất.
-- **Con mình lớn.** Hiện con lớn nhất chỉ tới tuổi chạy quanh nông trại. Thêm tuổi đi học rồi tuổi phụ việc, tính nết theo cách mình nuôi.
-- **Học nghề.** Gốm với chú Nung, cô Men; nhuộm với Chàm; rối nước với ông Rối; đan lát thì cần thêm một nghệ nhân. Học bằng cách phụ việc từng buổi, xong thì làm được đồ mang tên mình để bán, tặng, bày nhà.
-- **Làng bên.** Một cái tên được nhắc dần từ bản 1.2 (khách chợ liên làng), tới đây mới lộ mặt: kéo co, đua thuyền, tranh nhau cây đa giữa hai làng. Thua có cái vui của thua.
-- **Người mới:** chừng 8 đến 12, gồm làng bên, nghệ nhân đan lát, bạn đời của người trong làng.
+**Thiết kế ngày 29/12/2026, CHỜ ANH DUYỆT, chưa viết code.** Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.
+
+Làm thành ba bản, bản nào cũng chơi được ngay: 2.0 người lớn lên, 2.1 học nghề, 2.2 làng bên.
+
+Máy chơi sáu năm: số thứ mới gặp còn 28, 18, 10 ở năm 4, 5, 6; từ năm 4 mỗi năm dư chừng 220 nghìn xu. **Đích:** mỗi năm ít nhất 30 thứ mới, một chuyện lớn cả làng nhắc tới, có chỗ đáng để tiêu.
+
+Ba điều chờ anh quyết: có người lớn lên rồi rời làng (có thư, Tết nào cũng về, vài người mấy năm sau về hẳn); vẽ đủ ba nơi mới (Xóm Mới, cánh đồng, làng Nồm); giữ kín với anh ai cưới ai, ai đi ai ở, bên thua chịu phạt gì, chuyện cũ hai làng. Cả ba mình đề xuất làm.
+
+### 2.0: người lớn lên
+
+- **Vạch trên cột đình.** Sáng mùng Một Tết bà Hòa bắt mười ba đứa trẻ đứng dựa cột đình, khắc một vạch trên đầu từng đứa. Lại gần đọc được tên và năm. Con mình biết đứng là có vạch đầu tiên.
+- **Lớn vào đúng sinh nhật.** Mỗi đứa đổi hình, nét mặt, giọng nói vào sinh nhật của nó, không bao giờ cả đám cùng một ngày. Trước đó mấy tuần có dấu: ống quần ngắn, giọng vỡ, không cho ai gọi là bé.
+- **Chọn đường.** Nối nghề trong làng, đi học xa, hoặc làm việc chưa ai làm; đứa nào cũng từ hai đường trở lên. Tùy mình từng làm gì với nó, làng đã dựng gì, bạn nó chọn gì. Năm đứa lớn nhất tới lượt ở năm 4 đến 6, tám đứa còn lại từ năm 8.
+- **Người đi, người về.** Cảnh chia tay, thư theo mùa, nhờ gửi một thứ nhỏ của làng, ba ngày Tết về nhà. Người về hẳn mang theo một việc làng chưa có ai làm.
+- **Đám cưới và Xóm Mới.** Mình giúp một việc: bưng mâm quả, dựng rạp, nấu cỗ, đánh trống. Cưới xong họ cất nhà ở Xóm Mới, nhà mang dáng của thứ mình góp: gỗ, đá hay ngói.
+- **Con mình đi học, rồi phụ việc.** Tính nết hình thành từ việc nó hay thấy bố làm và cách mình trả lời câu nó hỏi. Nó nhớ, rồi kể lại cho cả làng. Sai vặt được, có hôm mang về thứ khác hẳn.
+
+### 2.1: học nghề
+
+| Nghề | Thầy | Một vòng năm | Trò chơi tay | Làm ra |
+|---|---|---|---|---|
+| Gốm | chú Nung, cô Men | xuân lấy đất, hạ nặn, thu vẽ men, đông đốt lò | giữ bàn xoay đứng tâm | bình, chén, chum, đĩa |
+| Nhuộm | Chàm, bà Tơ | xuân gieo chàm, hạ cắt, thu ủ, đông nhuộm | đếm nước nhúng, vớt đúng lúc | khăn, áo, màn, cờ hội |
+| Rối nước | ông Rối | xuân đẽo, hạ tập dưới ao, thu diễn, đông sơn lại | chép dáng, giữ dây | con rối, tích rối của mình |
+| Đan lát | một nghệ nhân mới, người làng Nồm | đông chặt tre, xuân chẻ nan, hạ đan, thu gánh ra chợ | nhớ nan trên nan dưới | giỏ, nón, lồng đèn, nôi |
+
+- **Phụ việc trước, đụng tay sau.** Mỗi tuần hai, ba buổi, mỗi buổi chừng hai giờ trong game. Bận thì nghỉ, thầy vẫn chờ.
+- **Không món nào giống món nào:** dáng, màu, nét vẽ ghép với thời tiết và lửa hôm đó. Món nứt thì trám. Ra nghề thì chọn con dấu riêng.
+- **Gặp lại đồ mình làm** trong nhà người ta, ở quán nước, hay qua thư của người mua theo ghe.
+- **Bạn cùng thầy:** nghề nào cũng có một đứa trẻ học chung; giúp hay tranh với nó là một phần lý do nó có nối nghề hay không.
+- **Thầy yếu dần, không cụ nào mất.** Không ai học thì nghề nghỉ một thời gian, tới khi có đứa tò mò mở cửa xưởng.
+
+### 2.2: làng bên
+
+- **Đường sang** cỏ lút, mòn dần nhiều tháng trước khi mình đi được. Hai bản đồ mới: cánh đồng có cây đa; làng Nồm với năm, sáu nhà vào được, thêm ba, bốn người mới.
+- **Cái gì cũng ngược:** chợ họp buổi chiều, nhà quay lưng ra đường, thứ gì của họ cũng to hơn, theo lời họ.
+- **Cây đa mỗi năm một chủ.** Mỗi năm thi một lần, luân phiên làm chủ nhà, cả làng giơ tay chọn môn. Bên thắng giữ cây đa một năm: bóng mát, quán nước, chỗ họp chợ.
+- **Thua cũng có phần:** một cái phạt buồn cười, đổi cảnh trong làng một thời gian.
+- **Tình hai làng nhìn con đường là biết,** không có thanh đo: cỏ lút, mòn, lát đá, có đèn.
+- **Nối vào thứ đang có:** năm hạn chia nước, hương ước có lệ dùng chung, trẻ hai làng học chung, có người cưới sang, tấm bia cổ còn phần cuối.
+
+### Chỗ tiêu tiền lớn
+
+| Công trình | Bản | Giá (xu) |
+|---|---|---|
+| Năm căn nhà ở Xóm Mới | 2.0 | 5 × 45.000 |
+| Trường làng | 2.0 | 90.000 |
+| Bốn góc xưởng ở nông trại | 2.1 | 4 × 25.000 |
+| Thủy đình giữa ao | 2.1 | 80.000 |
+| Đường lát đá sang làng Nồm, có đèn | 2.2 | 120.000 |
+
+Tổng 615 nghìn, gần bằng phần dư của ba năm. Mình không góp thì làng vẫn làm, chậm hơn từ một mùa tới một năm; không chuyện nào bị khóa vì thiếu tiền. Đích: đầu năm 7 còn 200 đến 300 nghìn xu thay vì gần 870 nghìn.
+
+### Sáu câu
+
+| Câu | Người lớn lên | Học nghề | Làng bên |
+|---|---|---|---|
+| Làng quê có thật không | khắc cột đo chiều cao, con cái đi xa, dựng nhà cho đôi mới cưới | nghề gia truyền thiếu người nối | hai làng cạnh nhau thi kéo co, tranh cây đa |
+| Ai đem tới, vì sao lúc này | bà Hòa với cái cột đình, rồi từng đứa vào sinh nhật nó | người thầy đang thiếu tay phụ | người làng Nồm vẫn sang chợ thứ Bảy |
+| Dấu hiệu trước đó | ống quần ngắn, giọng vỡ, người lớn bàn ở quán nước | tay thầy run, hàng giao trễ | đường giữa đồng mòn dần |
+| Bỏ qua được không | được, đứa nào cũng tự đi đường của nó | được, rồi sẽ có người khác nối nghề | được, hai làng vẫn thi, mình nghe kể lại |
+| Xong rồi làng khác gì | nhà mới, ghế trống, vạch trên cột đình | đồ mình làm nằm trong nhà người ta | con đường, lá cờ trên cây đa |
+| Dùng lại thứ gì | sinh nhật, thư, đám cưới, cách góp công trình | trò của các hội, chợ, ghe, đồ bày nhà | giơ tay bầu lệ, trò hội, bảng tin |
+
+**Cách thử:** file lưu cũ mở được, ai đang ở năm 5 thì trẻ con lớn dần theo sinh nhật trong năm đó; máy chơi bốn nông trại sáu năm và một nông trại mười năm, ba năm đầu giữ nhịp cũ; một bài thử đếm đủ người mỗi sáng, ai đi xa phải có thư và ngày về; mỗi bản một clip, anh chơi thử xong mới sang bản sau.
 
 ## Bản 3.0: năm 7 đến 10
 
@@ -330,7 +390,7 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 
 ## Còn chờ anh quyết
 
-Chưa có gì.
+Thiết kế chương hai (mục "Bản 2.0"): ba điều ghi ở đầu mục ấy.
 
 Không làm: phần tô màu lông ba lớp của ý 1 và các họ màu hiếm đi kèm. Tối 28/12/2026 bộ kiểm tra an toàn tự động của Claude dừng phần này và dặn không viết lại, kể cả theo cách khác; nó không cho biết lý do. Claude ở chat khác đọc tới đây cũng đừng làm lại. Đã nói với anh ngày 29/12/2026.
 
