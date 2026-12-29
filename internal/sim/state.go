@@ -173,9 +173,19 @@ func (s *State) Attach(db *data.DB) {
 	if len(s.Jars) == 0 {
 		s.Jars = make([]Jar, 1)
 	}
-	if s.Logs == nil {
+	// the maps have been laid anew since some of these were saved: nothing may lie where a wall or a pond is now
+	all := len(s.Logs)
+	s.Logs = slices.DeleteFunc(s.Logs, func(l Log) bool {
+		m := db.Maps[l.Map]
+		return m == nil || !m.Reached(l.X, l.Y) || !clear(m, l.X, l.Y)
+	})
+	if s.Logs == nil || len(s.Logs) < all {
 		s.regrow(rand.New(rand.NewPCG(s.Seed, 77)), true)
 	}
+	s.Finds = slices.DeleteFunc(s.Finds, func(f Find) bool {
+		m := db.Maps[f.Map]
+		return m == nil || f.ID != "sao_mai" && (!m.Reached(f.X/16, f.Y/16) || !open2(m, f.X/16, f.Y/16))
+	})
 	for _, p := range db.Projects {
 		if p.Given && s.Count["xay:"+p.ID] == 0 {
 			s.Raise(p)

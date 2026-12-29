@@ -27,13 +27,13 @@ type site struct {
 func siteOf(job string) site {
 	switch job {
 	case "thay_kinh":
-		return site{yard, []Thing{{"dong_go", 216, 300, false}, {"ngua_go", 62, 322, false}}, [2]Spot{{122, 350, Up}, {184, 350, Up}}}
+		return site{yard, []Thing{{"dong_go", 84, 342, false}, {"ngua_go", 132, 346, false}}, [2]Spot{{122, 350, Up}, {184, 350, Up}}}
 	case "nha_kinh":
-		return site{yard, []Thing{{"nen_mong", 96, 284, true}, {"dong_go", 200, 312, false}, {"ngua_go", 62, 322, false}}, [2]Spot{{122, 332, Down}, {182, 334, Left}}}
+		return site{yard, []Thing{{"nen_mong", 96, 284, true}, {"dong_go", 84, 342, false}, {"ngua_go", 66, 312, false}}, [2]Spot{{122, 332, Down}, {182, 334, Left}}}
 	case "guong":
-		return site{yard, []Thing{{"nen_mong", 726, 318, true}, {"dong_go", 676, 332, false}, {"ngua_go", 690, 300, false}}, [2]Spot{{748, 372, Up}, {790, 374, Up}}}
+		return site{yard, []Thing{{"nen_mong", 742, 322, true}, {"dong_go", 748, 392, false}, {"ngua_go", 756, 430, false}}, [2]Spot{{764, 382, Up}, {794, 384, Up}}}
 	case "chuong_ga_lon":
-		return site{yard, []Thing{{"gian_giao", 668, 116, false}, {"dong_go", 540, 186, false}, {"ngua_go", 656, 196, false}}, [2]Spot{{676, 206, Up}, {592, 204, Up}}}
+		return site{yard, []Thing{{"gian_giao", 668, 116, false}, {"dong_go", 544, 146, false}, {"ngua_go", 640, 170, false}}, [2]Spot{{688, 188, Up}, {574, 192, Up}}}
 	case "chuong_bo_lon":
 		return site{yard, []Thing{{"gian_giao", 912, 128, false}, {"dong_go", 770, 200, false}, {"ngua_go", 896, 206, false}}, [2]Spot{{912, 216, Up}, {800, 212, Up}}}
 	case "chuong_ngua":
@@ -53,9 +53,9 @@ func siteOf(job string) site {
 	case "nghi_che":
 		return site{"doi_che", []Thing{{"nen_mong", 784, 106, true}, {"dong_go", 730, 150, false}, {"ngua_go", 890, 152, false}}, [2]Spot{{810, 180, Up}, {856, 180, Up}}}
 	case "ao":
-		return site{yard, []Thing{{"dong_go", 806, 514, false}, {"ngua_go", 912, 516, false}}, [2]Spot{{872, 516, Up}, {892, 518, Up}}}
+		return site{yard, []Thing{{"dong_go", 812, 492, false}, {"ngua_go", 772, 498, false}}, [2]Spot{{872, 516, Up}, {892, 518, Up}}}
 	}
-	return site{yard, []Thing{{"gian_giao", 286, 124, false}, {"dong_go", 84, 186, false}, {"ngua_go", 262, 206, false}}, [2]Spot{{278, 238, Up}, {308, 206, Up}}}
+	return site{yard, []Thing{{"gian_giao", 286, 124, false}, {"dong_go", 58, 206, false}, {"ngua_go", 106, 212, false}}, [2]Spot{{254, 206, Up}, {312, 206, Up}}}
 }
 
 // Box is a rectangle in pixels: x, y, w, h.

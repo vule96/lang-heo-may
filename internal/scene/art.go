@@ -34,6 +34,7 @@ type Art struct {
 		O   [][6]int // two for each row of the sheet, front and side: where it is, how large, and its place in the frame
 	}
 	feet map[gfx.Sprite][2]int
+	lit  map[gfx.Sprite]lit
 	rows map[string]int // people in wedding clothes and children stand below the villagers: name -> row
 	Skin []gfx.Color    // of each row
 	sink []int          // how much lower they are when they sit
@@ -48,7 +49,7 @@ func (a *Art) png(name string) (*gfx.Image, error) {
 }
 
 func LoadArt(f fs.FS) (*Art, error) {
-	a := &Art{fs: f, sp: map[string]gfx.Sprite{}, big: map[string]gfx.Sprite{}, face: map[string]*gfx.Image{}, ground: map[string]*gfx.Image{}, made: map[string]*gfx.Image{}, feet: map[gfx.Sprite][2]int{}}
+	a := &Art{fs: f, sp: map[string]gfx.Sprite{}, big: map[string]gfx.Sprite{}, face: map[string]*gfx.Image{}, ground: map[string]*gfx.Image{}, made: map[string]*gfx.Image{}, feet: map[gfx.Sprite][2]int{}, lit: map[gfx.Sprite]lit{}}
 	sheet, err := a.png("hinh")
 	if err != nil {
 		return nil, err
@@ -174,6 +175,54 @@ func (a *Art) Feet(s gfx.Sprite) (l, r int) {
 		a.feet[s] = f
 	}
 	return f[0], f[1]
+}
+
+// lit is a building in the evening, and the middle and reach of each of its windows.
+type lit struct {
+	gfx.Sprite
+	at [][3]int
+}
+
+// panes are the colours of glass by day and by lamplight; bars and paper windows are yellow at any time (art/bo_nha.py).
+var panes = func() map[gfx.Color]gfx.Color {
+	o := map[gfx.Color]gfx.Color{}
+	for _, q := range [][2]uint32{{0x8ed4f0, 0xffd868}, {0x5cacd8, 0xf4ac48}, {0xd8f4ff, 0xfff6c0}, {0xa4dcf0, 0xffe08c}, {0xffe298, 0xffe298}, {0xffe9a8, 0xffe9a8}, {0xffc84c, 0xffc84c}} {
+		o[gfx.RGB(q[0]&0xf8f8f8|q[0]>>5&0x070707)] = gfx.RGB(q[1]) // sprites are packed with five bits for each colour
+	}
+	return o
+}()
+
+// Lit is a building with lamps behind its windows.
+func (a *Art) Lit(s gfx.Sprite) lit {
+	if q, ok := a.lit[s]; ok {
+		return q
+	}
+	m := gfx.New(s.W, s.H)
+	m.Draw(s, 0, 0)
+	var box [][4]int
+	for i, c := range m.Pix {
+		w, ok := panes[c]
+		if !ok {
+			continue
+		}
+		m.Pix[i] = w
+		x, y, k := i%m.W, i/m.W, 0
+		for k < len(box) && (x < box[k][0]-3 || x > box[k][2]+3 || y > box[k][3]+3) {
+			k++
+		}
+		if k == len(box) {
+			box = append(box, [4]int{x, y, x, y})
+		}
+		box[k] = [4]int{min(box[k][0], x), box[k][1], max(box[k][2], x), y}
+	}
+	q := lit{Sprite: m.Whole()}
+	for _, b := range box {
+		if w, h := b[2]-b[0], b[3]-b[1]; w > 3 && h > 3 {
+			q.at = append(q.at, [3]int{(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, max(w, h)/2 + 13})
+		}
+	}
+	a.lit[s] = q
+	return q
 }
 
 // Room is a room of the player's house in one of its colours.

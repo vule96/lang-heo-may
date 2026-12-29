@@ -127,6 +127,11 @@ func (g *Game) village(c cast) {
 	}
 	shadow := func(x, y, rx, ry int) { v.Oval(x-cx, y-cy, rx, ry, night, 62) }
 	prefix := "@"
+	clock := c.Clock
+	if clock < 0 {
+		clock = g.S.Clock()
+	}
+	var panes [][3]int // windows with a lamp behind them, on the screen
 	things := m.Things
 	things = append(things[:len(things):len(things)], g.roomThings(m)...)
 	for _, q := range m.Stalls {
@@ -177,6 +182,13 @@ func (g *Game) village(c cast) {
 		x, y := t.X-cx, t.Y-cy
 		if x > v.W || y > v.H+8 || x+s.W < -8 || y+s.H < -8 {
 			continue
+		}
+		if m.Outdoor && t.Name[0] == '@' && g.awake(t.Name, clock) {
+			q := g.A.Lit(s)
+			s = q.Sprite
+			for _, p := range q.at {
+				panes = append(panes, [3]int{x + p[0], y + p[1], p[2]})
+			}
 		}
 		if t.Flat {
 			v.Draw(s, x, y)
@@ -289,10 +301,6 @@ func (g *Game) village(c cast) {
 	for _, p := range ps {
 		p.draw()
 	}
-	clock := c.Clock
-	if clock < 0 {
-		clock = g.S.Clock()
-	}
 	a := air(clock, g.S.Weather, m.Outdoor)
 	if m.ID == world.Cave {
 		a = caveAir
@@ -315,6 +323,9 @@ func (g *Game) village(c cast) {
 					s := g.A.In(t.Name, 0)
 					l.add(v, t.X+s.W/2-cx, t.Y+s.H-18-cy, min(80, s.W/2+8), pw*.86)
 				}
+			}
+			for _, p := range panes {
+				l.add(v, p[0], p[1], p[2], pw)
 			}
 			for _, t := range m.Stalls { // the lanterns and fires of a feast
 				if c.Bare || c.Unlit {
@@ -383,6 +394,14 @@ func (g *Game) sheer(p *world.Actor) (uint32, bool) {
 		a = uint32(float64(a) * max(0, min(1, (d-34)/60)))
 	}
 	return a, ok
+}
+
+// awake tells whether a lamp still burns behind the windows of a house: the village goes to bed house by house.
+func (g *Game) awake(n string, clock int) bool {
+	if clock < 17*60+30 || strings.Contains(n, "chuong") || n == "@nha_minh" && g.S.Wife == nil {
+		return false
+	}
+	return clock < 21*60+int(150*hash(len(n)*31+int(n[len(n)-1])*7+int(n[len(n)-3])))
 }
 
 // grows tells of things so low, so thin or so rooted in the ground that no shade lies under them.
