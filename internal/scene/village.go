@@ -186,7 +186,11 @@ func (g *Game) village(c cast) {
 		n := t.Name
 		switch {
 		case strings.HasPrefix(n, prefix):
-			v.Shade(x+4, y+s.H-7, s.W-4, 8, night, 54)
+			l, r := g.A.Feet(s)
+			for i := range 9 { // the shade falls to the right and gets thin
+				v.Shade(x+l-3+i, y+s.H-8+i, r-l+6, 1, night, uint32(96-i*9))
+				v.Shade(x+r+3+i, y+s.H-26+i, 1, 18, night, uint32(60-i*5))
+			}
 			foot -= 10
 		case n == "cay_da":
 			shadow(t.X+s.W/2, foot-4, 54, 9)
@@ -194,7 +198,7 @@ func (g *Game) village(c cast) {
 			shadow(t.X+s.W/2, foot-3, s.W*36/100, 5)
 		case !m.Outdoor:
 			shadow(t.X+s.W/2, foot-1, s.W*48/100, 2)
-		case s.W > 12 && !strings.HasPrefix(n, "co") && !strings.HasPrefix(n, "sen") && !strings.HasPrefix(n, "lasen") && !strings.HasPrefix(n, "vuon_") && !floats(n) && !strings.HasPrefix(n, "suoi") && n != "hoa_dai" && !strings.HasPrefix(n, "bai_dua"):
+		case s.W > 12 && !grows(n) && !floats(n):
 			shadow(t.X+s.W/2, foot-2, max(4, s.W*46/100), 3)
 		}
 		a := uint32(255)
@@ -379,6 +383,12 @@ func (g *Game) sheer(p *world.Actor) (uint32, bool) {
 		a = uint32(float64(a) * max(0, min(1, (d-34)/60)))
 	}
 	return a, ok
+}
+
+// grows tells of things so low, so thin or so rooted in the ground that no shade lies under them.
+func grows(n string) bool {
+	n, _, _ = strings.Cut(n, "_")
+	return slices.Contains([]string{"co", "co1", "co2", "coc", "cong", "rao", "luong", "bon", "sen", "lasen", "lau", "vuon", "suoi", "hoa", "bai", "che", "duong", "day", "nam0", "nam1", "danho", "gian"}, n)
 }
 
 // gone lists what winter takes away: water lilies and the tender rows of a kitchen garden.

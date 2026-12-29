@@ -23,13 +23,36 @@ class Nha(Be):
     def __init__(s, w, h, mua=0, seed=1):
         super().__init__(w, h)
         s.mua, s.seed, s.r = mua, seed, rng(seed)
-        s.mai = np.zeros((h, w), bool)
+        s.mai, s.lop = np.zeros((h, w), bool), False  # what is roof; whether one is being laid just now
+        s.che = np.zeros((h, w), bool)  # roof behind signs, chimneys, gables
         s.yy, s.xx = np.mgrid[0:h, 0:w]
+
+    def tren(s, m):
+        """Whatever is put up on a roof afterwards is no roof."""
+        if not s.lop:
+            s.che |= s.mai & m
+            s.mai &= ~m
 
     def dan(s, q, x, y):
         h, w = q.shape[:2]
         if x < s.w and y < s.h and x + w > 0 and y + h > 0:
             super().dan(q, x, y)
+            if s.mua == 3:
+                m = np.zeros((s.h + 2 * h, s.w + 2 * w), bool)
+                m[y + h : y + 2 * h, x + w : x + 2 * w] = q[..., 3] > 0
+                s.tren(m[h : h + s.h, w : w + s.w])
+
+    def put(s, m, c):
+        super().put(m, c)
+        s.tren(m)
+
+    def R(s, x, y, w, h, c):
+        super().R(x, y, w, h, c)
+        s.tren(s.o(int(x), int(y), int(w), int(h)))
+
+    def B(s, x, y, w, h, *a, **k):
+        super().B(x, y, w, h, *a, **k)
+        s.tren(s.o(int(x), int(y), int(w), int(h)))
 
     def da_giac(s, *pts):
         q = np.zeros((s.h, s.w), np.uint8)
@@ -66,6 +89,10 @@ class Nha(Be):
 
     def tuyet(s):
         k = s.mai & (s.a[..., 3] > 0)
+        lum = s.a[..., :3].astype(float) @ np.array([0.3, 0.59, 0.11])
+        soft = cv2.blur(lum, (9, 9))
+        ton = [C(c) for c in ("#a9bfe4", "#c6d6f2", "#e2ebfb", "#fbfdff")]
+        cover = np.zeros_like(k)
         for x in range(s.w):
             ys = np.nonzero(k[:, x])[0]
             if not len(ys):
@@ -73,9 +100,17 @@ class Nha(Be):
             for run in np.split(ys, np.nonzero(np.diff(ys) > 5)[0] + 1):
                 n = len(run)
                 e = run[0] + n - 4 - 2.4 * math.sin(x * 0.42) - 1.8 * math.sin(x * 0.13 + 1) if n > 9 else run[-1]
+                if s.che[min(s.h - 1, run[-1] + 1), x]:
+                    e = run[-1] + 3
                 for y in run:
-                    if y < e:
-                        s.a[y, x, :3] = C("#b8cbe8" if y + 1.2 >= e else "#dfe9f8" if (y * 3 + x * 2) % 17 < 3 else "#f6f9ff")
+                    if y < e:  # the rows of tiles still show under the snow
+                        r = lum[y, x] - soft[y, x]
+                        t = 0 if y + 1.2 >= e else 1 if y + 2.4 >= e else 1 if r < -26 else 3 if r > 4 or y < run[0] + 3 else 2
+                        s.a[y, x, :3] = ton[t]
+                        cover[y, x] = True
+        s.a[cover & ~nb(~(s.a[..., 3] > 0)) & nb(~cover) & ~sh(cover, 0, 1), :3] = ton[1]
+        s.a[sh(cover, 0, 1) & ~k & (s.a[..., 3] > 0), :3] = ton[3]  # a cap on every board and sill
+        s.a[cover & nb(~(s.a[..., 3] > 0)), :3] = C("#6f88b8")  # or a white roof is lost before white ground
         a = s.a
         m = a[..., 3] > 0
         top = m & ~np.vstack([np.zeros((1, s.w), bool), m[:-1]])  # and on every ledge under the open sky
@@ -86,7 +121,21 @@ class Nha(Be):
                     a[y + 1, x, :3] = C("#e4edf9")
 
 
+def tho_lop(f):
+    """Marks the work of a roofer: what he draws stays roof."""
+
+    def g(b, *a, **k):
+        old, b.lop = b.lop, True
+        try:
+            return f(b, *a, **k)
+        finally:
+            b.lop = old
+
+    return g
+
+
 # ---------------------------------------------------------------- what roofs are laid with
+@tho_lop
 def lop(b, m, pal, fx, fy, kieu="ong", toi=0):
     """Cover a mask with roofing. fx runs along the ridge, fy down the slope; toi = one tone darker."""
     hi, ba, sh_, dp = ROOF[pal]
@@ -137,6 +186,7 @@ def lop(b, m, pal, fx, fy, kieu="ong", toi=0):
     b.mai |= m
 
 
+@tho_lop
 def reu_mai(b, k=0.16):
     """Moss that has settled on old roofs."""
     if b.mua == 3:
@@ -147,6 +197,7 @@ def reu_mai(b, k=0.16):
     b.put(m & (f > 1 - k * 0.5), "#9cc05c")
 
 
+@tho_lop
 def dau_ngoi(b, x0, x1, y, pal):
     """The row of round tile ends along the eaves, over a fascia board."""
     hi, ba, sh_, dp = ROOF[pal]
@@ -160,6 +211,7 @@ def dau_ngoi(b, x0, x1, y, pal):
     b.R(x0 + 2, y + 5, x1 - x0 - 4, 1, INK1)
 
 
+@tho_lop
 def mai_truoc(b, x0, x1, y0, y1, pal="do", kieu="ong", loe=12, noc=True, cong=True, toi=0):
     """A roof seen from its long side: ridge at y0, eaves at y1, ends flaring out."""
     x0, x1, y0, y1 = int(x0), int(x1), int(y0), int(y1)
@@ -211,6 +263,7 @@ def mai_truoc(b, x0, x1, y0, y1, pal="do", kieu="ong", loe=12, noc=True, cong=Tr
     return m
 
 
+@tho_lop
 def mai_hoi(b, x0, x1, ye, ya, sau, pal="do", kieu="ong", go="#c98a50", tuong_=None, tron=True):
     """A roof seen from its gable: the front edge climbs from ye to ya and the slopes run `sau` pixels back."""
     x0, x1 = int(x0), int(x1)

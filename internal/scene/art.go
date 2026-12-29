@@ -33,6 +33,7 @@ type Art struct {
 		Net []string
 		O   [][6]int // two for each row of the sheet, front and side: where it is, how large, and its place in the frame
 	}
+	feet map[gfx.Sprite][2]int
 	rows map[string]int // people in wedding clothes and children stand below the villagers: name -> row
 	Skin []gfx.Color    // of each row
 	sink []int          // how much lower they are when they sit
@@ -47,7 +48,7 @@ func (a *Art) png(name string) (*gfx.Image, error) {
 }
 
 func LoadArt(f fs.FS) (*Art, error) {
-	a := &Art{fs: f, sp: map[string]gfx.Sprite{}, big: map[string]gfx.Sprite{}, face: map[string]*gfx.Image{}, ground: map[string]*gfx.Image{}, made: map[string]*gfx.Image{}}
+	a := &Art{fs: f, sp: map[string]gfx.Sprite{}, big: map[string]gfx.Sprite{}, face: map[string]*gfx.Image{}, ground: map[string]*gfx.Image{}, made: map[string]*gfx.Image{}, feet: map[gfx.Sprite][2]int{}}
 	sheet, err := a.png("hinh")
 	if err != nil {
 		return nil, err
@@ -151,9 +152,28 @@ func (a *Art) Small(s gfx.Sprite, n int) gfx.Sprite {
 // Swatch is a sample of a colour for walls (0), floors (1) or roofs (2).
 func (a *Art) Swatch(kind, i int) gfx.Sprite {
 	if kind == 2 {
-		return a.S(fmt.Sprintf("n/nha_minh1.%d", i)).Sub(40, 12, 22, 22)
+		return a.S(fmt.Sprintf("n/mau_mai.%d", i))
 	}
 	return a.Room("nha_minh", i).Whole().Sub(20, [2]int{12, 64}[kind], 22, 22)
+}
+
+// Feet is where a building stands on the ground, from its left to its right side: roofs and climbers reach out farther.
+func (a *Art) Feet(s gfx.Sprite) (l, r int) {
+	f, ok := a.feet[s]
+	if !ok {
+		f = [2]int{s.W, 0}
+		for x := range s.W {
+			n := 0
+			for y := s.H - 14; y < s.H-3; y++ {
+				n += b2i(s.Img.Pix[(s.Y+y)*s.Img.W+s.X+x]>>24 == 255)
+			}
+			if n > 6 {
+				f = [2]int{min(f[0], x), x + 1}
+			}
+		}
+		a.feet[s] = f
+	}
+	return f[0], f[1]
 }
 
 // Room is a room of the player's house in one of its colours.

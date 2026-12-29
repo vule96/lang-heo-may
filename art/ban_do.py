@@ -87,12 +87,11 @@ def nong_trai():
     d.dat("bui_hong", 41.8, 18.2)
     d.hoa("vang", 41.4, 20.8)
     d.dat("cay_phuong", 21.8, 20.8)
-    for i, (x, y) in enumerate(((43.2, 11.9), (58.9, 13.6), (57.6, 33.5))):  # bells that call the animals
+    for i, (x, y) in enumerate(((42.2, 14.3), (58.9, 13.6), (57.2, 32.4))):  # bells that call the animals
         d.dat("chuong_treo", x, y)
         d.diem(**{f"chuong{i + 1}": (x, y + 0.6, "len")})
     # ---- the edges
     d.dong_co([(-2, 17.6, 6.4, 40), (-2, 50.6, 70, 8)])
-    d.dong_co([(43.4, 48, 3.2, 8)])
     d.rung(0, 16.8, 6, 34, 9, CAY, 2.6)
     d.rung(43, 40, 3.6, 10, 3, CAY)
     d.rung(0, 49.4, 64, 5, 15, CAY, 2.8)
@@ -100,7 +99,7 @@ def nong_trai():
     d.rung(0, 0, 30, 5, 12, CAY)
     d.rung(0, 6, 3, 7, 2, CAY)
     d.rung(61.6, 14, 2.4, 6, 2, CAY)
-    d.rung(12, 17, 10, 3, 3, BUI)
+    d.hoa("tim", 17, 18)
     d.rai(60, HOA)
     d.loi(29.6, 0, 4.4, 0.6, "xom_tren", "tu_trai")
     d.loi(63.4, 13.6, 0.6, 4, "xom_nghe", "tu_trai")
@@ -192,7 +191,6 @@ def xom_nghe():
     d.san(43.6, 31.6, 12, 2.6)
     d.nha("vuon_qua", 49.6, 32.6, "vuon_qua")
     d.rao(43.4, 39.2, 56, 39.2, "rao_ong", gap=((47.6, 50),))
-    d.rao(43.4, 39.8, 43.4, 53, "rao_ong") if False else None
     for i, k in enumerate(("trai_dao", "xoai", "cam", "trai_hong", "trai_man", "buoi_da_xanh", "trai_vai", "chuoi")):
         d.dat("cay_an_qua", 45.6 + (i % 3) * 4, 42.4 + (i // 3) * 3.8)
     d.dat("to_ong", 54.8, 44)
@@ -247,9 +245,9 @@ def xom_nghe():
         vuon=(48.4, 43),
         ben_song=(56, 26, "phai"),
         goc_xom=(24.8, 26.4),
-        de=(44, 15.6),
+        de=(42.4, 15.1),
         canh_gac=(16.6, 16.2),
-        cho_choi1=(27, 28.6),
+        cho_choi1=(21.4, 27.6),
         cho_choi2=(34.4, 28.8),
     )
     d.vung["song"] = [57, 0, 8, 54]
@@ -283,7 +281,7 @@ def xom_tren():
     # ---- the carpenters
     d.san(6, 14.2, 15.6, 3)
     d.nha("xuong_moc", 13.4, 15.4, "xuong_moc")
-    d.rao(3.6, 17.4, 21.6, 17.4, "rao_go" if False else "rao", gap=((11, 15.4),))
+    d.rao(3.6, 17.4, 21.6, 17.4, "rao", gap=((11, 15.4),))
     d.dat("cui", 5.2, 13.6)
     d.dat("cui", 5.6, 15.4)
     d.dat("bui_vang", 20.6, 16.6)
@@ -316,9 +314,8 @@ def xom_tren():
     # ---- the puppeteers and their stage in the water
     d.san(37.6, 31.4, 13, 2)
     d.nha("nha_roi", 44, 32, "nha_roi")
-    d.rao(37, 26, 37, 31.4, "rao_hoa")
     d.rao(51.4, 26, 51.4, 31.4, "rao_hoa")
-    d.dat("cay_dao1", 38.8, 29.8)
+    d.dat("cay_dao1", 40.6, 25.8)
     d.nha("thuy_dinh", 54.2, 43)
     d.dat("cay_lieu", 47.4, 38.6)
     d.dat("cay_lieu", 61.4, 38)
@@ -337,10 +334,9 @@ def xom_tren():
     d.diem(ruong1=(10.7, 21.6, "xuong"), ruong2=(20.1, 21.6, "xuong"), ruong3=(19.6, 28.4, "phai"))
     d.dat("bu_nhin", 30, 26.8)
     # ---- the old well
-    d.san(34.6, 25.4, 5, 3.4, "lat")
-    d.dat("gieng", 36.6, 26.4)
-    d.dat("ghe_dai", 40, 24.2) if False else None
-    d.dat("cay_dai", 40.2, 25.4)
+    d.san(33.8, 24.4, 3.6, 3.6, "lat")
+    d.dat("gieng", 35.6, 25.8)
+    d.dat("ghe_dai", 38.6, 27.4)  # where grandfather sat with old Hào
     d.dat("da_to0", 58.6, 13)
     d.dat("da_to1", 60.4, 15)
     d.dat("cot_den", 30, 21.6)
@@ -371,7 +367,7 @@ def xom_tren():
         tu_xom_nghe=(63.7, 48.4, "len"),
         tu_rung=(1.6, 19.8, "phai"),
         tu_nui=(35.8, 1.8, "xuong"),
-        gieng=(36.6, 27, "len"),
+        gieng=(35.6, 26.6, "len"),
         ghe1=(47.6, 48.6, "len"),
         ghe2=(52, 48.6, "len"),
         xem_roi=(54.2, 48.7, "len"),
@@ -379,7 +375,7 @@ def xom_tren():
         vuon_hoa=(5.4, 43.2),
         phoi_gom=(49.4, 16.6),
         cho_choi1=(38.4, 28.4),
-        cho_choi2=(41.6, 28),
+        cho_choi2=(48.4, 32.8),
         sau_xuong=(20, 18.4),
         nga_ba=(33.6, 21.4),
     )
@@ -471,18 +467,15 @@ def lang_giua():
     d.hoa("rau", 32.8, 22.2)
     d.hoa("rau", 27.2, 24.6)
     d.hoa("rau", 32.8, 24.6)
-    d.dat("gian_bau", 26.8, 27) if False else None
     d.dat("bu_nhin", 30, 22.6)
     # ---- the shop
     d.nha("tap_hoa", 66.1, 28, "tap_hoa")
     d.dat("gio_qua", 72, 28.6)
-    d.dat("xe_hoa", 59.4, 26.4) if False else None
     # ---- the public garden between the shop and the rich house
     d.duong([(73.4, 24.2, 9.6, 1.6), (77, 22, 1.8, 8.6)], kieu="lat", r=4)
     d.hoa("tron", 74.6, 22.8)
     d.hoa("tim", 74.6, 28.4)
     d.hoa("vang", 81, 28.4)
-    d.dat("gian_hoa", 74.2, 20.4) if False else None
     d.dat("ghe_dai", 81.2, 23.8)
     d.dat("cay_lang", 72, 25.4)
     d.dat("bui_cam", 79.6, 26.6)
@@ -494,8 +487,8 @@ def lang_giua():
     # ---- the banyan and the tea stall
     d.dat("cay_da", 38.6, 41.6)
     d.nha("nha_ba_voi", 28.4, 41.4, "nha_ba_voi")
-    d.dat("ghe_dai", 36.4, 43.2)
-    d.dat("ghe_dai", 41.6, 43.2)
+    d.dat("ghe_dai", 36.4, 42.6)
+    d.dat("ghe_dai", 41.6, 42.6)
     d.dat("chum_nuoc", 25, 42)
     d.dat("coi_da", 33.6, 40.4)
     d.rao(23.4, 45, 45.4, 45, "rao_cay", gap=((30, 34), (38, 41)))
@@ -518,17 +511,14 @@ def lang_giua():
     d.rao(94.4, 37, 94.4, 44.6, "rao_trang")
     d.hoa("thuoc", 91.4, 40)
     d.hoa("thuoc", 91.4, 42.4)
-    d.hoa("tim", 91.4, 44.6) if False else None
     d.dat("cay_dao1", 79, 39.6)
     d.dat("bon_da", 89.4, 44.2)
     # ---- the southern row: their backs to the second road, their doors on the lane
     d.nha("nha_que", 14.4, 56.8, "nha_que")
-    d.rao(8, 58.6, 21, 58.6, "rao_tigon", gap=((12.6, 16.2),)) if False else None
     d.rao(12.6, 49.4, 21, 49.4, "rao_tigon")
     d.rao(21, 49.8, 21, 56, "rao_tigon")
     d.hoa("tim", 19, 56.2, "_nho")
     d.dat("cay_lang", 19, 53.4)
-    d.dat("day_phoi", 18.8, 51.8) if False else None
     d.nha("tiem_toc", 28.7, 56.8, "tiem_toc")
     d.rao(23.6, 49.4, 37, 49.4, "rao_trang")
     d.rao(23.6, 49.8, 23.6, 56, "rao_trang")
@@ -543,12 +533,10 @@ def lang_giua():
     d.dat("cay_dau", 55, 55.4)
     d.dat("chum_nuoc", 56.4, 56.2)
     d.nha("rap_hat", 75.1, 55.4)
-    d.rao(69, 48.8, 80, 48.8, "rao_cay") if False else None
     # ---- a small green for children
     d.san(39, 51, 7, 4.4)
     d.dat("cay_phuong", 42.4, 51.8)
     d.dat("ghe_dai", 40.4, 55.4)
-    d.hoa("tron", 44.4, 50.2, "_nho") if False else None
     # ---- the village gate, where one comes up from the landing
     a, cx, sn = NHA["cong_lang"]
     h, w = a.shape[:2]
@@ -556,7 +544,7 @@ def lang_giua():
     d.khoa(48.8 * T - 60, 61 * T, 30, 18)
     d.khoa(48.8 * T + 30, 61 * T, 30, 18)
     d.busy[56 * T : 63 * T, int(44 * T) : int(54 * T)] = True
-    for x, y in ((36.2, 19.6), (61.6, 20.4), (36.2, 29), (61.6, 26.6), (45.8, 35.6), (52, 35.6), (45.8, 48.8), (52, 55.6), (72.4, 29.2), (86.8, 29.4), (22.6, 45), (58, 45), (70, 45), (4.4, 29.4), (92.6, 33.8), (12.6, 33.8), (30, 33.8), (76.2, 49)):
+    for x, y in ((36.2, 19.6), (61.6, 20.4), (36.2, 29), (61.6, 26.6), (45.8, 35.6), (52, 35.6), (45.8, 48.8), (52, 55.6), (72.4, 29.2), (86.8, 29.4), (22.6, 45), (51.8, 45), (84.4, 45.5), (4.4, 29.4), (92.6, 33.8), (12.6, 33.8), (30, 33.8), (76.2, 49)):
         d.dat("cot_den", x, y)
     d.dat("bang_tin", 55.6, 20.2)
     d.dat("cot_co", 41.4, 18.4, (12, 8))
@@ -609,8 +597,8 @@ def lang_giua():
         tu_nui=(61.2, 1.8, "xuong"),
         tu_ben_thuyen=(48.8, 64.2, "len"),
         goc_da=(38.6, 42.6, "xuong"),
-        ghe_da1=(36.4, 44, "xuong"),
-        ghe_da2=(41.6, 44, "xuong"),
+        ghe_da1=(36.4, 43.4, "xuong"),
+        ghe_da2=(41.6, 43.4, "xuong"),
         san1=(42, 22),
         san2=(48.8, 22),
         san3=(55, 23.6),
@@ -652,7 +640,7 @@ def doi_che():
 
     d.duong(None, m=d.net([(-1, 25.1, 1.1), (12, 25, 1.1), (29.6, 25.1, 1.1), (45, 25, 1.1), (57, 25.3, 1.1)], 3, 1) | d.net([(29.7, 8.6, 1.1), (29.2, 17, 1.1), (29.7, 25, 1.1), (30.2, 35, 1.1), (29.7, 46, 1.1)], 3, 2) | d.mask([(44, 20, 2.2, 5)], 6))
     d.duong([(44, 15, 2.2, 5.6)], kieu="lat", r=5)
-    d.duong([(39, 9.4, 13, 1.8), (43.8, 9.6, 2.2, 3)], kieu="lat", r=5)
+    d.duong([(39, 10.5, 14, 1.6), (43.8, 10.8, 2.2, 1.8)], kieu="lat", r=5)
     d.bac(43.6, 12.2, 2.6, 2.7)
     # ---- the tea house, its yard and its stream of roof water
     d.san(37.4, 19.8, 14.4, 3)
@@ -671,13 +659,10 @@ def doi_che():
     for y0, y1, x0, x1, ph in ((8.8, 22.6, 2, 27, 0), (28.4, 46.6, 2, 27, 5), (28.4, 46.6, 33, 58, 9)):
         y = y0
         while y < y1:
-            x = x0
-            while x < x1 - 2.9:
-                X = x + 1.5
-                Y = y + 0.9 + 0.55 * math.sin(X * 0.24 + ph * 0.2)
-                if Y < y1 + 0.6:
-                    d.dat("che", X, Y, (46, 9))
-                x += 3
+            at = [4 * round(4 * (y + 0.9 + 0.7 * math.sin(x * 0.24 + ph * 0.2))) for x in range(x0, x1 + 1, 3)]
+            for i, (a, b) in enumerate(zip(at, at[1:])):
+                if max(a, b) < (y1 + 0.6) * 16:
+                    d.dat({0: "che", 4: "che_x1", 8: "che_x2", -4: "che_l1", -8: "che_l2"}[b - a], x0 + 3 * i + 1.5, max(a, b) / 16, (46, 9))
             y += 2.3
     for x, y in ((6, 27.6), (20.4, 27.6), (38, 27.8), (52, 27.8)):
         d.dat("cay_non1", x, y + 0.1)
@@ -701,7 +686,7 @@ def doi_che():
     d.diem(
         tu_lang_giua=(1.6, 25.4, "phai"),
         hai_che1=(27.7, 14, "trai"),
-        hai_che2=(32, 33, "phai"),
+        hai_che2=(32, 32.2, "phai"),
         hai_che3=(28, 38, "trai"),
         ghe=(32.8, 23.4, "xuong"),
         ngam=(40, 9.4, "xuong"),
@@ -803,7 +788,7 @@ def rung():
 def nui():
     d = Dat("nui", "Núi Heo May", 66, 62, 31)
     d.vach([(-2, -3, 70, 6.8)], 3.2, True)
-    d.vach([(-2, 7.4, 17, 7), (16.4, 7.4, 52, 4)], 3.2, True)
+    d.vach([(-2, 7.4, 17, 7), (12, 7.4, 56, 4)], 3.2, True)
     lk = d.net([(47, 30.4, 5.4), (52, 32.2, 8.2), (57, 33.4, 6.4)], 11, 1)
     dao = d.net([(49.4, 31.2, 3.0), (52, 31.6, 4.0), (54.4, 31.2, 3.0)], 5, 2)
     d.nuoc(m=lk & ~dao, da="xam", sau=40, lon=(10, 17))
@@ -845,7 +830,6 @@ def nui():
     d.dat("bien_duong", 16.2, 38.4)
     d.dat("bien_duong", 47.6, 48.4)
     d.dat("than_go", 35, 44.6)
-    d.dat("choi", 57.4, 49.4) if False else None
     d.rung(0, 0, 66, 3.2, 22, ("cay_thong0", "cay_thong1"), 2.4)
     d.rung(0, 7.8, 14, 5, 7, ("cay_thong0", "cay_thong1"), 2.4)
     d.rung(26, 7.6, 40, 2.8, 12, ("cay_thong0", "cay_thong1"), 2.6)
@@ -928,14 +912,12 @@ def ben_thuyen():
     d.rao(58.8, 15, 63.8, 15, "rao_luoi")
     d.dat("chai_luoi", 46.4, 12)
     d.dat("cay_chuoi", 61.6, 11)
-    d.hoa("vang", 53, 14.2, "_nho") if False else None
     # ---- between the houses: a green with a pavilion that looks out to sea
     d.dat("choi", 43.6, 18.4)
     d.hoa("tron", 32.4, 17.4)
     d.hoa("lam", 40.6, 11.8)
     d.dat("bui_hong", 34, 12.4)
     d.dat("bui_hong", 39.6, 16.4)
-    d.dat("cay_dai", 31.8, 11.4) if False else None
     # ---- the strand
     d.dat("thuyen_do", 26, 36.6, (0, 0))
     d.dat("thuyen_xanh", 48.6, 35, (0, 0))
@@ -990,7 +972,7 @@ def ben_thuyen():
     d.vung["bien"] = [0, 28, 74, 18]
     d.don(8, 14.6, 10, 7.8)
     d.diem(nghi_bien=(12.8, 21.8), ra_dao=(43, 40.2, "phai"))
-    d.diem(ghe_la1=(31.1, 40, "trai"), ghe_la2=(38.4, 35.9, "phai"), ghe_ut1=(29.7, 41.2, "trai"), ghe_ut2=(38.4, 37.8, "phai"), do_xa=(36.5, 40.5))  # beside the boats from far away
+    d.diem(ghe_la1=(31.1, 40, "trai"), ghe_la2=(38.4, 35.9, "phai"), ghe_ut1=(31, 40.8, "trai"), ghe_ut2=(38.4, 37.8, "phai"), do_xa=(36.5, 40.5))  # beside the boats from far away
     d.diem(bai_dua=(42, 27.4, "len"), va_luoi2=(51.9, 23.8, "trai"))
     d.vung["nen"] = [8.6, 16.4, 8.4, 6]
     return d
@@ -1019,7 +1001,6 @@ def bai_dau():
     d.rao(36.8, 16.4, 49.6, 16.4, "rao_tre", gap=((41, 44.4),))
     d.rao(36.8, 9, 36.8, 16, "rao_tre")
     d.rao(49.6, 9, 49.6, 16, "rao_tre")
-    d.dat("day_phoi", 39.4, 11.4) if False else None
     d.dat("cay_dao1", 38.2, 13.4)
     d.hoa("vang", 47.4, 15.6)
     d.dat("xe_hoa", 46.6, 18.8)
@@ -1031,7 +1012,6 @@ def bai_dau():
     d.canh_hoa([(33.4, 24, 7.6, 7.6)], "ab", 2)
     d.canh_hoa([(43.2, 24, 7.6, 7.6)], "cd", 2)
     d.dat("bu_nhin", 42.1, 28)
-    d.dat("choi", 34.6, 38) if False else None
     d.dat("ghe_dai", 33.6, 20)
     d.dat("ghe_dai", 15, 35.8)
     d.dat("cot_den", 28.8, 20.2)
@@ -1065,7 +1045,7 @@ def bai_dau():
         ghe2=(15, 36.6, "xuong"),
         luong1=(42, 25.8, "trai"),
         luong2=(42, 30.8, "phai"),
-        de=(46.8, 35.6, "xuong") if False else (48.6, 35.4, "xuong"),
+        de=(48.6, 35.4, "xuong"),
         bo_song=(36, 36.4, "xuong"),
         choi=(24, 18.4),
         gieng=(27, 18.6),
@@ -1088,7 +1068,6 @@ def dao_dua():
     d.nha("hai_dang", 43.2, 13, "hai_dang")
     d.rao(38, 13.8, 41.4, 13.8, "rao_trang")
     d.nha("nha_muoi", 16.4, 20.6, "nha_muoi")
-    d.rao(12.4, 20.8, 14.4, 20.8, "rao_luoi") if False else None
     d.hoa("tim", 22.6, 20.2)
     for x, y in ((13, 27), (17.4, 27), (13, 30), (17.4, 30)):
         d.dat("o_muoi", x, y, (52, 26))
@@ -1115,7 +1094,7 @@ def dao_dua():
         bai1=(22, 34.6),
         bai2=(37.6, 35),
         bai3=(48.6, 20.4, "phai"),
-        ruong_muoi=(15.2, 25.4, "xuong"),
+        ruong_muoi=(15.2, 24.2, "xuong"),
         mom=(46.8, 15.6, "phai"),
         rung_dua=(28.7, 14.8),
     )

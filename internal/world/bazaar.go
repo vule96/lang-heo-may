@@ -73,7 +73,7 @@ func (w *World) bazaar(m *Map) {
 	m.Places["cho_cu"] = narrow[3].At // where the market has been from times of old, for a scene
 	for _, b := range plan {
 		if b.Spot == "sap_minh" { // like the others he stands beside his goods, and they come up in front of them
-			m.Places["dung_ban"], m.Places["khach_cho"] = Spot{float64(b.X) - 34, float64(b.Y) + 3, Down}, Spot{float64(b.X) + 15, float64(b.Y) + 17, Up}
+			m.Places["dung_ban"], m.Places["khach_cho"] = Spot{float64(b.X) - 36, float64(b.Y) + 3, Down}, Spot{float64(b.X) + 15, float64(b.Y) + 17, Up}
 		}
 		if m.Places[b.Spot] = b.At; !open && (b.Mat || !w.S.Widened()) {
 			continue

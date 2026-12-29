@@ -49,7 +49,7 @@ func siteOf(job string) site {
 	case "nghi_nui":
 		return site{"nui", []Thing{{"nen_mong", 678, 276, true}, {"dong_go", 780, 316, false}, {"ngua_go", 640, 322, false}}, [2]Spot{{704, 350, Up}, {750, 350, Up}}}
 	case "nghi_bien":
-		return site{"ben_thuyen", []Thing{{"nen_mong", 156, 282, true}, {"dong_go", 256, 322, false}, {"ngua_go", 116, 328, false}}, [2]Spot{{182, 356, Up}, {226, 356, Up}}}
+		return site{"ben_thuyen", []Thing{{"nen_mong", 156, 282, true}, {"dong_go", 256, 322, false}, {"ngua_go", 276, 352, false}}, [2]Spot{{182, 356, Up}, {226, 356, Up}}}
 	case "nghi_che":
 		return site{"doi_che", []Thing{{"nen_mong", 784, 106, true}, {"dong_go", 730, 150, false}, {"ngua_go", 890, 152, false}}, [2]Spot{{810, 180, Up}, {856, 180, Up}}}
 	case "ao":
@@ -69,7 +69,7 @@ var keepsakes = []struct {
 	Stall
 }{
 	{"da_troi", Stall{Thing{"da_troi", 674, 560, false}, Box{677, 582, 42, 16}}},
-	{"bu_nhin", Stall{Thing{"bu_nhin", 76, 440, false}, Box{84, 478, 14, 6}}},
+	{"bu_nhin", Stall{Thing{"bu_nhin", 676, 420, false}, Box{684, 458, 14, 6}}},
 	{"cho_canh", Stall{Thing{"a/cho.muc.xuong4", 44, 232, false}, Box{46, 246, 18, 6}}},
 }
 

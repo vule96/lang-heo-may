@@ -201,6 +201,13 @@ class Dat:
         s.busy |= e
         e2 = m & ~(sh(m, 6, 0) & sh(m, -6, 0) & sh(m, 0, 6))
         s.kind[e2 & (s.kind == "g")] = "r"
+        # its western and eastern sides: a line of boulders from the wall up
+        k = "xam" if grey else "nau"
+        for y in range(2, s.p.h - 1, 8):
+            u = np.flatnonzero(np.diff((m | f)[y].astype(np.int8)))
+            for x in u[(u > 6) & (u < s.p.w - 8)]:
+                sd = int(x * 31 + y * 17)
+                s.phang.append((("tang", 12 + sd % 5, 10 + sd % 3, sd, k, 0.34 if sd % 3 == 0 else 0), int(x) + sd % 3 - 1, y + 9))
         return m
 
     def bac(s, x, y, w, h, grey=False):

@@ -165,6 +165,25 @@ def che_moi(m):
 
 bon("che", che_moi)
 
+
+def che_doc(k):
+    """The same three bushes on a slope of k pixels to their other end, so that rows bend with the hill."""
+
+    def f(m):
+        a = che_moi(m)
+        h, w = a.shape[:2]
+        o = np.zeros((h + abs(k), w, 4), np.uint8)
+        for x in range(w):
+            y = round(k * x / w) - min(0, k)
+            o[y : y + h, x] = a[:, x]
+        return o
+
+    return f
+
+
+for k_, n_ in ((4, "x1"), (8, "x2"), (-4, "l1"), (-8, "l2")):
+    bon("che_" + n_, che_doc(k_))
+
 QUA_ = dict(trai_dao="#ff9a8c", trai_man="#e0507c", trai_vai="#f2543f", xoai="#ffc040", trai_hong="#ff7a34", buoi_da_xanh="#d0e878", cam="#ffa034")
 
 
