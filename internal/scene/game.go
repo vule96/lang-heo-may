@@ -282,7 +282,7 @@ func (g *Game) named() Btn {
 	if _, ok := g.Top().(*play); ok {
 		return 0
 	}
-	if g.P.skip > 0 && g.In.MX > g.P.skip-4 && g.In.MY < 18 {
+	if t, ok := g.Top().(*talk); g.P.skip > 0 && g.In.MX > g.P.skip-4 && g.In.MY < 18 && !(ok && len(t.picks) > 0) { // an answer is not skipped
 		return BBack
 	}
 	for _, k := range g.P.caps {

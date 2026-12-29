@@ -708,6 +708,12 @@ func TestSheetsByMouse(t *testing.T) {
 		if q := g.Look(); g.Top() != g.stack[0] && len(q.Picks) == 0 {
 			t.Errorf("after %d frames a click on the words does not skip the scene: %+v", wait, q)
 		}
+		g.Draw()
+		g.Update(Input{Click: true, Moved: true, Held: BOk, MX: 620, MY: 9}) // once more, out of impatience
+		g.Update(Input{})
+		if q := g.Look(); len(q.Picks) == 0 {
+			t.Errorf("after %d frames a second click there has given an answer: %+v", wait, q)
+		}
 	}
 }
 

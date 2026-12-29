@@ -162,7 +162,7 @@ func (t *talk) Update(g *Game) {
 		t.done(g, g.In.Slot-1)
 	case g.hit(BOk) && !g.In.Click:
 		t.done(g, t.cur)
-	case g.hit(BBack):
+	case g.hit(BBack) && t.in > 30: // not by one tap too many while a scene is being skipped
 		t.done(g, len(t.picks)-1)
 	}
 }
