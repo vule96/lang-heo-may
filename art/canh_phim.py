@@ -185,18 +185,20 @@ def lech(a, k):
 
 
 def co_truoc(p, y, cols, seed=5, cao=(7, 20), n=150, nghieng=0.0):
-    """Blades of grass before the lens."""
+    """Blades of grass before the lens: one row stands before the other down to the edge, so that nothing is left bare."""
     r = rng(seed)
     p.fill(YY >= y + 6, cols[0])
-    for _ in range(n):
-        x, h, c = int(r.integers(-4, W + 4)), int(r.integers(*cao)), cols[int(r.integers(len(cols)))]
-        l = r.uniform(-0.5, 0.5) + nghieng
-        for q in range(h + H - y):
-            X, Y = int(x + l * max(0, h - q) ** 1.35 * 0.35), int(y - h + q)
-            if 0 <= X < W and 0 <= Y < H:
-                p.a[Y, X] = C(c)
-                if q > h * 0.4 and X + 1 < W:
-                    p.a[Y, X + 1] = C(c)
+    for k, y0 in enumerate(range(y, H + cao[0], 6)):
+        for _ in range(n if k == 0 else n * 2 // 3):
+            x, h, c = int(r.integers(-4, W + 4)), int(r.integers(*cao)), cols[int(r.integers(len(cols)))]
+            h = h if k == 0 else max(4, h * 2 // 3)
+            l = r.uniform(-0.5, 0.5) + nghieng
+            for q in range(h + 7):
+                X, Y = int(x + l * max(0, h - q) ** 1.35 * 0.35), int(y0 - h + q)
+                if 0 <= X < W and 0 <= Y < H:
+                    p.a[Y, X] = C(c)
+                    if q > h * 0.4 and X + 1 < W:
+                        p.a[Y, X + 1] = C(c)
 
 
 DEM = ("#0c1238", "#141c4c", "#1e2a64", "#2c3c7c", "#40508c")

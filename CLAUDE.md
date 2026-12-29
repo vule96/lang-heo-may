@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.2.0** (29/12/2026). `main` là bản **1.4.0**: năm có tính nết, hương ước, bia đá cổ, thoại. Tag `v1.3.0` (gói làng đẹp) và `v1.4.0` chờ anh đẩy lên một lượt. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.2.0** (29/12/2026). `main` là bản **1.4.0**: năm có tính nết, hương ước, bia đá cổ, thoại. Tag `v1.4.0` chờ anh đẩy lên; 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -110,6 +110,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Tài khoản Claude công ty của anh không nối được GitHub** (thử 28/12/2026), nên ở đó không đẩy được từ đâu hết: chỗ làm việc của Claude thiếu quyền, thư mục trên máy anh thì chỉ cho lấy về. Cách làm: viết và thử ở bản chép riêng, `git bundle create goi.bundle origin/main..main`, chép gói vào thư mục dự án, `git pull --ff-only goi.bundle main`, xóa gói, rồi nhờ anh mở terminal gõ `git push`. Git muốn ghi được trong thư mục đó thì phải xin quyền xóa file một lần. Lệnh git nào ở đó cũng thêm `-c core.filemode=false`, không thì cả 614 file hiện là đã sửa.
 - **Chỉ đặt tag vào đúng commit đã chạy hết bài thử.** Tag 1.1.0 từng trỏ vào một commit chưa chạy lại, anh bấm retry hai lần vẫn đỏ.
 - **Bản đồ hay căn phòng đổi thì chỗ đứng trong các cảnh cũng lệch:** `CHO=1 go test ./internal/scene -run TestPlacesOfScenes -v` liệt kê ai đang đứng trong tường, dưới nước hay đè lên người khác. Xem cả một cảnh từ đầu tới cuối: `go run ./cmd/xuong dai ra.png 60 7 ten_canh#2` (cứ 60 khung hình một ảnh, chọn câu trả lời thứ hai).
+- **Mỗi lần chỉ đẩy một tag phát hành.** Hai bản đóng cùng lúc thì bản đăng sau có thể thành "mới nhất" dù số nhỏ hơn, mà link tải ở README trỏ vào bản mới nhất.
 - **Tag phải có chữ v và đủ ba số** (`v1.0.1`). Tạo bản phát hành bằng tay trên web với tag khác kiểu thì không máy nào chạy.
 - **Thứ chỉ có trên Windows** (nghe cửa sổ để đoán phím bộ gõ nuốt, chặn mở hai lần) nằm trong file `*_windows.go`; file `alone_other.go` là phần rỗng cho Mac. Mac tự chặn mở app hai lần.
 - **`cmd/heomay` không chạy bài thử được khi không có màn hình** (Ebitengine đòi mở cửa sổ ngay khi nạp). Thứ gì cần thử thì để trong `internal/`.
@@ -171,7 +172,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.0.2 (28/12/2026): vá gấp từ mã 1.0.1 (nhánh `sua-1.0.2`, tag `v1.0.2`): tiếng đúng, nhặt được trứng nằm chồng, hình con vật không che chữ. Anh đã đẩy tag, bản dựng xong ("build thành công").
 - 1.1.0 (không đăng): bản thử giao trong chat đêm 28/12/2026. Có tag nhưng GitHub dựng không xong, vì tag trỏ vào commit mà bài thử `TestWorker` còn hỏng (máy tự chơi đứng kẹt, không phải lỗi game). Bỏ qua, 1.2.0 có đủ mọi thứ của nó.
 - 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
-- 1.3.0 (29/12/2026): gói làng đẹp. Đã thử trong Wine, chờ anh đẩy tag.
-- 1.4.0 (29/12/2026): năm có tính nết, hương ước, bia đá cổ, hơn nghìn câu thoại. Đã thử trong Wine, chờ anh đẩy tag cùng 1.3.0.
+- 1.3.0 (29/12/2026, không đăng riêng): gói làng đẹp. Nằm luôn trong 1.4.0.
+- 1.4.0 (29/12/2026): năm có tính nết, hương ước, bia đá cổ, hơn nghìn câu thoại. Đã thử trong Wine, chờ anh đẩy tag.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.
