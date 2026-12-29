@@ -462,3 +462,30 @@ dao_dua: ngoài Đảo Dừa
 @*bao_xanh
 0: Mặt xanh lè, chân bủn rủn. Làm nữa là ngất đấy.
 0: Trời đất chao nghiêng. Phải ăn, hoặc về ngủ ngay.
+
+# ---------------------------------------------------------------- bầu lệ làng (data/nam/le.txt): {n1} {n2} số tay, {le} tên lệ, {nguoi} người xin
+
+@*le_giu
+0: Giữ {n1} tay, bỏ {n2} tay. Vậy giữ. Lệ nào ở được qua năm thì thành người nhà.
+0: {n1} người bảo giữ. Ông cũng giơ, ông giơ cả hai tay, bà Hòa đếm một. Lệ “{le_cu}” ở lại.
+0: Bỏ {n2}, giữ {n1}. Lệ này sống dai hơn ông tưởng. Giữ.
+@*le_bo
+0: Bỏ {n2} tay, giữ {n1} tay. Cái gì khó theo thì mình buông. Bà Hòa gạch nhẹ tay thôi.
+0: {n2} người bảo bỏ. Cũng là một năm học khôn. Đừng xóa, gạch ngang cho con cháu còn đọc được.
+0: Giữ {n1}, bỏ {n2}. Vậy lệ “{le_cu}” về vườn. Không ai giận ai nhé.
+@*bau_ro
+0: {n1} với {n2}. Rõ rồi. Từ mùng một, làng có lệ “{le}”. {nguoi} nhớ nhé, mình xin thì mình phải làm gương.
+0: {n1} bên này, {n2} bên kia, khỏi đếm lại. Sang năm: “{le}”. Ai quên thì hỏi {nguoi}.
+0: Mắt bà Hòa kém mà cũng thấy. {n1} với {n2}. Lệ mới: “{le}”.
+@*bau_sat
+0: {n1} với {n2}, đếm hai lần vẫn vậy. Sát quá. Mà đếm là đếm. Sang năm: “{le}”.
+0: Hơn nhau có mấy cánh tay, {n1} với {n2}. {nguoi} thắng mà đừng cười to. Từ mùng một: “{le}”.
+@*bau_khong
+0: Tay giơ thưa quá. Vậy năm nay không thêm lệ nào. Sống với nhau cho đàng hoàng cũng là một cái lệ.
+0: Ít tay quá, chắc cả làng đang nghĩ tới nồi bánh. Thôi, để sang năm.
+@*vang_giu
+0: Đầu tiên là lệ “{le_cu}”. {n1} người bảo giữ, {n2} người bảo bỏ. Vậy là giữ.
+@*vang_bo
+0: Đầu tiên là lệ “{le_cu}”. {n2} người bảo bỏ, {n1} người bảo giữ. Bà gạch rồi.
+@*vang_bau
+0: Rồi bầu lệ mới: “{le}”, {n} tay. Cháu không tới nên bà ghi bên cạnh tên cháu: “để sau hỏi”.

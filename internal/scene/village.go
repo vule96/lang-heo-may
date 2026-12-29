@@ -93,7 +93,7 @@ func (g *Game) corner(m *world.Map, x, y float64) (cx, cy int) {
 
 // village paints a map. Order: ground, water, field, flat things, then everything by its feet, then weather and light.
 func (g *Game) village(c cast) {
-	m, se := g.W.Maps[c.Map], g.S.Season()
+	m, se := g.W.Maps[c.Map], g.S.Look()
 	z := c.Zoom
 	if z == 0 {
 		z = g.size(m, c.Stage)
@@ -125,6 +125,9 @@ func (g *Game) village(c cast) {
 	}
 	if m.Outdoor || len(m.Lamps) > 0 {
 		g.water(m, cx, cy)
+	}
+	if m.Outdoor {
+		g.wear(m, cx, cy)
 	}
 	if m.ID == "nong_trai" && g.S.Count["xay:guong"] > 0 {
 		g.ditch(cx, cy)
@@ -188,6 +191,11 @@ func (g *Game) village(c cast) {
 			if k := g.S.Baby(); k != nil && (g.S.Growth(k) == sim.Cradle || g.S.Clock() >= 20*60+30 || g.S.Clock() < 6*60) {
 				s = g.A.S("p/noi_em_be." + map[bool]string{true: "nu", false: "nam"}[k.Girl])
 			}
+		case strings.HasPrefix(t.Name, world.Cat):
+			if g.S.Wet() || g.S.Snow() { // it has gone in
+				continue
+			}
+			s = g.doorCat(int(t.Name[len(t.Name)-1]-'0'), clock)
 		case moving[t.Name] > 0:
 			s = g.A.In(t.Name+string(rune('0'+g.T/9%moving[t.Name])), se)
 		case t.Name == "guong" && m.Outdoor: // the wheel; indoors it is a mirror
@@ -325,6 +333,9 @@ func (g *Game) village(c cast) {
 		p.draw()
 	}
 	a := air(clock, g.S.Weather, m.Outdoor || c.Unlit && after(clock)) // a room without a lamp is as dark as the night
+	if m.Outdoor {
+		a = g.colour(a, clock)
+	}
 	switch {
 	case m.ID == world.Cave:
 		a = caveAir
@@ -370,6 +381,7 @@ func (g *Game) village(c cast) {
 			pw := min(1, (dark-.2)*2.6)
 			for _, t := range m.Things {
 				switch {
+				case g.curfew(clock):
 				case t.Name == "cot_den":
 					l.add(v, t.X+6-cx, t.Y+8-cy, 52, pw)
 				case t.Name[0] == '@' && t.Name != "@cong_lang" && t.Name != "@thuy_dinh" && !strings.Contains(t.Name, "chuong"):
@@ -388,10 +400,15 @@ func (g *Game) village(c cast) {
 				if (strings.HasPrefix(t.Name, "leu_") || strings.HasPrefix(t.Name, "sap_") && t.Name != "sap_vai") && g.evening() { // everybody has brought a lamp
 					q = [2]int{44, 30}
 				}
+				if t.Name == "den_ngo" && g.curfew(clock) {
+					continue
+				}
 				if q[0] > 0 && !slices.Contains(c.Gone, t.Name) {
 					pic := g.DB.Pics["v/"+t.Name]
-					if pic[2] == 0 {
-						pic = g.DB.Pics["v/"+t.Name+"0"]
+					for _, end := range []string{"0", ".0"} {
+						if pic[2] == 0 {
+							pic = g.DB.Pics["v/"+t.Name+end]
+						}
 					}
 					l.add(v, t.X+pic[2]/2-cx, t.Y+q[1]-cy, q[0]+int(1.5*math.Sin(float64(g.T)/9+float64(t.X))), pw)
 				}
@@ -433,7 +450,7 @@ func (g *Game) village(c cast) {
 var moving = map[string]int{"co_hoi": 2, "noi_banh": 2, "noi_to": 2, "lua_trai": 3}
 
 // glow is the light that things of a feast give in the evening: how far, and how high in the picture it sits.
-var glow = map[string][2]int{"day_den": {74, 20}, "den_sao": {42, 16}, "mam_co": {40, 14}, "lua_trai": {128, 44}, "noi_banh": {58, 44}, "noi_to": {70, 60}, "ban_phieu": {40, 24},
+var glow = map[string][2]int{"day_den": {74, 20}, "den_ngo": {46, 13}, "den_sao": {42, 16}, "mam_co": {40, 14}, "lua_trai": {128, 44}, "noi_banh": {58, 44}, "noi_to": {70, 60}, "ban_phieu": {40, 24},
 	"thuyen_ma": {96, 60}, "cao_trang": {30, 14}, "cao_bay": {30, 10}, "da_troi": {40, 22}, "den_ben": {64, 20}, "thuyen_pho_den": {92, 50}, "ghe_xeo_dua": {40, 60}, "ghe_cu_lao": {34, 76}, "tau_la": {44, 84}}
 
 // ghosts cast no shadow, shine a little, and one can see through some of them.
@@ -451,7 +468,7 @@ func (g *Game) sheer(p *world.Actor) (uint32, bool) {
 
 // awake tells whether a lamp still burns behind the windows of a house: the village goes to bed house by house.
 func (g *Game) awake(n string, clock int) bool {
-	if clock < 17*60+30 || strings.Contains(n, "chuong") || n == "@nha_minh" && g.S.Wife == nil {
+	if clock < 17*60+30 || g.curfew(clock) || strings.Contains(n, "chuong") || n == "@nha_minh" && g.S.Wife == nil {
 		return false
 	}
 	return clock < 21*60+int(150*hash(len(n)*31+int(n[len(n)-1])*7+int(n[len(n)-3])))
@@ -631,7 +648,7 @@ func (g *Game) ditch(cx, cy int) {
 	v.Fill(x0-cx, y-cy, x1-x0, 1, gfx.RGB(0xc89464))
 	v.Fill(x0+1-cx, y+2-cy, x1-x0-2, 5, gfx.RGB(0x4ba2e2))
 	v.Fill(x0+1-cx, y+2-cy, x1-x0-2, 1, gfx.RGB(0x34588c))
-	if g.S.Season() == 3 {
+	if g.S.Look() == 3 {
 		v.Fill(x0+1-cx, y+3-cy, x1-x0-2, 4, gfx.RGB(0xd8ecfa))
 	} else {
 		for x := x0 + 2; x < x1-8; x += 23 {
@@ -706,7 +723,7 @@ func (g *Game) fall(f [4]int, cx, cy int) {
 
 // field draws a plot tile by tile.
 func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
-	v, s, se := g.View, g.S, g.S.Season()
+	v, s, se := g.View, g.S, g.S.Look()
 	if pl.Glass {
 		se = 0
 	}
@@ -776,6 +793,12 @@ func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
 				} else {
 					add(ty*16+13, func() { mid(q, tx, ty, foot) })
 				}
+				if t.Bug && !t.Dead {
+					add(ty*16+14, func() {
+						i := (g.T/(14+h) + h) % 8
+						v.Draw(A.S("c/sau"+string(rune('0'+i%2))), tx*16+1+min(i, 8-i)/2-cx, ty*16+3+h-cy)
+					})
+				}
 			}
 		}
 	}
@@ -783,7 +806,7 @@ func (g *Game) field(pl *sim.Plot, cx, cy int, add func(int, func())) {
 
 // lump draws a stump or a rock on its tile, on the farm as in the woods.
 func (g *Game) lump(k uint8, tx, ty, cx, cy int) func() {
-	se := g.S.Season()
+	se := g.S.Look()
 	q, foot, w := g.A.In("da", se), 13, 7
 	switch k {
 	case sim.Stone:

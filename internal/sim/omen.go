@@ -102,7 +102,7 @@ func (s *State) omens(r *rand.Rand) {
 		}
 		l, ws, sum = append(l, o), append(ws, w), sum+w
 	}
-	if sum == 0 || s.Day-s.Count["su_kien"] < quiet || r.IntN(100) >= often {
+	if sum == 0 || s.Day-s.Count["su_kien"] < quiet || r.IntN(100) >= often*s.Pct("chuyen")/100 {
 		return
 	}
 	k := r.IntN(sum)
@@ -239,6 +239,28 @@ func (s *State) Fits(words ...string) bool {
 			yes = s.Seen(id) && s.Day+1-s.Count["canh:"+id] >= m
 		case "o_lai": // somebody who has come by boat stays for a while
 			yes = s.Count["o_lai:"+arg] > s.Day
+		case "nam": // nam:han = this year is one of drought
+			yes = s.Vintage().Has(arg)
+		case "nam_ngoai":
+			yes = s.vintage(s.Year() - 1).Has(arg)
+		case "nam_thu":
+			yes = s.Year() >= n
+		case "mung": // mung:2:6 = from the second to the sixth of a season
+			a, z, _ := strings.Cut(arg, ":")
+			from, _ := strconv.Atoi(a)
+			to, _ := strconv.Atoi(z)
+			yes = s.Date() >= from && s.Date() <= max(from, to)
+		case "le": // a custom in force
+			yes = s.Law(arg) != nil
+		case "xet_le": // there is one to look back on tonight
+			l, _ := s.Review()
+			yes = l != nil
+		case "xin_le": // and two that somebody asks for
+			yes = len(s.Motions) == 2
+		case "tung_le": // or it has once been
+			yes = s.Count["co_le:"+arg] > 0 && s.Count["co_le:"+arg] <= s.Year()
+		case "bia": // so many pieces of the old stone have been found
+			yes = s.Count["bia"] >= n
 		case "co_vo":
 			yes = s.Wife != nil
 		case "vo_la":

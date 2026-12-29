@@ -1,0 +1,306 @@
+# Hương ước. Từ cuối năm ba, trong buổi họp làng, hai người đứng lên xin hai lệ khác nhau; cả làng giơ tay; lệ nhiều tay hơn có
+# hiệu lực trọn năm sau, rồi được xét lại: giữ hay bỏ. Cùng lúc tối đa ba lệ. Thêm một lệ là thêm một đoạn:
+#
+#   @mã | tên | điều kiện để có người đem ra xin | số chỉnh (như trong tinh_net.txt, tên ở internal/data/year.go)
+#
+#   ghi: câu bà Hòa chép vào sổ.
+#   xin ai [điều kiện]: lời xin, vì chuyện của chính họ. Nhiều người xin được thì viết nhiều dòng.
+#   theo: ai thuận, ai không: nhóm hay mã người, rồi +số hay -số. Nhóm: xem @nhom, thêm gia tre ba_con dan_ong tự tính theo tuổi, giới.
+#         Ở cùng nhà với người xin thì tự nghiêng thêm; thân với mình từ năm tim mà mình có nói giùm thì cũng nghiêng theo.
+#   mom ai: lời đi vận động mấy hôm trước buổi họp.    ban ai [thẻ]: nói trong năm có lệ.    bo ai: nói sau khi lệ bị bỏ.
+#   hay ai / do ai: năm sau họp lại, người ấy kể lệ hay hay dở.
+#   dat: hình cua x,y (cạnh cửa mỗi nhà, tính bằng ô)  hoặc  hình bản_đồ x,y [ngày trong mùa]; a|b|c = mỗi nhà một kiểu.   de_lai: như dat, mà lệ bỏ rồi vẫn còn.
+#   cam: chat|cau bản_đồ từ-đến (ngày thứ mấy trong năm, 1 tới 120).
+#   Chuyện xảy ra vì lệ: data/bat_ngo/nam.txt, điều kiện le:mã.
+
+@nhom
+ca: chu_luoi long ong_chai yen ong_dang chi_san
+rung: bac_rung de_nho thong ba_gung
+ruong: bac_nho co_sim buoi suong ba_bup anh_phu chi_sa ba_dau
+buon: ba_dong man co_vung chu_noi co_que chu_keo ba_voi ong_hao
+tho: chu_xoan kien co_lim chu_de nhien chu_nung co_men co_lua cham chi_tam ba_to ong_roi
+vat: ong_nghe ba_sua co_mo chu_co ong_mat ba_phan
+chu: thu_ thay_nghien thien co_cuc chu_tram phi ba_hoa ong_thuan ong_tu hoa_si
+mo: chu_da tung
+dem: canh mo_ chu_tinh nep te co_phach cu_xam
+con_nho: co_mo chu_co co_men chu_nung co_lim chu_xoan chi_sa anh_phu ong_roi ba_sua ong_chai
+
+@cho_hai | Chợ họp hai phiên | dem:ban_cho | khach_cho=82
+ghi: Chợ họp thêm sáng thứ Tư. Ai bán gì thì bán, không ai được bán giận.
+xin co_que: ~cuoi Sáng thứ Bảy đông quá, có hôm cô xem quẻ cho ba người một lúc, trả lời lộn hết! Xin thêm một phiên thứ Tư!
+xin cua: Dạ em xin! Em bán vỏ sò mà thứ Bảy mới được bán. Mấy ngày kia em với vỏ sò ngồi ngó nhau!
+theo: buon+2 ca+1 co_sim+2 tre+1 gia-1 ba_hoa-1 ong_dau-2
+mom co_que: Cô vừa bói thử cho lệ của cô. Quẻ bảo “đông”. Đông người hay mùa đông thì quẻ không nói.
+mom ong_dau: Thêm một phiên chợ là thêm một sáng không ai đánh cờ với ông. Cháu nghĩ kỹ rồi hẵng giơ tay.
+ban co_sim t4: Thứ Tư cũng chợ. Cô muối dưa không kịp, đành bán dưa mới muối hôm qua, gọi là “dưa trẻ”.
+ban ba_dong t4: ~cuoi Bữa nay thứ Tư mà đông như thứ Bảy! Bà quên mất, mở tiệm mà còn mặc áo ngủ!
+ban ong_thuan: Có hai phiên chợ, một tuần thấy ngắn hẳn lại. Mới gặp nhau hôm qua, nay lại gặp. Mà cũng vui.
+ban chu_keo: Hai phiên chợ thì người ta chải tóc hai lần một tuần. Chú ủng hộ lệ này từ trong da đầu.
+ban te t4: Sáng thứ Tư chú Nồi đi chợ, để em trông bếp. Trưa nay món gì cũng cay.
+bo cua: Hết phiên thứ Tư rồi. Em nói cho vỏ sò nghe rồi. Tụi nó buồn.
+bo co_vung: Bỏ phiên thứ Tư, cô đỡ một buổi tính tiền. Mà mất một buổi nghe chuyện. Lỗ.
+hay co_que: ~cuoi Cả năm hai phiên, ai mua được thứ nấy. Cô còn xem được cho mỗi người đủ một quẻ, đàng hoàng!
+do co_sim: Hai phiên thì mỗi phiên thưa đi một nửa. Cộng lại bằng một phiên, mà chân thì mỏi bằng hai.
+
+@rung_nghi | Rừng nghỉ mùa xuân | dem:don_rung | hai.ha=140 hai.thu=135 go.ha=170
+ghi: Mùa xuân không ai được đốn cây, bổ gốc trong rừng. Hái nấm thì được, hái nhẹ tay.
+xin bac_rung: Năm vừa rồi rừng mệt. Bác đi tuần thấy gốc mới nhiều hơn chim. Cho nó ngủ một mùa xuân thôi, bà con. Ngủ dậy nó trả.
+xin de_nho: Dạ… em xin cho rừng nghỉ mùa xuân. Tổ chim trên cây sồi có bốn cái trứng. Ai bổ gốc bên dưới là nó rung.
+theo: rung+3 chu+1 gia+1 ba_con+1 chu_xoan-3 kien-1 ong_hao-2 chu_de-1 nhien-1 ong_nghe+1
+cam: chat rung 1-30
+dat: bien_nghi rung 56.4,22.4
+mom bac_rung: Bác đi từng nhà nói chuyện cái rừng. Bác nói không khéo. Cháu nói giùm bác một câu nhé.
+mom chu_xoan: Rừng nghỉ thì chú lấy gì đóng tủ. Mà rừng hết thì con chú lấy gì đóng tủ. Khó. Chú còn đang đo.
+ban bac_rung xuan: ~cuoi Cháu nghe không? Im. Im kiểu ngủ ngon ấy, không phải im kiểu sợ.
+ban de_nho xuan: ~cuoi Bốn cái trứng nở được bốn con rồi! Em không lại gần. Em ngồi xa đếm mỏ.
+ban chu_xoan xuan: Mùa này không đốn được, chú đem gỗ vụn ra ghép. Ghép được cái ghế. Ai cũng khen lạ. Chú không nói là gỗ vụn.
+ban thong xuan: Chó nhà tôi vô rừng cũng đi rón rén. Nó hiểu lệ trước cả người.
+ban ong_hao xuan: ~gian Củi mua của người ta đắt gấp rưỡi! Rừng ngủ mà túi ông thì thức!
+ban ba_gung ha: Cây thuốc mùa này lên dày hẳn. Nghỉ một mùa mà bằng bà bón mười năm.
+bo bac_rung: ~buon Người ta lại vào rừng từ mùng hai. Thôi. Bác dặn từng người: gốc nào có tổ thì chừa.
+bo gu: Hết lệ rừng nghỉ rồi. Em dặn mấy con bọ rồi. Tụi nó dọn nhà vô khúc gỗ của em.
+hay bac_rung: ~cuoi Nấm mọc tới tận mép đường. Có con nai về uống nước, lần đầu từ sáu năm nay! Bác xin cho nó… nghỉ nữa.
+do chu_xoan: Cả mùa xuân xưởng ngồi không, sang hạ ai cũng ùa vào đốn bù. Rừng ngủ một giấc rồi bị dựng dậy, còn mệt hơn.
+
+@luong_hoa | Nhà nào cũng một luống hoa | | mat=135 con_trung=118 +hoa_dai=14 gia_hoa=94
+ghi: Mỗi nhà trồng một luống hoa trước cửa. Không trồng được thì xin nhà bên một bụi.
+xin chi_sa: ~cuoi Ngõ nhà chị Tằm trước giờ có mỗi cái sọt! Chị xin mỗi nhà một luống hoa. Giống thì chị cho, công thì các bác bỏ!
+xin ong_mat: Ong của ông mỗi ngày bay qua đồi mới có hoa. Nó về tới nhà là ngủ gục. Xin bà con trồng cho nó đỡ khổ.
+theo: ba_con+2 vat+1 cham+1 hoa_si+3 kien-1 chu_da-1 ong_hao-1 chu_luoi-1 co_lua+1
+dat: luong_tron_nho|luong_vang_nho|luong_hong_nho|luong_tim_nho|luong_lam_nho cua 2.4,0.7
+mom chi_sa: Chị đem hạt giống đi phát trước cho từng nhà. Có hạt trong tay rồi thì khó mà không giơ tay, em nhỉ.
+mom chu_da: Nhà chú trước cửa toàn đá. Hoa nào mọc được trên đá thì chú bầu cho hoa đó.
+ban hoa_si: ~vui Tôi đi từ đầu làng tới cuối làng mất cả buổi. Trước đây có mười phút. Chỗ nào cũng phải đứng lại.
+ban chi_tam: Luống hoa trước nhà chị là hoa giấy. Giấy thật. Chị cắt lúc nửa đêm. Đừng nói với Sa.
+ban chu_da: ~ngai Trước cửa nhà chú có ba bông. Tự nó mọc. Chú có tưới. Tưới vì tiện tay.
+ban nu_: ~cuoi Nhà nào cũng có bướm! Em không cần chạy xa nữa! Em chạy gần!
+ban kien: Người ta nhờ tôi đóng hàng rào cho luống hoa. Mười sáu nhà. Hoa thì tôi không rành, tôi đóng thấp thấp cho nó nhìn ra.
+ban ong_mat: ~cuoi Con ong nào cũng béo quay! Có con đậu lên tay ông nằm nghỉ, ông đứng im cho nó ngủ!
+bo chi_sa: Lệ bỏ rồi mà chị thấy nhà nào cũng còn tưới. Thôi, khỏi lệ. Quen tay là được.
+bo ba_ngan: Không bắt trồng hoa nữa, cô cắm hoa lụa trước cửa. Cả tuần sau có con ong bay ra bay vào, mặt nó hoang mang.
+hay chi_sa: ~cuoi Đếm sáng nay được bảy mươi hai luống! Có nhà trồng thêm luống thứ hai mà giấu, sợ người ta bảo ham!
+do ong_hao: Trồng hoa rồi ai tưới? Tiền nước ai trả? Dê nhà nào ăn sạch luống nhà ông, ăn xong nó còn ngó ông!
+
+@den_ngo | Đèn trước ngõ | | than=106 +trang=22
+ghi: Trời tối, nhà nào cũng thắp một ngọn đèn trước ngõ. Dầu nhà nào nhà ấy lo.
+xin canh vua:trom_dem: Em… à, tôi đi tuần mà ngõ tối thui. Trộm nó đứng cách tôi hai bước tôi còn chào nó. Xin mỗi nhà một ngọn đèn!
+xin canh: Đi tuần đêm, ngõ nào cũng tối. Không phải tôi sợ. Tôi xin đèn cho… người khác đỡ sợ.
+xin ba_phan: Nến nhà tôi để dành cả gác. Mỗi tối mỗi nhà một ngọn trước ngõ, ai về khuya cũng thấy có người chờ mình.
+theo: dem+2 ba_con+1 gia+1 ong_hao-4 ong_dang-1 ong_dau+1 chi_tam+1 con_nho+1
+dat: den_ngo cua -1.6,0.5
+mom canh: Em giơ tay cho anh nha. Anh không sợ tối. Anh chỉ… quý ánh sáng.
+mom ong_dang: Đèn dưới làng mà sáng quá thì ngoài khơi người ta nhìn lộn. Ông phải nghĩ. Ông nghĩ mấy đêm rồi.
+ban canh toi: ~cuoi Sáng choang! Anh đi tuần mà huýt sáo được luôn! Hồi trước anh cũng huýt, mà huýt cho đỡ run.
+ban ba_phan toi: Bà nhìn đèn là biết nhà nào vui. Nhà vui thắp sớm. Nhà giận nhau cũng thắp, mà thắp hai ngọn.
+ban ong_hao toi: ~gian Dầu là tiền! Ông thắp ngọn đèn bằng hạt đậu. Lệ nói thắp đèn, lệ có nói đèn to đâu.
+ban ri toi: Em hết sợ bóng tối rồi. Bóng tối nó dọn qua làng khác.
+ban ong_dang toi: Đứng trên này nhìn xuống, cả làng giống một cái bến. Ông nháy đèn chào. Hình như có nhà nháy lại.
+ban te toi: Tối ra hồ ngồi một mình mà sáng quá, ai cũng thấy. Em đành ngồi vui.
+bo canh: ~ngai Bỏ lệ đèn rồi, em đi về khuya thì… đi chung với anh nha. Anh đưa em về. Hay em đưa anh về cũng được.
+bo ri: Đèn tắt bớt rồi. Em để một ngọn trước nhà. Chị Nhép bảo để cho em. Em biết là cho chỉ.
+hay canh: ~cuoi Cả năm không mất một con gà! Có một ông trộm tới, đứng dưới đèn, ai cũng chào, ổng ngại quá về luôn!
+do ong_dang: Đèn dưới làng sáng quá, có chiếc thuyền suýt cặp vô chuồng bò. Ông không trách. Nhưng ông mất ngủ.
+
+@ca_de | Mùa cá đẻ không ai câu | dem:cau | ca_to=112 can.ha=78 can.thu=84 can.dong=90
+ghi: Từ mười một tới hai mươi lăm tháng xuân, suối, hồ, ao đình không ai được buông câu. Biển thì trời giữ.
+xin chu_luoi: Cá đang mang trứng. … Câu một con là mất một ngàn. Mười lăm ngày thôi.
+xin yen: Em lặn xuống thấy cá mẹ nằm quạt trứng, mệt mà không dám đi ăn. Mình nhịn câu nửa tháng cho nó, nha bà con.
+theo: ca+2 chu+1 ba_con+1 rung+1 chu_noi-3 co_vung-2 ong_thuan+1 long-1 buon-1
+cam: cau rung 11-25
+cam: cau nui 11-25
+cam: cau xom_tren 11-25
+cam: cau lang_giua 11-25
+mom yen: Anh có thấy cá nó ngó mình không? Mấy bữa nay em thấy nó ngó em hoài. Chắc nó nghe tin họp làng.
+mom chu_noi: ~buon Nửa tháng không cá suối! Chú kho cái gì? Kho cái nồi hả? Cháu nghĩ tới cái bụng làng mình đi!
+ban chu_luoi xuan: Mười lăm ngày. Chú ngồi bờ, không câu. Ngồi không cũng được.
+ban chu_noi xuan: Bữa nay quán có món “cá kho không cá”. Đậu hũ đó. Có ông khách khen cá mềm.
+ban cua xuan: Em ra dặn cá rồi: ở yên đó đẻ đi, có em canh cho! Con cá nào bơi ra là em mắng!
+ban long xuan: Không câu thì tôi tập nín thở. Yến được bốn phút. Tôi được… thôi, để năm sau nói.
+ban ong_chai ha: ~cuoi Nhịn có nửa tháng mà giờ cá con đen cả bến! Ông thả tay xuống, tụi nó bu lại tưởng ông là ông nội!
+bo yen: Bỏ lệ thì bỏ, em vẫn nhịn câu nửa tháng đó. Chú Lưới cũng vậy. Hai người nhịn thì cá nó cũng biết ơn chút chút.
+bo chu_noi: ~cuoi Hết lệ rồi! Cá kho có cá lại rồi! Mà nói nhỏ… có người tới hỏi còn món cá kho không cá không.
+hay chu_luoi: Cá to hơn. Đông hơn. … Chú vui. Mặt chú vui là vậy đó.
+do chu_noi: Lệ thì ai cũng gật, mà đêm nào cũng nghe tiếng quăng câu! Người ngay nhịn, người gian ăn cá to! Vậy thì đừng lệ!
+
+@doi_cong | Đổi công | dem:till | suc=97 viec=106
+ghi: Mỗi nhà đổi cho nhau ngày công. Hôm nay làm ruộng người, hôm khác người làm ruộng mình. Không tính tiền, không tính bữa cơm.
+xin buoi: ~cuoi Em xin lệ đổi công! Ai cũng mệt một mình, sao mình không mệt chung cho vui! Em đăng ký trước mười nhà!
+xin anh_phu: Đắp đê một người mười ngày, mười người một ngày. Ruộng cũng vậy thôi. Xin làng đổi công cho nhau.
+theo: ruong+3 dan_ong+1 vat+1 ong_hao-3 buon-1 chi_tam-1 tre+1 kim+2
+mom buoi: Anh giơ tay cho em nha! Có lệ rồi em qua ruộng anh, em nhổ củ cải bằng hai tay luôn!
+mom ong_hao: Đổi công? Một ngày của ông với một ngày của thằng Bưởi mà bằng nhau à? … Ừ thì nó làm nhiều hơn thật.
+ban buoi: ~cuoi Hôm qua em làm ruộng ba nhà! Ba nhà cho em ăn! Em thích lệ này quá anh ơi!
+ban anh_phu: Đê hôm trước mười sáu người ra đắp. Một buổi xong. Anh đứng ngó cái đê, tự dưng không biết làm gì.
+ban kien: Tôi đổi công với nhà bà Vối. Tôi sửa mái, bà rót nước. Bà bảo vậy là bằng. Tôi thấy tôi lời.
+ban kim: Tôi đi đổi công nhà anh Phù. Phồng tay sáu chỗ. Tôi đếm cho cha tôi nghe từng chỗ một.
+ban ba_bup: Có mấy đứa tới hái chè giùm. Bà rót nước mời, chúng nó bảo hái xong rồi. Bà rót nữa. Chúng nó uống tới trưa.
+bo buoi: Hết đổi công rồi em vẫn qua. Có lệ thì gọi là đổi công, không có lệ thì gọi là qua chơi mà tiện tay.
+bo co_hong: Không đổi công nữa, bữa trưa nhà cô vắng hẳn. Cô nấu quen tay mười người, nhà có ba. Chú Đe ăn giùm cô bảy phần.
+hay anh_phu: ~cuoi Cả năm không nhà nào để cỏ quá gối. Đê thì cao thêm một gang. Tôi đo rồi. Đo ba lần cho sướng.
+do ong_hao: Ông tới giúp nhà người ta ba buổi, người ta tới giúp ông bằng cách ngồi khen nhà ông rộng. Lỗ ba buổi!
+
+@quet_duong | Quét đường mùng một, ngày rằm | | than=104 co=88
+ghi: Sáng mùng một với sáng rằm, nhà nào quét sạch đoạn đường trước nhà nấy. Ông Từ khỏi phải quét giùm.
+xin ong_tu: Tôi quét sân đền ba mươi năm. Quét xong nhìn ra đường… Tôi xin mỗi nhà một cái chổi, tháng hai buổi. Sạch đường thì sạch bụng.
+xin co_cuc: Sáu cái đầu gối trầy trong một tháng, cái nào cũng vì vỏ chuối. Tôi xin làng quét đường. Tôi xin nghiêm túc.
+theo: gia+2 chu+2 ba_con+1 tre-1 buoi+1 chu_tinh-1 kim-1 hoa_si-1 ong_tu+3
+dat: choi_ngo cua 1.4,0.2
+mom ong_tu: Ông có vót sẵn ít cán chổi. Bầu được thì phát. Không được thì… ông có nhiều chổi.
+mom nhep: Quét đường thì em quét nhanh nhất! Ri quét kỹ nhất! Cộng lại là tụi em thắng! Có thi không anh?
+ban ong_tu sang: Sáng nay nghe tiếng chổi khắp làng. Ba mươi năm quét một mình, giờ mới biết tiếng nó hay vậy.
+ban co_cuc: Hai tuần nay không ai trượt vỏ chuối nữa. Cô ngồi không, cô lo. Cô ra đường ngó thử, sạch thật.
+ban nhep sang: Em quét từ nhà em tới nhà bà Vối! Xong gió thổi về lại. Em quét gió luôn!
+ban ong_hao: Quét đoạn trước nhà ông, ông nhặt được hai xu. Lệ này… xem ra cũng có lý.
+ban phi: Đường sạch, dép tôi mòn chậm hẳn. Hai tháng mới hỏng một đôi. Tôi giữ đôi cũ làm bằng chứng cho chú Trạm.
+bo ong_tu: Lệ bỏ rồi. Sáng rằm ông vẫn nghe hai ba cái chổi. Đủ rồi. Nhiều quá ông lại không nghe ra tiếng mình.
+bo mo_: TIN NÓNG: VỎ CHUỐI TRỞ LẠI! Nạn nhân đầu tiên là chị. Chị xin phép không kể.
+hay ong_tu: Đường sạch, người ta đi chậm lại. Đi chậm thì chào nhau. Tôi chỉ xin cái đường, làng cho tôi nhiều hơn.
+do nhep: ~gian Người lớn toàn quét sang nhà bên cạnh! Nhà bên cạnh quét trả lại! Cuối cùng đống lá về nhà em hết!
+
+@ong_tre | Ống tre học trò | dem:ban_cho | tra_gia=98 khach_cho=106
+ghi: Tiệm nào, sạp nào cũng treo một cái ống tre. Có xu lẻ thì thả vào, để mua sách vở cho bọn trẻ.
+xin thu_: Cả lớp em có một cuốn sách về sao, sáu đứa đọc chung. Đọc tới trang có Bắc Đẩu là giành nhau. Em xin mỗi tiệm treo một ống tre ạ.
+xin thay_nghien: Thầy không xin tiền. Thầy xin xu lẻ. Tiền lớn thì tiếc, xu lẻ thì quên. Học trò cần đúng cái mà mình hay quên đó.
+theo: con_nho+3 chu+3 tre+1 buon-1 ong_hao-3 ba_dong+2 gia+1
+dat: ong_tre lang_giua 57.9,21.4
+dat: ong_tre lang_giua 72.2,15.2
+mom thu_: Bọn trẻ vẽ sẵn một tấm áp phích. Có hình ống tre, có hình em. Em trong tranh cao hơn cái trường.
+mom ba_dong: Treo cái ống tre ở tiệm bà thì bà chịu. Mà ống của ông Hào thì con coi, thế nào cũng có nắp.
+ban thu_: Mua được bộ sách địa lý rồi anh! Vại hỏi biển có thật không. Cua đứng dậy trả lời cả tiết.
+ban ba_dong: Người ta thả xu vô ống kêu “tong” một cái là mặt tươi rói. Xu lẻ mà mua được cái mặt vậy, rẻ quá con ha.
+ban vai_: Em thả một xu vô ống! Rồi em đợi. Nó không ra kẹo. Cô Thư nói nó ra chữ. Em đợi tiếp.
+ban ong_hao: ~ngai Ống tre trước cổng nhà ông… Đầy rồi. Chắc ai bỏ nhầm. Cậu mang giùm tới trường, đừng nói của ai.
+ban binh: ~cuoi Lớp có hai mươi cuốn mới! Em bọc giấy hết rồi, ghi tên từng cuốn. Ai mượn phải ký. Cô Thư cũng phải ký.
+bo thay_nghien: Ống tre gỡ rồi. Lớp giữ lại một cái cắm bút. Thầy gõ vào, nó vẫn còn tiếng xu.
+bo man: Gỡ ống tre rồi mà khách quen tay, cứ thả xu xuống chỗ cũ. Em lượm, em đem cho cô Thư. Rớt hoài.
+hay thu_: ~cuoi Năm nay lớp có tủ sách đầu tiên! Bọn trẻ đặt tên là “Tủ Tong”, vì cuốn nào cũng từ tiếng tong mà ra!
+do ba_dong: ~buon Ống ở tiệm bà thì đầy. Mà mấy ống ngoài chợ bị người ta khoét đáy. Tiền xu thì ít, bà giận là giận cái lỗ.
+
+@khong_cai | Mùng mười không ai cãi nhau | | nguoi=70 than=103
+ghi: Ngày mùng mười mỗi mùa, không ai được cãi nhau. Tức quá thì ra gốc đa đứng, đứng xong hẵng về.
+xin ba_voi: Cãi nhau quanh năm cũng được, bà bán được nhiều nước. Nhưng cho cái chõng của bà nghỉ một ngày. Một mùa một ngày thôi.
+xin co_vung nam:hay_gian: Năm nay cô nghe cãi nhau nhiều tới nỗi hết muốn nghe! Cô mà hết muốn nghe thì bà con biết là chuyện lớn rồi đó!
+xin co_vung: ~cuoi Cô xin một ngày không ai cãi ai! Để coi làng mình im được bao lâu! Cô cá là tới chín giờ sáng!
+theo: gia+1 ba_con+1 chu_keo-1 co_lua-1 te-2 ong_dau-1 thay_nghien-1 canh+2 chu+1 con_nho+1
+mom ba_voi: Bà tính rồi, bốn mùa bốn ngày. Bà quét sẵn chỗ dưới gốc đa cho ai ra đứng. Chắc phải quét rộng rộng.
+mom te: Cấm cãi nhau một ngày hả. Vậy em nấu cơm im lặng. Khách nào chê thì em nhìn.
+ban thay_nghien: Mùng mười thầy với ông Đấu gặp nhau, hai ông già gật đầu mười bảy cái. Mỏi cổ hơn cãi.
+ban ba_voi: Hôm mùng mười có chín người ra đứng dưới gốc đa. Đứng một lúc thì họ rủ nhau uống nước. Bà bán được chín cốc.
+ban nhep: ~gian Mùng mười em không cãi! Em chỉ nói to! Nói to là khác cãi!
+ban chu_keo: Mùng mười cô Lụa đi ngang tiệm chú, cười một cái. Lệ bắt cười hả? Không có trong lệ. Chú coi lại sổ hai lần rồi.
+ban te: Mùng mười vừa rồi em nhịn được tới trưa. Kỷ lục. Trưa Nếp làm đổ nồi canh. Em ra gốc đa đứng tới tối.
+bo ba_voi: Bỏ lệ mùng mười mà dưới gốc đa vẫn có người ra đứng. Bà không hỏi. Bà rót nước.
+bo co_vung: ~cuoi Lại được nghe người ta cãi nhau quanh năm rồi! Cô nhớ tiếng đó ghê! Cháu đừng kể lại nhé!
+hay ba_voi: Mỗi mùa có một ngày êm. Người ta quen miệng, qua ngày mười một nói cũng nhỏ đi một chút. Một chút là nhiều rồi.
+do te: Nhịn ngày mùng mười thì ngày mười một nó gấp đôi. Em đếm rồi. Mười một tháng nào cũng bể ít nhất hai cái tô.
+
+@cham_vuon | Chấm vườn cuối mùa | dem:till | co=92
+ghi: Cuối mỗi mùa, ba người đi chấm vườn từng nhà. Vườn sạch thì có giải, vườn bừa thì có… lời khuyên.
+xin bac_nho: Bác thích đi ngó vườn người ta. Mà ngó không thì kỳ. Cho bác cái cớ. Cuối mùa đi chấm vườn, vườn nào đẹp thì có giải!
+xin ba_sua: ~cuoi Vườn nhà bà ngoài đường đi qua ai cũng khen, mà khen suông. Phải có giải! Bà không nói là bà sẽ thắng. Bà chỉ nói vậy.
+theo: ruong+2 vat+1 ong_hao+1 ba_ngan+2 chu_tinh-2 hoa_si-1 chi_tam-1 ca-1 ba_con+1
+mom bac_nho: Bác vẽ sẵn bảng điểm rồi. Cỏ trừ hai, đá trừ ba, có người ngồi uống trà trong vườn thì cộng năm.
+mom chu_tinh: Vườn chú toàn cỏ. Cỏ nó cũng là cây. Ai chấm nó dở thì chú mời người đó nằm thử.
+ban bac_nho cuoi_mua: Sắp tới ngày chấm vườn. Cháu dọn cỏ, dọn đá đi. Bác chấm công bằng lắm, bác nhắc trước cho cả làng rồi.
+ban ba_ngan: Cô treo chuông gió khắp vườn. Đẹp không? Ông Hào bảo ồn. Ban giám khảo ở nhà ai thì đâu có nghe chồng người ta.
+ban chu_tinh: ~ngai Hôm chấm vườn, họ đứng trước đám cỏ nhà chú lâu lắm. Rồi ghi: “Có gió.” Cô Quẻ đóng khung tờ giấy đó.
+ban anh_phu: Họ chấm vườn nhà anh cao điểm nhờ hàng rào thẳng. Anh có biết trồng gì đâu. Anh biết thẳng thôi.
+ban ba_sua: ~gian Bà thua ông Nghé nhà bà! Vườn ông ấy có đúng một cây ổi! Giám khảo bảo “cây ổi trông rất an tâm”!
+bo bac_nho: Hết chấm vườn, bác đi ngó vườn người ta phải kiếm cớ khác. Dạo này bác hay đi “tìm con mèo”. Bác không nuôi mèo.
+bo ba_ngan: Không ai chấm nữa mà cô vẫn treo chuông gió. Hóa ra nghe cũng vui tai. Ông Hào thì đã mua bông gòn.
+hay bac_nho: ~cuoi Bốn mùa bốn lần đi, vườn sau đẹp hơn vườn trước! Nhà nào trồng chẳng được gì thì cũng kê được cái ghế!
+do chu_tinh: Chấm vườn xong thì nhà nhất nhìn nhà nhì, nhà nhì nhìn nhà ba. Vườn thì đẹp. Mặt thì không ai chấm.
+
+@tat_den | Mười giờ tắt đèn | | suc=95 con_trung=110
+ghi: Mười giờ tối, làng tắt đèn. Ai còn thức thì thức cho khẽ.
+xin thien: Tuần nào cũng có người tới khám “mệt không rõ lý do”. Lý do là một giờ sáng còn ngồi quán. Tôi xin mười giờ tắt đèn.
+xin co_hong: Tiếng búa mười một giờ đêm, bà con ạ. Cô nghe hai mươi năm rồi, cô xin cho cả xóm một giấc ngủ. Cô xin cho cả chú Đe nữa.
+theo: chu+1 gia+1 con_nho+2 dem-2 chu_noi-3 co_vung-2 chi_tam-3 chu_de-3 nhien-2 man-1 truc-1 co_phach-2 canh-2
+mom thien: Cậu nhìn cái quầng mắt tôi này. Bác sĩ mà như gấu. Bầu cho tôi ngủ, coi như làm việc thiện.
+mom chi_tam: Mười giờ tắt đèn thì tằm chị ăn trong tối à? Nó ăn trong tối được. Chị thì vấp nó.
+ban thien: ~cuoi Tháng này phòng khám vắng hẳn! Tôi ngủ trưa được một giấc, dậy tưởng qua hôm sau!
+ban chu_de: ~gian Mười giờ là vợ chú thổi cái đèn cái phù! Chú rèn dở con dao, mai cầm lên quên mất đang rèn cái gì!
+ban man toi: Tắt đèn sớm thì em nướng… à em ngồi trong tối. Anh có nghe mùi gì không? Không có mùi gì hết nha.
+ban truc toi: Tối thui, sao xuống thấp gần đụng mái nhà. Em thổi sáo nhỏ thôi. Nhỏ tới nỗi chỉ con dế nghe.
+ban co_vung: Quán đóng cửa mười giờ, sổ ghi nợ mỏng đi một nửa. Mà chuyện hay toàn sau mười giờ mới có người kể. Phí.
+ban ong_dang toi: Cả làng tắt hết, còn đúng một mình ngọn đèn của ông. Trước giờ nó cũng một mình. Giờ mới thấy.
+bo chi_tam: ~cuoi Đèn thắp lại rồi. Chị với tằm ăn mừng. Tằm ăn lá, chị ăn khuya.
+bo co_hong: Lại nghe búa nửa đêm rồi. Lạ thật, cả năm im ắng cô ngủ không ngon. Quen tiếng rồi, thiếu nó cô thức chờ.
+hay thien: ~cuoi Số người than mệt giảm sáu phần! Có mười hai người lần đầu tiên thấy bình minh mà không phải do thức suốt!
+do chu_noi: Quán chú mười giờ đuổi khách! Khách về nhà không ngủ, ngồi nhớ quán, sáng ra mắt còn đỏ hơn!
+
+@nuoi_meo | Nhà nào cũng nuôi một con mèo | | gia_ca=104
+ghi: Mỗi nhà nuôi một con mèo, hoặc để một con mèo nuôi mình. Chén cơm mèo để trước cửa.
+xin mo_ vua:chuot_kho: TIN NÓNG: CHUỘT ĂN HẾT KHO THÓC! Chị xin mỗi nhà một con mèo! Nhà chị đăng ký trước con mèo đang có!
+xin mo_: ~cuoi Con mèo nhà chị đẻ sáu đứa! Chị không xin bà con nuôi giùm đâu nha! Chị xin… một cái lệ!
+xin ba_bup: Hồi trước nhà nào cũng có mèo mà. Con mướp nhà ông Lành này, con vàng nhà ông Từ này. Mấy con ấy đâu rồi nhỉ? Tìm nó về đi.
+theo: ba_con+1 tre+1 con_nho+2 co_mo-3 chu_luoi-1 thong-1 mo_+3 ong_hao-1 yen+1 co_que+2
+dat: meo cua 1.9,0.5
+mom mo_: Sáu đứa mèo nhà chị đang tập ngồi ngoan để mai mốt đi ở nhà người ta. Đứa thứ tư ngồi được hai giây.
+mom co_mo: Mèo nó nhìn gà con nhà cô bằng ánh mắt gì ấy. Cô không bầu cho ánh mắt đó đâu.
+ban cua: ~cuoi Con mèo ở bến tên Cá! Em gọi “Cá ơi” là nó chạy tới! Cá thật thì nó lặn mất!
+ban co_mo: ~ngac Con mèo nhà cô nó nằm ấp trứng! Trứng gà thật! Con gà mái đứng nhìn, xong nó đi chơi luôn!
+ban ba_bup: Con mèo này theo bà về từ hôm qua. Cái Sương bảo nó ở đây ba tháng rồi. Thôi, bà với nó mới quen thì cứ coi như mới quen.
+ban chu_da: Con mèo nhà chú xuống mỏ theo chú. Nó nhìn trần, nhìn chân, nhìn đường ra. Không ai dạy. Chú cho nó cái mũ.
+ban te: Có con mèo ngồi trước cửa bếp ngó em nấu. Nó hắt hơi vì ớt. Hôm sau nó dắt thêm bạn tới hắt hơi.
+ban ong_hao: Lệ bảo nuôi thì ông nuôi. Ông đặt tên nó là Chi Phí. … Đêm nó nằm trên bụng ông. Nặng. Ông để yên.
+bo mo_: Bỏ lệ rồi mà có nhà nào trả mèo đâu! Chị đi hỏi, nhà nào cũng giấu mèo sau lưng, đuôi thì lòi ra!
+bo ba_bup: Mèo của ai mà nằm trong giỏ kim chỉ của bà? Của bà à? Ừ. Vậy bà để yên.
+hay mo_: ~cuoi Cả năm không nhà nào mất một hạt thóc! Chuột trong làng làm đơn xin chuyển đi hết! Chị rao giùm tụi nó luôn!
+do co_mo: ~gian Mèo ngủ ban ngày, đêm họp chợ trên nóc nhà! Gà nhà cô mất ngủ, đẻ quả nào cũng méo!
+
+@gia_that | Không nói thách | dem:ban_cho | tra_gia=107
+ghi: Chợ làng mình nói một giá. Người bán không thách, người mua không kỳ kèo. Khen hàng thì được.
+xin chu_tram: Giá cả phải có quy định. Sáng nói mười, trưa nói tám, chiều nói “thôi lấy đi”. Vậy là không đúng thủ tục.
+xin man: Dạ em xin… chợ mình nói một giá. Em trả giá dở lắm. Em toàn trả cao hơn người ta nói. Không phải mình em đâu nha!
+theo: chu+2 tre+1 ong_hao-4 ba_dong-1 co_sim-1 ba_ngan-2 co_que-1 tho+1 ca+1 buon-1
+dat: bang_gia lang_giua 45.2,29.4
+mom chu_tram: Chú soạn sẵn mẫu bảng giá. Có ba cột: tên hàng, giá, và “giá thật”. À, theo lệ mới thì bỏ cột ba.
+mom ong_hao: Không cho nói thách thì đi chợ làm gì? Nói thách là món ông ăn miễn phí duy nhất ngoài chợ!
+ban ba_dong: Nói một giá, bán nhanh hẳn. Mà bà nhớ cái lúc người ta kỳ kèo. Bớt có hai xu mà hai bên nói chuyện cả tiếng.
+ban chu_tram: ~cuoi Đi chợ sáng nay hết mười một phút. Đúng quy trình. Chú cầm bó rau mà suýt đóng dấu.
+ban co_sim: Một giá thì khỏi cộng trừ, cô mừng. Mà không cộng trừ nữa thì cô quên luôn giá.
+ban ong_hao: Hôm qua ông mua cân gạo, họ nói mười hai, ông… trả mười hai. Về nhà ông nằm thở. Nó cứ trống trống chỗ này.
+ban long: Tôi ghi giá cá trên bảng, khách đọc xong lấy luôn. Nhanh quá, tôi chưa kịp khoe con cá bắt ở đâu.
+bo ong_hao: ~cuoi Được nói thách lại rồi! Hôm qua ông trả giá cọng hành từ một xu xuống nửa xu! Mất hai tiếng! Sướng!
+bo man: Hết lệ một giá, em lại trả giá dở như cũ. Người ta nói mười, em nói “dạ”.
+hay chu_tram: Ba mươi hai phiên chợ, không một vụ cãi giá nào. Hồ sơ trống. Chú phải tự khiếu nại mình cho có việc.
+do ong_hao: Không ai nói thách, mà ai cũng ghi sẵn giá cao lên hai xu! Thách bằng bảng thì cũng là thách!
+
+@com_ram | Rằm ăn cơm chung | | than=108 gia_mon=104
+ghi: Trưa ngày rằm, mỗi nhà bưng một món ra gốc đa, ăn chung. Nhà nào không nấu được thì bưng ghế.
+xin chu_noi: ~cuoi Ngày rằm quán chú đóng cửa, chú cũng đói như ai! Mỗi nhà bưng một món ra gốc đa, ăn chung! Ai chê món chú thì ngồi xa chú!
+xin co_vung: Có mấy nhà ăn cơm một mình. Cô không nói nhà nào đâu. Cô chỉ xin tháng một bữa, cả làng ăn chung mâm.
+theo: ba_con+1 gia+1 dem+1 buon+1 ong_hao-3 chi_san+3 chu_tinh+2 ba_voi+2 bac_rung+1 hoa_si+3 thien-1
+dat: chieu_com lang_giua 34.4,43.6 15
+dat: chieu_com lang_giua 29.4,43.9 15
+mom chu_noi: Lệ này được bầu là chú nấu nồi to nhất làng! Nồi đó chú mua hồi trẻ, chưa bao giờ đủ người ăn!
+mom hoa_si: Ăn chung mỗi tháng một bữa à? Tôi không vận động ai đâu. Tôi chỉ… ăn mặc chỉnh tề hơn mấy hôm nay thôi.
+ban chi_san: ~cuoi Rằm vừa rồi chị bưng theo hũ muối. Chị tưởng quê. Ai cũng xin chấm. Về hũ còn có đáy.
+ban bac_rung: Rằm nào bác cũng ngồi cạnh một người khác. Ăn miếng cơm có tiếng người, nó dễ nuốt hơn.
+ban vai_: ~cuoi Rằm ăn chung là em ăn được mười bảy món! Chị Bình đếm! Chị nói mười tám, tại em ăn luôn lá lót!
+ban chu_tinh: Rằm chú đi ăn chung, không uống giọt nào. Đông người quá, chú quên. Chú quên uống. Lạ không.
+ban ong_hao: Lệ nói mỗi nhà bưng một món. Ông bưng đĩa muối vừng. Bà Hòa ghi vào sổ: “món”. Bà ấy hiền thật.
+bo chi_san: Bỏ bữa cơm rằm rồi. Trưa rằm chị vẫn dọn thêm một cái bát. Có hôm có khách thật em ạ.
+bo chu_noi: ~buon Cái nồi to nhất làng lại treo lên vách. Chú đi ngang gõ cho nó kêu một tiếng, để nó đừng tưởng chú quên.
+hay co_vung: ~cuoi Mười hai cái rằm… à bốn cái, mà cô thấy như mười hai! Không ai ăn một mình ngày rằm nữa! Cô đếm từng cái bát!
+do thien: Sau bữa rằm nào tôi cũng tiếp mười người đau bụng. Bưng món tới thì được, nhưng làm ơn, đừng để từ hôm mười ba.
+
+@trong_cay | Tết trồng cây | | hai=106
+ghi: Mùng một Tết, mỗi nhà trồng một cây trước cửa. Cây lớn tới đâu, nhà mình già tới đó.
+xin ong_thuan vua:bao_quat: Bão rồi đổ mất mấy cây to. Ông xin mỗi nhà Tết này trồng một cây. Trồng cho ai thì trồng, miễn nó đứng đó.
+xin ong_thuan: Cây đa giữa làng là cụ tổ ông trồng. Ông ngồi mát sáu mươi năm mà chưa trồng trả cây nào. Tết này, mỗi nhà một cây.
+xin chu_xoan nam_ngoai:rung_tot: Chú đốn cây cả đời. Đếm lại thì chú nợ rừng nhiều quá. Mỗi nhà trồng một cây, coi như chú xin trả góp.
+theo: gia+3 rung+2 ruong+2 chu+1 buon-1 long-1 kim-1 con_nho+1
+de_lai: cay_tet cua -2.6,0.9
+mom ong_thuan: Ông xin lệ này không phải cho ông. Cây lớn thì ông đâu còn ngồi. Mà nghĩ tới lúc đó có đứa ngồi, ông cũng thấy mát.
+mom long: Trồng cây thì chờ bao lâu? Mười năm? Tôi bầu cho cái nào thắng liền được không?
+ban ong_thuan: Cây trước nhà ông lên thêm hai đốt tay. Sáng nào ông cũng ra đo. Bà Hòa bảo ông đo nhiều nó ngại.
+ban gu: Em trồng cây cho con Đô ở. Giờ cây còn nhỏ hơn con Đô. Nó đợi được. Nó sống dai.
+ban ba_dau: Bà trồng cây dâu, nhà nào cũng hỏi sao không trồng cây kiểng. Kiểng thì có nấu mạch nha được đâu.
+ban kim: ~vui Cây của nhà tôi là tôi tự đào hố. Cha tôi đứng nhìn. Nhìn một lúc thì ông ấy đi xách nước.
+ban ong_nghe: Ông trồng cây ổi. Ông trồng cây… thứ hai. Cho cây thứ nhất có bạn.
+bo ong_thuan: Lệ thì thôi, nhưng cây thì có biết lệ là gì đâu. Nó cứ lớn. Vậy là được rồi.
+bo co_lim: Hết lệ rồi cô vẫn sơn cái cọc cho từng cây. Bảy mươi cái cọc, bảy mươi màu. Cây nào cũng có áo.
+hay ong_thuan: ~cuoi Chết có bốn cây, sống hết! Chiều hôm kia có con chim đậu lên cây nhà bà Vối. Nhỏ xíu, mà nó chọn cây mình!
+do long: Tôi trồng cây xong ngày nào cũng ra coi. Nó không làm gì hết. Cả năm nó không làm gì hết!

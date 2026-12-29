@@ -194,7 +194,7 @@ func (s *State) Rivals(f *data.Feast, base ...int) []int {
 	r := s.Rand()
 	o := make([]int, len(base))
 	for i, b := range base {
-		o[i] = min(97, b+3*min(5, s.Year()-1)+r.IntN(9)-4)
+		o[i] = min(97, b+3*min(5, s.Year()-1)+r.IntN(9)-4+s.Sum("+doi_thu"))
 	}
 	return o
 }

@@ -1,0 +1,411 @@
+# Năm có tính nết. Từ năm hai, mỗi năm ghép ba nét: một của trời, một của đất, một của lòng người. Nét chưa gặp tới trước,
+# không nét nào lặp lại năm liền trước. Thêm một nét là thêm một đoạn:
+#
+#   @troi|dat|nguoi.mã | tên, đứng sau chữ "năm" | điều kiện | số chỉnh
+#
+#   điều kiện: như data/bat_ngo/troi_dat.txt; thêm sau:han = dễ tới hơn nếu năm ngoái là năm hạn.
+#   số chỉnh: tên=phần trăm (100 = như thường), +tên=cộng thêm. Thêm .xuan .ha .thu .dong sau tên thì chỉ đổi mùa ấy.
+#             Danh sách tên ở internal/data/year.go; viết sai tên là game báo ngay lúc mở.
+#   dau: được gì, mất gì; hiện trong sổ làng.
+#   doan: lời cụ đoán năm hôm mùng ba Tết (trời: ông Chài, đất: ông Nghé, người: bà Vối). Cứ năm lần thì một lần đoán trật.
+#   trat ai: lời ghẹo từ mùa hạ trở đi, khi cụ đoán nét này mà năm lại ra nét khác.
+#   ban ai [thẻ]: nói trong năm ấy.      nho ai [thẻ]: nói cả năm sau đó.
+#   Tên của năm lúc cuối năm: ten_nam.txt. Chuyện lớn của năm: data/bat_ngo/nam.txt.
+
+@nhom
+cu: cu_cai khoai_tay su_hao hanh_tim dau_phong cu_den ca_rot khoai_mon gung khoai_lang cu_cai_tuyet
+hat: bap_cai rau_muong dau_xanh mia bap cai_thao lua_nep
+qua: dau_tay dua_leo bi_do dua_hau ot ca_chua ca_tim dua_thom ot_chuong dua_cat
+hoa: cuc_hoa_mi hong_do huong_duong van_tho thuy_tien hoa_chuong hoa_lam
+
+# ================================================================ trời
+
+@troi.han | hạn | sau:dong_am sau:trang_sang | mua=35 bao=50 gia_hat=112 gia_cu=106 +ngot_qua=14 hai=85 mat=125 +kho=70
+dau: Ít mưa, ruộng mau khô. Bù lại trái ngọt, mật đặc, rau có giá.
+doan: Ông ngó trăng non ba đêm. Cái ly trăng ngửa lên, đựng đầy nước, không rớt giọt nào. Năm nay khô, cháu à. Lo cái thùng tưới đi.
+trat ong_thuan: ~cuoi Đầu năm ông Chài nói hạn, ông mua thêm ba cái lu. Giờ lu nào cũng đầy tràn, ông hết chỗ để dép.
+trat co_vung: ~cuoi Ông Chài đoán năm hạn đấy. Cô không nói gì đâu nhé. Cô chỉ hỏi ông ấy có cần mượn cái ô không.
+ban ba_dong: Năm nay khô quá, ai cũng ngại trồng rau lá. Con mà chịu khó tưới thì bán có giá lắm đó.
+ban chu_luoi: Nước rút. Thấy đá đáy. Có hòn chú chưa gặp bao giờ.
+ban ong_mat: ~cuoi Khô thì hoa đậm mà ong thì siêng. Hũ mật năm nay đặc tới nỗi ông cắm cái thìa, nó đứng nghiêm!
+ban co_sim: Trời hạn trái nhỏ mà ngọt lịm. Nồi mứt năm nay cô bớt được nửa cân đường. À… nửa cân, hay nửa lạng nhỉ.
+ban anh_phu: Mọi năm anh lo nước lên. Năm nay nó không lên. Tự nhiên anh thấy nhớ nó.
+ban chi_san ha: Nắng thế này thì muối trắng đầy sân. Cả làng than, mỗi chị cười. Chị cười be bé thôi.
+ban vai_: Chị Bình bảo phải tiết kiệm nước. Nên em không tắm! Em tiết kiệm giỏi nhất nhà!
+ban co_lim: Khô trời thì sơn mau khô. Hai chục năm làm nghề, năm nay cô mới giao kịp hẹn được một lần.
+ban cu_xam: Cụ nghe được cái giếng đấy. Bình thường gàu chạm nước kêu “tõm”. Dạo này nó kêu “cộp”.
+ban ong_tu thu: Lá năm nay rụng sớm. Ông quét lá thì bụi lên, ông quét bụi thì lá rụng. Hai đứa nó đánh hội đồng ông.
+ban chu_de: ~gian Thùng nước tôi sắt cạn còn một gang! Người nhịn tắm được, chớ sắt mà nhịn tắm là nó giòn tan!
+nho ong_thuan: Năm ngoái hạn, ông quen tay rồi. Giờ rửa mặt xong vẫn đem nước ra tưới gốc cau.
+nho chu_xoan: Năm ngoái khô, gỗ co, cửa nhà nào cũng hở. Năm nay nó nở, cửa nhà nào cũng kẹt. Chú có việc quanh năm.
+
+@troi.mua_dam | mưa dầm | sau:han sau:suong_mu | mua=190 co=220 hai=120 can=90 con_trung=80 gia_hoa=112 +vung=60 +ngot_qua=-6
+dau: Mưa suốt, đỡ công tưới, cỏ lên nhanh. Nấm nhiều, cá dạn.
+doan: Kiến tha trứng lên mái nhà ông từ hăm tám Tết. Nó dọn nhà trước cả ông. Năm nay ướt, cháu à. Ướt tới hột cơm.
+trat ba_dong: ~gian Ông Chài đoán mưa dầm, bà nhập bốn chục cái áo tơi. Con mua cái nào chưa? Mua giùm bà cái đi con.
+trat chu_tram: Theo lời ông Chài thì năm nay mưa. Chú đã bọc ni lông toàn bộ thư từ. Giờ chú ngồi gỡ ra.
+ban ba_to: Mưa dầm thì tơ nặng tay, kéo ba vòng đứt một. Bà chong cái bếp cạnh khung cửi cho nó ấm. Tơ cũng biết lạnh.
+ban chi_tam: ~buon Lá dâu ướt thì phải lau từng lá mới cho tằm ăn. Chị lau một nghìn hai trăm lá. Chị đếm cho đỡ ngủ.
+ban he_: ~cuoi Đường có vũng nước to bằng cái ao! Em thả con rồng xuống. Nó bơi được bốn giây.
+ban bac_rung: ~cuoi Nấm mọc cả trên bậc cửa nhà bác. Cháu cứ mang giỏ vào rừng. Cây nào đỏ chót thì để yên cho nó đẹp.
+ban ba_phan: Hương với nến phải hong hai lần mới khô. Ông Mật ngồi hong giúp bà. Nói thế chứ ông ấy hong cái lưng.
+ban co_lua: Áo quần cả làng phơi ba hôm không khô, mặc vào thì giãn ra. Chú Kéo bảo đấy là dáng mới. Cô chịu.
+ban chu_tinh: Mưa rơi vào chén, chú uống mãi không vơi. … Năm nào cũng mưa thế này thì chú đỡ tốn.
+ban canh toi: Mưa thì ma đi đâu em nhỉ? Anh hỏi cho biết thôi. Để anh khỏi đi chỗ đó.
+ban ong_hao: ~gian Nhà ông không có dột. Mấy cái chậu đặt giữa nhà là để… trang trí. Cậu đừng có đếm.
+ban nu_: Em nhảy vô vũng nước. Vũng nước nhảy vô em!
+ban truc: Mưa gõ lên lá chuối, mái tôn, lưng trâu, mỗi chỗ một nốt. Em chép được ba trang rồi, ướt hết hai.
+nho ong_nghe: Năm ngoái mưa… con Vàng đứng dưới hiên cả mùa. Giờ trời nắng nó vẫn đứng dưới hiên. Nó thấy cũng được.
+nho phi: Năm ngoái mưa dầm, một tháng tôi thay ba đôi dép. Chú Trạm vẫn còn giữ đơn của tôi. Chưa duyệt.
+
+@troi.gio_to | gió bão | sau:mua_dem sau:han | bao=230 +bao.thu=7 +gio=42 go=140 ghe=130
+dau: Bão nhiều, sang thu vẫn còn. Gió rung cây nên đồ rừng rụng đầy, gỗ gãy cũng nhiều.
+doan: Đêm giao thừa ông nghe sóng nói chuyện. Sóng nói nhỏ là năm hiền. Bữa đó nó nói hơi lớn. Cột cái gì được thì cột sẵn đi cháu.
+trat chu_xoan: Ông Chài bảo năm bão, chú đóng thêm nẹp cho bảy cái cửa. Có cơn gió nào đâu. Thôi, cửa chắc thì cũng chẳng mất gì.
+trat yen: ~cuoi Cha em đoán năm bão rồi cột thuyền ba lớp dây. Giờ mỗi lần đi đò là mở dây hết nửa buổi. Anh đừng cười cha em nha.
+ban ong_dang: Gió nhiều thì muỗi khói bám kính đèn. Một đêm ông lau bốn lần. Ngoài kia chắc có người đếm.
+ban chu_keo: ~gian Chải cho khách xong, bước ra cửa là gió nó chải lại! Chú cắt tóc cho cả cái làng mà gió ăn công!
+ban long: Gió này ra khơi mới gọi là ra khơi. Chú Lưới không cho. Tôi đứng trên bờ, đứng cũng nghiêng.
+ban co_mo: ~buon Con gà mái tơ nhà cô bị gió thổi sang tận vườn bà Vối. Nó đi bộ về, mặt giận lắm. Hai hôm không đẻ.
+ban chi_sa: Hoa ngoài bãi nằm rạp hết. Chị cắm cọc cho từng cây. Anh Phù bảo cắm cọc cho chị luôn, chị nhẹ quá.
+ban kien: Gió lật ngói nhà ai là họ gọi tôi. Tôi leo lên. Trên đó gió to, khỏi phải nói chuyện. Tôi thích.
+ban de_nho: Trên đỉnh núi em dang tay ra là áo phồng lên như cánh diều. Em có buộc dây vô người mà. Anh đừng méc bác Rừng.
+ban thay_nghien: Cây cứng thì gãy, cây tre thì rạp xuống rồi đứng lên. Thầy dạy câu ấy bốn mươi năm. Năm nay trời dạy giúp thầy.
+ban nhep: Gió bay mất cái nón của Ri! Em chạy theo bắt! Em bắt được nón của em. Nón của Ri thì đi luôn rồi.
+ban ba_voi: Gió thổi bay hai cái cốc của bà. Khách uống xong là cầm cốc luôn trên tay, không ai dám đặt xuống.
+nho ong_dau: Năm ngoái gió to, đang đánh thì con tốt nó tự sang sông. Ông Nghiên bảo ông ăn gian. Gió làm, ông thề.
+nho ba_hoa: Trang năm ngoái bà ghi toàn tên cây đổ. Đổ mười một cây, trồng lại mười hai. Bà ghi cả hai con số.
+
+@troi.suong_mu | sương mù | sau:mua_dam | +suong=50 can=88 con_trung=85
+dau: Sáng hay mù tới gần mười giờ. Cá trong sương dạn, cá quý cũng vào gần bờ.
+doan: Mồng một ông ra bến, ngó xuống không thấy chân mình đâu. Mà ông biết ông vẫn đứng đó. Vậy là năm sương. Đi sớm thì hô lên một tiếng.
+trat canh: Ông Chài nói năm nay nhiều sương. Anh mua cái đèn mới, loại xuyên sương. Đêm nào cũng trong veo. Anh soi vô mặt trăng chơi.
+trat mo_: ~cuoi TIN NÓNG: SƯƠNG MÙ CỦA ÔNG CHÀI VẪN CHƯA TỚI! Ai thấy ở đâu thì báo chị nha!
+ban hoa_si sang: Sương xóa hết đường viền. Cả làng giống một bức tranh tôi vẽ dở. Tôi thích nó như vậy.
+ban ong_dang: Sương thì đèn không xuyên được, ông gõ kẻng. Ba tiếng, nghỉ, ba tiếng. Người đi biển nghe tiếng mà về.
+ban chu_luoi sang: Sương thì cá vô gần. Đừng nói lớn. … Cháu có nói đâu. Tốt.
+ban ri: Sương dày thì em không thấy ai hết. Mà em nghe tiếng chị Nhép. Nên em biết nhà ở đâu.
+ban ba_bup: Sáng nay bà thấy ông Lành đi trong sương. Bà gọi, ông quay lại cười. … À, là cháu hả. Vậy cháu cười với bà à?
+ban phi: Sương dày tôi giao thư bằng cách đếm bước. Từ nhà ông Hào tới nhà cô Quẻ là chín mươi hai bước. Hôm nay tôi giao cho cái gốc cây.
+ban suong: Tên em đấy, mà em cũng không quen nổi. Nhưng chè ngậm sương thì búp mềm, vị sâu hơn hẳn anh ạ.
+ban co_cuc: Đường trơn mà không thấy gì. Tuần này cô băng bốn cái đầu gối. Ba cái là của cùng một người. Cô không nói tên Nếp.
+ban ong_nghe sang: Bò ông… nó đi vô sương. Lát sau nó đi ra. Ông đếm. Vẫn đủ. Vẫn là bò.
+ban kim: Sáng sương tôi ra cuốc đất, cha tôi đứng ở cửa sổ nhìn không thấy. Năm nay sương nhiều. Hay thật.
+nho yen: Năm ngoái sương dày, em chèo đò toàn nghe tiếng bờ. Bờ có tiếng thiệt đó anh. Nó kêu lạo xạo.
+nho co_que: Năm ngoái sương mù, cô bán quẻ đắt nhất. Người ta không thấy đường thì hay hỏi cô.
+
+@troi.ret_som | rét sớm | sau:mua_dam sau:mua_dem | +ret_som=7 tuyet=135 gia_hoa=110 +ngot=5 suc.dong=108
+dau: Cuối thu đã có sương muối, có khi có tuyết. Rau gặp lạnh thì ngọt, cây khác lớn chậm lại.
+doan: Con cò trắng mọi năm về trễ, năm nay về sớm. Nó mặc áo mỏng mà nó còn lo. Năm nay lạnh tới trước, thu chưa hết đã lạnh. Gieo gì thì gieo sớm.
+trat chu_noi: ~cuoi Ông Chài hù rét sớm, chú muối trước hai lu cà! Trời ấm quá, cà chua lè, chú ăn một mình ba tháng nay!
+trat ba_gung: Ông Chài đoán rét. Bà sắc sẵn nồi thuốc cảm to như cái chậu tắm. Chẳng ai chịu cảm cho bà nhờ.
+ban co_hong thu: Chú Đe đứng cạnh lò cả ngày, ra cửa một cái là hắt hơi. Trong nóng ngoài lạnh, cô chạy theo khoác áo mà mệt.
+ban ba_dau: Rét sớm thì mạch nha đông nhanh, kéo được sợi dài. Lại đây bà kéo cho một sợi. Dài từ đây ra ngõ.
+ban co_que thu: Quẻ cô bói ra chữ “Băng”. Cô tưởng là băng bó, đi mua thêm bông gạc. Hóa ra là nước đá.
+ban be_: Em lót thêm rơm cho đàn bê. Con Nhép giành chỗ ấm nhất. Con bê Nhép ấy, không phải chị Nhép. Mà chị Nhép chắc cũng vậy.
+ban ong_roi: Nước lạnh sớm là người đứng sau mành khổ trước. Ông uống bát nước mắm rồi mới xuống. Nghề nó dạy thế, từ đời cụ ông.
+ban chu_da: Trời rét thì trong mỏ lại ấm. Người ta hay xuống sâu quá để tìm chỗ ấm. Nhìn trần, nhìn chân. Đừng nhìn cái ấm.
+ban te: Lạnh thì ăn cay. Em bỏ ớt gấp đôi. Mặt ai cũng đỏ, khỏi cần áo bông.
+ban ba_sua: Phô mai gặp rét thì chín chậm, mà chín chậm thì thơm sâu. Ông Nghé bảo giống ông ấy. Bà bảo ông thì có thơm đâu.
+ban senh dong: Tay cóng thì không bấm đàn được. Em có giấy phép nghỉ học của ông trời đó.
+nho co_sim: Năm ngoái sương muối về sớm, cải ngọt lịm. Cô muối một vại không đủ, phải… ba vại. Hay bốn. Ăn hết rồi, khỏi đếm.
+nho thong: Năm ngoái lạnh sớm, con chó hoang chịu vô nằm dưới hiên nhà tôi. Tôi biết ơn cái lạnh đó. Đừng kể ai.
+
+@troi.dong_am | đông ấm | sau:ret_som sau:gio_to | +dong_am=12 tuyet=35 bao.dong=30 con_trung=115 +hoa_dai=12
+dau: Mùa đông ít tuyết, cỏ còn vàng. Cây mùa thu sống thêm được mười hai ngày.
+doan: Qua Tết rồi mà cá trích còn nằm sát bờ. Nó không thèm đi. Ông hỏi, nó làm thinh. Vậy là cuối năm ấm, cháu à. Ấm tới lạ.
+trat ong_hao: ~gian Lão Chài bảo đông ấm, ông bán bớt củi. Giờ ông mua lại đúng đống củi đó, giá gấp rưỡi. Củi của chính ông.
+trat co_lua: ~cuoi Ông Chài đoán đông ấm nên chẳng ai đặt áo bông. Giờ cả làng xếp hàng trước cửa nhà cô. Cả ông Chài.
+ban bac_nho dong: ~ngac Đông mà cây đào nứt nụ. Bác đứng nói chuyện với nó cả buổi, bảo nó khoan. Nó không nghe.
+ban ba_ngan dong: ~buon Đông gì mà ấm thế này, cái áo lông cô mua chưa mặc được lần nào. Cô mặc thử trong nhà. Cô ngất.
+ban ong_mat dong: Ong đáng lẽ ngủ rồi mà nó còn bay ra ngó. Ông bảo: “Chưa có hoa đâu, về đi.” Nó đốt ông. Cái thứ bốn trăm lẻ một.
+ban cua dong: Năm nay không có tuyết đắp người. Em đắp người cát. Người cát không lạnh, em đắp thêm cho nó cái quần.
+ban chu_co dong: Con Sấm thay lông xong rồi mà trời chưa lạnh. Nó đứng ngó trời, chú cũng đứng ngó. Hai cha con không hiểu.
+ban ong_thuan dong: Sáu mươi tám cái Tết, ông mới gặp hai mùa đông thế này. Mặc áo mỏng mà nghe pháo, nó cứ sai sai.
+ban co_men dong: Đất sét không đóng băng, làm được gốm suốt mùa. Chú Nung mừng quá, nặn cho cô cái bát. Lại méo.
+nho binh: Mùa đông trước không có tuyết. Vại nó khóc. Em rắc bột mì cho nó coi. Mẹ mắng em, mà mẹ cũng cười.
+nho chi_san: Đông năm ngoái ấm, san hô lớn gần gấp đôi. Chị đo rồi. Gấp đôi móng tay thì cũng vẫn là móng tay.
+
+@troi.mua_dem | mưa đêm nắng ngày | sau:gio_to sau:ret_som | mua=70 +mua_dem=34 lon=108 +ngot=4
+dau: Hay mưa lúc nửa đêm, sáng ra ruộng ướt sẵn mà trời vẫn nắng.
+doan: ~cuoi Đêm giao thừa mưa, sáng mồng một nắng. Ông trời làm ban đêm, để ban ngày cho mình đi chơi. Năm vậy hiếm lắm, đời ông mới gặp ba lần.
+trat bac_rung: Ông Chài đoán năm nay mưa đêm. Bác đặt thùng hứng nước trước cửa, sáng nào cũng ra ngó. Toàn thấy lá.
+trat long: Ông Chài nói đêm nào cũng mưa, tôi thức canh tám đêm. Không giọt nào. Tôi buồn ngủ chớ tôi không giận.
+ban canh toi: Cả năm nay mưa toàn lựa giờ anh đi tuần. Anh ướt giùm cả làng đó em. Sáng ra ai cũng khen trời đẹp.
+ban ong_nghe sang: Đêm mưa, ngày nắng. Cỏ… nó mừng. Ông cũng mừng. Mừng xong rồi thôi.
+ban thu_ sang: Sáng nào ngõ cũng như vừa có người rửa. Em viết vào nhật ký, viết ba hôm liền giống nhau, đành gạch bớt.
+ban ba_to: Ban đêm nghe mưa trên mái, bà kéo tơ không đứt sợi nào. Năm nay lụa của bà chắc bán được giá.
+ban ong_tu sang: Sân đền ướt thì lá dính xuống đất, ông quét không đi. Ông đợi khô. Khô thì lá mới lại rụng. Nó khôn thật.
+ban chu_nung: Phơi gốm ban ngày, tối dọn vào, sáng lại bưng ra. Ba trăm cái bát đi ra đi vào như học trò.
+ban chi_tam sang: Mưa đêm nghe buồn ngủ quá, mà đêm là giờ chị phải thức. Trời ác với đúng một người.
+ban ong_chai: ~cuoi Cháu đi đâu cũng nghe người ta khen ông đoán trúng phải không? Ông có hỏi đâu. Ông chỉ hỏi vậy thôi.
+ban gu sang: Bọ thích đất ướt lắm! Sáng nay em gặp mười một con đi thành hàng. Con đi cuối bị vấp.
+ban ba_hoa: Bà ghi trong sổ: “Đêm mưa, ngày tạnh.” Ghi tới dòng thứ hai mươi thì bà viết “như trên”.
+nho ba_dong: Năm ngoái trời thương mình thiệt, đêm mưa ngày nắng. Năm nay bà ngó lên hoài, coi ổng còn thương không.
+nho buoi: Năm ngoái em khỏi xách nước cho vườn quả. Tự nhiên rảnh. Em không biết làm gì, em vác đá đi dạo.
+
+@troi.trang_sang | trăng sáng | sau:mua_dam sau:suong_mu | mua=88 bao=70 +trang=100 con_trung=120
+dau: Đêm sáng như có đèn. Côn trùng ra nhiều, người ta đi chơi khuya hơn.
+doan: ~cuoi Rằm tháng Chạp ông ngồi mũi thuyền, đọc được chữ trên hộp diêm. Năm nay trăng lớn. Cá thức, người thức, ông khỏi tốn dầu.
+trat ba_phan: Ông Chài đoán năm trăng sáng, bà đúc ít nến đi một nửa. Giờ tối nào cũng có người gõ cửa hỏi mua. Hết rồi, về ngủ đi.
+trat chu_keo: Ông Chài đoán trăng sáng, chú cắt cho nửa làng kiểu tóc “ngắm trăng”. Trăng đâu? Giờ ai cũng hỏi chú cái chỏm này để làm gì.
+ban co_phach toi: Sáng thế này thì sân nào cũng thành sân khấu. Tối qua cô múa, quay lại thấy có bốn người ngồi xem. Bốn người với một con mèo.
+ban cu_xam toi: Người ta bảo trăng sáng. Cụ không thấy, nhưng cụ nghe: chó không sủa, ếch kêu nhỏ, người ta nói thầm. Vậy là sáng lắm.
+ban truc toi: Trăng thế này em thổi sáo khỏi cần nhìn lỗ. Mà bình thường em cũng có nhìn đâu.
+ban ong_dang toi: Trăng to quá, đèn của ông đứng cạnh nó cứ như đom đóm. Ông vẫn thắp. Trăng đâu có hứa với ai.
+ban cham toi: Em phơi vải dưới trăng. Màu chàm phơi trăng nó khác phơi nắng. Khác thế nào thì em chưa có chữ.
+ban ba_voi toi: Khuya rồi mà khách chưa chịu về. Bà dọn chõng, họ giữ lại, bảo ngồi thêm một ấm. Ừ thì một ấm.
+ban to_ toi: Trăng đi theo em về tận nhà! Em chạy nhanh nó chạy nhanh. Em đứng lại đột ngột, nó đứng còn nhanh hơn!
+ban thien toi: Ai cũng thức khuya ngắm trăng, sáng ra ai cũng tới khai nhức đầu. Tôi kê đúng một chữ: “Ngủ.”
+ban man toi: Trăng sáng tới nỗi em nướng bánh khỏi bật đèn. … Bánh gì hả? Đâu có bánh gì đâu!
+ban ong_dau toi: Ván cờ dưới trăng khó hơn. Quân nào cũng có cái bóng, thành ra phải đánh với ba mươi hai quân nữa.
+nho nhien: Năm ngoái trăng sáng, đêm nào em cũng gõ búa tới khuya. Cha em khen. Hàng xóm thì không.
+nho ong_roi: Rối dưới trăng năm ngoái là đẹp nhất đời ông. Nước lấp lánh, người ta không thấy dây. Có đứa nhỏ tưởng rồng thật.
+
+# ================================================================ đất
+
+@dat.duoc_cu | được mùa củ | | lon_cu=138 gia_cu=86
+dau: Cây có củ lớn rất nhanh. Nhà nào cũng có nên hơi rớt giá.
+doan: Ông nắm cục đất… nó tơi. Nó rơi qua kẽ tay. Đất tơi thì củ to. Cháu trồng củ đi. Ông cũng tính trồng… mà ông chưa tính xong.
+trat ba_sua: ~cuoi Ông Nghé nhà bà đoán được mùa củ. Bà hỏi củ nào. Ông ấy nghĩ hai tháng nay rồi, chưa trả lời.
+ban co_sim: Củ cải năm nay to bằng bắp chân thằng Bưởi. Cô thái mỏi tay, muối dưa hết cả vại nhà bên.
+ban chu_noi: ~cuoi Củ nhiều quá, chú hầm, chú xào, chú chiên, chú làm chè! Ăn hoài mà đống củ nó cứ ngồi đó nhìn chú!
+ban vai_: Củ khoai này bằng cái đầu em! Em đội lên thử rồi. Vừa.
+ban buoi: ~cuoi Em nhổ một củ mà kéo lên nguyên cái hố! Nhổ xong phải lấp lại, mệt hơn trồng!
+ban ong_hao: Khoai rẻ như cho. Ông mua thật nhiều, ăn cả năm không hết. Bà Ngân dọa bỏ về nhà mẹ. Mẹ bà ấy cũng cho thêm khoai.
+ban chi_sa: Đất bãi năm nay cắm gì xuống cũng phình ra. Chị sợ cắm cái cuốc.
+nho te: Năm ngoái được mùa củ, quán nấu khoai bảy tháng liền. Giờ ai nói chữ “khoai” là em bẻ đũa.
+nho ong_nghe: Năm ngoái… được mùa củ. Ông nói rồi mà. Đất nó tơi.
+
+@dat.duoc_hat | trúng lá trúng hạt | | lon_hat=138 gia_hat=86
+dau: Cải, rau, đậu, bắp, mía, lúa lớn rất nhanh. Bán hơi rẻ.
+doan: Ông nắm cục đất… nó dính. Nó dẻo như xôi. Đất này lúa nó ưa, bắp nó ưa, cải nó cũng ưa. Đất dễ tính… như ông.
+trat chu_da: Ông Nghé đoán trúng lúa trúng bắp. Chú tin, chú mua thêm hai cái bồ. Giờ thằng Tùng ngủ trong bồ.
+ban ong_thuan thu: Lúa trĩu tới mức bông cúi chào người đi đường. Ông cũng cúi chào lại. Lỡ rồi, cúi cả cánh đồng.
+ban nep: Cơm nếp mới thơm lắm anh! Em bưng cho khách, thơm quá, em ngửi. Em ngửi hơi lâu. Khách ngó em.
+ban ba_dau: Lúa mầm năm nay khỏe, nấu mạch nha ngọt tới tận chân răng. Bà đỡ phải khuấy. Đỡ thôi, chứ vẫn khuấy.
+ban he_: Bắp cao hơn đầu em, em trốn vô đó! Tò tìm hoài không ra. Em cũng tìm hoài không ra… lối về.
+ban co_vung: Cô tính rồi: rau rẻ thì quán lời. Mà rau rẻ thì chú Nồi cho khách thêm rau. Tính lại thì huề.
+nho ba_hoa: Năm ngoái trúng lúa, bà ghi: “Bồ nhà nào cũng đầy.” Câu ấy bà viết chậm, viết cho đã tay.
+nho anh_phu: Năm ngoái trúng lúa, ai cũng mời anh ăn cơm mới. Anh ăn chín nhà. Vợ anh cân anh lại, không nói gì.
+
+@dat.duoc_qua | sai quả | | lon_qua=132 gia_qua=88
+dau: Cây ra trái chín nhanh, cây ăn quả mau ra đợt mới. Trái hơi rẻ.
+doan: Ông nắm cục đất… ông nếm thử. Nó ngòn ngọt. Đất ngọt thì trái nhiều. Cháu đừng nếm. Ông quen rồi.
+trat bac_nho: Ông Nghé đoán năm sai quả. Bác chống sẵn bốn chục cái cọc đỡ cành. Giờ bác có bốn chục cái cọc.
+ban bac_nho: ~cuoi Cành nào cũng oằn xuống. Bác nghe đêm nó rên. Bác ra đỡ, nó hết rên. Có khi là bác rên.
+ban ba_gung: Trái nhiều thì ai cũng ăn cho đau bụng rồi tìm bà. Ăn vừa thôi. Thuốc của bà đắng lắm, bà nói trước.
+ban nhep: Em ăn dưa hấu xong nuốt hột! Bê nói cây dưa sẽ mọc trong bụng em. Em đang đợi nè.
+ban co_lim: Ông xã nhà cô đóng thêm ba chục cái sọt. Cô sơn sọt đỏ sọt xanh. Chú ấy bảo sọt đựng dưa thì sơn làm gì. Cho vui.
+ban ong_mat: Trái đậu nhiều là nhờ ong nhà ông đi làm suốt. Có ai trả công cho nó đâu. Ông trả bằng cách không đuổi nó.
+nho co_sim: Mứt năm ngoái nấu còn mười sáu hũ. Hay sáu mươi. Cô viết trên giấy, mà giấy cô lót hũ mứt rồi.
+nho kim: Năm ngoái dưa rẻ, tôi ăn dưa thay cơm nguyên mùa hạ. Cha tôi khen tôi biết tiết kiệm. Lần đầu tiên.
+
+@dat.duoc_hoa | đầy hoa | | lon_hoa=145 gia_hoa=88 mat=160 con_trung=130 +hoa_dai=60
+dau: Hoa lớn nhanh, hoa dại mọc khắp làng. Mật nhiều gần gấp đôi, bướm đầy đường.
+doan: Ông nắm cục đất… nó thơm. Ông ngửi hoài. Đất thơm là nó để dành cho hoa. Bà Sữa hỏi ông ngồi ngửi đất làm chi. … Thì thơm mà.
+trat chi_sa: Ông Nghé bảo năm nay đầy hoa. Chị mừng quá, đi khoe cả xóm. Giờ gặp ai chị cũng nói sang chuyện thời tiết.
+ban ong_mat: ~cuoi Ong về tổ mà bay lảo đảo, chở nặng quá! Ông phải ngồi trước cửa tổ đỡ cho từng con!
+ban nu_: ~cuoi Đếm nè: hoa, hoa, hoa, hoa, bướm! … Em đếm lại nha. Hoa, hoa, hoa…
+ban ba_phan: ~cuoi Đi tới đâu cũng thơm. Ông Mật hái cho bà một bó, giấu sau lưng, quên mất, ngồi lên. Bà vẫn cắm.
+ban co_lua: Cô thêu theo hoa ngoài ngõ, thêu tới bông thứ ba mươi thì hết chỉ vàng. Hoa thật có mỏi tay đâu.
+ban hoa_si: ~vui Tôi hết màu hồng từ tuần trước. Hóa ra trước giờ tôi vẽ buồn là vì… không có hoa. Hay là vì tôi? Để tôi nghĩ.
+ban ong_tu: Hoa mọc cả vào kẽ gạch sân đền. Ba mươi năm quét sân, đây là thứ đầu tiên ông quét vòng qua.
+ban ri: Em không ngắt đâu. Em chỉ đứng cạnh. Có con ong đậu lên tay em. Em đứng im tới trưa.
+nho cu_xam: Năm ngoái đầy hoa, cụ đi đâu cũng biết đường. Mỗi ngõ một mùi. Năm nay cụ phải nhờ cái gậy trở lại.
+nho suong: Hoa năm ngoái nhiều quá, bà em cài một bông rồi quên, cài thêm bông nữa. Chiều đếm được mười bốn.
+
+@dat.ca_day | đầy cá | | can=68 ca_to=122 gia_ca=88
+dau: Cá cắn nhanh, con nào cũng to hơn. Giá cá hơi rẻ.
+doan: Ông nắm cục đất bờ ao… nó động đậy. Có con cá trong đó. Đất mà có cá thì nước nhiều cá lắm. Ông thả nó rồi. Nó… cảm ơn.
+trat chu_luoi: Ông Nghé nói năm nay đầy cá. Chú vá thêm lưới. … Lưới đẹp.
+ban long: ~cuoi Tôi kéo một mẻ chìm nửa cái thuyền! Chú Lưới bảo thả bớt. Tôi thả. Thả xong tôi tiếc tới giờ.
+ban yen: Cá nhiều tới mức em lặn xuống phải xin đường. Có con mú nó không chịu nhường, em đi vòng.
+ban ong_chai: Cá vô đầy bến. Ông thò tay rửa chén, có con tới hỏi ông đang làm gì. Thiệt mà. Nó hỏi bằng mắt.
+ban cua: ~cuoi Em câu được cá bằng sợi dây với cái… không có gì hết! Nó tự cắn sợi dây!
+ban co_hong: Cá rẻ, bữa nào cũng cá. Chú Đe ăn cá thì sợ xương, con Nhiên gỡ xương cho cha. Cô nhìn mà quên gắp.
+ban ba_gung: Cả làng ăn cá, ai cũng hóc xương. Bà chữa mẹo: ngó lên trời, nghĩ tới người mình thương, nuốt. Trôi hết.
+nho chu_tram: Năm ngoái cá nhiều, người ta gửi cá qua đường bưu điện. Quy định không cấm. Từ năm nay thì cấm.
+nho chi_san: Năm ngoái cá nhiều, mắm muối bán không kịp. Chị giã muối tới nỗi nằm mơ cũng thấy mặn.
+
+@dat.rung_tot | rừng rậm | sau:mua_dam | hai=155 go=180 gia_hai=92
+dau: Rừng núi mỗi sáng bày ra nhiều đồ hơn hẳn, gốc cây, tảng đá cũng mau có lại.
+doan: Ông nắm cục đất… nó có rễ. Rễ nhỏ xíu mà nhiều. Rễ rừng nó đi ra tới tận đây. Năm nay rừng nó khỏe. Nó… đi chơi.
+trat thong: Ông Nghé nói rừng năm nay tốt. Tôi vô coi. Rừng nó vẫn vậy. Nó đâu có nghe ông Nghé.
+ban bac_rung: ~vui Rừng năm nay hào phóng. Sáng nào bác đi một vòng cũng thấy đồ bày ra như hàng chợ. Cháu vào mà lấy, đừng để nó buồn.
+ban de_nho: ~cuoi Em hái một gùi thuốc, quay lại chỗ cũ thấy mọc lại rồi! Em nghi nó mọc sau lưng em!
+ban chu_xoan: Gỗ năm nay thớ mịn, vòng sát nhau. Đóng cái tủ này để tới đời cháu chú. Chú nói vậy thôi, thằng Gụ mới chín tuổi.
+ban gu: ~cuoi Trong rừng có con bọ sừng dài bằng ngón tay! Con Đô nhà em nhìn thấy, nó giả bộ ngủ!
+ban chu_tinh: Măng nhiều, nấm nhiều, đồ nhắm nhiều. Rượu thì chú hứa rồi… Đồ nhắm không thì cũng ngon.
+nho ba_gung: Năm ngoái cây thuốc nhiều, bà phơi kín cả sân phòng khám. Thằng Thiện vướng chân ngã vào đống ngải. Thơm cả tuần.
+nho kien: Năm ngoái gỗ nhiều, tôi đóng dư ra một cái ghế. Ghế đôi. … Để ở xưởng. Không ai hỏi.
+
+@dat.sau_ray | sâu rầy | sau:dong_am sau:duoc_hoa | +sau=48 gia_hat=114 gia_qua=108 dan=112
+dau: Sâu hay đậu lên cây, cây có sâu thì đứng lại. Bắt bằng tay, hoặc thả gà vịt ra sân. Rau quả có giá.
+doan: ~buon Ông nắm cục đất… có đứa nó ngọ nguậy. Rồi một đứa nữa. Năm nay sâu nhiều, cháu ạ. Cũng không sao… gà nó thích.
+trat co_mo: Ông Nghé đoán năm sâu, cô ấp thêm một lứa vịt để cho nó ăn sâu. Giờ không có sâu, nó ăn hết giàn mồng tơi nhà cô.
+ban ba_dong: Sâu nó ăn lá lủng lỗ hết trơn. Con đi một vòng buổi sáng, thấy con nào bắt con đó. Rau lành bà bán được giá lắm.
+ban co_mo: ~cuoi Thả vịt ra sân đi cháu! Đàn vịt nhà cô đi một vòng là sạch bong. Con nào con nấy đi không nổi!
+ban chi_tam: Em bắt sâu thì nhẹ tay nhé. Chị biết nó phá. Nhưng nhìn nó nhai, chị cứ thấy quen quen.
+ban chu_co: ~vui Con Sấm của chú không đá gà nữa, nó đá sâu! Hôm qua mười bốn thắng, không thua!
+ban ri: Em bắt sâu bỏ vô hộp, đem ra bìa rừng thả. Mai nó lại về. Hay là con khác, em không hỏi tên.
+ban thu_: Cuốn “Trị sâu bắp cải” ông Lành mượn mà có ở đây thì tốt biết mấy. Anh tìm kỹ trong nhà chưa?
+ban thien: Phun thuốc thì người ngộ độc trước con sâu. Bắt tay thôi cậu ạ. Bà Gừng với tôi lần đầu tiên nói cùng một câu.
+ban ong_hao: ~gian Sâu nó ăn của ông hai luống cải mà không trả đồng nào! Cậu có biết ai nhận đòi nợ sâu không?
+nho co_vung: Năm ngoái nhiều sâu, khách ăn rau cứ soi từng lá. Có con lọt vào tô. Chú Nồi bảo thịt tặng thêm.
+nho be_: Năm ngoái gà ăn sâu mập ú, đẻ trứng to gần bằng trứng vịt. Con vịt nó ngó, nó tức.
+
+@dat.nui_tro | núi trở mình | dem:sau:mo_thac sau:gio_to | quang=150
+dau: Trong mỏ nhiều quặng hơn hẳn. Lâu lâu đất rùng mình một cái.
+doan: Ông nắm cục đất… nó run. Không phải tay ông run. Tay ông ông biết. Dưới kia có cái gì đang trở mình. Như người ta nằm mỏi lưng.
+trat tung: Ông Nghé nói núi sắp trở mình. Tôi nằm nghe ba đêm. Có tiếng rung thật. Sáng ra biết là chú Đá ngáy.
+ban chu_da: ~ngac Núi cựa thì quặng lòi ra. Cũng là lúc đá long ra. Nhìn trần, nhìn chân, nhìn đường ra. Năm nay nhìn hai lần.
+ban tung: Vách tầng ba nứt một đường, bên trong lấp lánh. Tôi để cho cậu xem trước. Buộc dây vào đã.
+ban ong_tu: Chuông đền tự kêu một tiếng, không ai gõ. Ông đứng dậy chắp tay. Rồi ông đi coi, thấy cái ly cũng run.
+ban nhien: ~cuoi Quặng năm nay tốt thiệt, cắt ra thấy ánh liền! Cha em im re, mà ổng đứng ngó tới ba lần.
+ban ba_bup: Lúc nãy đất lắc phải không cháu? Bà tưởng tại đầu bà. … Ừ, có người lắc chung thì bà yên tâm.
+ban ba_ngan: Đất rung một cái, hộp nữ trang của cô rơi hết xuống đất. Nhặt lại thì dư ra một chiếc. Cô không hỏi.
+ban vai_: Đất nó sôi bụng đó! Bụng em sôi cũng y vậy! Nó đói rồi!
+nho chu_nung: Năm ngoái đất rung, vỡ của chú bốn chục cái bình. Mảnh vỡ chú trộn vào đất mới. Bình năm nay nghe tiếng trong hơn.
+nho ong_dau: Năm ngoái đang chiếu tướng thì đất rung, bàn cờ xáo hết. Ông Nghiên bảo “trời xử hòa”. Ông không chịu.
+
+@dat.co_ngot | cỏ ngọt | sau:mua_dem | lon_co=160 dan=160 gia_vat=106
+dau: Cỏ mau cao, con vật vuốt ve một lần quen bằng hai. Trứng, sữa, len nhỉnh giá.
+doan: ~cuoi Ông nắm cục đất… con Vàng nó liếm tay ông. Nó liếm luôn cục đất. Bò già nó biết trước. Năm nay cỏ ngọt.
+trat truc: Ông Nghé nói cỏ năm nay ngọt. Em nằm trên cỏ thổi sáo, em nhai thử. Đắng nghét. Bài đó em đặt tên “Cỏ đắng”.
+ban ong_nghe: ~cuoi Con Vàng… hai mươi mốt tuổi. Sáng nay nó chạy. Chạy ba bước. Rồi nó nhìn ông, như hỏi: thấy chưa.
+ban ba_sua: ~cuoi Sữa năm nay để yên một lúc đã nổi váng vàng. Bà chưa làm gì mà nó đã muốn thành phô mai rồi!
+ban be_: ~cuoi Con bê nào cũng tròn vo! Em lùa ra đồng, nó lăn chớ không đi!
+ban co_mo: Gà nó đẻ rải ra cả vườn, sáng nào cũng như đi tìm kho báu. Cô bắt được hai quả trong giày của chú Cồ.
+ban thong: Ngựa năm nay lông mượt. Chó cũng vậy. Tôi thì không. Tôi có ăn cỏ đâu.
+ban ba_to: Len năm nay sợi dài, xe tay thấy êm. Con cừu nào cho len này thì cháu gãi đầu nó giùm bà.
+nho ba_sua: Năm ngoái phô mai ngon quá, ông Nghé lén ăn hết nửa bánh. Ông ấy đổ cho chuột. Chuột nào biết lấy dao cắt.
+nho chu_noi: Sữa năm ngoái béo, chú nấu món gì cũng muốn đổ sữa vô. Cá kho sữa. … Thôi, đừng hỏi.
+
+# ================================================================ lòng người
+
+@nguoi.hoa_thuan | thuận hòa | sau:hay_gian | than=140 nguoi=40 khach_cho=108
+dau: Người ta mau thân, lâu nguội. Sáng ra hay có ai để đồ trước cửa.
+doan: ~cuoi Bà bán nước mồng một, khách nào uống xong cũng rót giùm cho người ngồi sau. Bà nghỉ tay cả buổi. Năm nay người ta hiền với nhau, cháu ạ.
+trat chu_noi: ~cuoi Bà Vối đoán năm nay thuận hòa hả? Bà ấy vừa cãi nhau với chú chuyện đoán đó xong!
+ban ong_thuan: ~cuoi Cả tháng nay không ai tới nhà ông kiện nhau. Bà Hòa phải ngồi vá áo. Bà bảo trưởng làng gì mà thất nghiệp.
+ban co_vung: Chán lắm cháu ạ. Chẳng ai cãi ai, cô chẳng có chuyện gì để kể. Cô phải kể chuyện tốt. Kể chuyện tốt mỏi miệng lắm.
+ban ba_dong: Sáng nay mở cửa tiệm, thấy ai quét sẵn cái sân. Hỏi không ai nhận. Con quét hả? Không hả? Vậy là hai chục người nói không rồi đó.
+ban mo_: Chị rao “Ai làm mất nón thì tới nhận”. Người tới nhận đem theo cái nón khác tặng chị. Làng gì đâu á.
+ban ong_hao: ~ngai Hôm qua ông cho thằng Bê viên kẹo. Đừng nhìn ông như vậy. Tại… nó đứng đó.
+ban nhep: Em với Bê hứa không cãi nhau một tuần. Hôm nay là ngày hai. Em có rất nhiều chuyện để dành cho ngày tám.
+ban ba_sua: Bà cho nhà bên miếng phô mai, nhà bên cho lại bát canh, bà cho lại… Giờ bà không nhớ cái bát này của ai nữa.
+ban chi_san: Tuần này có người đặt trước chòi muối của chị một bó củi. Chị ngồi nhìn bó củi, vui y như có khách.
+nho ba_voi: Năm ngoái người ta dễ thương với nhau quá. Có hôm bà quên lấy tiền nước, họ quay lại trả. Cả năm không hụt xu nào.
+nho ong_tu: Năm ngoái trong đền ít người khấn cho mình lắm. Toàn khấn cho nhà bên cạnh. Ông nghe mà quét chậm lại.
+
+@nguoi.hay_gian | hay giận | sau:tranh_tai sau:ham_vui | than=88 nguoi=200 viec=140 +viec=1
+dau: Làng hay dỗi nhau, lâu không nói chuyện là nguội. Nhờ vả nhiều hơn, trả công hậu hơn.
+doan: ~buon Mồng một đông khách mà bốn người ngồi quay lưng lại nhau. Hỏi thì ai cũng bảo tại ghế. Ghế nhà bà có làm gì đâu. Năm nay coi bộ hay dỗi.
+trat ong_thuan: ~cuoi Bà Vối đoán năm nay làng hay giận. Ông thủ sẵn ba bài hòa giải. Chưa đọc được bài nào. Đọc cho cháu nghe thử nhé?
+ban ong_dau: ~gian Ông với ông Nghiên không nói chuyện. Bọn ông đánh cờ bằng cách… gửi thư. Thằng Phi chạy từ bàn này qua bàn kia.
+ban chu_keo: ~gian Chú không thèm nói tới cô Lụa đâu. Áo cô Lụa thì chú cũng không thèm nhìn. Đường chỉ hôm qua cô ấy may, tay áo bên trái… chú không nhìn!
+ban co_hong: ~buon Hai cha con giận nhau. Ăn cơm không ai nói câu nào, chỉ gõ bát. Gõ bát mà cô cũng nghe ra họ đang cãi.
+ban chu_tram: Bưu trạm nhận mười chín lá thư gửi từ nhà bên này sang nhà bên cạnh. Cách nhau một bức tường. Đúng giá, đúng tem.
+ban co_vung: ~cuoi Năm nay nhiều chuyện quá, cô phải ghi ra giấy! Bà nào giận bà nào, từ hôm nào, vì cái rổ nào!
+ban ba_phan: Giận nhau thì giận, trời tối nhớ thắp cái đèn trước ngõ. Người ta muốn làm lành còn biết đường mà về.
+ban nep: ~buon Em với Tẻ giận nhau rồi. Mà hai đứa ngủ chung giường. Nên tối em giận, em kéo chăn.
+ban kien: Người ta giận nhau, nhờ tôi đóng hàng rào ngăn hai nhà. Tôi đóng. Tôi có chừa một cái cửa. Tôi không nói.
+ban phi: Hôm nay tôi được nhờ “nói với bên kia là tôi không nói chuyện với bên đó”. Hai bên nhờ cùng một câu.
+nho ba_hoa: Năm ngoái bà ghi được bốn mươi mốt vụ giận nhau. Hết ba mươi chín vụ không ai nhớ vì sao. Hai vụ kia là cái rổ.
+nho chu_xoan: Hàng rào năm ngoái người ta bắt chú dựng, năm nay lại nhờ chú dỡ. Gỗ tốt cả. Chú đóng thành ghế ngồi chung.
+
+@nguoi.hay_hat | nhiều tiếng hát | sau:nho_xua | hoi_them=150 suc=94
+dau: Làm gì cũng có tiếng hát nên đỡ mệt. Tối nào trời đẹp hay có người tụ lại hát.
+doan: ~cuoi Đêm giao thừa khách ngồi chõng bà hát từ bài này sang bài khác, hết bài thì hát thực đơn. Năm nay cái làng này ồn lắm đây.
+trat co_phach: Bà Vối đoán năm nay nhiều tiếng hát. Cô đợi. Tới giờ cô nghe được ông Nghé ngáp, có nhịp hẳn hoi.
+ban cu_xam: ~cuoi Đi từ đầu làng tới cuối làng nghe được mười một bài. Có ba bài đúng giọng. Cụ thích tám bài kia hơn.
+ban co_phach: ~cuoi Đàn bà giặt áo gõ chày đúng nhịp ba. Không ai dạy. Cô đứng nghe, chân nó tự múa.
+ban senh: Ai cũng hát thì em hết trốn được. Ở đâu cũng có người gọi: “Sênh, đệm cho tụi tôi một đoạn!”
+ban truc: Em thổi một câu bên này đồi, bên kia có ai hát tiếp. Em không biết là ai. Em không đi tìm. Tìm ra thì hết hay.
+ban chu_de: ~cuoi CHÚ CŨNG BIẾT HÁT! Nhiên nói chú hát như gõ búa! Thì chú là thợ rèn mà!
+ban nep: ~cuoi Em bưng bê mà hát, khách kêu thêm món để nghe thêm! Em làm bể có hai cái tô. Có hai cái thôi!
+ban ong_dang toi: Đêm nghe trong làng hát, gió đưa ra tới đèn. Ông ngồi trên cao mà như ngồi giữa đám đông.
+ban thay_nghien: Thầy không hát. Thầy ngâm. Trò nhỏ nào bảo thầy hát là thầy bắt chép phạt một câu… hát.
+ban ba_ngan: Cô có giọng đấy nhé. Hồi trẻ người ta khen giọng cô vang. Vang từ bến xe này sang bến xe kia.
+nho chu_noi: Năm ngoái cả làng hát, chú kho cá canh giờ bằng bài hát. Hết hai bài lý là vừa tới. Năm nay im quá, khét hai nồi.
+nho te: Năm ngoái ai cũng hát. Em cũng hát một lần, trong bếp, một mình. Con mèo nó ra ngoài. Thôi.
+
+@nguoi.nho_xua | hay nhắc chuyện cũ | sau:dong_khach | gia_co=135 viec=112
+dau: Các cụ hay kể chuyện đời trước. Đồ cũ, đồ cổ bán được giá.
+doan: Mồng một, năm người tới uống nước thì cả năm kể chuyện hồi nhỏ. Có hai người kể trùng nhau mà không biết. Năm nay người ta hay ngoái lại.
+trat ba_bup: Người ta nói năm nay hay nhớ chuyện cũ. Bà có quên bao giờ đâu mà nhớ. … Cháu là ai nhỉ?
+ban ong_chai: Hồi trẻ, bến này có mỗi một cây cọc. Ông cột thuyền vô đó, người ta cột trâu vô đó. Có bữa ông chèo ra sông, con trâu nó đi theo.
+ban ba_gung: Ngày xưa cả vùng có mỗi mình bà chữa bệnh. Đẻ cũng gọi, mà trâu đẻ cũng gọi. Có hôm hai nhà gọi một lúc, bà tới nhà con trâu trước.
+ban ong_dau: Ông với ông nội cháu đánh cờ bằng nút áo. Ông thắng, ông Lành về nhà không cài được áo.
+ban ba_to: Hồi bà mười sáu, chợ này bán lụa đầy hai dãy. Người ta sờ vải nhắm mắt cũng biết của nhà nào. Của bà là mát nhất.
+ban ong_roi: Ông nội ông diễn rối cho cái làng này, hồi nó chưa có tên như bây giờ. Tên cũ hả… ông cụ có nói, mà ông mải nhìn con rồng.
+ban chu_da: Cha chú kể núi này ngày xưa có đường đi xuyên qua, ra tận biển. Chú tìm hai chục năm, chưa thấy. Chưa thấy chứ không phải không có.
+ban ba_ngan: Cái vòng này là của mẹ cô. Không phải vàng đâu. Vòng đồng. Cô có hai chục cái vàng mà năm nay cô toàn đeo cái này.
+ban binh: Bà ngoại kể ngày xưa trẻ con làng mình chơi thả đèn trên suối. Em xin cô Thư cho lớp làm thử. Cô bảo để cô hỏi các cụ.
+ban ong_hao: Cha ông ngày xưa đi buôn bằng đôi quang gánh. Ông treo nó trên gác. Hôm qua ông gánh thử, đi quanh nhà một vòng. Nặng thật.
+nho thu_: Năm ngoái các cụ kể nhiều chuyện quá, em chép được hai quyển. Có chuyện hai cụ kể hai kiểu. Em chép cả hai.
+nho ong_thuan: Năm ngoái ngồi nhắc chuyện cũ mới biết, cái chuyện ông giận ông Hào ba mươi năm, là ông nhớ nhầm người.
+
+@nguoi.ham_vui | ham vui | sau:chat_chiu | hoi_them=260 giai=140 khach_hoi=130
+dau: Hội ngoài lịch nhiều hơn, giải hội to hơn.
+doan: ~cuoi Mồng một mà có người hỏi bà tới Tết sang năm còn bao lâu. Năm nay cái chân người ta ngứa rồi. Cháu lo mà ăn no, đi hội mệt lắm.
+trat ong_roi: Bà Vối đoán năm nay ham vui. Ông sơn lại hết đàn rối cho kịp. Rối cũng đứng đợi như ông.
+ban ong_roi: ~cuoi Người ta tới hỏi ông: “Hôm nay có diễn không?” Hôm nay thứ Ba, giữa trưa. Ông diễn luôn.
+ban to_: ~cuoi Hôm nay là hội Không Có Hội Gì Hết! Em với He mới nghĩ ra! Luật là… chạy!
+ban chu_noi: ~cuoi Người ta kiếm cớ ăn mừng cả năm! Hôm qua mừng con mèo nhà ai biết trèo cây! Chú lời to!
+ban thien: Tôi được mời bốn bữa tiệc một tuần. Đơn tôi tự kê cho tôi: “Bớt.”
+ban co_lua: ~cuoi Ai cũng tới đặt áo mặc hội. Hỏi hội gì, họ bảo cứ may đi, có áo rồi thì có hội.
+ban ong_nghe: Người ta rủ ông đi nhảy sạp. Ông tới nơi… thì người ta dọn sạp rồi. Vui mà.
+ban canh toi: Cả làng thức tới khuya, anh đi tuần toàn được mời vô ngồi. Đêm qua anh tuần đúng một nhà.
+ban chi_sa: Hoa chị cắt chưa kịp khô đã có người xin đem đi trang trí. Trang trí cái gì? Trang trí cái chuồng gà nhà chú Cồ, mừng nó sơn lại.
+nho co_vung: Năm ngoái vui quá, sổ quán cô ghi “mừng” nhiều hơn ghi “nợ”. Mà mừng thì ai cũng ghi nợ.
+nho chi_tam: Năm ngoái đêm nào làng cũng rộn. Lần đầu tiên chị thức khuya mà có người thức cùng. Chị nhớ cái đó.
+
+@nguoi.chat_chiu | chắt chiu | sau:ham_vui sau:dong_khach | gia_mua=87 tra_gia=93 viec=92 gia_mon=106
+dau: Hàng trong tiệm rẻ hơn, khách chợ cũng trả ít hơn. Đồ ăn nấu sẵn được giá.
+doan: Mồng một bà bán nước, ba người kêu chung một cốc, xin thêm hai cái cốc không. Năm nay người ta tính từng xu. Cũng tốt. Bà cũng tính.
+trat ong_hao: ~buon Bà Vối đoán năm nay cả làng biết tiết kiệm. Ông mừng như được mùa. Rồi sao? Vẫn có mình ông.
+ban ong_hao: ~cuoi Cuối cùng cả làng cũng hiểu ông! Hôm qua có người tới hỏi cách dùng một que diêm cho hai lần thắp. Ông chỉ tận tình!
+ban ba_dong: Người ta mua ít, bà phải bớt giá mới chạy hàng. Con lựa năm này mà sắm đồ, bà nói thiệt.
+ban co_lim: Sơn hộp cũ cô pha thêm dầu, còn tốt chán. Ghế gãy thì cô sơn lại cho người ta. Gãy vẫn gãy, mà đẹp.
+ban chu_keo: Khách đòi cắt ngắn hẳn để ba tháng khỏi quay lại. Chú cắt mà lòng chú đau. Chú có cắt tóc đâu, chú cắt cơm chú.
+ban binh: ~vui Em vá cặp cho Vại bằng cái cặp cũ hơn. Giờ nó là cặp mới nhất trong hai cái cặp cũ.
+ban ba_dau: Vét nồi mạch nha cho kỹ, một tuần được thêm một hũ. Trước giờ bà cứ tưởng mình vét kỹ rồi cơ.
+ban co_cuc: Có người xin đơn thuốc một nửa. Cô bảo bệnh nó không chia đôi được đâu em ạ. Người ta nghĩ, rồi bảo để mai.
+ban chu_nung: ~cuoi Bát sứt người ta không vứt, đem tới cho chú trám. Chú thích năm nay. Cái gì cũng được sống thêm một lần.
+nho ba_ngan: Năm ngoái cả năm cô mua có một cái nhẫn. MỘT. Ông Hào kể đi kể lại, kể như kể chuyện cổ tích.
+nho man: Năm ngoái ai cũng tính từng xu. Em bán ký đường phải cân ba lần. Lần thứ ba em cho thêm một muỗng.
+
+@nguoi.dong_khach | đông khách lạ | sau:tranh_tai sau:hay_hat | khach_cho=150 ghe=60 khach_hoi=190
+dau: Khách ở xa tới nhiều. Chợ đông, ghe tới dày, hội hay có người lạ.
+doan: Mồng một có người lạ ngồi chõng bà. Mồng hai thêm hai người. Hỏi sao biết đường mà tới, họ bảo “nghe nói”. Năm nay mình phải kê thêm ghế.
+trat ba_dong: Bà Vối đoán năm nay khách lạ đông. Bà đứng cửa ngó đường ngó riết, có mỗi con Vện đi vô. Hổng lẽ tính nó là khách.
+ban ba_dong: ~cuoi Sáng nay ba người lạ vô tiệm! Người ta hỏi mua “đặc sản”. Bà ngó quanh, bà bán cho họ cái rổ!
+ban chu_tram: Sổ đăng ký tạm trú hết trang. Chú xin sổ mới. Đơn xin sổ mới thì phải ghi vào… sổ.
+ban nep: ~ngac Quán đông tới mức có hai chục khách mà em nhớ được ba món! Chú Nồi nấu luôn món cho em đỡ nhớ!
+ban ong_thuan: Có ông khách hỏi: “Làng này có gì mà đông vậy?” Ông nghĩ mãi. Ông bảo: “Có cái ghế trống, mời ông ngồi.”
+ban ba_ngan: ~cuoi Có bà khách ở phố khen vòng của cô! Cô bảo: “Đồ cũ ấy mà.” Cô tập câu đó ba mươi năm rồi!
+ban hoa_si: Khách mua của tôi hai bức. Họ hỏi bức này vẽ gì, tôi bảo vẽ buổi sáng. Họ bảo treo ở phòng ngủ thì hợp. Tôi thấy… cũng được.
+ban ong_chai: Ghe lạ đậu kín bến, ông phải chỉ đường như chỉ đường cho vịt. Có thằng nhỏ trên ghe hỏi ông có phải ông Bụt không. Tại bộ râu.
+ban tung: Khách đòi xuống mỏ chụp hình. Chú Đá bắt họ học thuộc ba điều. Có người học tới chiều. Xong họ hết muốn xuống.
+ban senh: Có đoàn khách đứng nghe em đàn. Em đàn sai, họ vỗ tay. Em đàn sai tiếp cho họ vui.
+nho ong_tu: Năm ngoái khách vào đền đông, ai cũng để lại một hòn sỏi. Ông chưa quét chỗ đó. Quét thì phải hỏi người ta.
+nho phi: Năm ngoái khách đông, giờ thư từ khắp nơi gửi về. “Gửi ông có cái ghế trống.” Tôi biết là nhà ai liền.
+
+@nguoi.tranh_tai | tranh tài | sau:hoa_thuan sau:dong_khach | +doi_thu=6 giai=175 gia_mon=104
+dau: Ai cũng muốn nhất. Thi ở hội khó hơn, giải to hơn hẳn.
+doan: ~cuoi Mồng một có hai ông thi nhau uống trà. Uống mười sáu cốc, không ai chịu thua, bà phải cất cái ấm. Năm nay cái gì cũng thành cuộc thi hết, cháu coi.
+trat long: Bà Vối nói năm nay ai cũng đua. Tôi khởi động từ mùng bốn. Khởi động tới giờ. Chưa ai đua.
+ban long: ~cuoi Năm nay tôi ghi điểm lên cột thuyền. Tôi ba mươi hai, chú Lưới ba mươi ba. Chú Lưới không biết là đang thi.
+ban chu_luoi: Thằng Lộng nó đếm cá. … Chú biết. Chú để dành một con trong khoang. Nó đếm thiếu.
+ban chu_co: Hội năm nay ai cũng giấu nghề. Bà Sữa tắm bò bằng nước lá thơm. Chú hỏi, bà nói trời mưa. Trời nắng chang chang.
+ban ba_sua: Cháu thấy cái nơ trên cổ con bò nhà bà chưa? Đừng nói cho chú Cồ biết. Chú ấy mà biết là con gà cũng có nơ.
+ban co_men: ~cuoi Chú Nung nhà cô thi nặn bình với… chính chú. Hôm qua chú thua. Tối chú bỏ cơm.
+ban gu: ~gian Đua bọ hai mươi vòng! Con Đô của em về nhì! Có hai con thôi. Mà về nhì là… nhì!
+ban co_hong: Hai cha con thi rèn liềm coi ai xong trước. Xong cùng lúc. Giờ họ thi coi ai mệt hơn.
+ban ong_dau: ~cuoi Bảng tỉ số năm nay: ông bốn mươi mốt, ông Nghiên bốn mươi. Ông Nghiên thì có cái bảng khác.
+ban de_nho: Thông với em thi leo núi. Tới đỉnh thấy con dê đứng sẵn ở đó. Con dê nhất.
+ban ba_dau: Người ta thi nấu, ai cũng tới xin mạch nha về làm nước sốt. Hỏi để làm gì thì ai cũng bảo “ho”.
+nho chu_co: Năm ngoái ganh đua dữ quá, giờ gặp nhau ai cũng nhường. Đi qua cầu nhường nhau, đứng đó nửa tiếng.
+nho nhien: Năm ngoái em với cha thi ai rèn đẹp hơn. Cha treo cái của em lên tường. Không nói gì. Em biết rồi.

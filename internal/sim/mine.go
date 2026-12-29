@@ -194,7 +194,7 @@ func dig(s *State, mine string, n int) *Floor {
 	for i, k := 0, len(free)*(20+r.IntN(12))/100; i < k; i++ {
 		q := take(2)
 		q.K, q.N = Pebble, 1
-		if r.IntN(100) < 30 {
+		if r.IntN(100) < 30*s.Pct("quang")/100 {
 			q.Item = pick(r, m.Ore, n)
 		}
 		if x := r.IntN(100); n > 45 && x < 14 {

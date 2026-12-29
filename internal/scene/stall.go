@@ -76,7 +76,7 @@ func newStall(g *Game) *stall {
 		}
 		l = append(o, l...)
 	}
-	n := int(q.air.Knob("khach", sim.MarketBase)) + b2i(s.Widened())
+	n := (int(q.air.Knob("khach", sim.MarketBase)) + b2i(s.Widened())) * s.Pct("khach_cho") / 100
 	if q.air.Knob("khuya", 0) > 0 {
 		for range max(1, min(n-1, (to-10-s.Clock())/15-1)) { // the last one has to come before the night is over
 			q.who = append(q.who, caller{p: g.DB.People["nguoi_khuya"]})
@@ -340,7 +340,7 @@ func (q *stall) haggle(g *Game, need *data.Need, st sim.Stack) {
 	it, one := g.itemOf(st), s.Price(st.ID, st.Q)
 	n := max(1, min(st.N, 1+q.r.IntN(4), 2400/one+1))
 	base := one * n
-	most := float64(base*(135+q.r.IntN(75)+s.Rel(p.ID).Hearts()*4)) / 100 * pay * q.dull(st.ID) * q.air.Knob("nhan", 1)
+	most := float64(base*(135+q.r.IntN(75)+s.Rel(p.ID).Hearts()*4)) / 100 * pay * q.dull(st.ID) * q.air.Knob("nhan", 1) * float64(s.Pct("tra_gia")) / 100
 	if slices.Contains(p.Likes, st.ID) {
 		most *= 1.25
 	}
@@ -356,6 +356,8 @@ func (q *stall) haggle(g *Game, need *data.Need, st sim.Stack) {
 	names := []string{"bán rẻ lấy khách", "giá phải chăng", "giá cao", "nói thách"}
 	if q.air.Knob("can", 0) > 0 { // the village's scales are at the market today
 		asks, names = asks[:2], names[:2]
+	} else if s.Law("gia_that") != nil { // nobody names a price he does not mean
+		asks, names = asks[:3], names[:3]
 	}
 	var picks []string
 	for i, v := range asks {

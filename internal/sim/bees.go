@@ -41,10 +41,10 @@ func (s *State) bees() {
 	if s.Season() == 3 || s.Storm() || len(s.Hives) == 0 {
 		return
 	}
-	kind := s.blossom()
+	kind, more := s.blossom(), s.Pct("mat")
 	for i := range s.Hives {
 		if h := &s.Hives[i]; h.Ready < 3 {
-			if h.Days++; h.Days >= jarDays {
+			if h.Days += 1 + b2i(more > 100 && s.odds100(uint64(53+i)) < more-100); h.Days >= jarDays {
 				h.Days, h.Kind = 0, kind
 				h.Ready++
 			}

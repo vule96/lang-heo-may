@@ -131,7 +131,7 @@ func (s *State) setOut(way string) {
 			last += 12
 		}
 	}
-	day := max(s.Day+3, last+spare+r.IntN(5))
+	day := max(s.Day+3, last+spare*s.Pct("ghe")/100+r.IntN(5))
 	if day > s.Day+8 {
 		return
 	}

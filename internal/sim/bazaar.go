@@ -28,13 +28,19 @@ const (
 // MarketBase is how many people stop at the player's own stand on an ordinary morning.
 const MarketBase = 8
 
-// saturday is the next market day, today included.
-func (s *State) saturday() int { return s.Day + (5-s.Day%7+7)%7 }
+// saturday is the next market day, today included: a Wednesday too where the village wants a second one.
+func (s *State) saturday() int {
+	d := s.Day + (5-s.Day%7+7)%7
+	if s.Law("cho_hai") != nil {
+		d = min(d, s.Day+(2-s.Day%7+7)%7)
+	}
+	return d
+}
 
 // Market tells whether there is one today: nobody sits in the rain, and a feast in the square leaves no room for it.
 func (s *State) Market() bool {
 	f := s.Feast()
-	return s.Weekday() == 5 && !s.Storm() && !s.Wet() && (f == nil || f.Map != "lang_giua")
+	return s.saturday() == s.Day && !s.Storm() && !s.Wet() && (f == nil || f.Map != "lang_giua")
 }
 
 // Air is what this market day, or the next one, is like; nil = like most.
@@ -136,7 +142,7 @@ func (s *State) Rename() *data.Trade {
 // bazaar settles the next market when the last one is over.
 func (s *State) bazaar() {
 	day := s.saturday()
-	if s.Bazaar != nil && s.Bazaar.Day >= day {
+	if b := s.Bazaar; b != nil && (b.Day == day || b.Day > day && s.Law("cho_hai") == nil) {
 		return
 	}
 	b := &Bazaar{Day: day}

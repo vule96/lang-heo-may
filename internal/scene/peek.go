@@ -104,7 +104,10 @@ func (g *Game) Peek(what string) {
 		g.Push(&finale{end: g.DB.End(arg), t: 200, then: func() {}})
 	case "parade":
 		g.Push(newParade(g, func() {}))
-	case "assembly":
+	case "assembly": // assembly:den_ngo:nuoi_meo = what is asked for tonight
+		if a := strings.Split(arg, ":"); arg != "" {
+			g.S.SetMotions(a...)
+		}
 		g.assembly("hop_lang", func() {})
 	case "market":
 		q := g.W.Maps["lang_giua"].Places["dung_ban"]

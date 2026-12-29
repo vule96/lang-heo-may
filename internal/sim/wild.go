@@ -34,7 +34,10 @@ func (s *State) scatter() {
 		if m == nil || len(l) == 0 {
 			continue
 		}
-		n := lots[id]
+		n := lots[id] * s.Pct("hai") / 100
+		if s.Windy() { // it has shaken the trees
+			n += 1 + n/4
+		}
 		if s.Count["chuong_bac"] > 0 && (id == "rung" || id == "nui") { // the fox's bell
 			n = n * 3 / 2
 		}

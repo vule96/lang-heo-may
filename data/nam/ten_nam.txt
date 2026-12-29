@@ -1,0 +1,74 @@
+# Tên của năm, bà Hòa đặt lúc cuối năm và chép vào sổ làng: ghép từ nét trời và nét người trong tinh_net.txt.
+# Thêm một nét mới thì phải thêm tên cho đủ cặp, thiếu là game báo lúc mở.
+
+@han.hoa_thuan | Năm chia nhau gáo nước
+@han.hay_gian | Năm cạn giếng, đầy lời
+@han.hay_hat | Năm hát gọi mưa
+@han.nho_xua | Năm thấy lại đáy sông
+@han.ham_vui | Năm khát nước, không khát vui
+@han.chat_chiu | Năm đếm từng giọt
+@han.dong_khach | Năm khách tới xin nước
+@han.tranh_tai | Năm đua nhau gánh nước
+
+@mua_dam.hoa_thuan | Năm che chung tàu lá chuối
+@mua_dam.hay_gian | Năm trời xị mặt, người cũng xị
+@mua_dam.hay_hat | Năm mưa gõ nhịp
+@mua_dam.nho_xua | Năm ngồi hiên nghe chuyện cũ
+@mua_dam.ham_vui | Năm lội mưa đi hội
+@mua_dam.chat_chiu | Năm hứng mưa để dành
+@mua_dam.dong_khach | Năm khách trú mưa
+@mua_dam.tranh_tai | Năm thi nhau lội bùn
+
+@gio_to.hoa_thuan | Năm chằng chung mái nhà
+@gio_to.hay_gian | Năm gió to, tiếng lớn
+@gio_to.hay_hat | Năm hát át tiếng gió
+@gio_to.nho_xua | Năm gió lật trang cũ
+@gio_to.ham_vui | Năm thả diều sau bão
+@gio_to.chat_chiu | Năm nhặt từng viên ngói
+@gio_to.dong_khach | Năm gió đưa khách tới
+@gio_to.tranh_tai | Năm đứng nghiêng mà đua
+
+@suong_mu.hoa_thuan | Năm dắt tay qua sương
+@suong_mu.hay_gian | Năm gặp nhau làm như không thấy
+@suong_mu.hay_hat | Năm nghe hát mà không thấy người
+@suong_mu.nho_xua | Năm người xưa đi trong sương
+@suong_mu.ham_vui | Năm cả làng chơi trốn tìm
+@suong_mu.chat_chiu | Năm thắp chung một ngọn đèn
+@suong_mu.dong_khach | Năm khách lạc vào làng
+@suong_mu.tranh_tai | Năm chạy thi không thấy đích
+
+@ret_som.hoa_thuan | Năm chung một bếp lửa
+@ret_som.hay_gian | Năm lạnh trời, lạnh cả mặt
+@ret_som.hay_hat | Năm hát cho ấm
+@ret_som.nho_xua | Năm kể chuyện bên bếp
+@ret_som.ham_vui | Năm tuyết sớm, hội sớm
+@ret_som.chat_chiu | Năm vá áo bông
+@ret_som.dong_khach | Năm khách ngủ lại qua đông
+@ret_som.tranh_tai | Năm thi đắp người tuyết
+
+@dong_am.hoa_thuan | Năm mở cửa suốt mùa đông
+@dong_am.hay_gian | Năm trời ấm, người nóng
+@dong_am.hay_hat | Năm hát mừng hoa nở nhầm
+@dong_am.nho_xua | Năm mùa thu ở lại
+@dong_am.ham_vui | Năm mùa đông bỏ quên
+@dong_am.chat_chiu | Năm để dành áo bông
+@dong_am.dong_khach | Năm én không bay đi
+@dong_am.tranh_tai | Năm đào nở tranh Tết
+
+@mua_dem.hoa_thuan | Năm trời thương
+@mua_dem.hay_gian | Năm sáng nắng, tối dỗi
+@mua_dem.hay_hat | Năm đêm mưa, ngày hát
+@mua_dem.nho_xua | Năm nằm nghe mưa trên mái cũ
+@mua_dem.ham_vui | Năm ngày nào cũng đẹp trời
+@mua_dem.chat_chiu | Năm không tốn gàu nước nào
+@mua_dem.dong_khach | Năm khách khen đường sạch
+@mua_dem.tranh_tai | Năm ruộng đua nhau xanh
+
+@trang_sang.hoa_thuan | Năm không nhà nào cài cửa
+@trang_sang.hay_gian | Năm giận nhau dưới trăng
+@trang_sang.hay_hat | Năm hát tới trăng lặn
+@trang_sang.nho_xua | Năm trải chiếu nghe chuyện
+@trang_sang.ham_vui | Năm không ai chịu đi ngủ
+@trang_sang.chat_chiu | Năm khỏi thắp đèn
+@trang_sang.dong_khach | Năm khách đi theo trăng
+@trang_sang.tranh_tai | Năm đấu cờ dưới trăng

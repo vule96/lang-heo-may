@@ -121,6 +121,7 @@ func (g *Game) weatherFX(cx, cy int, outdoor bool) {
 		return
 	}
 	W, H := float64(v.W), float64(v.H)
+	defer g.breath(cx, cy)
 	wrap := func(a, m float64) float64 { a = math.Mod(a, m); return a + m*b2f(a < 0) }
 	switch s.Weather {
 	case "mua", "bao":
@@ -157,7 +158,7 @@ func (g *Game) weatherFX(cx, cy int, outdoor bool) {
 		}
 	default:
 		m := s.Clock()
-		switch se := s.Season(); {
+		switch se := s.Look(); {
 		case se == 0 && m < 1110 || se == 2 && m < 1110: // petals and leaves
 			cs := [3]gfx.Color{gfx.RGB(0xffd9e6), gfx.RGB(0xf9b4cc), gfx.RGB(0xfff0f4)}
 			if se == 2 {

@@ -125,7 +125,7 @@ func (n *notices) Draw(g *Game) {
 		}
 		p.Fill(x+8, y+76, 160, 1, line)
 		p.Draw(g.A.S("i/xu"), x+8, y+81)
-		p.T(Xu(f.Pay)+" xu", x+22, y+82, green)
+		p.T(Xu(g.S.PayFor(f))+" xu", x+22, y+82, green)
 		if f.Gift != "" {
 			g2 := g.DB.Items[f.Gift]
 			p.Mid(g.A.Small(g.A.Item(g2), 14), x+84, y+79, 16)
@@ -181,7 +181,7 @@ func (g *Game) tidings() []string {
 	if j := g.season(); j != nil {
 		o = append(o, j.Poster)
 	}
-	if s.Weekday() == 4 || s.Weekday() == 5 {
+	if d := s.Weekday(); d == 4 || d == 5 || (d == 1 || d == 2) && s.Law("cho_hai") != nil {
 		o = append(o, g.marketNews())
 	}
 	if t := g.boatNews(); t != "" {
@@ -251,7 +251,7 @@ func (g *Game) settle(a *world.Actor, end func()) bool {
 		g.Snd.Play("tien")
 		a.Bubble, a.BubT = "tim", 120
 		g.Feel("vui", 120)
-		g.Note(fmt.Sprintf("+%s xu", Xu(f.Pay)), g.A.S("i/xu"))
+		g.Note(fmt.Sprintf("+%s xu", Xu(g.S.PayFor(f))), g.A.S("i/xu"))
 		if f.Gift != "" {
 			it := g.DB.Items[f.Gift]
 			g.Note(fmt.Sprintf("+%d %s", f.GiftN-left, it.Name), g.A.Item(it))

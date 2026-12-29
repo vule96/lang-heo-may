@@ -43,7 +43,7 @@ func (s *State) regrow(r *rand.Rand, all bool) {
 			}
 		}
 		for ; n < w.N; n++ {
-			if s.plantLog(r, w.Map, w.K); !all && r.IntN(100) < 60 {
+			if s.plantLog(r, w.Map, w.K); !all && r.IntN(100) < 6000/max(60, s.Pct("go")) {
 				break
 			}
 		}

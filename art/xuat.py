@@ -31,6 +31,8 @@ import ve_dat
 from ve_dat import luu_png
 import do_go  # furniture to the measure of people
 import dat_cuoc
+import nam_moi
+import le_lang
 import hang  # adds its lamps and its cart to it
 
 OUT = "../assets"
@@ -100,6 +102,8 @@ for n, (u, r) in CAY.items():
     A["i/hat_" + n] = goi_hat(VAT[n] if n in VAT else r, SEASON.get(n, 0) % 4)
 A["c/0"], A["c/1"], A["c/2"] = S["hat"], S["c_mam"], S["c_non"]
 A.update(dat_cuoc.DAT)
+A.update(nam_moi.NAM)
+A.update(le_lang.LE)
 heo = {("#80d052", "#d0b070"), ("#d2f27c", "#ecd8a0"), ("#42a04a", "#a08450"), ("#256f48", "#6c5438")}
 
 
@@ -193,8 +197,10 @@ for n, r in dict(
     le="w##ww##w|wwwwwwww|wuuwwuuw|wuuwwuuw|wuwwwwuw",
     buon="wwwwwwww|w##ww##w|wwwwwwww|ww####ww|w#wwww#w",
     so="w##ww##w|w#WwwW#w|wwwwwwww|w#w##w#w|ww#ww#ww",
+    tay_do="ww#w#w#w|ww#r#r#r|#w#rrrr#|r##rrrr#|w#rrrr#w",
+    tay_xanh="ww#w#w#w|ww#B#B#B|#w#BBBB#|B##BBBB#|w#BBBB#w",
 ).items():
-    u_("b_" + n, BONG % "\n".join(".#ww" + x + "ww#." for x in r.split("|")), {"#": "#40283c", "u": "#6cc0f0"})
+    u_("b_" + n, BONG % "\n".join(".#ww" + x + "ww#." for x in r.split("|")), {"#": "#40283c", "u": "#6cc0f0", "B": "#3c80d8"})
 u_(
     "sao",
     "......#......\n.....#Y#.....\n.....#Y#.....\n####YYYY####.\n#YyyYYYYYYj#.\n.#YYYYYYYj#..\n..#YYYYYj#...\n..#YYYYYj#...\n.#YYYj#YYj#..\n.#Yj##.##Yj#.\n.###.....###.",

@@ -83,6 +83,8 @@ type cut struct {
 	bare  bool       // the square is empty
 	gone  []string   // decorations of the feast that have been put away
 	unlit bool       // its lamps are out
+	side  int        // the motion he has spoken for (council.go)
+	hands *raised    // while they are counted
 
 	// the film (film.go)
 	name   string // of the event, "" for other scenes
@@ -300,6 +302,9 @@ func (c *cut) animate(g *Game) (hold bool) {
 		c.shake--
 	}
 	c.toldT++
+	if c.hands != nil {
+		c.hands.step(g, c)
+	}
 	if c.bitsT > 0 {
 		c.bitsT--
 	}
@@ -636,7 +641,7 @@ func (c *cut) run(g *Game, l string) {
 	case "toi_nhan":
 		c.skip("nhan " + a[0])
 	default:
-		if c.screen(g, cmd, rest, a) || c.deed(g, cmd, rest, a) {
+		if c.screen(g, cmd, rest, a) || c.deed(g, cmd, rest, a) || c.council(g, cmd, num(0)) {
 			return
 		}
 		if cmd[0] == '=' { // the end of the chosen block: jump over the others
@@ -705,6 +710,9 @@ func (c *cut) Draw(g *Game) {
 	c.frame(g)
 	if c.home || c.called {
 		return
+	}
+	if c.hands != nil {
+		c.hands.count(g, c)
 	}
 	if len(c.told) > 0 {
 		g.tally(c)
@@ -870,6 +878,9 @@ func (g *Game) CheckCuts() []string {
 			default:
 				if known := false; cmd[0] != '=' {
 					if known, e = g.checkDeed(cmd, rest, a, m); !known {
+						known, e = checkCouncil(cmd, a)
+					}
+					if !known {
 						e = "unknown command"
 					}
 				}

@@ -21,6 +21,7 @@ func (s *State) Bite(place string, far int) Catch {
 	if place == "bien" && s.Count["bien_lanh"] > 0 { // the sea is grateful
 		far = min(3, far+1)
 	}
+	far = min(3, far+s.Sum("+ca_xa")+b2i(s.Mist())) // fish trust the mist
 	junk := 16 - 2*tier - far
 	if s.boon("ca") {
 		junk /= 3
@@ -94,7 +95,7 @@ func odds(f *data.Fish, tier, far int) int {
 func (s *State) sized(f *data.Fish, tier, far int, r *rand.Rand) Catch {
 	a, b := float64(f.Size[0]), float64(f.Size[1])
 	u := r.Float64() * r.Float64() // small ones are many
-	u = min(1, u+.05*float64(tier)+.03*float64(far))
+	u = min(1, (u+.05*float64(tier)+.03*float64(far))*float64(s.Pct("ca_to"))/100)
 	return Catch{ID: f.ID, Fish: f, Cm: int(a + (b-a)*u + .5)}
 }
 

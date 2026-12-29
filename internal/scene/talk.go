@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"heomay/internal/data"
 	"heomay/internal/gfx"
+	"heomay/internal/sim"
 	"strings"
 )
 
@@ -430,6 +431,26 @@ func (g *Game) tags() map[string]bool {
 		if e, ok := strings.CutPrefix(k, "su:"); ok && s.Day-d < 12 {
 			m[e] = true
 		}
+	}
+	if n := s.Day % sim.YearDays; n >= 8 { // by now everybody knows what sort of year it is
+		if y := s.Vintage(); y != nil {
+			for k, id := range y.Is {
+				m["nam_"+id] = true
+				m["trat_"+y.Said[k]] = y.Said[k] != id && n >= sim.DaysInSeason
+			}
+		}
+	}
+	if y := s.Before(); y != nil {
+		for _, id := range y.Is {
+			m["nam_ngoai_"+id] = true
+		}
+	}
+	for _, c := range g.DB.CustomL {
+		m["le_"+c.ID] = s.Law(c.ID) != nil
+		m["bo_"+c.ID] = s.Count["bo_le:"+c.ID] == s.Year()
+	}
+	for _, q := range s.Motions {
+		m["mom_"+q.ID] = true
 	}
 	for i := 2; i <= Chapter; i++ {
 		m[fmt.Sprint("c", i)] = true

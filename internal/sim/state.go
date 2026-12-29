@@ -113,6 +113,9 @@ type State struct {
 	Sign    string              `json:",omitempty"` // the kind of goods the board over the market gate speaks of
 	Boats   []*Voyage           `json:",omitempty"` // traders on their way here, or here
 	Parcels []*Parcel           `json:",omitempty"` // what they have taken along
+	Years   []*Year             `json:",omitempty"` // from the second on
+	Laws    []*Law              `json:",omitempty"` // customs in force, the oldest first
+	Motions []Motion            `json:",omitempty"` // customs somebody asks for this winter
 	held    map[string]*data.Feast
 	floors  map[string]*Floor
 
@@ -210,6 +213,7 @@ func (s *State) Attach(db *data.DB) {
 		}
 	}
 	s.recall()
+	s.settleYears()
 	s.fairs()
 	s.Boats = slices.DeleteFunc(s.Boats, func(v *Voyage) bool { return db.Land(v.Land) == nil })
 	s.Parcels = slices.DeleteFunc(s.Parcels, func(p *Parcel) bool {
@@ -246,6 +250,9 @@ func (s *State) Rel(id string) *Rel {
 // Warm changes how someone feels, between nothing and ten hearts. A girl's heart waits for the next step of her story.
 func (s *State) Warm(id string, pts int) {
 	r, top := s.Rel(id), Won
+	if pts > 0 {
+		pts = max(1, pts*s.Pct("than")/100)
+	}
 	if p := s.db.People[id]; p != nil && p.Love {
 		top = max(r.Pts, s.Ceiling(p))
 	}
@@ -434,6 +441,9 @@ func (s *State) Price(id string, q int) int {
 		return 0
 	}
 	p := i.Price * [4]int{100, 125, 150, 200}[q] / 100 * s.trend(id) / 100
+	if g := s.sort(i); g != "" {
+		p = p * s.Pct("gia_"+g) / 100
+	}
 	if s.boon("con_trung") && s.db.Bugs[id] != nil {
 		p *= 2
 	}
@@ -442,6 +452,7 @@ func (s *State) Price(id string, q int) int {
 
 // Spend uses strength. When none is left the work goes into tiredness instead. False = too worn out to lift a tool.
 func (s *State) Spend(n int) bool {
+	n = s.part("suc", n, s.Pct("suc"))
 	if s.Stam >= n {
 		s.Stam -= n
 		return true
@@ -542,7 +553,11 @@ func (s *State) Open(sh *data.Shop) bool {
 	if from, to := s.MarketHours(); s.Shut(sh.ID) || len(sh.Staff) == 1 && m >= from && m < to && s.StandOf(sh.Staff[0]) != nil && s.Trading(sh.Staff[0]) != "" { // or its only keeper is at the market
 		return false
 	}
-	return !s.Storm() && m >= f(sh.Open[0]) && m < f(sh.Open[1])
+	shut := f(sh.Open[1])
+	if s.Law("tat_den") != nil {
+		shut = min(shut, 22*60)
+	}
+	return !s.Storm() && m >= f(sh.Open[0]) && m < shut
 }
 
 // Good is one line of a shop's list today.
@@ -634,6 +649,7 @@ func (s *State) Shelf(sh *data.Shop, tab int) []Good {
 	l := s.Goods(sh.Groups[tab].Goods)
 	for i := range l {
 		l[i].Cost -= l[i].Cost * s.Count["giam:"+sh.ID] / 100
+		l[i].Cost = l[i].Cost * s.Pct("gia_mua") / 100
 	}
 	return l
 }
@@ -721,12 +737,18 @@ func (s *State) roll(day int) string {
 	}
 	se, n := day/DaysInSeason%4, r.IntN(100)
 	if s.FeastOn(day) != nil { // the village has never had to call off a feast
-		if se == 3 && n < 35 {
+		if se == 3 && n < 35*s.pctOn("tuyet", day)/100 {
 			return "tuyet"
 		}
 		return "nang"
 	}
-	switch p := sky[se]; {
+	p := sky[se]
+	p[1] = p[1]*s.pctOn("bao", day)/100 + s.sumOn("+bao", day)
+	p[0] = p[0] * s.pctOn(map[bool]string{true: "tuyet", false: "mua"}[se == 3], day) / 100
+	if n := s.sumOn("+ret_som", day); n > 0 && se == 2 && day%DaysInSeason >= DaysInSeason-n && r.IntN(100) < 40 {
+		return "tuyet"
+	}
+	switch {
 	case n < p[1]:
 		if se == 3 {
 			return "bao_tuyet"
@@ -758,11 +780,16 @@ func (s *State) Sleep(faint bool) {
 		s.Tired = max(0, s.Tired-max(5, 45-10*late))
 	}
 	s.grow()
+	s.pests(rand.New(rand.NewPCG(s.Seed+67, uint64(s.Day))))
 	s.tend()
 	s.Built, s.Morn, s.Eaten = "", nil, 0
 	s.evening(faint)
 	s.stood()
+	if s.Day%YearDays == YearDays-1 {
+		s.Christen(s.Year())
+	}
 	s.Day++
+	s.temper()
 	r := s.Rand()
 	s.night(r)
 	s.fairs()
@@ -772,11 +799,14 @@ func (s *State) Sleep(faint bool) {
 	if s.Wet() {
 		s.Count["uot"] = s.Day // it rained yesterday
 	}
+	if s.Snow() {
+		s.Count["tuyet_roi"] = s.Day
+	}
 	s.Weather, s.Tomorrow = s.Tomorrow, s.roll(s.Day+1)
 	if s.Feast() != nil && (s.Storm() || s.Wet()) { // forecast by an older version of the game
 		s.Weather = "nang"
 	}
-	if s.Date() == 1 {
+	if s.Date() == 1 || s.Season() == 3 && s.Date() == s.Sum("+dong_am")+1 {
 		s.newSeason()
 	}
 	if s.Wet() {
@@ -784,6 +814,11 @@ func (s *State) Sleep(faint bool) {
 	} else if s.Count["xay:guong"] > 0 && s.Season() != 3 {
 		s.soak(true)
 	}
+	if !s.Wet() && s.Season() != 3 && s.odds100(47) < s.Sum("+mua_dem") {
+		s.soak(false)
+		s.Count["mua_dem"] = s.Day
+	}
+	s.motions()
 	s.thanks()
 	s.scatter()
 	if s.Storm() {
@@ -797,8 +832,9 @@ func (s *State) Sleep(faint bool) {
 	s.dawn(r)
 	s.omens(r)
 	s.visit()
+	cool := s.Pct("nguoi")
 	for id, r := range s.Rels {
-		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day%3 == 0 {
+		if !r.Talked && r.Pts > 0 && r.Pts < 1000 && s.db.People[id] != nil && s.Day*cool/300 != (s.Day-1)*cool/300 {
 			r.Pts-- // friendships cool slowly
 		}
 		r.Talked, r.Gifted = false, false

@@ -12,6 +12,7 @@ noi ong_thuan vui Mai là ba mươi rồi. Năm nào giờ này ông cũng đi m
 noi ong_thuan cuoi {khen}
 noi ong_thuan vui Còn chỗ này ông nhắc khéo thôi. {khuyen1}
 noi ong_thuan vui {khuyen2}
+noi ong_thuan vui À, bà nhà ông đặt tên năm rồi. Năm nào bà ấy cũng đặt, ghi vào sổ làng. Năm nay là “{ten_nam}”.
 noi ong_thuan cuoi {con_lai} Mai tối ra sân đình canh nồi bánh với bà con nhé.
 
 @nhac_hop
@@ -39,7 +40,10 @@ hang 7 4 bac_nho ba_dong thay_nghien chu_xoan chu_tram mo_ ong_nghe ong_roi man 
 sang
 ke Tối ba mươi, trước giờ canh nồi bánh, cả làng ngồi kín đình.
 noi ong_thuan vui Bà con ngồi xuống. … Nhép, ngồi xuống con.
-noi ong_thuan vui Lệ làng mình: người nhà về làm đất thì được ba năm. Hôm nay hết ba năm. Bà con nói đi, nói thật. Bà Hòa ghi.
+noi ong_thuan vui Việc làng trước, việc nhà sau. Bà Hòa đọc tên năm cho bà con nghe.
+noi ba_hoa vui Năm nay bà ghi vào sổ là: “{ten_nam}”. Dưới ghi thêm một dòng: {dat_nam}.
+chen viec_lang
+noi ong_thuan vui Giờ tới việc nhà. Nhà cháu {ten}. Lệ cũ: người nhà về làm đất thì được ba năm. Hôm nay hết ba năm. Bà con nói đi, nói thật. Bà Hòa ghi.
 noi ba_hoa vui Bà mài mực từ chiều. Ai trước?
 nhac hoi_dem
 tam_mat
@@ -62,6 +66,45 @@ nhan xong
 noi ong_thuan vui Thôi, ông nghe đủ rồi.
 chen ket_$ket
 
+# việc chung của làng: xét lại lệ cũ, rồi bầu lệ mới (data/nam/le.txt)
+@viec_lang
+neu_hop -xet_le > xin
+noi ong_thuan vui Đầu tiên là lệ “{le_cu}”. Chạy được một năm rồi. Ai thấy sao?
+noi_le
+noi ong_thuan vui Vậy giữ hay bỏ?
+chon Cháu xin giữ. | Cháu thấy nên bỏ. | Cháu nghe bà con.
+=1
+quyet_le 1
+=2
+quyet_le 2
+=3
+quyet_le 0
+==
+nhan xin
+neu_hop -xin_le > het_viec
+neu_hop dem:hoi_le > quen_le
+noi ong_thuan vui Làng mình có cuốn hương ước, từ đời ông bà. Cuối năm ai muốn xin lệ gì thì đứng lên, cả làng giơ tay. Được thì theo một năm, xem ra sao.
+toi_nhan mo_le
+nhan quen_le
+noi ong_thuan vui Rồi. Ai muốn xin lệ gì cho năm sau thì đứng lên.
+nhan mo_le
+co hoi_le 1
+cho 16
+xin_le 1
+xin_le 2
+noi ong_thuan vui Hai lệ, chọn một thôi, nhiều quá theo không nổi. {ten}, cháu nói trước một câu đi.
+chon Cháu theo {nguoi_1}: {le_1}. | Cháu theo {nguoi_2}: {le_2}. | Cháu nghe bà con.
+=1
+theo_le 1
+=2
+theo_le 2
+=3
+noi ong_thuan vui Nghe cũng là một cách nói.
+==
+noi ong_thuan vui Ai theo {nguoi_1} thì giơ tay trái. Ai theo {nguoi_2} thì giơ tay phải. Giơ cho cao, mắt bà Hòa kém.
+gio_tay
+chot_le
+nhan het_viec
 @hop_lang_lai
 toi
 nhac
@@ -75,7 +118,9 @@ hang 7 4 bac_nho ba_dong thay_nghien chu_xoan chu_tram mo_ ong_nghe ong_roi man 
 sang
 ke Lại một tối ba mươi. Cả làng lại ngồi kín đình.
 noi ong_thuan cuoi Lệ thì chỉ có ba năm. Mà bà con bảo họp vui quá, năm nào cũng nên họp. Vậy họp.
-noi ba_hoa vui Bà ghi sang quyển thứ hai rồi đấy.
+noi ba_hoa vui Bà ghi sang quyển thứ hai rồi đấy. Trang đầu, tên năm nay: “{ten_nam}”. Dòng dưới: {dat_nam}.
+chen viec_lang
+noi ong_thuan vui Xong việc làng, tới việc nhà cháu {ten}.
 nhac hoi_dem
 tam_mat
 nhac
@@ -91,7 +136,9 @@ dat ong_thuan 17.4 14.4 trai
 dat ba_hoa 19.2 14.8 trai
 sang
 noi ong_thuan buon Tối qua cả làng ngồi đợi cháu ở đình. Đợi tới lúc nồi bánh sôi lần thứ hai.
-noi ba_hoa vui Không có cháu thì vẫn họp. Ai nói gì bà ghi đủ cả đây, bà đọc lại cho nghe.
+noi ba_hoa vui Không có cháu thì vẫn họp. Bà ghi đủ cả đây, bà đọc lại cho nghe. Năm vừa rồi làng gọi là “{ten_nam}”.
+bau_vang
+noi ba_hoa vui Còn chuyện nông trại thì người ta nói thế này.
 tam_mat
 noi ong_thuan vui Bà con nói thế. Còn ông thì nói thế này.
 chen ket_$ket

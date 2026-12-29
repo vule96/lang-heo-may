@@ -414,12 +414,33 @@ func whenText(w *data.When) string {
 	return t + map[string]string{"nang": ", trời tạnh", "mua": ", trời mưa"}[w.Sky] + "."
 }
 
-// ---------------------------------------------------------------- the three years
+// ---------------------------------------------------------------- the village's book
 
-// years is the page about the meeting to come: how the farm stands on every side, and the ways it can end.
-type years struct{ hits hits }
+// years is the page about the village: how the farm stands on every side, and beside it what sort of year this is and what the
+// others are called, or the meeting to come and the ways it can end.
+type years struct {
+	hits hits
+	meet bool // the meeting instead of the book
+	top  int  // the first of the years that are over
+}
 
-func (q *years) Update(g *Game) { g.closing(q.hits, 5) }
+func (q *years) Update(g *Game) {
+	if b := q.hits.at(g.In.MX, g.In.MY); g.hit(BAlt) || g.In.Click && b == 1 {
+		q.meet = !q.meet
+		g.Snd.Play("giay")
+		return
+	}
+	if !q.meet {
+		most := max(0, g.S.Year()-1-q.rows(g))
+		switch {
+		case g.rep(BUp):
+			q.top = max(0, q.top-1)
+		case g.rep(BDown):
+			q.top = min(most, q.top+1)
+		}
+	}
+	g.closing(q.hits, 5)
+}
 
 func (q *years) Draw(g *Game) {
 	p, s := &g.P, g.S
@@ -440,23 +461,38 @@ func (q *years) Draw(g *Game) {
 			p.T("Làng chẳng còn chê được chỗ nào.", 60, y+18, green)
 		}
 	}
-	const all = 3 * 4 * sim.DaysInSeason
-	left, head := all-1-s.Day, "Còn %d ngày nữa"
+	other := "Họp làng"
+	if q.meet {
+		q.meeting(g)
+		other = "Sổ làng"
+	} else {
+		q.book(g)
+	}
+	w := p.Key(424, 329, g.keyName(BAlt))
+	p.T(other, 429+w, 330, sub)
+	q.hits.add(420, 326, w+14+g.A.F.Width(other), 16, 1)
+}
+
+// meeting is when the village sits down next, and the ways it can turn out.
+func (q *years) meeting(g *Game) {
+	p, s := &g.P, g.S
+	const all = 3 * sim.YearDays
+	left := all - 1 - s.Day
 	if s.Count["hop_lang"] > 0 || left < 0 {
-		left, head = 4*sim.DaysInSeason-1-s.Day%(4*sim.DaysInSeason), "Còn %d ngày nữa"
+		left = sim.YearDays - 1 - s.Day%sim.YearDays
 	}
 	p.BigLeaf(518, 28, "Họp làng")
-	p.TC(fmt.Sprintf(head, left), 518, 66, ink)
-	if s.Day < 4*sim.DaysInSeason {
-		p.TC("Tối cuối đông năm thứ ba.", 518, 82, sub)
-		p.TC("Còn sớm. Cứ làm ruộng đi đã.", 518, 95, sub)
+	p.TC(fmt.Sprintf("Còn %d ngày nữa", left), 518, 62, ink)
+	if s.Day < sim.YearDays {
+		p.TC("Tối cuối đông năm thứ ba.", 518, 76, sub)
+		p.TC("Còn sớm. Cứ làm ruộng đi đã.", 518, 88, sub)
 	} else {
-		p.TC("Họp ngay hôm nay thì làng nói:", 518, 82, sub)
-		p.TC(s.Verdict().Name, 518, 95, red)
+		p.TC("Họp ngay hôm nay thì làng nói:", 518, 76, sub)
+		p.TC(s.Verdict().Name, 518, 88, red)
 	}
-	p.Fill(424, 111, 188, 1, line)
+	p.Fill(424, 102, 188, 1, line)
 	for i, e := range g.DB.Ends {
-		y, seen := 117+i*25, s.Count["ket:"+e.ID] > 0
+		y, seen := 105+i*24, s.Count["ket:"+e.ID] > 0
 		if ic := g.A.S(e.Icon); seen {
 			p.Fit(ic, 422, y, 22)
 		} else {
@@ -464,6 +500,101 @@ func (q *years) Draw(g *Game) {
 			p.DrawTint(ic, 424+(18-ic.W)/2, y+2+(18-ic.H)/2, gfx.RGB(0xd2bd92), 255)
 		}
 		p.T(e.Name, 450, y+2, map[bool]gfx.Color{true: green, false: ink}[seen])
-		p.T(e.When, 450, y+13, sub)
+		p.T(e.When, 450, y+12, sub)
+	}
+}
+
+// knownBy is the day of a year by which the village has made up its mind what sort of year it is.
+const knownBy = 24
+
+// now lists what is to be said about this year: a heading and a few words for each.
+func (q *years) now(g *Game) (l [][2]string) {
+	s := g.S
+	y, day := s.Vintage(), s.Day%sim.YearDays
+	switch {
+	case y == nil:
+		return [][2]string{{"Năm đầu tiên", "Chưa ai biết năm nay là năm gì. Cứ làm tới đâu hay tới đó."}}
+	case day < 2:
+		return [][2]string{{"Năm vừa sang", "Mùng ba các cụ mới ngồi đoán. Chờ thêm chút nữa."}}
+	case day < knownBy:
+		for i, id := range y.Said {
+			if t := g.DB.Trait[id]; t != nil {
+				l = append(l, [2]string{data.Upper(g.DB.People[sim.Elders[i]].Name) + " đoán", "Năm " + t.Name + "."})
+			}
+		}
+		return append(l, [2]string{"", "Đúng hay trật thì vài tuần nữa biết."})
+	}
+	for _, id := range y.Is {
+		if t := g.DB.Trait[id]; t != nil {
+			l = append(l, [2]string{"Năm " + t.Name, t.Sign})
+		}
+	}
+	return l
+}
+
+// rows is how many of the older years find room under it.
+func (q *years) rows(g *Game) int { return max(1, (318-q.under(g))/13) }
+
+// under is the height at which the list of older years begins.
+func (q *years) under(g *Game) int {
+	y := 82
+	for _, o := range q.now(g) {
+		y += 13*b2i(o[0] != "") + 11*len(g.A.F.Wrap(o[1], 190)) + 3
+	}
+	if len(g.S.Laws) > 0 {
+		y += 14 + 12*len(g.S.Laws) + 3
+	}
+	return y + 17
+}
+
+// book is what Mrs. Hòa has written down.
+func (q *years) book(g *Game) {
+	p, s := &g.P, g.S
+	p.BigLeaf(518, 28, "Sổ làng")
+	p.TC(fmt.Sprintf("Năm thứ %d", s.Year()), 518, 62, red)
+	y := 78
+	for _, o := range q.now(g) {
+		if o[0] != "" {
+			p.T(o[0], 424, y, ink)
+			y += 13
+		}
+		for _, l := range g.A.F.Wrap(o[1], 190) {
+			p.T(l, 424, y, sub)
+			y += 11
+		}
+		y += 3
+	}
+	if len(s.Laws) > 0 {
+		p.T("Lệ làng", 424, y, green)
+		y += 14
+		for _, l := range s.Laws {
+			w := p.T("- ", 424, y, ink)
+			p.T(g.DB.Custom[l.ID].Name, 424+w, y, ink)
+			y += 12
+		}
+		y += 3
+	}
+	if s.Year() < 2 {
+		return
+	}
+	p.Fill(424, y+2, 188, 1, line)
+	y += 8
+	n := q.rows(g)
+	q.top = min(q.top, max(0, s.Year()-1-n))
+	for i := range n { // the last one first
+		k := s.Year() - 1 - q.top - i
+		if k < 1 {
+			break
+		}
+		name := g.yearName(k)
+		if name == "" {
+			name = "chưa có tên"
+		}
+		p.TR(fmt.Sprint(k), 434, y, sub)
+		p.T(strings.TrimPrefix(name, "Năm "), 440, y, ink)
+		y += 13
+	}
+	if s.Year()-1 > n {
+		p.T(map[bool]string{true: "▲", false: ""}[q.top > 0]+map[bool]string{true: "▼", false: ""}[q.top < s.Year()-1-n], 600, 330, sub)
 	}
 }

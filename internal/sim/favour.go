@@ -38,7 +38,7 @@ func (s *State) pin(r *rand.Rand) {
 	if s.Day < 6 {
 		return
 	}
-	for n := 1 + r.IntN(2); n > 0 && len(s.Board) < Pinned; n-- {
+	for n := 1 + r.IntN(2); n > 0 && len(s.Board) < Pinned+s.Sum("+viec"); n-- {
 		var l []*data.Favour
 		for _, f := range s.db.FavourL {
 			if s.asks(f) {
@@ -110,6 +110,9 @@ func (s *State) Owed(id string) (*Asked, *data.Favour) {
 	return nil, nil
 }
 
+// PayFor is what a favour is worth to them this year.
+func (s *State) PayFor(f *data.Favour) int { return f.Pay * s.Pct("viec") / 100 }
+
 // Settle finishes it: money, warmth, sometimes a present. It returns what did not fit in the bag.
 func (s *State) Settle(a *Asked, f *data.Favour) (left int) {
 	if f.To != "" {
@@ -118,8 +121,8 @@ func (s *State) Settle(a *Asked, f *data.Favour) (left int) {
 	} else {
 		s.Take(f.Item, f.N)
 	}
-	s.Money += f.Pay
-	s.Earned += f.Pay
+	s.Money += s.PayFor(f)
+	s.Earned += s.PayFor(f)
 	s.Warm(f.Who, 60)
 	s.Count["giup"]++
 	s.Taken = slices.DeleteFunc(s.Taken, func(b *Asked) bool { return b == a })

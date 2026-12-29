@@ -147,6 +147,9 @@ func (d *DB) feasts() error {
 	if err := d.readFeasts("hoi_them.txt", &d.Specials); err != nil {
 		return err
 	}
+	if err := d.years(); err != nil {
+		return err
+	}
 	return d.fairs()
 }
 

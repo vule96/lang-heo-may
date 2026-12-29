@@ -290,7 +290,7 @@ func (p *play) walk(g *Game, m *world.Map) {
 		case 'v', 'f':
 			snd = "chan_go"
 		}
-		if g.S.Season() == 3 && m.Outdoor && snd == "chan_co" {
+		if g.S.Look() == 3 && m.Outdoor && snd == "chan_co" {
 			snd = "chan_tuyet"
 		}
 		g.Snd.Play(snd)
@@ -462,6 +462,9 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		return hint{key: BOk, text: p.verb(g, st), x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }}
 	}
 	if pl := g.S.Plot(m.ID); pl != nil {
+		if t := pl.At(tx, ty); t != nil && t.Bug {
+			return hint{key: BOk, text: "Bắt sâu", x: float64(tx*16 + 8), y: float64(ty*16 - 8), do: func() { p.pests(g, t, tx, ty) }}
+		}
 		if t := pl.At(tx, ty); t != nil && t.Ripe && !t.Dead && !(g.DB.Crops[t.Crop] != nil && g.DB.Crops[t.Crop].Grass) {
 			n := "Hái"
 			if c := g.DB.Crops[t.Crop]; c != nil && c.Again == 0 {
@@ -535,6 +538,19 @@ func (p *play) pick(g *Game, tx, ty int) {
 	g.Note(fmt.Sprintf("+%d %s", st.N, name), g.A.Item(i))
 }
 
+// pests takes the caterpillars off a plant.
+func (p *play) pests(g *Game, t *sim.Tile, tx, ty int) {
+	grain := g.S.Grain
+	if !g.S.PickPests(t) {
+		return
+	}
+	g.Snd.Play("hai")
+	p.burst(float64(tx*16+8), float64(ty*16+6), 7, gfx.RGB(0xa0e45c), gfx.RGB(0x3c8c40))
+	if g.S.Count["bat_sau"]%12 == 1 {
+		g.Note(map[bool]string{true: "Bắt sâu, để dành cho gà.", false: "Bắt được mấy con sâu."}[g.S.Grain > grain], g.A.S("c/sau0"))
+	}
+}
+
 func (p *play) fillCan(g *Game) {
 	g.S.Water = g.S.CanSize()
 	g.Snd.Play("muc_nuoc")
@@ -572,6 +588,9 @@ func (p *play) use(g *Game) {
 	case "dung_cu":
 		if i.ID == "can_cau" {
 			p.cast(g, g.W.Maps[g.W.Me.Map])
+			return
+		}
+		if i.ID == "riu" && g.S.LogAt(g.W.Me.Map, tx, ty) != nil && g.forbidden("chat", func() { p.use(g) }) {
 			return
 		}
 		p.tool, p.aim, p.level = i.ID, [2]int{tx, ty}, 0

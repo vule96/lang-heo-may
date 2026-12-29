@@ -144,7 +144,7 @@ func (s *State) plan(f *data.Feast, day int) {
 			q.Mishap = s.db.Mishaps[i].ID
 			s.Count["hong"], s.Count["hong:"+q.Mishap] = day+1, day+1
 		}
-	case k >= goesBad && k < goesBad+hasGuest:
+	case k >= goesBad && k < goesBad+hasGuest*s.Pct("khach_hoi")/100:
 		w = make([]int, len(s.db.Visitors))
 		for i, v := range s.db.Visitors {
 			if last := s.Count["khach:"+v.ID]; slices.Contains(v.Feasts, f.ID) && s.Fits(v.When...) && (last == 0 || day-last > 50) {
@@ -217,7 +217,7 @@ func (s *State) echo(f *data.Feast, q *Fair) *data.Line {
 
 // occasion calls a feast that is in no calendar: the village has finished something, or come through something.
 func (s *State) occasion() {
-	if s.Day-s.Count["hoi_them"] < apart && s.Count["hoi_them"] > 0 {
+	if s.Day-s.Count["hoi_them"] < apart*100/max(1, s.Pct("hoi_them")) && s.Count["hoi_them"] > 0 {
 		return
 	}
 	day := s.Day + notice

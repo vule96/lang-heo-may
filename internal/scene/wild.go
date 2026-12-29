@@ -52,7 +52,7 @@ func (g *Game) spawnBugs(m *world.Map) {
 	var trunks [][2]float64
 	for _, t := range m.Things {
 		if strings.HasPrefix(t.Name, "cay_") && t.Name != "cay_canh" {
-			q := g.A.In(t.Name, s.Season())
+			q := g.A.In(t.Name, s.Look())
 			trunks = append(trunks, [2]float64{float64(t.X + q.W/2), float64(t.Y + q.H)})
 		}
 	}
@@ -61,7 +61,11 @@ func (g *Game) spawnBugs(m *world.Map) {
 		return m.Reached(tx, ty) || m.Reached(tx, ty+1) || m.Reached(tx-1, ty) || m.Reached(tx+1, ty) || m.Reached(tx, ty-1)
 	}
 	r := rand.New(rand.NewPCG(s.Seed+uint64(s.Day), uint64(s.Clock()/60*131+len(m.ID)*7+int(m.ID[0]))))
-	for i := 0; i < m.W*m.H/140; i++ {
+	many := m.W * m.H / 140 * s.Pct("con_trung") / 100
+	if s.Mist() { // they sit still until it has cleared
+		many /= 4
+	}
+	for i := 0; i < many; i++ {
 		k := r.IntN(sum)
 		var b *data.Bug
 		for _, b = range kinds {

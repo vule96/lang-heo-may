@@ -80,6 +80,10 @@ func main() {
 	if os.Args[1] == "dai" { // dai out.png 30 6 scene: a picture every thirty frames, six to a line
 		every, _ := strconv.Atoi(os.Args[3])
 		cols, _ := strconv.Atoi(os.Args[4])
+		for _, a := range os.Args[6:] { // nam=han+hoa_thuan le=den_ngo: the farm on which it plays
+			k, v, _ := strings.Cut(a, "=")
+			home[k] = v
+		}
 		save(os.Args[2], grid(stage(db, art, os.Args[5], 1, every), cols))
 		return
 	}
@@ -290,8 +294,19 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 
 // household gives the farm a wife (vo=man), children by their age in days (con=130+30), what the village has built
 // (lang=cau+dinh), hired little folk (thue=thoc:tuoi), a full board (bang=1), a wedding today (hoi=man) and boats at the
-// landing (thuyen=xeo_dua:nham:cu_lao+pho_den, do=treo_gi: the riddle or the chest).
+// landing (thuyen=xeo_dua:nham:cu_lao+pho_den, do=treo_gi: the riddle or the chest). nam=han+duoc_hoa+hay_hat: the temper of the
+// year, le=: customs in force, rao=1: it rained in the night.
 func household(db *data.DB, s *sim.State, m map[string]string) {
+	if is := strings.FieldsFunc(m["nam"], func(r rune) bool { return r == '+' }); len(is) > 0 {
+		s.SetYear(is...)
+	}
+	for _, id := range strings.FieldsFunc(m["le"], func(r rune) bool { return r == '+' }) { // customs in force
+		s.Laws = append(s.Laws, &sim.Law{ID: id, By: "ong_thuan", Since: s.Year()})
+		s.Count["co_le:"+id] = s.Year()
+	}
+	if m["rao"] != "" { // it rained in the night
+		s.Count["uot"] = s.Day
+	}
 	if w := m["vo"]; w != "" {
 		s.Wife = &sim.Wife{ID: w, Day: max(0, s.Day-60), Mood: num(m, "long", 85), Due: num(m, "bau", 0)}
 		s.Rel(w).Met, s.Rel(w).Pts = true, 1000
@@ -339,6 +354,9 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 
 // stage plays a scene and photographs it at its first, middle and last words; bao_quat#3 = with the third answer, and six
 // pictures of it.
+// home is what else is true of the farm on which stage plays a scene (household).
+var home = map[string]string{}
+
 func stage(db *data.DB, art *scene.Art, name string, small, strip int) []*gfx.Image {
 	id, re := "man", "phi"
 	day, at, answer, count := 40, 1000, 0, 3
@@ -358,7 +376,8 @@ func stage(db *data.DB, art *scene.Art, name string, small, strip int) []*gfx.Im
 			id, re = t.Who, t.Suitor
 		}
 	}
-	if a := strings.Split(name, ":"); len(a) == 3 {
+	council := strings.HasPrefix(name, "assembly") // the meeting begins with a verdict, not only with a scene
+	if a := strings.Split(name, ":"); len(a) == 3 && !council {
 		name, id, re = a[0], a[1], a[2]
 	}
 	feast := ""
@@ -403,9 +422,14 @@ func stage(db *data.DB, art *scene.Art, name string, small, strip int) []*gfx.Im
 		}
 		s.Do("lac")
 	}
+	household(db, s, home)
 	g.Farm(s)
 	g.W.Place(s.House(), "tivi")
-	g.Peek("cut:" + name + ":" + id + ":" + re)
+	if council {
+		g.Peek(name)
+	} else {
+		g.Peek("cut:" + name + ":" + id + ":" + re)
+	}
 	if strip > 0 { // every so many frames, read at leisure
 		var l []*gfx.Image
 		for n, read := 0, 0; n < 20000 && g.Look().Screen != "play"; n++ {

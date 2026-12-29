@@ -146,7 +146,7 @@ func (g *Game) picture(n string) gfx.Sprite {
 	if strings.Contains(n, "/") {
 		return g.A.S(n)
 	}
-	s := g.A.In(n, g.S.Season())
+	s := g.A.In(n, g.S.Look())
 	if s.W == 0 && moving[n] > 0 {
 		s = g.A.In(n+"0", 0)
 	}
@@ -188,6 +188,9 @@ func dateOf(day int) string {
 func (c *cut) ask(g *Game, rest string) {
 	c.block = true
 	o, costs := choices(rest)
+	for i := range o {
+		o[i] = c.fill(g, o[i])
+	}
 	who, text := g.lastWho, "…"
 	if c.last != "" {
 		text = c.fill(g, c.last)

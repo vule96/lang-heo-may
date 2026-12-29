@@ -33,7 +33,7 @@ var bridge = Box{905, 556, 152, 50}
 // raiseTown puts up what the village and the carpenters have built outside the farm.
 func (w *World) raiseTown() {
 	s := w.S
-	for _, id := range []string{"lang_giua", "nui", "ben_thuyen", "doi_che", "xom_nghe", "xom_tren"} {
+	for _, id := range []string{"lang_giua", "nui", "ben_thuyen", "doi_che", "xom_nghe", "xom_tren", "rung", "bai_dau", "dao_dua"} {
 		m := w.Maps[id]
 		m.Stalls, m.Decks, m.Doors, m.Clear = nil, nil, m.Doors[:len(m.Map.Doors)], nil
 	}
@@ -260,6 +260,7 @@ func (w *World) Refresh() {
 	clear(w.routes)
 	w.raise()
 	w.raiseTown()
+	w.customs()
 	w.gather()
 	w.muster()
 }

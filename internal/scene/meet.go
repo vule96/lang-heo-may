@@ -24,6 +24,7 @@ func (g *Game) assembly(name string, then func()) {
 	if s.Wife != nil {
 		vars["em"] = s.Wife.ID
 	}
+	g.agenda(vars)
 	g.CutWith(name, vars, func() { g.Push(&finale{end: e, then: then}) })
 }
 
@@ -50,7 +51,9 @@ func (g *Game) advice() map[string]string {
 	if g.S.Year() == 2 {
 		left = "Còn một năm nữa thôi. Mà một năm cũng dài lắm."
 	}
-	return map[string]string{"khen": l[len(l)-1].Praise, "khuyen1": l[0].Advice, "khuyen2": l[1].Advice, "con_lai": left}
+	m := map[string]string{"khen": l[len(l)-1].Praise, "khuyen1": l[0].Advice, "khuyen2": l[1].Advice, "con_lai": left}
+	g.agenda(m)
+	return m
 }
 
 // gauge is a bar for a mark of a hundred.

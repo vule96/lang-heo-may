@@ -60,6 +60,9 @@ func (p *play) cast(g *Game, m *world.Map) {
 		g.Refuse()
 		return
 	}
+	if g.forbidden("cau", func() { p.cast(g, m) }) {
+		return
+	}
 	if !g.S.Spend(3) {
 		g.Note("Tay chân rã rời, không nhấc nổi nữa.", gfx.Sprite{})
 		return
@@ -112,7 +115,7 @@ func (p *play) fish(g *Game, m *world.Map) {
 		if !ok {
 			r.catch = g.S.Bite(r.place, r.far)
 		}
-		r.wait = 90 + int(hash(g.T*3)*260) - tier*18
+		r.wait = (90 + int(hash(g.T*3)*260) - tier*18) * g.S.Pct("can") / 100
 		r.nibble = int(hash(g.T*7) * 3)
 		next(waiting)
 	case waiting:

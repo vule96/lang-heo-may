@@ -542,6 +542,9 @@ func (s *State) tend() {
 				continue
 			}
 		}
+		if n := s.Pct("dan"); b.Petted && n != 100 {
+			b.Warm((n - 100) / 10)
+		}
 		if b.Alone++; b.Petted {
 			b.Alone = 0
 		}

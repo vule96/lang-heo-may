@@ -68,6 +68,7 @@ type Tile struct {
 	Ripe bool   `json:"r,omitempty"`
 	Dead bool   `json:"d,omitempty"`
 	Hits uint8  `json:"h,omitempty"`
+	Bug  bool   `json:"b,omitempty"` // caterpillars sit on it
 }
 
 // At is a tile of the farm's field.
@@ -263,7 +264,7 @@ func (s *State) pour(t *Tile) Work {
 // Sow scatters a bag over the three by three tiles around the middle one. It returns how many took.
 func (s *State) Sow(p *Plot, crop string, x, y int) (n int, why string) {
 	c := s.db.Crops[crop]
-	if !p.Glass && !c.Grows(s.Season()) {
+	if !p.Glass && !s.Grows(c) {
 		return 0, "Mùa này gieo " + lowerFirst(c.Name) + " không lên được."
 	}
 	for j := -1; j <= 1; j++ {
@@ -357,6 +358,9 @@ func (s *State) quality(t *Tile) int {
 	if s.boon("cay") {
 		p += 14
 	}
+	if p += s.Sum("+ngot"); s.Sum("+ngot_qua") != 0 && (t.K == Sapling || s.db.Sort(t.Crop) == "qua") {
+		p += s.Sum("+ngot_qua")
+	}
 	if t.Age > 0 {
 		p += 25 * min(t.Care, t.Age) / t.Age
 	}
@@ -400,6 +404,12 @@ func (t *Tile) Grown() bool { return t.K == Sapling && t.Age >= fruitDays }
 // grow is the night: watered plants get a day older, dry ones wait, weeds come back.
 func (s *State) grow() {
 	r := s.Rand()
+	luck := rand.New(rand.NewPCG(s.Seed+61, uint64(s.Day))) // the year's own: an ordinary one must not change by it
+	pace := map[string]int{"": s.Pct("lon") * s.Pct("lon_co") / 100}
+	for _, g := range []string{"cu", "hat", "qua", "hoa"} {
+		pace[g] = s.Pct("lon") * s.Pct("lon_"+g) / 100
+	}
+	frost, weeds := s.Frost(), 260*100/max(1, s.Pct("co"))
 	for _, p := range []*Plot{s.Plot("nong_trai"), s.Plot("nha_kinh")} {
 		if p == nil {
 			continue
@@ -409,6 +419,9 @@ func (s *State) grow() {
 			switch {
 			case t.K == Sapling:
 				t.Age++
+				if n := pace["qua"]; n > 100 && t.Age > fruitDays && !p.Glass && luck.IntN(100) < n-100 {
+					t.Age++
+				}
 				t.Ripe = t.Age >= fruitDays && (p.Glass || s.db.Fruits[t.Crop].Season == s.Season()) && (t.Ripe || t.Age%fruitRest == 0)
 			case t.Crop != "" && !t.Dead:
 				c := s.db.Crops[t.Crop]
@@ -416,14 +429,26 @@ func (s *State) grow() {
 					break // the season comes in through the broken panes: it waits for new glass
 				}
 				if t.Wet || c.Grass {
-					t.Age++
+					n := pace[s.db.Sort(t.Crop)]
+					if p.Glass {
+						n = 100
+					} else if frost && !c.Grows(3) {
+						n = n * 2 / 3
+					}
+					switch k := luck.IntN(100); {
+					case n > 100 && k < n-100:
+						t.Age += 2
+					case n < 100 && k >= n:
+					default:
+						t.Age++
+					}
 					if t.Wet {
 						t.Care++
 					}
 				}
 				t.Ripe = t.Age >= c.Days
 			case p.Glass:
-			case t.K == Bare && s.Season() != 3 && r.IntN(260) == 0:
+			case t.K == Bare && s.Season() != 3 && r.IntN(weeds) == 0:
 				t.K = Weed
 			case t.K == Bare && r.IntN(2200) == 0:
 				t.K = Stone
@@ -439,7 +464,7 @@ func (s *State) grow() {
 func (s *State) newSeason() {
 	for i := range s.Tiles {
 		t := &s.Tiles[i]
-		if c := s.db.Crops[t.Crop]; c != nil && !c.Grows(s.Season()) {
+		if c := s.db.Crops[t.Crop]; c != nil && !s.Grows(c) {
 			if c.Grass {
 				t.Ripe, t.Age = false, 0
 			} else if !t.Dead {

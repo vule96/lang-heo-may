@@ -299,21 +299,28 @@ type DB struct {
 	Nom      []*Person // of the village over the fields
 	Swaps    []string  // what people offer when nobody has money
 	Lands    []*Land   // where the traders come from
-	Answers  []*Answer
-	Poles    []*Lesson // what hangs over the boat from Xẻo Dừa
-	Chests   []*Chest
-	Hearsay  []*Hearsay
-	Tongue   Tongue
-	Visitors []*Visitor
-	Mishaps  []*Mishap
-	Echoes   []Echo
-	Riddles  []Riddle
-	OmenL    []*Omen
-	Omen     map[string]*Omen
-	Caches   []Cache
-	Sides    []*Side
-	Ends     []*End
-	Leaves   []*Leaf
+
+	Trait     map[string]*Trait // what years are made of (year.go)
+	TraitL    []*Trait
+	YearNames map[string]string // sky.people -> name
+	Custom    map[string]*Custom
+	CustomL   []*Custom
+	Sets      map[string][]string // of people, of crops
+	Answers   []*Answer
+	Poles     []*Lesson // what hangs over the boat from Xẻo Dừa
+	Chests    []*Chest
+	Hearsay   []*Hearsay
+	Tongue    Tongue
+	Visitors  []*Visitor
+	Mishaps   []*Mishap
+	Echoes    []Echo
+	Riddles   []Riddle
+	OmenL     []*Omen
+	Omen      map[string]*Omen
+	Caches    []Cache
+	Sides     []*Side
+	Ends      []*End
+	Leaves    []*Leaf
 
 	Pics map[string][4]int // where every picture lies in the atlas: x, y, width, height
 	Sill map[string]int    // how far from its left edge the door of a building is
@@ -569,6 +576,7 @@ func (d *DB) check() error {
 	d.checkFairs(add)
 	d.checkBazaar(add)
 	d.checkVoyages(add)
+	d.checkYears(add)
 	d.checkOmens(add)
 	d.checkMeet(add)
 	for id, m := range d.Maps {

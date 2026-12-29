@@ -464,6 +464,9 @@ func (w *World) today(p *data.Person) []data.Stop {
 	if wife && w.S.Wife.Due > 0 && w.S.Wife.Due-w.S.Day < 20 { // near her time she stays at home
 		now["mua"] = true
 	}
+	if w.S.Weekday() == 2 && w.S.Law("cho_hai") != nil { // it is the day of the second market
+		now["t7"] = true
+	}
 	fits := func(when []string) (n int, ok bool) {
 		days := 0
 		for _, c := range when {
@@ -513,7 +516,7 @@ func (w *World) today(p *data.Person) []data.Stop {
 		}
 		best = lay(best, l, p.Home)
 	}
-	out := slices.Clone(best)
+	out := slices.Clone(curfew(w.S, best))
 	for i := range out {
 		out[i].Map = w.Real(out[i].Map)
 	}
@@ -581,6 +584,7 @@ func (w *World) Morning() {
 	clear(w.routes) // houses and bridges come and go
 	w.raise()
 	w.raiseTown()
+	w.customs()
 	w.gather()
 	w.Fit()
 	w.children()

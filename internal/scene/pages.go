@@ -9,7 +9,7 @@ import (
 )
 
 // The pages of the book, turned with the same buttons as everything else.
-var bookPages = [6]string{"Người làng", "Vật nuôi", "Gia đình", "Việc nhận", "Sưu tầm", "Ba năm"}
+var bookPages = [6]string{"Người làng", "Vật nuôi", "Gia đình", "Việc nhận", "Sưu tầm", "Sổ làng"}
 
 // bookTabs draws the tabs of the book and makes the others clickable.
 func (g *Game) bookTabs(h *hits, on int) {
