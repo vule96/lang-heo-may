@@ -101,6 +101,7 @@ func (h *hand) read(w *window) scene.Input {
 	}
 	if ebiten.IsMouseButtonPressed(ebiten.MouseButtonLeft) {
 		in.Held |= scene.BOk
+		in.Moved = true
 		h.held++
 	} else {
 		h.held = 0
