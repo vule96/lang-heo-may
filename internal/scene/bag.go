@@ -201,6 +201,9 @@ func (b *bag) one(g *Game) {
 	}
 	if g.itemOf(*st).Eat() {
 		g.eat(b.cur)
+		if st.N == 0 && b.hold == b.cur { // the last one went down while it was lifted off its place: nothing is left to put down
+			b.hold = -1
+		}
 	}
 }
 
