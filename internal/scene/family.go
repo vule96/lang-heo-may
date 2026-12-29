@@ -110,6 +110,9 @@ func (g *Game) daybreak(l []string) {
 		o := g.DB.Omen[arg]
 		s.Begin(o)
 		g.Fade(func() { g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }); next() }) })
+	case "khoe_ra":
+		g.Snd.Play("dong_y")
+		g.Tell(fmt.Sprintf("Sáng nay nhấc cái cuốc thấy nhẹ tay hẳn. Làm ruộng quen việc, người khỏe ra: thể lực tối đa giờ là %d.", s.StamMax), next)
 	case "la_kho": // what the late customers have paid with
 		g.Snd.Play("giay")
 		g.Tell(g.pickText("*la_kho"), func() {

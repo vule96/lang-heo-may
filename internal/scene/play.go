@@ -25,6 +25,7 @@ type play struct {
 	liftT int
 	way   []world.Pt // where a mouse click sends the feet
 	after func()
+	trip  errand // the place on the painted map he is running to
 	drops []drop
 	hits  hits
 	eatT  int // a second press is needed to eat raw things
@@ -53,6 +54,7 @@ type hint struct {
 	x, y float64
 	do   func()
 	who  *world.Animal // when it is about one
+	idle bool          // it can wait: a person close by comes first
 }
 
 const swing = 22 // frames of one tool stroke
@@ -90,10 +92,12 @@ func (p *play) Update(g *Game) {
 	}
 	if p.at != m.ID {
 		if p.at = m.ID; g.story() {
+			p.trip = errand{}
 			return
 		}
 	}
 	if p.rod == nil && p.hold == 0 && p.act == 0 && p.disc == nil && (g.festive() || g.hitch() || g.midnight() || g.marketday() || g.carrying() || g.rumour()) { // not while he fights a fish
+		p.trip = errand{}
 		return
 	}
 	g.merry()
@@ -132,10 +136,15 @@ func (p *play) Update(g *Game) {
 		}
 		return
 	}
+	if p.trip.place != "" && g.hit(BBack) { // enough running
+		p.trip, p.way, p.after = errand{}, nil, nil
+		return
+	}
 	p.menus(g)
 	if g.Top() != Scene(p) || g.Busy() {
 		return
 	}
+	p.travel(g, m)
 	p.walk(g, m)
 	if g.Busy() {
 		return
@@ -144,10 +153,11 @@ func (p *play) Update(g *Game) {
 	switch {
 	case g.In.Click:
 		p.click(g, m)
-	case g.In.Drag && g.T%9 == 0 && p.after == nil: // a held button leads the way
+	case g.In.Drag && g.T%9 == 0 && p.after == nil && p.trip.place == "": // a held button leads the way
 		k := float64(g.Scale) / float64(g.ViewZ)
 		p.way = g.W.Way(g.cam[0]+float64(g.In.MX)*k, g.cam[1]+float64(g.In.MY)*k)
 	case g.hit(BOk):
+		p.trip = errand{}
 		if p.hint.do != nil {
 			p.way = nil
 			p.hint.do()
@@ -155,7 +165,7 @@ func (p *play) Update(g *Game) {
 			p.use(g)
 		}
 	case g.hit(BAlt):
-		p.way = nil
+		p.trip, p.way = errand{}, nil
 		p.offer(g)
 	}
 }
@@ -211,10 +221,10 @@ func (p *play) walk(g *Game, m *world.Map) {
 		dy++
 	}
 	sp, ride, plough := 1.45, g.W.Ride != nil, g.W.Team != nil && g.W.Plough
-	if p.fast = g.Set.Dash != g.down(BRun); p.fast {
+	if p.fast = g.Set.Dash != g.down(BRun) || p.trip.place != ""; p.fast {
 		sp = 2.35
 	}
-	if b.Go && g.S.Count["biet_chay"] == 0 { // told once, on the first long way he goes at a walk
+	if b.Go && p.trip.place == "" && g.S.Count["biet_chay"] == 0 { // told once, on the first long way he goes at a walk
 		if p.trek++; p.fast {
 			g.S.Count["biet_chay"] = 1
 		} else if p.trek > 360 {
@@ -233,7 +243,7 @@ func (p *play) walk(g *Game, m *world.Map) {
 	}
 	p.still++
 	if dx != 0 || dy != 0 {
-		p.way, p.after = nil, nil
+		p.trip, p.way, p.after = errand{}, nil, nil
 	} else if len(p.way) > 0 {
 		q := p.way[0]
 		dx, dy = q.X-b.X, q.Y-b.Y
@@ -312,7 +322,7 @@ func (p *play) door(g *Game, d *world.Door) {
 	inside := !g.W.Maps[g.W.Me.Map].Outdoor
 	if why := g.locked(to); why != "" && (!d.Edge || inside) && g.S.Story(to) == nil { // when a story waits, she has left the door open
 		g.W.Me.Y += map[bool]float64{true: -9, false: 9}[inside] // far enough that the way back does not begin on the doorstep
-		p.way = nil
+		p.trip, p.way = errand{}, nil
 		if to == "nha_ti_hon" && g.knock(p) {
 			return
 		}
@@ -386,8 +396,23 @@ func (g *Game) front() (x, y float64, tx, ty int) {
 	return x, y, int(x) >> 4, int(y) >> 4
 }
 
-// look finds what the main button would do right now.
+// look finds what the main button would do right now. Work that waits ahead comes first; without any, somebody close by is spoken to even when he does not quite face them.
 func (p *play) look(g *Game, m *world.Map) hint {
+	h := p.ahead(g, m)
+	if h.do != nil && !h.idle || g.W.Ride != nil || g.W.Team != nil && g.W.Plough {
+		return h
+	}
+	if a := g.W.Near(32); a != nil {
+		h = hint{key: BOk, text: "Nói chuyện", x: a.X, y: a.Y - 46, do: func() { g.W.Me.Dir = toward(a.X-g.W.Me.X, a.Y-g.W.Me.Y); g.meet(a) }}
+		if m.Outdoor && g.S.Wet() {
+			h.y -= 8 // over the umbrella
+		}
+	}
+	return h
+}
+
+// ahead finds what there is to do straight before him.
+func (p *play) ahead(g *Game, m *world.Map) hint {
 	x, y, tx, ty := g.front()
 	if a := g.W.Someone(17); a != nil {
 		h := hint{key: BOk, text: "Nói chuyện", x: a.X, y: a.Y - 46, do: func() { g.meet(a) }}
@@ -418,6 +443,7 @@ func (p *play) look(g *Game, m *world.Map) hint {
 		}
 		if card.do == nil {
 			card = h
+			card.idle = true
 		}
 	}
 	for _, sp := range spots[m.ID] {
@@ -477,7 +503,7 @@ func (p *play) look(g *Game, m *world.Map) hint {
 				return hint{key: BOk, text: "Lấy " + data.Lower(g.itemOf(g.S.Bag[i]).Name), x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.slot, p.leafT = i, 90; g.Snd.Play("chon") }}
 			}
 			if v := p.verb(g, st); v != "" && !g.idle(t, st.ID) {
-				return hint{key: BOk, text: v, x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }}
+				return hint{key: BOk, text: v, x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }, idle: st.ID == "cuoc"}
 			}
 		}
 	}
@@ -929,20 +955,11 @@ func (p *play) click(g *Game, m *world.Map) {
 	x, y := g.cam[0]+float64(g.In.MX)*k, g.cam[1]+float64(g.In.MY)*k
 	b := &g.W.Me
 	face := func(tx, ty float64) {
-		if dx, dy := tx-b.X, ty-b.Y; math.Abs(dx) > math.Abs(dy) {
-			b.Dir = world.Left
-			if dx > 0 {
-				b.Dir = world.Right
-			}
-		} else {
-			b.Dir = world.Up
-			if dy > 0 {
-				b.Dir = world.Down
-			}
-		}
+		b.Dir = toward(tx-b.X, ty-b.Y)
 	}
+	p.trip = errand{}
 	try := func() { // act on whatever is ahead now
-		if h := p.look(g, m); h.do != nil {
+		if h := p.ahead(g, m); h.do != nil {
 			h.do()
 		}
 	}
@@ -1091,7 +1108,7 @@ func (p *play) click(g *Game, m *world.Map) {
 	}
 	if m.Water(int(x), int(y)) != "" {
 		was := b.Dir
-		if face(x, y); p.hand(g).ID == "can_cau" && p.look(g, m).text == "Quăng câu" { // already on the bank
+		if face(x, y); p.hand(g).ID == "can_cau" && p.ahead(g, m).text == "Quăng câu" { // already on the bank
 			p.way = nil
 			try()
 			return

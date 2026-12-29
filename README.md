@@ -83,6 +83,7 @@ Mẹo nhỏ:
 | Đổi đồ đang cầm | 1–8, Q, R | con lăn, hoặc bấm vào ô | LB, RB |
 | Túi đồ | Tab, I | bấm vào ô đang cầm | Y |
 | Lịch và bản đồ | M | bấm vào đồng hồ | Back |
+| Chạy tới một nơi trên bản đồ | mở bản đồ, Q R chọn, E đi | bấm vào tên nơi đó | LB RB chọn, A đi |
 | Sổ: người làng, vật nuôi, gia đình, việc đã nhận, sưu tầm, sổ làng | J | bấm vào ô tiền | bấm cần trái |
 | Xa gần | Z, + và − | | cần phải |
 | Toàn màn hình | F11, Alt+Enter (Mac: Option+Enter) | | |
@@ -142,7 +143,7 @@ Ra `dist/Lang-Heo-May-Mac.dmg`, bên trong là app chạy cả chip Apple lẫn 
 3. Đẩy lên một tag cùng số:
 
 ```bash
-git tag v1.4.0 && git push origin v1.4.0
+git tag v1.4.1 && git push origin v1.4.1
 ```
 
 Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.

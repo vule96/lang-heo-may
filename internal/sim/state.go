@@ -129,8 +129,8 @@ type Sale struct {
 
 // New starts a farm nobody has touched for years.
 func New(db *data.DB, name, farm string, seed uint64) *State {
-	s := &State{Version: Version, Name: name, Farm: farm, Seed: seed, Min: Morning, Weather: "nang", Money: 500, Stam: 100, StamMax: 100, Bag: make([]Stack, 24), Chest: make([]Stack, 40),
-		Tools: map[string]int{"cuoc": 0, "liem": 0, "riu": 0, "bua": 0, "binh_tuoi": 0}, Rels: map[string]*Rel{}, Count: map[string]int{}, db: db}
+	s := &State{Version: Version, Name: name, Farm: farm, Seed: seed, Min: Morning, Weather: "nang", Money: 500, Stam: Fit, StamMax: Fit, Bag: make([]Stack, 24), Chest: make([]Stack, 40),
+		Tools: map[string]int{"cuoc": 0, "liem": 0, "riu": 0, "bua": 0, "binh_tuoi": 0}, Rels: map[string]*Rel{}, Count: map[string]int{"suc_moi": 1}, db: db}
 	for i, t := range []string{"cuoc", "liem", "riu", "bua", "binh_tuoi"} {
 		s.Bag[i] = Stack{ID: t, N: 1}
 	}
@@ -150,6 +150,10 @@ func (s *State) Attach(db *data.DB) {
 	}
 	if s.Count == nil {
 		s.Count = map[string]int{}
+	}
+	if s.Count["suc_moi"] == 0 { // farms from before 1.4.1 began with a hundred
+		s.Count["suc_moi"] = 1
+		s.Stam, s.StamMax = s.Stam+Fit-100, s.StamMax+Fit-100
 	}
 	if s.Pond == nil {
 		s.Pond = map[string]int{}
@@ -453,6 +457,7 @@ func (s *State) Price(id string, q int) int {
 // Spend uses strength. When none is left the work goes into tiredness instead. False = too worn out to lift a tool.
 func (s *State) Spend(n int) bool {
 	n = s.part("suc", n, s.Pct("suc"))
+	s.Count["suc_ngay"] += n
 	if s.Stam >= n {
 		s.Stam -= n
 		return true
@@ -460,6 +465,21 @@ func (s *State) Spend(n int) bool {
 	s.Tired = min(100, s.Tired+(n-s.Stam)*3)
 	s.Stam = 0
 	return s.Tired < 100
+}
+
+// Fit is the strength of a newcomer. Ten berries add a hundred to it, days of hard work up to Hardy.
+const Fit, Hardy = 150, 50
+
+// harden makes him stronger after every eighth day of real work.
+func (s *State) harden() {
+	if s.Count["suc_ngay"] >= 60 {
+		if s.Count["ngay_lam"]++; s.Count["ngay_lam"]%8 == 0 && s.Count["ngay_lam"]/8*5 <= Hardy {
+			s.StamMax += 5
+			s.Stam += 5
+			s.Morn = append(s.Morn, "khoe_ra")
+		}
+	}
+	delete(s.Count, "suc_ngay")
 }
 
 // Full is the strength that food gives in one day; what is eaten beyond that hardly helps any more.
@@ -482,7 +502,7 @@ func (s *State) Eat(k int) (gain int, ok bool) {
 	}
 	s.Heal(gain, i.Tire)
 	if i.ID == "sao_mai" {
-		s.StamMax = min(200, s.StamMax+10)
+		s.StamMax = min(Fit+100+Hardy, s.StamMax+10)
 		s.Stam = s.StamMax
 	}
 	s.Count["eat"]++
@@ -783,6 +803,7 @@ func (s *State) Sleep(faint bool) {
 	s.pests(rand.New(rand.NewPCG(s.Seed+67, uint64(s.Day))))
 	s.tend()
 	s.Built, s.Morn, s.Eaten = "", nil, 0
+	s.harden()
 	s.evening(faint)
 	s.stood()
 	if s.Day%YearDays == YearDays-1 {

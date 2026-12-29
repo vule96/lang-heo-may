@@ -16,6 +16,7 @@ import (
 type calendar struct {
 	day   int // chosen day of the season, 1..30
 	place string
+	asked bool // he has chosen a place with the keys
 	hits  hits
 	names []string
 }
@@ -35,6 +36,18 @@ func newCalendar(g *Game) *calendar {
 	return c
 }
 
+// under is what the mouse points at. Names on the map stand close together: the nearest one is meant.
+func (c *calendar) under(x, y int) int {
+	i := c.hits.at(x, y)
+	for best, q := 1<<30, 0; q < len(c.hits); q++ {
+		h := c.hits[q]
+		if d := abs(h.x+h.w/2-x) + 2*abs(h.y+h.h/2-y); h.id >= 100 && d < best && x >= h.x && x < h.x+h.w && y >= h.y && y < h.y+h.h {
+			i, best = h.id, d
+		}
+	}
+	return i
+}
+
 func (c *calendar) Covers() bool { return true }
 
 // placeOf ties the names on the painted map to doors or whole maps.
@@ -43,16 +56,23 @@ var placeIcon = map[string]string{"Nông trại": "n_nha", "Xưởng mộc": "n_
 var placeNote = map[string]string{"Nông trại": "Nhà mình", "Đình làng": "Chỗ họp làng, chỗ mở hội", "Bến thuyền": "Biển, thuyền, cá tươi", "Mỏ Thác": "Hầm sau thác nước", "Suối nóng": "Ngâm một tiếng là khỏe", "Hồ Gương": "Mùa đông đóng băng", "Đồi chè": "Nhà Sương và bà Búp", "Rừng": "Nấm, măng, gỗ và nhiều thứ lạ"}
 
 func (c *calendar) Update(g *Game) {
+	if c.asked && g.hit(BOk) && !g.In.Click {
+		c.leave(g)
+		return
+	}
 	if g.hit(BBack|BMap|BOk) && !g.In.Click {
 		g.Snd.Play("dong")
 		g.Pop()
 		return
 	}
 	if g.In.Moved {
-		if i := c.hits.at(g.In.MX, g.In.MY); i > 0 && i <= 30 {
+		if i := c.under(g.In.MX, g.In.MY); i > 0 && i <= 30 {
 			c.day = i
 		} else if i >= 100 {
-			c.place = c.names[i-100]
+			if c.place = c.names[i-100]; g.In.Click {
+				c.leave(g)
+				return
+			}
 		}
 	}
 	d := 0
@@ -68,7 +88,7 @@ func (c *calendar) Update(g *Game) {
 	case g.hit(BNext | BPrev):
 		for i, n := range c.names {
 			if n == c.place {
-				c.place = c.names[(i+1)%len(c.names)]
+				c.place, c.asked = c.names[(i+1)%len(c.names)], true
 				break
 			}
 		}
@@ -202,22 +222,28 @@ func (c *calendar) Draw(g *Game) {
 	p.Draw(q, mx-q.W/2, my-14-q.H/2+hop)
 	p.BigLeaf(452, 4, "Làng "+"Heo May")
 	if ic := placeIcon[c.place]; ic != "" {
-		p.Draw(g.A.S("u/"+ic), 284, 323)
+		p.Draw(g.A.S("u/"+ic), 284, 317)
 	}
 	if sh := g.DB.Shops[placeOf[c.place]]; sh != nil {
-		p.T(sh.Name, 304, 327, ink)
+		p.T(sh.Name, 304, 321, ink)
 		h := func(v int) string { return fmt.Sprintf("%d:%02d", v/100, v%100) }
 		if s.Open(sh) {
-			p.T("Đang mở, đóng lúc "+h(sh.Open[1]), 420, 327, green)
+			p.T("Đang mở, đóng lúc "+h(sh.Open[1]), 420, 321, green)
 		} else {
-			p.T("Đóng cửa, mở "+h(sh.Open[0])+"–"+h(sh.Open[1]), 420, 327, red)
+			p.T("Đóng cửa, mở "+h(sh.Open[0])+"–"+h(sh.Open[1]), 420, 321, red)
 		}
 		if len(sh.Rest) > 0 {
-			p.TR("nghỉ "+data.Weekdays[sh.Rest[0]], 620, 327, sub)
+			p.TR("nghỉ "+data.Weekdays[sh.Rest[0]], 620, 321, sub)
 		}
 	} else {
-		p.T(c.place, 304, 327, ink)
-		p.T(placeNote[c.place], 400, 327, sub)
+		p.T(c.place, 304, 321, ink)
+		p.T(placeNote[c.place], 400, 321, sub)
+	}
+	p.T("Bấm vào tên là chạy tới đó.", 304, 334, sub)
+	if c.asked {
+		w := g.A.F.Width("Chạy tới")
+		p.T("Chạy tới", 620-w, 334, sub)
+		p.Key(616-w-g.A.F.Width(g.keyName(BOk))-5, 333, g.keyName(BOk))
 	}
 }
 

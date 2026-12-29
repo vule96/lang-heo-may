@@ -1,0 +1,117 @@
+package scene
+
+import (
+	"heomay/internal/sim"
+	"testing"
+)
+
+// A click on any name of the painted map runs him there from every corner of the valley: through the door of an open house, up to the door of a shut one.
+func TestRunToPlaces(t *testing.T) {
+	g := load(t)
+	open, shut, longest := 0, 0, 0
+	for _, min := range []float64{630, 1300} {
+		for _, start := range [][2]string{{"nha_minh", "cua"}, {"nong_trai", "nha_minh"}, {"nui", "ho"}, {"rung", "suoi"}, {"ben_thuyen", "ghe1"}, {"bai_dau", "nha_dau"}, {"dinh_lang", "cua"}} {
+			for place, room := range placeOf {
+				s := sim.New(g.DB, "Vũ", "Heo May", 3)
+				s.Day, s.Min, s.Count["mo_dau"], s.Count["ghep_bia"] = 11, min, 1, 1<<6
+				for _, w := range g.DB.Publics {
+					s.Count["lang:"+w.ID] = 1
+				}
+				for _, p := range g.DB.Folk {
+					s.Rel(p.ID).Met = true
+				}
+				g.Farm(s)
+				g.Peek("play")
+				if _, ok := g.W.Maps[start[0]].Places[start[1]]; !ok {
+					t.Fatal(start)
+				}
+				g.W.Place(start[0], start[1])
+				for range 3 {
+					g.Update(Input{})
+				}
+				p := g.stack[0].(*play)
+				p.at = start[0]
+				c := newCalendar(g)
+				g.Push(c)
+				g.Draw()
+				for i, n := range c.names {
+					if n != place {
+						continue
+					}
+					for _, h := range c.hits {
+						if h.id == 100+i {
+							g.Update(Input{Click: true, Moved: true, Held: BOk, MX: h.x + h.w/2, MY: h.y + h.h - 3})
+						}
+					}
+				}
+				to, at, in := g.goal(place)
+				if g.Top() == Scene(c) { // he is there already
+					if g.W.Me.Map != to {
+						t.Errorf("%v at %v: %s refused", start, min, place)
+					}
+					continue
+				}
+				n, held := 0, Input{Drag: true, Held: BOk}
+				for ; n < 12000 && (p.trip.place != "" || g.Busy()) && g.Top() == g.stack[0]; n++ {
+					if g.Update(held); n == 5 {
+						held = Input{}
+					}
+				}
+				b := g.W.Me
+				if g.Top() != g.stack[0] {
+					t.Logf("%v at %v: %s: something came up on %s", start, min, place, b.Map)
+					continue
+				}
+				if longest = max(longest, n); b.Map != to || !in && (abs(int(b.X-at.X)) > 20 || abs(int(b.Y-at.Y)) > 20) {
+					t.Errorf("%v at %v: %s ends on %s at %.0f,%.0f, not %s %v (%s), after %d frames", start, min, place, b.Map, b.X, b.Y, to, at, room, n)
+				}
+				if in {
+					open++
+				} else {
+					shut++
+				}
+			}
+		}
+	}
+	if open < 40 || shut < 40 {
+		t.Errorf("only %d runs ended in a room and %d before a door", open, shut)
+	}
+	t.Logf("%d into rooms, %d outside, the longest %d frames", open, shut, longest)
+}
+
+// Somebody near by is spoken to instead of being missed with the hoe; work that waits ahead still comes first, and a stroke at nothing is free.
+func TestTalkBeforeHoe(t *testing.T) {
+	g := load(t)
+	for _, at := range [][2]string{{"lang_giua", "gieng"}, {"nong_trai", "nha_minh"}} {
+		s := sim.New(g.DB, "Vũ", "Heo May", 3)
+		s.Day, s.Min, s.Count["mo_dau"] = 12, 600, 1
+		g.Farm(s)
+		g.Peek("play")
+		g.W.Place(at[0], at[1])
+		p, b := g.stack[0].(*play), &g.W.Me
+		b.Y += 30
+		m := g.W.Maps[at[0]]
+		p.at = at[0]
+		for _, a := range g.W.Folk {
+			a.Away = true
+		}
+		g.W.Herd = nil
+		a := g.W.ByID["man"]
+		for d := range b.Dir + 4 {
+			if d > 3 {
+				break
+			}
+			for _, o := range [][2]float64{{24, 0}, {-24, 0}, {0, 20}, {0, -20}, {17, 14}} {
+				a.Away, a.Map, a.X, a.Y, a.Go = false, at[0], b.X+o[0], b.Y+o[1], false
+				b.Dir, p.slot = d, 0
+				if h := p.look(g, m); h.text != "Nói chuyện" {
+					t.Errorf("%s: facing %d, she at %v: %q", at[0], d, o, h.text)
+				}
+			}
+		}
+		a.X = b.X + 60
+		if h := p.look(g, m); h.text == "Nói chuyện" {
+			t.Error("too far to talk")
+		}
+	}
+}

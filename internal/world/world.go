@@ -865,6 +865,19 @@ func (w *World) Someone(reach float64) *Actor {
 	return best
 }
 
+// Near finds the closest person standing within reach on any side, with no wall between.
+func (w *World) Near(reach float64) *Actor {
+	var best *Actor
+	bd := reach * reach
+	for _, a := range w.Here(w.Me.Map) {
+		dx, dy := a.X-w.Me.X, (a.Y-w.Me.Y)*1.2
+		if d := dx*dx + dy*dy; d < bd && a.Hand == nil && !w.Abed(a) && !w.Maps[w.Me.Map].Solid(int(a.X+w.Me.X)/2, int(a.Y+w.Me.Y)/2) {
+			best, bd = a, d
+		}
+	}
+	return best
+}
+
 // Move walks the player, sliding along walls and slipping round corners. It reports whether the feet moved.
 func (w *World) Move(dx, dy float64) bool {
 	m, b, met, beast := w.Maps[w.Me.Map], &w.Me, false, false

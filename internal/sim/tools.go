@@ -95,6 +95,7 @@ func (s *State) Swing(g Ground, tool string, level, x, y, dx, dy int) Work {
 		c *= 4
 		s.Count["nguyen:"+tool]++
 	}
+	stam, tired, today := s.Stam, s.Tired, s.Count["suc_ngay"]
 	if !s.Spend(max(1, c*(100-s.ease())/100)) {
 		return Work{Say: "Tay chân rã rời, không nhấc nổi nữa."}
 	}
@@ -115,6 +116,9 @@ func (s *State) Swing(g Ground, tool string, level, x, y, dx, dy int) Work {
 		}
 		all.Give = append(all.Give, w.Give...)
 		all.Fell, all.Stair = all.Fell || w.Fell, all.Stair || w.Stair
+	}
+	if !all.Hit { // a stroke at nothing costs nothing
+		s.Stam, s.Tired, s.Count["suc_ngay"] = stam, tired, today
 	}
 	return all
 }

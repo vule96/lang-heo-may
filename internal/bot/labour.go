@@ -322,6 +322,10 @@ func (f *Farmer) useUp() {
 			}
 			f.Press(scene.BAlt)
 			f.Wait(3)
+			if g.Look().Screen == "menu" { // an animal at his feet shows its card instead: another time
+				f.Press(scene.BBack)
+				return
+			}
 			f.Hush(nil)
 			f.Quiet()
 			if g.S.Bag[slot].N == n && g.S.Bag[slot].ID == id {

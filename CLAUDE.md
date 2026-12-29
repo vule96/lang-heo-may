@@ -46,7 +46,7 @@ Anh đổi effort theo việc và đã nói thẳng: chất lượng tụt khi h
 Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đổi mấy số này là đổi nhịp cả game, đổi xong phải cho máy chơi lại ba năm.
 
 - **Ngày:** 6:00 tới 2:00, trong nhà đồng hồ dừng. Ngủ trước 23:00 thì hồi đủ sức, mỗi giờ trễ hụt 15%. Ngất thì mất một phần mười tiền mặt, sáng dậy còn nửa sức ở phòng khám.
-- **Khởi đầu:** 500 xu, túi 24 chỗ (8 chỗ cầm tay), năm dụng cụ, hai gói hạt củ cải. Đồ ăn chỉ hồi đủ sức tới 220 mỗi ngày (`sim.Full`), quá đó còn một phần tư.
+- **Khởi đầu:** 500 xu, thể lực 150 (`sim.Fit`; 10 quả sao mai thêm 100, làm việc đều thêm tối đa 50), túi 24 chỗ (8 chỗ cầm tay), năm dụng cụ, hai gói hạt củ cải. Đồ ăn chỉ hồi đủ sức tới 220 mỗi ngày (`sim.Full`), quá đó còn một phần tư. Vung hụt không mất sức.
 - **Bán hàng:** thùng gửi lấy lúc 17:00, bỏ sau giờ đó thì tính lúc rạng sáng. Bốn hạng: 100, 125, 150, 200% giá.
 - **Trời:** bảng `sky`, xuân 22% mưa, hạ 14% mưa và 6% bão, thu 20% mưa, đông 33% tuyết và 7% bão tuyết. Ba ngày đầu và mùng 1 mỗi mùa luôn nắng. Ngày hội không mưa không bão, mùa đông có thể có tuyết.
 - **Tim:** 100 điểm một tim, tối đa 10. Chào 10, quà thích 70, quà thường 25, quà ghét −40, sinh nhật nhân ba. Lâu không nói chuyện thì cứ ba ngày mất 1 điểm.
@@ -174,6 +174,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
 - 1.3.0 (29/12/2026, không đăng riêng): gói làng đẹp. Nằm luôn trong 1.4.0.
 - 1.4.0 (29/12/2026): năm có tính nết, hương ước, bia đá cổ, hơn nghìn câu thoại. Đã thử trong Wine, chờ anh đẩy tag.
+- 1.4.1 (30/12/2026): thể lực 150, vung hụt không mất sức, E ưu tiên nói chuyện, bấm bản đồ thì chạy tới, sửa lỗi ăn đồ đang nhấc làm thoát game. Anh góp ý sau khi chơi 1.4.0. Xe đạp: anh bảo tạm bỏ qua.
 - Trailer giai đoạn một (29/12/2026, chương một, bản 1.0 tới 1.4): 100 giây, giao trong chat.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.
