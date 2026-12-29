@@ -13,8 +13,9 @@ import (
 // Version of the game: shown on the first screen, and taken from here by app/build.sh and by the release workflow.
 const Version = "1.2.0"
 
-// title is the first screen: the farm in the season of the last save, the name of the village on a leaf.
+// title is the first screen: the village from the hill above it, its name on a leaf.
 type title struct {
+	back *still
 	cur  int
 	hits hits
 	info [sim.Slots]sim.Info
@@ -41,6 +42,11 @@ func newTitle(g *Game) *title {
 		g.S = sim.New(g.DB, "", "", 1)
 	}
 	g.W = world.New(g.DB, g.S)
+	se := 2 // in autumn blows the wind that the village is called after; with a farm of one's own it is the season there
+	if t.last >= 0 {
+		se = g.S.Season()
+	}
+	t.back = g.painted(fmt.Sprint("tua_", se))
 	w := g.A.F.Width("Làng Heo May")*2 + 8
 	m := gfx.New(w, 34)
 	m.Text(g.A.F, "Làng Heo May", 3, 14, gfx.Style{Col: white, Big: true})
@@ -216,19 +222,44 @@ func (g *Game) Begin(name, farm string, slot int, seed uint64) {
 	})
 }
 
+// view glides over the painting; what the wind carries is drawn into it.
+func (t *title) view(g *Game) {
+	b, w := t.back, float64(g.T)
+	b.t++
+	pic := b.pics[b.t/b.every%len(b.pics)]
+	x, y := float64(pic.W-320)/2*(1-math.Cos(w/1100)), float64(pic.H-180)/2*(1+math.Cos(w/1500))
+	cx, cy := g.focus(x, y, 2*float64(g.Scale))
+	g.View.Copy(pic, cx, cy)
+	se := 2
+	if t.last >= 0 {
+		se = g.S.Season()
+	}
+	cols := [4][3]uint32{{0xffc4d8, 0xffe4ee, 0xf890b4}, {0xffffff, 0xf4fce0, 0xfff4b0}, {0xf08c30, 0xfcc840, 0xd85c2c}, {0xffffff, 0xf0f6ff, 0xdce8fc}}[se]
+	run, fall := [4]float64{.55, .3, .9, .22}[se], [4]float64{.2, -.06, .24, .42}[se]
+	for i := range [4]int{34, 16, 36, 80}[se] {
+		k, q := float64(i), .7+float64(i%5)*.16
+		px := math.Mod(k*73.7+(w+90*math.Sin(w/260))*run*q+4000, 336) - 8
+		py := math.Mod(k*41.3+w*fall*q+5*math.Sin(w/34+k)+4000, 196) - 8
+		c := gfx.RGB(cols[i%3])
+		if i%4 == 0 || int(w/9+k*3)%4 > 0 { // it turns over in the wind
+			g.View.Fill(int(px), int(py), 3-i%2, 1, c)
+		}
+		g.View.Fill(int(px)+1, int(py)+1-2*(i%2), 1+i%2, 1, c)
+	}
+}
+
 func (t *title) Draw(g *Game) {
-	x := 330 + 190*math.Sin(float64(g.T)/900)
-	g.village(cast{Map: "nong_trai", X: x, Y: 200, Clock: 540, Stage: true})
+	t.view(g)
 	p := &g.P
 	t.hits = t.hits[:0]
 	if t.mode == 0 || t.mode == 3 {
 		lw := t.logo.W + 60
 		lf := g.A.leaf(lw/2, 27)
 		big := g.A.Big(fmt.Sprint("logo", lw), lf.Whole())
-		p.DrawTint(big, 320-big.W/2+4, 44+6, night, 90)
-		p.Draw(big, 320-big.W/2, 44)
-		p.DrawTint(t.logo.Whole(), 320-t.logo.W/2+3, 35+3, leafDk, 255)
-		p.Draw(t.logo.Whole(), 320-t.logo.W/2, 35)
+		p.DrawTint(big, 320-big.W/2+4, 26+6, night, 90)
+		p.Draw(big, 320-big.W/2, 26)
+		p.DrawTint(t.logo.Whole(), 320-t.logo.W/2+3, 17+3, leafDk, 255)
+		p.Draw(t.logo.Whole(), 320-t.logo.W/2, 17)
 	}
 	switch t.mode {
 	case 0:

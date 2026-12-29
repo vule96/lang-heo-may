@@ -2643,6 +2643,114 @@ def hai_ong_chau(p):
         p.fill(np.hypot(XX - x, YY - y) < 1.1, "#fffbe0", 0.8)
 
 
+# ------------------------------------------------------------------ the title, in four seasons
+def tua_(p, m):
+    """The village from the hill above it."""
+    import tranh_lang
+
+    nho = lambda n, k: tranh_lang.nho(n, m, k, "#3c2838")
+    sky = (("#84c0ec", "#a8d4f0", "#d0e8f0", "#fce8e4", "#fcd8d0"), ("#4c9ce4", "#6cb4ec", "#98ccf0", "#c8e8f8", "#e8f6f8"), ("#e88c58", "#f4a868", "#fcc880", "#ffe0a0", "#fff0c4"), ("#8c9cd0", "#a8b4dc", "#c8cce8", "#e4dcec", "#f8e4e0"))[m]
+    p.troi(sky, 0, 92)
+    if m == 2:
+        p.trang(236, 66, 17, "#fffbe4", "#ffe098", False)
+        tia(p, 236, 66, 260, "#fff4c8", 0.10, 13, 0.02 * p.t, 100)
+    p.may_(21 + m, 0, 74, (("#e8dce8", "#f4ecf0", "#ffffff"), ("#c4dcf4", "#e4f0fc", "#ffffff"), ("#f0a878", "#f8c898", "#ffe8c4"), ("#b8c0e0", "#d0d4ec", "#ecebf8"))[m], 44, 0.44, 3.4)
+    far = (("#a8c0dc", "#c0d4e8"), ("#88b0d8", "#a8c8e4"), ("#c89c98", "#dcb4a4"), ("#a4b0d4", "#c4cce4"))[m]
+    r = rng(12)
+    top = np.full(W, 99.0)
+    who = np.zeros(W)
+    for x, y, t in ((20, 46, 0.62), (74, 30, 0.6), (128, 50, 0.66), (300, 40, 0.58), (348, 30, 0.6), (190, 60, 0.7)):
+        c = y + np.abs(np.arange(W) - x) * t + 1.5 * np.sin(np.arange(W) * 0.7 + x) + 0.9 * np.sin(np.arange(W) * 1.9)
+        who = np.where(c < top, np.arange(W) - x, who)
+        top = np.minimum(top, c)
+    z = YY >= top[None]
+    p.fill(z, far[0]), p.fill(z & (who[None] + 2 * np.sin(YY * 0.8) < 0), far[1])
+    p.fill(z & (YY - top[None] < 9 + 3 * np.sin(XX * 0.9)), "#ffffff" if m != 2 else "#fff0dc", 0.92)
+    p.fill(z & (YY - top[None] < 9 + 3 * np.sin(XX * 0.9)) & (who[None] > 0), ("#d4e0f0", "#d0e4f4", "#f0c8b0", "#ccd4ec")[m], 0.9)
+    hill = (("#7cb894", "#6cac84"), ("#5ca880", "#4c9870"), ("#c08c58", "#b07c4c"), ("#a8bcd8", "#98acc8"))[m]
+    p.doi(86, hill[0], 9, 0.021, 5, hill[1]), p.doi(97, tone_k(hill[0], -0.1), 6, 0.03, 8)
+    gr = (("#9cd868", "#84c850", "#68b044"), ("#80cc50", "#68b844", "#4c9c3c"), ("#e4c064", "#d0a84c", "#b48c3c"), ("#f4f8fc", "#e0e8f4", "#c8d4ec"))[m]
+    p.fill(YY >= 104 + 2 * np.sin(XX * 0.03), gr[1])
+    p.fill((YY >= 104) & (noise(H, W, 30, 4) + (BAY - 0.5) * 0.2 > 0.56), gr[0]), p.fill((YY >= 104) & (noise(H, W, 26, 9) + (BAY - 0.5) * 0.2 < 0.36), gr[2])
+    # the river, from the hills to the right corner
+    path = np.array([(258, 100), (246, 108), (262, 118), (292, 126), (304, 138), (288, 152), (270, 168), (262, 186), (270, 204)], np.float32)
+    w = np.zeros((H, W), bool)
+    pts = tranh_lang.duong(path)
+    for i, (x, y) in enumerate(pts):
+        w |= np.hypot(XX - x, (YY - y) * 1.6) < 2.5 + 10 * (i / len(pts)) ** 1.3
+    rim = nb(nb(w)) & ~w
+    p.fill(rim, ("#4c8c44", "#3c8038", "#a47838", "#b0bcd8")[m]), p.fill(w, ("#6cbce8", "#4cacec", "#e8a878", "#a8c4e8")[m]), p.fill(w & sh(rim, 0, 1), ("#a8dcf4", "#94d4f8", "#ffd8a0", "#dce8f8")[m])
+    q = rng(30 + p.t)
+    for _ in range(60):
+        x, y = int(q.integers(200, W - 4)), int(q.integers(100, H))
+        if w[y, x] and w[y, x + 3]:
+            p.a[y, x : x + 3] = C(("#e8f8ff", "#ffffff", "#fff4d0", "#ffffff")[m])
+    # the village
+    for n, k, x, y in (("n/den_lang", 0.34, 28, 116), ("n/nha_truong_lang", 0.34, 78, 113), ("n/dinh_lang", 0.4, 158, 117), ("n/thu_vien", 0.36, 226, 113), ("n/nha_hao", 0.34, 318, 113), ("v/cay_dam0", 0.4, 50, 116), ("v/cay_xanh0", 0.4, 104, 114), ("v/cay_dao0", 0.42, 204, 114), ("v/cay_thong0", 0.4, 284, 112), ("v/cay_dam1", 0.4, 350, 116),
+                       ("n/quan_ba_noi", 0.36, 54, 134), ("n/tap_hoa", 0.36, 218, 133), ("v/cay_xanh1", 0.44, 14, 134), ("v/cay_non0", 0.44, 92, 134), ("v/cay_dao1", 0.44, 188, 135), ("n/nha_det", 0.34, 336, 134), ("v/cay_non1", 0.44, 310, 128)):
+        p.dan(nho(n, k), x, y)
+    lit = "#ffe07c"
+    if m in (2, 3):  # lamps are lit already
+        for x, y in ((36, 128), (72, 129), (212, 128), (228, 128), (146, 112), (170, 112), (320, 108), (336, 128)):
+            p.sang_(x, y, 9, lit, 0.55, 4)
+    for x, y in ((62, 104), (228, 104), (326, 88)):  # smoke of the kitchens
+        for u in range(30):
+            X, Y = x + 4 * math.sin(u / 6 + p.q + x) + u * 0.25, y - u
+            p.fill(np.hypot(XX - X, YY - Y) < 1.2 + u * 0.09, "#ffffff", max(0, 0.26 - u * 0.009))
+    # rice below it
+    c = (("#bce8ec", "#7cc860", "#5cac4c"), ("#8cd860", "#5cbc48", "#409c3c"), ("#fcdc6c", "#ecb83c", "#c89030"), ("#ecf0f8", "#d0d8ec", "#b4c0dc"))[m]
+    for j in range(5):
+        y0 = 140 + j * 9 + 5 * np.sin(XX * 0.018 + 1.2 + j * 0.3)
+        band = (YY >= y0) & (YY < y0 + 8) & (XX < 250 - j * 7 + 6 * np.sin(YY)) & ~w & ~nb(nb(w))
+        p.fill(band, c[0]), p.fill(band & (YY > y0 + 6.4), c[2])
+        rr, x = rng(50 + j), 1.0
+        while x < 250:  # plant by plant
+            X, y = int(x), int(140 + j * 9 + 5 * math.sin(x * 0.018 + 1.2 + j * 0.3) + 6)
+            for u, v, cc in ((0, 0, c[2]), (0, -1, c[1]), (0, -2, c[1]), (-1, -3, c[1]), (1, -3, tone_k(c[1], 0.3)), (0, -3, c[1]), (1, -1, c[2])):
+                if 0 <= X + u < W and band[min(H - 1, y + v), X + u]:
+                    p.a[y + v, X + u] = C(cc)
+            x += rr.uniform(3.1, 4.4) + j * 0.25
+        p.fill((YY >= y0 + 8) & (YY < y0 + 9.6) & (XX < 252 - j * 7), ("#a87c48", "#9c7440", "#a4703c", "#c8d0e4")[m])
+    # the hill one looks from
+    front = YY >= 178 - 16 * np.exp(-(((XX - 62) / 62) ** 2)) - 14 * np.exp(-(((XX - 340) / 50) ** 2)) + 1.5 * np.sin(XX * 0.2)
+    g2 = (("#5cac40", "#74c44c", "#94dc60"), ("#3c9438", "#54ac40", "#74c850"), ("#a87830", "#c4943c", "#e0b450"), ("#c4d0e8", "#dce4f4", "#f8fcff"))[m]
+    p.fill(front, g2[0]), p.fill(front & (noise(H, W, 14, 3) + (BAY - 0.5) * 0.3 > 0.5), g2[1]), p.fill(front & ~sh(front, 0, 2), g2[2])
+    p.dan(h_("v/cay_da", m), 352, 194)
+    p.fill(np.hypot((XX - 62) / 30, (YY - 176) / 4) < 1, tone_k(g2[0], -0.25), 0.5)
+    p.dan(toi_(1, 0), 56, 177)
+    p.dan(h_("a/cho.vang.len0", m), 82, 178)
+    rr = rng(3)
+    for _ in range(170):
+        x, h, cc = int(rr.integers(0, W)), int(rr.integers(3, 11)), g2[int(rr.integers(1, 3))]
+        l_ = rr.uniform(-0.4, 0.4) + 0.12 * math.sin(p.q + x * 0.05)
+        ys = np.nonzero(front[:, x])[0]
+        b = max(int(ys[0]) + int(rr.integers(4, 26)), 182 if 30 < x < 100 else 0)
+        for u in range(h):
+            X, Y = int(x + l_ * u), b - u
+            if 0 <= X < W and 0 <= Y < H:
+                p.a[Y, X] = C(cc)
+
+
+@ve(4, 12)
+def tua_0(p):
+    tua_(p, 0)
+
+
+@ve(4, 12)
+def tua_1(p):
+    tua_(p, 1)
+
+
+@ve(4, 12)
+def tua_2(p):
+    tua_(p, 2)
+
+
+@ve(4, 12)
+def tua_3(p):
+    tua_(p, 3)
+
+
 if __name__ == "__main__":
     import time
 

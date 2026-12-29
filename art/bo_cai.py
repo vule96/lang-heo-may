@@ -1,73 +1,74 @@
 """The picture at the side of the installer, 164x314: the farm in the morning. Writes app/side.bmp. Run it after xuat.py."""
 
-import json
+import math
 import sys
 
+import cv2
 import numpy as np
 from PIL import Image
+
+import canh_phim as c
+from bo_nha import C, noise, tone_k
 
 sys.path.insert(0, "lib")
 import pixfont
 
-W, H = 164, 314
-sheet, at = Image.open("../assets/hinh.png").convert("RGBA"), json.load(open("../assets/hinh.json"))
-folk, who = Image.open("../assets/nguoi.png").convert("RGBA"), json.load(open("../assets/nguoi.json"))
-me = Image.open("../assets/nguoi_choi.png").convert("RGBA").crop((0, 0, who["w"], who["h"]))
+c.W, c.H = 164, 314
+c.YY, c.XX = np.mgrid[0 : c.H, 0 : c.W].astype(float)
+c.BAY = np.tile(c.BAYER, (c.H // 4 + 1, c.W // 4 + 1))[: c.H, : c.W]
+YY, XX, W, H = c.YY, c.XX, c.W, c.H
+p = c.Tranh(4)
+p.troi(("#5cace8", "#84c4f0", "#b4dcf4", "#e4f0f0", "#fce8d0"), 0, 160)
+p.may_(5, 78, 150, ("#dce8f4", "#f4f8fc", "#ffffff"), 40, 0.46, 3)
+r = c.rng(3)
+top = np.full(W, 999.0)
+who = np.zeros(W)
+for x, y, t in ((20, 128, 0.8), (84, 112, 0.74), (150, 124, 0.8)):
+    l = y + np.abs(np.arange(W) - x) * t + 1.5 * np.sin(np.arange(W) * 0.7 + x)
+    who = np.where(l < top, np.arange(W) - x, who)
+    top = np.minimum(top, l)
+z = YY >= top[None]
+p.fill(z, "#a4bcdc"), p.fill(z & (who[None] + 2 * np.sin(YY * 0.8) < 0), "#c0d4ec")
+p.fill(z & (YY - top[None] < 10 + 3 * np.sin(XX * 0.9)), "#ffffff", 0.94)
+p.doi(156, "#7cb894", 6, 0.04, 5, "#6cac84"), p.doi(166, "#68a87c", 4, 0.05, 8)
+gr = YY >= 176 + 1.5 * np.sin(XX * 0.1)
+n = noise(H, W, 26, 4) + (c.BAY - 0.5) * 0.2
+p.fill(gr, "#84d048"), p.fill(gr & (n > 0.56), "#98dc58"), p.fill(gr & (n < 0.38), "#70c03c")
+for x, y, k in ((12, 190, "v/cay_dao0"), (152, 192, "v/cay_dao1"), (134, 184, "v/cay_non0")):
+    p.dan(c.h_(k), x, y)
+p.dan(c.h_("n/nha_minh1.0"), 74, 214)
+way = (np.abs(XX - 74 - 5 * np.sin((YY - 214) * 0.06)) < 9 + (YY - 214) * 0.03) & (YY >= 212)
+p.fill(way, "#ecc88c"), p.fill(way & ~c.sh(way, 1, 0), "#c89858"), p.fill(way & ~c.sh(way, -1, 0), "#c89858")
+import dat_cuoc
+
+for x0, name in ((4, "ca_chua"), (100, "bap_cai")):  # two beds
+    for j in range(4):
+        for i in range(4 if x0 < 50 else 4):
+            m = (j > 0) + 2 * (i < 3) + 4 * (j < 3) + 8 * (i > 0)
+            q = dat_cuoc.DAT[f"c/datuot{(i * 5 + j * 3) % 3}.{int(m)}"]
+            p.dan(q, x0 + 8 + i * 16 - (6 if x0 < 50 else 6), 262 + j * 16 - 4)
+    for j in range(4):
+        for i in range(4):
+            k = next(k for k in (f"c/{name}.4", f"c/{name}.3") if k in c._at)
+            p.dan(c.h_(k), x0 + 8 + i * 16 - 6, 259 + j * 16 - 4)
+p.dan(c.h_("v/hom_thu"), 122, 224) if "v/hom_thu" in c._at else None
+for q, x, y in ((c.toi_(0), 62, 240), (c.nguoi_("man", 0), 90, 238), (c.h_("a/cho.vang.xuong0"), 40, 238)):
+    p.fill(np.hypot((XX - x) / 11, (YY - y) / 3) < 1, "#4c7c34", 0.4)
+    p.dan(q, x, y)
+a = np.clip(p.a, 0, 255).astype(np.uint8)
 
 
-def rgb(h):
-    return tuple(int(h[i : i + 2], 16) for i in (1, 3, 5))
-
-
-def put(im, n, x, y):
-    """A sprite with the middle of its foot at x, y."""
-    s = n if not isinstance(n, str) else sheet.crop((at[n][0], at[n][1], at[n][0] + at[n][2], at[n][1] + at[n][3]))
-    im.alpha_composite(s, (x - s.width // 2, y - s.height))
-
-
-def neighbour(n):
-    i = who["ds"].index(n)
-    x, y = i % who["cot"] * 12 * who["w"], i // who["cot"] * who["h"]
-    return folk.crop((x, y, x + who["w"], y + who["h"]))
-
-
-def word(im, s, y):
+def word(s, y):
     m = np.repeat(np.repeat(pixfont.bitmap(s), 3, 0), 3, 1)
-    x = (W - m.shape[1]) // 2 + 6
-    ink = np.zeros((m.shape[0] + 6, m.shape[1] + 6), bool)
-    for dy in range(-2, 5):
-        for dx in range(-2, 3):
-            ink[2 + dy : 2 + dy + m.shape[0], 2 + dx : 2 + dx + m.shape[1]] |= m
-    im.paste(rgb("#1f5a3c"), (x - 2, y - 2), Image.fromarray(ink))
-    im.paste(rgb("#fffbe8"), (x, y), Image.fromarray(m))
+    x = (W - m.shape[1]) // 2
+    z = np.zeros((H, W), np.uint8)
+    z[y : y + m.shape[0], x : x + m.shape[1]] = m
+    e = cv2.dilate(z, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    e |= np.roll(e, 2, 0)
+    a[e > 0] = C("#205c38")
+    a[z > 0] = C("#fffbe8")
 
 
-a = np.zeros((H, W, 4), np.uint8)
-sky = ["#58b4f0", "#66bcf4", "#74c4f6", "#86cef8", "#94d6fa", "#a8dffb", "#b8e6fc", "#cfeef6"]
-for y in range(H):
-    a[y] = (*rgb(sky[min(7, y * 8 // 150)]), 255)
-yy, xx = np.mgrid[0:H, 0:W]
-a[(xx - 130) ** 2 + (yy - 96) ** 2 < 330] = (*rgb("#fff4a8"), 255)
-a[(xx - 130) ** 2 + (yy - 96) ** 2 < 200] = (*rgb("#ffd24d"), 255)
-hill = 118 + 7 * np.sin(xx * 0.035 + 0.8)
-a[yy > hill] = (*rgb("#a8dc80"), 255)
-a[yy > 140] = (*rgb("#8fd860"), 255)
-a[yy > 206] = (*rgb("#f0b07a"), 255)
-a[(yy > 203) & (yy <= 206)] = (*rgb("#5da544"), 255)
-im = Image.fromarray(a)
-put(im, "v/tre_nho.0", 16, 186)
-put(im, "v/tre_nho.0", 150, 184)
-word(im, "Làng", 2)
-word(im, "Heo May", 38)
-put(im, "n/nha_minh1.0", 84, 190)
-for i in range(5):
-    for j, c in enumerate(("c/bap.4", "c/dau_tay.4", "c/bap_cai.4", "c/cu_cai.4")):
-        x, y = 18 + i * 32, 238 + j * 24
-        put(im, "c/datuot", x - 8, y)
-        put(im, "c/datuot", x + 8, y)
-        put(im, c, x - 8, y - 3)
-        put(im, c, x + 8, y - 3)
-put(im, me, 58, 202)
-put(im, neighbour("man"), 96, 202)
-put(im, "a/cho.vang.xuong0", 124, 203)
-im.convert("RGB").save("../app/side.bmp")
+word("Làng", 14), word("Heo May", 50)
+Image.fromarray(a).save("../app/side.bmp")
+print("side.bmp", a.shape)
