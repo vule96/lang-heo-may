@@ -693,6 +693,22 @@ func TestSheetsByMouse(t *testing.T) {
 	if key("bag", BBack); g.Top() != g.stack[0] {
 		t.Error("the bag stays open")
 	}
+	// a scene is skipped by clicking on the words that say so, also while somebody speaks
+	for _, wait := range []int{5, 400} {
+		g.Farm(s)
+		g.Peek("cut:doan_nam::")
+		for range wait {
+			g.Update(Input{})
+		}
+		g.Draw()
+		g.Update(Input{Click: true, Moved: true, Held: BOk, MX: 620, MY: 9})
+		for n := 0; n < 60 && !g.Look().Ready && g.Top() != g.stack[0]; n++ {
+			g.Update(Input{})
+		}
+		if q := g.Look(); g.Top() != g.stack[0] && len(q.Picks) == 0 {
+			t.Errorf("after %d frames a click on the words does not skip the scene: %+v", wait, q)
+		}
+	}
 }
 
 // On a market day a click on the goods of a stand is a word with whoever sells them, before and after the village makes room.

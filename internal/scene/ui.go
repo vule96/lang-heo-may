@@ -30,6 +30,7 @@ type Pen struct {
 	A      *Art
 	boards [][4]int // those of the screen that has been drawn last,
 	caps   []keyCap // and the keys it names
+	skip   int      // where the words that skip a scene begin in the upper right corner, 0 = there is no scene
 }
 
 // keyCap is the picture of a key together with the word after it: a click there is as good as the key.

@@ -725,6 +725,7 @@ func (c *cut) Draw(g *Game) {
 	if g.In.Pad {
 		k = "Start"
 	}
+	g.P.skip = 634 - g.A.F.Width(k+": bỏ qua")
 	g.UI.Text(g.A.F, k+": bỏ qua", 634, 6, gfx.Style{Col: gfx.RGB(0x8a7c98), Al: gfx.Right})
 }
 

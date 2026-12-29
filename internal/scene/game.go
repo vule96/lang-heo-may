@@ -282,6 +282,9 @@ func (g *Game) named() Btn {
 	if _, ok := g.Top().(*play); ok {
 		return 0
 	}
+	if g.P.skip > 0 && g.In.MX > g.P.skip-4 && g.In.MY < 18 {
+		return BBack
+	}
 	for _, k := range g.P.caps {
 		if x, y := g.In.MX-k.x, g.In.MY-k.y; x < -2 || x > k.w+2 || y < -3 || y > 13 {
 			continue
@@ -333,6 +336,7 @@ type covers interface{ Covers() bool }
 // Draw paints both layers: the village (View) and the boards over it (UI).
 func (g *Game) Draw() {
 	g.UI.Clear(0)
+	g.P.skip = 0
 	from := 0
 	for i, s := range g.stack {
 		if c, ok := s.(covers); ok && c.Covers() {
