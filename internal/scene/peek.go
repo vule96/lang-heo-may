@@ -12,15 +12,17 @@ import (
 
 // Peek opens any screen by name, without playing up to it: for pictures and tests.
 //
-//	play  swoon  title  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
+//	play  swoon  title  logo  bag  ship  chest  rack  fridge  calendar  folk  pause  keys  sleep  tv  shop:tap_hoa  talk:suong:cuoi:words  cut:mo_dau
 //	stock:2  litter:cho  naming:bo  trai_ga:0  trai_bo:1  nha_ong  nha_det  ride  plough  cart
 //	guest:chu_chop:lai  flash  notices  giving:cau  family  promises  market  catch:2  contest:nam_moi  race:2  bets  exchange
 //	album:2 (the third leaf)  album:2:5 (a thing on it)  years  finale:vua_cho  assembly  parade
 //	smith:0  carpenter:1  cook  try  served:pho_nam  jars  attic  placing:3  pond  records  lift:mo_ho
 func (g *Game) Peek(what string) {
 	name, arg, _ := strings.Cut(what, ":")
-	if name == "title" {
-		g.Reset(newTitle(g))
+	if name == "title" || name == "logo" {
+		t := newTitle(g)
+		t.mode = -b2i(name == "logo")
+		g.Reset(t)
 		return
 	}
 	g.Reset(newPlay())
@@ -317,13 +319,54 @@ func (g *Game) Farm(s *sim.State) {
 	g.W = world.New(g.DB, s)
 }
 
-// Panorama paints a whole map with everybody in it, stitched from views.
-func (g *Game) Panorama(id string) *gfx.Image {
+// Take is how a film sees the village: no boards, the camera at any point between two pixels.
+type Take struct {
+	X, Y, Z float64 // it looks there; screen pixels for one of the village
+	Pose    int     // of the player: 3 = he raises the tool, 4 = he swings it
+	Tool    string
+	Net     string // the face he makes
+	Out     bool   // he is not in the picture
+	Clock   int    // the light of that minute, 0 = as late as it is
+	Rockets int    // more fireworks than one after the other
+}
+
+func (t Take) cast(g *Game, m string) cast {
+	c := cast{Map: m, Folk: g.W.Here(m), Clock: -1, Pose: t.Pose, Tool: t.Tool, Net: t.Net}
+	if t.Clock > 0 {
+		c.Clock = t.Clock
+	}
+	if me := &g.W.Me; me.Map == m && !t.Out {
+		c.Me = me
+	}
+	return c
+}
+
+// Film paints the place where the player is, on the village's canvas.
+func (g *Game) Film(t Take) {
+	c := t.cast(g, g.W.Me.Map)
+	c.X, c.Y, c.Eye = t.X, t.Y, &eye{x: t.X, y: t.Y, z: t.Z}
+	g.village(c)
+	now := g.T
+	for i := range t.Rockets {
+		g.T = now + 1711*(i+1) + i*13
+		g.fireworks()
+	}
+	g.T = now
+	g.UI.Clear(0)
+}
+
+// Panorama paints a whole map with everybody in it.
+func (g *Game) Panorama(id string) *gfx.Image { return g.Wide(id, Take{Out: true}) }
+
+// Wide is a whole map at once, stitched from views.
+func (g *Game) Wide(id string, t Take) *gfx.Image {
 	m := g.W.Maps[id]
 	o := gfx.New(m.W*16, m.H*16)
 	for y := 180; ; y += 360 {
 		for x := 320; ; x += 640 {
-			g.village(cast{Map: id, X: float64(x), Y: float64(y + 12), Folk: g.W.Here(id), Clock: -1, Zoom: g.Scale})
+			c := t.cast(g, id)
+			c.X, c.Y, c.Zoom = float64(x), float64(y+12), g.Scale
+			g.village(c)
 			for j := range g.View.H {
 				for i := range g.View.W {
 					if u, v := i+int(g.cam[0]), j+int(g.cam[1]); u >= 0 && v >= 0 && u < o.W && v < o.H {

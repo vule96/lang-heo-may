@@ -76,6 +76,17 @@ func New(f fs.FS) (*Mixer, error) {
 	return m, nil
 }
 
+// Learn adds a tune that does not belong to the game: for films.
+func (m *Mixer) Learn(name, src string) error {
+	t, err := ParseTune(src)
+	if err == nil {
+		m.mu.Lock()
+		m.tunes[name] = t
+		m.mu.Unlock()
+	}
+	return err
+}
+
 // Has tells whether there is a noise of that name: for tests.
 func Has(name string) bool { return noises[name] != nil }
 

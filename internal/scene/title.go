@@ -21,7 +21,7 @@ type title struct {
 	info [sim.Slots]sim.Info
 	last int // newest save, -1 none
 	logo *gfx.Image
-	mode int // 0 menu, 1 slots to open, 2 slots for a new farm, 3 names
+	mode int // 0 menu, 1 slots to open, 2 slots for a new farm, 3 names, -1 only the name of the game
 	slot int
 	name [2]entry
 	line int
@@ -252,7 +252,7 @@ func (t *title) Draw(g *Game) {
 	t.view(g)
 	p := &g.P
 	t.hits = t.hits[:0]
-	if t.mode == 0 || t.mode == 3 {
+	if t.mode < 1 || t.mode == 3 {
 		lw := t.logo.W + 60
 		lf := g.A.leaf(lw/2, 27)
 		big := g.A.Big(fmt.Sprint("logo", lw), lf.Whole())

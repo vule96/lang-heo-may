@@ -185,12 +185,15 @@ func ParseTune(src string) (*Tune, error) {
 					tok, loud = tok[:len(tok)-1], 1
 				}
 				if p.ins == "go" {
-					for _, d := range tok {
-						ins := band_[string(d)]
-						if ins == nil {
-							return nil, fmt.Errorf("%s %s: no drum %q", name, pn, d)
+					split := strings.Split(tok, "/")
+					for k, x := range split {
+						for _, d := range x {
+							ins := band_[string(d)]
+							if ins == nil {
+								return nil, fmt.Errorf("%s %s: no drum %q", name, pn, d)
+							}
+							t.notes = append(t.notes, note{when(float64(i) + float64(k)/float64(len(split))), int(step), ins, drums[string(d)], 0, loud * p.vol, p.pan})
 						}
-						t.notes = append(t.notes, note{when(float64(i)), int(step), ins, drums[string(d)], 0, loud * p.vol, p.pan})
 					}
 					continue
 				}

@@ -24,7 +24,7 @@ Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harve
 - **Bản sau phải mở được file lưu của mọi bản trước.**
 - Chơi được bằng bàn phím, chuột, tay cầm. Chỉ cách chơi ít chữ, ngay trong mấy ngày đầu.
 - Giao game bằng `.zip` có bộ cài bên trong, y như Chiếu Hết và Giáp Chiến: app của anh không tải thẳng `.exe` được. Mỗi gói lớn kèm một video ngắn có tiếng.
-- **Xong mỗi phần thì dựng một clip ngắn có tiếng gửi anh** (anh dặn lại 28/12/2026), kể cả khi chưa ra bản mới. Quay bằng `cmd/xuong phim`, mỗi phần một file `cmd/xuong/film*.go`; xem lại từng cảnh trước khi gửi, không để lộ điều giữ kín.
+- **Xong mỗi phần thì dựng một clip ngắn có tiếng gửi anh** (anh dặn lại 28/12/2026), kể cả khi chưa ra bản mới. Quay bằng `cmd/xuong phim`, mỗi phần một file `cmd/xuong/film*.go`; xem lại từng cảnh trước khi gửi, không để lộ điều giữ kín. Xong cả một chương thì có trailer: `cmd/xuong trailer`, các cảnh ở `cmd/xuong/reels.go`, nhạc ở `cmd/xuong/trailer.txt` (mỗi đoạn dài đúng bằng một cảnh). Trailer là lá thư trả lời ông nội; người tí hon và người đi ghe chỉ hiện bóng, chuyện bất ngờ chỉ hiện thành ô vuông lớn.
 - **Thứ mới phải tới một cách tự nhiên**, không gượng ép: tự nó xảy ra, hoặc có người, có chuyện dẫn tới, như những gì game đang làm. Cách kiểm ở mục "Đưa ý mới vào cho tự nhiên".
 - **Mượn ý thì nghĩ rộng ra, đừng đóng khung.** Nói ít hiểu nhiều: game khác có một màu hiếm thì mình có cả một họ màu hiếm. Ý nào cũng phải mở được thêm và còn điều chưa ai đoán ra. Bốn câu tự hỏi ở `docs/ke-hoach.md`, nguyên tắc 5.
 - **Điều bất ngờ thì giữ kín, kể cả với anh.** Màu lông hiếm có những màu nào, bao nhiêu, làm sao có: không nói ở đâu hết (chat, commit, README, lời giới thiệu, ảnh, video). Cách giữ ở `docs/ke-hoach.md`, mục "Giữ kín với anh".
@@ -174,5 +174,6 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
 - 1.3.0 (29/12/2026, không đăng riêng): gói làng đẹp. Nằm luôn trong 1.4.0.
 - 1.4.0 (29/12/2026): năm có tính nết, hương ước, bia đá cổ, hơn nghìn câu thoại. Đã thử trong Wine, chờ anh đẩy tag.
+- Trailer giai đoạn một (29/12/2026, chương một, bản 1.0 tới 1.4): 100 giây, giao trong chat.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

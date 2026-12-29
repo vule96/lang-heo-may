@@ -11,6 +11,8 @@
 //	          luu=dir o=2                                                                    keep that farm as save 2
 //	          phien=cho_dem sap=nep+gu can=bo_om quen=khuy                                   a market day of that kind, who sells, who needs, who comes
 //	xuong phim out.mp4|out.png chang1 [khung=30]                              a film, or a contact sheet of every 30th frame
+//	xuong trailer out.mp4 [canh=cuoc+hoi]                                     the trailer; with canh only these scenes are filmed again
+//	xuong trailer out.png khung=30 [canh=cuoc] [cols=4] | hinh=200 canh=cuoc   a contact sheet of it, or one frame of a scene
 //	xuong choi ngay=360 luong=6 seed=1 [tho=1] [giong=1] [lieu=1] [luu=dir o=2]          the bot farms for so many days; tho = he also mines, fishes, builds; giong = his animals have young; luu = keep the farm as save o
 //	xuong nhac out.wav xuan 60 [chim]                                          a tune, with the air of a place
 //	xuong tieng out.wav bo de_con gau_xa                                       noises, two seconds each
@@ -64,6 +66,15 @@ func main() {
 		f := newFilm(db, art, os.Args[2], n)
 		films[os.Args[3]](f)
 		f.finish()
+		return
+	}
+	if os.Args[1] == "trailer" {
+		m := map[string]string{}
+		for _, a := range os.Args[3:] {
+			k, v, _ := strings.Cut(a, "=")
+			m[k] = v
+		}
+		letter(db, art, os.Args[2], m)
 		return
 	}
 	if os.Args[1] == "canh" { // canh out.png scene... : every scene in three pictures, three scenes to a line
@@ -528,6 +539,9 @@ func tune(out string, a []string) error {
 		return err
 	}
 	m.Wait()
+	if err := m.Learn("thu_gui_ong", letterTune); err != nil { // that of the trailer
+		return err
+	}
 	m.Music(a[0])
 	if len(a) > 2 {
 		m.Ambient(a[2])

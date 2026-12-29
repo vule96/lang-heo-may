@@ -245,6 +245,8 @@ go run ./cmd/xuong anh h.png map=ben_thuyen x=33 y=42 thuyen=xeo_dua+cu_lao     
 go run ./cmd/xuong choi ngay=360 seed=1 tho=1 lang=cau+dinh+ben          máy tự chơi, cầu đình bến có sẵn từ đầu
 go run ./cmd/xuong tieng d.wav bo de_con gau                             nghe thử tiếng
 go run ./cmd/xuong phim c.mp4 chang5                                      quay phim (cần ffmpeg); tên phim ở đầu mỗi file film*.go
+go run ./cmd/xuong trailer t.mp4                                          quay trailer; thêm canh=hoi+tet thì chỉ quay lại hai cảnh ấy rồi ghép
+go run ./cmd/xuong trailer t.png canh=hoi khung=30                        bảng ảnh của một cảnh trong trailer; hinh=200 là một khung hình đủ cỡ
 ```
 
 ## Giấy phép
