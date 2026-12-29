@@ -20,8 +20,8 @@ var hours = []struct {
 func air(min int, weather string, outdoor bool) tint {
 	min %= 1440
 	if !outdoor {
-		if min < 330 || min > 1110 {
-			return tint{[3]float64{.94, .84, .74}, [3]float64{6, 2, 0}}
+		if after(min) {
+			return tint{[3]float64{.74, .66, .74}, [3]float64{4, 2, 6}}
 		}
 		return tint{[3]float64{1, 1, 1}, [3]float64{}}
 	}

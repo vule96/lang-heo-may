@@ -97,7 +97,7 @@ func (g *Game) drawHerd(m *world.Map, cx, cy int, add func(int, func())) {
 	}
 	for i, n := range g.S.Nests {
 		if q := m.Places[fmt.Sprintf("o%d", i+1)]; n.Days > 0 {
-			add(int(q.Y)-11, func() { v.Draw(g.A.S("p/o_trung"), int(q.X)-8-cx, int(q.Y)-23-cy) })
+			add(int(q.Y)-11, func() { v.Draw(g.A.S("p/o_trung"), int(q.X)-13-cx, int(q.Y)-36-cy) })
 		}
 	}
 }

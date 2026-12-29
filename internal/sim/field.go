@@ -33,7 +33,7 @@ type Plot struct {
 }
 
 // GlassX and its fellows are the bed in the greenhouse: art/phong.py draws the same rectangle.
-const GlassX, GlassY, GlassW, GlassH = 2, 5, 15, 8
+const GlassX, GlassY, GlassW, GlassH = 2, 6, 15, 8
 
 // Plot of a map, nil where nothing can be ploughed.
 func (s *State) Plot(m string) *Plot {

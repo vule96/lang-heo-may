@@ -17,7 +17,8 @@ func (w *World) Fit() {
 			}
 			return ok
 		}
-		for i := 1; put("mang"+strconv.Itoa(i), "mang"+strconv.Itoa(i), 25, 10); i++ {
+		pic := w.DB.Pics["p/mang_co"]
+		for i := 1; put("mang"+strconv.Itoa(i), "mang"+strconv.Itoa(i), pic[2], pic[3]); i++ {
 		}
 		for _, k := range w.DB.Machines {
 			if w.S.Owns(k.ID) {

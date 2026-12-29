@@ -32,10 +32,11 @@ type cast struct {
 	Still int
 	Rise  int // the picture is moved up by this much, out from under the speech board
 	Props []prop
-	Bare  bool     // without the stands and decorations of today
-	Gone  []string // without these
-	Unlit bool     // their lamps are out
-	Wares []string // on the player's own stand
+	Bare  bool                                    // without the stands and decorations of today
+	Gone  []string                                // without these
+	Unlit bool                                    // their lamps are out
+	Wares []string                                // on the player's own stand
+	Also  func(cx, cy int, add func(int, func())) // draws more among the rest, under the same light
 }
 
 type piece struct {
@@ -102,8 +103,8 @@ func (g *Game) village(c cast) {
 	} else {
 		v.Copy(g.A.Ground(m.Map, se), cx, cy)
 		if m.ID == g.S.House() { // its own colours: the wall of one picture, the floor of another
-			v.CopyRows(g.A.Room(m.ID, g.S.Paint[0]), cx, cy, 0, 42)
-			v.CopyRows(g.A.Room(m.ID, g.S.Paint[1]), cx, cy, 42, m.H*16)
+			v.CopyRows(g.A.Room(m.ID, g.S.Paint[0]), cx, cy, 0, 64)
+			v.CopyRows(g.A.Room(m.ID, g.S.Paint[1]), cx, cy, 64, m.H*16)
 		}
 	}
 	if m.Outdoor || len(m.Lamps) > 0 {
@@ -132,6 +133,7 @@ func (g *Game) village(c cast) {
 		clock = g.S.Clock()
 	}
 	var panes [][3]int // windows with a lamp behind them, on the screen
+	g.sunbeams(m, clock, cx, cy)
 	things := m.Things
 	things = append(things[:len(things):len(things)], g.roomThings(m)...)
 	for _, q := range m.Stalls {
@@ -172,10 +174,12 @@ func (g *Game) village(c cast) {
 			}
 		case moving[t.Name] > 0:
 			s = g.A.In(t.Name+string(rune('0'+g.T/9%moving[t.Name])), se)
-		case t.Name == "guong":
+		case t.Name == "guong" && m.Outdoor: // the wheel; indoors it is a mirror
 			s = g.A.S("v/guong" + map[bool]string{true: "1", false: "0"}[g.T/9%2 == 1 && se != 3])
 		case m.Outdoor:
 			s = g.A.In(t.Name, se)
+		case strings.HasPrefix(t.Name, "cua_so"):
+			s = g.A.S(fmt.Sprintf("p/%s.%d%s", t.Name, se, map[bool]string{true: ".dem"}[after(clock)]))
 		default:
 			s = g.A.S("p/" + t.Name)
 		}
@@ -247,12 +251,12 @@ func (g *Game) village(c cast) {
 			continue
 		}
 		if c.Me == &g.W.Me && g.W.Abed(p) {
-			add(94, func() { g.abed(p, cx, cy) })
+			add(110, func() { g.abed(p, cx, cy) }) // just before the foot of the beds
 			continue
 		}
 		small := p.P.Tiny() || p.P.Kind == "con"
 		f, at := stand(&p.Body), world.Pt{X: p.X, Y: p.Y}
-		if q, ok := seat(m, &p.Body); ok && !small && p.Hop == 0 && p.Hand == nil {
+		if q, ok := g.seat(m, &p.Body); ok && !small && p.Hop == 0 && p.Hand == nil {
 			f, at = sitting, q
 		}
 		add(int(at.Y), func() {
@@ -297,6 +301,9 @@ func (g *Game) village(c cast) {
 			})
 		}
 	}
+	if c.Also != nil {
+		c.Also(cx, cy, add)
+	}
 	sort.SliceStable(ps, func(i, j int) bool { return ps[i].y < ps[j].y })
 	for _, p := range ps {
 		p.draw()
@@ -320,6 +327,20 @@ func (g *Game) village(c cast) {
 				g.lamp.add(v, q[0]-cx, q[1]-cy, q[2], .95+.05*math.Sin(float64(g.T)/13+float64(i)*1.9))
 			}
 			g.lamp.add(v, int(c.X)-cx, int(c.Y)-14-cy, 58, .4)
+			light = g.lamp.buf
+		} else if !m.Outdoor && after(clock) {
+			g.lamp.start(len(v.Pix))
+			lit := false
+			for i, t := range things {
+				if q, ok := shine[t.Name]; ok {
+					s := g.A.S("p/" + t.Name)
+					g.lamp.add(v, t.X+s.W/2-cx, t.Y+s.H-q[0]-cy, q[1], .9+.05*math.Sin(float64(g.T)/11+float64(i)*2.3))
+					lit = lit || q[1] > 70
+				}
+			}
+			if !lit || m.W > 20 {
+				g.lamp.add(v, m.W*8-cx, m.H*8-cy, 150, .85)
+			}
 			light = g.lamp.buf
 		} else if dark := 1 - (a.mul[0]+a.mul[1])/2; dark > .22 && m.Outdoor {
 			l := &g.lamp
@@ -425,22 +446,57 @@ func gone(n string) bool {
 	return n == "sen" || n == "lasen" || strings.HasPrefix(n, "vuon_") && n != "vuon_cai_thao" && n != "vuon_bap_cai"
 }
 
-// seat is the stool or bench that somebody has come to rest at, if there is one: where his feet are when he sits on it.
-func seat(m *world.Map, b *world.Body) (p world.Pt, ok bool) {
+// seat is the stool, chair or bench that somebody has come to rest at, if there is one: where his feet are when he sits on it.
+func (g *Game) seat(m *world.Map, b *world.Body) (p world.Pt, ok bool) {
 	if b.Go {
 		return p, false
 	}
+	dir := "p/"
+	if m.Outdoor {
+		dir = "v/"
+	}
 	for _, q := range m.Things {
-		dx, dy := b.X-float64(q.X), b.Y-float64(q.Y)
-		switch {
-		case q.Name == "ghe" && dx > 0 && dx < 12 && dy > 1 && dy < 13:
-			return world.Pt{X: float64(q.X + 6), Y: float64(q.Y + 11)}, true
-		case q.Name == "ghe_dai" && dx > 1 && dx < 29 && dy > 5 && dy < 24:
-			return world.Pt{X: b.X, Y: float64(q.Y + 11)}, true
+		if q.Name != "ghe" && q.Name != "ghe_dua" && q.Name != "ghe_dai" {
+			continue
+		}
+		s := g.A.In(dir+q.Name, 0)
+		dx, dy := b.X-float64(q.X), b.Y-float64(q.Y+s.H)
+		if dx > 0 && dx < float64(s.W) && dy > -11 && dy < 15 {
+			p = world.Pt{X: float64(q.X + s.W/2), Y: float64(q.Y + s.H + 1)}
+			if q.Name == "ghe_dai" {
+				p.X = b.X
+			}
+			return p, true
 		}
 	}
 	return p, false
 }
+
+// after tells whether lamps burn in the houses.
+func after(clock int) bool { return clock >= 18*60+20 || clock < 5*60+40 }
+
+// sunbeams are what falls through the windows of a room on a fine day; they wander over the floor with the hours.
+func (g *Game) sunbeams(m *world.Map, clock, cx, cy int) {
+	if m.Outdoor || len(m.Lamps) > 0 || g.S.Weather != "nang" || clock < 6*60+40 || clock > 17*60 {
+		return
+	}
+	k := float64(clock-12*60) / 300
+	power := 46 * (1 - .55*k*k)
+	for _, t := range m.Things {
+		if !strings.HasPrefix(t.Name, "cua_so") {
+			continue
+		}
+		for j := range 46 {
+			a := uint32(power * (1 - float64(j)/46))
+			x := t.X + 5 - int(k*float64(j+8)*.7) - cx
+			g.View.Shade(x, 64+j-cy, 11, 1, gfx.RGB(0xfff4c8), a)
+			g.View.Shade(x+13, 64+j-cy, 11, 1, gfx.RGB(0xfff4c8), a)
+		}
+	}
+}
+
+// shine is what gives light in a room after dark: how high above its foot, and how far.
+var shine = map[string][2]int{"den_treo": {12, 74}, "den_dung": {38, 84}, "bep": {8, 34}, "be_ren": {22, 78}, "lo_nung": {8, 70}, "ban_tho": {44, 60}, "bat_huong": {24, 30}, "den_long_lua": {12, 74}, "den_keo_quan": {12, 74}, "tivi": {24, 34}}
 
 // board turns a village pixel into a place on the 640x360 board.
 func (g *Game) board(x, y float64) (int, int) {

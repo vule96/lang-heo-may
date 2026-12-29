@@ -21,7 +21,7 @@ func (s *State) House() string {
 }
 
 const (
-	wallFoot = 48 // where the back wall of every own house ends
+	wallFoot = 64 // where the back wall of every own house ends
 	deep     = 11 // how much floor a standing piece takes
 )
 
@@ -75,14 +75,15 @@ func (s *State) CanStand(f *data.Furniture, x, y, skip int) string {
 		}
 		return ""
 	case "tuong":
-		if all.y < 10 || y > wallFoot-7 {
+		if all.y < 12 || y > wallFoot-8 {
 			return "Món này treo trên tường."
 		}
 		for _, t := range m.Things {
 			if len(t) > 3 { // windows and the calendar
 				tx, _ := t[1].(float64)
 				ty, _ := t[2].(float64)
-				if all.hits(box{int(tx) - 1, int(ty) - 1, 24, 17}) {
+				n, _ := t[0].(string)
+				if pic := s.db.Pics["p/"+n]; all.hits(box{int(tx), int(ty), pic[2], pic[3]}) {
 					return "Vướng cái đang treo ở đó."
 				}
 			}
@@ -161,6 +162,22 @@ func (s *State) Put(i, x, y int) string {
 	}
 	p.X, p.Y, p.Out = x, y, false
 	return ""
+}
+
+// rearrange fits the furniture of an older farm to rooms with higher walls and to larger pieces: everything goes down by a tile
+// once, and what stands badly now waits in the store room.
+func (s *State) rearrange() {
+	if s.Count["tuong_cao"] == 0 {
+		s.Count["tuong_cao"] = 1
+		for i := range s.Rooms {
+			s.Rooms[i].Y += 16
+		}
+	}
+	for i := range s.Rooms {
+		if q := &s.Rooms[i]; !q.Out && (s.db.Furn[q.ID] == nil || s.CanStand(s.db.Furn[q.ID], q.X, q.Y, i) != "") {
+			q.Out = true
+		}
+	}
 }
 
 // furnish brings in what comes with a new part of the house; what finds no room waits in the store room.

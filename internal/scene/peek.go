@@ -50,6 +50,10 @@ func (g *Game) Peek(what string) {
 		g.Push(&keys{})
 	case "sleep":
 		g.Push(newSleep(g))
+	case "abed":
+		g.Push(turnIn(g))
+	case "rising":
+		g.Push(&rising{})
 	case "morning":
 		g.Push(&bed{stage: 2})
 	case "tv":
@@ -249,7 +253,7 @@ func (g *Game) Look() Glance {
 		return q
 	case *bag:
 		return Glance{Screen: "bag", Cur: t.cur, Ready: true}
-	case *bed:
+	case *bed, *rising:
 		return Glance{Screen: "sleep"}
 	case *cut:
 		return Glance{Screen: "cut"}

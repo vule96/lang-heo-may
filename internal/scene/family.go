@@ -329,27 +329,40 @@ func (g *Game) crawler(a *world.Actor, cx, cy int, shadow func(x, y, rx, ry int)
 	}
 }
 
-// abed shows a head on the pillow and draws the blanket up to the chin. The beds stand where art/phong.py puts them.
+// abed shows a head on the pillow and draws the quilt up to the chin.
 func (g *Game) abed(a *world.Actor, cx, cy int) {
 	if strings.HasPrefix(a.P.Pic, "be_bo") { // in the cradle
 		return
 	}
-	x, bed := 22, "p/giuong2_do" // his side is on the left
-	mid := x + 25
-	switch a.P.ID {
-	case "con0":
-		x, bed, mid = 402, "p/giuong_hong", 413
-	case "con1":
-		x, bed, mid = 443, "p/giuong_vang", 454
+	name := map[string]string{"con0": "giuong_hong", "con1": "giuong_vang"}[a.P.ID]
+	if name == "" {
+		name = "giuong2_"
 	}
-	const top, chin = 53, 75
-	h := g.A.Head(g.A.Row(a.P), 18)
-	g.View.Draw(h, mid-13-cx, chin-17-cy)
-	b := g.A.S(bed)
-	g.View.Draw(b.Sub(0, 21, b.W, b.H-21), x-cx, top+21-cy)
-	if g.T/40%3 > 0 {
-		g.View.Draw(g.A.S("u/b_ngu"), mid-2-cx, chin-34-cy+int(1.5*math.Sin(float64(g.T)/20)))
+	for _, t := range g.W.Maps[a.Map].Things {
+		if !strings.HasPrefix(t.Name, name) {
+			continue
+		}
+		s := g.A.S("p/" + t.Name)
+		x := t.X + s.W/2
+		if name == "giuong2_" { // his side is on the left
+			x = t.X + s.W - 14
+		}
+		g.tuck(s, t.X, t.Y, x, g.A.Head(g.A.Row(a.P), 18), cx, cy, 0)
+		if g.T/40%3 > 0 {
+			g.View.Draw(g.A.S("u/b_ngu"), x-2-cx, t.Y-12-cy+int(1.5*math.Sin(float64(g.T)/20)))
+		}
+		return
 	}
+}
+
+// The quilt of a bed begins at this row of its picture (art/do_go.py), the pillow lies above it.
+const quilt = 31
+
+// tuck lays a head on the pillow of the bed at bx, by, its middle at x, and draws the quilt over what is below it; low = how
+// far the quilt is still pushed down.
+func (g *Game) tuck(bed gfx.Sprite, bx, by, x int, head gfx.Sprite, cx, cy, low int) {
+	g.View.Draw(head, x-head.W/2-cx, by+quilt+1-head.H-cy)
+	g.View.Draw(bed.Sub(0, quilt+low, bed.W, bed.H-quilt-low), bx-cx, by+quilt+low-cy)
 }
 
 // toiling shows what one of the little folk is doing: drops from a can, or a sheaf over the head.

@@ -262,6 +262,21 @@ var noises = map[string]func() *clip{
 		p.dust(0, .5, 620, 220, 1, .012, .3, .7)
 		return p.done(.42, .03)
 	},
+	"nem_giuong": func() *clip { // a mattress takes him in: something soft, then the springs
+		p := newPad(.7, 26)
+		p.thud(0, 88, .22, 1)
+		p.dust(0, .3, 900, 380, 1, .01, .18, .7)
+		p.glide(.05, .09, 260, 420, .22, 1, .4)
+		p.glide(.17, .09, 400, 300, .16, 1, .4)
+		p.glide(.29, .08, 300, 390, .10, 1, .4)
+		return p.done(.28, .03)
+	},
+	"chan_keo": func() *clip { // a quilt pulled up
+		p := newPad(.5, 27)
+		p.dust(0, .22, 1400, 2600, 1.2, .08, .1, .8)
+		p.dust(.18, .26, 2300, 1200, 1.2, .05, .16, .7)
+		return p.done(.14, .05)
+	},
 	"ngap": func() *clip { // a long yawn
 		p := newPad(1.5, 24)
 		p.glide(.02, .5, 210, 330, .8, 1, .5, .3, .1)

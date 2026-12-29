@@ -5,6 +5,7 @@ import (
 	"heomay/internal/data"
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
+	"heomay/internal/world"
 	"sort"
 	"strings"
 )
@@ -566,7 +567,10 @@ func (k *keys) Draw(g *Game) {
 // ---------------------------------------------------------------- going to bed
 
 type bed struct {
-	stage int
+	stage int // -1 he hops in, 0 the day's account, 1 lights out, 2 the new day on a leaf, 3 that goes too
+	lair  berth
+	from  world.Pt // where he takes his run
+	fluff play     // lends its flying bits: down from the pillow
 	t     int
 	sold  []sim.Sale
 	sum   int
@@ -586,6 +590,10 @@ func newSleep(g *Game) *bed {
 
 func (b *bed) Update(g *Game) {
 	b.t++
+	if b.stage < 0 {
+		b.hop(g)
+		return
+	}
 	if b.stage == 0 && b.t > 20 && (g.hit(BOk|BBack) || g.In.Click) {
 		b.stage = 1
 		g.Snd.Play("ngu")
@@ -610,7 +618,7 @@ func (b *bed) Update(g *Game) {
 	}
 	if b.stage == 2 && (b.t > 150 || b.t > 40 && (g.hit(BOk|BBack) || g.In.Click)) {
 		b.stage = 3
-		g.Fade(func() { g.Pop(); g.wake() })
+		g.Fade(func() { g.Pop(); g.Push(&rising{}) })
 	}
 }
 
@@ -671,7 +679,7 @@ func (g *Game) stories(l []sim.News, then func()) {
 	then()
 }
 
-func (b *bed) Covers() bool { return b.stage >= 2 }
+func (b *bed) Covers() bool { return b.stage >= 2 || b.lair.s.Ok() }
 
 func (b *bed) Draw(g *Game) {
 	p := &g.P
@@ -685,7 +693,14 @@ func (b *bed) Draw(g *Game) {
 		p.Text(g.A.F, w, 320, 236, gfx.Style{Col: white, Al: gfx.Center})
 		return
 	}
-	p.Shade(0, 0, 640, 360, night, 130)
+	if b.lair.s.Ok() {
+		if b.stage < 0 {
+			b.room(g, b.t)
+			return
+		}
+		b.room(g, dims+b.t)
+	}
+	p.Shade(0, 0, 640, 360, night, 90)
 	n := len(b.sold)
 	h := 84 + max(1, min(n, 9))*20
 	x, y := 170, (360-h)/2

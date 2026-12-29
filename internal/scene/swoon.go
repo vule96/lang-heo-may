@@ -320,7 +320,7 @@ func (q *waking) Update(g *Game) {
 	if q.t++; q.t == 1 {
 		if a := g.W.ByID["thien"]; a != nil { // the doctor has watched over him
 			b := g.bed()
-			a.Map, a.X, a.Y, a.Dir, a.Go, a.Away = g.W.Me.Map, b.x-21, b.y+53, world.Right, false, false
+			a.Map, a.X, a.Y, a.Dir, a.Go, a.Away = g.W.Me.Map, b.x-28, b.y+58, world.Right, false, false
 		}
 	}
 	if q.t < coming && g.S.Count["faint"] > 1 && g.hit(BOk|BBack|BMenu) {
@@ -337,7 +337,8 @@ func (q *waking) Update(g *Game) {
 }
 
 type berth struct {
-	x, y float64 // the middle of the pillow's upper edge
+	x, y float64 // the middle of his pillow, the upper edge of the bed
+	left int
 	s    gfx.Sprite
 }
 
@@ -354,11 +355,11 @@ func (g *Game) bed() berth {
 			s = g.A.In(t.Name, 0)
 		}
 		x := float64(t.X + s.W/2)
-		if s.W > 30 { // his side of the wide one
-			x = float64(t.X + 11)
+		if s.W > 40 { // his side of the wide one
+			x = float64(t.X + 14)
 		}
-		if d := math.Hypot(x-g.W.Me.X, float64(t.Y+30)-g.W.Me.Y); d < best {
-			best, o = d, berth{x, float64(t.Y), s}
+		if d := math.Hypot(x-g.W.Me.X, float64(t.Y+45)-g.W.Me.Y); d < best {
+			best, o = d, berth{x, float64(t.Y), t.X, s}
 		}
 	}
 	return o
@@ -378,13 +379,13 @@ func (q *waking) Draw(g *Game) {
 		net = map[bool]string{true: "ngai", false: "met"}[q.sleep]
 	}
 	h, _ := g.A.MeAs(world.Down, 0, Bare, net)
-	v.Draw(h.Sub(5, 5, 20, 19), x-10, y+4)
+	v.Draw(h.Sub(0, 0, h.W, 25), x-15, y+quilt-23)
 	if b.s.H > 0 {
-		v.Draw(b.s.Sub(0, 21, b.s.W, b.s.H-21), x-b.s.W/2, y+21+(g.T/40%2))
+		v.Draw(b.s.Sub(0, quilt, b.s.W, b.s.H-quilt), b.left-int(g.cam[0]), y+quilt+(g.T/40%2))
 	}
 	if !q.sleep { // a wet cloth
-		v.Fill(x-6, y+12, 12, 4, gfx.RGB(0x7aa8d8))
-		v.Fill(x-5, y+12, 10, 3, gfx.RGB(0xe8f4ff))
+		v.Fill(x-7, y+quilt-13, 14, 4, gfx.RGB(0x7aa8d8))
+		v.Fill(x-6, y+quilt-13, 12, 3, gfx.RGB(0xe8f4ff))
 	}
 	open := 1.
 	switch t := float64(q.t); { // it takes him three tries

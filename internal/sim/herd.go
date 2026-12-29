@@ -615,7 +615,7 @@ func (s *State) feed(b *Beast, k *data.Kind, grazed bool, r *rand.Rand) {
 		b.Wait = k.Every
 		m := s.db.Maps[s.Barn(k.House)]
 		if len(s.Eggs) < 60 {
-			s.Eggs = append(s.Eggs, Egg{k.House, 24 + r.IntN(m.W*16-48), 126 + r.IntN(m.H*16-126-24), k.Give, b.Grade()})
+			s.Eggs = append(s.Eggs, Egg{k.House, 24 + r.IntN(m.W*16-48), 142 + r.IntN(m.H*16-142-24), k.Give, b.Grade()})
 		}
 	}
 }

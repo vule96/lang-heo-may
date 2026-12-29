@@ -90,7 +90,7 @@ func init() {
 			}
 			g.Ask(nil, "", ask, []string{"Ngủ thôi", "Chưa buồn ngủ"}, func(i int) {
 				if i == 0 {
-					g.Push(newSleep(g))
+					g.Push(turnIn(g))
 				}
 			})
 		}},

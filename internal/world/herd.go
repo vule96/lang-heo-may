@@ -189,10 +189,10 @@ func (w *World) settle(a *Animal) {
 		a.Map = w.S.Barn(k.House)
 		m := w.Maps[a.Map]
 		if p, ok := m.Places["o"+strconv.Itoa(a.B.Nest)]; ok { // on her eggs
-			a.X, a.Y, a.Dir, a.Pose, a.wait = p.X, p.Y-7, Down, Lying, 1<<30
+			a.X, a.Y, a.Dir, a.Pose, a.wait = p.X, p.Y-17, Down, Lying, 1<<30
 			return
 		}
-		a.box = Box{18, 124, m.W*16 - 36, m.H*16 - 142}
+		a.box = Box{18, 140, m.W*16 - 36, m.H*16 - 158}
 	}
 	w.drop(a)
 }
