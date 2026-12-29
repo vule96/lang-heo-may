@@ -4,6 +4,7 @@ import sys
 import json
 from noi_that import *
 from ve_dat import luu_png, T
+import hang
 
 SAN = dict(
     go=("#e0a868", "#c98c50", "#a86c3e", "#eebc80"),
@@ -1083,27 +1084,7 @@ phong(
     "rung",
     [(5, 6.4, 6, 3.2, "#7cb870")],
 )
-for id_, ten_ in (("mo_thac", "Mỏ Thác"), ("mo_ho", "Mỏ Hồ")):
-    phong(
-        id_,
-        ten_,
-        15,
-        11,
-        "da",
-        "da",
-        [
-            ("ke_da", 3.4, 3.9),
-            ("ke_dung_cu", 11.6, 3.9),
-            ("cua_trong", 7.5, 3.05, 0),
-            ("den_treo", 6, 1.8),
-            ("den_treo", 9, 1.8),
-            ("thung_ruou", 1.8, 8.6),
-            ("cui_nho", 12.8, 8.4),
-            ("ban_dam", 4, 7),
-        ],
-        dict(xuong=(7.5, 3.9, "len"), quay=(4, 5.4), khach=(4, 8, "len")),
-        "nui",
-    )
+RM.update(hang.SANH)
 # ------------------------------------------------------------------ the fourth stage: newcomers and lodges
 tiem(
     "nha_khach",

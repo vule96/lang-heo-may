@@ -33,7 +33,7 @@ func siteOf(job string) site {
 	case "guong":
 		return site{yard, []Thing{{"nen_mong", 742, 322, true}, {"dong_go", 748, 392, false}, {"ngua_go", 756, 430, false}}, [2]Spot{{764, 382, Up}, {794, 384, Up}}}
 	case "chuong_ga_lon":
-		return site{yard, []Thing{{"gian_giao", 668, 116, false}, {"dong_go", 544, 146, false}, {"ngua_go", 640, 170, false}}, [2]Spot{{688, 188, Up}, {574, 192, Up}}}
+		return site{yard, []Thing{{"gian_giao", 668, 116, false}, {"dong_go", 544, 146, false}, {"ngua_go", 640, 170, false}}, [2]Spot{{655, 190, Right}, {574, 192, Up}}}
 	case "chuong_bo_lon":
 		return site{yard, []Thing{{"gian_giao", 912, 128, false}, {"dong_go", 770, 200, false}, {"ngua_go", 896, 206, false}}, [2]Spot{{912, 216, Up}, {800, 212, Up}}}
 	case "chuong_ngua":

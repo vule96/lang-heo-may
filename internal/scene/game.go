@@ -108,6 +108,7 @@ type Game struct {
 	parts    particles
 	feel     feeling
 	lamp     lamps
+	below    *deep // the storey of a mine one is on, painted
 	bugs     swarm
 	airKey   tint
 	airLut   *[3][256]uint8

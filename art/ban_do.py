@@ -87,9 +87,9 @@ def nong_trai():
     d.dat("bui_hong", 41.8, 18.2)
     d.hoa("vang", 41.4, 20.8)
     d.dat("cay_phuong", 21.8, 20.8)
-    for i, (x, y) in enumerate(((43.4, 14.3), (58.9, 13.6), (57.6, 32.4))):  # bells that call the animals
+    for i, (x, y) in enumerate(((43.4, 13.9), (58.9, 13.2), (57.6, 32.4))):  # bells that call the animals
         d.dat("chuong_treo", x, y)
-        d.diem(**{f"chuong{i + 1}": (x - 1.1, y + 0.6, "len")})
+        d.diem(**{f"chuong{i + 1}": (x - 1.1, y + 0.45, "len")})
     # ---- the edges
     d.dong_co([(-2, 17.6, 6.4, 40), (-2, 50.6, 70, 8)])
     d.rung(0, 16.8, 6, 34, 9, CAY, 2.6)

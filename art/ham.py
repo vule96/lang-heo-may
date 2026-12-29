@@ -179,6 +179,7 @@ def tinh_the(n, l, seed=0):
 
 def bo_da(n):
     k, kd, sd = "h_" + n, "hd_" + n, sum(map(ord, n))
+    HAM[f"{n}.mau"] = np.array([[(*C(c), 255) for c in LOOK[n][0] + (LOOK[n][2],)]], np.uint8)  # its colours, for the painter
     moss = {"xanh": 0.42, "dat": 0.12, "da": 0.16}.get(n, 0)
     HAM[f"{n}.san"], HAM[f"{n}.tran"] = dat_nen(n), tran(n)
     for i, (w, h) in enumerate(((23, 16), (18, 14), (26, 17), (16, 13), (21, 17), (24, 15), (15, 14), (20, 15))):
@@ -527,8 +528,8 @@ for i_, l_ in enumerate((((6, 15, 9, 6), (13, 15, 11, 9), (17, 15, 5, 3)), ((5, 
     HAM[f"nam{i_}"] = nam_sang(l_, ("#d8fff4", "#5ce0d0", "#2c9cac", "#14485c"))
     HAM[f"nam{i_}.lua"] = nam_sang(l_, ("#fff4b8", "#ffb03c", "#e0602c", "#702018"))
 HAM["day"] = spr(
-    "\n".join([".#ab#.", "#ab#..", "#ba#..", ".#ab#.", "..#ab#", "..#ba#"] * 6 + [".#ab#.", "#abba#", "#a##b#", "#b##a#", ".#ab#."]),
-    dict(PAL, a="#f4dca8", b="#c89c5c"),
+    "\n".join("#" + "".join("ab"[(i + k) % 5 > 2] for i in range(3)) + "#" for k in range(56)) + "\n#aab#\n#a#b#\n#abb#\n.###.",
+    dict(PAL, a="#f4dca8", b="#b88a50", **{"#": "#5c3c2c"}),
 )
 BAT = """
 #...#.......#...#

@@ -687,7 +687,7 @@ func (p *play) motion(g *Game) {
 	}
 	if r.Stair {
 		g.Snd.Play("tim_ra")
-		g.Note("Tìm thấy lối xuống rồi!", g.A.S("m/thang"))
+		g.Note("Tìm thấy lối xuống rồi!", g.A.S("m/bac"))
 	}
 	p.receive(g, r.Give)
 }
@@ -1212,7 +1212,7 @@ func (p *play) hud(g *Game) {
 		w := g.A.F.Width(t) + 34
 		b.Shade(320-w/2+2, 9, w-2, 21, night, 86)
 		b.Plate(320-w/2, 6, w, 22, gfx.RGB(0x8c7ca8), fill, gfx.RGB(0x3c3054))
-		b.Draw(g.A.S("m/thang"), 320-w/2+7, 9)
+		b.Draw(g.A.S("m/bac"), 320-w/2+7, 9)
 		b.T(t, 320-w/2+26, 14, ink)
 	}
 	g.coins()

@@ -28,6 +28,7 @@ import bo_nha
 import nha_lon
 import ve_dat
 from ve_dat import luu_png
+import hang  # adds its lamps and its cart to the furniture
 
 OUT = "../assets"
 A = {}

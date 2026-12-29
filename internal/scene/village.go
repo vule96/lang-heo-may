@@ -106,7 +106,7 @@ func (g *Game) village(c cast) {
 			v.CopyRows(g.A.Room(m.ID, g.S.Paint[1]), cx, cy, 42, m.H*16)
 		}
 	}
-	if m.Outdoor {
+	if m.Outdoor || len(m.Lamps) > 0 {
 		g.water(m, cx, cy)
 	}
 	if m.ID == "nong_trai" && g.S.Count["xay:guong"] > 0 {
@@ -302,14 +302,24 @@ func (g *Game) village(c cast) {
 		p.draw()
 	}
 	a := air(clock, g.S.Weather, m.Outdoor)
-	if m.ID == world.Cave {
+	switch {
+	case m.ID == world.Cave:
 		a = caveAir
+	case len(m.Lamps) > 0:
+		a = hallAir
 	}
 	if a.mul != [3]float64{1, 1, 1} || a.add != [3]float64{} {
 		var light []uint8
 		if m.ID == world.Cave {
 			g.lamp.start(len(v.Pix))
 			g.caveLight(&g.lamp, cx, cy)
+			light = g.lamp.buf
+		} else if len(m.Lamps) > 0 {
+			g.lamp.start(len(v.Pix))
+			for i, q := range m.Lamps {
+				g.lamp.add(v, q[0]-cx, q[1]-cy, q[2], .95+.05*math.Sin(float64(g.T)/13+float64(i)*1.9))
+			}
+			g.lamp.add(v, int(c.X)-cx, int(c.Y)-14-cy, 58, .4)
 			light = g.lamp.buf
 		} else if dark := 1 - (a.mul[0]+a.mul[1])/2; dark > .22 && m.Outdoor {
 			l := &g.lamp
@@ -596,19 +606,22 @@ func (g *Game) fall(f [4]int, cx, cy int) {
 			v.Set(x0+i, y0+j, cs[t])
 		}
 	}
-	for i := 0; i < w+20; i += 3 { // foam
+	side := min(10, w/5)
+	for i := 0; i < w+2*side; i += 3 { // foam
 		a := float64(g.T)/11 + float64(i)*.7
-		x, y := x0-10+i, y0+h-3+int(3*math.Sin(a)*math.Sin(float64(i)*.31))
-		n := 3 + int(2.4*math.Abs(math.Sin(a*.6+float64(i))))
+		x, y := x0-side+i, y0+h-3+int(3*math.Sin(a)*math.Sin(float64(i)*.31))
+		n := 1 + side/5 + int((.6+float64(side)*.18)*math.Abs(math.Sin(a*.6+float64(i))))
 		v.Oval(x, y+2, n+2, n, cs[2], 200)
-		v.Oval(x, y, n, n-1, cs[4], 235)
+		v.Oval(x, y, n, max(1, n-1), cs[4], 235)
 	}
-	for i := 0; i < 9; i++ { // drops thrown up, and mist
+	for i := 0; i < 3+w/12; i++ { // drops thrown up, and mist
 		q := (g.T + i*23) % 60
 		x := x0 + int(hash(i*7+g.T/60)*float64(w))
-		y := y0 + h - 4 - int(14*math.Sin(float64(q)/60*math.Pi))
+		y := y0 + h - 4 - int(float64(6+side)*math.Sin(float64(q)/60*math.Pi))
 		v.Fill(x+q/12*(i%3-1), y, 1, 1, cs[4])
-		v.Oval(x0+w/2+int(float64(w/2)*math.Sin(float64(i)*2.1+float64(g.T)/90)), y0+h+3-q/6, 9, 4, cs[4], uint32(46-q*46/60))
+		if w > 40 {
+			v.Oval(x0+w/2+int(float64(w/2)*math.Sin(float64(i)*2.1+float64(g.T)/90)), y0+h+3-q/6, 9, 4, cs[4], uint32(46-q*46/60))
+		}
 	}
 }
 

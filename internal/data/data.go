@@ -197,6 +197,7 @@ type Map struct {
 	Spots   map[string][3]any     `json:"cho"`
 	Areas   map[string][4]float64 `json:"vung"`
 	Falls   [][4]int              `json:"thac"`
+	Lamps   [][3]int              `json:"den"` // halls under the ground: where it is light, and how far
 
 	walk []bool // eight-pixel cells of the largest piece of ground that hangs together
 }
