@@ -296,13 +296,13 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
-**Thiết kế ngày 29/12/2026, CHỜ ANH DUYỆT, chưa viết code.** Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.
+**Thiết kế ngày 29/12/2026. Anh duyệt cùng ngày, chốt cả ba điều bên dưới.** Chưa viết code. Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.
 
 Làm thành ba bản, bản nào cũng chơi được ngay: 2.0 người lớn lên, 2.1 học nghề, 2.2 làng bên.
 
 Máy chơi sáu năm: số thứ mới gặp còn 28, 18, 10 ở năm 4, 5, 6; từ năm 4 mỗi năm dư chừng 220 nghìn xu. **Đích:** mỗi năm ít nhất 30 thứ mới, một chuyện lớn cả làng nhắc tới, có chỗ đáng để tiêu.
 
-Ba điều chờ anh quyết: có người lớn lên rồi rời làng (có thư, Tết nào cũng về, vài người mấy năm sau về hẳn); vẽ đủ ba nơi mới (Xóm Mới, cánh đồng, làng Nồm); giữ kín với anh ai cưới ai, ai đi ai ở, bên thua chịu phạt gì, chuyện cũ hai làng. Cả ba mình đề xuất làm.
+Ba điều anh đã chốt: có người lớn lên rồi rời làng (có thư, Tết nào cũng về, vài người mấy năm sau về hẳn); vẽ đủ ba nơi mới (Xóm Mới, cánh đồng, làng Nồm); giữ kín với anh ai cưới ai, ai đi ai ở, bên thua chịu phạt gì, chuyện cũ hai làng.
 
 ### 2.0: người lớn lên
 
@@ -390,7 +390,7 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 
 ## Còn chờ anh quyết
 
-Thiết kế chương hai (mục "Bản 2.0"): ba điều ghi ở đầu mục ấy.
+Chưa có gì.
 
 Không làm: phần tô màu lông ba lớp của ý 1 và các họ màu hiếm đi kèm. Tối 28/12/2026 bộ kiểm tra an toàn tự động của Claude dừng phần này và dặn không viết lại, kể cả theo cách khác; nó không cho biết lý do. Claude ở chat khác đọc tới đây cũng đừng làm lại. Đã nói với anh ngày 29/12/2026.
 
