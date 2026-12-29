@@ -155,7 +155,7 @@ Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](doc
 
 1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
 2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong, anh đã chốt kiểu hình người (29/12/2026), chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
-3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong ở `main`; phần màu còn dở, bàn với anh rồi mới làm tiếp), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
+3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong; phần màu **không làm**, lý do ở cuối `docs/ke-hoach.md`), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
 4. **Bản 1.3.0, gói làng đẹp** (góp ý của anh sáng 29/12/2026): xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.3.0".
 5. **Bản 1.4.0** (29/12/2026): năm có tính nết, hương ước, bia đá cổ, thoại. Xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.4". **Dừng ở đây chờ anh xem lại.**
 6. **Bản 2.0, chương hai, năm 4 đến 6** (chỉ bắt đầu sau khi anh xem lại 1.4): trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.

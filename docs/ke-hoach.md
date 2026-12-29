@@ -85,11 +85,11 @@ Mở rộng thì tốn công hơn ước lượng ban đầu (hai ý "nhỏ" th�
 
 ### 1. Màu lông hiếm
 
-**Anh duyệt thiết kế ngày 28/12/2026.** Đang làm.
+**Anh duyệt thiết kế ngày 28/12/2026.** Xong phần dòng giống và lứa con; phần màu không làm.
 
 - Xong (28/12/2026, `internal/sim/kin.go`): đàn của làng thành đàn thật, tự có lứa mới, thỉnh thoảng có bố từ làng khác để đàn khỏi về một màu; con mình bán về ở với đàn ấy, vuốt thì nó nhận ra, chủ đàn cũng nhắc; ấp trứng chọn con mái ngồi ổ; phối giống thì từ 4 tim được chọn bố; con non theo mẹ, theo bố, có khi hiện lại màu của đời trước; thẻ con vật có tên mẹ và bà. Clip: `xuong phim ... dong_giong`.
 - Xong (28/12/2026, `litter.go`): lứa chó mèo, ngựa thứ hai, góc "Đã gặp" trên thẻ con vật. Máy tự chơi biết gây giống (`giong=1`), đã cho chạy mười năm với bốn hạt giống: đàn làng không phình, không về một màu; chừng một phần tám con non hiện lại màu đời trước.
-- Chưa làm, đang kẹt (xem cuối file): tô màu ba lớp và các họ màu hiếm, các đường ngoài lai, người làng tới xem và đặt tên.
+- Không làm (xem cuối file): tô màu ba lớp và các họ màu hiếm, cùng những thứ dựa vào nó (các đường ngoài lai, người làng tới xem và đặt tên).
 
 Màu lông nằm trong dòng giống của cả làng. Thư ông Nghé trong mùa xuân đầu kể chuồng ông Lành hồi trước đủ tám con. Ông mất, đàn ấy chia về các nhà. Nông trại có thú trở lại thì mấy dòng đó gặp nhau trong chuồng mình.
 
@@ -330,6 +330,8 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 
 ## Còn chờ anh quyết
 
-1. Phần tô màu lông ba lớp của ý 1 (và các họ màu hiếm đi kèm) bị bộ lọc an toàn tự động của Claude chặn tối 28/12/2026, không rõ lý do. Chưa làm, chờ bàn với anh.
+Chưa có gì.
+
+Không làm: phần tô màu lông ba lớp của ý 1 và các họ màu hiếm đi kèm. Tối 28/12/2026 bộ kiểm tra an toàn tự động của Claude dừng phần này và dặn không viết lại, kể cả theo cách khác; nó không cho biết lý do. Claude ở chat khác đọc tới đây cũng đừng làm lại. Đã nói với anh ngày 29/12/2026.
 
 Đã quyết: xong ý nào của bản 1.2 thì đẩy code lên git ý đó. Bản 2.0 không cụ nào trong làng mất, chỉ yếu dần và truyền nghề lại, giữ game ấm áp (Claude chọn, anh giao).
