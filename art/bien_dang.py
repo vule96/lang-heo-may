@@ -18,7 +18,8 @@ NET_ME = dict(
 
 
 def bien_dang(L, spec):
-    """[(name, spec)]: <bride or groom>.cuoi, con_trai.<mother>.nho|lon, con_gai.<mother>.nho|lon."""
+    """[(name, spec)]: <bride or groom>.cuoi, con_trai.<mother>.nho|lon, con_gai.<mother>.nho|lon, and .nho2|lon2 for a second
+    boy or a second girl: the same mother, but nobody takes one for the other."""
     P = {p["id"]: spec(p) for p in L}
     o = []
     for i in CO_DAU:
@@ -44,7 +45,16 @@ def bien_dang(L, spec):
                     q.pop("kinh", None)
                 else:
                     q.update(dang="be", ao=("co_tron", "ca_ro")[k], c=("#5cae8c", "#ffc4d8")[k], c2=("#ffe07a", "#e0507a")[k])
-                o.append((f"{('con_trai', 'con_gai')[k]}.{i}.{('lon', 'nho')[nho]}", q))
+                name = f"{('con_trai', 'con_gai')[k]}.{i}.{('lon', 'nho')[nho]}"
+                o.append((name, q))
+                other = NET_ME[CO_DAU[(CO_DAU.index(i) + 3) % 7]][k]  # another cut of hair, another temper, other clothes
+                q = dict({a: b for a, b in q.items() if a not in ("mai", "cai", "vet", "kinh", "mieng")}, net=other["net"])
+                if nho:
+                    q.update(toc=("dinh", "bob")[k], c=("#f0b04c", "#a88ce0")[k])
+                else:
+                    q.update({a: other[a] for a in ("toc", "mai", "cai") if a in other}, dau=("be_bu", "be")[q["dau"] == "be_bu"])
+                    q.update(c=("#e8964c", "#8cc8ec")[k], c2=("#f4f0d8", "#3c78b8")[k])
+                o.append((name + "2", q))
     for p in json.load(open("../data/nguoi_la.json")):  # those who only come by in a story
         o.append((p["id"], spec(p)))
     return o

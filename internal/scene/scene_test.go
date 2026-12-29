@@ -525,6 +525,31 @@ func TestShopsByMouse(t *testing.T) {
 	}
 }
 
+// Two daughters are not the image of one another, nor are two sons, and all of them have been painted.
+func TestSiblings(t *testing.T) {
+	g := load(t)
+	for _, mum := range g.DB.Folk {
+		if !mum.Love {
+			continue
+		}
+		for girl := range 2 {
+			for _, age := range []int{150, 300} { // on unsteady legs, and all over the village
+				s := sim.New(g.DB, "Vũ", "Heo May", 3)
+				s.Day = 400
+				for range 2 {
+					s.Kids = append(s.Kids, &sim.Kid{Name: "Na", Girl: girl == 1, Mum: mum.ID, Born: s.Day - age})
+				}
+				a, b := s.KidPerson(0), s.KidPerson(1)
+				_, one := g.A.rows[a.Face()]
+				_, two := g.A.rows[b.Face()]
+				if a.Face() == b.Face() || !one || !two {
+					t.Errorf("%s: %q %v and %q %v", mum.ID, a.Face(), one, b.Face(), two)
+				}
+			}
+		}
+	}
+}
+
 // Every letter in the code and in the data has its picture in the font.
 func TestLetters(t *testing.T) {
 	g := load(t)

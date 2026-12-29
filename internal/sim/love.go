@@ -3,6 +3,7 @@ package sim
 import (
 	"heomay/internal/data"
 	"math/rand/v2"
+	"slices"
 )
 
 // Wife is the player's own marriage.
@@ -504,11 +505,15 @@ func (s *State) KidPerson(i int) *data.Person {
 	if k.Girl {
 		p.Sex, who = "nu", "con_gai."
 	}
+	second := ""
+	if slices.ContainsFunc(s.Kids[:i], func(q *Kid) bool { return q.Girl == k.Girl && q.Mum == k.Mum }) { // not the image of the first
+		second = "2"
+	}
 	switch s.Growth(k) {
 	case Runs:
-		p.Age, p.Pic = 7, who+k.Mum+".lon"
+		p.Age, p.Pic = 7, who+k.Mum+".lon"+second
 	case Totters:
-		p.Pic = who + k.Mum + ".nho"
+		p.Pic = who + k.Mum + ".nho" + second
 	default:
 		p.Pic = "be_bo." + p.Sex
 	}

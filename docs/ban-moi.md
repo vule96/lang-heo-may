@@ -17,6 +17,8 @@ Bản 1.4.0: từ nay không năm nào giống năm nào. Cài đè lên bản c
 **Sửa**
 
 - Việc nào trả bằng cỏ khô thì lấy cỏ trong kho rơm, không đòi phải có trong túi.
+- Có hai con gái hay hai con trai thì hai đứa không còn giống hệt nhau.
+- Sổ "Người làng" và sổ "Chuyện" không còn tràn xuống dưới khung.
 - Chơi bằng chuột: bấm vào chỗ nào của cái giường, cái giếng, bảng tin, con đò, tảng đá, tán cây ăn quả cũng được, không phải nhắm đúng chân nó nữa.
 - Chỉ dùng chuột cũng đóng được mọi bảng: dấu x đỏ ở góc, hoặc bấm ra ngoài. Bấm vào mặt mình thì mở Cài đặt, bấm vào ô tiền thì mở sổ.
 

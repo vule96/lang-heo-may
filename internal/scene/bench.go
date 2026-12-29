@@ -253,13 +253,18 @@ func (b *bench) detail(g *Game, y int, o *offer) {
 		}
 	}
 	if o.area > 0 {
-		cx, cy := x+w/2, foot-24
-		for _, t := range sim.Area(o.area, 0, 0, 0, -1) {
-			X, Y := cx-7+t[0]*13, cy-18+t[1]*13
-			p.Fill(X, Y, 12, 12, gfx.RGB(0x9c6440))
-			p.Fill(X+1, Y+1, 10, 10, gfx.RGB(0xd09a64))
-			for k := range 3 {
-				p.Fill(X+2, Y+2+k*3, 8, 1, gfx.RGB(0x9c6440))
+		cx, cy := x+w/2, foot-18
+		tiles, far := sim.Area(o.area, 0, 0, 0, -1), 1
+		for _, t := range tiles {
+			far = max(far, -t[1])
+		}
+		n := min(13, (cy-24-ty)/far) // from over his hat up to the prices
+		for _, t := range tiles {
+			X, Y := cx-n/2+t[0]*n, cy-23+t[1]*n
+			p.Fill(X, Y, n-1, n-1, gfx.RGB(0x9c6440))
+			p.Fill(X+1, Y+1, n-3, n-3, gfx.RGB(0xd09a64))
+			for k := 2; k < n-3; k += 3 {
+				p.Fill(X+2, Y+k, n-5, 1, gfx.RGB(0x9c6440))
 			}
 		}
 		me, _ := g.A.Me(world.Up, 0, Hatted)
