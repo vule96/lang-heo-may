@@ -125,7 +125,6 @@ func (c *calendar) Draw(g *Game) {
 		}
 		p.Fill(x, y, cw-1, ch, e)
 		p.Fill(x+1, y+1, cw-3, ch-2, f)
-		p.Text(g.A.F, fmt.Sprint(n), x+3, y+4, gfx.Style{Col: t, Bold: now})
 		if ev := g.events(base + n); len(ev) > 0 {
 			ic := g.A.Big(ev[0].Icon, g.A.S(ev[0].Icon))
 			if ic.H > ch-6 {
@@ -140,6 +139,7 @@ func (c *calendar) Draw(g *Game) {
 			}
 			p.DrawEx(ic, x+(cw-1-ic.W)/2+2, y+ch-ic.H-2, false, a)
 		}
+		p.Text(g.A.F, fmt.Sprint(n), x+3, y+4, gfx.Style{Col: t, Bold: now})
 		if n == c.day {
 			p.Frame(x-1, y-1, cw+1, ch+2, gfx.RGB(0xd8342f))
 		}
