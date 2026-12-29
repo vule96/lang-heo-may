@@ -43,14 +43,14 @@ Anh dặn chiều 28/12/2026: màu lông hiếm có những màu nào thì **kh�
 | Năm | Chuyện lớn của làng | Thứ mới mình làm được | Gói |
 |---|---|---|---|
 | 1 | Về làng, dọn ruộng, làm quen | như hiện nay | đã có |
-| 2 | Hội bắt đầu khác năm trước; con vật đầu tiên có màu chưa ai thấy | để ý dòng giống, giúp lo hội | 1.2 |
-| 3 | Chợ thứ Bảy chật sân; ghe buôn ghé bến mới; họp làng ba năm | nới chợ, gửi hàng đi xa | 1.2 |
-| 4 | Làng bầu lệ mới; năm đầu tiên có tính nết; mảnh bia đá đầu tiên | góp ý hương ước, đọc bia | 1.4 |
+| 2 | Năm đầu tiên có tính nết; mảnh bia đá đầu tiên; hội bắt đầu khác năm trước | nghe các cụ đoán năm, để ý dòng giống, giúp lo hội | 1.2, 1.4 |
+| 3 | Chợ thứ Bảy chật sân; ghe buôn ghé bến mới; họp làng ba năm, bầu lệ đầu tiên | nới chợ, gửi hàng đi xa, góp ý hương ước | 1.2, 1.4 |
+| 4 | Lệ làng chạy năm đầu, năm sau xét lại; bia đá lớn dần | sống theo lệ, đọc bia | 1.4 |
 | 5 | Mấy đứa trẻ trong làng lớn hẳn; có người cưới, người dọn đi | học nghề với nghệ nhân | 2.0 |
 | 6 | Làng bên sang thách đấu | kéo co, đua thuyền hai làng | 2.0 |
 | 7 | Mùa nước nổi đầu tiên | đi xuồng trên ruộng, bắt cá đồng | 3.0 |
 | 8 | Làng dựng lại sau nước; con mình chọn nghề | dạy con, giao việc cho con | 3.0 |
-| 9 | Bia đá ghép xong, làng biết tên cũ của mình | viết tiếp gia phả | 3.0 |
+| 9 | Chuyện hai làng có hồi kết (bia đá: phần bên mình xong từ năm 5 hay 6, mảnh cuối theo gói 2.0) | viết tiếp gia phả | 3.0 |
 | 10 | Họp làng mười năm | trao nông trại cho con, chơi tiếp đời sau | 3.0 |
 | 11 trở đi | Tính nết năm, hương ước, hội đổi đề, nước nổi xoay vòng, không năm nào trùng năm nào | chơi mãi | |
 
@@ -217,7 +217,7 @@ Máy chơi ba năm, bốn hạt giống: gửi bán 489, 511, 700, 814 nghìn xu
 
 ## Bản 1.4: phần còn lại của "mỗi năm một khác"
 
-**Thiết kế ngày 29/12/2026, Claude tự quyết theo lời anh giao. Đang làm.** Xong bản này thì dừng, anh xem lại một lượt rồi mới sang 2.0.
+**Thiết kế và làm xong ngày 29/12/2026, Claude tự quyết theo lời anh giao.** Tới đây thì dừng, anh xem lại một lượt rồi mới sang 2.0.
 
 Bốn phần dùng chung một thứ: **mỗi năm có một cái khung riêng** (`State.Years`), và mọi con số của game (mưa, giá, cá cắn, giá mua, người thân nhanh hay chậm...) hỏi cái khung ấy qua đúng một hàm `Pct`. Tính nết của năm và lệ làng cùng vặn những con số đó, nên hai thứ tự chồng lên nhau mà không ai phải viết sẵn: năm hạn gặp lệ chia nước thì khác năm hạn không có lệ.
 
@@ -247,7 +247,7 @@ Sáu câu:
 Trong buổi họp cuối năm đã có, trước khi chấm nông trại, làng bàn việc chung. Hai người đứng lên xin hai lệ khác nhau, vì chuyện năm vừa rồi của chính họ. Mình theo ai thì nói một câu, hoặc ngồi nghe. Rồi giơ tay, đếm tay ngay trước mặt.
 
 - **Ai bầu theo tính người nấy:** lệ có lợi hay phiền cho nghề của họ, thân sơ với người xin lệ, tính nết riêng. Ai thân với mình từ năm tim thì nghiêng theo mình, chứ không phải mình nói gì cũng được.
-- **Lệ đổi luật chơi thật** trong cả năm sau, nhìn thấy được trên bản đồ, và người ta theo, than, hay làm lén. Đợt đầu 14 lệ.
+- **Lệ đổi luật chơi thật** trong cả năm sau, nhìn thấy được trên bản đồ, và người ta theo, than, hay làm lén. Đợt đầu 15 lệ.
 - **Năm sau họp lại xem lệ ra sao.** Lệ hay thì giữ, lệ dở thì cãi nhau rồi bỏ. Cùng lúc tối đa ba lệ. Có lệ bỏ rồi mà dấu của nó còn mãi trong làng.
 
 Sáu câu:
@@ -259,13 +259,13 @@ Sáu câu:
 5. Đường làng, sân nhà, giờ giấc đổi theo lệ. Lệ bỏ rồi vẫn có người tiếc.
 6. Dùng lại buổi họp làng, lời thoại, bảng tin. Không thêm bảng mới.
 
-**Chỗ ở:** `data/nam/le.txt`, `sim/rule.go`, cảnh ở `data/canh/ket_cuc.txt`. Thêm một lệ là thêm một đoạn.
+**Chỗ ở:** `data/nam/le.txt`, `sim/year.go`, cảnh ở `data/canh/ket_cuc.txt`. Thêm một lệ là thêm một đoạn.
 
 ### 3. Bia đá cổ
 
 Một tấm bia vỡ, các mảnh nằm ở những chỗ mình đi ngang mỗi ngày. Mảnh nào lộ ra cũng vì một chuyện tự nhiên: nước rút, bão đào, nhà sửa, người ta đem bán. Tìm được thì cô Ngoạn đọc, chú Tỉnh ghép. Cái bia lớn dần lên giữa làng, ai đi qua cũng thấy.
 
-- Không quá một mảnh trong hai tháng, không bắt đi tìm, không có mũi tên chỉ đường.
+- Hai mảnh cách nhau ít nhất 70 ngày, không bắt đi tìm, không có mũi tên chỉ đường.
 - Đọc dần ra một câu chuyện liền mạch. **Nội dung giữ kín với anh**, kể cả bao nhiêu mảnh và mảnh cuối ở đâu. Mảnh cuối chừa cho bản 2.0.
 - Chú Tỉnh có chuyện riêng trong đó.
 
@@ -283,6 +283,16 @@ Sáu câu:
 ### 4. Thoại
 
 Người ở làng lên chừng 30 câu mỗi người, đúng giọng của họ. Câu gắn với tính nết năm, với lệ, với chuyện năm ngoái, nên năm nào nghe cũng khác. `tools/thu_moi.py` tính thêm các loại mới này.
+
+### Đã làm
+
+- [x] **Năm có tính nết:** 25 nét (8 trời, 9 đất, 8 người), 64 tên năm, 311 kiểu trong 440 năm thử. Nhìn là thấy: vũng nước, đất nứt, sương, hoa dại, sương muối, đêm sáng. Ba cụ đoán năm, đánh cuộc ấm trà; nét nào cũng có ít nhất một câu chuyện riêng, chuyện lớn kể bằng tranh, chuyện nhỏ diễn ngay trên đường làng.
+- [x] **Hương ước:** 15 lệ. Đếm tay ngay trước mặt, lệ nào cũng có dấu trên bản đồ, năm sau xét lại. Máy họp thử nhiều năm: lệ nào cũng có lúc được bầu, có lúc bị bỏ.
+- [x] **Bia đá cổ:** xong phần ở bên làng mình. Mỗi lần chơi thứ tự một khác. Còn đúng một điều để dành cho gói 2.0. Nội dung giữ kín.
+- [x] **Thoại:** 79 người ở làng có từ 19 tới 65 câu mỗi người, tổng 2.747 câu (trước đó 1.351), thêm câu nhớ năm ngoái, câu theo tính nết năm, theo lệ, theo từng chuyện vừa xảy ra.
+- [x] **87 chuyện bất ngờ** (trước đó 34), 30 bức tranh mới.
+
+**Đo:** máy chơi sáu năm, số thứ mới mỗi năm 110, 53, 38, 28, 14, 9 (trước khi có bản 1.2 là 79, 6, 2, 5, 0, 1). Năm 5 và 6 chưa tới đích 15 là chỗ của gói 2.0; người chơi thật gặp nhiều hơn máy, vì máy không ra đường buổi tối và không đi theo lời đồn. Bốn nông trại ba năm gửi bán 432, 546, 555, 602 nghìn xu, không trục trặc.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 

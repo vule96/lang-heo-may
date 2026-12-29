@@ -26,7 +26,7 @@ func play(s *State, id string) {
 }
 
 // The old stone comes together piece by piece: the doorstep first, the largest last, the others as the seasons will, never
-// two within six weeks, and in every village before the sixth year is over. One piece is not here.
+// two within seventy days, and in every village before the seventh year is over. One piece is not here.
 func TestStele(t *testing.T) {
 	db, err := data.Load(heomay.FS)
 	if err != nil {
@@ -38,7 +38,7 @@ func TestStele(t *testing.T) {
 		s := New(db, "Vũ", "Heo May", uint64(seed+1))
 		var order []string
 		last, done := -99, 0
-		for s.Day < 6*YearDays && done == 0 {
+		for s.Day < 7*YearDays && done == 0 {
 			s.Money, s.Fodder = 20000, 100
 			s.Sleep(false)
 			had := s.Pieces()
@@ -61,7 +61,7 @@ func TestStele(t *testing.T) {
 						order = append(order, k)
 					}
 				}
-				if s.Day-last < 45 && n < Here {
+				if s.Day-last < 70 && n < Here {
 					t.Errorf("farm %d: pieces on day %d and %d", seed, last, s.Day)
 				}
 				last = s.Day
@@ -71,7 +71,7 @@ func TestStele(t *testing.T) {
 			}
 		}
 		if done == 0 {
-			t.Errorf("farm %d: %v after six years", seed, order)
+			t.Errorf("farm %d: %v after seven years", seed, order)
 			continue
 		}
 		if len(order) != Here || order[0] != "6" || order[Here-1] != "1" || slices.Contains(order, "9") {

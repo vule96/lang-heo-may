@@ -2,7 +2,7 @@
 #
 # Tấm bia cổ. Chữ trên từng mảnh nằm ở data/bia.txt, hình ở art/bia.py. Mảnh đầu ở nhà mình (6), rồi sáu mảnh nữa tới theo mùa,
 # theo trời, theo người (2 3 4 5 7 8, thứ tự mỗi lần chơi một khác), mảnh to nhất (1) tới sau cùng. Mảnh 9 ở làng Nồm, để dành cho 2.0.
-# Hai lần tìm thấy cách nhau ít nhất 45 ngày (bia_yen:45). Tìm xong hai hôm thì ghép (bia_ghep, mỗi lần một chuyện, theo số mảnh đã có).
+# Hai lần tìm thấy cách nhau ít nhất 70 ngày (bia_yen:70). Tìm xong hai hôm thì ghép (bia_ghep, mỗi lần một chuyện, theo số mảnh đã có).
 # Lệnh: lam manh 6 (tìm thấy), lam ghep_bia (dựng những mảnh đã có lên khung). {bia} {lung}: chữ đọc được tới giờ, mặt trước, mặt sau.
 
 # ================================================================ mảnh đầu: ở nhà mình
@@ -78,7 +78,7 @@ sau 2 bia_ghep
 
 # ================================================================ sáu mảnh, tới theo mùa, theo trời, theo người
 
-@bia_neo | Cái neo của ông Chài | ben_thuyen 600-1130 | bia:1 bia_yen:45 -manh:2 -dong -mua | 90 20
+@bia_neo | Cái neo của ông Chài | ben_thuyen 600-1130 | bia:1 bia_yen:70 -manh:2 -dong -mua | 90 20
 tin Ngoài bến ông Chài đứng chống nạnh mắng cái neo. Cái neo nằm im nghe.
 toi
 canh ben_thuyen 38 25
@@ -126,7 +126,7 @@ so bia_neo.vac Cái neo đò của ông Chài là một mảnh bia: “ở giữ
 lam manh 2
 sau 2 bia_ghep
 
-@bia_co | Ván cờ từ mùa đông năm kia | lang_giua 900-1700 | bia:1 bia_yen:45 -manh:3 -xuan -mua | 90 20
+@bia_co | Ván cờ từ mùa đông năm kia | lang_giua 900-1700 | bia:1 bia_yen:70 -manh:3 -xuan -mua | 90 20
 tin Dưới gốc đa có hai cụ đang nhìn nhau như hai con gà chọi. Ở giữa là một bàn cờ.
 toi
 canh lang_giua goc_da
@@ -174,7 +174,7 @@ so bia_co.hoa Bàn cờ dưới gốc đa là một mảnh bia: “chung một n
 lam manh 3
 sau 2 bia_ghep
 
-@bia_nguong | Con Vàng cúi chào ai | xom_nghe 600-1100 | bia:1 bia_yen:45 -manh:4 -dong -mua | 90 20
+@bia_nguong | Con Vàng cúi chào ai | xom_nghe 600-1100 | bia:1 bia_yen:70 -manh:4 -dong -mua | 90 20
 tin Đàn bò nhà ông Nghé tắc ở cửa chuồng. Đầu hàng là con Vàng, nó đứng nhìn cái ngưỡng cửa.
 canh xom_nghe 32 38
 gio 800
@@ -214,7 +214,7 @@ so bia_nguong.hoi Ngưỡng chuồng nhà ông Nghé là một mảnh bia: “He
 lam manh 4
 sau 2 bia_ghep
 
-@bia_dua | Lá dưa có chữ | lang_giua 800-1700 | bia:1 bia_yen:45 -manh:5 -ha -thu | 90 20
+@bia_dua | Lá dưa có chữ | lang_giua 800-1700 | bia:1 bia_yen:70 -manh:5 -ha -thu | 90 20
 tin Trước tiệm bà Đong người ta đứng chụm lại, mỗi người cầm một bẹ dưa cải, đọc.
 canh lang_giua tap_hoa+0,3
 gio 1000
@@ -256,7 +256,7 @@ so bia_dua.an Hòn đá chặn vại dưa nhà cô Sim là một mảnh bia: “
 lam manh 5
 sau 2 bia_ghep
 
-@bia_chong | Cái chõng ba đời | lang_giua 900-1700 | bia:1 bia_yen:45 -manh:7 -dong -mua | 90 20
+@bia_chong | Cái chõng ba đời | lang_giua 900-1700 | bia:1 bia_yen:70 -manh:7 -dong -mua | 90 20
 tin Dưới gốc đa có tiếng “rắc”, rồi tiếng cười. Cười lâu lắm.
 canh lang_giua goc_da
 gio 1500
@@ -296,7 +296,7 @@ so bia_chong.ke Hòn đá kê chõng của bà Vối là một mảnh bia: “Gi
 lam manh 7
 sau 2 bia_ghep
 
-@bia_gach | Viên gạch thứ ba | sang | bia:3 bia_yen:45 -manh:8 | 90 20
+@bia_gach | Viên gạch thứ ba | sang | bia:3 bia_yen:70 -manh:8 | 90 20
 toi
 canh nong_trai 17 14.6
 gio 500
@@ -476,7 +476,7 @@ nhan xong
 
 # ================================================================ mảnh to nhất, và ngày dựng bia
 
-@bia_dinh | Nét nào cũng thẳng | lang_giua 1700-2300 | bia:7 bia_yen:14 -mua | 95 8
+@bia_dinh | Nét nào cũng thẳng | lang_giua 1700-2300 | bia:7 bia_yen:20 -mua | 95 8
 tin Trời sắp tối mà trước đình còn có người ngồi, quay lưng ra đường, nói chuyện với cái bia làng.
 toi
 canh lang_giua bia_lang

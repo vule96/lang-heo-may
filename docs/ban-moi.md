@@ -1,4 +1,4 @@
-Bản 1.3.0 vẽ lại cả làng, và kể chuyện bằng tranh. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
+Bản 1.4.0: từ nay không năm nào giống năm nào. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
 
 **Cài đặt**
 
@@ -7,20 +7,17 @@ Bản 1.3.0 vẽ lại cả làng, và kể chuyện bằng tranh. Cài đè lê
 
 **Mới trong bản này**
 
-- **Làng vẽ lại hết.** Nhà nào một kiểu kiến trúc riêng, có hàng rào, cổng, vườn hoa. Nhà gần nhau hơn, đường sá, hồ sen, suối, thác nước đều làm lại. Đủ bốn mùa, tối đến thì cửa sổ sáng đèn.
-- **Nông trại dễ thương hơn.** Nhà mình, chuồng gà, chuồng bò, chuồng chó, hòm thư, giếng, thùng gửi hàng, chỗ nào cũng có hình mới. Đất cuốc xong thì liền thành luống.
-- **Hang động ra hang động.** Cửa mỏ, sảnh lớn, và tám kiểu hang ở dưới sâu.
-- **Trong nhà đầy đặn.** Phòng nào cũng có đồ đạc của chủ nhà, đèn, thảm, tranh, cửa sổ đổi theo giờ.
-- **Đi ngủ là nhảy lên giường,** kéo chăn; sáng dậy vươn vai rồi mới xuống.
-- **Chuyện bất ngờ kể như phim.** Có tranh vẽ, máy quay lia tới, lại gần, lùi ra, hết chuyện mới trả lại quyền điều khiển. Tranh nào xem rồi thì nằm trong sổ sưu tầm, mở ra xem lại được. Cảnh mở đầu cũng kể bằng tranh.
-- **Bản đồ làng mới** cạnh tờ lịch (phím M): vẽ đủ từng căn nhà theo mùa, cái ghim đi theo đúng chỗ mình đứng.
-- **Màn hình đầu mới,** theo mùa của nông trại vừa chơi.
+- **Mỗi năm một tính nết,** từ năm thứ hai. Có năm hạn, năm mưa dầm, năm sương mù, năm đầy hoa, năm cả làng ham vui, năm hay giận. Trời đất, giá cả, cá mú, cách người ta đối xử với nhau đổi theo, nhìn mặt đất là biết.
+- **Mùng ba Tết ba cụ ngồi đoán năm** dưới gốc đa. Theo cụ nào thì đánh cuộc một ấm trà. Cuối năm bà Hòa đặt tên cho năm, giở sổ ra xem lại được từng năm (phím J, trang "Sổ làng").
+- **Làng có lệ.** Họp cuối năm, hai người đứng lên xin hai lệ, cả làng giơ tay, đếm ngay trước mặt. Lệ được bầu thì cả năm sau sống theo và thấy ngay trên đường. Năm sau nữa xét lại: giữ hay bỏ.
+- **Một tấm bia đá cổ.** Chuyện này để người chơi tự gặp.
+- **Hơn 50 chuyện bất ngờ mới,** theo trời, theo đất, theo lòng người, theo lệ của từng năm. Chuyện lớn kể bằng tranh, chuyện nhỏ diễn ngay trên đường làng.
+- **Hơn một nghìn câu thoại mới.** Ai trong làng cũng có thêm chuyện để nói: chuyện năm ngoái, chuyện năm nay, và chuyện của chính họ.
 
 **Sửa**
 
-- Ở lễ hội và trong các cảnh truyện, không còn ai đứng khuất sau cây hay mái nhà. Hội hát, múa rối có hàng khán giả trước sân khấu.
-- Hình ngày hội trên lịch không còn tràn ra khỏi ô.
-- Trứng trong chuồng không còn rơi vào chỗ không nhặt được.
-- Nhân vật đi tới chỗ trong cảnh truyện không còn quay lưng lại vào phút chót.
+- Việc nào trả bằng cỏ khô thì lấy cỏ trong kho rơm, không đòi phải có trong túi.
+- Chơi bằng chuột: bấm vào chỗ nào của cái giường, cái giếng, bảng tin, con đò, tảng đá, tán cây ăn quả cũng được, không phải nhắm đúng chân nó nữa.
+- Chỉ dùng chuột cũng đóng được mọi bảng: dấu x đỏ ở góc, hoặc bấm ra ngoài. Bấm vào mặt mình thì mở Cài đặt, bấm vào ô tiền thì mở sổ.
 
-Ai đang ở bản 1.1.0 trở về trước thì có thêm mọi thứ của 1.2.0: hội mỗi năm một khác, chợ phiên lớn theo mình, ghe buôn từ nơi xa. Còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.
+Ai đang ở bản 1.2.0 thì có thêm mọi thứ của 1.3.0: cả làng, hang động, trong nhà vẽ lại hết; chuyện kể bằng tranh; bản đồ làng mới. Còn dùng 1.0.1 thì lên bản này ngay: bản đó mở lên là loa rè rất to.

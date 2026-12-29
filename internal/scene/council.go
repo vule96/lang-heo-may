@@ -220,8 +220,8 @@ func (h *raised) count(g *Game, c *cut) {
 		p.Draw(g.A.S("u/b_"+[2]string{"tay_do", "tay_xanh"}[i]), x, 32)
 		p.Large(fmt.Sprint(h.up(len(l), h.t)), x+36, 32, [2]gfx.Color{red, gfx.RGB(0x2f6fc0)}[i], shd, gfx.Center)
 		name := c.vars["le_"+fmt.Sprint(i+1)]
-		if g.A.F.Width(name) > 112 {
-			w := g.A.F.Wrap(name, 112)
+		if g.A.F.Width(name) > 102 {
+			w := g.A.F.Wrap(name, 102)
 			p.T(w[0], x+56, 28, ink)
 			p.T(strings.Join(w[1:], " "), x+56, 41, ink)
 		} else {

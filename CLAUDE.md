@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.2.0** (29/12/2026). `main` là bản **1.3.0**, gói làng đẹp: làng, nhà, hang, phòng vẽ lại hết, chuyện bất ngờ và cảnh mở đầu kể như phim. Tag `v1.3.0` chờ anh đẩy lên.
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.2.0** (29/12/2026). `main` là bản **1.4.0**: năm có tính nết, hương ước, bia đá cổ, thoại. Tag `v1.3.0` (gói làng đẹp) và `v1.4.0` chờ anh đẩy lên một lượt. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -58,12 +58,15 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Hội mỗi năm một khác** (`sim/fair.go`): năm đầu y như cũ. Từ năm hai, sáu ngày trước hội mới chốt: 30% có khách, 20% có trục trặc, không bao giờ cả hai, trục trặc không ở hai hội liền nhau; đề chưa gặp tới trước, không trùng năm ngoái. Hội tự phát báo trước bốn ngày, cách nhau ít nhất 24 ngày, mỗi hội một lần trong đời.
 - **Chợ phiên** (`sim/bazaar.go`): phiên tới chốt từ Chủ nhật. Một nửa số phiên có nét riêng, cùng một nét cách nhau ít nhất 60 ngày. Sạp hàng xóm: hai tấm chiếu ở sân đình, bốn lều ở bãi chợ mới. Mỗi phiên một hai người cần đúng một món (bãi mới thêm một), trả thêm 35%, mỗi tin cách nhau 100 ngày. Nhóm hàng nào chiếm 45% tiền bán mấy phiên gần đây (tuần sau còn tính 80%) thì chợ nghiêng về nhóm ấy; bảng tên sơn lại sau ba phiên lệch. Cùng một món bán lại trong buổi thì mỗi lần khách trả bớt 7%, thấp nhất còn 60%.
 - **Ghe buôn** (`sim/voyage.go`): xong bến tàu lớn mới có. Mỗi lúc một chuyến theo sông (thỉnh thoảng hai) và một chuyến đường núi; nghỉ 4 tới 8 ngày rồi chuyến sau, đậu 2 tới 3 ngày. Miền mới cách nhau ít nhất 24 ngày, và chỉ mở khi mình đã gặp người của miền trước. Trong các chuyến quen: 14% trễ hẹn, 10% kẹt gió, 12% chở nhầm hàng, 14% hai ghe cùng lúc. Gửi một món thì 7 tới 14 ngày sau khi ghe đi có hồi âm, kèm hàng trị giá từ 1,35 lần giá bán món ấy, món miền đó quý thì thêm một phần tư. Mỗi chuyến nhiều nhất một cảnh truyện.
+- **Năm có tính nết** (`sim/year.go`): từ năm 2, mỗi năm ba nét (trời, đất, người) bốc từ `data/nam/tinh_net.txt`, không nét nào lặp năm liền trước, nét chưa gặp nặng hơn. Mọi con số khác của game chỉ hỏi qua `State.Pct` (phần trăm) và `State.Sum` (cộng thêm); tên con số gõ sai thì `data` báo ngay lúc nạp. Mỗi cụ đoán trật 20%.
+- **Hương ước:** từ buổi họp cuối năm 3, hai người xin hai lệ, tối đa ba lệ cùng lúc, chọn trong tám ngày cuối đông. Đang có ba lệ mà bầu thêm thì lệ cũ nhất thành thói quen, ra khỏi sổ. Phạm lệ thì được hỏi lại một lần trong ngày; vẫn làm thì người xin lệ bớt thân 15 điểm, lần đầu còn có mảnh giấy sáng hôm sau.
+- **Bia đá cổ:** mảnh đầu từ năm 2, các mảnh cách nhau ít nhất 70 ngày, thường xong trong năm 5 hay năm 6. Còn một mảnh để dành cho 2.0. Đừng kể nội dung với anh.
 - **Ba năm:** thu nhập 450.000 xu là đầy điểm giàu (`sim.Rich`); tám mặt chấm trong `internal/sim/verdict.go`. Từ năm 3, năm nào cuối năm cũng họp.
 
 ## Trước khi báo xong
 
 1. `gofmt -l cmd internal`, `go vet ./...`, `GOOS=windows go vet ./cmd/heomay`, `go test ./...` (4 đến 5 phút trên máy 2 nhân).
-2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn. Bản 1.3.0: 489 đến 814 nghìn, vì làng gần lại nên đỡ mất giờ đi bộ.
+2. Sửa giá, thưởng hay sức lao động: cho máy chơi 3 năm với 4 hạt giống, `go run ./cmd/xuong choi ngay=360 luong=4 seed=1 tho=1`. Mốc bản 1.0: gửi bán 417 đến 639 nghìn xu trong 3 năm, cả năm đầu trong tay chỉ 2 đến 5 nghìn. Bản 1.3.0: 489 đến 814 nghìn, vì làng gần lại nên đỡ mất giờ đi bộ. Bản 1.4.0: 432 đến 602 nghìn, năm tốt năm xấu kéo nhau.
 3. Sửa hình hay bảng: **tự xem ảnh** bằng `cmd/xuong` (`anh`, `luoi`, `canh`). Bài thử không biết hình xấu hay đẹp, cũng không biết con số trên bảng có nghĩa hay không.
 4. Trước khi giao: `sh app/build.sh`, rồi chơi bằng phím và chuột thật trong Wine với `tools/wine.sh`. Một phím Enter ở màn đầu là "Chơi tiếp" khi đã có file lưu. **Rồi nghe bằng `tools/nghe.sh game.exe`:** nó thu tiếng ra loa, so với nhạc gốc và nói ĐÚNG hay HỎNG.
 5. Sửa `app/build.sh`, `app/setup.nsi`: thử đủ vòng cài, cài đè lúc game đang mở, chơi, gỡ, xem file lưu còn không. NSIS là chương trình 32-bit nên Wine cần `wine32`.
@@ -75,8 +78,12 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Chỗ ghép với máy thật (loa, tay cầm, cửa sổ) nằm ở `cmd/heomay`, không bài thử nào chạm tới.** Bản 1.0.1 rè to hết cỡ trên mọi máy vì `mix` ra số thực 32-bit mà đưa vào `NewPlayer` (loại 16-bit) thay vì `NewPlayerF32`. Chỗ thử không có loa nên không ai nghe thấy. Sửa gì ở đó thì phải thử bằng bản đã đóng gói, và cái gì chưa thử được thì nói thẳng với anh.
 - **Mã có gạch dưới ở cuối** (`thu_`, `song_`, `do_`, `tam_`, `mo_`...) là tên người trùng với một từ đã dùng cho việc khác: `thu` là mùa thu, `song` là sông. Ghép tên cảnh thì gọi `Person.Scene`, đừng tự nối chuỗi: nối tay ra `thu__2` là lỗi đã làm Thư kẹt ở 3 tim. `data` giờ báo ngay khi cô nào thiếu cảnh.
 - **Bấm chuột đi đường khác với phím:** phím làm với thứ ngay trước mặt, chuột đi qua hàm `click` trong `scene/play.go`. Thêm thứ gì bấm được bằng phím thì thử cả bằng chuột; bản 1.0 không vào nhà, không quăng câu được bằng chuột vì quên chỗ này.
+- **Hình vẽ lại to ra thì chỗ bấm chuột phải to theo.** Bản 1.3.0 vẽ giếng, giường, bảng tin cao gấp đôi mà chỗ bấm vẫn ở dưới chân: bấm vào giữa cái giường thì người đi vòng ra sau. Giờ bấm trúng hình là được: `spotAt`, `target` trong `scene/play.go`, `thing` trong `scene/village.go`. `TestThingsByMouse` bấm chân, giữa và đỉnh của mọi thứ dùng được trên mọi bản đồ, `TestFieldByMouse` bấm tảng đá, tán cây ăn quả, `TestStandsByMouse` bấm sạp chợ, `TestSheetsByMouse` đóng mọi bảng chỉ bằng chuột.
 - **Bộ gõ tiếng Việt** (UniKey, EVKey) nuốt phím thật rồi gửi Backspace và chữ có dấu, nên W bấm một mình hay E bấm hai lần không tới game. `internal/telex` đoán lại phím đó. Đừng dùng Backspace làm phím tắt.
 - **`State.Count` chứa cả số lần lẫn số ngày.** `su_kien`, `chuyen_ngay:`, `cuoi:`, `canh:`, `mau:` (màu lông đã gặp), `choi_ngay:`, `lua_hoi:` là *ngày cộng 1*; `bao_met`, `bao_xanh`, `thay_xanh:` cũng vậy; số lần gặp chuyện là `chuyen_lan:`, số ngày hai con vật chơi với nhau là `choi:`; `biet_chay` là 1 khi đã nhắc phím chạy. Của hội: `de:` (đề), `khach:`, `hong:` và `hong` (trục trặc), `hoi_them`, `gap_khach`, `thi_loai:`, `anh`, `anh:` cũng là ngày cộng 1; `giu:` là 1 khi đã có kỷ vật ấy. Của chợ: `phien:`, `can:`, `sap:`, `khach_ngay:`, `quen_xong:`, `thu_cu:`, `nghe:`, `keo:`, `di_cho`, `cho_ngay`, `cho_dem_ngay`, `thu_keo`, `thu_cu_lao`, `thu_tram` là ngày cộng 1; `ban_cho`, `dung_y`, `sap_noi:`, `cho_lech` là số lần, `khach_quen:` là số đoạn đã gặp, `vi_mon` là số thứ tự món cộng 1. Của ghe: `ghe:` (số chuyến đã gặp), `toi:` (số chuyến đã tới), `gui:`, `ke_chuyen`, `mua_hom`, `cuoi_trang`, `don_xa:`, `ghe_chao:`, `ghe_noi:`, `ghe_nhan:` là số lần; `mien:` là chuyện của miền đã tới bước mấy; `beo:`, `hom:`, `hoi_am:`, `chu:`, `ke:`, `bai_dua`, `den_ben`, `hai_dua`, `thuoc_cuoi`, `dat_di`, `cuoi_ngay` là ngày cộng 1; `mien_moi`, `ghe_di:`, `don_xa`, `don_ngay:` là ngày; `o_lai:` là ngày hết ở; `ghe_cuoi:` là số thứ tự miền cộng 1; `ke_no`, `ke_du` là số xu. Bảng tổng kết từng in nhầm ngày thành số lần.
+- **Của năm, lệ và bia trong `State.Count`:** `co_le:` (năm lệ bắt đầu), `bo_le:` (năm bị bỏ), `xet:`, `pham_ngay` và `manh:`, `bia_ngay` (ngày cộng 1), `bia` (số mảnh), `ghep_bia` (từng bit một mảnh đã dựng), `lung_bia`, `bia_xong`, `cuoc`, `da_doan`, `tung_trong`, `cong_no`, `hoi_le`, `du:` (phần lẻ để dành khi nhân phần trăm).
+- **Chuyện bất ngờ nặng từ 90 trở lên** là hễ hợp điều kiện thì tới, sau bốn ngày yên; cùng lúc nhiều chuyện thì lấy chuyện nặng nhất, bằng nhau thì bốc một. Chuyện có hạn ngày hẹp (mùng 10, rằm) để 95 trở lên, không thì lỡ.
+- **Giá phải trả của câu trả lời** (`?go:20`): cỏ khô nằm trong kho chứ không trong túi nên có cách tính riêng (`co_kho`). Thêm loại giá mới thì sửa cả `lacks` lẫn `spend` trong `scene/omen.go`.
 - **Trường mới trong file lưu:** file cũ mở ra giá trị 0. Cần điền lại thì làm trong `Attach`, như `recall` ở `internal/sim/album.go`. `sim.Version` vẫn là 1 và chỉ nên tăng khi file mới thật sự không mở được bằng bản cũ: tăng là bản cũ từ chối file.
 - **Kiếm tiền vô hạn:** món nấu chỉ từ đồ mua ở tạp hóa phải bán lỗ; cây ăn quả ba ngày mới ra một đợt.
 - **Máy tự chơi báo lỗi chưa chắc là game lỗi.** Đổi một thứ nhỏ là mọi chuyện ngẫu nhiên xảy ra ngày khác, máy có thể vấp chuyện nó chưa biết xử (người ta nhờ vả trước khi bàn việc). Xem nó đang đứng trước cái gì rồi mới kết luận.
@@ -111,12 +118,12 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 ## Chưa kiểm được
 
 - Anh mở 1.0.1 trên Windows thật tối 28/12/2026: cài được, vào được, tiếng rè to; bản 1.0.2 anh nói đã hết rè. Độ mượt, tay cầm thật, bộ gõ thì chưa ai thử. Mới thử bằng Wine và máy tự chơi.
-- Bản 1.1.0 tới 1.3.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
+- Bản 1.1.0 tới 1.4.0: chưa ai thấy trên Windows thật hay Mac. Hình mới đã xem từng người, từng con, từng cảnh bằng ảnh chụp.
+- Bản 1.4.0: chưa ai đọc hết hơn nghìn câu thoại mới ngoài người viết; câu nào sai giọng, sai chuyện thì sửa trong `data/loi_thoai`.
 - Khung hình đo ở máy chủ 2 nhân (28/12/2026): chuẩn bị một khung trung bình 1 đến 2 ms, chậm nhất 4,8 ms (60 khung hình/giây cho phép 16,7 ms), cỡ màn hình không ảnh hưởng. Trong Wine không có card đồ họa: 40 đến 49 khung hình/giây, nhịp game vẫn giữ 60. Số trên PC của anh thì chờ anh xem bằng Win + G.
 - UniKey thật: mới thử với một chương trình giả làm đúng việc nuốt phím như UniKey, kiểu Telex. Kiểu VNI chưa hỗ trợ khi đang chơi.
 - **Bản Mac: chưa ai chơi thử trên máy Mac thật.** GitHub Actions đã đóng xong (28/12/2026), file có đủ chip Apple và Intel. Trên máy Mac của GitHub, game mở được và sau 20 giây vẫn chạy. Ảnh chụp lúc đó (`mac-mo-thu` ở mục Artifacts của lượt chạy) chưa ai xem: nơi làm việc của Claude bị chặn tải Artifacts, nhờ anh mở.
 - Trên Mac, đang bật OpenKey hay EVKey thì có thể mất phím như UniKey bên Windows, chưa chữa. Bộ gõ có sẵn của Mac thì theo mã nguồn thư viện, phím tới game trước rồi mới tới bộ gõ, nên không sao; chưa thử thật.
-- **Lỗi nhỏ còn lại:** chơi bằng chuột vẫn phải bấm Esc để đóng bảng và mở Cài đặt.
 - Độ vui, nhịp chơi, chỗ gây chán: chưa có người thật nào đánh giá.
 
 ## Đưa ý mới vào cho tự nhiên
@@ -148,7 +155,7 @@ Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](doc
 2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong, anh đã chốt kiểu hình người (29/12/2026), chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
 3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong ở `main`; phần màu còn dở, bàn với anh rồi mới làm tiếp), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
 4. **Bản 1.3.0, gói làng đẹp** (góp ý của anh sáng 29/12/2026): xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.3.0".
-5. **Bản 1.4:** thoại, năm có tính nết, hương ước, bia đá cổ.
+5. **Bản 1.4.0** (29/12/2026): năm có tính nết, hương ước, bia đá cổ, thoại. Xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.4". **Dừng ở đây chờ anh xem lại.**
 6. **Bản 2.0, chương hai, năm 4 đến 6** (chỉ bắt đầu sau khi anh xem lại 1.4): trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
 7. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
 
@@ -164,5 +171,6 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.1.0 (không đăng): bản thử giao trong chat đêm 28/12/2026. Có tag nhưng GitHub dựng không xong, vì tag trỏ vào commit mà bài thử `TestWorker` còn hỏng (máy tự chơi đứng kẹt, không phải lỗi game). Bỏ qua, 1.2.0 có đủ mọi thứ của nó.
 - 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
 - 1.3.0 (29/12/2026): gói làng đẹp. Đã thử trong Wine, chờ anh đẩy tag.
+- 1.4.0 (29/12/2026): năm có tính nết, hương ước, bia đá cổ, hơn nghìn câu thoại. Đã thử trong Wine, chờ anh đẩy tag cùng 1.3.0.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.
