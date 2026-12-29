@@ -4,8 +4,14 @@
 canh ben_thuyen bai1+0,1
 vat chai_cat bai1+0.6,2 phang
 ta bai1+-1.6,1.4 phai
-ke Dưới chân có cái chai mắc trong đám rong. Bên trong là tờ giấy kẻ ô, chữ bút chì, có chỗ tẩy rách.
+gan
+ke Dưới chân có cái gì vừa cộp vào mũi dép.
+anh chai 0,0.3 1,1 140
+ten
+ke Một cái chai mắc trong đám rong. Bên trong là tờ giấy kẻ ô, chữ bút chì, có chỗ tẩy rách.
 ke "Chào bạn. Tớ tên Na. Tớ chín tuổi. Tớ ở trên tàu với bố, bố nấu cơm cho thủy thủ. Ở đây không có cây. Chỗ bạn có cây không? Cây có cao không?"
+anh het
+vua
 chon Viết thư trả lời, ép kèm một chiếc lá. | Viết thư trả lời, gửi kèm mấy hột giống. | Đọc xong, cuộn lại, thả chai đi tiếp cho người khác.
 =1
 ke Mình viết: "Có. Cây đa ở đây cao hơn mái đình. Lá này hái ở cành thấp nhất, vì cành cao anh với không tới."
@@ -30,6 +36,7 @@ ta homthu+0,1 len
 dat phi homthu+2,0.8 trai
 sang
 noi phi cuoi Thư cho cậu! Đóng dấu ba cảng khác nhau! Chú Trạm đòi giữ cái phong bì!
+anh tren_tau 1,1 0,0.3 190
 ke "Bạn ơi có thư thật! Bố đọc cho cả tàu nghe. Bác thuyền trưởng nói bạn viết chữ xấu nhưng tốt bụng."
 neu_hop dem:na_hot > hot
 ke "Tớ kẹp chiếc lá vào sổ. Nó khô rồi mà vẫn còn mùi. Bố nói đó là mùi đất liền. Tớ gửi bạn mùi biển nhé."
@@ -37,6 +44,7 @@ toi_nhan do
 nhan hot
 ke "Hột của bạn mọc rồi! Hai lá! Cả tàu tưới nó, bố phải lập bảng phân công. Bác thuyền trưởng cho nó nằm cạnh la bàn."
 nhan do
+anh het
 cho_do vong_oc 1
 sau 30 chai_thu.len_bo
 so chai_thu.dap Na trả lời thư, gửi tặng một chiếc vòng ốc.
@@ -61,11 +69,15 @@ so chai_thu.len_bo Bố con Na lên bờ sống. Cô bé sẽ có một cái sâ
 toi
 canh nha giuong
 gio 620
-ta giuong+2.4,1.6 len
+ta giuong+2.4,1.2 len
 sang
 tieng dat_do
 ke Viên gạch dưới chân giường kêu khác hẳn mấy viên kia. Cạy lên: một hộp thiếc, trong hộp là tấm bản đồ gấp tư.
+tieng giay
+anh ban_do 0,0 1,1 150
+ten
 ke Chữ ông nội, xấu không lẫn đi đâu được: "Đào ở chỗ que gỗ xếp chữ thập. Đừng nói với lão Hào."
+anh het
 chon Cất kỹ. Mai mình tự đi đào. | Đem cho thầy Nghiên xem, thầy đọc được chữ xấu của ông. | Bán cho ông Hào. Ông ấy thích của lạ mà.
 =1
 lam kho_bau
@@ -110,7 +122,9 @@ tieng dat_do
 rung 14
 ke Cộp. Lưỡi cuốc chạm vào thứ gì đó cứng. Bới lên: một cái hũ sành, miệng bịt sáp ong, bên trong lót lá chuối.
 tieng ruong
+anh hu_bau 0,0 1,1 170
 ke Tiền cổ, một cái trống đồng nhỏ, và bức thư: "Cháu đào tới đây tức là cháu biết cầm cuốc rồi. Vậy là ông yên tâm. Còn lại là để cháu mua cái gì vui vui."
+anh het
 tien 9000
 cho_do trong_dong 1
 cho_do tien_co 5
@@ -160,9 +174,12 @@ tin Ông Hào đứng trước cổng nhà, mặt mũi lấm lem đất. Chuyệ
 canh lang_giua nha_hao+0,2.4
 ta nha_hao+-1.6,2.2 phai
 dat ong_hao nha_hao+1.2,2 trai
-dat ba_ngan nha_hao+2.8,2.2 trai
-dat kim nha_hao+4,2.6 trai
+dat ba_ngan nha_hao+2.8,1.6 trai
+dat kim nha_hao+4,3 trai
 noi kim cuoi Bố con đào chín cái hố! Chín cái! Con chưa thấy bố cầm cuốc bao giờ!
+anh chin_ho 0,0 1,1 160
+ke Cái thứ nhất gặp rễ cây. Cái thứ hai gặp đá. Tới cái thứ tám thì hai bố con ngồi dưới hố, chia nhau củ khoai, nhìn trăng.
+anh het
 noi ong_hao gian Tìm được rồi. Một cái hũ. Trong hũ có một bức thư. Gửi cho ông. Gửi đích danh ông!
 ke Ông Hào đọc, giọng nhỏ dần: "Hào ơi, tôi biết thế nào ông cũng mua được bản đồ. Đào đất có mệt không? Mệt thì qua nhà tôi uống rượu, mình làm lành."
 noi ong_hao buon … Lão viết cái này trước khi mất mười hôm.
@@ -177,9 +194,15 @@ so kho_bau.hao Ông Hào đào được hũ của ông nội, trong đó có th�
 
 @khach_la | Người lạ xin ngủ nhờ | nong_trai 1830-2430 | mua ngay:9 | 9 200
 tin Ngoài cổng nông trại có người đứng trú mưa, không che ô.
+toi
 canh nong_trai nha_minh+2,2
 ta nha_minh+0,1.6 phai
 dat khach_la nha_minh+5,2 trai
+anh khach_mua 1,1 0,0.4 170
+sang
+ten
+ke Giữa hai tia chớp, ngoài cổng có một người. Đứng thẳng, không che ô, cũng không gõ cửa.
+anh het
 di khach_la nha_minh+2,1.8
 noi khach_la vui Chào cháu. Lão đi ngang, mà mưa thì không đi ngang với lão. Cho lão đứng nhờ mái hiên một lát.
 ke Ông già ướt sũng từ đầu tới chân. Cái tay nải ôm trong ngực thì khô ráo.
@@ -190,11 +213,19 @@ gio 2200
 canh nha giuong+2,1
 an het
 ta ruong+0,1.6 trai
-dat khach_la giuong+2,1.6 phai
+dat khach_la giuong+2,1.2 phai
 cho 20
 sang
+neu_hop dem:nha > co_bep
+noi khach_la cuoi Nhà chưa xây bếp à? Vậy là người làm nhiều hơn ăn. Để lão nấu.
+ke Ông kê ba viên gạch ngoài hiên, nhóm lửa, nấu bằng mấy thứ còn sót trong nhà. Mình ăn xong ba bát mới nhớ là chưa hỏi tên ông.
+toi_nhan xong_bua
+nhan co_bep
 noi khach_la cuoi Bếp nguội thế này là bếp của người làm nhiều hơn ăn. Để lão nấu.
+anh nau_dem 0,0 1,1 160
 ke Ông nấu bằng mấy thứ còn sót trong bếp. Mình ăn xong ba bát mới nhớ là chưa hỏi tên ông.
+anh het
+nhan xong_bua
 sau 1 khach_la.di
 co khach_quy 1
 co khach_nha 1
@@ -226,11 +257,20 @@ so khach_la.chi_duong Người lạ xin trú mưa. Mình chỉ đường cho ôn
 
 @khach_la.di | | sang
 toi
+neu_hop dem:nha > co_bep
+canh nha ruong
+gio 610
+ta ruong+0,1.4 len
+sang
+ke Sáng ra ông đã đi. Chăn gấp vuông vức. Trên nắp rương có nồi cháo ủ trong khăn, còn ấm, và mảnh giấy: "Cơm ăn hôm qua, công thức trả hôm nay."
+toi_nhan co_giay
+nhan co_bep
 canh nha bep+0,1
 gio 610
 ta bep+0,1.6 len
 sang
 ke Sáng ra ông đã đi. Chăn gấp vuông vức. Trên bếp có nồi cháo còn ấm và mảnh giấy: "Cơm ăn hôm qua, công thức trả hôm nay."
+nhan co_giay
 lam cong_thuc
 neu_hop dem:khach_nha > quy
 cho_do mat_ong 2
@@ -269,6 +309,8 @@ canh rung sau1
 ta sau1+-2.6,0.6 phai
 vat cao_bay sau1+1,1
 roi dom
+may sau1+0.6,0.8 90
+gan
 ke Giữa bụi dương xỉ có một con cáo. Trắng toát. Một chân nó mắc trong cái bẫy sắt cũ, không biết của ai bỏ lại từ đời nào.
 ke Nó không gầm. Nó nhìn thẳng vào mình, như chờ xem mình là người thế nào.
 chon Gỡ bẫy cho nó. ?suc:15 | Chạy đi gọi bác Rừng. | Lông đẹp quá. Mang về nhà nuôi.
@@ -277,7 +319,12 @@ vat_het
 vat cao_trang sau1+2.6,0.4
 tieng dong
 ke Bẫy mở ra. Nó không chạy. Nó liếm chân, đứng dậy, cúi đầu một cái rất chậm.
+vua
 vat_het
+anh ho_ly 0,1 1,0 170
+ten
+ke Trên tảng đá, trước vầng trăng, nó ngoái lại nhìn thêm một lần.
+anh het
 ke Chớp mắt một cái, chỗ ấy chỉ còn lá.
 sau 3 ho_ly.den
 so ho_ly.go Gặp một con cáo trắng mắc bẫy trong rừng. Mình gỡ cho nó.
@@ -287,11 +334,16 @@ phut 40
 vat_het
 dat bac_rung sau1+0.6,0.4 phai
 vat cao_trang sau1+3,0.6
+vua
 cho 20
 sang
 noi bac_rung ngac … Ba mươi năm bác mới thấy lại.
 noi bac_rung vui Đứng yên. Đừng nói gì. Bác gỡ xong rồi. Nó đang nhớ mặt cháu đấy.
 vat_het
+anh ho_ly 0,1 1,0 170
+ten
+ke Trên tảng đá, trước vầng trăng, nó ngoái lại nhìn thêm một lần.
+anh het
 tim bac_rung 100
 sau 3 ho_ly.den
 so ho_ly.goi Gặp một con cáo trắng mắc bẫy trong rừng. Bác Rừng gỡ cho nó.
@@ -299,6 +351,7 @@ so ho_ly.goi Gặp một con cáo trắng mắc bẫy trong rừng. Bác Rừng 
 ke Tay vừa chạm tới thì cả đám đom đóm tắt phụt.
 vat_het
 tieng sam
+loe 50
 rung 30
 co xui 1
 ke Lúc sáng lại, bẫy trống không. Trên mu bàn tay có ba vệt cào mảnh như chỉ.
@@ -310,11 +363,13 @@ so ho_ly.bat Gặp một con cáo trắng mắc bẫy. Mình định bắt về,
 tin Trời quang mà quanh nông trại lảng vảng sương mờ. Có mùi hoa lạ.
 nhac ky_la
 canh nong_trai 24 23
-ta 21.6 22.8 phai
+ta 23.4 22.8 phai
 dat co_trang 27 22.8 trai
 roi dom
 noi co_trang vui Người đi chậm thật. Ta chờ từ lúc trăng lên.
+anh ao_trang 0,0.4 1,1 170
 ke Cô gái mặc áo trắng, tóc trắng. Dưới ánh trăng, cái gì cũng có bóng. Trừ cô.
+anh het
 noi co_trang ngai Ta nợ người một cái chân. Ba điều, chọn một. Đừng chọn nhanh, người ta hay chọn nhanh.
 chon Xin cho ruộng được mùa. | Xin tiền. Thật nhiều tiền. | Không cần gì đâu. Chân cô còn đau không?
 =1
@@ -347,7 +402,10 @@ canh nha ruong
 gio 610
 ta ruong+0,1.4 len
 sang
+cho 30
+tieng ruong
 lam mat_tien 9000
+anh la_vang 0,0 1,1 160
 ke Sáng ra mở rương: ba phần tư số tiền đêm qua đã hóa thành lá khô. Lá ngân hạnh, vàng óng, thơm nhẹ.
 ke Dưới cùng còn một ít tiền thật, và mảnh giấy: "Ta có bảo đừng chọn nhanh."
 so ho_ly.la Ba phần tư số tiền cô gái áo trắng cho hóa thành lá khô.
@@ -357,33 +415,42 @@ co xui 0
 toi
 canh nong_trai 24 23
 gio 620
-ta 21.6 22.8 phai
+ta 23.4 22.8 phai
 sang
 lam hai_cay 12
 ke Ba hôm nay làm gì cũng vấp. Dép đứt quai, cuốc tuột cán, gieo hạt thì gió thổi. Sáng nay giữa ruộng có một hàng dấu chân cáo.
+anh vong_chan 0,1 1,0 170
 ke Dấu chân đi vòng quanh ruộng một vòng, dừng ở chỗ mình hay đứng, rồi đi thẳng về rừng. Vết cào trên tay biến mất.
 so ho_ly.xui Ba ngày xui xẻo vì đụng tới con cáo trắng. Giờ thì hết rồi.
 
 @thuyen_ma | Đoàn thuyền ma | ben_thuyen 2130-2600 | nang ngay:25 | 1 280 | hiem
 tin Ngoài bến đêm nay sáng lạ. Không phải trăng.
+toi
 nhac ky_la
 canh ben_thuyen mui_cau+4,1
 ta mui_cau+4,-1 xuong
 vat thuyen_ma 23 32.4 mo
 vat thuyen_ma 51.6 30.8 mo
 vat thuyen_ma 54.4 39.6 mo
+anh thuyen_ma 0,0 1,1 190
+sang
+ten
+cho 40
 ke Biển phẳng như gương. Từ trong sương, ba con thuyền đi ra, không gió mà buồm căng, không tay chèo mà nước rẽ.
-dat ma_lai mui_cau+4,1.4 len
+anh het
+dat ma_lai mui_cau+4,0.9 len
 noi ma_lai buon Người trên bờ có thấy đèn hải đăng không? Bọn ta đi bốn mươi năm rồi, chưa thấy đèn.
 ke Dưới vành nón, mặt ông ta xanh nhạt như ánh nước. Nhìn kỹ thì thấy được cả con sóng ở phía sau lưng ông.
 chon Đốt đuốc, đứng ở mũi cầu, giơ thật cao. ?go:3 ?suc:20 | Cho tôi lên thuyền xem với. | Chạy!
 =1
 an ma_lai
 cho 40
-roi sao
+anh duoc_sang 0,1 1,0 170
 ke Mình giơ đuốc. Một chiếc quay mũi. Rồi hai chiếc. Ba con thuyền nối đuôi nhau đi qua trước mặt, gần tới mức nghe được tiếng người cười.
 vat_het
 noi ma_lai cuoi Thấy rồi! Bờ! Cập bờ thôi anh em ơi…
+anh het
+roi sao
 ke Đuốc tàn thì trời hửng. Biển trống không. Trên mũi cầu có ngọn đèn bão cũ, còn cháy.
 cho_do den_bao 1
 cho_do ngoc_trai 3
@@ -439,30 +506,30 @@ so thuyen_ma.ong_chai Ông Chài kể: bốn mươi năm trước, anh ruột ô
 
 @thien_thach | Thiên thạch rơi giữa ruộng | sang | cay:4 ngay:20 -dem:da_troi | 1 400 | hiem
 toi
-canh nong_trai 24 32
-gio 330
 nhac ky_la
-ta an
+anh sao_roi 1,0 0,0.6 100
 sang
-roi sao_bang
-cho 90
+cho 150
 tieng phao
-rung 60
+loe 70
+rung 70
 ke ẦM!
 toi
-roi het
+canh nong_trai 24 32
 gio 620
 lam ho 2
 vat ho_da 24 36 phang
 vat da_troi 24 35.4
 ta 20 34.6 phai
-dat chu_da 28.4 34.4 trai
-dat gu 29.8 35 trai
+dat chu_da 28.4 33.9 trai
+dat gu 29.8 35.4 trai
 dat thay_nghien 27.6 36.4 trai
 dat ong_hao 31.4 34.6 trai
-cho 20
+anh ho_da 0,0.2 1,0.8 160
 sang
+ten
 ke Giữa ruộng có một cái hố. Giữa hố có một tảng đá đen, nứt một đường, trong đường nứt có ánh sáng xanh.
+anh het
 noi gu ngac Đá từ trên trời! Chạm vô được không? Em chạm nha! Em chạm rồi! ẤM!
 noi thay_nghien vui Sách chép: sao sa xuống đất nào, đất ấy ba đời không đói. Sách cũng hay chép sai.
 noi ong_hao vui Năm nghìn. Trả ngay. Ông cho người khiêng.
@@ -481,6 +548,9 @@ vat_het
 vat ho_da 24 36 phang
 tieng bua_xa
 rung 20
+anh khe_nut 0,0 1,1 150
+ke Nhát búa thứ ba, tảng đá tách làm đôi. Bên trong là cả một khe đầy đá sáng, chính giữa có một viên nằm riêng, như đang ngủ.
+anh het
 cho_do huyen_thiet 6
 cho_do da_sao 1
 noi chu_da ngac Đục mới vào có nửa phân mà đã sáng cả mặt chú! Cất kỹ viên trong cùng ấy!

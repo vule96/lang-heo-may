@@ -186,6 +186,11 @@ func (s *State) Attach(db *data.DB) {
 		m := db.Maps[f.Map]
 		return m == nil || f.ID != "sao_mai" && (!m.Reached(f.X/16, f.Y/16) || !open2(m, f.X/16, f.Y/16))
 	})
+	for i := range s.Eggs {
+		if e := &s.Eggs[i]; barred(db.Maps[s.Barn(e.House)], e.X, e.Y) {
+			e.X, e.Y = straw(db.Maps[s.Barn(e.House)], rand.New(rand.NewPCG(s.Seed, uint64(i))))
+		}
+	}
 	s.rearrange()
 	for _, p := range db.Projects {
 		if p.Given && s.Count["xay:"+p.ID] == 0 {

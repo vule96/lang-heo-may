@@ -105,8 +105,9 @@ func (w *window) Draw(screen *ebiten.Image) {
 		to, x, y = w.board, 0, 0
 	}
 	var o ebiten.DrawImageOptions
-	o.GeoM.Scale(float64(w.g.ViewZ), float64(w.g.ViewZ))
-	o.GeoM.Translate(x, y)
+	k, vx, vy := w.g.Sight()
+	o.GeoM.Scale(k, k)
+	o.GeoM.Translate(x+vx, y+vy)
 	to.SubImage(image.Rect(int(x), int(y), int(x)+boardW*n, int(y)+boardH*n)).(*ebiten.Image).DrawImage(w.view, &o)
 	o.GeoM.Reset()
 	o.GeoM.Scale(float64(n), float64(n))

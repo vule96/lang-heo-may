@@ -7,11 +7,15 @@ gio 130
 ta an
 vat a/cho.muc.trai1 chuong_ga+3.4,1.8
 vat a/cho.muc.trai0 chuong_ga+5.6,2.6
+anh mat_sang 1,0 0,1 160
 sang
 tieng cuc_tac
-ke Nửa đêm, gà kêu thất thanh. Ngoài sân chuồng có hai cái bóng đen đi qua đi lại.
+ten
+ke Nửa đêm, gà kêu thất thanh. Trong đám cỏ ngoài chuồng có mấy đôi mắt. Chúng nhích lại gần thêm một chút.
+anh het
+ke Ngoài sân chuồng có hai cái bóng đen đi qua đi lại.
 neu_hop co_cho > cho_nha
-ta chuong_ga+-2.6,2 phai
+ta chuong_ga+-2.6,2.5 phai
 ke Chó hoang! Gầy trơ xương, mắt xanh lè. Con lớn đang cào cửa chuồng.
 chon Cầm đuốc xông ra đuổi. | Ném cho chúng miếng thịt rồi nhìn kỹ xem sao. ?thit_heo:1 | Chặn cửa chuồng lại, đóng rào luôn trong đêm. ?go:20 ?suc:15
 =1
@@ -53,8 +57,10 @@ gio 620
 ta 10.6 14.4 trai
 vat a/cho.muc.xuong4 8.2 15.4
 dat thong 6.8 14 phai
+anh gac_cong 0,1 1,0.2 170
 sang
 ke Con chó què nằm ngay đầu cổng nông trại, mặt quay ra đường. Con lớn thì không thấy đâu.
+anh het
 noi thong ngai Đứng yên. … Nó không xin ăn. Nó đang gác.
 noi thong vui Con kia chết hôm qua, bên bờ suối. Con này đi bộ cả đêm tới đây. Nó nhớ cậu.
 chon Ở lại đây đi. Từ nay cổng này là của mày. | Anh Thông nuôi nó thì nó đỡ khổ hơn.
@@ -77,10 +83,13 @@ so cho_hoang.thong Con chó què quay lại. Thông nhận nuôi nó.
 toi
 canh nong_trai 24 23.4
 gio 630
-ta 22 22.8 xuong
+ta 23.4 22.8 xuong
 dat co_sim 25.4 22.8 trai
+anh sau 0,0.2 1,0.6 160
 sang
+ten
 ke Lá nào cũng cuộn tròn như điếu thuốc. Gỡ ra một cái: một con sâu xanh béo múp, ngó mình như thể mình mới là khách.
+anh het
 noi co_sim ngac Sâu cuốn lá! Nhà cô mất nguyên luống cải đêm qua. Làm gì thì làm liền đi, mai là nó đẻ.
 chon Bắt tay, từng con một. ?suc:40 | Phun nước ớt tỏi của cô Sim. ?tien:400 | Thả đàn gà vào ruộng. ?can:nuoi:ga=Nhà mình chưa có con gà nào lớn. | Kệ. Sâu nào rồi cũng thành bướm.
 =1
@@ -103,6 +112,7 @@ so sau_la.ot Sâu cuốn lá. Phun nước ớt tỏi, cả xóm hắt hơi tớ
 lam hai_cay 9
 lam vui_dan 50
 tieng cuc_tac
+anh ga_ra_quan 0,0.4 1,1 160
 ke Đàn gà chạy vào ruộng như đi ăn cỗ. Hết sâu. Có điều chúng nó bới luôn mấy gốc để tìm món tráng miệng.
 so sau_la.ga Sâu cuốn lá. Thả gà vào ruộng, gà no, ruộng sạch.
 =4
@@ -118,10 +128,12 @@ so sau_la.ke Sâu cuốn lá. Mình để mặc chúng.
 toi
 canh nong_trai 24 23.4
 gio 640
-ta 22 22.8 xuong
+ta 23.4 22.8 xuong
+anh ruong_buom 0,1 1,0 170
 sang
-roi buom
 ke Một phần ba ruộng chỉ còn cuống lá. Nhưng sáng nay, từ những cái cuống ấy, bay lên không biết bao nhiêu là bướm.
+anh het
+roi buom
 dat nu_ 38 22.6 trai
 di nu_ 25 22.8 nhanh
 noi nu_ cuoi Anh ơi! Nhà anh trồng bướm hả anh!
@@ -135,7 +147,11 @@ toi
 canh nong_trai chuong_bo+0,1.6
 gio 610
 ta chuong_bo+-1.6,1.8 phai
+anh chuot 1,0 0,1 160
 sang
+ten
+ke Cả đêm trong kho có tiếng sột soạt. Tiếng nhỏ thôi, mà nhiều.
+anh het
 neu_hop co_meo > meo_nha
 vat chuot chuong_bo+2.4,1.8
 vat chuot chuong_bo+4,2.6
@@ -180,8 +196,10 @@ toi
 canh nong_trai nha_minh
 gio 610
 ta nha_minh+0,1.4 len
+anh vien_do 1,1 0,0 160
 sang
 ke Trên bậc cửa có một viên đá đỏ, nhỏ, còn dính đất. Xung quanh là những dấu chân bé bằng hạt gạo.
+anh het
 cho_do hong_ngoc 1
 cho_do hat_de 3
 ke Không biết chúng nó tha từ đâu về. Trong kho, góc thóc đã được dọn sạch bong.
@@ -193,8 +211,12 @@ toi
 canh nong_trai chuong_bo+0,1.6
 gio 610
 ta chuong_bo+-1.6,1.8 phai
+anh dau_chan 0.3,1 0.7,0 160
 sang
-ke Đếm đi đếm lại vẫn thiếu một. Không thấy {con_lac} đâu, chỉ thấy cái then cửa nằm dưới đất.
+ten
+ke Sau chuồng, hàng rào gãy mất một nhịp. Cái lục lạc rơi lại trên cỏ, còn dấu chân thì đi về phía rừng.
+anh het
+ke Đếm đi đếm lại vẫn thiếu một. Không thấy {con_lac} đâu.
 dat be_ 62 15.4 trai
 di be_ chuong_bo+1.4,2 nhanh
 noi be_ ngac Anh ơi! Em thấy dấu chân đi về phía rừng! Em tính theo mà bà kêu về uống sữa!
@@ -204,8 +226,9 @@ an het
 toi
 phut 150
 canh rung bo_suoi
-ta bo_suoi+-2.6,0.4 phai
+ta bo_suoi+-3,0.7 phai
 vat $lac bo_suoi+0.6,0.4
+gan
 cho 30
 sang
 ke {con_lac} đang đứng bên suối, nghiêng đầu như nghe ai nói chuyện. Trên cổ nó có vòng hoa dại, thắt khéo lắm.
@@ -252,20 +275,25 @@ co trom_tien 0
 toi
 canh nha ruong
 gio 230
+tat
 ta an
+anh trom 0,0 1,1 160
 sang
+ten
 ke Hai giờ sáng. Cửa sổ khẽ kêu một tiếng, rồi im.
+anh het
 neu_hop co_cho > cho_bat
 toi
 lam trom 12
 gio 620
+thap
 cho 20
 ta ruong+0,1.4 len
 sang
 ke Sáng ra, nắp rương mở hé. Trên sàn có dấu chân đất, nhỏ. Kẻ trộm còn đậy vung nồi cơm lại cho khỏi ruồi.
 chon Đi báo anh Canh. | Đêm nay tự rình. ?suc:20 | Thôi. Đi chân đất giữa đêm lạnh thì chắc là đói thật.
 =1
-dat canh ruong+3,2 trai
+dat canh ruong+1.1,2 trai
 noi canh ngac Có trộm thật hả?! Hai năm rồi anh mới có một vụ! Em đừng đụng vào cái gì hết nha!
 noi canh buon … Ủa, em quét nhà rồi à.
 sau 2 trom_dem.bat
@@ -280,6 +308,7 @@ nhan cho_bat
 tieng gau
 rung 20
 ke Rồi một tiếng gầm, một tiếng "á", và tiếng xoong nồi đổ. {cho} đang ngồi lên lưng một cậu trai lạ mặt, vẫy đuôi.
+thap
 chen trom_dem.xu
 nhan xong
 
@@ -288,7 +317,7 @@ toi
 canh nong_trai 17 14.6
 gio 630
 ta 14.4 14.4 phai
-dat canh 18.4 14 trai
+dat canh 18.4 14.4 trai
 dat cau_mot 17 14.8 trai
 sang
 noi canh cuoi Bắt được rồi! Anh phục kích sau gốc đa hai đêm! Muỗi đốt anh hai mươi mốt nốt!
@@ -300,12 +329,16 @@ chen trom_dem.xu
 toi
 canh nha ruong
 gio 220
-ta ruong+3.4,2 trai
+tat
+ta ruong+1.1,2 trai
 sang
 ke Tắt đèn, ngồi sau cái tủ. Hai giờ sáng, cửa sổ khẽ kêu một tiếng.
 dat cau_mot ruong+0,1.4 len
+anh tra_tien 1,0 0,1 160
 ke Kẻ trộm không lấy gì. Nó mở nắp rương, và đang thả vào lại từng đồng.
+anh het
 so trom_dem.rinh Mình thức rình, bắt gặp kẻ trộm đang lén trả lại tiền.
+thap
 chen trom_dem.xu
 
 @trom_dem.xu | | sang
@@ -376,10 +409,13 @@ so trom_dem.tra Kẻ trộm ngày trước gửi trả tiền, trả dư.
 toi
 canh nong_trai 24 24
 gio 620
-ta 22 22.8 xuong
+ta 23.4 22.8 xuong
+anh chim_sa 0,0 1,1 160
 sang
-roi chim
+ten
 ke Trời tự nhiên tối sầm. Không phải mây. Là chim. Cả mấy trăm con, sà xuống ruộng cùng một lúc.
+anh het
+roi chim
 chon Dựng một con bù nhìn. ?go:8 ?suc:15 | Khua nồi khua chậu chạy khắp ruộng! ?suc:25 | Rải thóc ở góc sân, dụ chúng ra đó ăn.
 =1
 lam hai_cay 5
@@ -415,20 +451,24 @@ so chim_sa.ban Đàn chim sà xuống ruộng. Mình rải thóc, từ đó chú
 toi
 canh nong_trai 24 26
 gio 610
-ta 21.6 26.4 phai
+ta 23.4 26.4 phai
 nhac ky_la
-neu_hop xuan > cai
-vat bi_khong_lo 25.6 28
-toi_nhan do
-nhan cai
-vat cai_khong_lo 25.6 28
-nhan do
 sang
 ke Hôm qua chỗ này còn là đất. Sáng nay…
 rung 10
+neu_hop xuan > cai
+vat bi_khong_lo 25.6 28
+anh bi_lon 0.5,1 0.5,0 140
+toi_nhan do
+nhan cai
+vat cai_khong_lo 25.6 28
+anh cai_lon 0.5,1 0.5,0 140
+nhan do
+ten
 ke … nó to bằng cái chum. Không. To bằng cái chuồng gà.
+anh het
 dat ve_ 29.6 27.6 trai
-dat buoi 31.2 28.2 trai
+dat buoi 31.2 27.9 trai
 noi ve_ ngac Cả đời em chưa thấy con côn trùng nào to vậy! … À, nó là rau hả anh.
 noi buoi cuoi Em vác được! Anh để em vác! Em xin anh đó!
 chon Bưởi vác ra xe, bán lên tỉnh! | Mang ra quán, nấu một nồi cho cả làng ăn. | Để yên cho nó già, lấy hạt làm giống.
@@ -453,8 +493,10 @@ dat be_ san5+0,2.6 len
 dat cua san5+1.6,2.8 len
 dat vai_ san5+3,2.6 len
 vat noi_to0 san5+0.4,-0.4
-cho 30
+anh noi_lang 0,0 1,1 170
 sang
+ke Khiêng mất mười hai người. Gọt mất cả buổi. Nồi thì phải mượn cái chảo nhuộm nhà cô Lụa.
+anh het
 noi chu_noi cuoi Nồi này nấu ba bữa chưa hết! Ai ăn no rồi thì ăn nữa!
 noi vai_ ngac Em ở trong ruột nó chơi trốn tìm nè! … Ủa, sao mọi người nhìn em?
 noi thay_nghien vui Sách có chép chuyện quả bầu sinh ra trăm họ. Quả này sinh ra trăm cái bụng no.
@@ -470,7 +512,7 @@ so cay_khong_lo.giong Một cây khổng lồ mọc trong ruộng. Mình để d
 toi
 canh nong_trai 24 26
 gio 620
-ta 21.6 26.4 phai
+ta 23.4 26.4 phai
 dat ve_ 25 26.8 trai
 sang
 noi ve_ cuoi Anh ơi nó tự nứt rồi! Bên trong toàn hạt! Với một con bọ hung, em xin con bọ hung nha!
@@ -488,8 +530,12 @@ gio 430
 ta chuong_bo+-1.6,1.8 phai
 dat ong_nghe chuong_bo+1.6,1.8 trai
 dat be_ chuong_bo+3.2,2.2 trai
+anh sinh_doi 0,0 1,1 160
 sang
 tieng bo
+ten
+cho 80
+anh het
 noi ong_nghe cuoi Đêm qua… ông nghe bò nhà cháu gọi. Ông biết giọng… giọng đó là giọng sắp đẻ.
 noi be_ cuoi Hai con! Hai con lận anh! Em thức coi từ đầu tới cuối, em không có ngủ gục!
 ke Bụng nó tròn từ hôm nào mà mình cứ tưởng nó ăn no. Trên rơm có hai con bê ướt nhẹp. Một con đã đứng được. Con kia thì chưa.
@@ -501,9 +547,10 @@ lam sinh_doi
 lam met 25
 toi
 phut 180
-cho 30
+anh u_be 1,0 0,1 170
 sang
 ke Quấn chăn, xoa lưng, mớm sữa từng thìa. Gần sáng, nó húc nhẹ vào tay mình, rồi loạng choạng đứng lên.
+anh het
 noi ong_nghe cuoi Ừ… Đứng rồi. Cứ thong thả, con ạ.
 tim ong_nghe 60
 so sinh_doi.thuc Bò sinh đôi. Mình thức cả đêm giữ ấm cho con yếu, cả hai đều sống.

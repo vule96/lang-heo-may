@@ -2,7 +2,7 @@
 # Chỗ đứng: tên chỗ trong bản đồ, thêm +x,y để xê dịch theo ô, hoặc ghi thẳng x y.
 
 @man_2 | man 2 | tap_hoa | 800-1200 |
-canh tap_hoa 7 6
+canh tap_hoa 7 7
 ta khach+0,2 len
 dat man quay2+-1.6,0.4 phai
 cho 40
@@ -73,7 +73,7 @@ noi man vui Gió lên rồi kìa. Bữa nay em hào phóng, chia anh nửa cái 
 cho_do banh_chung 1
 
 @man_6 | man 6 | tap_hoa | 900-1600 | -vo
-canh tap_hoa 6 6
+canh tap_hoa 6 7
 ta khach+0,1 len
 dat man quay+0,0 xuong
 dat nhep khach+2,0.6 len
@@ -125,10 +125,10 @@ noi man cuoi Tiền công đứng quầy nè. Không được chê ít!
 tien 300
 
 @man_8 | man 8 | tap_hoa | 1710-2000 | -vo
-canh tap_hoa 9 7
+canh tap_hoa 9 8
 ta cua+0,-1 len
 dat man xem+0,1.4 xuong
-dat ba_dong quay+0.6,1 phai
+dat ba_dong quay+0.6,0.4 phai
 dat phi khach+0,1 phai
 cho 30
 noi phi vui Thư của trường bánh, lần thứ ba rồi nghe Mận. Họ hỏi có đi hay không để người ta còn xếp chỗ.
@@ -143,7 +143,7 @@ noi ba_dong vui Ông ngoại con hồi trẻ gánh bánh bán khắp mấy làng
 noi ba_dong cuoi Con nướng cháy y như ổng. Chừng nào con hết cháy là bà biết con hơn ổng rồi.
 nhay man
 noi man buon Bà ơi…
-di man quay+1.6,1
+di man quay+1.6,0.4
 bong man tim
 ke Mận ôm bà. Phi quay mặt ra cửa, tự nhiên bận rộn với cái túi thư.
 noi ba_dong vui Mai kêu chú Nung qua trét lại lò. Trường trên tỉnh thì viết thư hỏi, học theo thư được không. Già rồi chớ đâu có dốt.
@@ -204,7 +204,7 @@ tim man 20
 
 # ---- Phi
 @phi_man_1 | phi>man 200 | tap_hoa | 1300-1500 | -vo
-canh tap_hoa 6 6
+canh tap_hoa 6 7
 ta cua+0,-0.6 len
 dat man quay2 xuong
 dat phi khach+0,0 len
@@ -247,7 +247,7 @@ noi man ngai Lá thư "người hay cười" hôm bữa… không phải của �
 ke Hai người im lặng ngồi cạnh nhau. Mình lùi lại mấy bước, đi vòng đường khác.
 
 @phi_man_rut | man 8 | tap_hoa | 1300-1500 | canh:man_8 -vo
-canh tap_hoa 7 7
+canh tap_hoa 7 8
 ta khach+1,1 len
 dat phi khach+0,0.6 phai
 cho 20

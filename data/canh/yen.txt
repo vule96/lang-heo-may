@@ -10,7 +10,7 @@ noi yen vui Ê anh nông trại! Dám thi hông? Từ đây ra cái phao kia r�
 noi cua cuoi Chị em chưa thua ai hết á! Trừ con cá heo!
 chon Thi thì thi! | Anh bơi như cục đá. | Thi nín thở đi, trên bờ.
 =1
-di ta bai1+-3,2.6
+di ta bai1+-3,2.4
 tieng vung_nuoc
 toi
 cho 50
@@ -33,7 +33,7 @@ cho_do vo_so 3
 @yen_4 | yen 4 | ben_thuyen | 1600-1930 | nang -vo
 canh ben_thuyen bai1+0,0.4
 gio 1740
-ta bai1+5,1.4 trai
+ta bai1+4.7,1.4 trai
 dat yen bai1+0,0.6 xuong
 cho 30
 ke Yến ngồi xổm trên cát, giơ một cái la bàn đồng về phía mặt trời.
@@ -87,7 +87,7 @@ tieng sam
 noi yen vui Mà lạ ha. Mười hai năm em chỉ thấy biển lấy đi. Bữa nay nó trả lại một miếng.
 
 @yen_8 | yen 8 | nha_chai | 700-1500 | -vo
-canh nha_chai 8 6
+canh nha_chai 8 7
 ta cua+0,-1 len
 dat yen ghe1+-0.6,0 phai
 dat ong_chai quay+0,0 xuong
@@ -163,7 +163,7 @@ tim yen 20
 # ---- Lộng
 @long_yen_1 | long>yen 200 | ben_thuyen | 830-1200 | -mua -vo
 canh ben_thuyen bai2+0,0.4
-ta bai2+-7,1 phai
+ta bai2+-6.6,1 phai
 dat long bai2+0,0.4 trai
 dat yen bai2+-2.2,0.8 phai
 cho 20
@@ -175,7 +175,7 @@ ke Lộng quay đi, nén cười. Trong giỏ anh còn một con mực thứ mư
 
 @long_yen_2 | long>yen 450 | ben_thuyen | 1330-1730 | nang -vo
 canh ben_thuyen bai1+0,0.4
-ta bai1+-7,1.4 phai
+ta bai1+-6.6,1.4 phai
 dat long bai1+0,0.6 phai
 dat cua bai1+1.6,1 trai
 cho 20

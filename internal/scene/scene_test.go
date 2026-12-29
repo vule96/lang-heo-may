@@ -146,10 +146,10 @@ func unseen(g *Game) string {
 		return ""
 	}
 	c, ok := g.stack[len(g.stack)-2].(*cut)
-	if !ok || c.actor(q.who.ID) == nil {
+	if !ok || c.still != nil || c.actor(q.who.ID) == nil {
 		return ""
 	}
-	c.cam = c.want
+	c.cam, c.trip, c.zoom, c.up = c.want, nil, c.reach(g)/float64(g.Scale), 1 // when the camera has arrived
 	g.Draw()
 	a := c.actor(q.who.ID)
 	if x, y := g.board(a.X, a.Y-14); x < 8 || x < 150 && y > 76 || x > 632 || y < 20 || y > 262 {

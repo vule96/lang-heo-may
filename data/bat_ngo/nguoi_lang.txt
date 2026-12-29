@@ -5,11 +5,15 @@ tin Có tiếng cô Men gọi thất thanh phía Xóm Trên.
 canh xom_tren lo_gom+0,2.4
 ta lo_gom+-1.8,1.8 phai
 dat co_men lo_gom+1.4,1.6 trai
-dat chu_nung lo_gom+3,2 trai
+dat chu_nung lo_gom+3,1.8 trai
 dat binh lo_gom+0.2,3.4 len
 noi co_men ngac Cháu có thấy thằng Vại nhà cô không?! Nó đi từ trưa tới giờ chưa về!
 noi binh buon Tại em. Em nói trong rừng có con nhím biết kể chuyện. Em nói chơi thôi mà…
 noi chu_nung buon Trời sắp tối rồi. Rừng mà tối là tối thiệt.
+anh rung_dem 1,0.3 0.5,1 170
+ten
+ke Ở chỗ nào đó giữa mấy ngàn cái cây kia, có một thằng bé bảy tuổi với một cái đèn sắp hết dầu.
+anh het
 chon Tôi vào rừng tìm ngay! ?suc:35 | Chạy đi gọi Thông với mấy con chó. | Bình, em lấy trống ra đánh. Thật to, đừng ngừng.
 =1
 toi
@@ -17,13 +21,14 @@ phut 120
 canh rung sau2
 gio 1850
 an het
-ta sau2+-2.4,0.6 phai
+ta sau2+-2.4,-0.1 phai
 dat vai_ sau2+1,0.6 trai
 vat nhim sau2+2.2,1.2
-cho 20
+anh goc_cay 0,0.4 1,1 160
 sang
-roi dom
 ke Dưới gốc cây lớn nhất có một cục tròn tròn ngồi thu lu giữa đám đom đóm.
+anh het
+roi dom
 noi vai_ ngai Suỵt. Nó đang kể tới khúc hay.
 ke Con nhím cuộn tròn bên chân nó, ngủ khì.
 noi vai_ cuoi Nó nói đi lạc thì ngồi yên một chỗ, thế nào cũng có người tới. Anh tới thiệt!
@@ -40,7 +45,7 @@ phut 90
 canh rung hai2
 gio 1810
 an het
-ta hai2+-2.6,1 phai
+ta hai2+-2.6,0.8 phai
 dat thong hai2+-0.8,0.6 phai
 vat a/cho.phu_quoc.trai1 hai2+0.6,1.8
 dat vai_ hai2+2.2,1 trai
@@ -60,10 +65,11 @@ tieng trong
 toi
 phut 100
 gio 1840
-cho 20
+anh trong_dem 1,1 0,0.6 170
 sang
 tieng trong
 ke Bình đánh trống. Đánh tới rách mặt trống thì gõ vào thùng gỗ. Trời tối hẳn. Rồi từ phía bìa rừng, có cái bóng nho nhỏ đi ra.
+anh het
 dat vai_ lo_gom+-9,3.4 phai
 di vai_ lo_gom+-1.4,3.4
 noi vai_ vui Ai đánh trống dở quá, em phải về coi.
@@ -96,6 +102,13 @@ so tre_lac.ga Vại nặn tặng mình một con gà gốm méo xệch.
 @mo_sap | Thợ mỏ kẹt dưới hầm | sang | ngay:18 quen:tung -dem:mo_on | 8 170
 lam mo_dong 4
 toi
+anh sap_ham 0,0 1,1 150
+rung 90
+tieng sut
+sang
+ten
+ke Trong lòng núi có tiếng rùng mình. Một cây cột nứt. Rồi cả vòm đá đổ xuống như ai trút một xe sỏi.
+toi
 canh nui mo+1,0.6
 gio 640
 ta mo+-1.4,1.2 phai
@@ -113,7 +126,11 @@ chon Tôi xuống với chú! ?suc:50 | Chống lại hầm trước đã, sập
 toi
 tieng dat_do
 phut 180
-cho 60
+anh anh_den 1,0.2 0,1 160
+sang
+ke Đào tới lớp đá thứ ba thì có một viên rơi vào phía trong, không rơi ra. Mình ghé đèn vào cái lỗ.
+toi
+anh het
 an het
 ta mo+-1.4,1.2 phai
 dat chu_da mo+1.8,0.6 trai
@@ -121,8 +138,12 @@ dat tung mo+0.4,1.2 trai
 dat canh mo+3,1.6 trai
 sang
 noi tung cuoi Tôi nghe tiếng cuốc của cậu. Cậu cuốc lệch nhịp, dưới đó ai cũng nhận ra.
+theo chu_da
+gan
 noi chu_da buon Vào sáu. Ra sáu.
 ke Chú viết hai con số ấy vào sổ, chữ run run.
+theo het
+vua
 noi tung vui Cậu xuống mỏ mà rơi hố thì nhớ co người, lăn vai. Để tôi chỉ cho. Đỡ đau một nửa.
 co mo_on 1
 lam mo_dong 2
@@ -134,7 +155,11 @@ so mo_sap.xuong Mỏ Thác sập, Tùng kẹt dưới hầm. Mình với chú Đ
 toi
 tieng go
 phut 210
-cho 60
+anh anh_den 1,0.2 0,1 160
+sang
+ke Chống xong cây cột cuối cùng mới dám gỡ đá. Gỡ tới lớp thứ ba thì có một viên rơi vào phía trong, không rơi ra.
+toi
+anh het
 an het
 ta mo+-1.4,1.2 phai
 dat chu_da mo+1.8,0.6 trai
@@ -197,6 +222,7 @@ dat nep doi phai
 dat bac_nho doi2 trai
 dat chu_tinh kham2 trai
 sang
+ten
 noi co_cuc ngac Đứng xa ra! Đeo khăn vào! Nửa làng nằm rồi, em mà nằm nữa là cô kê thêm giường ngoài sân!
 noi nep buon Hắt… xì! Dạ… em xin lỗi… Hắt xì! Em làm đổ thuốc…
 noi thien buon Cúm mùa thôi, nhưng lây nhanh quá. Thiếu gừng, thiếu người nấu cháo, thiếu cả củi. Thiếu ngủ thì tôi quen rồi.
@@ -204,7 +230,10 @@ chon Để tôi nấu cháo gừng, mang tới từng nhà. ?gung:3 ?suc:35 | T�
 =1
 toi
 phut 240
-cho 40
+anh noi_chao 0,1 1,0 160
+sang
+ke Gừng đập dập, hành thái nhỏ, gạo rang trước cho thơm. Nồi cháo sôi từ canh năm, khói ra tới tận ngõ.
+toi
 canh lang_giua nha_que+0,2
 gio 1130
 an het
@@ -253,6 +282,7 @@ tim co_cuc 30
 
 @chay_bep | Cháy bếp quán Ba Nồi | lang_giua 1030-2000 | nang ngay:14 | 8 190
 tin Có khói đen bốc lên phía quán Ba Nồi!
+toi
 canh lang_giua quan_ba_noi+0,2
 ta quan_ba_noi+-0.6,3.2 len
 dat co_vung quan_ba_noi+2.6,2.2 trai
@@ -261,8 +291,13 @@ dat te quan_ba_noi+-1.8,2.2 phai
 dat chu_tinh quan_ba_noi+6.4,3.4 trai
 vat lua_trai 13.2 25.6
 vat lua_trai 16.4 25.2
-roi khoi
+anh bep_chay 0,1 1,0 150
 tieng dat_do
+sang
+ten
+ke Lửa bén từ chảo dầu, leo lên mái nhanh như mèo.
+anh het
+roi khoi
 noi te ngac Không phải em! Lần này không phải em! Chảo dầu nó tự bén!
 noi co_vung ngac Ông Nồi còn ở trong đó! Ổng quay lại lấy cái gì ấy!
 chon Xông vào kéo chú Nồi ra! ?suc:35 | Ai có xô thì ra giếng! Xếp hàng chuyền nước! | Nước! Đổ lên người tôi! … Chú Nồi! Nồi cá kho ở đâu?!
@@ -292,8 +327,11 @@ dat buoi quan_ba_noi+5.4,2.4 trai
 dat canh quan_ba_noi+7.8,2.8 trai
 dat ong_dau quan_ba_noi+9.2,2.8 trai
 dat thay_nghien quan_ba_noi+10.6,2.8 trai
-cho 60
+anh chay 0,1 1,0.3 180
+tieng chum
+ke Xô này nối xô kia, từ giếng ra tới cửa quán. Không ai hô, mà tay ai cũng nhịp với tay người bên cạnh.
 vat_het
+anh het
 noi thay_nghien vui Một chữ "đồng" viết ra thì dễ. Bữa nay thầy mới thấy nó dài từ giếng tới quán.
 noi chu_noi buon Cháy có cái bếp thôi. Cái quán còn. Người còn. Chú khóc… vì khói nha.
 lam dong_quan quan_ba_noi 3
@@ -328,7 +366,7 @@ tin Quán Ba Nồi mở cửa lại rồi! Thơm tới tận đầu làng.
 canh quan_ba_noi khach
 ta khach+0,0.6 len
 dat chu_noi quay xuong
-dat co_vung quay+2,0.4 xuong
+dat co_vung quay+2,0.2 xuong
 dat te bep xuong
 dat nep chay_ban trai
 dat chu_tinh ban1 xuong
@@ -342,13 +380,18 @@ so chay_bep.mo_lai Quán Ba Nồi mở lại, từ nay bớt cho mình hai phầ
 
 @thuyen_mat | Thuyền chú Lưới mất tích | sang | mua ngay:16 quen:long | 8 190
 toi
+anh bien_dong 1,0 0,1 170
+sang
+ten
+ke Ba giờ sáng, ngoài khơi còn một đốm đèn. Người trên bến ngoảnh đi buộc lại cái dây, ngoảnh lại thì đốm đèn không còn đó nữa.
+toi
 canh ben_thuyen cau_tau+0,-1
 gio 640
-ta cau_tau+-2.4,-1 phai
+ta cau_tau+-1.6,-1 phai
 dat long cau_tau+0.6,-0.6 trai
-dat yen cau_tau+2.4,-0.4 trai
+dat yen cau_tau+1.7,-0.4 trai
 dat ong_chai cau_tau+-0.6,-2.4 xuong
-dat cua cau_tau+-2.6,-3 phai
+dat cua cau_tau+-1.6,-3 phai
 sang
 rung 20
 tieng sam
@@ -359,10 +402,14 @@ chon Tôi đi với hai người. Ba người chèo thì khỏe hơn. ?suc:45 | 
 =1
 toi
 phut 240
-cho 60
-gio 1100
+anh va_luoi 0,1 1,0.2 190
 sang
+ke Chèo qua con sóng thứ một trăm mấy thì thấy: buồm thủng hai lỗ, thuyền quay ngang, và một người ngồi giữa biển, đang làm cái việc ngày nào cũng làm.
+toi
+gio 1100
 dat chu_luoi cau_tau+-0.6,-0.6 trai
+anh het
+sang
 noi yen cuoi Ảnh chèo như xới đất vậy đó ông! Mà xới tới nơi!
 noi long ngai Buồm rách, chú ngồi giữa biển… vá lưới. Tôi la khản cổ, chú nói "Ừ".
 noi chu_luoi vui Ừ.
@@ -381,11 +428,12 @@ ta 29 26 phai
 vat lua_trai 31 26.2
 dat ong_chai 33 25.6 trai
 dat long 33.6 26.8 trai
-dat yen 28.6 27.4 phai
+dat yen 29.8 24.6 xuong
 dat cua 31.4 24.6 xuong
-cho 40
+anh lua_bai 0,0.2 1,1 170
 sang
 ke Củi ướt, nhen năm lần mới bén. Rồi lửa bốc cao hơn mái nhà. Cả bến ra đứng quanh, mỗi người ném vào một khúc.
+anh het
 dat chu_luoi 37 31 len
 di chu_luoi 34.8 25.8
 noi chu_luoi vui Mưa mù không thấy bờ. Thấy một đốm đỏ. Chú cứ nhắm nó mà về.
@@ -438,6 +486,7 @@ dat ong_mat san2+1.6,1 trai
 dat co_sim san2+-3.2,1.6 phai
 dat ba_phan san2+3.2,1.6 trai
 dat mo_ san2+-5,0.4 phai
+ten
 noi bac_nho gian Ong nhà ông vô vườn tôi hút hết mật hoa! Còn chích tôi! Chích ngay chỗ ngồi!
 noi ong_mat gian Vườn ông mà không có ong thì lấy đâu ra quả! Ông đi mà thụ phấn từng bông!
 noi co_sim buon Mười mấy năm hàng xóm. Từ hôm qua hai ông không ai mượn ai cái rổ.
@@ -501,7 +550,7 @@ toi
 canh nong_trai 17 14.6
 gio 640
 ta 14.4 14.4 phai
-dat bac_nho 17.4 14.2 trai
+dat bac_nho 17.4 14.4 trai
 dat ong_mat 19 14.6 trai
 sang
 noi bac_nho cuoi Mẻ đầu tiên! Quả vườn bác, mật nhà ông Mật! Hai lão già ngồi canh ba đêm!
@@ -514,9 +563,15 @@ so hai_nha.hoa Bác Nho với ông Mật làm chung mẻ rượu mật, mang t�
 
 @mat_chuong | Đền mất chuông | den_lang 700-1700 | ngay:14 -dem:chuong_den | 9 200
 tin Sáng nay không nghe tiếng chuông đền.
+toi
 canh den_lang le
 ta le+0,1.6 len
 dat ong_tu le+1.8,0 trai
+anh mat_chuong 1,1 0,0 170
+sang
+ten
+ke Trên xà ngang chỉ còn một cái móc, một mẩu dây thừng, và khoảng trống to đúng bằng cái chuông.
+anh het
 noi ong_tu buon Ba mươi năm, sáng nào ông cũng quét sân rồi thỉnh chuông. Sáng nay quét xong, giơ tay lên thì… không có gì để gõ.
 noi ong_tu vui Ai lấy chắc cần nó hơn ông. Ông chỉ thấy cái tay mình nó thừa ra.
 chon Để tôi đi hỏi lũ trẻ, chuyện gì tụi nó cũng biết. ?suc:10 | Đúc một cái chuông mới. ?quang_dong:5 ?tien:1000 | Dán giấy: ai mượn chuông thì trả, không hỏi gì hết.
@@ -532,8 +587,11 @@ dat to_ cho_choi1+0.8,1.6 len
 cho 20
 sang
 noi nhep cuoi Em thấy! Hôm kia, sương mù, có ông ba bị đội cái nón bằng đồng, vừa đi vừa kêu boong boong!
+anh bong_chuong 0,1 1,0 170
+cho 120
 noi cua ngac Ông ba bị đi xiên xiên vầy nè!
 ke Trong làng chỉ có một người đi xiên xiên như vậy.
+anh het
 toi
 phut 20
 chen mat_chuong.tinh
@@ -547,8 +605,10 @@ ta khach+0,0.4 len
 dat chu_de quay xuong
 dat nhien de phai
 tieng bua_xa
-cho 40
+anh duc_chuong 0,1 1,0 160
 sang
+ke Đồng chảy ra thành một sợi dây sáng rực, nối từ cái gầu xuống cái khuôn. Không ai dám thở mạnh.
+anh het
 noi nhien cuoi Chuông mà! Phải thử tiếng! Em gõ nha! Em gõ nha cha!
 tieng chuong_dinh
 noi chu_de vui … Đúng tiếng rồi. Đồng này tốt.
@@ -615,12 +675,18 @@ so mat_chuong.hai Làng có hai cái chuông: một ở đền, một ở đầu
 
 @ban_thao | Bản thảo rơi giữa đường | lang_giua 730-1800 | nang tim:thu_:1 ngay:12 -dem:sach_in -vo | 9 220
 tin Trên đường làng có mấy tờ giấy bay bay theo gió.
+toi
 canh lang_giua rao_tin+0,2
 vat giay_roi rao_tin+-1.6,2.4
 vat giay_roi rao_tin+2.2,3.2
 vat giay_roi rao_tin+0.6,1.4
 ta rao_tin+-3,2.6 phai
+anh giay_bay 0,0 1,1 170
+sang
+ten
+cho 40
 ke Mười mấy tờ giấy chép tay, chữ nhỏ và đều. Góc mỗi tờ có đánh số. Trang bốn mươi mốt bắt đầu bằng: "Ở làng ấy, người ta không khóa cửa, vì sợ khách đứng ngoài lạnh…"
+anh het
 chon Nhặt cho đủ, mang trả ngay, không đọc thêm. | Nhặt cho đủ, ngồi xuống đọc hết rồi mới trả. ?suc:5 | Đưa chị Mõ rao tìm người đánh rơi.
 =1
 toi
@@ -640,6 +706,10 @@ so ban_thao.tra Nhặt được bản thảo của Thư. Mang trả ngay, không
 toi
 phut 90
 vat_het
+anh dem_viet 0,0 1,1 170
+sang
+ke Đọc tới đâu, thấy cả người viết tới đó. Trang bốn mươi bốn có một vệt mực kéo dài, như người ta ngủ gục giữa câu rồi giật mình viết tiếp.
+toi
 canh thu_vien khach
 ta khach+0,0.6 len
 dat thu_ quay xuong

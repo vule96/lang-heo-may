@@ -26,6 +26,7 @@ type Art struct {
 	Lang   [4]*gfx.Image
 	small  *gfx.Image
 	Places map[string][2]int // labels of the painted village map
+	Films  map[string][3]int // the painted stills of the scenes (film.go)
 	fw, fh int
 	cols   int
 	nets   *gfx.Image // what the villagers feel, to be laid over their faces
@@ -61,7 +62,7 @@ func LoadArt(f fs.FS) (*Art, error) {
 		DA        []uint32
 		Ngoi      []int
 	}
-	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places, "net": &a.net} {
+	for n, v := range map[string]any{"hinh": &at, "nguoi": &folk, "lang": &a.Places, "net": &a.net, "phim/phim": &a.Films} {
 		b, err := fs.ReadFile(f, "assets/"+n+".json")
 		if err == nil {
 			err = json.Unmarshal(b, v)
@@ -91,6 +92,19 @@ func LoadArt(f fs.FS) (*Art, error) {
 		}
 	}
 	return a, nil
+}
+
+// Photo is a painted still made n pixels wide.
+func (a *Art) Photo(name string, n int) gfx.Sprite {
+	k := fmt.Sprintf("phim:%s:%d", name, n)
+	if a.made[k] == nil {
+		p, err := a.png("phim/" + name + ".0")
+		if err != nil {
+			return gfx.Sprite{}
+		}
+		a.made[k] = gfx.Shrink(p.Whole(), n)
+	}
+	return a.made[k].Whole()
 }
 
 // S finds a sprite; a name nobody drew gives an empty one.

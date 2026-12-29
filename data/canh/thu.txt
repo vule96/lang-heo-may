@@ -1,7 +1,7 @@
 # Thư: trang số bảy, và người viết giấu tên.
 
 @thu_2 | thu_ 2 | thu_vien | 1130-1700 |
-canh thu_vien 8 8
+canh thu_vien 8 9
 ta doc1+-1.6,1 phai
 dat thu_ quay+0,0 xuong
 cho 30
@@ -60,8 +60,8 @@ tim thu_ 60
 noi thu_ vui (Em sẽ về nói lại với người ta. Kết truyện… để người ta nghĩ thêm.)
 
 @thu_6 | thu_ 6 | thu_vien | 1130-1700 | -vo
-canh thu_vien 8 9
-ta cua+0,-1 len
+canh thu_vien 8 10
+ta cua+0,-0.8 len
 dat thu_ viet+0,0.6 phai
 dat phi quay+1.6,2 phai
 cho 20
@@ -70,7 +70,7 @@ di& phi cua
 cho 60
 tieng giay
 ke Thư đọc xong, gấp lại, rồi xé. Xé rất ngay ngắn, làm bốn, làm tám.
-di ta viet+2.4,0.6
+di ta viet+2.4,1
 quay ta trai
 noi thu_ buon "Truyện nhỏ quá, làng nhỏ quá, không ai cần đọc về một cô thủ thư." Người ta viết lịch sự lắm ạ. Có cả chữ trân trọng.
 noi thu_ buon Anh biết từ lâu rồi mà, đúng không? Kẻ Đọc Trộm là em.
@@ -90,17 +90,17 @@ tim thu_ 70
 noi thu_ vui Em sẽ viết lại. Lần này cô thủ thư chạy theo. Đi giày vải cũng chạy.
 
 @thu_8 | thu_ 8 | dinh_lang | 700-2000 | -vo
-canh dinh_lang 13 8
-ta khach+-6,3.4 len
+canh dinh_lang 13 9
+ta khach+-5,3.4 len
 dat thu_ quay+0,0.4 xuong
 dat thay_nghien quay+2.4,0.4 trai
 dat ong_thuan goi1 phai
-dat ba_dong goi1+0,1.4 phai
+dat ba_dong goi1+0,1.2 phai
 dat nhep goi3+0,1 len
 dat ri goi3+1.2,1 len
 dat man goi4+0,1.2 len
 dat ong_hao goi2 trai
-dat thien goi2+0,1.6 trai
+dat thien goi2+0,1.2 trai
 cho 30
 noi thay_nghien vui Nhà in tỉnh nhận truyện của làng ta! Nhưng có điều kiện: người viết phải ký tên thật. Nên hôm nay, tác giả đọc cho làng nghe trước.
 ke Cả đình quay lại nhìn nhau. Tác giả nào?
@@ -179,7 +179,7 @@ tim thu_ 20
 
 # ---- Thiện
 @thien_thu_1 | thien>thu_ 200 | thu_vien | 1500-1700 | -vo
-canh thu_vien 13 9
+canh thu_vien 13 10
 ta cua+0,-0.8 len
 dat thien doc2 trai
 dat thu_ quay+2,1.6 phai
@@ -190,7 +190,7 @@ noi thu_ vui (Đêm qua có ba ca cảm. Sách này anh ấy mượn chín lần
 ke Thư đắp cái khăn len lên vai anh, rồi lật giúp anh sang trang ba.
 
 @thien_thu_2 | thien>thu_ 450 | phong_kham | 900-1600 | -vo
-canh phong_kham 7 7
+canh phong_kham 7 8
 ta cua+0,-1 len
 dat thien quay xuong
 dat thu_ khach len
@@ -215,7 +215,7 @@ noi thien ngai Chưa. Lần đầu tiên nghe hết một truyện. Tôi thức�
 ke Thư gấp cuốn sổ, ngồi lại thêm một lúc. Trên mặt hồ có hai cái bóng đeo kính.
 
 @thien_thu_rut | thu_ 8 | phong_kham | 900-1600 | canh:thu_8 -vo
-canh phong_kham 6 6
+canh phong_kham 6 7
 ta khach len
 dat thien quay xuong
 cho 20

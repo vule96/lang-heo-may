@@ -158,7 +158,7 @@ canh lang_giua 48.75 23
 gio 2359
 ta 48.75 27.5 len
 dat ong_thuan 46.6 21.6 xuong
-dat ba_hoa 51 21.6 xuong
+dat ba_hoa 51 21.1 xuong
 dat mo_ 45 25 phai
 dat chu_noi 52.6 25 trai
 dat nhep 46.4 28.4 len

@@ -8,7 +8,7 @@ cho 30
 tieng vung_nuoc
 ke Món quà chìm xuống. Mặt nước khép lại. Rồi… mở ra.
 rung 6
-dat nang_nguon suoi+0,-1.6 xuong
+dat nang_nguon suoi+0,-0.6 xuong
 roi nuoc
 bong nang_nguon nhac
 noi nang_nguon vui Một người biết thả xuống nhẹ tay. Hiếm đấy. Người ta toàn ném.
@@ -37,7 +37,7 @@ canh rung suoi+0,0
 ta suoi+0,1 len
 cho 20
 tieng vung_nuoc
-dat nang_nguon suoi+0,-1.6 xuong
+dat nang_nguon suoi+0,-0.6 xuong
 roi nuoc
 noi nang_nguon vui Ta có trò này. Người đánh rơi cái rìu này phải không?
 ke Nàng giơ lên một cái rìu vàng chóe.
@@ -65,7 +65,7 @@ gio 1850
 nhac dem
 ta suoi+0,1 len
 cho 20
-dat nang_nguon suoi+0,-1.6 xuong
+dat nang_nguon suoi+0,-0.6 xuong
 roi nuoc
 noi nang_nguon buon Hôm nay không có trò gì cả. Ngồi xuống đi.
 noi nang_nguon buon Người biết không, mỗi lần có người rời làng, ta quên mất một chữ. Hồi trước ta biết hết tên từng nhà. Giờ chỉ còn nhớ tiếng bước chân.
@@ -90,7 +90,7 @@ ke Nàng tan vào nước, chậm hơn mọi lần.
 canh rung suoi+0,0
 ta suoi+0,1 len
 cho 20
-dat nang_nguon suoi+0,-1.6 xuong
+dat nang_nguon suoi+0,-0.6 xuong
 roi nuoc
 noi nang_nguon ngai Ta hỏi rừng, hỏi đá, hỏi con cá già nhất. Chúng nó cười ta. Con cá già bảo: "Thì lên bờ đi."
 noi nang_nguon vui Nhưng ta không thể cứ thế mà lên. Có lệ. Người trần muốn đón ta thì phải làm xong bảy việc. Lệ ấy ta đặt ra từ bảy trăm năm trước, lúc đang giận một người.
@@ -116,7 +116,7 @@ gio 1800
 nhac mo_dau
 ta suoi+0,1 len
 cho 20
-dat nang_nguon suoi+0,-1.6 xuong
+dat nang_nguon suoi+0,-0.6 xuong
 roi nuoc
 ke Mình đặt cơi trầu đỏ lên tảng đá, giữa hai bên.
 noi nang_nguon ngac Bảy việc… Người làm hết rồi. Hết thật rồi. Bảy trăm năm, chưa ai làm quá việc thứ ba.

@@ -615,9 +615,30 @@ func (s *State) feed(b *Beast, k *data.Kind, grazed bool, r *rand.Rand) {
 		b.Wait = k.Every
 		m := s.db.Maps[s.Barn(k.House)]
 		if len(s.Eggs) < 60 {
-			s.Eggs = append(s.Eggs, Egg{k.House, 24 + r.IntN(m.W*16-48), 142 + r.IntN(m.H*16-142-24), k.Give, b.Grade()})
+			x, y := straw(m, r)
+			s.Eggs = append(s.Eggs, Egg{k.House, x, y, k.Give, b.Grade()})
 		}
 	}
+}
+
+// straw finds a place in the litter with room for a pair of feet below it: not in a bale, not behind a sack.
+func straw(m *data.Map, r *rand.Rand) (x, y int) {
+	for range 99 {
+		x, y = 24+r.IntN(m.W*16-48), 142+r.IntN(m.H*16-166)
+		if !barred(m, x, y) {
+			break
+		}
+	}
+	return
+}
+
+func barred(m *data.Map, x, y int) bool {
+	for dy := 0; dy <= 12; dy += 4 {
+		if l := m.Block[(y+dy)/8]; l[(x-7)/8] == '#' || l[(x+7)/8] == '#' {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *State) brood() {

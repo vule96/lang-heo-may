@@ -3,7 +3,7 @@
 Viết ngày 28/12/2026. Một năm trong game có 120 ngày.
 
 **Đã chốt với anh:** các ý, thứ tự ba gói, bốn ý học từ game khác, và ba điều kiện: mọi thứ tới tự nhiên, nghĩ mở rộng chứ không đóng khung, điều bất ngờ thì giữ kín.
-**Anh giao hẳn tối 28/12/2026:** làm lần lượt 1.2, 1.3, 2.0, 3.0, tự quyết thiết kế, không phải chờ duyệt từng ý; anh sẽ chơi khi xong hết. Con số, tên người, năm nào ra cái gì trong file này vẫn là đề xuất, làm tới đâu thì viết thiết kế thật tới đó, trước khi viết code.
+**Anh giao hẳn tối 28/12/2026:** làm lần lượt 1.2, 1.3 (nay là 1.4, nhường chỗ cho gói làng đẹp), 2.0, 3.0, tự quyết thiết kế, không phải chờ duyệt từng ý; anh sẽ chơi khi xong hết. Con số, tên người, năm nào ra cái gì trong file này vẫn là đề xuất, làm tới đâu thì viết thiết kế thật tới đó, trước khi viết code.
 
 ## Vì sao phải làm
 
@@ -45,7 +45,7 @@ Anh dặn chiều 28/12/2026: màu lông hiếm có những màu nào thì **kh�
 | 1 | Về làng, dọn ruộng, làm quen | như hiện nay | đã có |
 | 2 | Hội bắt đầu khác năm trước; con vật đầu tiên có màu chưa ai thấy | để ý dòng giống, giúp lo hội | 1.2 |
 | 3 | Chợ thứ Bảy chật sân; ghe buôn ghé bến mới; họp làng ba năm | nới chợ, gửi hàng đi xa | 1.2 |
-| 4 | Làng bầu lệ mới; năm đầu tiên có tính nết; mảnh bia đá đầu tiên | góp ý hương ước, đọc bia | 1.3 |
+| 4 | Làng bầu lệ mới; năm đầu tiên có tính nết; mảnh bia đá đầu tiên | góp ý hương ước, đọc bia | 1.4 |
 | 5 | Mấy đứa trẻ trong làng lớn hẳn; có người cưới, người dọn đi | học nghề với nghệ nhân | 2.0 |
 | 6 | Làng bên sang thách đấu | kéo co, đua thuyền hai làng | 2.0 |
 | 7 | Mùa nước nổi đầu tiên | đi xuồng trên ruộng, bắt cá đồng | 3.0 |
@@ -161,7 +161,7 @@ Sáu câu:
 6. Dùng lại sạp hàng, màn bán hàng, bảng góp của, lời thoại, cách viết cảnh. Không thêm bảng mới nào.
 
 **Chỗ ở:** `data/cho/*.txt`, `sim/bazaar.go`, `scene/bazaar.go`. Thêm một sạp, một nét phiên, một tin đồn, một người khách là thêm vài dòng.
-**Chừa chỗ nối:** làng Nồm là làng bên của bản 2.0; người theo ghe (ý 4) ra chợ bán; bản 1.3 đem hương ước vào chợ.
+**Chừa chỗ nối:** làng Nồm là làng bên của bản 2.0; người theo ghe (ý 4) ra chợ bán; bản 1.4 đem hương ước vào chợ.
 **Coi chừng:** đi chợ không được thắng hẳn thùng gửi bán. Đo lại tiền ba năm. Chuyện của từng người khách và mấy phiên lạ thì giữ kín, không kể trong chat hay lời giới thiệu.
 
 ### 4. Ghe buôn từ nhiều miền
@@ -197,7 +197,29 @@ Sáu câu:
 
 Con vật lạ lên hội, rồi thành tích rối, tiếng đồn làm chợ đông, chợ đông thì thêm ghe tìm tới. Làm ý nào cũng chừa sẵn chỗ nối với ba ý kia. Đây là chỗ sinh ra những chuyện không ai viết trước.
 
-## Bản 1.3: phần còn lại của "mỗi năm một khác"
+## Bản 1.3.0: gói làng đẹp
+
+Anh gửi video và ảnh bản GBA ngày xưa anh mê (29/12/2026, 6:14 đến 6:30) và nói: nhà cửa mỗi nhà một kiến trúc, gần nhau mà cân đối, có hàng rào, vườn hoa; chuồng bò, gà, cừu, chó, hòm thư dễ thương; hồ, suối đẹp; hang động ra hang động; nội thất; đi ngủ thì nhảy lên giường; chuyện bất ngờ kể bằng ảnh và góc máy cho tới hết rồi mới điều khiển lại được; "những gì hay ho, đẹp, dễ thương hãy học hỏi và triển khai". Chỉ học cái hay, mọi hình đều tự vẽ.
+
+Làm ở nhánh `lang-dep`, chưa đóng bản. **Đã xong:**
+
+- Đất, đường, nước, đá có vân; sóng lấp lánh, thác nước thật; tuyết nhìn ra tuyết.
+- Nhà nào ra nhà nấy, rào, cổng, vườn hoa; nông trại vẽ lại hết; mười bản đồ xếp lại, gần nhau hơn.
+- Hang động: tám kiểu hang, hai sảnh lớn sau cửa mỏ.
+- Nội thất mọi phòng, tường cao hơn, đèn và cửa sổ buổi tối.
+- Đi ngủ: ngáp, nhảy lên giường, nảy một cái, kéo chăn; sáng dậy làm ngược lại.
+- Chuyện bất ngờ kể như phim: 67 bức tranh, bức nào cũng cử động (`art/canh_phim.py`), máy quay lia, tiến, lùi, chữ chạy dưới tranh, khép vòng tròn quanh mình khi hết chuyện rồi mới trả lại quyền điều khiển. Tranh đã xem thì nằm trong sổ, mở ra xem lại được. **Đừng gửi mấy bức này cho anh, anh muốn tự gặp.**
+
+**Còn lại, theo thứ tự:**
+
+1. Mặt đất đã cuốc: các ô đang rời nhau như viên gạch, vẽ lại cho liền thành luống.
+2. Cảnh mở đầu (`data/canh/mo_dau.txt`) kể bằng tranh như chuyện bất ngờ.
+3. Xem lại từng cảnh trong `data/canh` và từng hội trên bản đồ, căn phòng mới. Chỗ đứng đã sửa bằng `CHO=1 go test ./internal/scene -run TestPlacesOfScenes -v`, nhưng chưa nhìn từng cảnh.
+4. Bản đồ làng vẽ tay (`art/tranh_lang.py`) khớp lại với làng mới; ảnh README (`art/gioi_thieu.py`), tranh bộ cài (`art/bo_cai.py`), thảm trong `do_moi.THAM`.
+5. Xem các bản đồ ở cả bốn mùa và ban đêm (mới xem đủ mùa hạ, làng giữa thì thêm thu và đông).
+6. Cất một file lưu của 1.2.0 vào `internal/bot/testdata`, đổi `Version`, máy chơi ba năm bốn hạt giống, đóng gói, thử trong Wine, quay clip, giao.
+
+## Bản 1.4: phần còn lại của "mỗi năm một khác"
 
 Gói này cũng theo nguyên tắc "mượn một, nở ra nhiều": ghép nhiều nét nhỏ thay vì liệt kê vài kiểu có sẵn.
 
@@ -235,7 +257,8 @@ Tới năm 4 người chơi giàu rồi, nên cái mới không được chỉ �
 |---|---|---|
 | Thiết kế từng ý | High | nửa trang giấy, anh duyệt |
 | 1.2, từng ý trong bốn ý | Extra | gộp hoặc giao từng ý, tùy anh; video không lộ điều giữ kín |
-| 1.3 | Extra (thoại: High cũng được) | bản 1.3, có video |
+| 1.3.0 | Max | gói làng đẹp, có video, không lộ tranh của chuyện bất ngờ |
+| 1.4 | Extra (thoại: High cũng được) | bản 1.4, có video |
 | 2.0 | Extra, chia ba đợt: người lớn lên, học nghề, làng bên | mỗi đợt một bản chơi được |
 | 3.0 | Extra, chia hai đợt: nước nổi, gia phả và đời sau | mỗi đợt một bản chơi được |
 

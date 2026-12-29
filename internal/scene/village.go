@@ -30,7 +30,7 @@ type cast struct {
 	Lying bool
 	Off   [2]int // out of his place: a tremble, a breath
 	Still int
-	Rise  int // the picture is moved up by this much, out from under the speech board
+	Eye   *eye // a scene has a camera of its own
 	Props []prop
 	Bare  bool                                    // without the stands and decorations of today
 	Gone  []string                                // without these
@@ -63,19 +63,32 @@ func (g *Game) size(m *world.Map, stage bool) int {
 	return z
 }
 
-// corner is what the upper left of a picture shows that looks at a point; so much of its lower end is behind the speech board.
-func (g *Game) corner(m *world.Map, x, y float64, rise int) (cx, cy int) {
-	look := func(p float64, size, full, more int) int {
+// aim is what the upper left of a picture of w by h shows that looks at a point; so much of its lower end is behind the
+// speech board.
+func aim(m *world.Map, x, y, rise, w, h float64) (cx, cy float64) {
+	look := func(p, size, full, more float64) float64 {
 		if full <= size {
 			return (full - size) / 2
 		}
-		return min(full-size+more, max(0, int(math.Round(p))-size/2))
+		return min(full-size+more, max(0, p-size/2))
 	}
-	cx, cy = look(x, g.View.W, m.W*16, 0), look(y-12+float64(rise), g.View.H, m.H*16, rise)
-	if m.H*16 <= g.View.H { // a room that fits is centred, wherever one looks
+	W, H := float64(m.W*16), float64(m.H*16)
+	cx, cy = look(x, w, W, 0), look(y-12+rise, h, H, rise)
+	if H <= h { // a room that fits is centred, wherever one looks
 		cy += rise
 	}
 	return cx, cy
+}
+
+// corner is the same for the canvas as it is now, in whole pixels.
+func (g *Game) corner(m *world.Map, x, y float64) (cx, cy int) {
+	look := func(p float64, size, full int) int {
+		if full <= size {
+			return (full - size) / 2
+		}
+		return min(full-size, max(0, int(math.Round(p))-size/2))
+	}
+	return look(x, g.View.W, m.W*16), look(y-12, g.View.H, m.H*16)
 }
 
 // village paints a map. Order: ground, water, field, flat things, then everything by its feet, then weather and light.
@@ -86,8 +99,11 @@ func (g *Game) village(c cast) {
 		z = g.size(m, c.Stage)
 	}
 	g.zoom(z)
+	cx, cy := g.corner(m, c.X, c.Y)
+	if c.Eye != nil {
+		cx, cy = c.Eye.set(g, m)
+	}
 	v := g.View
-	cx, cy := g.corner(m, c.X, c.Y, c.Rise)
 	if c.Shake > 0 {
 		cx, cy = cx+g.T%4/2*2-1, cy+(g.T/2)%3-1
 	}
@@ -308,7 +324,7 @@ func (g *Game) village(c cast) {
 	for _, p := range ps {
 		p.draw()
 	}
-	a := air(clock, g.S.Weather, m.Outdoor)
+	a := air(clock, g.S.Weather, m.Outdoor || c.Unlit && after(clock)) // a room without a lamp is as dark as the night
 	switch {
 	case m.ID == world.Cave:
 		a = caveAir
@@ -332,13 +348,19 @@ func (g *Game) village(c cast) {
 			g.lamp.start(len(v.Pix))
 			lit := false
 			for i, t := range things {
-				if q, ok := shine[t.Name]; ok {
+				if c.Unlit { // only the moon looks in
+					if strings.HasPrefix(t.Name, "cua_so") {
+						g.lamp.add(v, t.X+4-cx, t.Y+74-cy, 58, .42)
+					}
+				} else if q, ok := shine[t.Name]; ok {
 					s := g.A.S("p/" + t.Name)
 					g.lamp.add(v, t.X+s.W/2-cx, t.Y+s.H-q[0]-cy, q[1], .9+.05*math.Sin(float64(g.T)/11+float64(i)*2.3))
 					lit = lit || q[1] > 70
 				}
 			}
-			if !lit || m.W > 20 {
+			if c.Me != nil && c.Unlit {
+				g.lamp.add(v, int(c.Me.X)-cx, int(c.Me.Y)-18-cy, 46, .34)
+			} else if !lit || m.W > 20 {
 				g.lamp.add(v, m.W*8-cx, m.H*8-cy, 150, .85)
 			}
 			light = g.lamp.buf
@@ -500,7 +522,8 @@ var shine = map[string][2]int{"den_treo": {12, 74}, "den_dung": {38, 84}, "bep":
 
 // board turns a village pixel into a place on the 640x360 board.
 func (g *Game) board(x, y float64) (int, int) {
-	return int((x - g.cam[0]) * float64(g.ViewZ) / float64(g.Scale)), int((y - g.cam[1]) * float64(g.ViewZ) / float64(g.Scale))
+	k, vx, vy := g.Sight()
+	return int(((x-g.cam[0])*k + vx) / float64(g.Scale)), int(((y-g.cam[1])*k + vy) / float64(g.Scale))
 }
 
 func (g *Game) player(c cast, cx, cy int, shadow func(x, y, rx, ry int)) {

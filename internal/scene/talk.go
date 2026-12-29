@@ -21,6 +21,7 @@ type talk struct {
 	hits   hits
 	quick  bool // no slide: the same person goes on talking
 	always bool // hearts and job line are shown
+	film   bool // told in the bar under a painted still
 }
 
 // Fill puts names into a sentence: {ten} the player, {trai} the farm, {toi} {ban} how this person says I and you.
@@ -38,12 +39,15 @@ func (g *Game) Fill(p *data.Person, s string) string {
 func (g *Game) talk(p *data.Person, mood, text string, picks []string, then func(int)) {
 	t := &talk{who: p, mood: mood, picks: picks, then: then}
 	w := 580
+	if c, ok := g.Top().(*cut); ok && c.still != nil && p == nil {
+		t.film, w = true, 540
+	}
 	if p != nil {
 		text = g.strange(p, text)
 	}
 	l := g.A.F.Wrap(g.Fill(p, text), w)
 	per := 3
-	if p == nil {
+	if p == nil && !t.film {
 		per = 4
 	}
 	for len(l) > 0 {
@@ -99,7 +103,7 @@ func (t *talk) Update(g *Game) {
 				c.fast = true
 				return
 			}
-			c.animate()
+			c.animate(g)
 		}
 	}
 	n := t.full()
@@ -176,6 +180,11 @@ var bonds = [11]string{"Người lạ", "Biết mặt", "Quen biết", "Quen th�
 func (t *talk) Draw(g *Game) {
 	p := &g.P
 	y0 := 264
+	if t.film {
+		t.under(g)
+		t.choices(g, 360-foot+4)
+		return
+	}
 	if t.who != nil {
 		f := g.A.Face(t.who.Face(), t.mood)
 		x := 20
@@ -220,12 +229,44 @@ func (t *talk) Draw(g *Game) {
 			break
 		}
 	}
-	ready := int(t.shown) >= t.full()
-	last := t.page == len(t.pages)-1
-	if ready && (!last || len(t.picks) == 0) && g.T/16%2 == 0 {
+	if t.on(g) {
 		w := p.Key(572, 337, g.keyName(BOk))
 		p.T("Tiếp", 576+w, 338, sub)
 	}
+	t.choices(g, y0)
+}
+
+// on: the sign that one may go on is lit.
+func (t *talk) on(g *Game) bool {
+	return int(t.shown) >= t.full() && (t.page < len(t.pages)-1 || len(t.picks) == 0) && g.T/16%2 == 0
+}
+
+// under tells the story in the lower bar of a film, line by line from the middle.
+func (t *talk) under(g *Game) {
+	l := t.pages[t.page]
+	left := int(t.shown)
+	y := 360 - foot/2 - len(l)*15/2 + 3
+	for i, s := range l {
+		r := []rune(s)
+		if left < len(r) {
+			r = r[:max(0, left)]
+		}
+		g.UI.Text(g.A.F, string(r), 320-g.A.F.Width(s)/2, y+i*15, gfx.Style{Col: gfx.RGB(0xfff0d0), Shadow: gfx.RGB(0x3c2430)})
+		if left -= len(r); left <= 0 {
+			break
+		}
+	}
+	if t.on(g) {
+		for i := range 4 { // a small arrow
+			g.UI.Fill(622-i, 346-i, i*2+1, 1, gold)
+		}
+	}
+}
+
+// choices are the answers, one above the other over the board.
+func (t *talk) choices(g *Game, y0 int) {
+	p := &g.P
+	ready, last := int(t.shown) >= t.full(), t.page == len(t.pages)-1
 	t.hits = t.hits[:0]
 	if ready && last && len(t.picks) > 0 {
 		n := len(t.picks)

@@ -4,6 +4,11 @@
 @gia_tang | Giá tăng vọt | sang | ngay:9 | 10 45
 lam gia ? 220 5
 toi
+anh gia_len 0,0 1,1 140
+sang
+ten
+ke Sáng nay cái bảng giá ở bưu trạm bị xóa đi viết lại ba lần. Lần nào cũng phải bắc ghế cao hơn.
+toi
 canh nong_trai 12 14.6
 gio 640
 ta 14.4 14.4 trai
@@ -54,6 +59,11 @@ cho_do duong 5
 @gia_rot | Giá rớt | sang | ngay:12 | 9 45
 lam gia ? 45 5
 toi
+anh gia_xuong 0,0 1,1 140
+sang
+ten
+ke Sáng nay cái bảng giá ở bưu trạm bị xóa đi viết lại ba lần. Lần cuối thì chú Trạm ngồi bệt xuống đất mà viết.
+toi
 canh nong_trai 12 14.6
 gio 640
 ta 14.4 14.4 trai
@@ -69,7 +79,7 @@ canh quan_ba_noi khach
 gio 900
 ta khach+0,0.4 len
 dat chu_noi quay xuong
-dat te quay+2,0.4 xuong
+dat te quay+2,0.2 xuong
 cho 20
 sang
 noi chu_noi cuoi {mon_gia} hả? Kho! Xào! Nấu chè! Kho rồi xào rồi nấu chè!
@@ -102,6 +112,11 @@ noi phi cuoi Tôi nói mà! Tỉnh hết đau răng rồi! Bốn ngày tới {mo
 @don_hang | Khách đặt hàng lớn | sang | ngay:14 -dem:dang_dat | 10 50
 co dang_dat 1
 lam dat_hang 12
+toi
+anh tau_lon 1,0 0,1 170
+sang
+ten
+ke Đêm qua có một con tàu lớn ghé bến. Sáng ra, người ta kể ông thuyền trưởng đi hỏi từng nhà: ai trồng khéo nhất vùng này?
 toi
 canh nong_trai 17 14.6
 gio 640
@@ -168,6 +183,7 @@ dat ba_voi san2+1.8,2.6 len
 dat chu_tinh san2+3.4,2 trai
 dat ong_hao san2+0.4,3 len
 vat thung_roi san2+1.6,-0.6
+ten
 noi anh_mom cuoi Hạt giống thần đây! Gieo sáng, chiều có quả! Gieo chiều, tối có quả! Gieo tối, khỏi ngủ luôn!
 noi chu_tinh cuoi Cái này… giống rượu quá. Uống tối là khỏi ngủ.
 noi ba_voi vui Bà lấy hai gói. Ruộng nhà bà xấu, biết đâu…
@@ -180,8 +196,9 @@ so hang_gia.mua Có người lạ tên Mồm rao bán hạt giống thần. Mìn
 =2
 noi anh_mom ngac Ở… ở đây? Đất này… đất này nó chưa chịu tôi.
 noi ong_hao gian Tôi trả tiền rồi! Gieo!
-cho 60
+anh hot_giong 0.5,0 0.5,1 150
 ke Cả sân đình đứng nhìn một cái hột nằm trên đất. Một khắc. Hai khắc.
+anh het
 noi ba_voi vui Hột ớt rang mà. Bà bán nước ba chục năm, bà rang không biết bao nhiêu.
 nhay anh_mom
 noi anh_mom ngai Tôi… quên khóa cửa nhà! Trả tiền nè! Trả hết! Chào bà con!
@@ -197,10 +214,10 @@ so hang_gia.vach Có người lạ rao bán hạt giống thần. Mình bắt gi
 toi
 phut 60
 canh quan_ba_noi ban3
-ta ban3+-1.4,0.2 phai
+ta ban3+-1.4,-0.1 phai
 an het
 vat_het
-dat anh_mom ban3+1.6,0.2 trai
+dat anh_mom ban3+1.6,0.9 trai
 cho 20
 sang
 noi anh_mom buon Hồi trước tôi bán hạt thật. Hạt thật thì phải đợi, mà khách đâu có ai chịu đợi.
@@ -215,7 +232,7 @@ so hang_gia.com Có người lạ rao bán hạt giống thần. Mình mời anh
 toi
 canh nong_trai 24 23.4
 gio 630
-ta 22 22.8 xuong
+ta 23.4 22.8 xuong
 dat canh 25 22.8 trai
 sang
 ke Chỗ gieo hạt thần, hai ngày rồi vẫn trơ đất. Bới lên: một nắm hột ớt rang.
@@ -242,8 +259,11 @@ tin Trên Xóm Trên, hình như có cái gì to to nằm chắn giữa đườn
 canh xom_tren nga_ba+0,1
 vat thung_roi nga_ba+1.4,1.6
 ta nga_ba+-1.4,1.6 phai
+ten
+gan
 ke Một cái thùng gỗ bung nắp nằm giữa ngã ba, dây buộc còn mới. Vết bánh xe đi thẳng, không quay lại.
 ke Trên nắp có chữ: HÀNG ĐẶT, KHÔNG ĐƯỢC… Phần sau bị xước mất.
+vua
 chon Vác tới bưu trạm nhờ chú Trạm tìm chủ. ?suc:20 | Mở ra xem là hàng gì. | Ngồi đây trông, thế nào cũng có người quay lại.
 =1
 toi
@@ -260,8 +280,11 @@ sau 4 thung_roi.chu
 tim chu_tram 40
 so thung_roi.nop Nhặt được thùng hàng rơi ở Xóm Trên. Mang nộp bưu trạm.
 =2
+tieng ruong
+anh dep_trai 0,0 1,1 140
 ke Trong thùng là bốn mươi chiếc dép. Toàn chiếc trái.
-dat phi nga_ba+6,1.4 trai
+anh het
+dat phi nga_ba+6.5,1.1 trai
 di phi nga_ba+2.8,1.8 nhanh
 noi phi ngac DÉP! Đơn xin dép của tôi! Chín tháng rồi! … Khoan. Sao toàn chiếc trái vậy?
 noi phi buon Chú Trạm… chú điền đơn thiếu một ô rồi.

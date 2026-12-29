@@ -27,7 +27,7 @@ noi cham vui Người ta hay hỏi nhuộm có khó không. Nhuộm không khó.
 noi cham ngai Anh đi nhẹ chân đấy. Chỗ này ít người đi nhẹ.
 
 @cham_4 | cham 4 | nha_det | 1200-1700 | -vo
-canh nha_det 8 7
+canh nha_det 8 8
 ta khach+0,0.4 len
 dat cham det1+0,0.4 xuong
 dat ba_to to+0,0.4 xuong
@@ -83,7 +83,7 @@ tim cham 60
 noi cham ngai Đêm nay em không vội về nữa.
 
 @cham_8 | cham 8 | nha_det | 1000-1700 | -vo
-canh nha_det 9 7
+canh nha_det 9 8
 ta khach+1,0.4 len
 dat ba_to to+0,0.6 trai
 dat cham det1+0.6,0.6 phai
@@ -173,10 +173,10 @@ noi cham vui Hoàng hôn có mỏ.
 ke Họa nhìn lại bức tranh rất lâu. Rồi anh vẽ thêm cho hoàng hôn hai cái chân.
 
 @hoa_si_cham_2 | hoa_si>cham 450 | nha_det | 1000-1700 | -vo
-canh nha_det 7 8
+canh nha_det 7 9
 ta cua+0,-0.8 len
 dat hoa_si khach+0,0 len
-dat cham quay+0,0 xuong
+dat cham quay+0,-0.2 xuong
 cho 20
 noi hoa_si ngai Tôi muốn mua màu xanh này. Cho bầu trời.
 noi cham vui Đây là nước rửa chậu.
@@ -185,7 +185,7 @@ bong cham y
 noi cham vui …Anh lấy đi. Khỏi trả tiền. Lần đầu có người nhìn thấy nó.
 
 @hoa_si_cham_3 | hoa_si>cham 700 | quan_ba_noi | 1700-2030 | -vo
-canh quan_ba_noi 15 8
+canh quan_ba_noi 15 9
 gio 1830
 ta ban5+0,0 phai
 dat hoa_si ve+0,0 xuong
@@ -198,8 +198,8 @@ noi hoa_si ngai Tôi vẽ bốn mươi mốt lần mới dám. Mặt thì… tô
 ke Chàm đứng trước bức tranh thật lâu. Rồi cô quay lại.
 
 @hoa_si_cham_rut | cham 8 | quan_ba_noi | 1000-2030 | canh:cham_8 -vo
-canh quan_ba_noi 14 9
-ta cua+1,-2 phai
+canh quan_ba_noi 14 10
+ta cua+1,-1.3 phai
 dat hoa_si ban6 phai
 cho 20
 noi hoa_si vui Ngồi đi. Tôi mời. Hôm nay tôi bán được một bức: "Hoàng hôn số bảy". Chú Ba Nồi mua, treo trong bếp, bảo giống con cá kho.

@@ -29,12 +29,12 @@ noi ong_thuan ngai Có gì thì ông cũng… Thôi, mai hẵng hay. Ngủ sớm
 @hop_lang
 toi
 nhac
-canh dinh_lang 13 9.4
+canh dinh_lang 13 10.4
 gio 1800
-ta 13 11.6 len
-dat ong_thuan 13 6.9 xuong
-dat ba_hoa 11.2 7.1 phai
-dat ong_hao 15.6 7.4 xuong
+ta 13 12.6 len
+dat ong_thuan 13 7.9 xuong
+dat ba_hoa 11.2 8.1 phai
+dat ong_hao 15.6 8.4 xuong
 hang 7 4 bac_nho ba_dong thay_nghien chu_xoan chu_tram mo_ ong_nghe ong_roi man nep nhep ri
 sang
 ke Tối ba mươi, trước giờ canh nồi bánh, cả làng ngồi kín đình.
@@ -51,7 +51,7 @@ noi man cuoi Khoan khoan! Ông Hào! Ba năm trước ông nói đất này mọ
 bong ong_hao mo_hoi
 noi ong_hao ngai Ông… có nói thế à?
 noi ba_hoa vui Có. Trang bốn mươi hai, dòng bảy.
-vat banh_dong_ho 13 10
+vat banh_dong_ho 13 11
 nhay nep
 noi nep cuoi Dạ em với Tẻ chuẩn bị rồi nè ông! Bánh quy, hình cái đồng hồ! Kim chỉ ba giờ, đúng giờ ăn xế!
 cho 30
@@ -65,12 +65,12 @@ chen ket_$ket
 @hop_lang_lai
 toi
 nhac
-canh dinh_lang 13 9.4
+canh dinh_lang 13 10.4
 gio 1800
-ta 13 11.6 len
-dat ong_thuan 13 6.9 xuong
-dat ba_hoa 11.2 7.1 phai
-dat ong_hao 15.6 7.4 xuong
+ta 13 12.6 len
+dat ong_thuan 13 7.9 xuong
+dat ba_hoa 11.2 8.1 phai
+dat ong_hao 15.6 8.4 xuong
 hang 7 4 bac_nho ba_dong thay_nghien chu_xoan chu_tram mo_ ong_nghe ong_roi man nep nhep ri
 sang
 ke Lại một tối ba mươi. Cả làng lại ngồi kín đình.
@@ -188,19 +188,19 @@ tieng vo_tay
 vui_ca_lang
 cho 60
 toi
-canh nha 11 6
+canh nha 11 7
 gio 2130
-ta 10.2 4.4 len
-dat $em 11.8 4.4 len
+ta 9.2 6.2 len
+dat $em 10.6 6.2 len
 neu_hop con_tuoi:120 > biet_ve
-vat khung_trong 11 1.9
+vat khung_trong 11 2.9
 sang
 cho 30
 ke Về tới nhà, bếp còn đỏ. Trong nôi có tiếng cựa mình. Trên vách, bên cạnh ảnh ông nội, có ai treo thêm một cái khung còn trống.
 ke Góc khung viết bút chì, nhỏ xíu: "Để dành cho cả nhà."
 toi_nhan het_canh
 nhan biet_ve
-vat tranh_con 11 1.9
+vat tranh_con 11 2.9
 sang
 cho 30
 ke Về tới nhà, bếp còn đỏ. Trên vách, bên cạnh ảnh ông nội, có ai dán thêm một tờ giấy vẽ màu.
@@ -226,10 +226,10 @@ dat ba_dong 17 14.6 trai
 dat man 18.6 15.4 trai
 dat ong_dau 20 14.8 trai
 dat ong_nghe 21.4 15.8 trai
-dat nep 16.6 17.4 len
-dat te 18.2 17.8 len
+dat nep 16.6 18.4 len
+dat te 18.2 18.4 len
 dat ba_voi 19.8 17.2 len
-dat ong_chai 22.4 17.2 trai
+dat ong_chai 22.4 16.9 trai
 dat long 23.6 15.2 trai
 dat canh 13.4 17 phai
 dat vai_ 14.8 18 len
@@ -256,15 +256,15 @@ tieng vo_tay
 vui_ca_lang
 cho 60
 toi
-canh thu_vien 12 7
+canh thu_vien 12 8
 gio 900
-vat tu_kinh 12.6 6.2
-vat tu_kinh 16.4 6.2
-ta 11 8.4 len
-dat thay_nghien 13.4 7.6 trai
-dat ve_ 17.6 8 len
-dat gu 14.6 9 len
-dat co_ngoan 9.4 7.6 phai
+vat tu_kinh 12.6 7.2
+vat tu_kinh 16.4 7.2
+ta 11 9.4 len
+dat thay_nghien 13.4 7.9 trai
+dat ve_ 17.2 9 len
+dat gu 14.6 10 len
+dat co_ngoan 9.4 8.6 phai
 sang
 cho 30
 noi gu ngac Sao còn một cái ngăn trống vậy thầy?
@@ -287,12 +287,12 @@ tieng vo_tay
 vui_ca_lang
 cho 60
 toi
-canh dinh_lang 13 8
+canh dinh_lang 13 9
 gio 800
-vat bien_lang 13 4.4
-ta 12 7.4 len
-dat chu_xoan 14 7.4 len
-dat vai_ 13 5.8 len
+vat bien_lang 13 5.4
+ta 12 8.4 len
+dat chu_xoan 14 8.4 len
+dat vai_ 13 6.8 len
 sang
 cho 30
 ke Sáng mùng một, người ta qua cầu đi chợ, ra bến đón đò, vào đình thắp hương. Chẳng ai dừng lại nhìn cái cầu.
@@ -310,8 +310,8 @@ noi ba_hoa vui "Rừng đồng ý." Bà ghi rồi.
 toi
 canh rung bo_suoi+-3,0
 gio 2330
-ta bo_suoi+-2.6,1 trai
-dat nang_nguon bo_suoi+-4.8,0.6 phai
+ta bo_suoi+-3,1 trai
+dat nang_nguon bo_suoi+-4.8,1 phai
 dat thoc bo_suoi+-1.4,2.4 trai
 dat ke bo_suoi+0,2.6 trai
 dat me bo_suoi+-3.4,2.8 len

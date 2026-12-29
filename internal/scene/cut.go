@@ -83,6 +83,27 @@ type cut struct {
 	bare  bool       // the square is empty
 	gone  []string   // decorations of the feast that have been put away
 	unlit bool       // its lamps are out
+
+	// the film (film.go)
+	name   string // of the event, "" for other scenes
+	still  *still
+	turn   func() // what is changed while it is dark
+	trip   *trip
+	with   string  // the camera goes with him
+	close  int     // -1 far, 0, 1 near
+	zoom   float64 // screen pixels for one of the village, for each of the board
+	up     float64 // 0..1 of the way out from under the speech board
+	bar    float64
+	foot   float64
+	ring   float64 // 0 open .. 1 shut
+	ringT  float64
+	ringAt string
+	title  string
+	titleT int
+	away   bool // it has left the place where the player stood
+	home   bool // it goes back to him
+	called bool // only the start of one
+	show   bool // the stills of the album: the button leads on
 }
 
 type stroll struct {
@@ -111,12 +132,23 @@ func (g *Game) CutWith(name string, vars map[string]string, done func()) {
 	c := &cut{cmds: g.loadCut(name, vars), vars: vars, mapID: g.W.Me.Map, clock: -1, done: done, lost: g.S.Lost}
 	c.cam = [2]float64{g.W.Me.X, g.W.Me.Y}
 	c.want = c.cam
-	if !slices.ContainsFunc(c.cmds, func(l string) bool { return strings.HasPrefix(l, "canh ") }) {
+	if o := g.DB.Omen[name]; o != nil {
+		c.name = o.Name
+	}
+	if c.away = slices.ContainsFunc(c.cmds, func(l string) bool { return strings.HasPrefix(l, "canh ") }); !c.away {
 		me := g.W.Me
 		c.me, c.folk = &me, g.W.Here(c.mapID)
+		c.zoom = float64(g.size(g.W.Maps[c.mapID], false)) / float64(g.Scale)
+	} else {
+		c.up = 1
 	}
-	if len(c.cmds) > 0 && c.cmds[0] == "toi" { // begins in the dark
-		c.dark, c.darkT = 1, 1
+	for _, l := range c.cmds { // does it begin in the dark?
+		if l == "toi" {
+			c.dark, c.darkT = 1, 1
+		}
+		if w, _, _ := strings.Cut(l, " "); !slices.Contains([]string{"lam", "co", "nhac"}, w) {
+			break
+		}
 	}
 	g.Push(c)
 }
@@ -191,6 +223,9 @@ func (g *Game) where(m string) string {
 }
 
 func (c *cut) end(g *Game) {
+	if c.away || c.dark > 0 || c.ring > 0 { // what comes next comes out of the dark
+		g.fade, g.fadeTo = 1, 0
+	}
 	g.Pop()
 	if c.done != nil {
 		c.done()
@@ -208,19 +243,26 @@ func (c *cut) Update(g *Game) {
 		if !c.block {
 			c.end(g)
 		}
+		c.dark, c.ring = c.darkT, c.ringT // it stops at a question, which one wants to see
 		return
 	}
-	hold := c.animate()
+	hold := c.animate(g)
 	if c.dark < c.darkT {
 		c.dark = min(c.darkT, c.dark+.05)
 		return
+	}
+	if c.turn != nil {
+		c.turn()
+		c.turn = nil
 	}
 	if c.dark > c.darkT {
 		c.dark = max(c.darkT, c.dark-.05)
 		return
 	}
 	if c.wait > 0 {
-		c.wait--
+		if c.wait--; c.show && (g.hit(BOk|BRight) || g.In.Click) {
+			c.wait = 0
+		}
 		return
 	}
 	for !hold && c.wait == 0 && c.pc < len(c.cmds) && !c.block && c.dark == c.darkT {
@@ -231,13 +273,14 @@ func (c *cut) Update(g *Game) {
 			hold = hold || w.wait
 		}
 	}
-	if c.pc >= len(c.cmds) && !hold && c.wait == 0 && !c.block && c.dark == c.darkT && g.Top() == Scene(c) {
+	if c.pc >= len(c.cmds) && !hold && c.wait == 0 && !c.block && c.dark == c.darkT && g.Top() == Scene(c) && c.leave(g) {
 		c.end(g)
 	}
 }
 
 // animate moves everybody one frame; it goes on under an open talk. hold = somebody is walking whom the script waits for.
-func (c *cut) animate() (hold bool) {
+func (c *cut) animate(g *Game) (hold bool) {
+	hold = c.film(g)
 	for _, a := range c.folk {
 		if a.BubT > 0 {
 			a.BubT--
@@ -295,9 +338,6 @@ func (c *cut) animate() (hold bool) {
 			w.path = w.path[1:]
 		}
 	}
-	for i := range c.cam {
-		c.cam[i] += (c.want[i] - c.cam[i]) * .07
-	}
 	return hold
 }
 
@@ -344,24 +384,22 @@ func (g *Game) kid(n string) *sim.Kid {
 	return g.S.Kids[i]
 }
 
-const rise = 28 // the middle of a scene is so much higher than that of a picture without a speech board
-
 // follow glides the camera as far as it takes to see somebody beside the portrait and above the board; whoever is out of
 // the picture is fetched only if must.
 func (c *cut) follow(g *Game, b *world.Body, must bool) {
 	m := g.W.Maps[c.mapID]
-	if b == nil || m == nil {
+	if b == nil || m == nil || c.still != nil {
 		return
 	}
-	g.zoom(g.size(m, true))
-	cx, cy := g.corner(m, c.want[0], c.want[1], rise)
-	k := float64(g.ViewZ) / float64(g.Scale)
-	x, y := (b.X-float64(cx))*k, (b.Y-float64(cy))*k
+	k := c.reach(g) / float64(g.Scale)
+	w, h := 640/k, 360/k
+	cx, cy := aim(m, c.want[0], c.want[1], raise/k, w, h)
+	x, y := (b.X-cx)*k, (b.Y-cy)*k
 	dx, dy := x-max(172, min(600, x)), y-max(24+34*k, min(244, y))
 	if dx == 0 && dy == 0 || !must && (x < 0 || x > 640 || y < 0 || y > 340) {
 		return
 	}
-	c.want = [2]float64{float64(cx+g.View.W/2) + dx/k, float64(cy+g.View.H/2+12-rise) + dy/k}
+	c.want = [2]float64{cx + w/2 + dx/k, cy + h/2 + 12 - raise/k + dy/k}
 }
 
 func (c *cut) run(g *Game, l string) {
@@ -381,6 +419,7 @@ func (c *cut) run(g *Game, l string) {
 			c.cam = [2]float64{s.X, s.Y}
 			c.want = c.cam
 		}
+		c.still, c.trip, c.with, c.title, c.close, c.zoom, c.up = nil, nil, "", "", 0, 0, 1
 	case "don_san":
 		c.bare = true
 	case "cat":
@@ -599,7 +638,7 @@ func (c *cut) run(g *Game, l string) {
 	case "toi_nhan":
 		c.skip("nhan " + a[0])
 	default:
-		if c.deed(g, cmd, rest, a) {
+		if c.screen(g, cmd, rest, a) || c.deed(g, cmd, rest, a) {
 			return
 		}
 		if cmd[0] == '=' { // the end of the chosen block: jump over the others
@@ -652,11 +691,10 @@ func (c *cut) crowd(g *Game, n, rows int, first ...string) {
 }
 
 func (c *cut) Draw(g *Game) {
-	q := cast{Map: c.mapID, X: c.cam[0], Y: c.cam[1], Folk: c.folk, Me: c.me, Clock: c.clock, Shake: c.shake, Look: c.look, Rise: rise, Props: c.props, Bare: c.bare, Gone: c.gone, Unlit: c.unlit, Net: g.bearing(0).net, Stage: true}
-	if c.clock < 0 {
-		q.Clock = g.S.Clock()
+	if c.zoom == 0 {
+		c.zoom = c.reach(g) / float64(g.Scale)
 	}
-	g.village(q)
+	c.view(g)
 	if c.bitsT > 0 {
 		c.shower(g)
 	}
@@ -666,8 +704,9 @@ func (c *cut) Draw(g *Game) {
 	if c.dark > 0 {
 		g.View.Shade(0, 0, g.View.W, g.View.H, gfx.RGB(0x140c1c), uint32(c.dark*255))
 	}
-	for _, y := range [2]int{0, 342} { // cinema bars
-		g.UI.Fill(0, y, 640, 18, gfx.RGB(0x1c1424))
+	c.frame(g)
+	if c.home || c.called {
+		return
 	}
 	if len(c.told) > 0 {
 		g.tally(c)
@@ -683,7 +722,7 @@ func (c *cut) Draw(g *Game) {
 func (c *cut) shower(g *Game) {
 	v, t := g.View, 260-c.bitsT
 	fade := uint32(min(255, c.bitsT*5))
-	mx, my := int(c.cam[0]-g.cam[0]), int(c.cam[1]-g.cam[1])
+	mx, my := c.middle(g)
 	if c.bits == "cau_vong" {
 		c.rainbow(g, fade)
 		return

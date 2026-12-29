@@ -6,6 +6,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"math"
 	"os"
 	"path/filepath"
 )
@@ -97,6 +98,7 @@ type Game struct {
 	P        Pen
 	Scale    int // screen pixels per board pixel
 	ViewZ    int // screen pixels per village pixel
+	Lens     sight
 	Fit      bool
 	T        int
 	fade     float64
@@ -312,14 +314,31 @@ func (g *Game) Draw() {
 	}
 }
 
+// sight looks at the village canvas a little closer than its pixels are drawn: K times, beginning at X, Y. While a camera
+// moves, it moves by pixels of the screen, and comes closer without steps.
+type sight struct{ K, X, Y float64 }
+
+// Sight is what the window needs to show the canvas: how large its pixels are, and where its corner lies.
+func (g *Game) Sight() (k, x, y float64) {
+	k = float64(g.ViewZ)
+	if l := g.Lens; l.K > 0 {
+		k *= l.K
+		x, y = -math.Round(l.X*k), -math.Round(l.Y*k)
+	}
+	return k, x, y
+}
+
 // zoom sizes the village canvas: z screen pixels for each of its pixels.
-func (g *Game) zoom(z int) {
-	z = max(g.Scale, min(g.Scale*2, z))
-	w, h := (640*g.Scale+z-1)/z, (360*g.Scale+z-1)/z
+func (g *Game) zoom(z int) { g.canvas(z, 0) }
+
+// canvas makes it larger than the screen by some pixels more, for a lens that lies between two of them.
+func (g *Game) canvas(z, more int) {
+	z = max(g.Scale, min(g.Scale*3, z))
+	w, h := (640*g.Scale+z-1)/z+more, (360*g.Scale+z-1)/z+more
 	if g.View == nil || g.View.W != w || g.View.H != h {
 		g.View = gfx.New(w, h)
 	}
-	g.ViewZ = z
+	g.ViewZ, g.Lens = z, sight{}
 }
 
 // Still fills the village layer with one colour: for full-screen boards.
@@ -331,10 +350,18 @@ func (g *Game) Still(c gfx.Color) {
 // Shot flattens both layers into one picture, k times the board: used for screenshots and films.
 func (g *Game) Shot(k int) *gfx.Image {
 	o := gfx.New(640*k, 360*k)
+	z, x0, y0 := g.Sight()
+	at := func(i int, off float64, n int) int {
+		return max(0, min(n-1, int((float64(i)*float64(g.Scale)/float64(k)-off)/z)))
+	}
+	cols := make([]int, o.W)
+	for x := range cols {
+		cols[x] = at(x, x0, g.View.W)
+	}
 	for y := 0; y < o.H; y++ {
-		vy, uy := y*g.Scale/k/g.ViewZ, y/k
-		for x := 0; x < o.W; x++ {
-			c := g.View.Pix[vy*g.View.W+x*g.Scale/k/g.ViewZ]
+		row, uy := at(y, y0, g.View.H)*g.View.W, y/k
+		for x, vx := range cols {
+			c := g.View.Pix[row+vx]
 			if u := g.UI.Pix[uy*640+x/k]; u>>24 == 255 {
 				c = u
 			} else if a := u >> 24; a > 0 {

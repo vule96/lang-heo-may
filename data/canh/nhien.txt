@@ -1,7 +1,7 @@
 # Nhiên: chú Đe, cái búa, và hai chữ "thợ cả".
 
 @nhien_2 | nhien 2 | lo_ren | 700-1150 |
-canh lo_ren 9 6
+canh lo_ren 9 7
 ta khach+-2,-1 trai
 dat nhien de trai
 dat chu_de be len
@@ -10,7 +10,7 @@ cho 40
 tieng bua
 cho 40
 noi nhien vui Đứng ngó hoài mỏi chân không? Cầm thử đi. Búa số ba của em đó.
-di ta de+2.4,0.6
+di ta de+2.1,0.6
 quay ta trai
 ke Cái búa nặng hơn mọi thứ mình từng nhấc trong đời, kể cả bao gạo của bà Đong.
 chon Dồn hết sức, đập một nhát. | Nhấc nhè nhẹ, đập nhè nhẹ. | "Hay là… em làm mẫu trước đi."
@@ -63,11 +63,11 @@ noi nhien vui Thôi, về rèn dao đây. Anh ăn gì chưa? Em có củ khoai t
 cho_do khoai_nuong 1
 
 @nhien_6 | nhien 6 | lo_ren | 700-1600 | -vo
-canh lo_ren 9 6
-ta khach+-1.4,-0.6 trai
+canh lo_ren 9 7
+ta khach+-1.4,-0.2 trai
 dat nhien de+1,0.8 trai
 dat chu_de nghi xuong
-dat co_hong nghi+2,0.4 trai
+dat co_hong nghi+1.7,0.4 trai
 cho 30
 ke Chú Đe ngồi trên ghế, tay phải quấn băng trắng tới khuỷu.
 noi co_hong buon Đã nói để con nó phụ mà không nghe. Bỏng thế này mười hôm chưa cầm nổi đũa.
@@ -76,7 +76,7 @@ cho 30
 noi nhien vui Con đúc.
 noi chu_de gian Con chưa đúc chuông bao giờ!
 noi nhien gian Thì cha cũng có lần đầu chớ bộ! Anh! Kéo bễ giùm em!
-di& ta be+0,0.2
+di& ta be+0,-0.1
 di nhien de+0,0
 tieng nau
 cho 40
@@ -109,7 +109,7 @@ noi nhien ngai Anh… cảm ơn nha. Tay anh phồng hết rồi kìa. Đưa đ�
 tim nhien 20
 
 @nhien_8 | nhien 8 | lo_ren | 700-1600 | -vo
-canh lo_ren 9 6
+canh lo_ren 9 7
 ta khach+0,0 len
 dat chu_de quay+0,0 xuong
 dat nhien de trai
@@ -181,7 +181,7 @@ tim nhien 20
 canh xom_nghe de+0,0
 ta de+-6,1.4 phai
 dat tung de+0,0.6 phai
-dat nhien de+2.2,0.6 trai
+dat nhien de+1.6,0.4 trai
 cho 20
 noi tung cuoi Bữa nay tôi nhường tay trái nhé.
 noi nhien gian Khỏi! Tay phải! Ba keo!
@@ -193,8 +193,8 @@ noi nhien cuoi Hai trăm lẻ bốn trận thắng! Ai kêu ngày nào cũng t�
 ke Tùng xoa cổ tay, cười. Anh thợ mỏ khỏe nhất làng, vác đá như vác gối, mà chiều nào cũng thua.
 
 @tung_nhien_2 | tung>nhien 450 | lo_ren | 1300-1600 | -vo
-canh lo_ren 10 7
-ta cua+0,-0.6 len
+canh lo_ren 10 8
+ta cua+-0.3,-0.6 len
 dat nhien quay+0,0 xuong
 dat tung khach+0,0 len
 cho 20

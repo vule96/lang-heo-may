@@ -5,7 +5,7 @@
 toi
 canh nong_trai 24 25
 gio 610
-ta 22 23.4 phai
+ta 23.4 23.4 phai
 dat buoi 26.4 23 trai
 dat truc 28.2 23.4 trai
 sang
@@ -23,7 +23,7 @@ toi
 canh nong_trai nha_minh
 gio 620
 ta nha_minh+0,1.4 phai
-dat ong_nghe nha_minh+3,1.6 trai
+dat ong_nghe nha_minh+3,1.8 trai
 dat be_ nha_minh+4.6,2.2 trai
 sang
 noi ong_nghe vui Từ từ rồi mở cửa… Ông để hai chục bó cỏ khô bên hông nhà. Đầu năm, cho bọn nó ăn một bữa thật no.
@@ -40,7 +40,7 @@ toi
 canh nong_trai nha_minh
 gio 640
 ta nha_minh+0,1.4 phai
-dat ong_hao nha_minh+3,1.6 trai
+dat ong_hao nha_minh+3,1.8 trai
 sang
 noi ong_hao vui Ông không đọc giấy của cậu. Ông chỉ tình cờ… đọc được.
 noi ong_hao ngai Ước tiền thì phải có chỗ để tiền. Cầm con heo đất này. Bỏ vào thì dễ, lấy ra phải đập. Ông chưa đập con nào.
@@ -55,7 +55,7 @@ toi
 canh nong_trai nha_minh
 gio 630
 ta nha_minh+0,1.4 phai
-dat ba_gung nha_minh+3,1.6 trai
+dat ba_gung nha_minh+3,1.8 trai
 sang
 noi ba_gung vui Đầu năm có đứa ước khỏe. Trời thì xa, bà thì gần. Há miệng ra bà coi lưỡi nào.
 ke Bà Gừng coi lưỡi, bắt mạch, gõ đầu gối một cái, rồi dúi vào tay mình hai gói giấy buộc dây gai.
@@ -70,9 +70,9 @@ toi
 canh nong_trai nha_minh
 gio 650
 ta nha_minh+0,1.4 phai
-dat ba_voi nha_minh+2.8,1.4 trai
+dat ba_voi nha_minh+2.8,1.8 trai
 dat vai_ nha_minh+4.2,2 trai
-dat nep nha_minh+5.4,1.4 trai
+dat nep nha_minh+5.4,1.8 trai
 dat ong_dau nha_minh+6.6,2 trai
 sang
 noi ba_voi cuoi Có ai ở nhà không đó? Bà ghé chơi! Bà đi ngang thôi, đi ngang mà có đem ấm nước!

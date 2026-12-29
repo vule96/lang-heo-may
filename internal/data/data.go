@@ -279,6 +279,7 @@ type DB struct {
 	Residents []Resident
 
 	Cuts     map[string][]string // little scenes by name
+	Stills   map[string][]string // the painted stills of an event, with all that comes of it
 	Tales    []*Tale
 	Couples  []Couple
 	FavourL  []*Favour

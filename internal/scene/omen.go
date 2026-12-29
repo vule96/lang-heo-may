@@ -81,6 +81,27 @@ func (c *cut) deed(g *Game, cmd, rest string, a []string) bool {
 // checkDeed is what CheckCuts wants to know about such a command.
 func (g *Game) checkDeed(cmd, rest string, a []string, m string) (known bool, e string) {
 	switch cmd {
+	case "anh":
+		if a[0] != "het" && g.A.Films[a[0]][0] == 0 {
+			return true, "no such still"
+		}
+		for _, w := range a[1:] {
+			if _, ok := two(w); !ok && strings.Trim(w, "0123456789") != "" {
+				return true, "anh name x,y x,y frames"
+			}
+		}
+	case "may":
+		if _, ok := two(a[0]); ok && strings.Contains(a[0], ",") && !strings.Contains(a[0], "+") {
+			break
+		}
+		if _, n := g.place(m, a); n == 0 && m != "hoi" {
+			return true, "no such place in " + m
+		}
+	case "theo", "khep":
+		if len(a) > 0 && a[0] != "het" && a[0] != "ta" && g.DB.People[a[0]] == nil {
+			return true, "no person"
+		}
+	case "gan", "vua", "xa", "mo", "loe", "ten":
 	case "vat":
 		if _, n := g.place(m, a[1:]); n == 0 && (m != "hoi" || !strings.HasPrefix(a[1], "hoi_giua+")) {
 			return true, "no such place in " + m
@@ -252,7 +273,7 @@ func (g *Game) omen() bool {
 		return false
 	}
 	g.S.Begin(o)
-	g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }) })
+	g.hail(func() { g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }) }) })
 	return true
 }
 
@@ -328,8 +349,9 @@ func (c *cut) sky(g *Game, i, t int, a, b, k float64, fade uint32) {
 		v.Shade(x, y, 1, 4, gfx.RGB(0x40283c), fade)
 	case "khoi":
 		q := math.Mod(ft*(.7+b*.6)+a*150, 150)
-		x := int(c.cam[0]-g.cam[0]) + int((k-.5)*70+q*.35*math.Sin(float64(i)+ft/50))
-		y := int(c.cam[1]-g.cam[1]) - 40 - int(q)
+		x, y := c.middle(g)
+		x += int((k-.5)*70 + q*.35*math.Sin(float64(i)+ft/50))
+		y -= 40 + int(q)
 		r := 3 + int(q/12)
 		v.Oval(x, y, r, r, gfx.RGB([2]uint32{0x4a4050, 0x6a6070}[i%2]), uint32(max(0, 120-q*.8))*fade/255)
 	case "sao_bang":

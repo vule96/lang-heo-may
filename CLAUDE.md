@@ -92,7 +92,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Máy tự chơi mở nhầm bảng rồi đi tiếp** thì kẹt mấy trăm ngày sau đó. `Travel` giờ tự đóng bảng trước khi đi; viết việc mới cho máy thì sau khi bấm nút gọi `Hush` rồi `shut`.
 - **Chữ:** font tự vẽ (`art/lib/pixfont.py`), thiếu ký tự thì hiện "?". `TestScreens` bắt lỗi này.
 - **Thêm người:** bảng hình và chân dung phải vẽ lại, nhìn cả bảng (`art/ca_lang.py`) để chắc là không giống ai. **Đừng chạy lại `art/doi_mat.py`:** nó ghi đè nét mặt trong `dan_lang.json`.
-- **Vẽ lại hình:** trong `art/` chạy `ban_do.py`, `phong.py`, `xuat.py` theo thứ tự, rồi `bo_cai.py` nếu muốn đổi tranh bộ cài. `xuat.py di` chỉ vẽ lại người (8 giây), `hinh` chỉ đồ vật và con vật, `toi` chỉ nhân vật chính. Công cụ `xuong` gói sẵn hình bên trong: vẽ xong phải `go build` lại rồi mới xem.
+- **Vẽ lại hình:** trong `art/` chạy `xuat.py`, `ban_do.py`, `phong.py`, `canh_phim.py` theo đúng thứ tự (bản đồ lấy cửa nhà từ `xuat.py`, tranh phim lấy hình từ cả ba), rồi `bo_cai.py` nếu muốn đổi tranh bộ cài. `xuat.py di` chỉ vẽ lại người (8 giây), `hinh` chỉ đồ vật và con vật, `toi` chỉ nhân vật chính. `canh_phim.py ten_tranh` chỉ vẽ một bức. Công cụ `xuong` gói sẵn hình bên trong: vẽ xong phải `go build` lại rồi mới xem.
 - **Người trên bản đồ** cao 42 hàng, đế giày ở hàng 40, vẽ từ bảng vóc dáng `DANG` trong `art/nguoi.py` và bảng nét mặt trong `art/dau.py`. Mỗi người 12 khung: ba hướng, mỗi hướng đứng, hai bước, ngồi. Nét mặt lúc vui buồn là những miếng vá nhỏ (`net.png`) đè lên khung đang đứng, nên đổi chỗ cái đầu thì phải đổi cả `sink` (ngồi) hoặc chỗ nhích một hàng (bước).
 - **Ai ngồi, ai đứng** là do chỗ đứng: tới một điểm có ghế (`ghe`) hay băng (`ghe_dai`) thì tự ngồi (`seat` trong `scene/village.go`). Muốn ai ngồi thì đặt ghế ngay điểm đó, không cần ghi gì thêm.
 - **Trong cảnh, máy ảnh tự nhích để thấy người đang nói** (`follow` trong `scene/cut.go`), nhưng phòng nhỏ vừa khung thì không nhích được: đừng đặt người nói sát vách trái, chân dung che mất. `TestCutsEnd` bắt lỗi này.
@@ -100,6 +100,8 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Bản Mac chỉ đóng được trên máy Mac** (`app/mac.sh`) hoặc bằng GitHub Actions, vì phần mở cửa sổ của Ebitengine cần bộ biên dịch của Apple. Trên Linux kiểm được một nửa: `GOOS=darwin GOARCH=arm64 go vet ./internal/...`.
 - **GitHub có lúc hết máy Mac:** phần `mac` chờ đủ 15 phút không có máy thì tự hủy ("not acquired by Runner"), bản Windows vẫn đăng. Không phải lỗi code: bấm Re-run failed jobs, xong nó tự đăng thêm file Mac vào đúng bản đó.
 - **Tài khoản Claude công ty của anh không nối được GitHub** (thử 28/12/2026), nên ở đó không đẩy được từ đâu hết: chỗ làm việc của Claude thiếu quyền, thư mục trên máy anh thì chỉ cho lấy về. Cách làm: viết và thử ở bản chép riêng, `git bundle create goi.bundle origin/main..main`, chép gói vào thư mục dự án, `git pull --ff-only goi.bundle main`, xóa gói, rồi nhờ anh mở terminal gõ `git push`. Git muốn ghi được trong thư mục đó thì phải xin quyền xóa file một lần. Lệnh git nào ở đó cũng thêm `-c core.filemode=false`, không thì cả 614 file hiện là đã sửa.
+- **Chỉ đặt tag vào đúng commit đã chạy hết bài thử.** Tag 1.1.0 từng trỏ vào một commit chưa chạy lại, anh bấm retry hai lần vẫn đỏ.
+- **Bản đồ hay căn phòng đổi thì chỗ đứng trong các cảnh cũng lệch:** `CHO=1 go test ./internal/scene -run TestPlacesOfScenes -v` liệt kê ai đang đứng trong tường, dưới nước hay đè lên người khác. Xem cả một cảnh từ đầu tới cuối: `go run ./cmd/xuong dai ra.png 60 7 ten_canh#2` (cứ 60 khung hình một ảnh, chọn câu trả lời thứ hai).
 - **Tag phải có chữ v và đủ ba số** (`v1.0.1`). Tạo bản phát hành bằng tay trên web với tag khác kiểu thì không máy nào chạy.
 - **Thứ chỉ có trên Windows** (nghe cửa sổ để đoán phím bộ gõ nuốt, chặn mở hai lần) nằm trong file `*_windows.go`; file `alone_other.go` là phần rỗng cho Mac. Mac tự chặn mở app hai lần.
 - **`cmd/heomay` không chạy bài thử được khi không có màn hình** (Ebitengine đòi mở cửa sổ ngay khi nạp). Thứ gì cần thử thì để trong `internal/`.
@@ -145,9 +147,10 @@ Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](doc
 1. ~~Đưa lên GitHub~~ (xong 28/12/2026): trang Releases có bản `v1.0.1` đủ hai file, bản Windows tải từ đó về đã cài và mở được trong Wine. Còn chờ anh mở bản Mac trên MacBook.
 2. **Bản 1.1.0** (góp ý của anh tối 28/12/2026): vẽ lại người và vật, góc nhìn gần, trạng thái của người và vật. Xong, anh đã chốt kiểu hình người (29/12/2026), chưa chơi thử. Anh chơi rồi góp ý thì sửa trước, việc khác để sau.
 3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong ở `main`; phần màu còn dở, bàn với anh rồi mới làm tiếp), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
-4. **Bản 1.3:** thoại, năm có tính nết, hương ước, bia đá cổ.
-5. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
-6. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
+4. **Bản 1.3.0, gói làng đẹp** (góp ý của anh sáng 29/12/2026, làm trước mọi thứ khác): đang làm ở nhánh `lang-dep`. Phần nào xong, phần nào còn thì xem `docs/ke-hoach.md`, mục "Bản 1.3.0".
+5. **Bản 1.4:** thoại, năm có tính nết, hương ước, bia đá cổ.
+6. **Bản 2.0, chương hai, năm 4 đến 6:** trẻ con lớn, có người cưới, người dọn đi; học nghề; làng bên.
+7. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
 
 Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay ý đó, kèm ngày duyệt. Xong ý nào thì đánh dấu ý ấy.
 
@@ -158,7 +161,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.0 (28/12/2026): một file .exe trong zip, giao trong chat. Lỗi nặng: không cưới được Thư, chơi bằng chuột không vào nhà được, bật UniKey thì mất phím.
 - 1.0.1 (28/12/2026): sửa các lỗi trên, có bộ cài, có bản Mac đầu tiên. Đăng ở trang Releases. **Lỗi rất nặng: loa rè to hết cỡ trên mọi máy.**
 - 1.0.2 (28/12/2026): vá gấp từ mã 1.0.1 (nhánh `sua-1.0.2`, tag `v1.0.2`): tiếng đúng, nhặt được trứng nằm chồng, hình con vật không che chữ. Anh đã đẩy tag, bản dựng xong ("build thành công").
-- 1.1.0 (chưa đăng): bản thử giao trong chat đêm 28/12/2026.
-- 1.2.0 (chưa đăng): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Ba clip giao trong chat sáng 29/12/2026.
+- 1.1.0 (không đăng): bản thử giao trong chat đêm 28/12/2026. Có tag nhưng GitHub dựng không xong, vì tag trỏ vào commit mà bài thử `TestWorker` còn hỏng (máy tự chơi đứng kẹt, không phải lỗi game). Bỏ qua, 1.2.0 có đủ mọi thứ của nó.
+- 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

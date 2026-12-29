@@ -343,7 +343,7 @@ gio 1500
 dat chu_luoi va_luoi len
 dat tavi_ va_luoi+4,1.6 trai
 ta va_luoi+5.4,1.8 trai
-dat long va_luoi+-3,1.8 phai
+dat long va_luoi+-3,1.6 phai
 sang
 ke Chú Lưới đang vá lưới, không ngẩng lên. Tay áo xắn cao. Trên mu bàn tay, cái thẹo năm cánh sậm lại vì nắng.
 di tavi_ va_luoi+1.8,1

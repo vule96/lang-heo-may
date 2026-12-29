@@ -367,7 +367,7 @@ func (g *Game) bed() berth {
 
 func (q *waking) Draw(g *Game) {
 	b := g.bed()
-	c := cast{Map: g.W.Me.Map, X: b.x, Y: b.y + 34, Folk: g.W.Here(g.W.Me.Map), Clock: -1, Zoom: g.Scale * 2, Rise: max(0, min(44, (q.t-coming+30)*2))}
+	c := cast{Map: g.W.Me.Map, X: b.x, Y: b.y + 34, Folk: g.W.Here(g.W.Me.Map), Clock: -1, Eye: &eye{b.x, b.y + 34, float64(g.Scale * 2), float64(2 * g.Scale * max(0, min(44, (q.t-coming+30)*2)))}}
 	g.village(c)
 	v := g.View
 	x, y := int(b.x-g.cam[0]), int(b.y-g.cam[1])

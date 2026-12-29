@@ -109,7 +109,7 @@ func (g *Game) daybreak(l []string) {
 	case "chuyen":
 		o := g.DB.Omen[arg]
 		s.Begin(o)
-		g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }); next() })
+		g.Fade(func() { g.CutWith(o.ID, nil, func() { g.Fade(func() { g.W.Shift() }); next() }) })
 	case "la_kho": // what the late customers have paid with
 		g.Snd.Play("giay")
 		g.Tell(g.pickText("*la_kho"), func() {

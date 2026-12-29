@@ -41,7 +41,12 @@ func (q *album) Update(g *Game) {
 		if f := q.at(g); g.S.Due(f) > 0 {
 			g.Snd.Play("vang")
 			g.prize(g.S.Claim(f))
+		} else if !q.top && f.ID == "chuyen" {
+			q.show(g, f.IDs[q.cur])
 		}
+		return
+	case g.In.Click && i == 801:
+		q.show(g, q.at(g).IDs[q.cur])
 		return
 	case q.top && g.rep(BLeft):
 		q.leaf, q.cur = (q.leaf+len(g.DB.Leaves)-1)%len(g.DB.Leaves), 0
@@ -108,6 +113,14 @@ func (q *album) Draw(g *Game) {
 		return
 	}
 	q.about(g, f, f.IDs[q.cur])
+}
+
+// show goes through the stills of an event again.
+func (q *album) show(g *Game, id string) {
+	if len(g.stills(id)) > 0 {
+		g.Snd.Play("mo")
+		g.slides(id)
+	}
 }
 
 // para writes a paragraph on the right-hand page and returns where the next one goes.
@@ -203,21 +216,34 @@ func (q *album) about(g *Game, f *data.Leaf, id string) {
 			}
 			return
 		}
+		if l := g.stills(id); len(l) > 0 { // a photograph of it; several of them take turns
+			pic := g.A.Photo(l[g.T/160%len(l)], 184)
+			p.Fill(422, 32, 192, pic.H+8, edge)
+			p.Fill(423, 33, 190, pic.H+6, white)
+			p.Draw(pic, 426, 36)
+			q.hits.add(422, 32, 192, pic.H+8, 801)
+			w := p.Key(426, 326, g.keyName(BOk))
+			p.T("Xem lại tranh", 430+w, 327, sub)
+			y += pic.H + 6
+		}
 		y = q.para(g, y, red, o.Name)
-		y = q.para(g, y, sub, fmt.Sprintf("Đã gặp %d lần.", n))
+		y = q.para(g, y-3, sub, fmt.Sprintf("Đã gặp %d lần.", n))
 		var told []sim.Entry
 		for _, e := range s.Diary {
 			if ev, _, _ := strings.Cut(e.ID, "."); ev == id {
 				told = append(told, e)
 			}
 		}
-		for _, e := range told[max(0, len(told)-4):] {
+		from, room := len(told), 322-y // the last ones, as many as there is room for
+		for ; from > 0; from-- {
+			if room -= 24 + 13*len(g.A.F.Wrap(told[from-1].Text, 186)); room < 0 {
+				break
+			}
+		}
+		for _, e := range told[from:] {
 			p.Fill(424, y+1, 186, 1, line)
 			y = q.para(g, y+8, green, fmt.Sprintf("Năm %d, ngày %s", e.Day/(4*sim.DaysInSeason)+1, dateOf(e.Day)))
 			y = q.para(g, y-3, ink, e.Text)
-			if y > 300 {
-				break
-			}
 		}
 		return
 	}

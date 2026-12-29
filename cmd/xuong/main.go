@@ -72,9 +72,15 @@ func main() {
 			small, names = 1, names[1:]
 		}
 		for _, n := range names {
-			l = append(l, stage(db, art, n, small)...)
+			l = append(l, stage(db, art, n, small, 0)...)
 		}
 		save(os.Args[2], grid(l, small*(small+1)))
+		return
+	}
+	if os.Args[1] == "dai" { // dai out.png 30 6 scene: a picture every thirty frames, six to a line
+		every, _ := strconv.Atoi(os.Args[3])
+		cols, _ := strconv.Atoi(os.Args[4])
+		save(os.Args[2], grid(stage(db, art, os.Args[5], 1, every), cols))
 		return
 	}
 	if os.Args[1] == "choi" {
@@ -333,7 +339,7 @@ func household(db *data.DB, s *sim.State, m map[string]string) {
 
 // stage plays a scene and photographs it at its first, middle and last words; bao_quat#3 = with the third answer, and six
 // pictures of it.
-func stage(db *data.DB, art *scene.Art, name string, small int) []*gfx.Image {
+func stage(db *data.DB, art *scene.Art, name string, small, strip int) []*gfx.Image {
 	id, re := "man", "phi"
 	day, at, answer, count := 40, 1000, 0, 3
 	if n, k, ok := strings.Cut(name, "#"); ok {
@@ -400,6 +406,28 @@ func stage(db *data.DB, art *scene.Art, name string, small int) []*gfx.Image {
 	g.Farm(s)
 	g.W.Place(s.House(), "tivi")
 	g.Peek("cut:" + name + ":" + id + ":" + re)
+	if strip > 0 { // every so many frames, read at leisure
+		var l []*gfx.Image
+		for n, read := 0, 0; n < 20000 && g.Look().Screen != "play"; n++ {
+			in := scene.Input{}
+			if q := g.Look(); q.Screen == "talk" && q.Ready {
+				if read++; read > 50 && n%2 == 0 {
+					in.Held = scene.BOk
+					if len(q.Picks) > 0 && q.Cur < min(answer, len(q.Picks))-1 {
+						in.Held = scene.BDown
+					}
+				}
+			} else {
+				read = 0
+			}
+			g.Update(in)
+			if n%strip == 0 {
+				g.Draw()
+				l = append(l, half(g.Shot(1)))
+			}
+		}
+		return l
+	}
 	var all []*gfx.Image
 	for n := 0; n < 20000 && g.Look().Screen != "play"; n++ {
 		in := scene.Input{}
@@ -620,4 +648,19 @@ func keep(s *sim.State, m map[string]string) {
 	if err := s.Save(m["luu"], num(m, "o", 1)-1); err != nil {
 		log.Fatal(err)
 	}
+}
+
+// half shrinks a picture to a quarter of its size.
+func half(m *gfx.Image) *gfx.Image {
+	o := gfx.New(m.W/2, m.H/2)
+	for y := range o.H {
+		for x := range o.W {
+			var r, g, b uint32
+			for _, c := range [4]gfx.Color{m.Pix[y*2*m.W+x*2], m.Pix[y*2*m.W+x*2+1], m.Pix[(y*2+1)*m.W+x*2], m.Pix[(y*2+1)*m.W+x*2+1]} {
+				r, g, b = r+c&255, g+c>>8&255, b+c>>16&255
+			}
+			o.Pix[y*o.W+x] = r/4 | g/4<<8 | b/4<<16 | 0xff000000
+		}
+	}
+	return o
 }

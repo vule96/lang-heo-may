@@ -1,7 +1,7 @@
 # Sương: đồi chè của ông nội.
 
 @suong_2 | suong 2 | nha_che | 800-1600 |
-canh nha_che 6 6
+canh nha_che 6 7
 ta khach+0,0 len
 dat suong quay xuong
 cho 40
@@ -30,7 +30,7 @@ cho_do tra_kho 2
 canh doi_che san_che+0,1
 ta san_che+-6,2.6 phai
 dat suong san_che+0,0.6 trai
-dat ong_hao san_che+-2,0.8 phai
+dat ong_hao san_che+-2,0.6 phai
 cho 30
 noi ong_hao vui Bốn vạn. Cả đời hái chè cô không thấy nổi từng ấy tiền. Tôi còn cho bà cụ ở lại căn nhà, tới… hết mùa.
 noi suong vui Cháu cảm ơn ông. Ông uống thêm chén nữa rồi về kẻo tối.
@@ -38,7 +38,7 @@ noi ong_hao gian Tôi không tới uống chè! Con gái một thân một mình
 ke Giọng Sương vẫn êm. Nhưng nắp ấm trong tay cô kêu lách cách.
 chon Bước tới đứng cạnh Sương, không nói gì. | "Ông Hào, cô ấy nói không rồi." | "Bốn vạn thì cháu mua trước ông."
 =1
-di ta san_che+1.4,0.8
+di ta san_che+1.4,0.6
 quay ta trai
 noi ong_hao gian Cậu này nữa. Hai người rồi thì là hai cái cứng đầu.
 noi suong ngai Vâng. Hai người, thưa ông.
@@ -103,7 +103,7 @@ noi suong ngai Đêm nay em mới biết hai người thì đêm ngắn lại.
 tim suong 20
 
 @suong_8 | suong 8 | nha_che | 800-1600 | -vo
-canh nha_che 9 6
+canh nha_che 9 7
 ta khach+2.4,1 phai
 dat suong sao+-1.6,0.6 trai
 dat ba_bup ghe1+0,0 phai
@@ -183,7 +183,7 @@ cho 30
 tieng go
 noi kien ngai …Tôi đi ngang, thấy hàng rào lỏng.
 ke Hàng rào ấy hôm qua còn chắc. Cả làng biết chiều nào anh Kiên cũng "đi ngang" đây, tay xách búa.
-dat suong san_che+0,1 phai
+dat suong san_che+0,0.6 phai
 di suong cuoi+-2.4,0
 noi suong vui Anh Kiên lại sửa rào ạ? Rào nhà em chắc nhất xóm rồi đấy.
 bong kien mo_hoi
@@ -193,7 +193,7 @@ ke Không có gió.
 @kien_suong_2 | kien>suong 450 | xuong_moc | 1300-1700 | -vo
 canh xuong_moc dong+0,0
 ta khach+1,1 phai
-dat kien dong xuong
+dat kien dong+0,-0.2 xuong
 cho 30
 ke Trên bàn mộc là cái hộp gỗ sưa, chia đúng ba mươi ngăn, ngăn nào cũng nhẵn như da tay.
 noi kien ngai Hộp đựng chè. Mỗi ngăn một ngày hái. Sương hay quên chè nào hái ngày nào.

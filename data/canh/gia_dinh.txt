@@ -34,7 +34,7 @@ noi cham ngai Em đang cố nói gì đó thật bình thường. Không đượ
 @dam_cuoi
 toi
 nhac mo_dau
-canh dinh_lang 13 8
+canh dinh_lang 13 9
 gio 900
 ta khach+-1.2,2.2 len
 dat $em khach+1.2,2.2 len
@@ -74,7 +74,7 @@ an het
 canh nong_trai 16 13
 gio 1840
 ta 15 13 phai
-dat $em 16.4 13 trai
+dat $em 15.9 13 trai
 sang
 ke Khách về hết. Trước hiên còn mỗi hai đôi guốc và một con gà của ai để quên.
 noi $em ngai {vao_nha}
@@ -107,9 +107,9 @@ noi cham ngai Con hứa ở lại.
 @dam_cuoi_khac
 toi
 nhac mo_dau
-canh dinh_lang 13 8
+canh dinh_lang 13 9
 gio 900
-ta khach+-6,3.6 len
+ta khach+-6,4.4 len
 dat $re khach+-0.8,0.2 len
 dat $em khach+0.8,0.2 len
 ao $re cuoi
@@ -130,10 +130,10 @@ toi
 
 @bao_tin
 toi
-canh nha 9 6
+canh nha 9 7
 gio 630
 ta giuong+1.2,0.6 phai
-dat $em vo+-3,1.2 trai
+dat $em vo+-3,0.8 trai
 sang
 noi $em ngai {tin_vui}
 bong $em tim
@@ -152,11 +152,11 @@ toi
 
 @sinh_con
 toi
-canh nha 12 6
+canh nha 12 7
 gio 510
 ta vo+0,3 phai
 dat co_cuc vo+3,2 trai
-dat ba_gung vo+5,0.6 trai
+dat ba_gung vo+2.9,0.6 trai
 sang
 ke Cô Cúc với bà Gừng tới từ nửa đêm. Mình đi tới đi lui, mòn cả ván sàn.
 di ta vo+2,3

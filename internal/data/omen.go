@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -33,7 +34,7 @@ func (d *DB) omens() error {
 	if err != nil {
 		return err
 	}
-	d.Omen = map[string]*Omen{}
+	d.Omen, d.Stills = map[string]*Omen{}, map[string][]string{}
 	for _, file := range files {
 		b, err := fs.ReadFile(d.FS, file)
 		if err != nil {
@@ -63,6 +64,12 @@ func (d *DB) omens() error {
 				o.Hint = hint
 			default:
 				d.Cuts[o.ID] = append(d.Cuts[o.ID], l)
+				if w := strings.Fields(l); w[0] == "anh" && w[1] != "het" {
+					id, _, _ := strings.Cut(o.ID, ".")
+					if !slices.Contains(d.Stills[id], w[1]) {
+						d.Stills[id] = append(d.Stills[id], w[1])
+					}
+				}
 			}
 		}
 	}

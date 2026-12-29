@@ -11,7 +11,7 @@ ta 37 15.8 trai
 dat ong_thuan 14.6 14.8 phai
 dat ba_dong 12.8 15.6 phai
 dat man 11.2 16.2 phai
-dat buoi 16.6 17 phai
+dat buoi 16.6 15.9 phai
 sang
 di& ta 17.8 15.6
 nhin 17 14
