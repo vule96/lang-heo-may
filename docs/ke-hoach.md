@@ -299,10 +299,7 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 Anh chốt 30/12/2026, chưa làm:
 
 - **Số cám và cỏ khô còn lại ghi trong sổ (phím J)**, kèm "đủ mấy ngày" tính theo số con đang nuôi. Giờ phải vào chuồng, bấm vào thùng cám mới biết (`fill` trong `internal/scene/herd.go`; số ở `State.Grain`, `State.Fodder`, trong máng ở `State.Trough`).
-
-Đã đề xuất, chờ anh gật:
-
-- Ghi thêm tên xóm (Xóm Nghề, Làng Giữa, xóm phía trên) lên bản đồ và bấm vào để chạy tới. Anh đã hỏi hai lần Xóm Nghề ở đâu.
+- **Tên các xóm trên bản đồ** (Xóm Nghề, Làng Giữa, xóm phía trên), bấm vào là chạy tới như các tên khác (`placeOf` trong `internal/scene/books.go`, `fronts` trong `errand.go`). Anh đã hỏi hai lần Xóm Nghề ở đâu.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
