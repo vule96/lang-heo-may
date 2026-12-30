@@ -294,17 +294,13 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 
 **Đo:** máy chơi sáu năm, số thứ mới mỗi năm 110, 51, 35, 28, 18, 10 (trước khi có bản 1.2 là 79, 6, 2, 5, 0, 1). Năm 6 chưa tới đích 15 là chỗ của gói 2.0; người chơi thật gặp nhiều hơn máy, vì máy không ra đường buổi tối và không đi theo lời đồn. Bốn nông trại ba năm gửi bán 502, 573, 586, 732 nghìn xu, không trục trặc. Một nông trại mười năm cũng chạy trọn, nhưng tiền dồn lại: đầu năm 4 còn 199 nghìn xu, đầu năm 11 là 1,76 triệu. Gói 2.0 phải có chỗ tiêu lớn.
 
-## Bản ngay sau 1.4.1: góp ý khi anh chơi
+## Bản ngay sau 1.4.2: góp ý khi anh chơi
 
 Anh chốt 30/12/2026, chưa làm:
 
 - **Số cám và cỏ khô còn lại ghi trong sổ (phím J)**, kèm "đủ mấy ngày" tính theo số con đang nuôi. Giờ phải vào chuồng, bấm vào thùng cám mới biết (`fill` trong `internal/scene/herd.go`; số ở `State.Grain`, `State.Fodder`, trong máng ở `State.Trough`).
 - **Tên các xóm trên bản đồ** (Xóm Nghề, Làng Giữa, xóm phía trên), bấm vào là chạy tới như các tên khác (`placeOf` trong `internal/scene/books.go`, `fronts` trong `errand.go`). Anh đã hỏi hai lần Xóm Nghề ở đâu.
 - **Bảng tin chỉ nhờ thứ kiếm kịp** (chốt 31/12/2026): xuân đầu mà bác Nho nhờ 5 mận (cây 25 ngày mới lớn), chị Tằm nhờ 3 bắp cải (14 ngày) trong hạn 6 ngày là không làm được. Chỉ dán khi món đó đang có trong túi hay rương, mua được, hái dại hay câu được mùa này, hoặc ngoài ruộng có cây chín kịp hạn; món nấu thì phải biết nấu và đủ đường kiếm đồ (`asks` trong `internal/sim/favour.go`, `data/nho_va.txt`). Việc đã nhận trong file lưu cũ thì để nguyên.
-
-Đã làm xong trong code, chờ ra cùng bản này (nhớ ghi vào `docs/ban-moi.md`):
-
-- Túi 32 và 40 ô không còn đè lên dải thông tin phía dưới khi mở thùng gửi bán, rương, giá nông cụ, tủ lạnh (31/12/2026).
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
