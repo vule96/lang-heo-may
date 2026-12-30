@@ -300,6 +300,7 @@ Anh chốt 30/12/2026, chưa làm:
 
 - **Số cám và cỏ khô còn lại ghi trong sổ (phím J)**, kèm "đủ mấy ngày" tính theo số con đang nuôi. Giờ phải vào chuồng, bấm vào thùng cám mới biết (`fill` trong `internal/scene/herd.go`; số ở `State.Grain`, `State.Fodder`, trong máng ở `State.Trough`).
 - **Tên các xóm trên bản đồ** (Xóm Nghề, Làng Giữa, xóm phía trên), bấm vào là chạy tới như các tên khác (`placeOf` trong `internal/scene/books.go`, `fronts` trong `errand.go`). Anh đã hỏi hai lần Xóm Nghề ở đâu.
+- **Bảng tin chỉ nhờ thứ kiếm kịp** (chốt 31/12/2026): xuân đầu mà bác Nho nhờ 5 mận (cây 25 ngày mới lớn), chị Tằm nhờ 3 bắp cải (14 ngày) trong hạn 6 ngày là không làm được. Chỉ dán khi món đó đang có trong túi hay rương, mua được, hái dại hay câu được mùa này, hoặc ngoài ruộng có cây chín kịp hạn; món nấu thì phải biết nấu và đủ đường kiếm đồ (`asks` trong `internal/sim/favour.go`, `data/nho_va.txt`). Việc đã nhận trong file lưu cũ thì để nguyên.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
