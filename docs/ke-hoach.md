@@ -294,6 +294,16 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 
 **Đo:** máy chơi sáu năm, số thứ mới mỗi năm 110, 51, 35, 28, 18, 10 (trước khi có bản 1.2 là 79, 6, 2, 5, 0, 1). Năm 6 chưa tới đích 15 là chỗ của gói 2.0; người chơi thật gặp nhiều hơn máy, vì máy không ra đường buổi tối và không đi theo lời đồn. Bốn nông trại ba năm gửi bán 502, 573, 586, 732 nghìn xu, không trục trặc. Một nông trại mười năm cũng chạy trọn, nhưng tiền dồn lại: đầu năm 4 còn 199 nghìn xu, đầu năm 11 là 1,76 triệu. Gói 2.0 phải có chỗ tiêu lớn.
 
+## Bản ngay sau 1.4.1: góp ý khi anh chơi
+
+Anh chốt 30/12/2026, chưa làm:
+
+- **Số cám và cỏ khô còn lại ghi trong sổ (phím J)**, kèm "đủ mấy ngày" tính theo số con đang nuôi. Giờ phải vào chuồng, bấm vào thùng cám mới biết (`fill` trong `internal/scene/herd.go`; số ở `State.Grain`, `State.Fodder`, trong máng ở `State.Trough`).
+
+Đã đề xuất, chờ anh gật:
+
+- Ghi thêm tên xóm (Xóm Nghề, Làng Giữa, xóm phía trên) lên bản đồ và bấm vào để chạy tới. Anh đã hỏi hai lần Xóm Nghề ở đâu.
+
 ## Bản 2.0: chương hai, năm 4 đến 6
 
 **Thiết kế ngày 29/12/2026. Anh duyệt cùng ngày, chốt cả ba điều bên dưới.** Chưa viết code. Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.
