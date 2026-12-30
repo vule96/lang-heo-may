@@ -197,6 +197,9 @@ func shot(db *data.DB, art *scene.Art, m map[string]string) *gfx.Image {
 			s.Rel(p.ID).Met, s.Rel(p.ID).Pts = true, len(p.Name)*37%900
 		}
 	}
+	if n := num(m, "o", 0) - len(s.Bag); n > 0 { // a bigger pack: o=40
+		s.Bag = append(s.Bag, make([]sim.Stack, n)...)
+	}
 	if m["bag"] != "" {
 		for _, i := range strings.Split(m["bag"], "+") {
 			id, n, _ := strings.Cut(i, "*")

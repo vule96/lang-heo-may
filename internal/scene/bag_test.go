@@ -32,3 +32,28 @@ func TestEatWhatIsLifted(t *testing.T) {
 		}
 	}
 }
+
+// Every size of pack leaves the strip at the bottom of the screen free, with its button and every slot in sight.
+func TestPackFits(t *testing.T) {
+	g := load(t)
+	g.Begin("Vũ", "Heo May", 1, 1)
+	for _, n := range []int{24, 32, 40} {
+		g.S.Bag = make([]sim.Stack, n)
+		for m := bagOnly; m <= bagFridge; m++ {
+			b := newBag(g, m)
+			b.Draw(g)
+			slots := 0
+			for _, h := range b.hits {
+				if h.y < 14 || h.y+h.h > 295 {
+					t.Errorf("%d places, page %d: thing %d reaches from %d to %d", n, m, h.id, h.y, h.y+h.h)
+				}
+				if h.id < 100 {
+					slots++
+				}
+			}
+			if slots != n {
+				t.Errorf("%d places, page %d: %d drawn", n, m, slots)
+			}
+		}
+	}
+}

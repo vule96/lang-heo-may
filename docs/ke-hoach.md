@@ -302,6 +302,10 @@ Anh chốt 30/12/2026, chưa làm:
 - **Tên các xóm trên bản đồ** (Xóm Nghề, Làng Giữa, xóm phía trên), bấm vào là chạy tới như các tên khác (`placeOf` trong `internal/scene/books.go`, `fronts` trong `errand.go`). Anh đã hỏi hai lần Xóm Nghề ở đâu.
 - **Bảng tin chỉ nhờ thứ kiếm kịp** (chốt 31/12/2026): xuân đầu mà bác Nho nhờ 5 mận (cây 25 ngày mới lớn), chị Tằm nhờ 3 bắp cải (14 ngày) trong hạn 6 ngày là không làm được. Chỉ dán khi món đó đang có trong túi hay rương, mua được, hái dại hay câu được mùa này, hoặc ngoài ruộng có cây chín kịp hạn; món nấu thì phải biết nấu và đủ đường kiếm đồ (`asks` trong `internal/sim/favour.go`, `data/nho_va.txt`). Việc đã nhận trong file lưu cũ thì để nguyên.
 
+Đã làm xong trong code, chờ ra cùng bản này (nhớ ghi vào `docs/ban-moi.md`):
+
+- Túi 32 và 40 ô không còn đè lên dải thông tin phía dưới khi mở thùng gửi bán, rương, giá nông cụ, tủ lạnh (31/12/2026).
+
 ## Bản 2.0: chương hai, năm 4 đến 6
 
 **Thiết kế ngày 29/12/2026. Anh duyệt cùng ngày, chốt cả ba điều bên dưới.** Chưa viết code. Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.

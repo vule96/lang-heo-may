@@ -304,6 +304,7 @@ func (b *bag) Draw(g *Game) {
 		rows = max(4, rows)
 	}
 	w, h := cols*size+26, rows*size+50
+	y = min(y, 295-h) // a bigger pack grows upwards: the strip below stays clear
 	p.Board(x, y, w, h)
 	p.BigLeaf(x+w/2, y-14, "Túi đồ")
 	b.grid(g, s.Bag, x+13, y+18, cols, 0)
