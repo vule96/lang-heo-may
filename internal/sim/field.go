@@ -261,25 +261,34 @@ func (s *State) pour(t *Tile) Work {
 	return Work{Sound: "tuoi"}
 }
 
-// Sow scatters a bag over the three by three tiles around the middle one. It returns how many took.
-func (s *State) Sow(p *Plot, crop string, x, y int) (n int, why string) {
+// Bed lists the tiles that a bag thrown at the middle one would take on, of the three by three around it.
+func (s *State) Bed(p *Plot, crop string, x, y int) (l [][2]int, why string) {
 	c := s.db.Crops[crop]
 	if !p.Glass && !s.Grows(c) {
-		return 0, "Mùa này gieo " + lowerFirst(c.Name) + " không lên được."
+		return nil, "Mùa này gieo " + lowerFirst(c.Name) + " không lên được."
 	}
-	for j := -1; j <= 1; j++ {
-		for i := -1; i <= 1; i++ {
-			if t := p.At(x+i, y+j); t != nil && t.K == Tilled && t.Crop == "" {
-				t.Crop, t.Age, t.Care, t.Ripe, t.Dead = crop, 0, 0, false, false
-				n++
+	for j := y - 1; j <= y+1; j++ {
+		for i := x - 1; i <= x+1; i++ {
+			if t := p.At(i, j); t != nil && t.K == Tilled && t.Crop == "" {
+				l = append(l, [2]int{i, j})
 			}
 		}
 	}
-	if n == 0 {
-		return 0, "Chưa có đất cuốc sẵn ở đây."
+	if len(l) == 0 {
+		return nil, "Chưa có đất cuốc sẵn ở đây."
 	}
-	s.Count["sow"] += n
-	return n, ""
+	return l, ""
+}
+
+// Sow scatters a bag there. It returns how many tiles took.
+func (s *State) Sow(p *Plot, crop string, x, y int) (n int, why string) {
+	l, why := s.Bed(p, crop, x, y)
+	for _, q := range l {
+		t := p.At(q[0], q[1])
+		t.Crop, t.Age, t.Care, t.Ripe, t.Dead = crop, 0, 0, false, false
+	}
+	s.Count["sow"] += len(l)
+	return len(l), why
 }
 
 // Plant sets a sapling on bare or tilled ground with a free ring around it.

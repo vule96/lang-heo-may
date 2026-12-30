@@ -174,7 +174,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.2.0 (29/12/2026): bốn ý của bản 1.2, trừ phần màu lông của ý 1. Trên trang Releases đủ hai file; bản Windows tải từ đó về đã cài, mở được và nghe đúng tiếng trong Wine. Ba clip giao trong chat.
 - 1.3.0 (29/12/2026, không đăng riêng): gói làng đẹp. Nằm luôn trong 1.4.0.
 - 1.4.0 (29/12/2026): năm có tính nết, hương ước, bia đá cổ, hơn nghìn câu thoại. Đã thử trong Wine, chờ anh đẩy tag.
-- 1.4.1 (30/12/2026): thể lực 150, vung hụt không mất sức, E ưu tiên nói chuyện, bấm bản đồ thì chạy tới, sửa lỗi ăn đồ đang nhấc làm thoát game. Anh góp ý sau khi chơi 1.4.0. Xe đạp: anh bảo tạm bỏ qua.
+- 1.4.1 (30/12/2026): thể lực 150, vung hụt không mất sức, E ưu tiên nói chuyện, bấm bản đồ thì chạy tới, sửa lỗi ăn đồ đang nhấc làm thoát game. Gieo hạt có động tác riêng (`scene/sowing.go`, dáng 20 tới 22 trong `art/nguoi.py`), đất chỉ có hạt khi hạt đã rơi xuống. Anh góp ý sau khi chơi 1.4.0. Xe đạp: anh bảo tạm bỏ qua.
 - Trailer giai đoạn một (29/12/2026, chương một, bản 1.0 tới 1.4): 100 giây, giao trong chat.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.

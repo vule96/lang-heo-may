@@ -186,6 +186,12 @@ def tay_truoc(g, f):
         return [(0, 0), (-0.4, l * 0.5), (2.4, l - 0.4)], [(0, 0), (0.4, l * 0.5), (-2.4, l - 0.4)]
     if f == 7:
         return a, [(0, 0), (4, -1), (1, -7)]
+    if f == 20:  # sowing: a hand in the bag at his belt, then one arm flung up, then both
+        return [(0, 0), (-2, l * 0.5), (1, l - 1)], [(0, 0), (0.5, l * 0.6), (-6, l - 1)]
+    if f == 21:
+        return [(0, 0), (-2, l * 0.5), (1, l - 1)], [(0, 0), (5, -4), (6, -15)]
+    if f == 22:
+        return [(0, 0), (-5, -4), (-6, -14)], [(0, 0), (5, -4), (6, -14)]
     return a, [(-u, v) for u, v in a]
 
 
@@ -207,6 +213,12 @@ def tay_ngang(g, f):
         return [(0, 0), (-1, l * 0.5), (-3, l - 1)], [(0, 0), (-2, l * 0.5), (-4, l - 1)]
     if f == 7:
         return [(0, 0), (-4, -2), (-3, -8)], [(0, 0), (1, l * 0.5), (0, l)]
+    if f == 20:
+        return [(0, 0), (1, l * 0.5), (-4, l - 2)], [(0, 0), (-3, l * 0.4), (-5, l - 1)]
+    if f == 21:
+        return [(0, 0), (-6, -4), (-9, -15)], [(0, 0), (-3, l * 0.4), (-5, l - 1)]
+    if f == 22:
+        return [(0, 0), (-7, -3), (-12, -10)], [(0, 0), (-4, -5), (-7, -15)]
     if f == 9:  # on the knee
         return [(0, 0), (-0.6, l * 0.5), (-4, l - 0.6)], None
     return [(0, 0), (0.6, l * 0.5), (-0.6, l)], None
@@ -239,6 +251,9 @@ def canh_tay(t, p, g, M, S, x, y, pts, w, toi=False):
             if X % 3 == 0 or Y % 3 == 0:
                 t.cham(X, Y, M["hai"][1], m)
     return m
+
+
+GIO = (3, 7, 21, 22)  # arms in the air: drawn over the head
 
 
 def frame(p, d, f, mood=None):
@@ -290,16 +305,20 @@ def frame(p, d, f, mood=None):
     chan(t, p, g, M, S, d, f, hong, hb, vay)
     ao_than(t, p, g, M, S, d, f, than, y0, hong, hb, vay)
     if ngang:
-        if f not in (3, 7):
+        if f not in GIO:
             canh_tay(t, p, g, M, S, sx, sy, near, w)
     else:
         l, r = tay_truoc(g, f)
         k = 15 - T[1] - w / 2 + 0.5 + (w > 3), 14 + T[1] + w / 2 + 0.5 - (w > 3)
-        if d == "len" and f == 4:
+        if d == "len" and f in (4, 20):
             l, r = [(u * 0.3, v) for u, v in l], [(u * 0.3, v) for u, v in r]
-        if f != 3 and f != 7:
+        if f not in GIO:
             canh_tay(t, p, g, M, S, k[0], sy, l, w)
             canh_tay(t, p, g, M, S, k[1], sy, r, w)
+    if f >= 20 and d != "len":  # the seed bag
+        x, y = (15 - g["F"][-1] - 1, hong - 2) if ngang else (15 - T[-1] + 1, hong - 2)
+        t.mieng(t.m({y - 3: (x - 1, x + 2), y - 2: (x, x + 1), y - 1: (x - 1, x + 2), y: (x - 2, x + 3), y + 1: (x - 2, x + 3), y + 2: (x - 2, x + 3), y + 3: (x - 1, x + 2)}), ramp("#d8a860"), 1, 1)
+        t.cham(x, y - 2, "#a34a24"), t.cham(x + 1, y - 2, "#a34a24")
     if D["sau"] and d == "len":
         t.hinh(at(D["sau"]), D["vien_toc"])
     t.hinh(at(D["mat"]), D["vien_da"])
@@ -308,9 +327,9 @@ def frame(p, d, f, mood=None):
         t.hinh(q, D["vien_toc"], trong=set(at(D["mat"])))
     if D["tren"]:
         t.hinh(at(D["tren"]), D["vien_mu"])
-    if ngang and f in (3, 7):  # a raised arm passes before the head
+    if ngang and f in GIO:  # a raised arm passes before the head
         canh_tay(t, p, g, M, S, sx, sy, near, w)
-    if not ngang and f in (3, 7):
+    if not ngang and f in GIO:
         l, r = tay_truoc(g, f)
         k = 15 - T[1] - w / 2 + 0.5 + (w > 3), 14 + T[1] + w / 2 + 0.5 - (w > 3)
         canh_tay(t, p, g, M, S, k[0], sy, l, w)

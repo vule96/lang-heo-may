@@ -320,9 +320,9 @@ def toi():
     P1 = nguoi.TOI
     L = (dict(P1, hat="rom"), P1, dict(P1, ao="the", c="#2f4a9a", c2="#ffd870", quan="#fff4e8", hat="dong", hat_args=("#2f4a9a",), khanran=False))
     N = len(nguoi.NET)
-    im = np.zeros((fh * len(L) * N, 27 * fw, 4), np.uint8)
+    im = np.zeros((fh * len(L) * N, 36 * fw, 4), np.uint8)
     for r_, (q, m) in enumerate((q, m) for q in L for m in nguoi.NET):
-        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(9)]):
+        for j, (d, f) in enumerate([(d, f) for d in ("xuong", "len", "trai") for f in range(9)] + [(d, f) for d in ("xuong", "len", "trai") for f in (20, 21, 22)]):
             im[r_ * fh : (r_ + 1) * fh, j * fw : (j + 1) * fw] = nguoi.frame(q, d, f, m)
     ghi_png(lam_tron(im), f"{OUT}/nguoi_choi.png")
     print("nguoi choi", im.shape, os.path.getsize(f"{OUT}/nguoi_choi.png") // 1024, "KB")

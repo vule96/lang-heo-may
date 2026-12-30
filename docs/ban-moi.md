@@ -10,6 +10,7 @@ Bản 1.4.1: khỏe hơn, bấm bản đồ là chạy tới nơi, và sửa l�
 - **Khỏe hơn.** Thể lực lúc đầu từ 100 lên 150, nông trại đang chơi cũng được cộng thêm 50. Vung cuốc, vung rìu vào chỗ không có gì thì không mất sức. Làm ruộng đều tay thì người khỏe dần lên.
 - **Bấm bản đồ để đi.** Mở bản đồ (phím M), bấm vào tên nơi muốn tới, nhân vật tự chạy tới đó, qua mấy bản đồ cũng được. Tiệm đóng cửa thì chạy tới trước cửa. Muốn dừng thì bấm phím đi, Esc, hoặc bấm chuột chỗ khác.
 - **Nói chuyện không hụt nữa.** Có người đứng gần thì E là nói chuyện, không cần đứng sát và quay đúng mặt. Trước mặt có cây chín, ô cần tưới thì vẫn làm việc đó trước.
+- **Gieo hạt là vung tay lên trời.** Nhân vật thò tay vào túi hạt đeo bên hông, vung một tay rồi cả hai tay, hạt bay lên rồi rơi xuống từng ô.
 
 **Sửa**
 

@@ -400,5 +400,9 @@ func (a *Art) MeAs(d world.Dir, f, look int, net string) (s gfx.Sprite, flip boo
 	if d == world.Right {
 		row, flip = 2, true
 	}
-	return gfx.Sprite{Img: a.me, X: (row*9 + f) * a.fw, Y: (look*len(nets) + slices.Index(nets[:], net)) * a.fh, W: a.fw, H: a.fh}, flip
+	x := row*9 + f
+	if f >= Scoop {
+		x = 27 + row*3 + f - Scoop
+	}
+	return gfx.Sprite{Img: a.me, X: x * a.fw, Y: (look*len(nets) + slices.Index(nets[:], net)) * a.fh, W: a.fw, H: a.fh}, flip
 }

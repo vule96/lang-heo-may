@@ -27,6 +27,7 @@ type play struct {
 	after func()
 	trip  errand // the place on the painted map he is running to
 	drops []drop
+	seed  []grain
 	hits  hits
 	eatT  int // a second press is needed to eat raw things
 	shake int
@@ -86,6 +87,7 @@ func (p *play) Update(g *Game) {
 			i--
 		}
 	}
+	p.stepSeed()
 	if g.Busy() {
 		w.Me.Go = false
 		return
@@ -629,14 +631,11 @@ func (p *play) use(g *Game) {
 		if pl == nil {
 			return
 		}
-		n, why := g.S.Sow(pl, i.Of, tx, ty)
-		if n == 0 {
+		if _, why := g.S.Bed(pl, i.Of, tx, ty); why != "" {
 			fail(why)
 			return
 		}
-		g.Snd.Play("gieo")
-		p.burst(float64(tx*16+8), float64(ty*16+8), 14, gfx.RGB(0xffe9b0), gfx.RGB(0xd8b070))
-		g.S.TakeAt(p.slot, 1)
+		p.tool, p.aim, p.act = handful, [2]int{tx, ty}, cast1+8
 	case "do_nghe":
 		switch i.ID {
 		case "dia":
@@ -691,6 +690,10 @@ func (p *play) charge(g *Game) {
 // motion plays a stroke; the blow lands two thirds of the way through.
 func (p *play) motion(g *Game) {
 	p.act--
+	if p.tool == handful {
+		p.scatter(g)
+		return
+	}
 	if p.act != swing/3 || p.tool == "" {
 		return
 	}
@@ -1123,7 +1126,9 @@ func (p *play) click(g *Game, m *world.Map) {
 func (p *play) Draw(g *Game) {
 	me := &g.W.Me
 	c := cast{Map: me.Map, X: me.X, Y: me.Y, Folk: g.W.Here(me.Map), Me: me, Clock: -1, Shake: p.shake}
-	if p.act > 0 || p.hold > 0 {
+	if p.act > 0 && p.tool == handful {
+		c.Pose, c.Off[1] = p.throwing()
+	} else if p.act > 0 || p.hold > 0 {
 		c.Tool = p.tool
 		if p.tool == "binh_tuoi" {
 			c.Tool = "tuoi"
@@ -1153,7 +1158,7 @@ func (p *play) Draw(g *Game) {
 	if c.Net = b.net; c.Pose == 0 && !me.Go {
 		c.Pose = b.pose
 	}
-	c.Off = [2]int{b.dx, b.dy}
+	c.Off = [2]int{b.dx, b.dy + c.Off[1]}
 	late := me.Map == "lang_giua" && g.S.Late()
 	if late {
 		c.Folk = append(c.Folk, g.shades()...)
@@ -1172,6 +1177,7 @@ func (p *play) Draw(g *Game) {
 	if p.disc != nil {
 		p.drawDisc(g)
 	}
+	p.drawSeed(g)
 	for _, d := range p.drops {
 		g.View.Fill(int(d.x-g.cam[0]), int(d.y-g.cam[1]), 2, 2, d.c)
 	}
