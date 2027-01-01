@@ -311,14 +311,14 @@ Xong 1/1/2027:
 - [x] **Thùng gửi bán** chỉ hiện 5 món dù khung còn chỗ, lăn chuột không được (anh báo 1/1/2027). Giờ khung cao lên theo số món, hiện tới 9 món; hơn nữa thì cuộn bằng phím hay con lăn (`binRows` trong `scene/bag.go`).
 - [x] **Đồ nhặt, gốc cây, tảng đá ngoài đồng** không còn nằm khuất sau tán cây hay mái nhà (anh báo 1/1/2027: tìm lá vối không ra). Trước đó bị che 45% số món, trong rừng 72% (`Map.Behind` trong `internal/data/data.go`). Gốc cây, tảng đá đã khuất sẵn trong file lưu cũ thì vẫn ở đó tới khi dọn.
 
-## Bản 1.5: ba cô gái nữa (chờ anh duyệt)
+## Bản 1.5: ba cô gái nữa (anh chọn người và mặt ngày 2/1/2027)
 
-**Viết ngày 2/1/2027. Chưa viết code.** Anh thấy ít cô để tán, mới chấm mỗi Thư; dặn phải có ít nhất một cô thật xinh, nhân vật mới cũng được. Làm trước 2.0, vì 2.0 tới năm 4 mới thấy. Mặt phác ở `docs/phac-co-moi.png`, vẽ bằng `art/co_moi.py`. **Anh chưa duyệt** loạt mặt đầu vì hao hao nhau; loạt hai (A tới F) đổi cả khuôn mặt, mắt, mày, mũi, miệng, da, tóc, nhưng ánh mắt cô nào cũng sắc sảo; loạt ba (A tới H) mỗi cô một sắc thái: dịu dàng, rạng rỡ, điềm tĩnh, mơ mộng, tinh nghịch, sắc sảo, rụt rè, ấm áp. Chờ anh chọn.
+**Viết ngày 2/1/2027. Chưa viết code, chờ anh bảo bắt đầu.** Anh thấy ít cô để tán, mới chấm mỗi Thư; dặn phải có ít nhất một cô thật xinh, nhân vật mới cũng được. Làm trước 2.0, vì 2.0 tới năm 4 mới thấy. Mặt phác ở `docs/phac-co-moi.png`, vẽ bằng `art/co_moi.py`. **Anh chọn: Nguyệt mặt A (dịu dàng), Quỳnh mặt E (tinh nghịch), cô thứ ba là Nếp, giữ mặt đang có.** Hai loạt mặt trước anh chê: loạt đầu hao hao nhau, loạt hai cô nào ánh mắt cũng sắc sảo. Vẽ thêm người thì mỗi người một sắc thái, thấy được từ ánh mắt.
 
 | | Nguyệt, 23 tuổi (mới) | Quỳnh, 24 tuổi (mới) | Nếp, 20 tuổi (đang có) |
 |---|---|---|---|
 | Là ai | vẽ tranh lụa, cháu gái bà Ngân | người của trạm đo mưa, đo nước | chạy bàn quán Ba Nồi |
-| Tính | dịu dàng, hay ngượng, nhìn cái gì cũng lâu | thẳng, tò mò, cãi nhau với ông trời | hậu đậu, vui, thật bụng |
+| Tính | dịu dàng, hay ngượng, nhìn cái gì cũng lâu | tinh nghịch, tò mò, cãi nhau với ông trời | hậu đậu, vui, thật bụng |
 | Ai đem tới, lúc nào | bà Ngân khoe cháu sắp về chơi, rồi cô ở lại; đầu mùa thu | ti vi báo đặt trạm đo sau mùa bão; giữa mùa thu | ở quán sẵn, tán được ngay |
 | Gặp ở đâu | sáng ngồi vẽ mỗi ngày một chỗ đẹp, chiều ở Làng Giữa | bờ suối, Hồ Gương, ngày mưa lại càng ra ngoài | quán, sân đình; thứ Sáu ra bến |
 | Nét riêng khi tán | bức tranh đổi theo chỗ mình chỉ, theo mùa | đoán trời với mình, thua thì mất chầu nước | món bưng nhầm, mỗi lần một kiểu |

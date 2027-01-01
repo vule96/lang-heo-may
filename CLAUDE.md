@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.3** (1/1/2027, đủ hai file). `main` là bản **1.4.4**. 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.4** (1/1/2027, đủ hai file), cũng là bản trên `main`. 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -160,8 +160,9 @@ Kế hoạch đầy đủ từ năm 1 tới năm 10 ở **[docs/ke-hoach.md](doc
 3. **Bản 1.2, bốn ý học từ game khác** (anh chọn chiều 28/12/2026), theo thứ tự: màu lông hiếm (dòng giống, lứa con đã xong; phần màu **không làm**, lý do ở cuối `docs/ke-hoach.md`), hội mỗi năm một khác (xong), chợ phiên lớn theo mình (xong), ghe buôn từ nhiều miền (xong). Mỗi ý: viết thiết kế nửa trang vào `docs/ke-hoach.md`, viết code, thử, quay clip, rồi mới sang ý sau.
 4. **Bản 1.3.0, gói làng đẹp** (góp ý của anh sáng 29/12/2026): xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.3.0".
 5. **Bản 1.4.0** (29/12/2026): năm có tính nết, hương ước, bia đá cổ, thoại. Xong, việc đã làm ở `docs/ke-hoach.md`, mục "Bản 1.4". **Dừng ở đây chờ anh xem lại.**
-6. **Bản 2.0, chương hai, năm 4 đến 6** (thiết kế anh duyệt ngày 29/12/2026): 2.0 người lớn lên, 2.1 học nghề, 2.2 làng bên. Thiết kế ở `docs/ke-hoach.md`; chưa viết code, chờ anh bảo bắt đầu. Phần kín ở `docs/giu-kin-chuong-hai.md`, không kể với anh.
-7. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
+6. **Bản 1.5, ba cô gái nữa** (anh chọn người và mặt 2/1/2027): Nguyệt, Quỳnh, Nếp. Làm trước 2.0. Thiết kế ở `docs/ke-hoach.md`; chưa viết code, chờ anh bảo bắt đầu.
+7. **Bản 2.0, chương hai, năm 4 đến 6** (thiết kế anh duyệt ngày 29/12/2026): 2.0 người lớn lên, 2.1 học nghề, 2.2 làng bên. Thiết kế ở `docs/ke-hoach.md`; chưa viết code, chờ anh bảo bắt đầu. Phần kín ở `docs/giu-kin-chuong-hai.md`, không kể với anh.
+8. **Bản 3.0, năm 7 đến 10:** mùa nước nổi, con chọn nghề, gia phả, họp làng mười năm.
 
 Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay ý đó, kèm ngày duyệt. Xong ý nào thì đánh dấu ý ấy.
 
