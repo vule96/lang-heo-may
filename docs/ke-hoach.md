@@ -311,6 +311,29 @@ Xong 1/1/2027:
 - [x] **Thùng gửi bán** chỉ hiện 5 món dù khung còn chỗ, lăn chuột không được (anh báo 1/1/2027). Giờ khung cao lên theo số món, hiện tới 9 món; hơn nữa thì cuộn bằng phím hay con lăn (`binRows` trong `scene/bag.go`).
 - [x] **Đồ nhặt, gốc cây, tảng đá ngoài đồng** không còn nằm khuất sau tán cây hay mái nhà (anh báo 1/1/2027: tìm lá vối không ra). Trước đó bị che 45% số món, trong rừng 72% (`Map.Behind` trong `internal/data/data.go`). Gốc cây, tảng đá đã khuất sẵn trong file lưu cũ thì vẫn ở đó tới khi dọn.
 
+## Bản 1.5: ba cô gái nữa (chờ anh duyệt)
+
+**Viết ngày 2/1/2027. Chưa viết code.** Anh thấy ít cô để tán, mới chấm mỗi Thư; dặn phải có ít nhất một cô thật xinh, nhân vật mới cũng được. Làm trước 2.0, vì 2.0 tới năm 4 mới thấy. Mặt phác ở `docs/phac-co-moi.png`.
+
+| | Nguyệt, 23 tuổi (mới) | Quỳnh, 24 tuổi (mới) | Nếp, 20 tuổi (đang có) |
+|---|---|---|---|
+| Là ai | vẽ tranh lụa, cháu gái bà Ngân | người của trạm đo mưa, đo nước | chạy bàn quán Ba Nồi |
+| Tính | dịu dàng, hay ngượng, nhìn cái gì cũng lâu | thẳng, tò mò, cãi nhau với ông trời | hậu đậu, vui, thật bụng |
+| Ai đem tới, lúc nào | bà Ngân khoe cháu sắp về chơi, rồi cô ở lại; đầu mùa thu | ti vi báo đặt trạm đo sau mùa bão; giữa mùa thu | ở quán sẵn, tán được ngay |
+| Gặp ở đâu | sáng ngồi vẽ mỗi ngày một chỗ đẹp, chiều ở Làng Giữa | bờ suối, Hồ Gương, ngày mưa lại càng ra ngoài | quán, sân đình; thứ Sáu ra bến |
+| Nét riêng khi tán | bức tranh đổi theo chỗ mình chỉ, theo mùa | đoán trời với mình, thua thì mất chầu nước | món bưng nhầm, mỗi lần một kiểu |
+| Cưới rồi | tranh treo trong nhà, vẽ cả vật nuôi | sáng nào cũng báo trời mấy ngày tới | chạy việc nhà, đón khách |
+
+Cô đẹp nhất bản này là **Nguyệt**. Cô nào cũng có đủ như bảy cô cũ: cảnh 2, 4, 6, 8, 10 tim, món thích và ghét, hẹn hò ở hội, lời thoại theo mùa và thời tiết, cầu hôn, đám cưới, đời vợ chồng, con cái.
+
+**Sáu câu.** *Có thật không:* cháu về quê ở với bà, trạm đo mưa ở làng, cô chạy bàn quán ăn, chuyện thường. *Ai đem tới:* bảng trên. *Dấu hiệu trước:* bà Ngân dọn phòng, ti vi nhắc trạm đo. *Bỏ qua được không:* được, các cô vẫn sống ở làng. *Làng khác gì:* tranh treo ở đình, ở quán; bảng đo nước bên suối. *Dùng lại gì:* hết, không thêm bảng hay nút mới.
+
+**Tự quyết:** nông trại đang chơi năm nào thì hai cô mới cũng tới vào mùa thu gần nhất, không cùng một lúc. Có tình địch không, là ai: giữ kín với anh. Chuyện riêng từng cô cũng vậy.
+
+**Gom kèm, chờ anh gật:** bốn người thuê việc theo mùa nhắc "mai tới sớm" khi mình tới trễ; bảng ao cá ghi rõ câu ngay tại ao rồi thả lại.
+
+**Cách thử:** `TestEveryGirlCanBeWon` đi hết mười cô, file lưu cũ mở được, máy chơi ba năm bốn hạt giống, xem từng mặt và từng cảnh bằng ảnh.
+
 ## Bản 2.0: chương hai, năm 4 đến 6
 
 **Thiết kế ngày 29/12/2026. Anh duyệt cùng ngày, chốt cả ba điều bên dưới.** Chưa viết code. Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.
