@@ -313,6 +313,9 @@ func (w *World) Ring(house string) string {
 			a.inside = false
 		} else {
 			slices.Reverse(way)
+			if own := m.Path(Pt{a.X, a.Y}, door); own != nil && !a.grazes(m) { // it was left elsewhere: not first to the pasture, straight across the pond
+				way = own
+			}
 			a.way = append(way, door, Pt{door.X, door.Y - 12})
 			a.late, a.inside = 1+w.rng.IntN(60), true
 		}
@@ -323,6 +326,19 @@ func (w *World) Ring(house string) string {
 		n++
 	}
 	return ""
+}
+
+// grazes tells whether an animal is on the ground its kind is let out to.
+func (a *Animal) grazes(m *Map) bool {
+	v := m.Areas["bai_co"]
+	switch a.K.ID {
+	case "ga":
+		v = m.Areas["san_ga"]
+	case "vit":
+		v = m.Areas["ao"]
+	}
+	x, y := a.X/16-v[0], a.Y/16-v[1]
+	return x >= 0 && y >= 0 && x <= v[2] && y <= v[3]
 }
 
 // toward takes a step to a point and reports the arrival.
@@ -392,6 +408,8 @@ func (w *World) stepHerd() {
 			if a.late--; a.late == 0 {
 				a.Hid = false
 			}
+		case a.sent && a.still > 0: // it is being stroked, and goes on afterwards
+			a.Pose = Standing
 		case a.sent:
 			w.errand(a)
 		case a.B != nil && pet(a.K) && a.B.Out:
@@ -792,6 +810,10 @@ func (a *Animal) Tell(sign string) {
 
 // Rest makes an animal take a pose and keep it for a while.
 func (a *Animal) Rest(pose, frames int) {
+	if a.sent {
+		a.still = frames
+		return
+	}
 	a.way, a.Pose, a.wait, a.still = nil, pose, frames, frames
 }
 
