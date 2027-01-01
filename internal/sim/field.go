@@ -131,6 +131,9 @@ func (s *State) wildField() {
 
 // Needs is the tool that clears what stands on a tile, "" if nothing is in the way.
 func (t *Tile) Needs() string {
+	if t.Dead {
+		return "liem"
+	}
 	switch t.K {
 	case Weed:
 		return "liem"
@@ -141,6 +144,8 @@ func (t *Tile) Needs() string {
 	}
 	return ""
 }
+
+const withered = "Cây héo còn đó. Lấy liềm cắt đi là gieo lại được."
 
 // strike works one tile with a tool.
 func (p *Plot) strike(s *State, tool string, power, x, y int) Work {
@@ -160,6 +165,9 @@ func (p *Plot) strike(s *State, tool string, power, x, y int) Work {
 		}
 		if t.K == Weed || t.K == Branch || t.K == Stone {
 			return Work{Sound: "cham", Say: "Phải dọn chỗ này đã."}
+		}
+		if t.Dead {
+			return Work{Sound: "cham", Say: withered}
 		}
 	case "liem":
 		if t.K == Weed {
@@ -275,6 +283,9 @@ func (s *State) Bed(p *Plot, crop string, x, y int) (l [][2]int, why string) {
 		}
 	}
 	if len(l) == 0 {
+		if t := p.At(x, y); t != nil && t.Dead {
+			return nil, withered
+		}
 		return nil, "Chưa có đất cuốc sẵn ở đây."
 	}
 	return l, ""

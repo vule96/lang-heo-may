@@ -15,7 +15,8 @@ type errand struct {
 
 // fronts are the places under the open sky where such a run ends, for names that are no room to walk into.
 var fronts = map[string][2]string{"Suối nóng": {"nui", "suoi_nong"}, "Hồ Gương": {"nui", "ho"}, "Đình làng": {"lang_giua", "@dinh_lang"}, "Nông trại": {"nong_trai", "@nha_minh"},
-	"Đồi chè": {"doi_che", "san_che"}, "Rừng": {"rung", "suoi"}, "Bến thuyền": {"ben_thuyen", "ghe1"}}
+	"Đồi chè": {"doi_che", "san_che"}, "Rừng": {"rung", "suoi"}, "Bến thuyền": {"ben_thuyen", "ghe1"},
+	"Xóm Trên": {"xom_tren", "nga_ba"}, "Xóm Nghề": {"xom_nghe", "bang_tin"}, "Làng Giữa": {"lang_giua", "nga_tu"}}
 
 // goal is where a run ends: the map, and the point on it unless it goes in by the door.
 func (g *Game) goal(place string) (m string, at world.Pt, in bool) {

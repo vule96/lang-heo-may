@@ -517,7 +517,7 @@ func (p *play) ahead(g *Game, m *world.Map) hint {
 
 // idle tells whether a stroke would change nothing on a tile: done already, or not its place. A better tool reaches beyond it.
 func (g *Game) idle(t *sim.Tile, tool string) bool {
-	return g.S.Tools[tool] == 0 && (tool == "cuoc" && t.K != sim.Bare || tool == "binh_tuoi" && (t.K != sim.Tilled || t.Wet))
+	return g.S.Tools[tool] == 0 && (tool == "cuoc" && t.K != sim.Bare && !t.Dead || tool == "binh_tuoi" && (t.K != sim.Tilled || t.Wet))
 }
 
 // fitter finds the tool a tile asks for among the things at hand, when another one is held out to it; -1 = none.

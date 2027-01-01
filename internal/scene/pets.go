@@ -288,7 +288,7 @@ type stock struct {
 	hits hits
 }
 
-const stockCols, stockRows = 4, 6
+const stockCols, stockRows, stockStep = 4, 6, 44 // the last one in pixels
 
 func newStock(g *Game, b *sim.Beast) *stock {
 	q := &stock{act: -1}
@@ -485,6 +485,7 @@ func (q *stock) Draw(g *Game) {
 	q.hits = q.hits[:0]
 	g.bookTabs(&q.hits, 1)
 	p.Board(410, 18, 216, 330)
+	q.feed(g)
 	all := s.Beasts
 	if len(all) == 0 {
 		p.TC("Nông trại chưa có con vật nào.", 207, 160, sub)
@@ -495,7 +496,7 @@ func (q *stock) Draw(g *Game) {
 	top := max(0, min(q.cur/stockCols-stockRows/2, (len(all)+stockCols-1)/stockCols-stockRows)) * stockCols
 	for i := top; i < len(all) && i < top+stockCols*stockRows; i++ {
 		b, k := all[i], s.Of(all[i])
-		x, y := 26+(i-top)%stockCols*90, 52+(i-top)/stockCols*45
+		x, y := 26+(i-top)%stockCols*90, 52+(i-top)/stockCols*stockStep
 		e, f := edge, paper
 		if i == q.cur {
 			e, f = gfx.RGB(0xe0862e), gold
@@ -516,12 +517,27 @@ func (q *stock) Draw(g *Game) {
 			p.Draw(g.A.S(m), ic, y+25)
 			ic += 17
 		}
-		q.hits.add(x, y, 90, 45, i)
+		q.hits.add(x, y, 90, stockStep, i)
 	}
-	p.Scroll(391, 52, stockRows*45-4, top/stockCols, stockRows, (len(all)+stockCols-1)/stockCols)
-	foot := fmt.Sprintf("Gà vịt %d/%d, gia súc %d/%d", len(s.Herd("chuong_ga")), s.Cap("chuong_ga"), len(s.Herd("chuong_bo")), s.Cap("chuong_bo"))
-	p.T(foot, 26, 328, sub)
+	p.Scroll(391, 52, stockRows*stockStep-4, top/stockCols, stockRows, (len(all)+stockCols-1)/stockCols)
 	q.card(g, all[q.cur])
+}
+
+// feed is the foot of the page: how full the barns are, what there is to eat, and for how long.
+func (q *stock) feed(g *Game) {
+	p, s := &g.P, g.S
+	for i, r := range [2][3]string{{"Gà vịt", "chuong_ga", "Cám"}, {"Gia súc", "chuong_bo", "Cỏ khô"}} {
+		y := 318 + 13*i
+		p.T(fmt.Sprintf("%s %d/%d", r[0], len(s.Herd(r[1])), s.Cap(r[1])), 26, y, sub)
+		n, trough, days := s.Lasts(r[1])
+		p.T(fmt.Sprintf("%s: kho %d, máng %d", r[2], n, trough), 118, y, ink)
+		switch {
+		case days == 0:
+			p.TR("không đủ cho hôm nay", 389, y, red)
+		case days > 0:
+			p.TR(fmt.Sprintf("đủ %d ngày", days), 389, y, map[bool]gfx.Color{true: red, false: green}[days < 3])
+		}
+	}
 }
 
 // marks are the little signs of what an animal wants today.

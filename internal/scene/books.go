@@ -6,6 +6,7 @@ import (
 	"heomay/internal/gfx"
 	"heomay/internal/sim"
 	"heomay/internal/world"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -51,9 +52,12 @@ func (c *calendar) under(x, y int) int {
 func (c *calendar) Covers() bool { return true }
 
 // placeOf ties the names on the painted map to doors or whole maps.
-var placeOf = map[string]string{"Nông trại": "nong_trai", "Xưởng mộc": "xuong_moc", "Lò rèn": "lo_ren", "Trại gà": "trai_ga", "Trại bò": "trai_bo", "Thư viện": "thu_vien", "Tạp hóa": "tap_hoa", "Phòng khám": "phong_kham", "Quán Ba Nồi": "quan_ba_noi", "Đình làng": "dinh_lang", "Bến thuyền": "ben_thuyen", "Mỏ Thác": "mo_thac", "Suối nóng": "nui", "Hồ Gương": "nui", "Đồi chè": "doi_che", "Rừng": "rung"}
+var placeOf = map[string]string{"Nông trại": "nong_trai", "Xưởng mộc": "xuong_moc", "Lò rèn": "lo_ren", "Trại gà": "trai_ga", "Trại bò": "trai_bo", "Thư viện": "thu_vien", "Tạp hóa": "tap_hoa", "Phòng khám": "phong_kham", "Quán Ba Nồi": "quan_ba_noi", "Đình làng": "dinh_lang", "Bến thuyền": "ben_thuyen", "Mỏ Thác": "mo_thac", "Suối nóng": "nui", "Hồ Gương": "nui", "Đồi chè": "doi_che", "Rừng": "rung", "Xóm Trên": "xom_tren", "Xóm Nghề": "xom_nghe", "Làng Giữa": "lang_giua"}
+
+// hamlets are names of a whole neighbourhood, not of a house in it: they are written in another colour.
+var hamlets = []string{"Xóm Trên", "Xóm Nghề", "Làng Giữa"}
 var placeIcon = map[string]string{"Nông trại": "n_nha", "Xưởng mộc": "n_cua", "Lò rèn": "n_ren", "Trại gà": "n_gatrai", "Trại bò": "n_botrai", "Thư viện": "n_sach", "Tạp hóa": "n_quay", "Phòng khám": "n_thuoc", "Quán Ba Nồi": "n_noi", "Đình làng": "n_dinh", "Bến thuyền": "n_thuyen", "Mỏ Thác": "n_mo", "Suối nóng": "n_nong"}
-var placeNote = map[string]string{"Nông trại": "Nhà mình", "Đình làng": "Chỗ họp làng, chỗ mở hội", "Bến thuyền": "Biển, thuyền, cá tươi", "Mỏ Thác": "Hầm sau thác nước", "Suối nóng": "Ngâm một tiếng là khỏe", "Hồ Gương": "Mùa đông đóng băng", "Đồi chè": "Nhà Sương và bà Búp", "Rừng": "Nấm, măng, gỗ và nhiều thứ lạ"}
+var placeNote = map[string]string{"Nông trại": "Nhà mình", "Đình làng": "Chỗ họp làng, chỗ mở hội", "Bến thuyền": "Biển, thuyền, cá tươi", "Mỏ Thác": "Hầm sau thác nước", "Suối nóng": "Ngâm một tiếng là khỏe", "Hồ Gương": "Mùa đông đóng băng", "Đồi chè": "Nhà Sương và bà Búp", "Rừng": "Nấm, măng, gỗ và nhiều thứ lạ", "Xóm Trên": "Xưởng mộc, lò gốm, nhà rối", "Xóm Nghề": "Lò rèn, trại gà, trại bò, vườn quả", "Làng Giữa": "Đình, chợ, tạp hóa, quán ăn"}
 
 func (c *calendar) Update(g *Game) {
 	if c.asked && g.hit(BOk) && !g.In.Click {
@@ -208,7 +212,11 @@ func (c *calendar) Draw(g *Game) {
 			p.Fill(tx-4, ty-3, w+8, 12, gfx.RGB(0xffe07a))
 			p.Flat(n, tx, ty, ink, gfx.Left)
 		} else {
-			p.Text(g.A.F, n, tx, ty, gfx.Style{Col: gfx.RGB(0xfff8e4), Outline: gfx.RGB(0x3c2838)})
+			c := gfx.Style{Col: gfx.RGB(0xfff8e4), Outline: gfx.RGB(0x3c2838)}
+			if slices.Contains(hamlets, n) {
+				c = gfx.Style{Col: gfx.RGB(0xffe07a), Outline: gfx.RGB(0x1c4a2c)}
+			}
+			p.Text(g.A.F, n, tx, ty, c)
 		}
 		c.hits.add(tx-4, y-14, w+8, 28, 100+i)
 	}

@@ -231,7 +231,7 @@ func (f *Farmer) board() {
 	}
 	for i := 0; i < len(s.Board); {
 		q := g.DB.Favour[s.Board[i].ID]
-		if q.To == "" && s.Has(q.Item) < q.N && s.Day%8 != 1 || len(s.Taken) >= sim.Carried || q.To != "" && s.Room("goi_do", 0) == 0 {
+		if q.To == "" && s.Brought(q.Item) < q.N && s.Day%8 != 1 || len(s.Taken) >= sim.Carried || q.To != "" && s.Room("goi_do", 0) == 0 {
 			i++
 			continue
 		}

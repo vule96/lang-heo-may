@@ -120,8 +120,8 @@ func (n *notices) Draw(g *Game) {
 		if f.To != "" {
 			p.T("Giao cho "+g.DB.People[f.To].Name, x+38, y+60, sub)
 		} else {
-			have := min(f.N, s.Has(f.Item))
-			p.T(fmt.Sprintf("Trong túi có %d", have), x+38, y+60, map[bool]gfx.Color{true: green, false: sub}[have >= f.N])
+			have := min(f.N, s.Brought(f.Item))
+			p.T(fmt.Sprintf(map[bool]string{true: "Trong kho có %d", false: "Trong túi có %d"}[f.Item == "co_kho"], have), x+38, y+60, map[bool]gfx.Color{true: green, false: sub}[have >= f.N])
 		}
 		p.Fill(x+8, y+76, 160, 1, line)
 		p.Draw(g.A.S("i/xu"), x+8, y+81)

@@ -43,6 +43,9 @@ TEN = {  # the middle of every name on the picture, set by hand so that none lie
     "Phòng khám": (292, 138),
     "Quán Ba Nồi": (184, 117),
     "Bến thuyền": (246, 200),
+    "Xóm Trên": (106, 92),
+    "Xóm Nghề": (110, 218),
+    "Làng Giữa": (232, 152),
 }
 M = {n: json.load(open(f"../assets/ban_do/{n}.json")) for n in VUNG}
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)

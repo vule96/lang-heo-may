@@ -20,7 +20,10 @@ const Pinned, Carried = 4, 5
 
 // pin renews the board in the night: old papers come down, a new one or two go up.
 func (s *State) pin(r *rand.Rand) {
-	s.Board = slices.DeleteFunc(s.Board, func(a *Asked) bool { return a.Till < s.Day || s.db.Favour[a.ID] == nil })
+	s.Board = slices.DeleteFunc(s.Board, func(a *Asked) bool {
+		f := s.db.Favour[a.ID]
+		return a.Till < s.Day || f == nil || f.To == "" && !s.InReach(f.Item, f.N, a.Till-s.Day)
+	})
 	s.Taken = slices.DeleteFunc(s.Taken, func(a *Asked) bool {
 		f := s.db.Favour[a.ID]
 		if f == nil || a.Till < s.Day {
@@ -71,7 +74,7 @@ func (s *State) asks(f *data.Favour) bool {
 			return false
 		}
 	}
-	return true
+	return f.To != "" || s.InReach(f.Item, f.N, f.Days-1) // a day to spare
 }
 
 // Lives tells whether somebody lives in the village yet.
@@ -99,11 +102,19 @@ func (s *State) Accept(i int) string {
 	return ""
 }
 
+// Brought is how many of a thing can be handed over now. Hay is fetched from the barn: it never lies in the bag.
+func (s *State) Brought(id string) int {
+	if id == "co_kho" {
+		return s.Has(id) + s.Fodder
+	}
+	return s.Has(id)
+}
+
 // Owed finds a favour that can be finished with this person now: things brought, or a parcel delivered.
 func (s *State) Owed(id string) (*Asked, *data.Favour) {
 	for _, a := range s.Taken {
 		f := s.db.Favour[a.ID]
-		if f.To == id && a.Got && s.Has("goi_do") > 0 || f.To == "" && f.Who == id && s.Has(f.Item) >= f.N {
+		if f.To == id && a.Got && s.Has("goi_do") > 0 || f.To == "" && f.Who == id && s.Brought(f.Item) >= f.N {
 			return a, f
 		}
 	}
@@ -119,7 +130,11 @@ func (s *State) Settle(a *Asked, f *data.Favour) (left int) {
 		s.Take("goi_do", 1)
 		s.Warm(f.To, 25)
 	} else {
-		s.Take(f.Item, f.N)
+		n := min(f.N, s.Has(f.Item))
+		s.Take(f.Item, n)
+		if f.Item == "co_kho" {
+			s.Fodder -= f.N - n
+		}
 	}
 	s.Money += s.PayFor(f)
 	s.Earned += s.PayFor(f)

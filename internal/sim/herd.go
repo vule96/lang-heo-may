@@ -272,6 +272,33 @@ func (s *State) store(house string) *int {
 // Fed is what is left in the store of a barn.
 func (s *State) Fed(house string) int { return *s.store(house) }
 
+// Lasts is the food of a store: what lies in it, what is in the troughs already, and for how many nights that feeds
+// everybody who eats of it while nobody grazes; -1 = nobody does. The horses eat of the same hay as the cattle.
+func (s *State) Lasts(house string) (store, trough, days int) {
+	store = s.Fed(house)
+	barns := []string{house}
+	if house != "chuong_ga" {
+		barns = []string{"chuong_bo", "chuong_ngua"}
+	}
+	eat := 0
+	for _, b := range barns {
+		trough += s.Trough[b]
+		eat += len(s.Herd(b))
+	}
+	if eat == 0 {
+		return store, trough, -1
+	}
+	for left := store; ; days++ { // a trough feeds its own barn only
+		for _, b := range barns {
+			n := len(s.Herd(b))
+			left -= max(0, (days+1)*n-s.Trough[b]) - max(0, days*n-s.Trough[b])
+		}
+		if left < 0 {
+			return store, trough, days
+		}
+	}
+}
+
 // FillTrough carries food from the store to the trough and returns the portions carried.
 func (s *State) FillTrough(house string) int {
 	st := s.store(house)

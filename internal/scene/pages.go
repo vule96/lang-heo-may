@@ -332,7 +332,7 @@ func (q *promises) Draw(g *Game) {
 		if f.To != "" {
 			p.T("Đưa gói đồ cho "+g.DB.People[f.To].Name, 90, y+26, ink)
 		} else {
-			have := min(f.N, s.Has(f.Item))
+			have := min(f.N, s.Brought(f.Item))
 			p.T("Cần "+g.wants(f), 90, y+26, ink)
 			p.TR(fmt.Sprintf("đã có %d", have), 380, y+26, map[bool]gfx.Color{true: green, false: sub}[have >= f.N])
 		}

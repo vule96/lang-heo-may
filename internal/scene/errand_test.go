@@ -115,3 +115,49 @@ func TestTalkBeforeHoe(t *testing.T) {
 		}
 	}
 }
+
+// Withered plants are in the way in the new season: whatever he holds, the prompt leads to the sickle, and then the soil takes seed again.
+func TestWitheredBed(t *testing.T) {
+	g := load(t)
+	s := sim.New(g.DB, "Vũ", "Heo May", 3)
+	s.Day, s.Min, s.Count["mo_dau"] = 32, 600, 1
+	s.Bag[6] = sim.Stack{ID: "hat_hanh_tim", N: 1}
+	g.Farm(s)
+	g.Peek("play")
+	p, b, m := g.stack[0].(*play), &g.W.Me, g.W.Maps["nong_trai"]
+	for _, a := range g.W.Folk {
+		a.Away = true
+	}
+	g.W.Herd = nil
+	x, y := sim.FieldX+14, sim.FieldY+3
+	for j := -2; j <= 2; j++ {
+		for i := -2; i <= 2; i++ {
+			*s.At(x+i, y+j) = sim.Tile{K: sim.Tilled, Crop: "cu_cai", Dead: true}
+		}
+	}
+	b.Map, b.X, b.Y, b.Dir, p.at = "nong_trai", float64(x*16+8), float64(y*16+12), 0, "nong_trai"
+	_, _, tx, ty := g.front()
+	if s.At(tx, ty) == nil || !s.At(tx, ty).Dead {
+		t.Fatal("he does not face the bed")
+	}
+	for range 200 {
+		if !s.At(tx, ty).Dead {
+			break
+		}
+		g.Update(Input{})
+		if p.act == 0 {
+			h := p.look(g, m)
+			if h.do == nil {
+				t.Fatalf("holding %s: no prompt", p.hand(g).ID)
+			}
+			h.do()
+		}
+	}
+	if s.At(tx, ty).Dead || p.hand(g).ID != "liem" {
+		t.Error("the prompt did not lead to the sickle")
+	}
+	p.slot = 6
+	if h := p.look(g, m); h.text != "Gieo" {
+		t.Errorf("seed: %q", h.text)
+	}
+}
