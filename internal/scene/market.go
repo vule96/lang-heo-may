@@ -175,13 +175,17 @@ func (g *Game) hive(m *world.Map, x, y float64) hint {
 // swarmFX is the coming and going of bees round their houses.
 func (g *Game) swarmFX(m *world.Map, cx, cy int, add func(int, func())) {
 	s := g.S
-	if m.ID != "nong_trai" || s.Season() == 3 || s.Wet() || s.Clock() > 18*60 {
+	if m.ID != "nong_trai" {
 		return
 	}
+	home := s.Season() == 3 || s.Wet() || s.Clock() > 18*60 // the bees are; the honey is there all the same
 	for i := range s.Hives {
 		hx, hy := world.HiveAt(m, i)
 		add(hy+1, func() {
 			for k := range 4 {
+				if home {
+					break
+				}
 				t := float64(g.T)/23 + float64(k)*1.7 + float64(i)
 				x, y := hx-cx+int(15*math.Sin(t)), hy-cy-12+int(9*math.Sin(t*1.6+1))
 				g.View.Fill(x, y, 2, 1, gfx.RGB(0xf4c02c))
@@ -191,7 +195,11 @@ func (g *Game) swarmFX(m *world.Map, cx, cy int, add func(int, func())) {
 				}
 			}
 			if s.Hives[i].Ready > 0 {
-				g.View.Draw(g.A.S("u/b_cham"), hx-8-cx, hy-31-cy+int(1.5*math.Sin(float64(g.T)/12)))
+				x, y := hx-8-cx, hy-31-cy+int(1.5*math.Sin(float64(g.T)/12))
+				g.View.Draw(g.A.S("u/b_cham"), x, y)
+				g.View.Fill(x+2, y+2, 10, 7, white)
+				jar := g.A.Small(g.A.Item(g.DB.Items[s.Hives[i].Kind]), 8)
+				g.View.Draw(jar, x+7-jar.W/2, y+2)
 			}
 		})
 	}
