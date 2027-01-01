@@ -65,6 +65,8 @@ Dòng chữ dưới đồng hồ luôn nhắc việc nên làm tiếp. Không c�
 Mẹo nhỏ:
 
 - Dọn dần ruộng: liềm cắt cỏ, búa đập đá nhỏ, rìu chặt cành và gốc cây nhỏ. Gốc cây to cần rìu bạc, đá to cần búa bạc, tảng đá lớn nhất cần búa vàng.
+- Sang mùa mới, cây mùa cũ héo và còn chiếm chỗ: lấy liềm cắt đi là ô đất gieo lại được ngay, khỏi cuốc.
+- Muốn biết còn bao nhiêu cám, cỏ khô và đủ nuôi mấy ngày thì mở sổ (phím J), trang Vật nuôi.
 - Dụng cụ đã nâng bậc thì giữ nút lâu để làm cả vùng rộng.
 - Đồng hồ dừng khi ở trong nhà, cứ thong thả nấu ăn, xem sổ.
 - Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Mặt xanh là sắp ngất, mà ngất thì mất một phần mười số tiền đang có.
@@ -143,7 +145,7 @@ Ra `dist/Lang-Heo-May-Mac.dmg`, bên trong là app chạy cả chip Apple lẫn 
 3. Đẩy lên một tag cùng số:
 
 ```bash
-git tag v1.4.2 && git push origin v1.4.2
+git tag v1.4.3 && git push origin v1.4.3
 ```
 
 Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.
@@ -188,7 +190,7 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là vóc dáng (`dang`, bảng `DANG` trong `art/nguoi.py`), nét mặt, tóc, áo. Chân dung lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`; hình đi lại trong làng lấy từ `art/nguoi.py`, `art/dau.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
-- **Việc góp của cho làng** (cầu, đình, bến, bãi chợ): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`.
+- **Việc góp của cho làng** (cầu, đình, bến, bãi chợ): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`; món nào người chơi không kiếm kịp thì game tự không dán.
 - **Lễ hội**: `le_hoi.txt`, mỗi hội một đoạn: ngày, chỗ, giờ, đồ bày, chỗ đứng, trò chơi, giải thưởng, ai nói gì. Trò chơi mới thì viết trong `internal/scene` rồi ghi tên vào bảng `contests`. Câu đố rằm: `do_vui.txt`.
 - **Hội mỗi năm một khác**: `hoi/de.txt` (đề của năm: đổi luật, đổi lời), `roi.txt` (tích rối), `hat.txt` (bài hát), `khach.txt` (khách ghé hội), `truc_trac.txt` (chuyện hỏng giữa hội, viết như một cảnh), `du_am.txt` (năm sau người ta nhắc gì). Thêm một đề là thêm một đoạn, đầu file ghi cách viết và các nút chỉnh của từng trò. Hội tự phát, mỗi hội một lần trong đời: `hoi_them.txt`.
 - **Chợ phiên**: `cho/nhom.txt` (nhóm hàng, tên chợ), `sap.txt` (sạp của người làng), `phien.txt` (mỗi phiên một nét, đổi cách mua bán bằng các nút), `tin_don.txt` (ai cần gì, vì chuyện gì), `khach_quen.txt` (khách có chuyện riêng, mỗi lần gặp một đoạn), `thu.txt` (thư lạc). Đầu mỗi file ghi cách viết, trong vài file có chuyện giữ kín. Câu mua bán chung: `loi_thoai/cho_phien.txt`.
@@ -208,7 +210,7 @@ Con số và câu chữ gần như đều ở `data/` (mục trên). Còn cách 
 - **Nhịp ngày, sức, ngất, tiền, trời mưa nắng**: `internal/sim/state.go` (`Sleep`, bảng `sky`). Ruộng, tưới, chất lượng: `field.go`. Dụng cụ và vùng rộng: `tools.go`.
 - **Hầm mỏ**: `sim/mine.go` đào tầng, `scene/mine.go` vẽ và đi lại. **Câu cá**: `sim/fish.go`, `scene/fishing.go`. **Hái lượm, côn trùng**: `wild.go` ở cả hai bên. **Bếp**: `sim/kitchen.go`, `scene/stove.go`.
 - **Vật nuôi**: `sim/herd.go`, `scene/herd.go`, cách chúng đi lại ở `world/herd.go`. Con non theo mẹ hay bố, đàn vật của hàng xóm: `sim/kin.go`. Chó, mèo, ngựa: `scene/pets.go`; lứa con chung với hàng xóm, ngựa thứ hai: `litter.go` ở cả hai bên.
-- **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa**: `sim/favour.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`.
+- **Hẹn hò, tình địch, cưới, con**: `sim/love.go`, `scene/meet.go`, `scene/family.go`. **Việc nhờ, việc theo mùa**: `sim/favour.go`, món nào kiếm kịp thì mới dán: `sim/reach.go`, `scene/notice.go`, `scene/gig.go`, `scene/market.go`.
 - **Chợ phiên**: `sim/bazaar.go` (tuần tới họp kiểu gì, ai ra bán, ai cần gì, chợ tên gì), `world/bazaar.go` (chỗ đặt sạp, người đi dạo), `scene/stall.go` (đứng bán, mặc cả), `scene/bazaar.go` (khách quen, sạp hàng xóm, lời đồn). Đọc file chữ: `data/bazaar.go`.
 - **Ghe buôn**: `sim/voyage.go` (ai tới, bao giờ, chở gì, hồi âm tính ra sao), `world/voyage.go` (chỗ ghe đậu, cái kệ trên đèo, thứ để lại ở bến), `scene/voyage.go` (từng kiểu làm ăn). Đọc file chữ: `data/voyage.go`. Hình: `art/ghe.py`.
 - **Tính nết năm, lệ làng**: `sim/year.go` (chọn nét, đoán, đặt tên, bầu và xét lệ; hàm `Pct`, `Sum` là chỗ duy nhất mọi con số khác hỏi tới), `scene/vintage.go` (đất nứt, vũng nước, sương, màu trời), `scene/council.go` (ba cụ đoán năm, giơ tay, hỏi khi phạm lệ), `world/customs.go` (bày đồ trước cửa). Đọc file chữ: `data/year.go`. Bia cổ: `stele.go` ở `data`, `sim`, `world`, `scene`, hình ở `art/bia.py`.

@@ -1,12 +1,20 @@
-Bản 1.4.2: sửa lỗi túi đồ lớn bị che. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
+Bản 1.4.3: sổ ghi cám với cỏ khô còn bao nhiêu, bản đồ có tên các xóm, bảng tin thôi nhờ những thứ không kiếm kịp. Cài đè lên bản cũ được, nông trại đã lưu còn nguyên và chơi tiếp được ngay.
 
 **Cài đặt**
 
 - Windows 10, 11 (64-bit): tải `Lang-Heo-May-Windows.zip` ở dưới, giải nén, bấm đúp `Lang-Heo-May-Windows-Setup.exe`. Máy cảnh báo thì bấm "Thêm thông tin" rồi "Vẫn chạy", vì app chưa ký số.
 - Mac (macOS 13 trở lên, chip Apple hoặc Intel): tải `Lang-Heo-May-Mac.dmg`, mở ra, kéo Lang Heo May vào Applications. Máy không cho mở thì vào System Settings, Privacy & Security, bấm "Open Anyway".
 
+**Mới**
+
+- Sổ (phím J), trang Vật nuôi: kho và máng còn bao nhiêu cám, cỏ khô, đủ nuôi mấy ngày. Sắp hết thì chữ đỏ.
+- Bản đồ có thêm Xóm Trên, Xóm Nghề, Làng Giữa. Bấm vào tên là chạy tới.
+
 **Sửa**
 
-- Mua túi to 32 hay 40 ô rồi mở thùng gửi bán, rương, giá nông cụ hay tủ lạnh thì khung túi đè lên dải thông tin phía dưới, che mất nút Xếp gọn và số tiền. Giờ khung nới lên trên, không che gì nữa.
+- Bảng tin chỉ nhờ thứ kiếm kịp trong hạn. Mới tới làng thì không ai nhờ năm quả mận hay ba cái bắp cải nữa. Việc đã nhận thì vẫn còn.
+- Cuốc hay gieo lên cây héo thì game nhắc lấy liềm cắt đi. Cắt xong là gieo lại được ngay.
+- Ông Nghé nhờ cỏ khô thì lấy thẳng từ kho rơm của mình; trước đây không cách nào đưa cho ông được.
+- Vài việc nhờ sai mùa, sai món.
 
-Những thứ mới của bản 1.4.1 (khỏe hơn, bấm bản đồ là chạy tới nơi, gieo hạt vung tay): xem ở mục 1.4.1 trong trang Releases.
+Những thứ mới của bản 1.4.1 và 1.4.2: xem ở trang Releases.

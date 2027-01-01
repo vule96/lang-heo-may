@@ -294,13 +294,14 @@ Người ở làng lên chừng 30 câu mỗi người, đúng giọng của h�
 
 **Đo:** máy chơi sáu năm, số thứ mới mỗi năm 110, 51, 35, 28, 18, 10 (trước khi có bản 1.2 là 79, 6, 2, 5, 0, 1). Năm 6 chưa tới đích 15 là chỗ của gói 2.0; người chơi thật gặp nhiều hơn máy, vì máy không ra đường buổi tối và không đi theo lời đồn. Bốn nông trại ba năm gửi bán 502, 573, 586, 732 nghìn xu, không trục trặc. Một nông trại mười năm cũng chạy trọn, nhưng tiền dồn lại: đầu năm 4 còn 199 nghìn xu, đầu năm 11 là 1,76 triệu. Gói 2.0 phải có chỗ tiêu lớn.
 
-## Bản ngay sau 1.4.2: góp ý khi anh chơi
+## Bản 1.4.3: góp ý khi anh chơi
 
-Anh chốt 30/12/2026, chưa làm:
+Anh chốt 30 và 31/12/2026, xong 1/1/2027:
 
-- **Số cám và cỏ khô còn lại ghi trong sổ (phím J)**, kèm "đủ mấy ngày" tính theo số con đang nuôi. Giờ phải vào chuồng, bấm vào thùng cám mới biết (`fill` trong `internal/scene/herd.go`; số ở `State.Grain`, `State.Fodder`, trong máng ở `State.Trough`).
-- **Tên các xóm trên bản đồ** (Xóm Nghề, Làng Giữa, xóm phía trên), bấm vào là chạy tới như các tên khác (`placeOf` trong `internal/scene/books.go`, `fronts` trong `errand.go`). Anh đã hỏi hai lần Xóm Nghề ở đâu.
-- **Bảng tin chỉ nhờ thứ kiếm kịp** (chốt 31/12/2026): xuân đầu mà bác Nho nhờ 5 mận (cây 25 ngày mới lớn), chị Tằm nhờ 3 bắp cải (14 ngày) trong hạn 6 ngày là không làm được. Chỉ dán khi món đó đang có trong túi hay rương, mua được, hái dại hay câu được mùa này, hoặc ngoài ruộng có cây chín kịp hạn; món nấu thì phải biết nấu và đủ đường kiếm đồ (`asks` trong `internal/sim/favour.go`, `data/nho_va.txt`). Việc đã nhận trong file lưu cũ thì để nguyên.
+- [x] **Cám và cỏ khô trong sổ (phím J, trang Vật nuôi):** kho còn mấy, máng còn mấy, đủ mấy ngày. Tính như không con nào được thả ra đồng, ngựa ăn chung cỏ với gia súc, con gửi ở trại ông Nghé thì không tính. Dưới 3 ngày thì chữ đỏ (`State.Lasts`).
+- [x] **Tên ba xóm trên bản đồ,** chữ vàng cho khác tên nhà, bấm là chạy tới: Xóm Trên tới ngã ba, Xóm Nghề tới bảng tin, Làng Giữa tới ngã tư.
+- [x] **Bảng tin chỉ nhờ thứ kiếm kịp** (`internal/sim/reach.go`): đang có (túi, rương, tủ lạnh), mua nổi, hái hay câu được mùa này, vật nuôi, tổ ong, chum cho kịp, cây ngoài ruộng chín kịp, mỏ đã xuống gần tới tầng ấy, món nấu thì biết nấu, đủ bếp và đủ đường kiếm đồ. Giấy hết đường làm thì sáng ra tự gỡ; việc đã nhận để nguyên.
+- [x] **Sửa kèm:** cuốc hay gieo lên cây héo thì game nhắc lấy liềm (anh hỏi 1/1/2027); ông Nghé nhờ cỏ khô thì lấy từ kho rơm, trước đó không cách nào đưa được; bốn việc nhờ sai mùa; bà Hòa xin "giấy cũ" mà món cần là giày cũ.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 
