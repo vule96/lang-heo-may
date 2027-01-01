@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.3** (1/1/2027, đủ hai file). `main` có thêm mấy chỗ sửa chờ bản sau, ghi ở `docs/ke-hoach.md`, mục "Bản ngay sau 1.4.3". 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.3** (1/1/2027, đủ hai file). `main` là bản **1.4.4**. 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -95,6 +95,7 @@ Anh không nói thì đã tự quyết theo hướng gần game gốc nhất. Đ
 - **Người từ xa không có nhà:** `khi` trong `dan_lang.json` có dấu hai chấm (`buoc:ban_may:3`, `o_lai:sau_cat`) là một điều kiện, không phải tên công trình. Ở lại làng một thời gian thì viết lịch với chữ `o_lai` trong `lich.txt`.
 - **Máy tự chơi ít khi góp nổi bến trong ba năm.** Muốn nó gặp ghe thì thêm `lang=cau+dinh+ben`; dòng `boats:` cuối bảng cho biết từng miền gặp mấy chuyến, gửi mấy món, chuyện tới bước mấy.
 - **Thêm cách kiếm một món** (tiệm mới, máy mới, chỗ hái mới) thì thêm vào `InReach` trong `sim/reach.go`, không thì bảng tin tưởng là không kiếm được và không bao giờ nhờ. Quầy không có hàng trong `cua_hang.json` (ông Mật, ông Nghé) thì ghi ở `counters`.
+- **Đặt thứ gì xuống đất cho người chơi tìm** thì hỏi `Map.Behind` trước: tán cây, mái nhà vẽ đè lên. Bản 1.4.3 trở về trước bị che gần một nửa số đồ nhặt mà không bài thử nào kêu, vì đi tới vẫn nhặt được.
 - **Mua bán trong bài thử** đừng bắt đầu ngày 1: Tết, tiệm đóng cửa. Trước giờ hội chừng một tiếng rưỡi, người bán đã bỏ quầy đi, dù tiệm chưa tới giờ nghỉ.
 - **Con mái đang ngồi ổ** (`Beast.Nest`) không đẻ, không theo đàn ra sân, không bước khỏi ổ. Thêm cách nào làm con vật nhúc nhích thì chừa nó ra; hỏi "còn con nào trong chuồng không" thì dùng `Beast.Shut`, không thì chuông không gọi đàn về được.
 - **Ngựa gửi ở trại ông Nghé** (`Beast.Away`): `Pet`, `Herd` bỏ qua nó, `Own` thì đếm. Lặp thẳng qua `s.Beasts` để làm gì trong chuồng thì nhớ chừa nó ra.
@@ -178,6 +179,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.4.1 (30/12/2026): thể lực 150, vung hụt không mất sức, E ưu tiên nói chuyện, bấm bản đồ thì chạy tới, sửa lỗi ăn đồ đang nhấc làm thoát game. Gieo hạt có động tác riêng (`scene/sowing.go`, dáng 20 tới 22 trong `art/nguoi.py`), đất chỉ có hạt khi hạt đã rơi xuống. Anh góp ý sau khi chơi 1.4.0. Xe đạp: anh bảo tạm bỏ qua.
 - 1.4.2 (31/12/2026): túi 32 và 40 ô không còn đè lên dải thông tin.
 - 1.4.3 (1/1/2027): cám và cỏ khô trong sổ, tên ba xóm trên bản đồ, bảng tin chỉ nhờ thứ kiếm kịp (`sim/reach.go`), nhắc lấy liềm khi cuốc hay gieo lên cây héo, tin buổi sáng ở lại 8 giây (`Game.News`), con vật về chuồng không băng qua ao (`grazes` trong `world/herd.go`), quà thường khác quà thích và sổ ghi món ghét.
+- 1.4.4 (1/1/2027): thùng gửi bán hiện 9 món, đồ nhặt không nằm khuất sau cây hay nhà (`Map.Behind`).
 - Trailer giai đoạn một (29/12/2026, chương một, bản 1.0 tới 1.4): 100 giây, giao trong chat.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.
