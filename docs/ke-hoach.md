@@ -309,6 +309,7 @@ Anh chốt 30 và 31/12/2026, xong 1/1/2027:
 Đã có trên `main`, chờ gom thêm rồi mới ra bản:
 
 - [x] **Thùng gửi bán** chỉ hiện 5 món dù khung còn chỗ, lăn chuột không được (anh báo 1/1/2027). Giờ khung cao lên theo số món, hiện tới 9 món; hơn nữa thì cuộn bằng phím hay con lăn (`binRows` trong `scene/bag.go`).
+- [x] **Đồ nhặt, gốc cây, tảng đá ngoài đồng** không còn nằm khuất sau tán cây hay mái nhà (anh báo 1/1/2027: tìm lá vối không ra). Trước đó bị che 45% số món, trong rừng 72% (`Map.Behind` trong `internal/data/data.go`). Gốc cây, tảng đá đã khuất sẵn trong file lưu cũ thì vẫn ở đó tới khi dọn.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 

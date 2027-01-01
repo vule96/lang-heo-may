@@ -146,10 +146,16 @@ func TestFindsCanBeReached(t *testing.T) {
 			if !reach(f.Map, float64(f.X), float64(f.Y+10)) {
 				t.Errorf("day %d: %s on %s at %d,%d", s.Day, f.ID, f.Map, f.X/16, f.Y/16)
 			}
+			if f.ID != "sao_mai" && db.Maps[f.Map].Behind(f.X, f.Y) { // nobody looks for a leaf behind a roof
+				t.Errorf("day %d: %s on %s is hidden at %d,%d", s.Day, f.ID, f.Map, f.X/16, f.Y/16)
+			}
 		}
 		for _, l := range s.Logs {
 			if !reach(l.Map, float64(l.X*16+8), float64(l.Y*16+24)) {
 				t.Errorf("day %d: a stump on %s at %d,%d", s.Day, l.Map, l.X, l.Y)
+			}
+			if db.Maps[l.Map].Behind(l.X*16+8, l.Y*16+12) {
+				t.Errorf("day %d: a stump on %s is hidden at %d,%d", s.Day, l.Map, l.X, l.Y)
 			}
 		}
 	}

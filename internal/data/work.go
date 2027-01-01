@@ -257,6 +257,9 @@ func (d *DB) work() error {
 	if err := read(d.FS, "assets/cua_nha.json", &d.Sill); err != nil {
 		return err
 	}
+	for _, m := range d.Maps {
+		m.measure(d.Pics)
+	}
 	for _, f := range d.FurnL {
 		d.Furn[f.ID] = f
 		f.W, f.H = d.Pics[f.Pic][2], d.Pics[f.Pic][3]

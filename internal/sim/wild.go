@@ -47,9 +47,9 @@ func (s *State) scatter() {
 		for i := 0; i < n; i++ {
 			q := pick(r, l, 0)
 			thing, ground := q[:len(q)-2], q[len(q)-1]
-			for try := 0; try < 40; try++ {
+			for try := 0; try < 120; try++ {
 				x, y := 1+r.IntN(m.W-2), 2+r.IntN(m.H-3)
-				if m.Ground[y][x] != ground || !m.Reached(x, y) || id == "nong_trai" && s.At(x, y) != nil || !open2(m, x, y) || s.LogAt(id, x, y) != nil || s.near(id, x*16+8, y*16+12, 30) >= 0 {
+				if m.Ground[y][x] != ground || !m.Reached(x, y) || id == "nong_trai" && s.At(x, y) != nil || !open2(m, x, y) || s.LogAt(id, x, y) != nil || s.near(id, x*16+8, y*16+12, 30) >= 0 || m.Behind(x*16+8, y*16+12) {
 					continue
 				}
 				s.Finds = append(s.Finds, Find{id, x*16 + 8, y*16 + 12, thing})

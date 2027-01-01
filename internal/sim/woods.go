@@ -53,9 +53,9 @@ func (s *State) regrow(r *rand.Rand, all bool) {
 // plantLog looks for a tile with free ground all round, away from every path and place.
 func (s *State) plantLog(r *rand.Rand, id string, k uint8) {
 	m := s.db.Maps[id]
-	for try := 0; try < 60; try++ {
+	for try := 0; try < 120; try++ {
 		x, y := 2+r.IntN(m.W-4), 3+r.IntN(m.H-6)
-		if s.LogAt(id, x, y) != nil || !m.Reached(x, y) || !clear(m, x, y) || s.near(id, x*16+8, y*16+12, 24) >= 0 {
+		if s.LogAt(id, x, y) != nil || !m.Reached(x, y) || !clear(m, x, y) || m.Behind(x*16+8, y*16+12) || s.near(id, x*16+8, y*16+12, 24) >= 0 {
 			continue
 		}
 		s.Logs = append(s.Logs, Log{Map: id, X: x, Y: y, K: k})

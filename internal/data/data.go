@@ -199,7 +199,8 @@ type Map struct {
 	Falls   [][4]int              `json:"thac"`
 	Lamps   [][3]int              `json:"den"` // halls under the ground: where it is light, and how far
 
-	walk []bool // eight-pixel cells of the largest piece of ground that hangs together
+	tall [][4]int // x, y, width and height of what one cannot look over
+	walk []bool   // eight-pixel cells of the largest piece of ground that hangs together
 }
 
 // Reached tells whether a tile belongs to the ground one walks on: ledges and islands do not.
@@ -236,6 +237,29 @@ func (m *Map) flood() {
 	m.walk = make([]bool, w*h)
 	for _, i := range best {
 		m.walk[i] = true
+	}
+}
+
+// Behind tells whether something small on the ground, its foot at x, y, would be hidden by a tree or a house that stands before it.
+func (m *Map) Behind(x, y int) bool {
+	return slices.ContainsFunc(m.tall, func(b [4]int) bool { return x+7 > b[0] && x-7 < b[0]+b[2] && y > b[1]+4 && y < b[1]+b[3] })
+}
+
+// measure notes where the pictures lie that are high enough to hide something.
+func (m *Map) measure(pics map[string][4]int) {
+	for _, t := range m.Things {
+		n, _ := t[0].(string)
+		x, _ := t[1].(float64)
+		y, _ := t[2].(float64)
+		var pic [4]int
+		for _, k := range []string{"v/" + n, "v/" + n + ".0", "n/" + strings.TrimPrefix(n, "@"), "n/" + strings.TrimPrefix(n, "@") + ".0"} {
+			if pic = pics[k]; pic[2] > 0 {
+				break
+			}
+		}
+		if pic[3] > 24 && len(t) < 4 {
+			m.tall = append(m.tall, [4]int{int(x), int(y), pic[2], pic[3]})
+		}
 	}
 }
 
