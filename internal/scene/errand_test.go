@@ -161,3 +161,44 @@ func TestWitheredBed(t *testing.T) {
 		t.Errorf("seed: %q", h.text)
 	}
 }
+
+// The news of the night can be read: it stays for eight seconds, and waits while something else is on the screen.
+func TestMorningNews(t *testing.T) {
+	g := load(t)
+	s := sim.New(g.DB, "Vũ", "Heo May", 3)
+	s.Day, s.Min, s.Count["mo_dau"] = 32, 360, 1
+	s.News = []sim.News{{Text: "Đêm qua chuột ăn mất 3 suất cám, cỏ trong kho. Nuôi mèo là hết."}}
+	g.Farm(s)
+	g.Peek("play")
+	g.wake()
+	there := func() bool {
+		for _, m := range g.msg {
+			if m.text == s.News[0].Text {
+				return true
+			}
+		}
+		return false
+	}
+	g.Push(newBag(g, bagOnly))
+	for range 1000 {
+		g.Update(Input{})
+	}
+	if !there() {
+		t.Fatal("gone while he looked into his bag")
+	}
+	for len(g.stack) > 1 {
+		g.Pop()
+	}
+	for range 400 {
+		g.Update(Input{})
+	}
+	if g.Draw(); !there() {
+		t.Error("gone within seven seconds")
+	}
+	for range 200 {
+		g.Update(Input{})
+	}
+	if there() {
+		t.Error("it never leaves")
+	}
+}

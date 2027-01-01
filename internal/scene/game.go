@@ -131,6 +131,8 @@ type note struct {
 	text string
 	icon gfx.Sprite
 	t    int
+	last int  // frames it stays
+	dawn bool // news of the night: it waits until he is up and about
 }
 
 func NewGame(db *data.DB, a *Art, snd Sound, dir string) *Game {
@@ -208,11 +210,21 @@ func (g *Game) Note(s string, icon gfx.Sprite) {
 	if icon.Ok() && max(icon.W, icon.H) > 18 { // the picture of an animal
 		icon = g.A.Small(icon, 18)
 	}
-	g.msg = append(g.msg, note{s, icon, 0})
-	if len(g.msg) > 5 {
+	g.msg = append(g.msg, note{text: s, icon: icon, last: 170 + 2*max(0, len([]rune(s))-24)}) // a long one takes longer to read
+	if len(g.msg) > 8 {
 		g.msg = g.msg[1:]
 	}
 }
+
+// News is a note for the morning: eight seconds, counted only when nothing else is on the screen.
+func (g *Game) News(s string, icon gfx.Sprite) {
+	g.Note(s, icon)
+	m := &g.msg[len(g.msg)-1]
+	m.last, m.dawn = 480, true
+}
+
+// waits tells whether a note of the morning is held back: he is still talking, or looks into his bag.
+func (g *Game) waits(m *note) bool { return m.dawn && (len(g.stack) > 1 || g.Busy()) }
 
 // Update advances one sixtieth of a second.
 func (g *Game) Update(in Input) {
@@ -261,7 +273,10 @@ func (g *Game) Update(in Input) {
 		g.feel.pass()
 	}
 	for i := 0; i < len(g.msg); i++ {
-		if g.msg[i].t++; g.msg[i].t > 170 {
+		if g.waits(&g.msg[i]) {
+			continue
+		}
+		if g.msg[i].t++; g.msg[i].t > g.msg[i].last {
 			g.msg = append(g.msg[:i], g.msg[i+1:]...)
 			i--
 		}
@@ -362,6 +377,9 @@ func (g *Game) Draw() {
 	}
 	y := 66
 	for _, m := range g.msg {
+		if g.waits(&m) {
+			continue
+		}
 		w := g.A.F.Width(m.text) + 16
 		if m.icon.Ok() {
 			w += 18
@@ -369,8 +387,8 @@ func (g *Game) Draw() {
 		x := 634 - w
 		if m.t < 12 {
 			x += (12 - m.t) * 12
-		} else if m.t > 156 {
-			x += (m.t - 156) * 14
+		} else if m.t > m.last-14 {
+			x += (m.t - m.last + 14) * 14
 		}
 		g.P.Green(x, y, w, 20)
 		if m.icon.Ok() {

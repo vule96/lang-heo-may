@@ -301,7 +301,7 @@ Anh chốt 30 và 31/12/2026, xong 1/1/2027:
 - [x] **Cám và cỏ khô trong sổ (phím J, trang Vật nuôi):** kho còn mấy, máng còn mấy, đủ mấy ngày. Tính như không con nào được thả ra đồng, ngựa ăn chung cỏ với gia súc, con gửi ở trại ông Nghé thì không tính. Dưới 3 ngày thì chữ đỏ (`State.Lasts`).
 - [x] **Tên ba xóm trên bản đồ,** chữ vàng cho khác tên nhà, bấm là chạy tới: Xóm Trên tới ngã ba, Xóm Nghề tới bảng tin, Làng Giữa tới ngã tư.
 - [x] **Bảng tin chỉ nhờ thứ kiếm kịp** (`internal/sim/reach.go`): đang có (túi, rương, tủ lạnh), mua nổi, hái hay câu được mùa này, vật nuôi, tổ ong, chum cho kịp, cây ngoài ruộng chín kịp, mỏ đã xuống gần tới tầng ấy, món nấu thì biết nấu, đủ bếp và đủ đường kiếm đồ. Giấy hết đường làm thì sáng ra tự gỡ; việc đã nhận để nguyên.
-- [x] **Sửa kèm:** cuốc hay gieo lên cây héo thì game nhắc lấy liềm (anh hỏi 1/1/2027); ông Nghé nhờ cỏ khô thì lấy từ kho rơm, trước đó không cách nào đưa được; bốn việc nhờ sai mùa; bà Hòa xin "giấy cũ" mà món cần là giày cũ.
+- [x] **Sửa kèm:** cuốc hay gieo lên cây héo thì game nhắc lấy liềm (anh hỏi 1/1/2027); ông Nghé nhờ cỏ khô thì lấy từ kho rơm, trước đó không cách nào đưa được; bốn việc nhờ sai mùa; tin buổi sáng trôi quá nhanh (anh báo 1/1/2027), giờ ở lại 8 giây và đợi tay rảnh (`Game.News`); bà Hòa xin "giấy cũ" mà món cần là giày cũ.
 
 ## Bản 2.0: chương hai, năm 4 đến 6
 

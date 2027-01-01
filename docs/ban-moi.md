@@ -15,6 +15,7 @@ Bản 1.4.3: sổ ghi cám với cỏ khô còn bao nhiêu, bản đồ có tên
 - Bảng tin chỉ nhờ thứ kiếm kịp trong hạn. Mới tới làng thì không ai nhờ năm quả mận hay ba cái bắp cải nữa. Việc đã nhận thì vẫn còn.
 - Cuốc hay gieo lên cây héo thì game nhắc lấy liềm cắt đi. Cắt xong là gieo lại được ngay.
 - Ông Nghé nhờ cỏ khô thì lấy thẳng từ kho rơm của mình; trước đây không cách nào đưa cho ông được.
+- Tin của đêm qua (chuột vào kho, con vật ốm, trứng nở) hiện lúc ngủ dậy giờ ở lại 8 giây, và đợi mình nói chuyện xong mới tính giờ. Chuột vào kho thì nói rõ mất bao nhiêu suất.
 - Vài việc nhờ sai mùa, sai món.
 
 Những thứ mới của bản 1.4.1 và 1.4.2: xem ở trang Releases.

@@ -681,11 +681,11 @@ func (g *Game) wake() {
 	g.herald(s.Day, "Hôm nay")
 	for _, e := range g.events(s.Day) {
 		if f := s.Feast(); f == nil || feastName(f) != e.Name {
-			g.Note("Hôm nay: "+e.Name, g.A.S(e.Icon))
+			g.News("Hôm nay: "+e.Name, g.A.S(e.Icon))
 		}
 	}
 	if w := s.Wife; w != nil && w.Help != "" {
-		g.Note(g.DB.People[w.ID].Name+map[string]string{"tuoi": " đã tưới giúp mấy luống gần nhà.", "cho_an": " đã cho vật nuôi ăn rồi."}[w.Help], g.A.S("u/tim"))
+		g.News(g.DB.People[w.ID].Name+map[string]string{"tuoi": " đã tưới giúp mấy luống gần nhà.", "cho_an": " đã cho vật nuôi ăn rồi."}[w.Help], g.A.S("u/tim"))
 	}
 	g.stories(s.News, people)
 }
@@ -695,7 +695,7 @@ func (g *Game) stories(l []sim.News, then func()) {
 	for i, n := range l {
 		b := g.S.Beast(n.Who)
 		if !n.Big {
-			g.Note(n.Text, gfx.Sprite{})
+			g.News(n.Text, gfx.Sprite{})
 			continue
 		}
 		rest := func() { g.stories(l[i+1:], then) }

@@ -750,8 +750,9 @@ func (s *State) pets(r *rand.Rand) {
 	c := s.Best("meo", "")
 	if s.Pet("meo") == nil {
 		if n := min(3, s.Grain/6+s.Fodder/6); n > 0 && r.IntN(100) < 15 {
+			had := s.Grain + s.Fodder
 			s.Grain, s.Fodder = max(0, s.Grain-n), max(0, s.Fodder-n)
-			s.tell(false, 0, "Chuột vào kho, mất mấy suất cám cỏ.")
+			s.tell(false, 0, "Đêm qua chuột ăn mất %d suất cám, cỏ trong kho. Nuôi mèo là hết.", had-s.Grain-s.Fodder)
 		}
 		return
 	}
