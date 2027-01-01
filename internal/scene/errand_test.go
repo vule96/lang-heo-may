@@ -2,6 +2,7 @@ package scene
 
 import (
 	"heomay/internal/sim"
+	"slices"
 	"testing"
 )
 
@@ -200,5 +201,31 @@ func TestMorningNews(t *testing.T) {
 	}
 	if there() {
 		t.Error("it never leaves")
+	}
+}
+
+// Three answers to a present that can be told apart, and the book keeps what was liked and what was not. Every page has room for all of it.
+func TestPresentsAreTold(t *testing.T) {
+	g := load(t)
+	for _, p := range g.DB.Folk {
+		for _, c := range []struct{ id, net, key string }{{p.Likes[0], "vui", "thich:"}, {p.Hates[0], "gian", "ghet:"}, {"com_nam", "", ""}} {
+			if c.key == "" && (slices.Contains(p.Likes, c.id) || slices.Contains(p.Hates, c.id)) {
+				continue
+			}
+			s := sim.New(g.DB, "Vũ", "Heo May", 3)
+			s.Day, s.Min, s.Count["mo_dau"] = 12, 600, 1
+			s.Rel(p.ID).Met = true
+			s.Bag[0] = sim.Stack{ID: c.id, N: 1}
+			g.Farm(s)
+			g.Peek("play")
+			a := g.W.ByID[p.ID]
+			if a == nil || s.Birthday(p) {
+				continue
+			}
+			g.gift(a, 0)
+			if a.Net != c.net || c.key != "" && s.Count[c.key+p.ID+":"+c.id] != 1 {
+				t.Errorf("%s gets %s: face %q, noted %d", p.ID, c.id, a.Net, s.Count[c.key+p.ID+":"+c.id])
+			}
+		}
 	}
 }

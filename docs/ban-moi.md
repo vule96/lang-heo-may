@@ -9,6 +9,7 @@ Bản 1.4.3: sổ ghi cám với cỏ khô còn bao nhiêu, bản đồ có tên
 
 - Sổ (phím J), trang Vật nuôi: kho và máng còn bao nhiêu cám, cỏ khô, đủ nuôi mấy ngày. Sắp hết thì chữ đỏ.
 - Bản đồ có thêm Xóm Trên, Xóm Nghề, Làng Giữa. Bấm vào tên là chạy tới.
+- Tặng quà thì nhìn là biết: thích thật mới cười tươi và hiện trái tim, món thường thì chỉ cảm ơn. Lỡ tặng món họ ghét thì sổ ghi lại ở dòng Ghét, lần sau khỏi nhầm.
 
 **Sửa**
 

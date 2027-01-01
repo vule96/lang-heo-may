@@ -407,6 +407,15 @@ func (f *folk) Draw(g *Game) {
 		likes = append(likes, "…")
 	}
 	row("Thích", strings.Join(likes, ", "))
+	var hates []string
+	for _, id := range q.Hates {
+		if g.S.Count["ghet:"+q.ID+":"+id] > 0 {
+			hates = append(hates, data.Lower(g.DB.Items[id].Name))
+		}
+	}
+	if len(hates) > 0 {
+		row("Ghét", strings.Join(hates, ", "))
+	}
 	if o := g.S.Spouse(q.ID); o != "" {
 		row("Cưới", g.DB.People[o].Name)
 	} else if g.S.Mine(q.ID) {

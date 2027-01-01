@@ -334,10 +334,13 @@ func (g *Game) gift(a *world.Actor, slot int) {
 			g.S.Count["thich:"+p.ID+":"+id] = 1
 		}
 	}
-	a.Bubble, a.BubT = map[string]string{"thich": "tim", "sinh_nhat": "tim", "ghet": "gian", "qua": "y"}[res], 120
+	if slices.Contains(p.Hates, id) { // the book warns of it from now on
+		g.S.Count["ghet:"+p.ID+":"+id] = 1
+	}
+	a.Bubble, a.BubT = map[string]string{"thich": "tim", "sinh_nhat": "tim", "ghet": "gian", "qua": "cham"}[res], 120
 	g.Snd.Play(map[string]string{"thich": "thich", "sinh_nhat": "thich", "ghet": "sai", "qua": "dong_y"}[res])
-	g.Feel(map[string]string{"thich": "vui", "sinh_nhat": "vui", "ghet": "buon", "qua": "vui"}[res], 110)
-	feels(a, map[string]string{"thich": "vui", "sinh_nhat": "vui", "ghet": "gian", "qua": "vui"}[res], map[string]int{"ghet": 1800}[res]+300)
+	g.Feel(map[string]string{"thich": "vui", "sinh_nhat": "vui", "ghet": "buon"}[res], 110)
+	feels(a, map[string]string{"thich": "vui", "sinh_nhat": "vui", "ghet": "gian"}[res], map[string]int{"ghet": 1800}[res]+300)
 	say, now := data.Line{}, g.tags()
 	now["vo"] = g.S.AtHome() && g.S.Wife.ID == p.ID
 	for _, l := range p.Lines { // the most particular answer that fits
@@ -347,6 +350,9 @@ func (g *Game) gift(a *world.Actor, slot int) {
 	}
 	if say.Text == "" {
 		say = data.Line{Text: g.pickText("*" + res + "_" + ageOf(p)), Mood: map[string]string{"thich": "cuoi", "sinh_nhat": "cuoi", "ghet": "buon"}[res]}
+	}
+	if res == "qua" && !now["vo"] { // polite: only what they really like makes them beam. A wife is glad of anything
+		say.Mood = ""
 	}
 	g.Say(p, say.Mood, say.Text, end)
 }

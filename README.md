@@ -70,7 +70,7 @@ Mẹo nhỏ:
 - Dụng cụ đã nâng bậc thì giữ nút lâu để làm cả vùng rộng.
 - Đồng hồ dừng khi ở trong nhà, cứ thong thả nấu ăn, xem sổ.
 - Mệt thì ăn, ngâm suối nóng trên núi, hoặc ngủ sớm. Mặt xanh là sắp ngất, mà ngất thì mất một phần mười số tiền đang có.
-- Trò chuyện mỗi ngày và tặng món người ta thích thì tim tăng. Tặng trúng món nào thì sổ (phím J) ghi lại món đó.
+- Trò chuyện mỗi ngày và tặng món người ta thích thì tim tăng. Tặng trúng món nào thì sổ (phím J) ghi lại món đó, lỡ tặng món họ ghét cũng ghi.
 - Bấm M xem lịch để biết sinh nhật và lễ hội sắp tới.
 
 ### Phím
