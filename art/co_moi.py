@@ -69,13 +69,27 @@ b=dict(sex="nu",mui="cham")
 def hoa(v):
     for a in np.arange(5)*1.2566: v.F(ell(86+5.6*math.cos(a),60+5.6*math.sin(a),3.8,3.8),"#ffffff","#c86a8a",1)
     v.F(ell(86,60,2.6,2.6),"#ffd24d",None)
+guong.MAT.update(
+ diu=(12.6,6.4,6.2,-1.8,5.0,1.7,1,0,1),     # soft, outer corner down
+ mo=(12.6,7.4,6.6,-1.0,5.3,1.6,1,0,1),      # wide and far away
+ tinh=(12.6,5.2,4.6,0.2,4.3,1.8,1,0,1),     # level, calm
+ rut=(12.0,7.0,6.6,-1.4,5.2,1.6,1,0,1))     # shy
+guong.NET.update(
+ n_diu=dict(tilt=-1.6,lift=1.0,look=(-0.3,0.5),rot=-5),
+ n_ran=dict(eye="cuoi",lift=2.2,tilt=-0.4,rot=4),
+ n_tinh=dict(tilt=0.2,lift=0.2,look=(0.9,0)),
+ n_mo=dict(tilt=-1.4,lift=2.0,look=(0.7,-1.3),rot=6),
+ n_nghich=dict(nhay=True,lift=1.8,tilt=0.6,rot=-8),
+ n_rut=dict(tilt=-3.0,lift=1.4,look=(-1.0,0.7),rot=-7,dau=["ma_do"]))
 V=[
-("A","tóc đen gợn sóng, mắt dài",dict(b,ao="ao_dai",c="#b83250",c2="#ffd870",toc="song",hair="den",iris="nau",skin="nhot",dau="trai_xoan",dang="om",mat="phuong_dai",may="la_lieu",net="hien",mieng="moi",vet=["ruoi_mat"],mui="nho",khuyen=True)),
-("B","da ngăm, tóc xoăn, cười tươi",dict(b,ao="co_tron",c="#ffb23c",c2="#fff4d8",toc="xu_vai",hair="nau",iris="nau",skin="ngam",dau="go_ma",dang="thuong",mat="cuoi_ti",may="net_dam",net="khoe",mieng="toe",mui="thuong")),
-("C","tóc tém, mắt xám, điềm tĩnh",dict(b,ao="so_mi",c="#5a8ab0",c2="#fff0d0",toc="ti_em",hair="den",iris="xam",skin="sang",dau="trai_xoan",dang="om",mat="khoi",may="la_lieu",net="hien",mieng="moi",mui="cham",khuyen="to")),
-("D","búi lệch cài hoa, mắt mơ màng",dict(b,ao="yem",c="#3f8f86",c2="#ffe6c8",toc="bui_lech",mai="giua",hair="hat",iris="luc",skin="sang",dau="xoan",dang="om",mat="mo_mang",may="cong",net="hien",mieng="moi",mui="nho",them=[hoa])),
-("E","tóc hung cột cao, nháy mắt",dict(b,ao="soc",c="#ffffff",c2="#2f7a5a",toc="cao",mai="lech",hair="hung",iris="luc",skin="thuong",dau="go_ma",dang="cao",mat="to_xech",may="net_dam",net="nhay",mieng="toe",vet=["tan_nhang"],mui="thuong")),
-("F","tóc ngang vai, mắt xếch, sắc sảo",dict(b,ao="the",c="#4a3a6a",c2="#ffd870",toc="bob",mai="lech",hair="hat",iris="hophach",skin="nhot",dau="tim",dang="om",mat="sac",may="xech_nhe",net="cuoi_nua",mieng="nhech",mui="nho",khuyen="to")),
+("A","dịu dàng",dict(b,ao="ao_dai",c="#f2a0b0",c2="#fff0d0",toc="song",hair="den",iris="nau",skin="sang",dau="xoan",dang="om",mat="diu",may="manh",net="n_diu",mieng="mim_cuoi",vet=["ruoi_mat"])),
+("B","rạng rỡ",dict(b,ao="co_tron",c="#ffb23c",c2="#fff4d8",toc="xu_vai",hair="nau",iris="nau",skin="ngam",dau="go_ma",dang="thuong",mat="cuoi_ti",may="thuong",net="n_ran",mieng="ha",mui="thuong")),
+("C","điềm tĩnh, ít nói",dict(b,ao="so_mi",c="#5a8ab0",c2="#fff0d0",toc="ti_em",hair="den",iris="xam",skin="nhot",dau="xoan",dang="om",mat="tinh",may="manh",net="n_tinh",mieng="mim",mui="nho",hong=False,khuyen=True)),
+("D","mơ mộng",dict(b,ao="yem",c="#3f8f86",c2="#ffe6c8",toc="bui_lech",mai="giua",hair="hat",iris="luc",skin="sang",dau="tim",dang="om",mat="mo",may="manh",net="n_mo",mieng="mim_cuoi",mui="cham",them=[hoa])),
+("E","tinh nghịch",dict(b,ao="ca_ro",c="#bfe4a8",c2="#3f8f5a",toc="cao",mai="lech",hair="hung",iris="luc",skin="thuong",dau="tim",dang="om",mat="to",may="manh",net="n_nghich",mieng="luoi",vet=["tan_nhang"],mui="cham")),
+("F","sắc sảo",dict(b,ao="the",c="#4a3a6a",c2="#ffd870",toc="bob",mai="lech",hair="den",iris="hophach",skin="nhot",dau="nhon",dang="om",mat="sac",may="xech_nhe",net="cuoi_nua",mieng="nhech",mui="nho",khuyen="to")),
+("G","rụt rè, hay đỏ mặt",dict(b,ao="ba_ba",c="#cdb8ec",c2="#8a5ab8",toc="tet2",mai="giua",hair="nau",iris="tim",skin="sang",dau="go_ma",dang="om",mat="rut",may="manh",net="n_rut",mieng="mim",mui="cham")),
+("H","ấm áp, chững chạc",dict(b,ao="ba_ba",c="#b86a4a",c2="#ffe0a0",toc="vai",mai="re",hair="den",iris="nau",skin="thuong",dau="ma_bau",dang="thuong",mat="tinh",may="thuong",net="diu",mieng="vui",mui="thuong")),
 ]
 pv={p["id"]:spec(p) for p in json.load(open("../data/dan_lang.json"))}
 ol=["man","suong","nhien","thu_","yen","cham","nep"]
@@ -83,11 +97,11 @@ L=json.load(open("../data/dan_lang.json")); ten={p["id"]:p["ten"] for p in L}
 F_='/usr/share/fonts/truetype/dejavu/DejaVuSans'
 fb=ImageFont.truetype(F_+'-Bold.ttf',26); g=ImageFont.truetype(F_+'.ttf',18); gb=ImageFont.truetype(F_+'-Bold.ttf',18)
 im=lambda p,z: (lambda q:q.resize((q.width*z,q.height*z),0))(Image.fromarray(np.asarray(lam_tron(bust(p)))).convert("RGBA"))
-W_=1218; o=Image.new("RGB",(W_,2*440+270),"#e8dcc0"); d=ImageDraw.Draw(o)
+W_=1390; o=Image.new("RGB",(W_,2*440+270),"#e8dcc0"); d=ImageDraw.Draw(o)
 for k,(n,t,p) in enumerate(V):
-    q=im(p,2); x,y=35+k%3*400,k//3*440; o.paste(q,(x,y),q)
+    q=im(p,2); x,y=8+k%4*346,k//4*440; o.paste(q,(x,y),q)
     d.text((x+168,y+374),n,"#3c2838",fb,anchor="ma"); d.text((x+168,y+406),t,"#7a5a48",g,anchor="ma")
 d.rectangle((0,884,W_,1150),fill="#d8c8a4"); d.text((W_//2,892),"Đang có trong làng, để so","#3c2838",gb,anchor="ma")
 for k,i in enumerate(ol):
-    q=im(pv[i],1); x=3+k*174; o.paste(q,(x,924),q); d.text((x+84,1114),ten[i],"#3c2838",gb,anchor="ma")
+    q=im(pv[i],1); x=89+k*174; o.paste(q,(x,924),q); d.text((x+84,1114),ten[i],"#3c2838",gb,anchor="ma")
 o.save("../docs/phac-co-moi.png")
