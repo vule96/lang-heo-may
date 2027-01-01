@@ -14,6 +14,7 @@ type gig struct {
 	Season, From, To int // dates
 	Boss             string
 	Poster, Offer    string
+	Late             string // to whoever comes after four
 	Rule             string
 	Good, Bad        []string // pictures of what falls
 	Prize            string   // something on top for a good hand
@@ -23,13 +24,13 @@ type gig struct {
 
 var gigs = []gig{
 	{0, 8, 22, "ba_bup", "Đồi chè cần người hái búp, ngày 8 tới 22 mùa xuân. Gặp bà Búp ban ngày.",
-		"Chè ra búp rồi mà lưng {toi} thì già. {Ban} đeo gùi hái giùm một buổi nhé?", "Hứng búp non, tránh cành khô.", []string{"i/bup_che", "i/bup_che", "i/hoa_che"}, []string{"v/canh"}, "tra_kho", "búp", []string{"ba_bup", "suong", "ong_tu"}},
+		"Chè ra búp rồi mà lưng {toi} thì già. {Ban} đeo gùi hái giùm một buổi nhé?", "Nắng xiên rồi, hái nữa búp nó héo. Mai {ban} tới trước bốn giờ chiều nghe.", "Hứng búp non, tránh cành khô.", []string{"i/bup_che", "i/bup_che", "i/hoa_che"}, []string{"v/canh"}, "tra_kho", "búp", []string{"ba_bup", "suong", "ong_tu"}},
 	{1, 8, 22, "chu_luoi", "Bến thuyền cần người kéo lưới, ngày 8 tới 22 mùa hạ. Gặp chú Lưới ban ngày.",
-		"Cá vào lưới nặng quá, thiếu tay kéo! {Ban} phụ {toi} một buổi nghen?", "Đỡ lấy cá nhảy ra khỏi lưới, tránh rong với giấy vụn.", []string{"i/ca_nuc", "i/ca_nuc", "i/ca_thu", "i/tom"}, []string{"i/rong_reu", "i/giay_cu"}, "ca_thu", "con cá", []string{"chu_luoi", "long", "cua"}},
+		"Cá vào lưới nặng quá, thiếu tay kéo! {Ban} phụ {toi} một buổi nghen?", "Trễ rồi, lưới kéo lên hết trơn! Mai tới trước bốn giờ chiều nghen.", "Đỡ lấy cá nhảy ra khỏi lưới, tránh rong với giấy vụn.", []string{"i/ca_nuc", "i/ca_nuc", "i/ca_thu", "i/tom"}, []string{"i/rong_reu", "i/giay_cu"}, "ca_thu", "con cá", []string{"chu_luoi", "long", "cua"}},
 	{2, 8, 22, "bac_nho", "Vườn quả cần người hái nho, ngày 8 tới 22 mùa thu. Gặp bác Nho ban ngày.",
-		"Nho chín rộ, để thêm hai hôm là chim ăn hết. {Ban} hái giùm {toi} một buổi, công xá đàng hoàng.", "Hứng chùm nho, tránh đá với cành rụng.", []string{"i/nho"}, []string{"v/danho", "v/canh"}, "ruou_nho", "chùm nho", []string{"bac_nho", "co_sim", "co_que"}},
+		"Nho chín rộ, để thêm hai hôm là chim ăn hết. {Ban} hái giùm {toi} một buổi, công xá đàng hoàng.", "Hôm nay nghỉ tay rồi. Mai {ban} tới trước bốn giờ chiều, còn cả giàn đang đợi.", "Hứng chùm nho, tránh đá với cành rụng.", []string{"i/nho"}, []string{"v/danho", "v/canh"}, "ruou_nho", "chùm nho", []string{"bac_nho", "co_sim", "co_que"}},
 	{3, 5, 24, "ong_thuan", "Đình làng cần người xúc tuyết trên mái, ngày 5 tới 24 mùa đông. Gặp ông Thuận ban ngày.",
-		"Tuyết đọng trên mái đình dày cả gang tay, sập mái mất. {Ban} hứng giùm xuống xe đẩy được không?", "Hứng từng tảng tuyết, tránh thanh băng nhọn.", []string{"tuyet"}, []string{"bang"}, "khoai_nuong", "tảng tuyết", []string{"ong_thuan", "nhep", "thien"}},
+		"Tuyết đọng trên mái đình dày cả gang tay, sập mái mất. {Ban} hứng giùm xuống xe đẩy được không?", "Chiều tối trơn lắm, {toi} không dám để ai leo. Mai {ban} tới trước bốn giờ chiều nhé.", "Hứng từng tảng tuyết, tránh thanh băng nhọn.", []string{"tuyet"}, []string{"bang"}, "khoai_nuong", "tảng tuyết", []string{"ong_thuan", "nhep", "thien"}},
 }
 
 // season is the gig that is on now, nil for none.
@@ -45,8 +46,16 @@ func (g *Game) season() *gig {
 // hiring: the boss of the season asks first; ok = he has asked. chat goes on with the ordinary talk.
 func (g *Game) hiring(p *data.Person, chat, end func()) bool {
 	j, s := g.season(), g.S
-	if j == nil || j.Boss != p.ID || s.Count["lam_thue"] == s.Day+1 || s.Clock() < 8*60 || s.Clock() > 16*60 || s.Storm() || !s.Rel(p.ID).Met {
+	if j == nil || j.Boss != p.ID || s.Count["lam_thue"] == s.Day+1 || s.Clock() < 8*60 || s.Storm() || !s.Rel(p.ID).Met {
 		return false
+	}
+	if s.Clock() > 16*60 {
+		if s.Date() == j.To || s.Count["tre_thue"] == s.Day+1 { // no tomorrow to speak of, or said already
+			return false
+		}
+		s.Count["tre_thue"] = s.Day + 1
+		g.Say(p, "", j.Late, chat)
+		return true
 	}
 	g.Ask(p, "", j.Offer, []string{"Làm luôn", "Nói chuyện khác"}, func(i int) {
 		if i != 0 {

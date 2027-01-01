@@ -311,6 +311,37 @@ Xong 1/1/2027:
 - [x] **Thùng gửi bán** chỉ hiện 5 món dù khung còn chỗ, lăn chuột không được (anh báo 1/1/2027). Giờ khung cao lên theo số món, hiện tới 9 món; hơn nữa thì cuộn bằng phím hay con lăn (`binRows` trong `scene/bag.go`).
 - [x] **Đồ nhặt, gốc cây, tảng đá ngoài đồng** không còn nằm khuất sau tán cây hay mái nhà (anh báo 1/1/2027: tìm lá vối không ra). Trước đó bị che 45% số món, trong rừng 72% (`Map.Behind` trong `internal/data/data.go`). Gốc cây, tảng đá đã khuất sẵn trong file lưu cũ thì vẫn ở đó tới khi dọn.
 
+## Bản 1.4.5: hai chỗ sửa nhỏ, làng cùng góp công
+
+Anh chốt ba ý ngày 2/1/2027, tách khỏi 1.5.
+
+- [x] **Tới trễ việc theo mùa:** sau 16:00, bà Búp, chú Lưới, bác Nho, ông Thuận bảo mai tới trước bốn giờ chiều, mỗi ngày một lần; ngày cuối của đợt thì không hẹn (`Late` trong `scene/gig.go`, `TestLateForWork`).
+- [x] **Bảng ao cá** ghi rõ là câu ngay ở ao hay ngoài sông rồi thả vào.
+- [ ] **Làng cùng góp công** (chờ anh duyệt, chưa viết code).
+
+### Làng cùng góp công
+
+Anh hỏi 1/1/2027: sao chỉ mình mình góp cho cây cầu. Áp dụng cho cả bốn công trình: cầu, đình, bến, bãi chợ.
+
+- **Bắt đầu khi mình góp lần đầu.** Sáng hôm sau ông Thuận dán danh sách lên bảng tin, từ đó mỗi sáng Chủ nhật có ba tới năm nhà góp thêm.
+- **Ai góp nấy, theo nghề và theo lòng.** Người làm mộc góp gỗ, người đập đá góp đá, tiệm góp xu. Ai từ 3 tim với mình thì góp nhiều gấp đôi. Ông Hào góp lời khuyên.
+- **Cả làng lo nhiều nhất 30%,** chia đều cho gỗ, đá, xu, trong chừng hai tháng. Phần còn lại vẫn là của mình, làng không tự làm xong thay.
+
+| Công trình | Tổng | Làng lo nhiều nhất |
+|---|---|---|
+| Cầu sang Bãi Dâu | 200 gỗ, 150 đá, 20.000 xu | 60 gỗ, 45 đá, 6.000 xu |
+| Sửa đình làng | 300 gỗ, 300 đá, 50.000 xu | 90 gỗ, 90 đá, 15.000 xu |
+| Bến tàu lớn | 400 gỗ, 200 đá, 80.000 xu | 120 gỗ, 60 đá, 24.000 xu |
+| Bãi chợ mới | 250 gỗ, 150 đá, 30.000 xu | 75 gỗ, 45 đá, 9.000 xu |
+
+**Thấy ở đâu:** bảng tin ghi tuần này nhà nào góp gì; bảng góp của thêm một dòng "làng đã góp"; người góp nhắc lại khi mình ghé nói chuyện; lúc khánh thành, ông Thuận đọc tên.
+
+**Sáu câu.** *Có thật không:* làng quê sửa đình, bắc cầu thì nhà nào cũng góp một tay. *Ai đem tới, vì sao lúc này:* ông Thuận, vì thấy có người bỏ của ra trước. *Dấu hiệu trước:* bảng tin lâu nay vẫn ghi công trình còn thiếu gì. *Bỏ qua được không:* được, mình không góp thì chuyện chưa bắt đầu. *Làng khác đi chỗ nào:* tên người góp còn được nhắc sau khi xong. *Dùng lại gì:* bảng tin, bảng góp của, lời thoại; không thêm bảng hay nút mới.
+
+**Tự quyết:** mức 30%, mốc 3 tim, và việc chờ mình góp trước. Lý do: để mở vùng mới vẫn là công của mình, mà không phải lo một mình. Công trình đang góp dở trong file lưu cũ thì Chủ nhật gần nhất làng vào góp luôn. Khác với công trình của 2.0, nơi làng tự làm tiếp dù mình không góp.
+
+**Cách thử:** mình góp nhiều hơn thì làng không góp quá phần còn thiếu; file lưu cũ mở được; máy chơi ba năm bốn hạt giống, tiền gửi bán vẫn trong khoảng 502 đến 732 nghìn xu, ngày xong công trình không sớm quá một mùa so với trước.
+
 ## Bản 1.5: ba cô gái nữa (anh chọn người và mặt ngày 2/1/2027)
 
 **Viết ngày 2/1/2027. Chưa viết code, chờ anh bảo bắt đầu.** Anh thấy ít cô để tán, mới chấm mỗi Thư; dặn phải có ít nhất một cô thật xinh, nhân vật mới cũng được. Làm trước 2.0, vì 2.0 tới năm 4 mới thấy. Mặt phác ở `docs/phac-co-moi.png`, vẽ bằng `art/co_moi.py`. **Anh chọn: Nguyệt mặt A (dịu dàng), Quỳnh mặt E (tinh nghịch), cô thứ ba là Nếp, giữ mặt đang có.** Hai loạt mặt trước anh chê: loạt đầu hao hao nhau, loạt hai cô nào ánh mắt cũng sắc sảo. Vẽ thêm người thì mỗi người một sắc thái, thấy được từ ánh mắt.

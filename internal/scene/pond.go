@@ -149,7 +149,7 @@ func (q *pond) Draw(g *Game) {
 	}
 	text := strings.Join(words, ", ")
 	if text == "" {
-		text = "Ao chỉ có bèo. Câu được cá nước ngọt thì thả vào đây, cho ăn đều là cá đẻ."
+		text = "Chưa thả con nào. Câu ngay ở ao này hay ngoài sông, rồi thả vào đây. Cho ăn đều là cá đẻ."
 	}
 	for i, l := range g.A.F.Wrap(text, 290) {
 		if i < 2 {
