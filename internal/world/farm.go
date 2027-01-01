@@ -69,7 +69,7 @@ var keepsakes = []struct {
 	Stall
 }{
 	{"da_troi", Stall{Thing{"da_troi", 674, 560, false}, Box{677, 582, 42, 16}}},
-	{"bu_nhin", Stall{Thing{"bu_nhin", 676, 420, false}, Box{684, 458, 14, 6}}},
+	{"bu_nhin", Stall{Thing{"bu_nhin_lon", 669, 420, false}, Box{684, 458, 14, 6}}},
 	{"cho_canh", Stall{Thing{"a/cho.muc.xuong4", 44, 232, false}, Box{46, 246, 18, 6}}},
 }
 

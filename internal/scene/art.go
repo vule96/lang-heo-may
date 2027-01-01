@@ -81,6 +81,9 @@ func LoadArt(f fs.FS) (*Art, error) {
 	for n, r := range at {
 		a.sp[n] = gfx.Sprite{Img: sheet, X: r[0], Y: r[1], W: r[2], H: r[3]}
 	}
+	for _, end := range []string{"", ".3"} { // the player's own is as tall as he is: the small ones stand in far fields
+		a.sp["v/bu_nhin_lon"+end] = a.Twice(a.sp["v/bu_nhin"+end])
+	}
 	for i, n := range [2]string{"dat", "datuot"} {
 		for v := range 3 {
 			for m := range 16 {

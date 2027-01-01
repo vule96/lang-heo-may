@@ -19,6 +19,7 @@ Bản 1.4.3: sổ ghi cám với cỏ khô còn bao nhiêu, bản đồ có tên
 - Tin của đêm qua (chuột vào kho, con vật ốm, trứng nở) hiện lúc ngủ dậy giờ ở lại 8 giây, và đợi mình nói chuyện xong mới tính giờ. Chuột vào kho thì nói rõ mất bao nhiêu suất.
 - Vuốt con vật lúc nó đang ra đồng hay về chuồng thì nó quên đường, lần sau rung chuông lại băng qua ao, ra tận bãi cỏ rồi mới quay về. Giờ nó đứng lại cho vuốt rồi đi tiếp, và ở đâu cũng tự tìm đường về, không lội ao.
 - Tổ ong có mật thì lúc nào cũng hiện hũ mật phía trên, kể cả trời mưa, buổi tối, mùa đông. Trước đây chỉ hiện ban ngày trời khô nên dễ bỏ sót.
+- Con bù nhìn dựng sau đàn chim giờ cao bằng người, hiện ngay lúc dựng. Nó đứng ở mép phải ruộng, cạnh lối xuống bãi cỏ.
 - Vài việc nhờ sai mùa, sai món.
 
 Những thứ mới của bản 1.4.1 và 1.4.2: xem ở trang Releases.

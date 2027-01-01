@@ -425,9 +425,11 @@ phut 90
 cho 20
 dat te 26 23 trai
 dat nep 27.6 23.4 trai
+vat bu_nhin_lon 24.8 22.4
 sang
 noi nep cuoi Em cho nó mượn cái tạp dề! Cái này em làm đổ canh, giặt không ra.
 noi te vui Mặt nó giống chú Nồi lúc khóc vì hành. Chim nào dám lại gần.
+ke Xong, mình vác nó ra cắm ở mép ruộng phía đông, cạnh lối đi xuống bãi cỏ.
 tim nep 30
 tim te 30
 so chim_sa.bu_nhin Đàn chim sà xuống ruộng. Dựng con bù nhìn, mặc tạp dề của Nếp.
