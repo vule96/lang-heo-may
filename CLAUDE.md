@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.2.0** (29/12/2026). `main` là bản **1.4.3**: năm có tính nết, hương ước, bia đá cổ, thoại. Tag `v1.4.0` chờ anh đẩy lên; 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.3** (1/1/2027, đủ hai file). `main` có thêm mấy chỗ sửa chờ bản sau, ghi ở `docs/ke-hoach.md`, mục "Bản ngay sau 1.4.3". 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 

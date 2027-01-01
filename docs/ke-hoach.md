@@ -304,6 +304,12 @@ Anh chốt 30 và 31/12/2026, xong 1/1/2027:
 - [x] **Quà thường khác quà thích** (anh duyệt 1/1/2027): món thường thì mặt bình thường, dấu ba chấm; chỉ món thích mới cười và hiện tim. Món ghét đã lỡ tặng ghi vào sổ (`ghet:người:món` trong `State.Count`, bằng 1). Vợ thì nhận gì cũng vui như cũ.
 - [x] **Sửa kèm:** cuốc hay gieo lên cây héo thì game nhắc lấy liềm (anh hỏi 1/1/2027); ông Nghé nhờ cỏ khô thì lấy từ kho rơm, trước đó không cách nào đưa được; bốn việc nhờ sai mùa; tin buổi sáng trôi quá nhanh (anh báo 1/1/2027), giờ ở lại 8 giây và đợi tay rảnh (`Game.News`); con vật được vuốt giữa đường thì bỏ dở đường đi, gọi về lại băng qua ao (anh báo 1/1/2027, `TestHerdKeepsToTheLand`); dấu có mật trên tổ ong mất lúc mưa và sau 18:00 (anh báo 1/1/2027), giờ luôn hiện, vẽ hũ mật thay dấu ba chấm; bù nhìn nhỏ bằng nửa người nên anh tìm không thấy, giờ vẽ gấp đôi (`bu_nhin_lon`) và hiện trong cảnh; bà Hòa xin "giấy cũ" mà món cần là giày cũ.
 
+## Bản ngay sau 1.4.3: góp ý khi anh chơi
+
+Đã có trên `main`, chờ gom thêm rồi mới ra bản:
+
+- [x] **Thùng gửi bán** chỉ hiện 5 món dù khung còn chỗ, lăn chuột không được (anh báo 1/1/2027). Giờ khung cao lên theo số món, hiện tới 9 món; hơn nữa thì cuộn bằng phím hay con lăn (`binRows` trong `scene/bag.go`).
+
 ## Bản 2.0: chương hai, năm 4 đến 6
 
 **Thiết kế ngày 29/12/2026. Anh duyệt cùng ngày, chốt cả ba điều bên dưới.** Chưa viết code. Bản để anh đọc và bình luận: [Claude Docs](https://claude.ai/artifact/1dz6EoZNKTsQWJFLdAZ7vx) (mở bằng tài khoản công ty của anh). Phần kín ở `docs/giu-kin-chuong-hai.md`, anh đừng mở.

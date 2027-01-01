@@ -19,7 +19,11 @@ const (
 
 var stores = map[bagMode]string{bagChest: "Rương", bagRack: "Giá nông cụ", bagFridge: "Tủ lạnh"}
 
-const storeRows = 5 // rows of a chest shown at once
+const (
+	storeRows = 5 // rows of a chest shown at once
+	binRows   = 9 // lines of the shipping bin: its board grows with what lies in it, and only then the list begins to scroll
+	binStep   = 25
+)
 
 // bag is the pack on one side and, when it matters, the shipping bin or the chest on the other.
 type bag struct {
@@ -94,6 +98,8 @@ func (b *bag) Update(g *Game) {
 		b.button(g, 903)
 	case g.hit(BPrev | BNext):
 		b.button(g, 900)
+	case in.Wheel != 0 && b.mode == bagShip:
+		b.top = max(0, min(len(g.S.Bin)-binRows, b.top-in.Wheel))
 	case in.Wheel != 0 && stores[b.mode] != "":
 		b.top = max(0, min((len(*b.other(g))+7)/8-storeRows, b.top-in.Wheel))
 	}
@@ -137,7 +143,9 @@ func (b *bag) move(g *Game) {
 	}
 	if old != b.cur {
 		g.Snd.Play("chon")
-		if r := (b.cur - 100) / 8; b.cur >= 100 && b.mode != bagShip {
+		if r := b.cur - 100; r >= 0 && b.mode == bagShip {
+			b.top = max(min(b.top, r), r-binRows+1)
+		} else if r /= 8; b.cur >= 100 {
 			b.top = max(min(b.top, r), r-storeRows+1)
 		}
 	}
@@ -320,20 +328,19 @@ func (b *bag) Draw(g *Game) {
 	switch b.mode {
 	case bagShip:
 		X, W := 250, 376
+		h := max(h, min(binRows, len(s.Bin))*binStep+46)
+		y := min(y, 295-h)
 		p.Board(X, y, W, h)
 		p.BigLeaf(X+W/2, y-14, "Thùng gửi bán")
 		sum := 0
-		b.top = max(0, min(b.top, len(s.Bin)-5))
-		if k := b.cur - 100; k >= 0 {
-			b.top = max(min(b.top, k), k-4)
-		}
+		b.top = max(0, min(b.top, len(s.Bin)-binRows))
 		for i, st := range s.Bin {
 			xu := s.Price(st.ID, st.Q) * st.N
 			sum += xu
-			if i < b.top || i >= b.top+5 {
+			if i < b.top || i >= b.top+binRows {
 				continue
 			}
-			yy := y + 20 + (i-b.top)*25
+			yy := y + 20 + (i-b.top)*binStep
 			sel := b.cur == 100+i
 			e, f := edge, paper
 			if sel {
@@ -346,8 +353,9 @@ func (b *bag) Draw(g *Game) {
 			p.Star(X+16, yy+3, st.Q)
 			p.Flat(fmt.Sprintf("%s × %d", it.Name, st.N), X+44, yy+9, ink, gfx.Left)
 			p.Flat(Xu(xu)+" xu", X+W-20, yy+9, green, gfx.Right)
-			b.hits.add(X+12, yy, W-24, 25, 100+i)
+			b.hits.add(X+12, yy, W-24, binStep, 100+i)
 		}
+		p.Scroll(X+W-10, y+20, binRows*binStep-1, b.top, binRows, len(s.Bin))
 		if len(s.Bin) == 0 {
 			p.TC("Bỏ nông sản vào đây. Năm giờ chiều Bưởi tới lấy và trả tiền.", X+W/2, y+66, sub)
 		}
