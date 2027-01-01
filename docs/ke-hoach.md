@@ -313,7 +313,7 @@ Xong 1/1/2027:
 
 ## Bản 1.5: ba cô gái nữa (chờ anh duyệt)
 
-**Viết ngày 2/1/2027. Chưa viết code.** Anh thấy ít cô để tán, mới chấm mỗi Thư; dặn phải có ít nhất một cô thật xinh, nhân vật mới cũng được. Làm trước 2.0, vì 2.0 tới năm 4 mới thấy. Mặt phác ở `docs/phac-co-moi.png`.
+**Viết ngày 2/1/2027. Chưa viết code.** Anh thấy ít cô để tán, mới chấm mỗi Thư; dặn phải có ít nhất một cô thật xinh, nhân vật mới cũng được. Làm trước 2.0, vì 2.0 tới năm 4 mới thấy. Mặt phác ở `docs/phac-co-moi.png`, vẽ bằng `art/co_moi.py`. **Anh chưa duyệt** loạt mặt đầu vì hao hao nhau; loạt hai (A tới F) đổi cả khuôn mặt, mắt, mày, mũi, miệng, da, tóc. Chờ anh chọn.
 
 | | Nguyệt, 23 tuổi (mới) | Quỳnh, 24 tuổi (mới) | Nếp, 20 tuổi (đang có) |
 |---|---|---|---|
