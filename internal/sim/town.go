@@ -8,8 +8,7 @@ import (
 
 // Lacks says how much of something a public work still needs: go, da or tien.
 func (s *State) Lacks(p *data.Public, what string) int {
-	need := map[string]int{"go": p.Wood, "da": p.Stone, "tien": p.Cost}[what]
-	return max(0, need-s.Count["gop:"+p.ID+":"+what])
+	return max(0, needs(p, what)-s.Count["gop:"+p.ID+":"+what])
 }
 
 // Donate gives up to n; it returns how much was taken.
@@ -25,9 +24,7 @@ func (s *State) Donate(p *data.Public, what string, n int) int {
 		s.Draw(what, n)
 	}
 	s.Count["gop:"+p.ID+":"+what] += n
-	if s.Lacks(p, "go")+s.Lacks(p, "da")+s.Lacks(p, "tien") == 0 {
-		s.Public = &Job{p.ID, s.Day + p.Days}
-	}
+	s.enough(p)
 	return n
 }
 

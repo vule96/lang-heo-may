@@ -325,6 +325,9 @@ func (g *Game) Words(p *data.Person) data.Line {
 			}
 		}
 	}
+	if l, ok := g.chipped(p); ok {
+		return l
+	}
 	if l, ok := g.gossip(p); ok {
 		return l
 	}

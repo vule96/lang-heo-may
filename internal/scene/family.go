@@ -144,7 +144,13 @@ func (g *Game) daybreak(l []string) {
 		for _, p := range g.DB.Publics {
 			if p.ID == arg {
 				g.Snd.Play("vang")
-				g.Tell(p.Done, next)
+				g.Tell(p.Done, func() {
+					if t := g.givers(p); t != "" {
+						g.Tell(t, next)
+						return
+					}
+					next()
+				})
 			}
 		}
 	case "biet_bo", "biet_di", "biet_noi":

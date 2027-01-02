@@ -145,10 +145,10 @@ Ra `dist/Lang-Heo-May-Mac.dmg`, bên trong là app chạy cả chip Apple lẫn 
 3. Đẩy lên một tag cùng số:
 
 ```bash
-git tag v1.4.4 && git push origin v1.4.4
+git tag v1.4.5 && git push origin v1.4.5
 ```
 
-Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Chỉ muốn đóng thử thì vào tab Actions, chọn **Build app** rồi bấm Run workflow, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.
+Máy của GitHub chạy bài thử, đóng cả hai bản rồi đăng `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg` lên trang Releases. Bản Mac hỏng thì bản Windows vẫn được đăng. Không có máy tính bên cạnh thì khỏi cần tag: vào tab Actions, chọn **Build app**, bấm Run workflow, tick "Đăng lên trang Releases". Chỉ muốn đóng thử thì bấm Run workflow mà không tick, xong thì tải ở mục Artifacts của lượt chạy; ở đó còn có `mac-mo-thu`, ảnh chụp lúc máy Mac của GitHub mở thử game.
 
 ## Cấu trúc
 
@@ -190,7 +190,7 @@ Ví dụ thêm một loài cá, đã làm thử trên bản chép sạch: chép 
 - **Công trình**: `cong_trinh.json`. **Nội thất**: `noi_that.json`. **Màu tường, sàn, mái**: `mau_nha.json`.
 - **Người**: `dan_lang.json`, phần `hinh` là vóc dáng (`dang`, bảng `DANG` trong `art/nguoi.py`), nét mặt, tóc, áo. Chân dung lấy từ `art/guong.py`, `art/toc.py`, `art/chan_dung.py`; hình đi lại trong làng lấy từ `art/nguoi.py`, `art/dau.py`.
 - **Lịch đi lại**: `lich.txt`. **Lời thoại**: `loi_thoai/*.txt`. **Cảnh**: `canh/*.txt`. **Nhạc**: `nhac/*.txt`. Đầu mỗi file có ghi cách viết.
-- **Việc góp của cho làng** (cầu, đình, bến, bãi chợ): `lang.json`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`; món nào người chơi không kiếm kịp thì game tự không dán.
+- **Việc góp của cho làng** (cầu, đình, bến, bãi chợ): `lang.json`; nhà nào góp theo và nói gì: `gop_cong.txt`. **Vợ phụ việc gì, nấu món gì**: `vo.json`. **Việc nhờ trên bảng tin**: mỗi việc một dòng trong `nho_va.txt`; món nào người chơi không kiếm kịp thì game tự không dán.
 - **Lễ hội**: `le_hoi.txt`, mỗi hội một đoạn: ngày, chỗ, giờ, đồ bày, chỗ đứng, trò chơi, giải thưởng, ai nói gì. Trò chơi mới thì viết trong `internal/scene` rồi ghi tên vào bảng `contests`. Câu đố rằm: `do_vui.txt`.
 - **Hội mỗi năm một khác**: `hoi/de.txt` (đề của năm: đổi luật, đổi lời), `roi.txt` (tích rối), `hat.txt` (bài hát), `khach.txt` (khách ghé hội), `truc_trac.txt` (chuyện hỏng giữa hội, viết như một cảnh), `du_am.txt` (năm sau người ta nhắc gì). Thêm một đề là thêm một đoạn, đầu file ghi cách viết và các nút chỉnh của từng trò. Hội tự phát, mỗi hội một lần trong đời: `hoi_them.txt`.
 - **Chợ phiên**: `cho/nhom.txt` (nhóm hàng, tên chợ), `sap.txt` (sạp của người làng), `phien.txt` (mỗi phiên một nét, đổi cách mua bán bằng các nút), `tin_don.txt` (ai cần gì, vì chuyện gì), `khach_quen.txt` (khách có chuyện riêng, mỗi lần gặp một đoạn), `thu.txt` (thư lạc). Đầu mỗi file ghi cách viết, trong vài file có chuyện giữ kín. Câu mua bán chung: `loi_thoai/cho_phien.txt`.

@@ -138,6 +138,9 @@ func clock(s string) (int, error) {
 }
 
 func (d *DB) feasts() error {
+	if err := d.chips(); err != nil {
+		return err
+	}
 	if err := d.riddles(); err != nil {
 		return err
 	}

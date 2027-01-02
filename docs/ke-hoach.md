@@ -317,15 +317,15 @@ Anh chốt ba ý ngày 2/1/2027, tách khỏi 1.5.
 
 - [x] **Tới trễ việc theo mùa:** sau 16:00, bà Búp, chú Lưới, bác Nho, ông Thuận bảo mai tới trước bốn giờ chiều, mỗi ngày một lần; ngày cuối của đợt thì không hẹn (`Late` trong `scene/gig.go`, `TestLateForWork`).
 - [x] **Bảng ao cá** ghi rõ là câu ngay ở ao hay ngoài sông rồi thả vào.
-- [ ] **Làng cùng góp công** (chờ anh duyệt, chưa viết code).
+- [x] **Làng cùng góp công** (anh duyệt 2/1/2027, mức 30%): luật ở `internal/sim/chip.go`, lời nói ở `data/gop_cong.txt`, bảng tin và lễ xong ở `scene/chip.go`.
 
 ### Làng cùng góp công
 
 Anh hỏi 1/1/2027: sao chỉ mình mình góp cho cây cầu. Áp dụng cho cả bốn công trình: cầu, đình, bến, bãi chợ.
 
-- **Bắt đầu khi mình góp lần đầu.** Sáng hôm sau ông Thuận dán danh sách lên bảng tin, từ đó mỗi sáng Chủ nhật có ba tới năm nhà góp thêm.
+- **Bắt đầu khi mình góp lần đầu.** Bảng tin báo liền, từ đó mỗi sáng Chủ nhật có ba tới năm nhà góp thêm.
 - **Ai góp nấy, theo nghề và theo lòng.** Người làm mộc góp gỗ, người đập đá góp đá, tiệm góp xu. Ai từ 3 tim với mình thì góp nhiều gấp đôi. Ông Hào góp lời khuyên.
-- **Cả làng lo nhiều nhất 30%,** chia đều cho gỗ, đá, xu, trong chừng hai tháng. Phần còn lại vẫn là của mình, làng không tự làm xong thay.
+- **Cả làng lo nhiều nhất 30%,** chia đều cho gỗ, đá, xu, trong chừng năm tuần nếu ai cũng thân, mười tuần nếu chưa quen ai. Phần còn lại vẫn là của mình, làng không tự làm xong thay.
 
 | Công trình | Tổng | Làng lo nhiều nhất |
 |---|---|---|
@@ -341,6 +341,8 @@ Anh hỏi 1/1/2027: sao chỉ mình mình góp cho cây cầu. Áp dụng cho c�
 **Tự quyết:** mức 30%, mốc 3 tim, và việc chờ mình góp trước. Lý do: để mở vùng mới vẫn là công của mình, mà không phải lo một mình. Công trình đang góp dở trong file lưu cũ thì Chủ nhật gần nhất làng vào góp luôn. Khác với công trình của 2.0, nơi làng tự làm tiếp dù mình không góp.
 
 **Cách thử:** mình góp nhiều hơn thì làng không góp quá phần còn thiếu; file lưu cũ mở được; máy chơi ba năm bốn hạt giống, tiền gửi bán vẫn trong khoảng 502 đến 732 nghìn xu, ngày xong công trình không sớm quá một mùa so với trước.
+
+**Đo 2/1/2027,** ba năm, bốn hạt giống: gửi bán 739, 545, 442, 518 nghìn xu (cùng hạt giống ở 1.4.4: 762, 532, 541, 578), không vướng chỗ nào. Cây cầu xong sớm hơn một mùa ở hạt giống 1; hai hạt giống trước kia ba năm chưa dựng nổi cầu thì giờ dựng được đầu năm 2.
 
 ## Bản 1.5: ba cô gái nữa (anh chọn người và mặt ngày 2/1/2027)
 

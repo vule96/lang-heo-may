@@ -847,6 +847,7 @@ func (s *State) Sleep(faint bool) {
 		s.Count["wreck_day"] = s.Day + 1
 	}
 	s.rebuild()
+	s.chipIn()
 	s.court()
 	s.crew()
 	s.pin(r)

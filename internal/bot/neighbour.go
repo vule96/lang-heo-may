@@ -277,8 +277,11 @@ func (f *Farmer) give() {
 		if s.Stands(p.ID) {
 			continue
 		}
+		first := false // ten logs, and the village begins to give too
 		if s.Money < s.Lacks(p, "tien")+9000 || s.Stock("go") < s.Lacks(p, "go") || s.Stock("da") < s.Lacks(p, "da") {
-			return
+			if first = !s.Begun(p) && s.Stock("go") >= 30; !first {
+				return
+			}
 		}
 		at := map[string][2]string{"cau": {"xom_nghe", "cau_gay"}, "dinh": {"lang_giua", "nha_khach"}, "ben": {"ben_thuyen", "ra_dao"}, "cho": {"lang_giua", "bai_cho"}}[p.ID]
 		if !f.Travel(at[0], at[1]) {
@@ -287,6 +290,14 @@ func (f *Farmer) give() {
 		f.Press(scene.BOk)
 		if g.Look().Screen != "giving" {
 			f.fail("nobody takes anything for %s", p.ID)
+			return
+		}
+		if first {
+			f.Press(scene.BOk)
+			f.Press(scene.BBack)
+			if !s.Begun(p) {
+				f.fail("%s does not take ten logs", p.ID)
+			}
 			return
 		}
 		f.Press(scene.BRight)

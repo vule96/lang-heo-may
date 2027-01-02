@@ -309,6 +309,7 @@ type DB struct {
 	FavourL  []*Favour
 	Favour   map[string]*Favour
 	Publics  []*Public
+	Chips    []Chip
 	Chores   []*Chore
 	Feasts   []*Feast
 	Specials []*Feast // that the village holds once, when it has a reason

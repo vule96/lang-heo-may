@@ -1,9 +1,15 @@
 # Đẩy lên một tag như v1.1.0 thì máy của GitHub chạy bài thử, đóng bản Windows và bản Mac rồi đăng ở trang Releases,
 # lời giới thiệu lấy từ docs/ban-moi.md. Bản Mac hỏng thì bản Windows vẫn được đăng.
-# Bấm Run workflow trong tab Actions thì chỉ đóng gói, lấy ở mục Artifacts của lượt chạy.
+# Bấm Run workflow trong tab Actions (trên điện thoại cũng được): tick "Đăng" thì ra bản luôn và tự đặt tag theo số phiên bản,
+# không tick thì chỉ đóng gói, lấy ở mục Artifacts của lượt chạy.
 name: Build app
 on:
   workflow_dispatch:
+    inputs:
+      dang:
+        description: Đăng lên trang Releases
+        type: boolean
+        default: false
   push:
     tags: ['v*']
 permissions:
@@ -62,7 +68,7 @@ jobs:
 
   release:
     needs: [windows, mac]
-    if: ${{ !cancelled() && github.ref_type == 'tag' && needs.windows.result == 'success' }}
+    if: ${{ !cancelled() && (github.ref_type == 'tag' || inputs.dang) && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # để đăng bản phát hành
@@ -77,5 +83,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --title "Làng Heo May ${GITHUB_REF_NAME#v}" --notes-file docs/ban-moi.md
-          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          tag="v$(sed -n 's/^const Version = "\(.*\)"$/\1/p' internal/scene/title.go)"
+          if gh release view "$tag"; then # chạy lại thì được, đè lên bản cũ từ mã khác thì không
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Làng Heo May ${tag#v}" --notes-file docs/ban-moi.md
+          fi
+          gh release upload "$tag" dist/* --clobber

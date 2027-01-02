@@ -48,6 +48,7 @@ type Favour struct {
 type Public struct {
 	ID    string `json:"id"`
 	Name  string `json:"ten"`
+	Call  string `json:"goi"` // what it is called in the middle of a sentence
 	Wood  int    `json:"go"`
 	Stone int    `json:"da"`
 	Cost  int    `json:"gia"`

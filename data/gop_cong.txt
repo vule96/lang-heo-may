@@ -1,0 +1,26 @@
+# Nhà nào góp gì khi làng dựng chung một thứ (cầu, đình, bến, bãi chợ), sau khi mình đã góp trước. Luật ở internal/sim/chip.go.
+# ai | go, da, tien hay loi (chỉ góp lời) | câu nói trong tuần vừa góp | câu nói khi đã dựng xong
+# {viec} là cây cầu, ngôi đình, bến tàu, bãi chợ. Mỗi câu nói một lần cho mỗi công trình.
+chu_xoan | go | Chú bớt mấy khúc gỗ trong xưởng cho {viec} rồi. Đo hai lần mới cưa đấy, gỗ góp mà cưa hụt thì ngượng lắm. | Cháu đi qua {viec} thì gõ thử một cái. Khúc nào kêu đanh nhất là gỗ của xưởng chú.
+kien | go | Tôi… có góp ít gỗ cho {viec}. Bào sẵn rồi. Cậu đừng nói với ai. | {viec}… có cái mộng tôi đục. Chỗ khuất, không ai thấy đâu. Tôi biết là được.
+bac_rung | go | Trận gió vừa rồi đổ mấy cây, bác kéo về góp cho {viec}. Cây ngã rồi thì cho nó đứng lại lần nữa. | Gỗ rừng nằm trong {viec}, mưa xuống là nó thơm. Cháu để ý mà xem.
+ong_nghe | go | Ông… cho trâu kéo gỗ ra… góp {viec} rồi. Nó đi chậm… nhưng mà tới. | {viec}… xong nhanh nhỉ. Con trâu của ông… còn chưa kịp nghỉ.
+chu_luoi | go | Gỗ trôi dạt vô bến, chú vớt lên phơi khô rồi góp cho {viec}. Của biển cho, giữ riêng nó kỳ. | Khúc gỗ chú góp đi biển nhiều hơn chú. Giờ nó nằm yên trong {viec}, sướng nhất nó.
+thong | go | Tôi cho ngựa thồ một chuyến gỗ ra {viec}. Nó đòi đi chuyến nữa, tôi phải dắt về. | Con ngựa đi ngang {viec} là đứng lại nhìn. Chắc nó nhớ có phần mình.
+chu_da | da | Anh em mỏ góp đá cho {viec}. Chú gõ từng hòn rồi, không hòn nào rỗng. | Đá lót dưới {viec} là đá mỏ. Cháu cứ dậm chân thoải mái.
+tung | da | Ca đêm rảnh tay, tôi đập thêm ít đá góp cho {viec}. Dưới hầm nhiều lắm, thiếu người khiêng thôi. | Lần đầu đá tôi đập được nằm chỗ có nắng. {viec} nhìn sáng hẳn ra.
+chu_nung | da | Chú góp mẻ gạch già lửa cho {viec}. Chúng nó méo nên bán không ai mua, mà xây thì chắc hơn gạch đẹp. | Trong {viec} có mấy viên gạch méo của chú. Nằm cạnh nhau, chúng nó khít lại.
+buoi | da | Em không có tiền, em góp đá cho {viec}! Em vác một lần sáu hòn. Ông Thuận bảo vác hai hòn thôi, đường nó lún. | Hòn to nhất ở {viec} là em khiêng đó! Anh nhìn là biết, có ai khiêng nổi đâu!
+chu_de | da | Hả? {viec} hả? CHÚ GÓP RỒI! Một xe đá kê lò cũ! Lò mới kê đá mới! | Hả? {viec} xong rồi hả? TỐT! Chú nghe tiếng búa là biết! Chỉ nghe được mỗi tiếng búa!
+anh_phu | da | Anh bớt đá kè đê góp cho {viec}. Đê năm nay chắc rồi, để nước nó đợi. | Móng {viec} anh có ngó qua. Nước có lên cũng không tìm được đường vào đâu em.
+ba_dong | tien | Bà góp cho {viec} rồi đó nghen! Lấy trong hũ tiền lẻ, đếm mỏi cả tay. Con đừng có khen, khen là bà đòi lại. | {viec} xong, người ta đi lại đông, tiệm bà bán thêm được mớ muối. Coi như hũ tiền lẻ nó đẻ.
+co_vung | tien | Quán góp cho {viec} rồi cháu ạ. Chú Nồi đòi góp cả tuần tiền, cô bớt xuống còn một bữa. Một bữa đông khách đấy. | Khách ngồi quán cô giờ toàn khoe nhà mình góp gì cho {viec}. Cô ghi hết. Nhà nào cũng kể nhiều hơn trong sổ.
+ba_hoa | tien | Trang góp cho {viec} trong sổ bà, tên cháu đứng đầu. Bà ghi nhà bà ngay dưới, cho ấm trang giấy. | Trang {viec} bà khép lại rồi. Trang ấy không có chữ bút chì nào.
+ba_voi | tien | Bà bán nước, góp được mấy chục cốc cho {viec}. Cốc nào cũng đầy. | Mấy người thợ làm {viec} nhắc cháu suốt. Bà không hỏi, họ tự kể.
+bac_nho | tien | Vụ rồi được giá, bác trích một phần cho {viec}. Của để dành mà cả làng cùng hái được thì càng nên trồng. | Hôm {viec} xong bác mở một vò. Vò nhỏ thôi. Vò lớn còn đợi chuyện của cháu.
+co_lua | tien | Cô góp tiền công ba cái áo cho {viec}. Còn cái áo của cháu thì cô vẫn ngứa kim. | Hôm khánh thành {viec}, áo ai cũng mới. Cô thức ba đêm mà vui.
+thien | tien | Phòng khám góp một ít cho {viec}. Tính ra rẻ hơn tiền băng bó người trượt chân. | Từ hôm có {viec}, số người trật chân tôi khám giảm hẳn. Cậu cũng tính là một vị thuốc đấy.
+thu_ | tien | Bọn trẻ đập ống heo góp cho {viec} đó anh. Em góp thêm cho tròn số. Chúng nó cứ hỏi tên mình có được ghi vào sổ không. | Em cho bọn trẻ viết văn tả {viec}. Bài nào cũng có anh, mà bài nào anh cũng cao hơn nóc nhà.
+chu_tram | tien | Chú góp cho {viec}, có phiếu thu, đóng hai dấu. Một dấu là đủ, dấu kia chú đóng cho vui. | Trong phiếu góp {viec}, chú đóng dấu “Đã giao”. Đóng xong thấy nhẹ cả người.
+ba_dau | tien | Bà góp cho {viec} bằng tiền mạch nha. Ngày trước cách sông, muốn góp cũng chẳng biết đưa ai. | {viec} có phần của bên Bãi Dâu đấy cháu. Bà kể cho cả ruộng dâu nghe rồi.
+ong_hao | loi | Ông có góp cho {viec}: một lời khuyên. Lời khuyên là đừng ai hỏi ông góp bao nhiêu. | {viec} xong đúng như ông khuyên. Ông khuyên là nên xong.

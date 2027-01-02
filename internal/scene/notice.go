@@ -196,6 +196,11 @@ func (g *Game) tidings() []string {
 			}
 		}
 	}
+	for _, p := range s.Works() {
+		if t := g.chipNews(p); t != "" {
+			o = append([]string{t}, o...)
+		}
+	}
 	if len(o) == 0 {
 		o = append(o, "Mấy hôm tới không có gì đặc biệt. Ai nhặt được chìa khóa kho thóc xin gửi lại ông Thuận.")
 	}
@@ -363,6 +368,7 @@ func (q *giving) Draw(g *Game) {
 		if need > 0 {
 			p.Fill(x+55, Y+17, 198*got/need, 8, gfx.RGB(0x58c84c))
 			p.Fill(x+55, Y+17, 198*got/need, 2, gfx.RGB(0xa4f078))
+			p.Fill(x+55, Y+17, 198*s.Shared(q.w, h.id)/need, 8, gfx.RGB(0xf0a83c)) // the village's part
 		}
 		p.TR(fmt.Sprintf("%s / %s", Xu(got), Xu(need)), x+254, Y+2, ink)
 		have := s.Stock(h.id)
@@ -385,6 +391,9 @@ func (q *giving) Draw(g *Game) {
 		}
 	}
 	p.T("Gỗ, đá lấy trong túi trước, rồi tới trong rương ở nhà.", x+18, y+290, sub)
+	if a, b, c := s.Shared(q.w, "go"), s.Shared(q.w, "da"), s.Shared(q.w, "tien"); a+b+c > 0 {
+		p.T(fmt.Sprintf("Làng đã góp %d gỗ, %d đá, %s xu.", a, b, Xu(c)), x+220, y+127, gfx.RGB(0xa8642c))
+	}
 }
 
 // civic opens the board of a public work, or tells how far the men are.
