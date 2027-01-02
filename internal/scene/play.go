@@ -25,6 +25,7 @@ type play struct {
 	liftT int
 	way   []world.Pt // where a mouse click sends the feet
 	after func()
+	mean  [2]int // the plant behind another that a click was for
 	trip  errand // the place on the painted map he is running to
 	drops []drop
 	seed  []grain
@@ -398,6 +399,28 @@ func (g *Game) front() (x, y float64, tx, ty int) {
 	return x, y, int(x) >> 4, int(y) >> 4
 }
 
+// wants tells whether a plant has something to do for the thing in his hand.
+func (p *play) wants(g *Game, t *sim.Tile) bool {
+	c := g.DB.Crops[t.Crop]
+	return c != nil && t.K == sim.Tilled && !t.Dead && (t.Ripe && !c.Grass || t.Bug || !t.Wet && p.hand(g).ID == "binh_tuoi" && g.S.Water > 0)
+}
+
+// reach is the tile he works on: the one before him or, across corn too tall to walk through, the plant behind it once
+// only that one wants something. Nobody could stand beside the middle of a bed otherwise.
+func (p *play) reach(g *Game) (tx, ty int) {
+	_, _, tx, ty = g.front()
+	pl, d := g.S.Plot(g.W.Me.Map), g.W.Me.Dir
+	if pl == nil {
+		return
+	}
+	far := [2]int{tx + int(world.DX[d]), ty + int(world.DY[d])}
+	a, b := pl.At(tx, ty), pl.At(far[0], far[1])
+	if a != nil && b != nil && a.K == sim.Tilled && a.Solid() && p.wants(g, b) && (!p.wants(g, a) || p.mean == far) {
+		return far[0], far[1]
+	}
+	return
+}
+
 // look finds what the main button would do right now. Work that waits ahead comes first; without any, somebody close by is spoken to even when he does not quite face them.
 func (p *play) look(g *Game, m *world.Map) hint {
 	h := p.ahead(g, m)
@@ -490,6 +513,7 @@ func (p *play) ahead(g *Game, m *world.Map) hint {
 		return hint{key: BOk, text: p.verb(g, st), x: float64(tx*16 + 8), y: float64(ty*16 - 12), do: func() { p.use(g) }}
 	}
 	if pl := g.S.Plot(m.ID); pl != nil {
+		tx, ty := p.reach(g)
 		if t := pl.At(tx, ty); t != nil && t.Bug {
 			return hint{key: BOk, text: "Bắt sâu", x: float64(tx*16 + 8), y: float64(ty*16 - 8), do: func() { p.pests(g, t, tx, ty) }}
 		}
@@ -620,6 +644,9 @@ func (p *play) use(g *Game) {
 		}
 		if i.ID == "riu" && g.S.LogAt(g.W.Me.Map, tx, ty) != nil && g.forbidden("chat", func() { p.use(g) }) {
 			return
+		}
+		if i.ID == "binh_tuoi" {
+			tx, ty = p.reach(g)
 		}
 		p.tool, p.aim, p.level = i.ID, [2]int{tx, ty}, 0
 		if g.S.Reach(i.ID) > 0 && g.ground() != nil {
@@ -1106,6 +1133,29 @@ func (p *play) click(g *Game, m *world.Map) {
 			if bd < 1e9 {
 				walk(best.X, best.Y, act)
 				return
+			}
+			if t != nil && p.wants(g, t) { // shut in by tall corn: from two steps away, across it
+				for i, o := range [4][2]float64{{0, 30}, {-30, 0}, {30, 0}, {0, -29}} {
+					side := [4][2]int{{0, 1}, {-1, 0}, {1, 0}, {0, -1}}[i]
+					q, c := world.Pt{X: cx + o[0], Y: cy + o[1]}, g.S.Plot(m.ID).At(tx+side[0], ty+side[1])
+					if d := math.Hypot(q.X-b.X, q.Y-b.Y); c != nil && c.K == sim.Tilled && m.Free(q.X, q.Y) && d < bd {
+						best, bd = q, d
+					}
+				}
+				over := func() {
+					face(cx, cy)
+					p.mean = [2]int{tx, ty}
+					try()
+					p.mean = [2]int{}
+				}
+				if bd < 5 {
+					over()
+					return
+				}
+				if bd < 1e9 {
+					walk(best.X, best.Y, over)
+					return
+				}
 			}
 		}
 	}

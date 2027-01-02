@@ -1,6 +1,6 @@
 # Làng Heo May: ghi chú bàn giao
 
-Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.4** (1/1/2027, đủ hai file), `main` là bản **1.4.5**. 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
+Game nông trại 2D cho Windows và Mac, tiếng Việt, lối chơi theo Harvest Moon: Back to Nature (PS1) và Friends of Mineral Town (GBA). Go + Ebitengine, đóng thành bộ cài Windows và file .dmg cho Mac. Bản đã đăng: **1.4.4** (1/1/2027, đủ hai file), `main` là bản **1.4.6**. 1.3.0 (gói làng đẹp) không đăng riêng, nằm luôn trong 1.4.0. **Tới đây dừng: 2.0 chỉ bắt đầu sau khi anh xem lại.**
 
 Đọc theo thứ tự: file này, rồi `README.md` (cách chơi, cấu trúc thư mục, thêm nội dung, muốn sửa gì thì vào đâu, lệnh của xưởng), rồi `docs/ke-hoach.md` (các bản sau, tới năm 10). `THIETKE.txt` để tra khi cần luật chơi chi tiết. Đầu mỗi file trong `internal/`, `art/`, `data/*.txt` có vài dòng nói nó làm gì.
 
@@ -185,6 +185,7 @@ Thiết kế nào được duyệt thì ghi lại vào `docs/ke-hoach.md` ngay �
 - 1.4.3 (1/1/2027): cám và cỏ khô trong sổ, tên ba xóm trên bản đồ, bảng tin chỉ nhờ thứ kiếm kịp (`sim/reach.go`), nhắc lấy liềm khi cuốc hay gieo lên cây héo, tin buổi sáng ở lại 8 giây (`Game.News`), con vật về chuồng không băng qua ao (`grazes` trong `world/herd.go`), quà thường khác quà thích và sổ ghi món ghét.
 - 1.4.4 (1/1/2027): thùng gửi bán hiện 9 món, đồ nhặt không nằm khuất sau cây hay nhà (`Map.Behind`).
 - 1.4.5 (2/1/2027): làng cùng góp công (`sim/chip.go`, `data/gop_cong.txt`), chủ việc theo mùa nhắc khi tới trễ, bảng ao cá rõ hơn. Đã thử trong Wine bằng file lưu 1.4.0.
+- 1.4.6 (2/1/2027): với tay qua cây bắp trước mặt để hái, bắt sâu, tưới cây phía sau (`reach` trong `scene/play.go`). Chưa chép sang `lam-2.0`.
 - Trailer giai đoạn một (29/12/2026, chương một, bản 1.0 tới 1.4): 100 giây, giao trong chat.
 - Repo: https://github.com/vule96/lang-heo-may. Trên máy anh nên để ở `C:\Projects\Games\lang-heo-may`, cùng chỗ với hai game kia. Ra bản mới: xem mục "Ra bản mới bằng GitHub Actions" trong README.
 - Giữ đúng tên `Lang-Heo-May-Windows.zip` và `Lang-Heo-May-Mac.dmg`: link tải ở README trỏ thẳng vào hai tên này.
